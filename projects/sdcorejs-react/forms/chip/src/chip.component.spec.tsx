@@ -151,3 +151,133 @@ it('blocks text changes when adding is disabled but allows explicit removal', ()
   fireEvent.click(screen.getByRole('button', { name: 'Xoá A' }));
   expect(change).toHaveBeenCalledExactlyOnceWith([]);
 });
+
+it('keeps hidden repeated and blank entries in the form and changes only the requested keys', async () => {
+  const initial = Object.freeze([0, 0, '', 'A', 'A', 'B']);
+  const form = renderHook(() => useSdForm()).result.current;
+  const change = vi.fn();
+  const user = userEvent.setup();
+  render(
+    <Example
+      model={initial}
+      name="topics"
+      form={form}
+      autoId="topics"
+      removable={(v) => v !== 0}
+      clearable
+      onSdChange={change}
+    />,
+  );
+  expect(form.value).toEqual({ topics: initial });
+  expect(screen.getAllByRole('group')).toHaveLength(3);
+  expect(box()).toHaveAttribute('data-autoid', 'forms-chip-topics');
+  expect(box()).toHaveAttribute('data-count', '6');
+  expect(box()).toHaveAttribute('data-value', JSON.stringify(initial));
+  await user.type(box(), '0{Enter}C{Enter}');
+  expect(change).toHaveBeenCalledExactlyOnceWith([...initial, 'C']);
+  await user.click(screen.getByRole('button', { name: 'Xoá A' }));
+  expect(change).toHaveBeenLastCalledWith([0, 0, '', 'B', 'C']);
+  const clear = screen.getByRole('button', { name: 'Xoá tất cả' });
+  expect(clear).toHaveAttribute('data-autoid', 'forms-chip-topics-clear');
+  await user.click(clear);
+  expect(change).toHaveBeenCalledTimes(3);
+  expect(change).toHaveBeenLastCalledWith([0, 0]);
+  expect(form.value).toEqual({ topics: [0, 0] });
+  expect(initial).toEqual([0, 0, '', 'A', 'A', 'B']);
+});
+
+it('uses the raw length for validation and paste, and the displayed count for a single new chip', async () => {
+  const form = renderHook(() => useSdForm()).result.current;
+  const user = userEvent.setup();
+  render(<Example model={[1, 1]} form={form} name="codes" maxCount={2} required />);
+  expect(screen.getByText('1/2')).toBeVisible();
+  expect(box()).toHaveAttribute('data-required', 'true');
+  expect(box()).toHaveAttribute('data-disabled', 'false');
+  expect(form.valid).toBe(true);
+  paste('2,3');
+  expect(form.value).toEqual({ codes: [1, 1] });
+  expect(box()).toHaveValue('2, 3');
+  await user.clear(box());
+  await user.type(box(), '2{Enter}');
+  expect(form.value).toEqual({ codes: [1, 1, '2'] });
+  expect(screen.getByText('2/2')).toBeVisible();
+  expect(form.invalid).toBe(true);
+  expect(box()).toHaveAttribute('data-error-message', 'Vui lòng nhập tối đa 2 giá trị');
+  expect(screen.queryByRole('alert')).toBeNull();
+  act(() => form.markAllAsTouched());
+  expect(box()).toHaveAccessibleDescription('Vui lòng nhập tối đa 2 giá trị');
+});
+
+it('keeps draft refusals separate from the stored form and supports nullable transforms and separators', async () => {
+  const form = renderHook(() => useSdForm()).result.current;
+  const user = userEvent.setup();
+  render(
+    <Example
+      model={[0]}
+      form={form}
+      name="codes"
+      chipValidator={(v) => (v === 'X' ? 'Invalid code' : null)}
+      chipTransform={null}
+      separators={null}
+    />,
+  );
+  await user.type(box(), 'X{Enter}');
+  expect(box()).toHaveAccessibleDescription('Invalid code');
+  expect(form.valid).toBe(true);
+  expect(form.value).toEqual({ codes: [0] });
+  expect(box()).not.toHaveAttribute('data-error-message');
+  await user.clear(box());
+  await user.type(box(), '  Y ,');
+  expect(form.value).toEqual({ codes: [0, 'Y'] });
+});
+
+it('keeps the folded trigger in keyboard order until Enter expands the chips', async () => {
+  const user = userEvent.setup();
+  render(<Example model={['A', 'B']} maxVisible={1} removable={false} autoId="topics" />);
+  const more = screen.getByRole('button', { name: 'Xem thêm 1' });
+  await user.tab();
+  expect(more).toHaveFocus();
+  expect(more).toHaveAttribute('data-autoid', 'forms-chip-topics-more');
+  expect(screen.queryByText('B')).toBeNull();
+  await user.keyboard('{Enter}');
+  expect(box()).toHaveFocus();
+  expect(screen.getByText('B')).toBeVisible();
+  expect(screen.queryByRole('button')).toBeNull();
+});
+
+it('repeats a locked announcement for each attempt while preserving focus and model', async () => {
+  const user = userEvent.setup();
+  const edit = vi.fn();
+  render(<Example model={[0]} removable={false} onSdChange={edit} />);
+  await user.click(box());
+  await user.keyboard('{ArrowLeft}{Delete}');
+  const item = screen.getByRole('group');
+  const live = screen.getByRole('status');
+  expect(live).toHaveTextContent('Không xoá được');
+  const first = live.firstChild;
+  await user.keyboard('{Backspace}');
+  expect(live).toHaveTextContent('Không xoá được');
+  expect(live.firstChild).not.toBe(first);
+  expect(item).toHaveFocus();
+  expect(edit).not.toHaveBeenCalled();
+});
+
+it('highlights only the first matching original key and releases a numeric zero after 1.4 seconds', () => {
+  vi.useFakeTimers();
+  try {
+    const ref = createRef<SdChipRef>();
+    const change = vi.fn();
+    render(<SdChip label="Codes" ref={ref} model={[0, '0']} onSdChange={change} />);
+    const [first, second] = screen.getAllByRole('group');
+    act(() => ref.current?.add('0'));
+    expect(first).toHaveAttribute('data-duplicate', 'true');
+    expect(second).toHaveAttribute('data-duplicate', 'false');
+    act(() => vi.advanceTimersByTime(1399));
+    expect(first).toHaveAttribute('data-duplicate', 'true');
+    act(() => vi.advanceTimersByTime(1));
+    expect(first).toHaveAttribute('data-duplicate', 'false');
+    expect(change).not.toHaveBeenCalled();
+  } finally {
+    vi.useRealTimers();
+  }
+});

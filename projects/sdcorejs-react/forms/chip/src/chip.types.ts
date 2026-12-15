@@ -36,8 +36,8 @@ export interface SdChipProps extends ChipOptions<SdChipValue, readonly SdChipVal
   ref?: Ref<SdChipRef>;
   addable?: boolean;
   addOnBlur?: boolean;
-  separators?: readonly string[];
-  chipTransform?: (raw: string) => SdChipValue | null;
+  separators?: readonly string[] | null;
+  chipTransform?: ((raw: string) => SdChipValue | null) | null;
   chipValidator?: ((value: SdChipValue) => string | null) | null;
   onModelChange?: (next: SdChipValue[]) => void;
   onSdChange?: (next: SdChipValue[]) => void;

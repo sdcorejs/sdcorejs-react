@@ -24,8 +24,28 @@ The default transform trims whitespace. Override `chipTransform` to convert inpu
 
 Pass `name` and `form` to register the array. Use `required` for empty lists. Nonempty lists honor `minCount` and `maxCount` ahead of the legacy min and max inputs. Required fields hide the clear button. A boolean or predicate in `removable` controls individual removal and clear. Setting `addable` to false still allows removal. Disabled, readonly and viewed modes prevent edits.
 
-Focus expands a folded list. On an empty draft Backspace or ArrowLeft focuses the last item. Move between items with arrow keys and press Delete or Backspace to remove. The ref exposes formControl, focus, add, remove and clear. A custom `renderView` receives the selected values.
+Focusing the editor or a chip expands the list. Tab to the overflow button and press Enter to expand it. On an empty draft Backspace or ArrowLeft focuses the last item. Move between items with arrow keys and press Delete or Backspace to remove. The ref exposes formControl, focus, add, remove and clear. A custom `renderView` receives the selected values.
 
 ## Compatibility
 
-Reviewed the [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/chip). React uses a native input and buttons with focus managed inside the field. It normalizes missing input to an empty array, drops exact duplicates from the displayed model and keeps a static label. Material-specific focus timing and floating-label behavior are still open. See the [tests](src/chip.component.spec.tsx), `/#chip` and the [training form](../../../../docs/architecture/training-form.md).
+Reviewed the [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip). React uses a native input and buttons with focus managed inside the field. It normalizes missing input to an empty array, drops exact duplicates from the displayed model and keeps a static label. Material-specific focus timing and floating-label behavior are still open. See the [tests](src/chip.component.spec.tsx), `/#chip` and the [training form](../../../../docs/architecture/training-form.md).
+
+## Submitted values and displayed chips
+
+At [Angular v19 4aa403a](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip/src), `chips()` filters and deduplicates values for display. The form and `#currentValues()` retain the source array. The following rules preserve that distinction in React.
+
+| Operation | Stored data | Visible output |
+| --- | --- | --- |
+| Receive a list | Preserve the exact order, repeated keys, empty strings and numeric types. A missing list becomes an empty array. | Show the first instance of each nonempty key. Numeric zero remains visible. |
+| Read or validate | Count the complete list for form rules, `data-count` and JSON `data-value`. | Use the unique chip count in the visible counter and for the single-entry limit. A paste checks the length of the growing stored list. |
+| Enter or paste | Compare new values by text against the original list. Add to a new array once per edit. | A refused draft has its own message and stays available to edit. It does not invalidate an already valid submitted list. |
+| Remove or clear | Remove every copy of the exact selected key. Clear retains every protected entry, including repetitions. | Restore focus to the editor. Repeated attempts to remove a locked chip are announced. |
+| Fold | Keep the full value. | Keyboard focus on the count button preserves it. Activate the button to move focus to the editor and expand the list. |
+
+For `autoId="topics"`, the editor uses `forms-chip-topics`. The overflow and clear actions append `-more` and `-clear`. The editor also exposes `data-disabled`, `data-required`, `data-empty` and the form's `data-error-message`.
+
+## Insertion checks
+
+An isolated harness transpiled the v19 `chips`, `full`, `onPaste`, `#commitText`, `#currentValues`, `#normalise` and `#refusal` implementations and their separator helpers. It supplied state readers, an empty translation catalog and event collectors. The harness compared seven initial lists, five limits, four separator sets, three transforms, two validators and twelve input operations against the React insertion adapter. All 7,350 processed inputs agreed on resulting lists, edit count, retained text, refusal and the original key to highlight. In 2,730 other cases both paths left single-value paste to the browser. This comparison excludes presentation, translations and focus timing.
+
+If both 0 and "0" are present, entering 0 highlights the first matching key for 1.4 seconds without changing either value. Repeated locked actions refresh the live message. The [interaction tests](src/chip.component.spec.tsx) check the timer, announcements and form registration. The [browser suite](../../../../e2e/showcase.spec.ts) exercises the imported class code example on `/#chip`. Five incoming rows produce three distinct chips. Clearing leaves both protected rows intact.

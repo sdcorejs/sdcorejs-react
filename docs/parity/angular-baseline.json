@@ -10237,7 +10237,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Display and submitted values are separate. Static labeling and native focus replace Material. The projected edit face and floating label remain under review."
       ],
       "verification": [
         "forms/chip/src/chip.component.spec.tsx"

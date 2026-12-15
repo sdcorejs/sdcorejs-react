@@ -1,6 +1,7 @@
 import { useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { isI18nKey } from '../../../i18n/index.js';
+import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import { ChipField, mayRemove, useChipLabels } from './chip-field.js';
 import { appendChips, splitPaste, defaultSeparators } from './chip.adapter.js';
@@ -8,19 +9,28 @@ import type { SdChipProps, SdChipValue } from './chip.types.js';
 
 /** Controlled list. Separator keys and batch paste produce a single immutable update. */
 export function SdChip({ ref, ...props }: SdChipProps) {
-  const { model, addable = true, addOnBlur = true, separators = defaultSeparators } = props;
+  const { model, addable = true, addOnBlur = true } = props;
+  const separators = props.separators ?? defaultSeparators;
   const generated = useId();
   const id = props.id || 'C' + generated;
   const input = useRef<HTMLInputElement>(null);
   const { t } = useSdI18n();
-  const values = useMemo(() => [...new Set((model ?? []).filter((v) => v != null && v !== ''))], [model]);
-  const { max, full, validationError, requiredMessage } = useChipLabels('chip', values.length, props);
+  // Folding and deduplication affect only the UI. Keep every key supplied by the owner on edits.
+  const values = useMemo(() => model ?? [], [model]);
+  const chips = useMemo(() => [...new Set(values.filter((v) => v != null && v !== ''))], [values]);
+  const { max, validationError, requiredMessage } = useChipLabels('chip', values.length, props);
+  const full = max > 0 && chips.length >= max;
   const [text, edit] = useState('');
   const [problem, refuse] = useState<string>();
-  const [notice, announce] = useState<{ text: string; duplicate?: string }>();
+  const sequence = useRef(0);
+  const [notice, setNotice] = useState<{ id: number; text: string; duplicate?: SdChipValue }>();
+  function announce(message: { text: string; duplicate?: SdChipValue } | undefined) {
+    // Reinsert the text inside the persistent live region, even when two attempts have the same result.
+    setNotice(message && { ...message, id: ++sequence.current });
+  }
   useEffect(() => {
-    if (!notice?.duplicate) return;
-    const timeout = setTimeout(() => announce(undefined), 1400);
+    if (notice?.duplicate === undefined) return;
+    const timeout = setTimeout(() => setNotice(undefined), 1400);
     return () => clearTimeout(timeout);
   }, [notice]);
   const error = problem && isI18nKey(problem) ? t(problem) : problem;
@@ -29,7 +39,7 @@ export function SdChip({ ref, ...props }: SdChipProps) {
     name: props.name ?? id,
     model: values,
     empty: !values.length,
-    validationError: error || validationError,
+    validationError,
     requiredMessage,
   });
   const { disabled, readonly, isViewed, required } = field;
@@ -50,7 +60,7 @@ export function SdChip({ ref, ...props }: SdChipProps) {
   }
   function add(parts: string[]) {
     if (!editable || !addable) return;
-    const result = appendChips(values, parts, props);
+    const result = appendChips(values, parts, props, chips.length);
     if (result.added) change(result.next);
     edit(result.kept);
     refuse(result.error);
@@ -61,7 +71,7 @@ export function SdChip({ ref, ...props }: SdChipProps) {
       announce({ text: notes.join(' · ') });
     } else if (result.duplicate !== undefined)
       announce({
-        text: t('core.form.chip.duplicate', { value: result.duplicate }),
+        text: t('core.form.chip.duplicate', { value: String(result.duplicate) }),
         duplicate: result.duplicate,
       });
     else if (result.full) announce({ text: t('core.form.chip.full', { max }) });
@@ -97,20 +107,20 @@ export function SdChip({ ref, ...props }: SdChipProps) {
     <ChipField
       kind="chip"
       options={props}
-      values={values}
+      values={chips}
       field={field}
       id={id}
       text={String}
       duplicate={notice?.duplicate}
       inputError={error}
-      message={notice?.text}
+      message={notice && <span key={notice.id}>{notice.text}</span>}
       focus={focus}
       blur={blur}
       remove={remove}
       clear={clear}
       locked={locked}
     >
-      {(folded, errorId, last) => (
+      {(folded, errorId, last, autoId) => (
         <input
           id={id}
           ref={input}
@@ -118,7 +128,11 @@ export function SdChip({ ref, ...props }: SdChipProps) {
           autoComplete="off"
           name={field.name}
           value={text}
-          data-autoid={props.autoId}
+          data-autoid={autoId}
+          data-disabled={disabled}
+          data-required={required}
+          data-value={sdSerializeDataValue(values)}
+          data-error-message={field.errorMessage}
           data-count={values.length}
           data-empty={!values.length}
           data-folded={folded || !addable}
@@ -138,7 +152,7 @@ export function SdChip({ ref, ...props }: SdChipProps) {
             if (separators.includes(e.key)) {
               e.preventDefault();
               add([e.currentTarget.value]);
-            } else if ((e.key === 'Backspace' || e.key === 'ArrowLeft') && !text && values.length) {
+            } else if ((e.key === 'Backspace' || e.key === 'ArrowLeft') && !text && chips.length) {
               e.preventDefault();
               last();
             }

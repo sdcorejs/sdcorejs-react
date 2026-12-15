@@ -44,7 +44,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ### Editable chips
 
-[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) handles keyboard interaction inside a native input and a group of focusable items. React uses a static label and a controlled array. Missing lists register as empty arrays and the display collapses exactly equal entries. Browser tests cover duplicate announcements, focus and conditional removal. Material focus timing and visual parity still need comparison.
+[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) handles keyboard interaction inside a native input and a group of focusable items. React uses a static label and a controlled array. Missing lists register as empty arrays and the display collapses exactly equal entries. Submitted arrays retain the imported entries. The overflow button remains mounted on keyboard focus. The React form uses explicit markAllAsTouched on submission. A rejected draft is reported separately from validation of the original list. Material focus timing and visual parity still need comparison.
 
 ### Multiple calendar days
 

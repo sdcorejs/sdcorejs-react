@@ -1112,6 +1112,35 @@ test('chip expands, announces duplicates, restores keyboard focus and preserves 
   await inspect(page);
 });
 
+test('chip overflow keeps keyboard focus and edits preserve imported rows', async ({ page }) => {
+  await page.goto('/#chip');
+  const area = page.getByRole('region', { name: 'Danh sách mã lớp' });
+  const codes = area.getByRole('status', { name: 'Dữ liệu mã lớp' });
+  const more = area.getByRole('button', { name: 'Xem thêm 2' });
+  const input = area.getByRole('textbox', { name: 'Mã lớp' });
+  await expect(input).toHaveAttribute('data-count', '5');
+  await expect(input).toHaveAttribute('data-autoid', 'forms-chip-class-codes');
+  await more.focus();
+  await expect(more).toBeFocused();
+  await expect(more).toHaveAttribute('data-autoid', 'forms-chip-class-codes-more');
+  await more.press('Enter');
+  await expect(input).toBeFocused();
+  await expect(area.getByRole('group')).toHaveCount(3);
+  await input.fill('C');
+  await input.press('Enter');
+  await expect(codes).toHaveText('[0,0,"A","A","B","C"] · onSdChange × 1');
+  await area.getByRole('button', { name: 'Xoá A' }).click();
+  await expect(codes).toHaveText('[0,0,"B","C"] · onSdChange × 2');
+  await area.getByRole('button', { name: 'Xoá tất cả' }).click();
+  await expect(input).toHaveAttribute('data-value', '[0,0]');
+  await expect(codes).toHaveText('[0,0] · onSdChange × 3');
+  await expect(input).toBeFocused();
+  await area.getByRole('button', { name: 'Khôi phục mã lớp' }).click();
+  await expect(codes).toHaveText('[0,0,"A","A","B"] · onSdChange × 0');
+  await expect(more).toBeVisible();
+  await inspect(page);
+});
+
 test('calendar chips navigate months, commit in insertion order and keep protected days', async ({
   page,
 }) => {

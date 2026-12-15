@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { CloseOutlined, LockOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import type { SdFormControl } from '../../models/index.js';
@@ -39,14 +39,19 @@ interface FieldProps<V extends SdChipValue, M> {
   values: readonly V[];
   id: string;
   text: (v: V) => string;
-  duplicate?: string;
+  duplicate?: V;
   inputError?: string;
   focus: () => void;
   blur?: () => void;
   remove: (v: V) => void;
   clear: () => void;
   locked?: () => void;
-  children: (folded: boolean, errorId: string | undefined, last: () => void) => ReactNode;
+  children: (
+    folded: boolean,
+    errorId: string | undefined,
+    last: () => void,
+    autoId: string | undefined,
+  ) => ReactNode;
   message?: ReactNode;
 }
 export function ChipField<V extends SdChipValue, M>({
@@ -68,6 +73,8 @@ export function ChipField<V extends SdChipValue, M>({
 }: FieldProps<V, M>) {
   const { t } = useSdI18n();
   const [within, setWithin] = useState(false);
+  const moreButton = useRef<HTMLButtonElement>(null);
+  const autoId = options.autoId ? 'forms-' + kind + '-' + options.autoId : undefined;
   const { label, size = 'md', removable, maxVisible, clearable, hideInlineError } = options;
   const { required, disabled, readonly, isInline, isViewed } = field;
   const editable = !disabled && !readonly && !isViewed;
@@ -99,7 +106,10 @@ export function ChipField<V extends SdChipValue, M>({
       data-size={size}
       data-inline={isInline}
       data-invalid={!!error}
-      onFocus={() => setWithin(true)}
+      onFocus={(event) => {
+        // Keep the overflow trigger mounted until keyboard activation moves focus to the editor.
+        if (!moreButton.current?.contains(event.target)) setWithin(true);
+      }}
       onBlur={(e) => {
         if (e.currentTarget.contains(e.relatedTarget)) return;
         setWithin(false);
@@ -130,7 +140,7 @@ export function ChipField<V extends SdChipValue, M>({
                 id={id + '-chip-' + i}
                 className="sd-chip-field__item"
                 data-locked={!allowed}
-                data-duplicate={String(v) === duplicate}
+                data-duplicate={v === duplicate}
                 tabIndex={-1}
                 onKeyDown={(e) => {
                   if (!editable) return;
@@ -172,6 +182,8 @@ export function ChipField<V extends SdChipValue, M>({
             <button
               type="button"
               className="sd-chip-field__more"
+              ref={moreButton}
+              data-autoid={autoId ? autoId + '-more' : undefined}
               disabled={disabled}
               aria-label={t(`core.form.${kind}.more`, { count: more })}
               onMouseDown={(e) => e.preventDefault()}
@@ -180,13 +192,14 @@ export function ChipField<V extends SdChipValue, M>({
               +{more}
             </button>
           )}
-          {children(!!more, errorId, last)}
+          {children(!!more, errorId, last, autoId)}
         </div>
         {allowClear && (
           <button
             type="button"
             className="sd-input__clear"
             aria-label={clearLabel}
+            data-autoid={autoId ? autoId + '-clear' : undefined}
             title={clearLabel}
             disabled={!values.some((v) => mayRemove(v, removable))}
             onMouseDown={(e) => e.preventDefault()}

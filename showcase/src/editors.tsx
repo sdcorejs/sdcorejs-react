@@ -172,6 +172,45 @@ function DeliveryCheck({ autocomplete = false }: { autocomplete?: boolean }) {
   );
 }
 
+const importedCodes: SdChipValue[] = [0, 0, 'A', 'A', 'B'];
+function ImportedCodes() {
+  const [codes, setCodes] = useState(importedCodes);
+  const [changes, count] = useState(0);
+  return (
+    <section aria-label="Danh sách mã lớp">
+      <h2>Giữ mã lặp khi chỉnh sửa</h2>
+      <p>
+        Dữ liệu ban đầu có năm dòng và ba mã khác nhau. Mỗi mã chỉ hiện một lần. Xóa A sẽ bỏ cả hai dòng mang
+        mã A. Hai dòng có mã 0 được giữ lại.
+      </p>
+      <div className="input-example">
+        <SdChip
+          label="Mã lớp"
+          autoId="class-codes"
+          model={codes}
+          maxVisible={1}
+          clearable
+          removable={(code) => code !== 0}
+          onModelChange={setCodes}
+          onSdChange={() => count((n) => n + 1)}
+        />
+        <output aria-label="Dữ liệu mã lớp">
+          {JSON.stringify(codes)} · onSdChange × {changes}
+        </output>
+        <SdButton
+          title="Khôi phục mã lớp"
+          size="sm"
+          type="outline"
+          onClick={() => {
+            setCodes(importedCodes);
+            count(0);
+          }}
+        />
+      </div>
+    </section>
+  );
+}
+
 function ProductLookup({ select = false }: { select?: boolean }) {
   const [items] = useState(() =>
     Array.from({ length: 10000 }, (_, id) => ({
@@ -374,6 +413,7 @@ export const editors = [
       <SdChip {...p} label="Chủ đề" maxVisible={2} maxCount={5} removable={(v) => v !== 'Nội bộ'} clearable />
     ),
     'SdChipValue[]',
+    <ImportedCodes />,
   ),
   field<SdDateModelValue>(
     'date',

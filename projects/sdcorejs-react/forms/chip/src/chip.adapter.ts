@@ -9,25 +9,38 @@ export function splitPaste(text: string, separators: readonly string[]) {
   }
   return parts;
 }
-export function appendChips(values: readonly SdChipValue[], parts: string[], props: SdChipProps) {
-  const { chipTransform = (raw) => raw.trim(), chipValidator } = props;
+export function appendChips(
+  values: readonly SdChipValue[],
+  parts: string[],
+  props: SdChipProps,
+  visibleCount: number,
+) {
+  const { chipValidator } = props;
+  const chipTransform = props.chipTransform ?? ((raw: string) => raw.trim());
   const max = props.maxCount ?? props.max ?? 0;
   const next = [...values];
-  const seen = new Set(next.map(String));
+  // Compare by text, but keep the first original key for a single duplicate highlight.
+  const seen = new Map<string, SdChipValue>();
+  for (const value of next) {
+    const key = String(value);
+    if (!seen.has(key)) seen.set(key, value);
+  }
   let error: string | undefined;
   const kept: string[] = [];
   let skipped = 0;
   let full = false;
-  let duplicate: string | undefined;
+  let duplicate: SdChipValue | undefined;
   for (const text of parts) {
     const value = chipTransform(text);
     if (value == null || value === '') continue;
-    if (seen.has(String(value))) {
+    const key = String(value);
+    if (seen.has(key)) {
       skipped++;
-      duplicate = String(value);
+      if (parts.length === 1) duplicate = seen.get(key);
       continue;
     }
-    const atLimit = max > 0 && next.length >= max;
+    // Angular checks visible chips for a typed entry and the growing source array for a paste.
+    const atLimit = max > 0 && (parts.length === 1 ? visibleCount : next.length) >= max;
     const refusal = atLimit && parts.length === 1 ? null : chipValidator?.(value);
     if (refusal || atLimit) {
       if (refusal) error ??= refusal;
@@ -35,7 +48,7 @@ export function appendChips(values: readonly SdChipValue[], parts: string[], pro
       kept.push(parts.length > 1 ? text.trim() : text);
       continue;
     }
-    seen.add(String(value));
+    seen.set(key, value);
     next.push(value);
   }
   return { next, added: next.length - values.length, skipped, full, duplicate, error, kept: kept.join(', ') };
