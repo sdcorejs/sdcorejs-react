@@ -138,6 +138,22 @@ const pages: Page[] = [
     example: lazy(() => import('./services')),
   },
   {
+    path: 'customers',
+    name: 'Khách hàng',
+    group: 'Ứng dụng mẫu',
+    icon: FormOutlined,
+    description: 'Tra cứu khách hàng và cập nhật hồ sơ trong hộp thoại.',
+    example: lazy(() => import('./records').then((m) => ({ default: m.Customers }))),
+  },
+  {
+    path: 'products',
+    name: 'Sản phẩm',
+    group: 'Ứng dụng mẫu',
+    icon: AppstoreOutlined,
+    description: 'Quản lý danh mục, đơn giá và trạng thái kinh doanh trong bảng bên.',
+    example: lazy(() => import('./records').then((m) => ({ default: m.Products }))),
+  },
+  {
     path: 'angular',
     name: 'Từ Angular sang React',
     group: 'Đối chiếu',

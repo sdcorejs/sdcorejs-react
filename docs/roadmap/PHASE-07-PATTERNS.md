@@ -64,3 +64,7 @@ Fixtures only. Review licenses before choosing editor, PDF or scheduler integrat
 ## Remaining work and execution
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
+
+## Integration evidence
+
+[Customer and product examples](../architecture/business-examples.md) and [P07 records](checkpoints/P07-RECORDS.md) cover P07-001 and P07-002 in the local fixture. The pattern components and application modules have separate tasks. Route-level permission enforcement, data access and persistence are outside these two sample screens.

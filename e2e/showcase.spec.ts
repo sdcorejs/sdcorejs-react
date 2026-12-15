@@ -253,3 +253,59 @@ test('overlays retain focus on a veto and restore the invoker after close', asyn
     await expect(trigger).toBeFocused();
   }
 });
+
+for (const product of [false, true]) {
+  const entity = product ? 'sản phẩm' : 'khách hàng';
+  const path = product ? 'products' : 'customers';
+  test('local record workflow ' + path, async ({ page }) => {
+    test.setTimeout(75000);
+    await page.goto('/#' + path);
+    const demo = page.locator('.record-demo');
+    const add = demo.getByRole('button', { name: 'Thêm ' + entity });
+    const table = demo.locator('.sd-table');
+    const dialog = page.getByRole('dialog');
+    const name = dialog.getByRole('textbox', { name: 'Tên ' + entity });
+    await expect(table).toBeVisible();
+    await table.getByRole('checkbox').nth(1).check();
+    await expect(demo.getByText(/Đã chọn 1/)).toBeVisible();
+    await demo.getByRole('switch', { name: 'Chỉ xem' }).check();
+    await expect(add).toBeDisabled();
+    await expect(table.locator('.row-open')).toHaveCount(0);
+    await demo.getByRole('switch', { name: 'Chỉ xem' }).uncheck();
+    await demo.getByRole('switch', { name: 'Đang hoạt động' }).check();
+    await expect(table.locator('.row-open')).toHaveCount(2);
+    await demo.getByRole('switch', { name: 'Đang hoạt động' }).uncheck();
+    await demo.getByRole('textbox').fill('xxx');
+    await demo.getByRole('button', { name: 'Bỏ bộ lọc' }).click();
+    await demo.getByRole('button', { name: 'Giả lập lỗi' }).click();
+    await demo.getByRole('button', { name: 'Tải lại' }).click();
+    await expect(table).toBeVisible();
+    await inspect(page);
+    await add.click();
+    await dialog.getByRole('button', { name: 'Tạo ' + entity }).click();
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await name.fill('Mẫu 01');
+    await dialog.getByRole('textbox', { name: product ? 'Nhóm sản phẩm' : 'Thành phố' }).fill('Miền Trung');
+    if (product) await dialog.getByRole('textbox', { name: 'Đơn giá' }).fill('12345');
+    await inspect(page);
+    await dialog.getByRole('button', { name: 'Tạo ' + entity }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(demo.getByText('Đã tạo Mẫu 01')).toBeVisible();
+    await table.getByRole('button', { name: 'Mẫu 01' }).click();
+    await name.fill('Chưa lưu');
+    await name.press('Escape');
+    await dialog.getByRole('button', { name: 'Bỏ thay đổi' }).click();
+    await expect(dialog).toHaveCount(0);
+    await table.getByRole('button', { name: 'Mẫu 01' }).click();
+    await name.fill('Mẫu 02');
+    await dialog.getByRole('button', { name: 'Lưu thay đổi' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(demo.getByText('Đã cập nhật Mẫu 02')).toBeVisible();
+    await table.getByRole('button', { name: 'Mẫu 02' }).click();
+    await dialog.getByRole('button', { name: 'Xóa bản ghi' }).click();
+    await dialog.getByRole('button', { name: 'Xác nhận xóa' }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(table.getByRole('button', { name: 'Mẫu 02' })).toHaveCount(0);
+    await expect(demo.getByText('Đã xóa Mẫu 02')).toBeVisible();
+  });
+}
