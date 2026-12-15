@@ -17,24 +17,24 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdAuditDiff | `sd-audit-diff` | `components/audit-diff/src/audit-diff.component.ts` | — | unported | baseline | — | — |
 | SdAutocomplete | `sd-autocomplete` | `forms/autocomplete/src/autocomplete.component.ts` | `forms/autocomplete` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/autocomplete/src/autocomplete.component.spec.tsx` |
 | SdAutoidInspector | `sd-autoid-inspector` | `components/autoid-inspector/src/autoid-inspector.component.ts` | — | unported | baseline | — | — |
-| SdAvatar | `sd-avatar` | `components/avatar/src/avatar.component.ts` | — | unported | baseline | — | — |
-| SdAvatarGroup | `sd-avatar-group` | `components/avatar/src/avatar-group.component.ts` | — | unported | baseline | — | — |
-| SdBadge | `sd-badge` | `components/badge/src/badge.component.ts` | — | unported | baseline | — | — |
-| SdBadgePicker | `sd-badge-picker` | `components/badge/src/badge-picker.component.ts` | — | unported | baseline | — | — |
+| SdAvatar | `sd-avatar` | `components/avatar/src/avatar.component.ts` | `components/avatar` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/avatar/src/avatar.component.spec.tsx` |
+| SdAvatarGroup | `sd-avatar-group` | `components/avatar/src/avatar-group.component.ts` | `components/avatar` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/avatar/src/avatar.component.spec.tsx` |
+| SdBadge | `sd-badge` | `components/badge/src/badge.component.ts` | `components/badge` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/badge/src/badge.component.spec.tsx` |
+| SdBadgePicker | `sd-badge-picker` | `components/badge/src/badge-picker.component.ts` | `components/badge` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/badge/src/badge.component.spec.tsx` |
 | SdBarcode | `sd-barcode` | `components/barcode/src/barcode.component.ts` | — | unported | baseline | — | — |
 | SdBreadcrumb | `sd-breadcrumb` | `components/breadcrumb/src/breadcrumb.component.ts` | — | unported | baseline | — | — |
 | SdButton | `sd-button` | `components/button/src/button.component.ts` | `components/button` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React children and icon nodes. Common icon names only. Native top-layer menu. | `components/button/src/button-actions.spec.tsx` |
 | SdButtonItem | `sd-button-item` | `components/button/src/button-item.component.ts` | `components/button` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React children and icon nodes. Common icon names only. Native top-layer menu. | `components/button/src/button-actions.spec.tsx` |
 | SdButtonItemDivider | `sd-button-item-divider` | `components/button/src/button-item-divider.component.ts` | `components/button` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React children and icon nodes. Common icon names only. Native top-layer menu. | `components/button/src/button-actions.spec.tsx` |
 | SdCalendar | `sd-calendar` | `components/calendar/src/calendar.component.ts` | — | unported | baseline | — | — |
-| SdCard | `sd-card` | `components/card/src/card.component.ts` | — | unported | baseline | — | — |
-| SdCardGroup | `sd-card-group` | `components/card/src/card-group.component.ts` | — | unported | baseline | — | — |
+| SdCard | `sd-card` | `components/card/src/card.component.ts` | `components/card` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/card/src/card.component.spec.tsx` |
+| SdCardGroup | `sd-card-group` | `components/card/src/card-group.component.ts` | `components/card` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/card/src/card.component.spec.tsx` |
 | SdCheckbox | `sd-checkbox` | `forms/checkbox/src/checkbox.component.ts` | `forms/checkbox` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/checkbox/src/checkbox.component.spec.tsx` |
 | SdChip | `sd-chip` | `forms/chip/src/chip.component.ts` | — | unported | baseline | — | — |
 | SdChipCalendar | `sd-chip-calendar` | `forms/chip-calendar/src/chip-calendar.component.ts` | — | unported | baseline | — | — |
 | SdCKEditorStyles | `sd-ckeditor-styles` | `components/ckeditor-styles/src/ckeditor-styles.component.ts` | — | unported | baseline | — | — |
 | SdCodeEditor | `sd-code-editor` | `components/code-editor/src/code-editor.component.ts` | — | unported | baseline | — | — |
-| SdDataState | `sd-data-state` | `components/data-state/src/data-state.component.ts` | — | unported | baseline | — | — |
+| SdDataState | `sd-data-state` | `components/data-state/src/data-state.component.ts` | `components/data-state` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/data-state/src/data-state.component.spec.tsx` |
 | SdDate | `sd-date` | `forms/date/src/date.component.ts` | — | unported | baseline | — | — |
 | SdDateRange | `sd-date-range` | `forms/date-range/src/date-range.component.ts` | — | unported | baseline | — | — |
 | SdDatetime | `sd-datetime` | `forms/datetime/src/datetime.component.ts` | — | unported | baseline | — | — |
@@ -45,11 +45,11 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdFileExplorer | `sd-file-explorer` | `components/file-explorer/src/file-explorer.component.ts` | — | unported | baseline | — | — |
 | SdFormBuilder | `sd-form-builder` | `components/form-generic/src/components/form-builder/form-builder.component.ts` | — | unported | baseline | — | — |
 | SdFormRender | `sd-form-render` | `components/form-generic/src/components/form-render/form-render.component.ts` | — | unported | baseline | — | — |
-| SdHighlight | `sd-highlight` | `components/highlight/src/highlight.component.ts` | — | unported | baseline | — | — |
+| SdHighlight | `sd-highlight` | `components/highlight/src/highlight.component.ts` | `components/highlight` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/highlight/src/highlight.component.spec.tsx` |
 | SdIcon | `sd-icon` | `modules/icon/src/icon.component.ts` | — | unported | baseline | — | — |
 | SdImageEditor | `sd-image-editor` | `components/image-editor/src/image-editor.component.ts` | — | unported | baseline | — | — |
 | SdImportExcel | `sd-import-excel` | `components/import-excel/src/import-excel.component.ts` | — | unported | baseline | — | — |
-| SdInform | `sd-inform` | `components/inform/src/inform.component.ts` | — | unported | baseline | — | — |
+| SdInform | `sd-inform` | `components/inform/src/inform.component.ts` | `components/inform` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/inform/src/inform.component.spec.tsx` |
 | SdInlineText | `sd-inline-text` | `forms/inline-text/src/inline-text.component.ts` | — | unported | baseline | — | — |
 | SdInput | `sd-input` | `forms/input/src/input.component.ts` | `forms/input` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Controlled string model, React refs and render slots. No operator chip. | `forms/input/src/input-mask.spec.ts` |
 | SdInputColor | `sd-input-color` | `forms/input-color/src/input-color.component.ts` | `forms/input-color` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/input-color/src/input-color.component.spec.tsx` |

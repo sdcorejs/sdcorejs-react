@@ -2,6 +2,8 @@ import { useState, useRef } from 'react';
 import { CheckOutlined, DownloadOutlined, PlusOutlined } from '@ant-design/icons';
 import {
   SdButton,
+  SdButtonItem,
+  SdButtonItemDivider,
   SdInput,
   type SdButtonColor,
   type SdButtonType,
@@ -14,6 +16,9 @@ const colors = ['primary', 'secondary', 'info', 'success', 'warning', 'error', '
 const sizes = ['sm', 'md', 'lg'] as const;
 
 export function ButtonDemo() {
+  const [command, selectCommand] = useState(
+    'Dùng phím mũi tên để đổi mục, Enter để chọn hoặc Escape để đóng.',
+  );
   const [type, variant] = useState<SdButtonType>('fill');
   const [color, choose] = useState<SdButtonColor>('primary');
   const [size, resize] = useState<SdButtonSize>('md');
@@ -118,6 +123,17 @@ export function ButtonDemo() {
           <SdButton type="text" color="primary" title="Chi tiết" onClick={() => variant('text')} />
         </div>
         <p>Chọn một nút để áp dụng kiểu tương ứng vào bản xem trước.</p>
+      </section>
+      <section>
+        <h2>Menu thao tác</h2>
+        <div className="example">
+          <SdButton title="Tùy chọn" indicator={2} indicatorLabel="Hai thao tác">
+            <SdButtonItemDivider title="Bản nháp" />
+            <SdButtonItem onClick={() => selectCommand('Đã lưu bản nháp')}>Lưu bản nháp</SdButtonItem>
+            <SdButtonItem onClick={() => selectCommand('Đã tạo bản sao')}>Tạo bản sao</SdButtonItem>
+          </SdButton>
+          <span>{command}</span>
+        </div>
       </section>
       <Reference name="SdButton" path="components/button">
         <h2>Hành vi</h2>

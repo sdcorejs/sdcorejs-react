@@ -22,6 +22,7 @@ import {
 } from '@ant-design/icons';
 import { choices } from './fields';
 import { editors } from './editors';
+import { displayPages } from './displays';
 import { ButtonDemo, InputDemo } from './demos';
 import { Configuration, Locales, Migration, Parity, Start, Theme } from './guides';
 import '@sdcorejs/react/assets/css/sd-core.css';
@@ -77,6 +78,7 @@ const pages: Page[] = [
       'Kích hoạt một hành động bằng chuột hoặc bàn phím. Tùy chỉnh kiểu dáng, màu sắc và trạng thái tải.',
     example: ButtonDemo,
   },
+  ...displayPages,
   {
     path: 'table',
     name: 'SdTable',

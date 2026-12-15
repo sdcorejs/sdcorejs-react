@@ -1410,44 +1410,55 @@
       "name": "SdAvatarGroup",
       "angularPath": "components/avatar/src/avatar-group.component.ts",
       "task": "P04-006",
-      "reactPath": null,
+      "reactPath": "components/avatar",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "items",
         "max",
         "size",
         "ariaLabel"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "moreClick"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/avatar/src/avatar.component.spec.tsx"
+      ]
     },
     {
       "name": "SdAvatarGroupItem",
       "angularPath": "components/avatar/src/avatar-group.component.ts",
       "task": "P04-006",
-      "reactPath": null,
+      "reactPath": "components/avatar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/avatar/src/avatar.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdAvatar",
       "angularPath": "components/avatar/src/avatar.component.ts",
       "task": "P04-006",
-      "reactPath": null,
+      "reactPath": "components/avatar",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "src",
         "size",
         "name",
@@ -1456,22 +1467,26 @@
         "statusPulse",
         "tooltip"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/avatar/src/avatar.component.spec.tsx"
+      ]
     },
     {
       "name": "SdBadgePicker",
       "angularPath": "components/badge/src/badge-picker.component.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "type",
         "color",
         "icon",
@@ -1497,15 +1512,20 @@
         "viewed",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "typeChange",
         "colorChange",
         "iconChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ]
     },
     {
       "name": "ɵSdBadgePickerControlDirective",
@@ -1527,45 +1547,76 @@
       "name": "SD_BADGE_ICON_PRESET",
       "angularPath": "components/badge/src/badge-picker.constants.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_BADGE_TYPE_OPTIONS",
       "angularPath": "components/badge/src/badge-picker.constants.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdBadgePickerValue",
       "angularPath": "components/badge/src/badge-picker.constants.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdBadgeTypeOption",
       "angularPath": "components/badge/src/badge-picker.constants.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdBadge",
       "angularPath": "components/badge/src/badge.component.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "type",
         "color",
         "primary",
@@ -1583,28 +1634,49 @@
         "size",
         "pulse"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "click"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ]
     },
     {
       "name": "SdBadgeType",
       "angularPath": "components/badge/src/badge.component.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdBadgeData",
       "angularPath": "components/badge/src/badge.model.ts",
       "task": "P04-007",
-      "reactPath": null,
+      "reactPath": "components/badge",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/badge/src/badge.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdBarcode",
@@ -3000,21 +3072,28 @@
       "name": "SdCardCompareWith",
       "angularPath": "components/card/src/card-group.component.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardGroup",
       "angularPath": "components/card/src/card-group.component.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "model",
         "multiple",
         "disabled",
@@ -3022,13 +3101,18 @@
         "color",
         "compareWith"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ]
     },
     {
       "name": "ɵSdCardGroupMember",
@@ -3042,13 +3126,12 @@
       "name": "SdCard",
       "angularPath": "components/card/src/card.component.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "value",
         "behavior",
         "content",
@@ -3063,109 +3146,210 @@
         "autoId",
         "color"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "click",
         "sdRetry"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ]
     },
     {
       "name": "SD_CARD_CONFIGURATION",
       "angularPath": "components/card/src/card.configuration.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_CARD_LAYOUT",
       "angularPath": "components/card/src/card.configuration.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardConfiguration",
       "angularPath": "components/card/src/card.configuration.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardLayout",
       "angularPath": "components/card/src/card.configuration.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardBehavior",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardContent",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardEntityData",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardFileData",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardOptionData",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardShortcutData",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardSize",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCardStatData",
       "angularPath": "components/card/src/card.model.ts",
       "task": "P04-010",
-      "reactPath": null,
+      "reactPath": "components/card",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/card/src/card.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCKEditorStyles",
@@ -3218,13 +3402,12 @@
       "name": "SdDataState",
       "angularPath": "components/data-state/src/data-state.component.ts",
       "task": "P04-011",
-      "reactPath": null,
+      "reactPath": "components/data-state",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "state",
         "title",
         "message",
@@ -3237,37 +3420,66 @@
         "compact",
         "fullPage"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdRetry",
         "sdAction"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/data-state/src/data-state.component.spec.tsx"
+      ]
     },
     {
       "name": "SdDataStateKind",
       "angularPath": "components/data-state/src/data-state.component.ts",
       "task": "P04-011",
-      "reactPath": null,
+      "reactPath": "components/data-state",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/data-state/src/data-state.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdDataStatePresentationKind",
       "angularPath": "components/data-state/src/data-state.component.ts",
       "task": "P04-011",
-      "reactPath": null,
+      "reactPath": "components/data-state",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/data-state/src/data-state.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdDataStateTemplateContext",
       "angularPath": "components/data-state/src/data-state.component.ts",
       "task": "P04-011",
-      "reactPath": null,
+      "reactPath": "components/data-state",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/data-state/src/data-state.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdDataStateTemplateDirective",
@@ -4686,28 +4898,40 @@
       "name": "SdHighlight",
       "angularPath": "components/highlight/src/highlight.component.ts",
       "task": "P04-012",
-      "reactPath": null,
+      "reactPath": "components/highlight",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "text",
         "term"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/highlight/src/highlight.component.spec.tsx"
+      ]
     },
     {
       "name": "SdHighlightSegment",
       "angularPath": "components/highlight/src/highlight.component.ts",
       "task": "P04-012",
-      "reactPath": null,
+      "reactPath": "components/highlight",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/highlight/src/highlight.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdImageEditor",
@@ -5002,13 +5226,12 @@
       "name": "SdInform",
       "angularPath": "components/inform/src/inform.component.ts",
       "task": "P04-013",
-      "reactPath": null,
+      "reactPath": "components/inform",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "type",
         "color",
         "primary",
@@ -5029,21 +5252,34 @@
         "lineClamp",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdClosed",
         "sdAction"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/inform/src/inform.component.spec.tsx"
+      ]
     },
     {
       "name": "SdInformType",
       "angularPath": "components/inform/src/inform.component.ts",
       "task": "P04-013",
-      "reactPath": null,
+      "reactPath": "components/inform",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/inform/src/inform.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdJobProgress",

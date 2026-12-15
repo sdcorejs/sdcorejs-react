@@ -147,3 +147,48 @@ test('sort, filter and select across pages, then cascade a tree branch', async (
   await expect(page.getByRole('checkbox', { name: 'Huế' })).toHaveAttribute('aria-checked', 'true');
   await inspect(page);
 });
+
+test('presentation components and selectable cards have accessible previews', async ({ page }) => {
+  test.setTimeout(70000);
+  for (const path of [
+    'avatar',
+    'avatar-group',
+    'badge',
+    'badge-picker',
+    'card',
+    'card-group',
+    'data-state',
+    'highlight',
+    'inform',
+  ]) {
+    await test.step(path, async () => {
+      await page.goto('/#' + path);
+      await expect(page.locator('.display-demo')).toBeVisible();
+      if (path === 'card-group') {
+        await page.getByRole('radio', { name: 'Tận nhà' }).click();
+        await expect(page.locator('.feedback')).toContainText('home');
+      }
+      if (path === 'inform') {
+        await page.getByRole('button', { name: 'Hoàn tác' }).click();
+        await expect(page.locator('.feedback')).toContainText('Đã hoàn tác');
+      }
+      await inspect(page);
+    });
+  }
+});
+test('action menu restores focus and runs one keyboard command', async ({ page }) => {
+  await page.goto('/#button');
+  const button = page.getByRole('button', { name: /Tùy chọn/ });
+  await button.focus();
+  await button.press('Enter');
+  await expect(page.getByRole('menu')).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: 'Lưu bản nháp' })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page.getByText('Đã tạo bản sao', { exact: true })).toBeVisible();
+  await expect(button).toBeFocused();
+  await button.press('Space');
+  await inspect(page);
+  await page.keyboard.press('Escape');
+  await expect(button).toBeFocused();
+});

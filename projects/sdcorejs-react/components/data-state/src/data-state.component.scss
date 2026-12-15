@@ -1,0 +1,107 @@
+.sd-data-state {
+  box-sizing: border-box;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px 12px;
+  min-height: 240px;
+  padding: 32px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--sd-text);
+  &__symbol {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    background: var(--sd-surface-muted);
+    color: var(--sd-text-secondary);
+    font-size: 32px;
+    border-radius: var(--sd-icon-shape-radius, 8px);
+    &[data-icon-shape='circle'] {
+      border-radius: 50%;
+    }
+  }
+  &__icon {
+    display: inline-flex;
+    line-height: 1;
+  }
+  &[data-state='loading'] &__symbol {
+    color: var(--sd-primary);
+    background: var(--sd-primary-light);
+  }
+  &[data-state='error'] &__symbol,
+  &[data-state='forbidden'] &__symbol {
+    color: var(--sd-error);
+    background: var(--sd-error-light);
+  }
+  &[data-state='offline'] &__symbol {
+    color: var(--sd-warning-dark);
+    background: var(--sd-warning-light);
+  }
+  &[data-state] &__symbol[data-icon-shape='none'] {
+    background: transparent;
+  }
+  &__title {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  &__message {
+    max-width: 440px;
+    color: var(--sd-text-secondary);
+  }
+  &__title:empty,
+  &__message:empty {
+    display: none;
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    max-width: 100%;
+    justify-content: center;
+  }
+  &--compact {
+    justify-items: start;
+    align-items: start;
+    padding: 16px;
+    min-height: 120px;
+    grid-template-columns: minmax(0, 1fr);
+    text-align: start;
+    &.sd-data-state--with-icon {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+    .sd-data-state__symbol {
+      width: 32px;
+      height: 32px;
+      grid-row: 1 / span 2;
+      font-size: 22px;
+      margin: 0;
+    }
+    .sd-data-state__title {
+      font-size: 14px;
+    }
+    .sd-data-state__message {
+      font-size: 13px;
+    }
+    .sd-data-state__actions {
+      grid-column: -2;
+      justify-content: flex-start;
+    }
+  }
+  &--full-page {
+    min-height: 100dvh;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-state='loading'] &__icon {
+      animation: sd-data-state-spin 1s linear infinite;
+    }
+  }
+}
+@keyframes sd-data-state-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

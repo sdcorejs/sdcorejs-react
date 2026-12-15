@@ -49,3 +49,7 @@ Use scoped Ant Design overlays and render slots. Extract service interfaces to a
 ## Remaining work and execution
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
+
+## Integration status
+
+[P04 display and actions](checkpoints/P04-DISPLAY.md) verifies the P04-001 action menu, indicator, Escape, keyboard command and focus restoration. The six display packages have live examples and partial mappings. Reconcile all linked API differences before closing their independent package reviews.

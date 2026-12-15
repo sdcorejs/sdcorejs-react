@@ -123,6 +123,30 @@
     "./forms/input-color": {
       "types": "./dist/forms/input-color/index.d.ts",
       "import": "./dist/forms/input-color/index.js"
+    },
+    "./components/avatar": {
+      "types": "./dist/components/avatar/index.d.ts",
+      "import": "./dist/components/avatar/index.js"
+    },
+    "./components/badge": {
+      "types": "./dist/components/badge/index.d.ts",
+      "import": "./dist/components/badge/index.js"
+    },
+    "./components/card": {
+      "types": "./dist/components/card/index.d.ts",
+      "import": "./dist/components/card/index.js"
+    },
+    "./components/data-state": {
+      "types": "./dist/components/data-state/index.d.ts",
+      "import": "./dist/components/data-state/index.js"
+    },
+    "./components/highlight": {
+      "types": "./dist/components/highlight/index.d.ts",
+      "import": "./dist/components/highlight/index.js"
+    },
+    "./components/inform": {
+      "types": "./dist/components/inform/index.d.ts",
+      "import": "./dist/components/inform/index.js"
     }
   },
   "peerDependencies": {

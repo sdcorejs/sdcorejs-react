@@ -1,0 +1,94 @@
+import type { Color, Size, MaterialIconFontSet } from '@sdcorejs/utils/models';
+import type {
+  SdForm,
+  SdCustomValidator,
+  SdLabelPlacement,
+  SdViewedInput,
+} from '../../../forms/models/index.js';
+export type SdBadgeType = 'tag' | 'round' | 'icon' | 'solid' | 'dot' | 'pair';
+/** Compact data contract for table cells and card badges. */
+export interface SdBadgeData {
+  title?: string | number | null;
+  type?: SdBadgeType;
+  color?: Color;
+  icon?: string | null;
+  label?: string | null;
+  tooltip?: string | null;
+}
+export interface SdBadgeProps extends Omit<SdBadgeData, 'type' | 'color'>, Partial<Record<Color, boolean>> {
+  type?: SdBadgeType | null;
+  color?: Color | null;
+  size?: Size | null;
+  fontSet?: MaterialIconFontSet | 'lucide' | null;
+  description?: string | null;
+  pulse?: boolean;
+  onClick?: (event: Event) => void;
+}
+export interface SdBadgePickerValue {
+  type: SdBadgeType;
+  color: Color;
+  icon: string | null;
+}
+export interface SdBadgeTypeOption {
+  value: SdBadgeType;
+  labelKey: string;
+  descriptionKey: string;
+}
+const types: SdBadgeType[] = ['icon', 'round', 'tag', 'solid', 'dot', 'pair'];
+export const SD_BADGE_TYPE_OPTIONS: readonly SdBadgeTypeOption[] = types.map((value) => ({
+  value,
+  labelKey: `core.component.badge.type.${value}`,
+  descriptionKey: `core.component.badge.type.${value}.description`,
+}));
+export const SD_BADGE_ICON_PRESET: readonly string[] = [
+  'check_circle',
+  'cancel',
+  'schedule',
+  'error',
+  'warning',
+  'info',
+  'sync',
+  'flag',
+  'star',
+  'bolt',
+  'lock',
+  'visibility',
+  'edit_note',
+  'label',
+  'sell',
+  'local_shipping',
+  'payments',
+  'inventory_2',
+  'person',
+  'group',
+  'task_alt',
+  'hourglass_empty',
+  'pause_circle',
+];
+export interface SdBadgePickerProps extends Partial<SdBadgePickerValue> {
+  onTypeChange?: (value: SdBadgeType | undefined) => void;
+  onColorChange?: (value: Color | undefined) => void;
+  onIconChange?: (value: string | null) => void;
+  onSdChange?: (value: SdBadgePickerValue) => void;
+  types?: readonly SdBadgeType[] | null;
+  colors?: readonly Color[] | null;
+  icons?: readonly string[] | null;
+  previewTitle?: string | null;
+  previewDescription?: string | null;
+  form?: SdForm;
+  name?: string;
+  size?: Size | null;
+  floatLabel?: 'auto' | 'always' | null;
+  labelPlacement?: SdLabelPlacement;
+  appearance?: 'outline' | 'fill';
+  label?: string | null;
+  placeholder?: string | null;
+  helperText?: string | null;
+  required?: boolean;
+  disabled?: boolean;
+  viewed?: SdViewedInput;
+  autoId?: string | null;
+  inlineError?: string;
+  hideInlineError?: boolean;
+  validator?: SdCustomValidator<SdBadgePickerValue>;
+}
