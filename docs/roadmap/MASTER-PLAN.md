@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P05-ZONE.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-DATE.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -8,7 +8,7 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 | [02](PHASE-02-FOUNDATION.md) | Foundation | Verified | 9 | 0 |
 | [03](PHASE-03-FORMS.md) | Forms | In Progress | 3 | 25 |
 | [04](PHASE-04-COMPONENTS.md) | Components | In Progress | 1 | 26 |
-| [05](PHASE-05-SERVICES.md) | Services | In Progress | 2 | 26 |
+| [05](PHASE-05-SERVICES.md) | Services | In Progress | 3 | 25 |
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
 | [07](PHASE-07-PATTERNS.md) | Patterns | In Progress | 2 | 40 |
 | [08](PHASE-08-SYNC.md) | Sync | Verified | 4 | 0 |
@@ -22,6 +22,6 @@ Work in phase order. Within phases first settle shared types, then behavior, ada
 
 ## Current integration
 
-See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified component scope is currently SdLabel. The latest label decision does not change the status of its parent form controls. The 16 verified symbols include 15 utility and clock contracts.
+See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified component scope is currently SdLabel. The latest label decision does not change the status of its parent form controls. The 17 verified symbols include the label, date-time service and 15 utility and clock contracts.
 
-Resume P03. Check the remaining operator, inline, mask and template behavior against the canonical input and its tests. The next missing date family starts at P03-010. Review date-only and datetime semantics separately, then add P03-011 range support and extend the multi-field example in P03-004. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.
+Resume P03. Check the remaining operator, inline, mask and template behavior against the canonical input and its tests. Review the P03-010 calendar differences, then add P03-011 date range support, P03-012 datetime and extend the multi-field example in P03-004. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.

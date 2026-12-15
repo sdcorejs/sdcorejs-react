@@ -10248,13 +10248,12 @@
       "name": "SdDate",
       "angularPath": "forms/date/src/date.component.ts",
       "task": "P03-010",
-      "reactPath": null,
+      "reactPath": "forms/date",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "size",
@@ -10282,15 +10281,21 @@
         "transform",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "operatorChange",
         "modelChange",
         "sdChange",
         "sdFocus"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Native date input in SdModal. Filtered calendar days are rejected at confirmation. Operator timing and other browser engines remain under review."
+      ],
+      "verification": [
+        "forms/date/src/date-input.util.spec.ts",
+        "forms/date/src/date.component.spec.tsx"
+      ]
     },
     {
       "name": "SdDatetime",
@@ -15099,10 +15104,10 @@
       "angularPath": "services/date-time/src/date-time.service.ts",
       "task": "P05-013",
       "reactPath": "services/date-time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],

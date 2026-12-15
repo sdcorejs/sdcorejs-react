@@ -21,3 +21,7 @@ The two interactive components, their model aliases and date transformation poli
 ## Field label
 
 [SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) has six inputs and no output events or model. Angular TestBed and the compiled React component agreed across 900 combinations at 81176b46. The Angular icon was isolated with a stand-in. Real Ant Design tooltip text, keyboard navigation, focus targets and responsive accessibility were checked separately. See the [component matrix](../angular-parity.md) for the full SHA and links to both test suites.
+
+## Calendar conversion
+
+The [date-time service](../../projects/sdcorejs-react/services/date-time/sd-date-time.md) is verified against the pinned Angular service using the same utility build. The standalone constructor and React hook replace injection. Each host passed 987 direct comparisons and fixed-clock tests. The date editor has separate evidence and remains partial.

@@ -12,3 +12,4 @@ export * from './input-color/index.js';
 export * from './time/index.js';
 export * from './time-range/index.js';
 export * from './label/index.js';
+export * from './date/index.js';

@@ -56,3 +56,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P05 request and persistence](checkpoints/P05-SERVICES.md) verifies retry, timeout, interceptors, cancellation, overlay lifetime, invalidation, restoration and shared graph identity for P05-002 and P05-003. The service provider is covered by Strict Mode and SSR tests. Continue P05-001 with error boundary integration. The five subpackage mappings stay partial.
 
 [P05 date-time](checkpoints/P05-ZONE.md) supports the upcoming calendar controls. The time service uses the configured IANA zone and @sdcorejs/utils 1.3.2. The user-facing contract is distinct from the private Angular injection helpers. See the [conversion matrix](../../projects/sdcorejs-react/services/date-time/sd-date-time.md).
+
+[Hosted verification 49481308754](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49481308754) passed at `1d3eb61e559ab600c48fdf72e0593acaad68e052`. P05-013 is complete for the public service. The two ɵ exports support Angular injection and have explicit Angular-only decisions. The public constructor and hook cover standalone and provider use.

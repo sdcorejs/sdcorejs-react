@@ -64,3 +64,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 time editors](checkpoints/P03-TIME.md) adds keyboard controls, local drafts, one aggregate registry entry per range, bounded picker confirmation, static views and two interactive examples. Keep the parity state partial pending an independent Angular interaction comparison.
 
 [P03 label](checkpoints/P03-LABEL.md) completes P03-018 for all six label inputs. The comparison matrix, SSR, declaration probes and top-label tests are documented in [the module guide](../../projects/sdcorejs-react/forms/label/sd-label.md). This decision covers the standalone label only. Keep the containing editors under their own reviews.
+
+[P03 date field](checkpoints/P03-DATE.md) implements P03-010 controlled display and entry, draft and calendar validation, labels, calendar confirmation, time-zone conversion and transformed output. It remains partial pending the extended keyboard, filter and cross-control review. Continue with date ranges, date-time and input parity.

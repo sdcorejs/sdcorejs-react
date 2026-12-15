@@ -21,3 +21,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ## Field labels
 
 [SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) uses a localized, focusable information button and a bottom Ant Design tooltip. This keeps the helper available on focus and touch. Icon shape and vendor overlay geometry are outside the label contract. A label alone does not set required on a target input.
+
+## Calendar dates and zones
+
+[SdDate](../../projects/sdcorejs-react/forms/date/sd-date.md) uses an Ant Design text field with a native date input inside a guarded modal. A filtered date cannot be confirmed. Native calendar cells can remain selectable until validation. The date-time hook follows the nearest provider and invalid standalone zones throw RangeError. Use a configured IANA zone for consistent conversion across hosts.

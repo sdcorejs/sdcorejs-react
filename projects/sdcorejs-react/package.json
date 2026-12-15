@@ -199,6 +199,10 @@
     "./services/date-time": {
       "types": "./dist/services/date-time/index.d.ts",
       "import": "./dist/services/date-time/index.js"
+    },
+    "./forms/date": {
+      "types": "./dist/forms/date/index.d.ts",
+      "import": "./dist/forms/date/index.js"
     }
   },
   "peerDependencies": {

@@ -5,6 +5,8 @@ import {
   SdInputNumber,
   SdTextarea,
   SdTime,
+  SdDate,
+  type SdDateModelValue,
   SdTimeRange,
   type SdTimeModelValue,
   type SdTimeRangeModelValue,
@@ -19,6 +21,24 @@ const cities = [
 const cityProps = `label="Thành phố" items={${JSON.stringify(cities)}}
     valueField="id" displayField="name"`;
 export const editors = [
+  field<SdDateModelValue>(
+    'date',
+    'SdDate',
+    'Nhập ngày theo dạng dd/MM/yyyy hoặc mở lịch. Ví dụ này chỉ cho đặt lịch trong năm 2026 và loại trừ ngày 13 hằng tháng.',
+    '2026/08/15',
+    'label="Ngày hẹn" min="2026/01/01" max="2026/12/31" clearable dateFilter={day => day.getDate() !== 13}',
+    (p) => (
+      <SdDate
+        {...p}
+        label="Ngày hẹn"
+        min="2026/01/01"
+        max="2026/12/31"
+        clearable
+        dateFilter={(day) => day.getDate() !== 13}
+      />
+    ),
+    'SdDateModelValue',
+  ),
   field<SdTimeModelValue>(
     'time',
     'SdTime',

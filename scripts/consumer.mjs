@@ -54,6 +54,11 @@ try {
  export const Label = () => <><SdLabel {...labelProps} /><input id="work" required /></>
  // @ts-expect-error labels have no model binding
  export const invalidLabel = <SdLabel model="hello" />
+ import { SdDate, type SdDateModelValue } from '@sdcorejs/react/forms/date'
+ const day: SdDateModelValue = '2026/08/15'
+ export const DateOnly = () => <SdDate model={day} onModelChange={v=>v?.trim()} dateFilter={d=>d.getDay()!==0} transform="ISOString" />
+ // @ts-expect-error A date-only model cannot be boolean
+ export const badDate = <SdDate model={false} />
  import { SdTime, type SdTimeModelValue, SdDateTimePickerAdapter, type SdTimePickerAdapter, type SdTimeConstraints, type SdTimeValidationError, type SdTimeParts, sdParseTime, sdNormalizeTime, sdTimeToMinutes, sdValidateTime } from '@sdcorejs/react/forms/time'
  import { SdTimeRange, sdNormalizeTimeRange, sdValidateTimeRange, type SdTimeRangeConstraints, type SdTimeRangeModelValue, type SdTimeRangeValue, type SdTimeRangeValidationError } from '@sdcorejs/react/forms/time-range'
  import { sdIsEmpty } from '@sdcorejs/react/utilities/data-state'
@@ -156,6 +161,7 @@ try {
  assert.match(label,/aria-hidden="true"/)
  assert.equal(renderToString(h(root.SdLabel,{label:null,helperText:'Info'})),'')
  assert.equal(new root.SdDateTimeService('UTC').toFormat(0,'yyyy/MM/dd'),'1970/01/01')
+ assert.match(renderToString(h(root.SdDate,{model:'2026/08/15',label:'Delivery'})),/15[/]08[/]2026/)
  assert.equal(root.sdTimeToMinutes('00:15'),15)
  assert.equal(root.sdValidateTimeRange({from:'14:15',to:'12:15'}),'range')
  const clock=renderToString(h(root.SdTime,{model:'8:15',label:'Appointment'}))
