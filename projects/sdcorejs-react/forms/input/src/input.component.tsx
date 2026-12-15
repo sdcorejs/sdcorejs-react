@@ -1,3 +1,4 @@
+import { FieldLabel } from '../../label/src/label.component.js';
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { Input, Tooltip, type InputRef } from 'antd';
 import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
@@ -161,15 +162,12 @@ export function SdInput({ ref, ...props }: SdInputProps) {
         data-raised={chip || !!display || !!draft || props.floatLabel === 'always' || !!props.placeholder}
       >
         {label && (
-          <label id={id + '-label'} className="sd-input__label" htmlFor={id}>
-            {label}
-            {required && (
-              <span aria-hidden="true" className="sd-input__required">
-                {' '}
-                *
-              </span>
-            )}
-          </label>
+          <FieldLabel
+            id={id}
+            label={label}
+            required={required}
+            top={!isInline && props.labelPlacement === 'top'}
+          />
         )}
         <Input
           prefix={

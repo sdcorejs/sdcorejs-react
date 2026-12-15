@@ -49,6 +49,11 @@ try {
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
  import { SdInput } from '@sdcorejs/react/forms/input'
+ import { SdLabel, type SdLabelProps } from '@sdcorejs/react/forms/label'
+ const labelProps = { for:'work', required:'', label:'Work', labelId:'tag', description:'Email', helperText:'Company account' } satisfies SdLabelProps
+ export const Label = () => <><SdLabel {...labelProps} /><input id="work" required /></>
+ // @ts-expect-error labels have no model binding
+ export const invalidLabel = <SdLabel model="hello" />
  import { SdTime, type SdTimeModelValue, SdDateTimePickerAdapter, type SdTimePickerAdapter, type SdTimeConstraints, type SdTimeValidationError, type SdTimeParts, sdParseTime, sdNormalizeTime, sdTimeToMinutes, sdValidateTime } from '@sdcorejs/react/forms/time'
  import { SdTimeRange, sdNormalizeTimeRange, sdValidateTimeRange, type SdTimeRangeConstraints, type SdTimeRangeModelValue, type SdTimeRangeValue, type SdTimeRangeValidationError } from '@sdcorejs/react/forms/time-range'
  import { sdIsEmpty } from '@sdcorejs/react/utilities/data-state'
@@ -142,6 +147,11 @@ try {
  const html=renderToString(h(root.SdCoreProvider,{configuration:{language:'en'}},h(Consumer),h(SdInput,{model:'Alpha',label:'Customer'})))
  assert.match(html,/Cancel/)
  assert.match(html,/Alpha/)
+ const label=renderToString(h(root.SdLabel,{label:'Work',for:'work',labelId:'tag',required:''}))
+ assert.match(label,/for="work"/)
+ assert.match(label,/id="tag"/)
+ assert.match(label,/aria-hidden="true"/)
+ assert.equal(renderToString(h(root.SdLabel,{label:null,helperText:'Info'})),'')
  assert.equal(root.sdTimeToMinutes('00:15'),15)
  assert.equal(root.sdValidateTimeRange({from:'14:15',to:'12:15'}),'range')
  const clock=renderToString(h(root.SdTime,{model:'8:15',label:'Appointment'}))

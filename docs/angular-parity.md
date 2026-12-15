@@ -56,7 +56,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdInputNumber | `sd-input-number` | `forms/input-number/src/input-number.component.ts` | `forms/input-number` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/input-number/src/input-number.component.spec.tsx` |
 | SdJobProgress | `sd-job-progress` | `components/job-progress/src/job-progress.component.ts` | — | unported | baseline | — | — |
 | SdKanban | `sd-kanban` | `components/kanban/src/kanban.component.ts` | — | unported | baseline | — | — |
-| SdLabel | `sd-label` | `forms/label/src/label.component.ts` | — | unported | baseline | — | — |
+| SdLabel | `sd-label` | `forms/label/src/label.component.ts` | `forms/label` | verified | verified `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Focusable Ant Design info button for keyboard access. Icon shape follows the vendor. | [900 comparisons](../projects/sdcorejs-react/forms/label/sd-label.md), [unit tests](../projects/sdcorejs-react/forms/label/src/label.component.spec.tsx), [browser](../e2e/showcase.spec.ts) |
 | SdLayoutComponent | `sd-layout` | `modules/layout/components/layout-main/layout-main.component.ts` | — | unported | baseline | — | — |
 | SdLayoutContextSwitcher | `sd-layout-context-switcher` | `modules/layout/components/shared/context-switcher/context-switcher.component.ts` | — | unported | baseline | — | — |
 | SdLayoutMenuTreeComponent | `sd-layout-menu-tree` | `modules/layout/components/shared/menu-tree/menu-tree.component.ts` | — | unported | baseline | — | — |

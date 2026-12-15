@@ -23,6 +23,7 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/forms/input` | [SdInput](../projects/sdcorejs-react/forms/input/sd-input.md) |
 | `/forms/input-color` | [SdInputColor](../projects/sdcorejs-react/forms/input-color/sd-input-color.md) |
 | `/forms/input-number` | [SdInputNumber](../projects/sdcorejs-react/forms/input-number/sd-input-number.md) |
+| `/forms/label` | [SdLabel](../projects/sdcorejs-react/forms/label/sd-label.md) |
 | `/forms/models` | [Controlled form state](../projects/sdcorejs-react/forms/models/sd-form-control.md) |
 | `/forms/radio` | [SdRadio](../projects/sdcorejs-react/forms/radio/sd-radio.md) |
 | `/forms/segmented` | [SdSegmentedComponent](../projects/sdcorejs-react/forms/segmented/sd-segmented.md) |

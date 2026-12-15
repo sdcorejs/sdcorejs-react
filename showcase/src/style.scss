@@ -356,6 +356,16 @@ body {
     padding: 10px;
     border-radius: 8px;
   }
+  .contact-example {
+    width: 100%;
+    border: 1px solid var(--muted);
+    background: var(--bg);
+    color: inherit;
+    padding: 9px 12px;
+    border-radius: 6px;
+    margin-top: 6px;
+    font-size: 16px;
+  }
   .feedback {
     position: absolute;
     bottom: 12px;

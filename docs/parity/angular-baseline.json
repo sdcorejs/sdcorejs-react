@@ -11040,13 +11040,12 @@
       "name": "SdLabel",
       "angularPath": "forms/label/src/label.component.ts",
       "task": "P03-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "forms/label",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "label",
         "description",
         "required",
@@ -11054,10 +11053,15 @@
         "for",
         "labelId"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "A focusable information button with a bottom Ant Design tooltip preserves help text and allows Escape dismissal. Icon artwork is vendor-specific."
+      ],
+      "verification": [
+        "forms/label/src/label.component.spec.tsx"
+      ]
     },
     {
       "name": "SdFormControlSnapshot",

@@ -344,3 +344,27 @@ test('time-only keyboard edits, picker cancellation, focus and range errors', as
   await expect(stage.getByRole('alert')).toHaveCount(0);
   await inspect(page);
 });
+test('label targets, keyboard help and required indication', async ({ page }) => {
+  await page.goto('/#label');
+  const stage = page.locator('.stage');
+  const box = stage.getByRole('textbox', { name: 'Email liên hệ', exact: true });
+  await stage.getByText('*', { exact: true }).click();
+  await expect(box).toBeFocused();
+  await expect(box).toHaveAttribute('required', '');
+  await box.press('Shift+Tab');
+  const help = stage.getByRole('button', { name: 'Thông tin · Email liên hệ' });
+  await expect(help).toBeFocused();
+  await expect(page.getByRole('tooltip')).toHaveText('Dùng địa chỉ thư điện tử của công ty.');
+  await inspect(page);
+  await help.press('Escape');
+  await expect(page.getByRole('tooltip')).not.toBeVisible();
+  await expect(help).toBeFocused();
+  await page.getByRole('switch', { name: 'required' }).uncheck();
+  await expect(box).not.toHaveAttribute('required');
+  await expect(stage.getByText('*', { exact: true })).toHaveCount(0);
+  await page.getByRole('switch', { name: 'helperText' }).uncheck();
+  await expect(help).toHaveCount(0);
+  await stage.getByText('Email liên hệ', { exact: true }).click();
+  await expect(box).toBeFocused();
+  await inspect(page);
+});

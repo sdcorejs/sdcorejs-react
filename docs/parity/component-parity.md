@@ -17,3 +17,7 @@ At [81176b46](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce464
 | time-range-value | SdTimeRangeValue, SdTimeRangeConstraints, SdTimeRangeValidationError, sdNormalizeTimeRange, sdValidateTimeRange |
 
 The two interactive components, their model aliases and date transformation policies are reviewed separately. Their behavior remains partial. In particular the React strategy name guard requires an own property on the strategy map.
+
+## Field label
+
+[SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) has six inputs and no output events or model. Angular TestBed and the compiled React component agreed across 900 combinations at 81176b46. The Angular icon was isolated with a stand-in. Real Ant Design tooltip text, keyboard navigation, focus targets and responsive accessibility were checked separately. See the [component matrix](../angular-parity.md) for the full SHA and links to both test suites.

@@ -1,3 +1,4 @@
+import { FieldLabel } from '../../label/src/label.component.js';
 import { useEffect, useId, useImperativeHandle, useRef, type ComponentRef } from 'react';
 import { Input, Tooltip } from 'antd';
 import { ExclamationCircleOutlined } from '@ant-design/icons';
@@ -87,15 +88,12 @@ export function SdTextarea({ ref, ...props }: SdTextareaProps) {
         data-raised={!!text || !!props.placeholder || props.floatLabel === 'always'}
       >
         {label && (
-          <label className="sd-input__label" htmlFor={id}>
-            {label}
-            {required && (
-              <span className="sd-input__required" aria-hidden="true">
-                {' '}
-                *
-              </span>
-            )}
-          </label>
+          <FieldLabel
+            id={id}
+            label={label}
+            required={required}
+            top={!isInline && props.labelPlacement === 'top'}
+          />
         )}
         <Input.TextArea
           ref={editor}

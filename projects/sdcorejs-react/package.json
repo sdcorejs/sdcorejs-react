@@ -191,6 +191,10 @@
     "./forms/time-range": {
       "types": "./dist/forms/time-range/index.d.ts",
       "import": "./dist/forms/time-range/index.js"
+    },
+    "./forms/label": {
+      "types": "./dist/forms/label/index.d.ts",
+      "import": "./dist/forms/label/index.js"
     }
   },
   "peerDependencies": {

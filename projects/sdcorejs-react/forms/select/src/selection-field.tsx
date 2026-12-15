@@ -1,3 +1,4 @@
+import { FieldLabel } from '../../label/src/label.component.js';
 import type { ReactNode } from 'react';
 import { Tooltip } from 'antd';
 import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
@@ -17,6 +18,10 @@ export function editorProps<T, V>(
   return {
     id,
     'aria-label': props['aria-label'] || (!props.label ? props.placeholder || field.name : undefined),
+    'aria-labelledby':
+      !props['aria-label'] && props.label && !field.isInline && props.labelPlacement === 'top'
+        ? id + '-label'
+        : undefined,
     'aria-required': field.required,
     'aria-readonly': field.readonly || undefined,
     'aria-describedby': error ? id + '-error' : props.helperText ? id + '-hint' : undefined,
@@ -114,15 +119,12 @@ export function SelectionField<T, V>({
         data-raised={!!display || !!raised || !!props.placeholder || props.floatLabel === 'always'}
       >
         {label && (
-          <label htmlFor={id} className="sd-input__label">
-            {label}
-            {required && (
-              <span className="sd-input__required" aria-hidden="true">
-                {' '}
-                *
-              </span>
-            )}
-          </label>
+          <FieldLabel
+            id={id}
+            label={label}
+            required={required}
+            top={!isInline && props.labelPlacement === 'top'}
+          />
         )}
         <div className="sd-selection__row">
           {children}

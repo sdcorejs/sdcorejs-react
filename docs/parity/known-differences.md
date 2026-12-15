@@ -17,3 +17,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ## Time-only editors
 
 [SdTime](../../projects/sdcorejs-react/forms/time/sd-time.md) and [SdTimeRange](../../projects/sdcorejs-react/forms/time-range/sd-time-range.md) keep wall-clock strings and local incomplete text. A native time field inside SdModal replaces the CDK spinner. Static labels remain visible and picker presentation depends on the device locale. Cross-browser picker interaction and an independent comparison of the full Angular event sequence remain open.
+
+## Field labels
+
+[SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) uses a localized, focusable information button and a bottom Ant Design tooltip. This keeps the helper available on focus and touch. Icon shape and vendor overlay geometry are outside the label contract. A label alone does not set required on a target input.

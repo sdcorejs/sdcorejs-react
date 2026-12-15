@@ -1,0 +1,47 @@
+.sd-label {
+  color: var(--sd-text, inherit);
+  overflow-wrap: anywhere;
+  &__row {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    font-size: var(--sd-font-size-14, 14px);
+    line-height: 1.45;
+    font-weight: 500;
+  }
+  &__text {
+    display: inline;
+    margin: 0;
+  }
+  &__required {
+    color: var(--sd-error, #ba1a1a);
+  }
+  &__info {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    color: var(--sd-text-secondary, inherit);
+    padding: 4px;
+    font-size: 16px;
+    min-height: 24px;
+    min-width: 24px;
+    cursor: help;
+    border-radius: 4px;
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+      outline-offset: 1px;
+    }
+  }
+  &__description {
+    color: var(--sd-text-secondary, inherit);
+    font-size: var(--sd-font-size-12, 12px);
+    line-height: var(--sd-line-height-16, 16px);
+  }
+}
+.sd-input__field > .sd-label {
+  margin-block-end: 4px;
+}

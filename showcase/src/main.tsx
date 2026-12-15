@@ -21,6 +21,7 @@ import {
   CloseOutlined,
 } from '@ant-design/icons';
 import { choices } from './fields';
+import { LabelDemo } from './label';
 import { editors } from './editors';
 import { displayPages } from './displays';
 import { ButtonDemo, InputDemo } from './demos';
@@ -126,6 +127,14 @@ const pages: Page[] = [
     icon: FormOutlined,
     description: 'Nhập văn bản, kiểm tra dữ liệu và theo dõi sự kiện khi thay đổi giá trị.',
     example: InputDemo,
+  },
+  {
+    path: 'label',
+    name: 'SdLabel',
+    group: 'Biểu mẫu',
+    icon: FormOutlined,
+    description: 'Liên kết nhãn với ô nhập và cung cấp trợ giúp bằng bàn phím.',
+    example: LabelDemo,
   },
   ...choices,
   ...editors,

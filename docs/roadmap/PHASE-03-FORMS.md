@@ -62,3 +62,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 temporal values](checkpoints/P03-TEMPORAL.md) establishes the time-only model, range constraints, local calendar-day behavior and timestamp serialization. Tests run independently in Asia/Ho_Chi_Minh and America/Los_Angeles. UI controls have separate evidence.
 
 [P03 time editors](checkpoints/P03-TIME.md) adds keyboard controls, local drafts, one aggregate registry entry per range, bounded picker confirmation, static views and two interactive examples. Keep the parity state partial pending an independent Angular interaction comparison.
+
+[P03 label](checkpoints/P03-LABEL.md) completes P03-018 for all six label inputs. The comparison matrix, SSR, declaration probes and top-label tests are documented in [the module guide](../../projects/sdcorejs-react/forms/label/sd-label.md). This decision covers the standalone label only. Keep the containing editors under their own reviews.

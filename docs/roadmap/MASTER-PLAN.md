@@ -1,12 +1,12 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-LABEL.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
 | [01](PHASE-01-ENVIRONMENT.md) | Environment | Verified | 4 | 0 |
 | [02](PHASE-02-FOUNDATION.md) | Foundation | Verified | 9 | 0 |
-| [03](PHASE-03-FORMS.md) | Forms | In Progress | 2 | 26 |
+| [03](PHASE-03-FORMS.md) | Forms | In Progress | 3 | 25 |
 | [04](PHASE-04-COMPONENTS.md) | Components | In Progress | 1 | 26 |
 | [05](PHASE-05-SERVICES.md) | Services | In Progress | 2 | 26 |
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
