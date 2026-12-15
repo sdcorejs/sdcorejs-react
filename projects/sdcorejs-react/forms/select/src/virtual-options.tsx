@@ -8,6 +8,7 @@ import {
   type Ref,
 } from 'react';
 import { theme } from 'antd';
+import { nextRow, useTypeahead } from './virtual-navigation.js';
 
 export interface VirtualOptionsRef {
   keyDown(event: KeyboardEvent<HTMLDivElement>): void;
@@ -27,7 +28,10 @@ interface Options<T> {
   rows: Row<T>[];
   itemSize?: number;
   renderItem?: (item: T) => ReactNode;
-  choose: (item: T) => void;
+  mode?: 'autocomplete' | 'single' | 'multiple';
+  searchable?: boolean;
+  initialValue?: string;
+  choose: (item: T, value: string) => void;
   close: () => void;
 }
 
@@ -39,6 +43,9 @@ export function VirtualOptions<T>({
   ref,
   inputId,
   rows,
+  mode = 'autocomplete',
+  searchable = true,
+  initialValue,
   itemSize = 36,
   renderItem,
   choose,
@@ -48,8 +55,11 @@ export function VirtualOptions<T>({
   const height = Number.isFinite(itemSize) && itemSize > 0 ? itemSize : 36;
   const list = useRef<HTMLDivElement>(null);
   const [first, setFirst] = useState(0);
+  const autocomplete = mode === 'autocomplete';
+  const typeahead = useTypeahead();
   const [activeKey, setActiveKey] = useState<string>();
-  const active = activeKey === undefined ? -1 : rows.findIndex((row) => row.value === activeKey);
+  const current = activeKey ?? initialValue;
+  const active = current === undefined ? -1 : rows.findIndex((row) => row.value === current);
   const top = Math.min(first, Math.max(0, rows.length - visibleRows));
   const start = Math.max(0, top - buffer);
   const end = Math.min(rows.length, top + visibleRows + buffer + 1);
@@ -71,30 +81,51 @@ export function VirtualOptions<T>({
     };
   });
 
-  function activate(index: number) {
+  // Selection can pin the active option to a new position. Move the viewport with that
+  // option, without moving it back on a manual scroll that leaves the active key unchanged.
+  useLayoutEffect(() => {
     const root = list.current;
-    const row = rows[index];
-    if (!root || !row) return;
-    setActiveKey(row.value);
-    const offset = index * height;
-    const bottom = offset + height;
-    const viewport = visibleRows * height;
-    if (offset < root.scrollTop) root.scrollTop = offset;
-    else if (bottom > root.scrollTop + viewport) root.scrollTop = bottom - viewport;
+    if (!root || active < 0) return;
+    const offset = active * height;
+    const last = offset + height - visibleRows * height;
+    const next = Math.max(last, Math.min(offset, root.scrollTop));
+    if (next === root.scrollTop) return;
+    root.scrollTop = next;
     setFirst(Math.floor(root.scrollTop / height));
+  }, [active, height]);
+
+  function activate(index: number) {
+    const row = rows[index];
+    if (row) setActiveKey(row.value);
+  }
+
+  function commit(index: number) {
+    const row = rows[index];
+    if (!row || row.disabled) return;
+    setActiveKey(row.value);
+    choose(row.item, row.value);
   }
 
   useImperativeHandle(ref, () => ({
     keyDown(event) {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        (autocomplete && event.shiftKey)
+      )
+        return;
       const { key } = event;
+      const next = nextRow(key, active, rows.length, autocomplete);
       if (key === 'Escape') close();
-      else if (key === 'Enter') {
-        const row = rows[active];
-        if (row && !row.disabled) choose(row.item);
-      } else if (key === 'ArrowDown') activate((active + 1) % rows.length);
-      else if (key === 'ArrowUp') activate(active <= 0 ? rows.length - 1 : active - 1);
-      else return;
+      else if (key === 'Enter' || (key === ' ' && !searchable)) commit(active);
+      else if (next !== undefined) {
+        activate(next);
+        if (mode === 'multiple' && event.shiftKey && key.startsWith('Arrow') && next !== active) commit(next);
+      } else if (!searchable && key.length === 1) {
+        activate(typeahead(rows, active, key, false));
+      } else return;
       event.preventDefault();
       event.stopPropagation();
     },
@@ -103,6 +134,7 @@ export function VirtualOptions<T>({
   return (
     <div
       role="listbox"
+      aria-multiselectable={mode === 'multiple' || undefined}
       ref={list}
       className="sd-selection__list"
       style={{ height: Math.min(rows.length, visibleRows) * height }}
@@ -139,9 +171,7 @@ export function VirtualOptions<T>({
                 fontWeight: row.selected ? token.fontWeightStrong : undefined,
               }}
               onMouseMove={() => setActiveKey(row.value)}
-              onClick={() => {
-                if (!row.disabled) choose(row.item);
-              }}
+              onClick={() => commit(index)}
             >
               {renderItem ? renderItem(row.item) : row.label}
             </div>

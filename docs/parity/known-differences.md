@@ -65,3 +65,7 @@ The [form mapping](component-parity.md#form-template-and-picker-adapters) record
 ## Autocomplete input
 
 The [autocomplete contract](../../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md#composing-text-and-event-order) buffers IME text and cancels older searches. The Angular template delegates composition to its form input and Material. The React adapter guards candidate keystrokes before Ant handles them. Chromium exercises composition and a separate selection. Native keyboard behavior on other engines remains unverified.
+
+## Virtual options
+
+[SdSelect](../../projects/sdcorejs-react/forms/select/sd-select.md#virtual-navigation) combines search and the trigger in one combobox. A virtual multi-select uses a summary and an enabled-row bulk action. The closed single trigger steps through local source order. [SdAutocomplete](../../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md#virtual-results) wraps on vertical arrows. Both use an SD listbox in Ant's popup slot and a fixed row height. Custom content must fit within the chosen height. Filtering still processes the data array.

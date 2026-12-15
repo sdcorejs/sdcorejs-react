@@ -60,7 +60,7 @@ function failingWarehouseLookup(): typeof loadWarehouse {
   };
 }
 
-function ProductLookup() {
+function ProductLookup({ select = false }: { select?: boolean }) {
   const [items] = useState(() =>
     Array.from({ length: 10000 }, (_, id) => ({
       id,
@@ -70,27 +70,58 @@ function ProductLookup() {
   );
   const [model, setModel] = useState<string | number | null>(null);
   const [edits, record] = useState(0);
+  const [product, setProduct] = useState<SdSelectValue>(null);
+  const [basket, setBasket] = useState<SdSelectValue>([]);
+  const [changes, count] = useState(0);
+  const common = {
+    items,
+    valueField: 'id',
+    displayField: 'name',
+    disabledField: 'locked',
+    itemSize: 40,
+    virtualScroll: true,
+  } as const;
+  const single = { ...common, label: 'Mã sản phẩm', onSdChange: () => record((n) => n + 1) };
   return (
     <section aria-label="Tra cứu sản phẩm">
       <h2>Tìm trong 10.000 sản phẩm</h2>
       <p>Dùng phím mũi tên để di chuyển. Sản phẩm 0001 đã khóa. Nhấn Enter để chọn một dòng khác.</p>
       <div className="input-example">
-        <SdAutocomplete
-          label="Mã sản phẩm"
-          model={model}
-          items={items}
-          virtualScroll
-          itemSize={40}
-          valueField="id"
-          displayField="name"
-          disabledField="locked"
-          onModelChange={setModel}
-          onSdChange={() => record((n) => n + 1)}
-        />
-        <output>
-          model = {JSON.stringify(model)} · onSdChange × {edits}
+        {select ? (
+          <SdSelect {...single} model={product} onModelChange={setProduct} />
+        ) : (
+          <SdAutocomplete {...single} model={model} onModelChange={setModel} />
+        )}
+        <output aria-label="Lựa chọn sản phẩm">
+          model = {JSON.stringify(select ? product : model)} · onSdChange × {edits}
         </output>
       </div>
+      {select && (
+        <>
+          <h3>Chọn nhiều sản phẩm</h3>
+          <p>
+            Dùng Home và End để đến hai đầu danh sách. Ctrl+A chọn tất cả sản phẩm khả dụng. Đóng danh sách để
+            ghi nhận thay đổi.
+          </p>
+          <div className="input-example">
+            <SdSelect
+              {...common}
+              label="Sản phẩm trong đơn"
+              model={basket}
+              multiple
+              showSelectAll
+              onModelChange={setBasket}
+              onSdChange={() => count((n) => n + 1)}
+              renderSelected={(chosen, display) =>
+                chosen.length > 3 ? chosen.length + ' sản phẩm' : display
+              }
+            />
+            <output aria-label="Số sản phẩm">
+              Đã chọn {Array.isArray(basket) ? basket.length : 0} · onSdChange × {changes}
+            </output>
+          </div>
+        </>
+      )}
     </section>
   );
 }
@@ -315,7 +346,10 @@ export const editors = [
     cityProps,
     (p) => <SdSelect {...p} label="Thành phố" items={cities} valueField="id" displayField="name" />,
     'SdSelectValue',
-    <WarehouseLookup />,
+    <>
+      <WarehouseLookup />
+      <ProductLookup select />
+    </>,
   ),
   field<string | number | null>(
     'autocomplete',

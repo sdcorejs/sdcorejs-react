@@ -2,7 +2,7 @@
 
 ## Source contract
 
-Compared with Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` in `versions/v19/projects/sdcorejs-angular/forms/select`. See `src/select.component.ts`, template, label-sync, read-state and virtual-scroll specs, and `forms/models`. Status is partial.
+Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` in `versions/v19/projects/sdcorejs-angular/forms/select`. See `src/select.component.ts`, template, label-sync, read-state and virtual-scroll specs, and `forms/models`. Status is partial.
 
 | Angular input or behavior | React mapping | Check |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Compared with Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` in `versions/v1
 | Change timing | `onModelChange` on edit, then `onSdChange` and `onSdSelection` once on changed close | Clear immediately emits null or [] and empty selection |
 | `clearable` true, required, disabled, viewed, form | Registered control, hint replaced by linked error, static or borderless inline | No editing disabled, no required clear |
 | Lazy `SdSearch`, `cacheChecksum` | Independent VALUE and SEARCH reads with 500 ms search debounce, success cache and retry | Discard stale responses, preserve model on errors |
-| `virtualScroll` false, `itemSize` 36 | Ant virtual list with uncapped results | Keyboard, focus and virtualization delegated to Ant |
+| `virtualScroll` false, `itemSize` 36 | Six visible rows plus a buffer, uncapped results | Test boundaries, disabled choices and offscreen labels |
 
 ```tsx
 import { SdSelect, type SdSelectValue } from '@sdcorejs/react/forms/select';
@@ -72,4 +72,20 @@ When the panel is open, Tab moves to the first available button or link. Shift +
 
 ## Differences
 
-Angular signals become updated arrays. Ant owns the popup, typeahead and tags. A render callback receives footer context in place of projected Angular directives. Exact virtual list keyboard behavior and inline interaction remain under review. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.
+Angular signals become updated arrays. Ant owns the popup placement and the trigger. A render callback receives footer context in place of projected Angular directives. The keyboard paths and remaining differences are described below. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.
+
+## Virtual navigation
+
+Compared at `4aa403a16790db3d544f3b005d49a7f01788a25b` using `select.component.ts`, `select.virtual-scroll.spec.ts` and `select.virtual-label-sync.spec.ts`. The virtual popup uses a six-row fixed-height listbox. Use `itemSize` in pixels (default 36) and fit each custom option into one row.
+
+| Action | Reference and React behavior |
+| --- | --- |
+| Single local field, popup closed | Arrow, Home, End and page keys step past disabled choices. Left and Right follow the writing direction. Typing a prefix within 200 ms matches a folded label. Only the model callback runs. |
+| Popup open | Home and End jump to the boundaries. Page Up and Page Down move ten rows. Up and Down move one row without wrapping. Disabled rows are announced and cannot be committed. |
+| Single selection | Enter or a click selects and closes. Escape closes without committing a highlighted row. Closing marks the field touched. |
+| Multiple selection | Toggle with Enter or Shift and an arrow. Ctrl+A with an empty query selects or clears all available enabled rows. Keep unknown and disabled selections. Emit the change and selection callbacks once for a net change on close. |
+| Offscreen labels | Accepted SEARCH records can supply labels for missing or failed VALUE lookups. Scrolling and closing preserve the ordered labels, read status and model. |
+
+The React combobox combines the trigger and search input. While the popup is open, typing in a searchable control filters the results and activates the first matching enabled choice. Ctrl+A in a nonempty query belongs to text editing. A short list without search offers prefix navigation and Space to choose. When closed, single local navigation follows the source order, independent of popup pinning. Virtual multiple selection uses a single summary. Provide `renderSelected` to shorten it for large selections.
+
+The [virtual tests](src/select.virtual.spec.tsx) include 10,000 local rows, 3,000 preselected values, a retained unknown key, four combinations of remote failure and selection mode, and RTL movement. The [showcase](../../../../showcase/src/editors.tsx) at `/#select` has two 10,000-product fields. Exercise the [browser checks](../../../../e2e/showcase.spec.ts) with `npm run test:e2e -- -g virtual`.

@@ -1,4 +1,9 @@
 .sd-selection {
+  // The idle floating label covers the narrow text input of an empty multiple select.
+  .sd-input__field[data-floating='true'][data-raised='false']:not(:focus-within) .sd-input__label {
+    pointer-events: none;
+  }
+
   &__row {
     display: flex;
     gap: 4px;

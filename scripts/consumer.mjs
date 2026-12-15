@@ -119,6 +119,9 @@ try {
  export const More = <SdSelect items={[{code:0}]} valueField="code" renderFooter={ctx=><SdSelectFooterAction when={visible} context={ctx}>{state=>state.selectedItems[0]?.code}</SdSelectFooterAction>}/>
  // @ts-expect-error footer predicates return boolean or Promise<boolean>
  export const badAction = <SdSelectFooterAction context={{searchText:'x',filteredItems:[],selectedItems:[]}} when={async()=>1}>Invalid</SdSelectFooterAction>
+ export const Virtual = <SdSelect items={[{code:0,text:'Local'}]} virtualScroll itemSize={40} model={[0]} multiple valueField="code" displayField="text" renderItem={row=>row.text.toUpperCase()} />
+ // @ts-expect-error virtual row size is a number of pixels
+ export const badSize = <SdSelect itemSize="40px" />
  export const Region = <SdSelect items={[{code:0,text:'Local'}]} valueField="code" displayField="text" model={0} operators={['EQUAL','NULL']} operator="EQUAL" onOperatorChange={next=>next?.toLowerCase()}/>
  // @ts-expect-error operator names must come from the shared vocabulary
  export const badOperator = <SdSelect operator="NOT_A_CONDITION" />
@@ -238,6 +241,9 @@ try {
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
  assert.equal(root.SdInput,SdInput)
+ const inventory={items:[{id:0,text:'North'},{id:1,text:'South'}],valueField:'id',displayField:'text',virtualScroll:true}
+ assert.match(renderToString(h(root.SdSelect,{...inventory,multiple:true,model:[1,0]})),/South, North/)
+ assert.match(renderToString(h(root.SdAutocomplete,{...inventory,model:0})),/North/)
  const footer={searchText:'query',filteredItems:[],selectedItems:[]}
  assert.match(renderToString(h(root.SdSelectFooterAction,{context:footer,when:'empty'},'Add result')),/Add result/)
  assert.equal(renderToString(h(root.SdSelectFooterAction,{context:footer,when:'has-result'},'Use result')),'')

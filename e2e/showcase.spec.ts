@@ -203,6 +203,71 @@ test('virtual autocomplete navigates 10,000 products and retains focus at the wi
   await inspect(page);
 });
 
+test('virtual select steps a closed value and jumps ten rows in the open list', async ({ page }) => {
+  await page.goto('/#select');
+  const area = page.getByRole('region', { name: 'Tra cứu sản phẩm' });
+  const input = area.getByRole('combobox', { name: 'Mã sản phẩm' });
+  const status = area.getByRole('status', { name: 'Lựa chọn sản phẩm' });
+  await input.focus();
+  await input.press('End');
+  await expect(status).toHaveText('model = 9999 · onSdChange × 0');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await input.press('Home');
+  await expect(status).toHaveText('model = 0 · onSdChange × 0');
+  await input.click();
+  const list = page.getByRole('listbox', { name: 'Mã sản phẩm' });
+  await expect(list).toHaveCSS('height', '240px');
+  await input.press('PageDown');
+  const row = list.getByRole('option', { name: 'Sản phẩm 0010' });
+  await expect(row).toBeInViewport({ ratio: 0.98 });
+  await expect(input).toHaveAttribute('aria-activedescendant', (await row.getAttribute('id'))!);
+  await input.press('End');
+  await expect(list.getByRole('option', { name: 'Sản phẩm 9999' })).toBeInViewport({ ratio: 0.98 });
+  await expect(list.getByRole('option', { name: 'Sản phẩm 0000' })).toHaveCount(0);
+  await inspect(page);
+  await input.press('Enter');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await expect(input).toBeFocused();
+  await expect(status).toHaveText('model = 9999 · onSdChange × 1');
+  await expect(area.getByTitle('Sản phẩm 9999', { exact: true })).toBeVisible();
+  await input.click();
+  await input.fill('0123');
+  const match = list.getByRole('option', { name: 'Sản phẩm 0123' });
+  await expect(match).toBeInViewport();
+  await expect(input).toHaveAttribute('aria-activedescendant', (await match.getAttribute('id'))!);
+  await input.press('Enter');
+  await expect(status).toHaveText('model = 123 · onSdChange × 2');
+});
+
+test('virtual multi-select keeps a bounded list and commits only the final group on Escape', async ({
+  page,
+}) => {
+  await page.goto('/#select');
+  const area = page.getByRole('region', { name: 'Tra cứu sản phẩm' });
+  const input = area.getByRole('combobox', { name: 'Sản phẩm trong đơn' });
+  const status = area.getByRole('status', { name: 'Số sản phẩm' });
+  await input.click();
+  const list = page.getByRole('listbox', { name: 'Sản phẩm trong đơn' });
+  await expect(list).toHaveAttribute('aria-multiselectable', 'true');
+  await input.press('Control+a');
+  await expect(status).toHaveText('Đã chọn 9999 · onSdChange × 0');
+  expect(await list.getByRole('option').count()).toBeLessThan(80);
+  await input.press('Control+a');
+  await expect(status).toHaveText('Đã chọn 0 · onSdChange × 0');
+  await input.press('Home');
+  await input.press('Enter');
+  await input.press('End');
+  await list.getByRole('option', { name: 'Sản phẩm 9999' }).click();
+  await expect(status).toHaveText('Đã chọn 2 · onSdChange × 0');
+  await expect(input).toBeFocused();
+  await inspect(page);
+  await input.press('Escape');
+  await expect(input).toHaveAttribute('aria-expanded', 'false');
+  await expect(status).toHaveText('Đã chọn 2 · onSdChange × 1');
+  await expect(area.getByTitle('Sản phẩm 0000, Sản phẩm 9999', { exact: true })).toBeVisible();
+  await inspect(page);
+});
+
 test('remote selection keeps a resolved label after close without reporting a model edit', async ({
   page,
 }) => {

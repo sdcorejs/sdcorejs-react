@@ -12249,14 +12249,15 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The popup includes keyboard retry and a conditional footer. Virtual list key handling and inline interaction remain under review."
+        "Virtual lists use a fixed-height SD listbox in the Ant popup. The combined search and trigger, inline face and footer projection differ from Material."
       ],
       "verification": [
         "forms/select/src/select.component.spec.tsx",
         "forms/select/src/select.operator.spec.tsx",
         "forms/select/src/search.spec.tsx",
         "forms/select/src/select-footer-action.spec.tsx",
-        "forms/select/src/selection-retry.spec.tsx"
+        "forms/select/src/selection-retry.spec.tsx",
+        "forms/select/src/select.virtual.spec.tsx"
       ]
     },
     {

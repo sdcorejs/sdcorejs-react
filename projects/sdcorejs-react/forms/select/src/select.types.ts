@@ -50,7 +50,9 @@ export interface SelectionProps<T, V, K extends string>
   items?: readonly T[] | null | SdSearch<T>;
   cacheChecksum?: unknown;
   limit?: number;
+  /** Render a fixed-height window over all matches instead of applying the local limit. */
   virtualScroll?: boolean;
+  /** Virtual row height in pixels. Defaults to 36. The viewport contains up to six rows. */
   itemSize?: number;
   hyperlink?: string | null;
   clearable?: boolean;

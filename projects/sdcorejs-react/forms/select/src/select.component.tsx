@@ -1,4 +1,4 @@
-import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import { useEffect, useId, useImperativeHandle, useRef, useState, type KeyboardEvent } from 'react';
 import { Select, Checkbox, Tooltip, type RefSelectProps } from 'antd';
 import { StringUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
@@ -7,6 +7,8 @@ import { useFormControlState } from '../../models/src/form-control.js';
 import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
 import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
 import type { SdSelectProps, SdSelectValue } from './select.types.js';
+import { closedRow, useTypeahead } from './virtual-navigation.js';
+import { VirtualOptions, type VirtualOptionsRef } from './virtual-options.js';
 import { useSelectionActions } from './selection-actions.js';
 import { useSelectionSource } from './search.js';
 import { SelectionField, SelectionPopup, editorProps } from './selection-field.js';
@@ -35,6 +37,8 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   );
   const editable = !field.disabled && !field.readonly && !field.isViewed;
   const selector = useRef<RefSelectProps>(null);
+  const list = useRef<VirtualOptionsRef>(null);
+  const typeahead = useTypeahead();
   const [open, setOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const session = useRef<{ initial: string; change?: SdSelectValue } | undefined>(undefined);
@@ -50,6 +54,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const searchable = editable && (!!source.loader || rows.size > 10);
   const scope: (string | number)[] = [];
   const matches: Key[] = [];
+  let firstMatch: Key | undefined;
   for (const [key, item] of rows) {
     if (
       source.loader ||
@@ -58,10 +63,14 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       StringUtilities.aliasIncludes(itemDisplay(item), searchText)
     ) {
       if (!selected.has(key)) matches.push(key);
-      if (!itemDisabled(item) && typeof key !== 'boolean') scope.push(key);
+      if (!itemDisabled(item)) {
+        if (!multiple || typeof key !== 'boolean') firstMatch ??= key;
+        if (typeof key !== 'boolean') scope.push(key);
+      }
     }
   }
   const pinned = keys.filter((key) => index.has(key));
+  const initial = searchText ? firstMatch : pinned[0];
   const visible = props.virtualScroll
     ? matches
     : matches.slice(0, Math.max(0, limit - (multiple ? 0 : pinned.length)));
@@ -73,6 +82,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     return {
       value: encode(key),
       label: itemDisplay(item),
+      selected: selected.has(key),
       disabled: itemDisabled(item) || (multiple && typeof key === 'boolean'),
       item,
     };
@@ -84,9 +94,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     multiple && keys.length > 0 && !open ? (
       <div>
         {t('core.form.select.selected-count', { count: keys.length })}
-        {keys.map((key, i) => (
-          <div key={i}>{source.displayFor(key)}</div>
-        ))}
+        {!props.virtualScroll && keys.map((key, i) => <div key={i}>{source.displayFor(key)}</div>)}
       </div>
     ) : null;
 
@@ -109,10 +117,11 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       });
     }
   }
-  function change(next: SdSelectValue) {
+  function change(next: SdSelectValue, closedStep = false) {
     if (!editable || JSON.stringify(next) === JSON.stringify(model)) return;
     field.markAsDirty();
     props.onModelChange?.(next);
+    if (closedStep) return;
     if (open && session.current) session.current.change = next;
     else notify(next);
   }
@@ -142,7 +151,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     clearValue(false);
   }
   function toggleSelectAll() {
-    if (!editable || !multiple || source.loader || !scope.length) return;
+    if (!editable || !multiple || (source.loader && !props.virtualScroll) || !scope.length) return;
     const current = keys.filter((key) => typeof key !== 'boolean');
     const remove = new Set(scope);
     change(
@@ -151,6 +160,78 @@ export function SdSelect<T extends object | string | number = Record<string, unk
         : [...current, ...scope.filter((key) => !selected.has(key))],
     );
   }
+  function chooseVirtual(_item: T, value: string) {
+    const key = encoded.get(value);
+    if (key === undefined) return;
+    if (!multiple) {
+      change(key);
+      onOpenChange(false);
+      return;
+    }
+    if (typeof key === 'boolean') return;
+    // Order by the pinned list before the edit. Unresolved values stay at the end.
+    const next = new Set(keys.filter((k) => typeof k !== 'boolean'));
+    if (!next.delete(key)) next.add(key);
+    const ordered: (string | number)[] = [];
+    for (const entry of order) {
+      if (typeof entry !== 'boolean' && next.delete(entry)) ordered.push(entry);
+    }
+    change([...ordered, ...next]);
+  }
+
+  function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
+    actions.onKeyDownCapture(event);
+    if (
+      !props.virtualScroll ||
+      !editable ||
+      event.defaultPrevented ||
+      !(event.target instanceof HTMLInputElement) ||
+      event.target.id !== id
+    )
+      return;
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) {
+      event.stopPropagation();
+      return;
+    }
+    const { key, ctrlKey, metaKey, altKey } = event;
+    // Ant cannot see disabled options in this custom list. Do not let Backspace
+    // silently remove the last entry of a collapsed group.
+    if (multiple && !searchText && key === 'Backspace') {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (open) {
+      if (multiple && !searchText && !altKey && (ctrlKey || metaKey) && key.toLowerCase() === 'a') {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleSelectAll();
+      } else list.current?.keyDown(event);
+      return;
+    }
+    if (multiple || ctrlKey || metaKey || altKey || source.loader || !rows.size) return;
+    const printable = key.length === 1 && key !== ' ';
+    if (
+      !printable &&
+      !['Home', 'End', 'PageUp', 'PageDown', 'ArrowLeft', 'ArrowRight', 'ArrowDown', 'ArrowUp'].includes(key)
+    )
+      return;
+    // The closed trigger steps through source order, independent of popup pinning.
+    const choices = [...rows].map(([value, item]) => ({
+      value,
+      label: itemDisplay(item),
+      disabled: itemDisabled(item),
+    }));
+    const current = choices.findIndex((row) => row.value === model);
+    const next = printable
+      ? typeahead(choices, current, key, true)
+      : closedRow(choices, current, key, getComputedStyle(event.target).direction === 'rtl');
+    const row = next === undefined ? undefined : choices[next];
+    if (row) change(row.value, true);
+    event.preventDefault();
+    event.stopPropagation();
+  }
+
   function openPanel() {
     if (!editable) return;
     selector.current?.focus();
@@ -202,7 +283,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       source={source}
       clear={clear}
       raised={chip || open || !!searchText}
-      onKeyDownCapture={actions.onKeyDownCapture}
+      onKeyDownCapture={handleKeys}
       closedError={actions.closedError}
       prefix={
         chip && (
@@ -252,11 +333,10 @@ export function SdSelect<T extends object | string | number = Record<string, unk
                 }
               : false
           }
-          options={options}
+          options={props.virtualScroll ? [] : options}
           styles={{
             popup: {
               root: { minWidth: props.minWidthPanel ?? undefined },
-              listItem: { height: props.virtualScroll ? itemSize : undefined },
             },
           }}
           optionRender={(option) =>
@@ -267,8 +347,8 @@ export function SdSelect<T extends object | string | number = Record<string, unk
             const key = encoded.get(String(value));
             return key === undefined ? '' : source.displayFor(key);
           }}
-          maxTagCount={multiple && props.renderSelected ? 0 : 'responsive'}
-          maxTagPlaceholder={selection}
+          maxTagCount={multiple && (props.renderSelected || props.virtualScroll) ? 0 : 'responsive'}
+          maxTagPlaceholder={selection ?? (props.virtualScroll ? display : undefined)}
           onChange={(value) => {
             if (Array.isArray(value)) {
               const next = value
@@ -292,7 +372,23 @@ export function SdSelect<T extends object | string | number = Record<string, unk
                   </Checkbox>
                 </div>
               )}
-              {menu}
+              {props.virtualScroll && open && options.length > 0 ? (
+                <VirtualOptions
+                  key={searchText}
+                  ref={list}
+                  inputId={id}
+                  rows={options}
+                  mode={multiple ? 'multiple' : 'single'}
+                  searchable={searchable}
+                  initialValue={initial === undefined ? undefined : encode(initial)}
+                  itemSize={itemSize}
+                  renderItem={props.renderItem}
+                  choose={chooseVirtual}
+                  close={() => onOpenChange(false)}
+                />
+              ) : (
+                menu
+              )}
               {actions.popup}
             </SelectionPopup>
           )}
