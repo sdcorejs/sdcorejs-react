@@ -1,0 +1,10 @@
+.sd-overlay-content {
+  padding: 4px;
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .sd-modal .ant-modal {
+    width: calc(100vw - 24px) !important;
+    max-width: calc(100vw - 24px);
+  }
+}

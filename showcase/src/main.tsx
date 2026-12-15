@@ -80,6 +80,22 @@ const pages: Page[] = [
   },
   ...displayPages,
   {
+    path: 'modal',
+    name: 'SdModal',
+    group: 'Thành phần',
+    icon: AppstoreOutlined,
+    description: 'Mở hộp thoại và kiểm tra điều kiện trước khi đóng.',
+    example: lazy(() => import('./overlays').then((m) => ({ default: m.ModalDemo }))),
+  },
+  {
+    path: 'side-drawer',
+    name: 'SdSideDrawer',
+    group: 'Thành phần',
+    icon: AppstoreOutlined,
+    description: 'Hiển thị bảng bên mà vẫn giữ nguyên nội dung trang bên dưới.',
+    example: lazy(() => import('./overlays').then((m) => ({ default: m.DrawerDemo }))),
+  },
+  {
     path: 'operator',
     name: 'SdOperator',
     group: 'Thành phần',

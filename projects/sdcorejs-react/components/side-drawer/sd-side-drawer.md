@@ -1,0 +1,18 @@
+# SdSideDrawer
+
+Source [Angular v19 side-drawer](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/components/side-drawer). Compared component, template, styles, focus, scroll lock specs and the drawer pattern. Status is partial.
+
+| Angular feature | React mapping |
+| --- | --- |
+| open, close, requestClose, forceClose, isOpened | Same [guarded visibility](../modal/sd-modal.md) contract as the modal with optional open and onOpenChange. |
+| beforeClose, sdClosed, sdCloseError | Deduplicate guards, preserve rejected errors and restore focus after the transition. |
+| disableBackdropClose and hideClose | Backdrop and Escape enabled by default. The close control is independent. |
+| width, title, drawerClass, container | Right drawer with 480px default. For a contained drawer pass an HTMLElement with a positioned parent. The surrounding application owns container positioning. |
+
+```tsx
+<SdSideDrawer title="Product" open={editing} onOpenChange={setEditing} beforeClose={checkDirty}>
+  <ProductForm />
+</SdSideDrawer>
+```
+
+Ant Design owns focus and body locking. Container clipping, nested scroll lock and teardown timing still require comparison. No ElementRef or Angular portal is exposed. Use a stable, accessible title. Drawer examples use a header save action and close through the close icon, Escape or the backdrop.

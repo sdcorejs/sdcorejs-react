@@ -5807,13 +5807,12 @@
       "name": "SdModal",
       "angularPath": "components/modal/src/modal.component.ts",
       "task": "P04-015",
-      "reactPath": null,
+      "reactPath": "components/modal",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "title",
         "color",
@@ -5828,21 +5827,34 @@
         "beforeClose",
         "closeOnNavigation"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdClosed",
         "sdCloseError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/modal/src/modal.component.spec.tsx"
+      ]
     },
     {
       "name": "SdModalBeforeClose",
       "angularPath": "components/modal/src/modal.component.ts",
       "task": "P04-015",
-      "reactPath": null,
+      "reactPath": "components/modal",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/modal/src/modal.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "ɵSdOperatorChip",
@@ -7655,13 +7667,12 @@
       "name": "SdSideDrawer",
       "angularPath": "components/side-drawer/src/side-drawer.component.ts",
       "task": "P04-020",
-      "reactPath": null,
+      "reactPath": "components/side-drawer",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "title",
         "width",
         "hideClose",
@@ -7671,29 +7682,50 @@
         "drawerClass",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdClosed",
         "sdCloseError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/side-drawer/src/side-drawer.component.spec.tsx"
+      ]
     },
     {
       "name": "SdSideDrawerBeforeClose",
       "angularPath": "components/side-drawer/src/side-drawer.component.ts",
       "task": "P04-020",
-      "reactPath": null,
+      "reactPath": "components/side-drawer",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/side-drawer/src/side-drawer.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSideDrawerContainer",
       "angularPath": "components/side-drawer/src/side-drawer.component.ts",
       "task": "P04-020",
-      "reactPath": null,
+      "reactPath": "components/side-drawer",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/side-drawer/src/side-drawer.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSplitterPanelComponent",

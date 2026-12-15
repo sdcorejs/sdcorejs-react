@@ -63,7 +63,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdLayoutUserMenuComponent | `sd-layout-user-menu` | `modules/layout/components/shared/user-menu/user-menu.component.ts` | — | unported | baseline | — | — |
 | SdMapPanel | `sd-map-panel` | `components/map-panel/src/map-panel.component.ts` | — | unported | baseline | — | — |
 | SdMiniEditor | `sd-mini-editor` | `components/mini-editor/src/mini-editor.component.ts` | — | unported | baseline | — | — |
-| SdModal | `sd-modal` | `components/modal/src/modal.component.ts` | — | unported | baseline | — | — |
+| SdModal | `sd-modal` | `components/modal/src/modal.component.ts` | `components/modal` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/modal/src/modal.component.spec.tsx` |
 | SdModalResizable | `sd-window, sd-modal-resizable` | `components/window/src/window.component.ts` | — | unported | baseline | — | — |
 | SdOperator | `sd-operator` | `components/operator/src/operator.component.ts` | `components/operator` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/operator/src/operator.component.spec.tsx` |
 | SdOrgChart | `sd-org-chart` | `components/org-chart/src/org-chart.component.ts` | — | unported | baseline | — | — |
@@ -91,7 +91,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdSidebarV2 | `sd-sidebar-v2` | `modules/layout/components/sidebar-v2/main.component.ts` | — | unported | baseline | — | — |
 | SdSidebarV3 | `sd-sidebar-v3` | `modules/layout/components/sidebar-v3/main.component.ts` | — | unported | baseline | — | — |
 | SdSidebarV4 | `sd-sidebar-v4` | `modules/layout/components/sidebar-v4/main.component.ts` | — | unported | baseline | — | — |
-| SdSideDrawer | `sd-side-drawer` | `components/side-drawer/src/side-drawer.component.ts` | — | unported | baseline | — | — |
+| SdSideDrawer | `sd-side-drawer` | `components/side-drawer/src/side-drawer.component.ts` | `components/side-drawer` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/side-drawer/src/side-drawer.component.spec.tsx` |
 | SdSplitterComponent | `sd-splitter` | `components/splitter/src/splitter.component.ts` | — | unported | baseline | — | — |
 | SdSplitterPanelComponent | `sd-splitter-panel` | `components/splitter/src/splitter-panel/splitter-panel.component.ts` | — | unported | baseline | — | — |
 | SdStep | `sd-step` | `components/stepper/src/step.component.ts` | — | unported | baseline | — | — |

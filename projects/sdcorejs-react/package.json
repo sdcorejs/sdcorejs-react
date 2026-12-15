@@ -175,6 +175,14 @@
     "./components/operator": {
       "types": "./dist/components/operator/index.d.ts",
       "import": "./dist/components/operator/index.js"
+    },
+    "./components/modal": {
+      "types": "./dist/components/modal/index.d.ts",
+      "import": "./dist/components/modal/index.js"
+    },
+    "./components/side-drawer": {
+      "types": "./dist/components/side-drawer/index.d.ts",
+      "import": "./dist/components/side-drawer/index.js"
     }
   },
   "peerDependencies": {

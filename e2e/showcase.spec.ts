@@ -232,3 +232,24 @@ test('operator keyboard choice locks the editor and returns focus after unlockin
   await editor.fill('ABC');
   await expect(page.locator('.feedback')).toContainText('EQUAL · model = "ABC"');
 });
+
+test('overlays retain focus on a veto and restore the invoker after close', async ({ page }) => {
+  for (const path of ['modal', 'side-drawer']) {
+    await page.goto('/#' + path);
+    await page.getByRole('switch', { name: 'Chặn lần đóng đầu' }).check();
+    const trigger = page.getByRole('button', { name: 'Mở ghi chú' });
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Ghi chú' });
+    await expect(dialog).toBeVisible();
+    const field = dialog.getByRole('textbox', { name: 'Nội dung' });
+    await field.fill('Test');
+    await field.press('Escape');
+    await expect(dialog.getByRole('alert')).toBeVisible();
+    await expect(field).toBeFocused();
+    await inspect(page);
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await expect(page.locator('.feedback')).toHaveText('onSdClosed × 1');
+    await expect(trigger).toBeFocused();
+  }
+});
