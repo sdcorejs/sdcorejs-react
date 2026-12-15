@@ -8054,9 +8054,17 @@
       "name": "SdTableColumn",
       "angularPath": "components/table/src/models/table-column.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableColumnAnyRow",
@@ -8086,17 +8094,33 @@
       "name": "SdTableColumnNormal",
       "angularPath": "components/table/src/models/table-column.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableColumnTransformFunc",
       "angularPath": "components/table/src/models/table-column.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableColumnValues",
@@ -8110,9 +8134,17 @@
       "name": "SdTableCommand",
       "angularPath": "components/table/src/models/table-command.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableCommandChildren",
@@ -8126,17 +8158,33 @@
       "name": "SdTableCommandNormal",
       "angularPath": "components/table/src/models/table-command.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableCommandOption",
       "angularPath": "components/table/src/models/table-command.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableDisplay",
@@ -8254,25 +8302,49 @@
       "name": "SdTableOption",
       "angularPath": "components/table/src/models/table-option.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableServerHasMoreResult",
       "angularPath": "components/table/src/models/table-option.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableServerTotalResult",
       "angularPath": "components/table/src/models/table-option.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdConvertToPagingReq",
@@ -8294,17 +8366,33 @@
       "name": "SdTableFilterRequest",
       "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableOptionFilter",
       "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTableOptionFilterQueryBar",
@@ -8694,9 +8782,17 @@
       "name": "SdTreeBaseOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeCommand",
@@ -8710,25 +8806,49 @@
       "name": "SdTreeComponentOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeComponentOptionBase",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeDataSource",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeEmptyContext",
@@ -8742,105 +8862,209 @@
       "name": "SdTreeItem",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeItemBase",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeItemByLoadType",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeItemContext",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeItemLazy",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeItemStatic",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeItemTemplate",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeLazyComponentOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeLazyOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeLoadErrorEvent",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeLoadType",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeNode",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeSelectionAction",
@@ -8854,41 +9078,81 @@
       "name": "SdTreeSelectionEvent",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeSelectorOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeStaticComponentOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeStaticOption",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeToggleEvent",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "ISdUploadFileConfiguration",
@@ -15213,25 +15477,49 @@
       "name": "SdReadOperation",
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdReadState",
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdReadStatus",
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSearchReadState",

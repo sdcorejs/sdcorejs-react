@@ -9,7 +9,7 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 | [03](PHASE-03-FORMS.md) | Forms | Planned | 0 | 28 |
 | [04](PHASE-04-COMPONENTS.md) | Components | Planned | 0 | 27 |
 | [05](PHASE-05-SERVICES.md) | Services | Planned | 0 | 28 |
-| [06](PHASE-06-DATA.md) | Data | Planned | 0 | 20 |
+| [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
 | [07](PHASE-07-PATTERNS.md) | Patterns | Planned | 0 | 42 |
 | [08](PHASE-08-SYNC.md) | Sync | In Progress | 1 | 3 |
 | [09](PHASE-09-RELEASE.md) | Release | Planned | 0 | 5 |

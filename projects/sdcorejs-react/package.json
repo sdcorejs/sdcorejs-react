@@ -79,6 +79,14 @@
     "./forms/input": {
       "types": "./dist/forms/input/index.d.ts",
       "import": "./dist/forms/input/index.js"
+    },
+    "./components/table": {
+      "types": "./dist/components/table/index.d.ts",
+      "import": "./dist/components/table/index.js"
+    },
+    "./components/tree": {
+      "types": "./dist/components/tree/index.d.ts",
+      "import": "./dist/components/tree/index.js"
     }
   },
   "peerDependencies": {
