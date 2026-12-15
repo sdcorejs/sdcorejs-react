@@ -22,3 +22,14 @@ Implementation may be Planned, Angular-only, Partial, Implemented or Verified. R
 ## Limits
 
 The snapshot captures statically visible declarations. A rename appears as removal and addition. Inspect inherited APIs, dynamically configured aliases, shared type definitions, validation, defaults, lifecycle, accessibility and event timing by hand. Source exports need separate packed-consumer checks. Offline checks cannot establish that a commit exists. Historical diff lists file impact using the recorded dependency graph, including transitive consumers. New graph edges, dynamic imports and relative cross-entry references require manual review. Inspect source and test diffs even if the exported signatures have not changed.
+
+## Reproduce the clock comparisons
+
+Run `npm run build:lib` and then the two commands below from the React root. These optional checks require the reviewed Angular Git objects and execute only the three framework-independent TypeScript sources at the fixed revision in [compare-time.mjs](compare-time.mjs). Review the canonical code and its imports before changing that revision.
+
+```sh
+TZ=Asia/Ho_Chi_Minh node scripts/parity/compare-time.mjs
+TZ=America/Los_Angeles node scripts/parity/compare-time.mjs
+```
+
+The script compares the non-import TypeScript syntax trees and then runs the pinned reference against the built React exports. It redirects the adapter and range imports to the same reference time module. It exercises a full day, malformed values, Date round trips and endpoint combinations under five sets of constraints. It leaves both checkouts unchanged. An independent package consumer verifies the type declarations. Verify browser behavior separately.

@@ -21,3 +21,7 @@ The tarball should contain package.json, README.md, LICENSE, ESM, source maps, d
 The manual preparation workflow requires the exact expected commit and an explicit confirmation. Its release-review environment is a separate place for maintainers to require reviewers. A repository administrator must verify the actual review rules before relying on that environment. The job only tests and inspects a dry run. It never publishes, merges, tags, deploys or uploads the package.
 
 Obtain separate authorization for any release. Resolve or explicitly scope compatibility gaps, verify the supported React and Ant Design matrix, review migrations and consult [the readiness record](roadmap/PHASE-09-RELEASE.md). Recheck the immutable candidate SHA immediately before any approved operation. If verification fails, preserve the candidate and its logs, repair in a new commit and repeat all checks.
+
+## React version coverage
+
+After `npm run build:lib`, run `npm run test:consumer` for the locked workspace versions and `npm run test:consumer -- --react-floor` for React, React DOM and their declarations at 19.0.0. Each run installs the packed archive in a temporary project and checks import paths, typed usage, static server rendering and removal of UI code from a pure import. These probes cover Ant Design 6.7.4. The full browser suite uses the workspace versions. A consumer result does not establish browser support for every version in a peer range.

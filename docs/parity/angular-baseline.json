@@ -12134,80 +12134,70 @@
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
       "reactPath": "forms/time-range",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/time-range/src/time-range-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTimeRangeValidationError",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
       "reactPath": "forms/time-range",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/time-range/src/time-range-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTimeRangeValue",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
       "reactPath": "forms/time-range",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/time-range/src/time-range-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdNormalizeTimeRange",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
       "reactPath": "forms/time-range",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/time-range/src/time-range-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdValidateTimeRange",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
       "reactPath": "forms/time-range",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/time-range/src/time-range-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTimeRange",
@@ -12279,153 +12269,126 @@
       "angularPath": "forms/time/src/time-picker.adapter.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
-        "forms/time/src/time-value.spec.ts"
+        "forms/time/src/time-picker.adapter.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTimePickerAdapter",
       "angularPath": "forms/time/src/time-picker.adapter.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
-        "forms/time/src/time-value.spec.ts"
+        "forms/time/src/time-picker.adapter.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTimeConstraints",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTimeParts",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTimeValidationError",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdNormalizeTime",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdParseTime",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdTimeToMinutes",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdValidateTime",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTime",

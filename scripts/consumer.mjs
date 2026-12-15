@@ -20,6 +20,10 @@ try {
     ),
   );
   const deps = json('package.json').devDependencies;
+  if (process.argv.includes('--react-floor')) {
+    deps.react = deps['react-dom'] = '19.0.0';
+    deps['@types/react'] = deps['@types/react-dom'] = '19.0.0';
+  }
   fixture(
     'package.json',
     JSON.stringify({
@@ -45,12 +49,32 @@ try {
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
  import { SdInput } from '@sdcorejs/react/forms/input'
+ import { SdTime, type SdTimeModelValue, SdDateTimePickerAdapter, type SdTimePickerAdapter, type SdTimeConstraints, type SdTimeValidationError, type SdTimeParts, sdParseTime, sdNormalizeTime, sdTimeToMinutes, sdValidateTime } from '@sdcorejs/react/forms/time'
+ import { SdTimeRange, sdNormalizeTimeRange, sdValidateTimeRange, type SdTimeRangeConstraints, type SdTimeRangeModelValue, type SdTimeRangeValue, type SdTimeRangeValidationError } from '@sdcorejs/react/forms/time-range'
  import { sdIsEmpty } from '@sdcorejs/react/utilities/data-state'
  import { SdTable, type SdTableOption } from '@sdcorejs/react/components/table'
  import { SdTree } from '@sdcorejs/react/components/tree'
  import { SdModal } from '@sdcorejs/react/components/modal'
  import { SdSideDrawer } from '@sdcorejs/react/components/side-drawer'
  import { SdServicesProvider, useSdApi } from '@sdcorejs/react/services'
+ const constraints: SdTimeConstraints = { min: '08:00', max: '17:00', step: 15 }
+ const picker: SdTimePickerAdapter<Date> = new SdDateTimePickerAdapter()
+ const normalized: SdTimeModelValue = picker.fromPickerValue(picker.toPickerValue(sdNormalizeTime('8:15')))
+ const parts: SdTimeParts | null = sdParseTime(normalized)
+ const minutes: number | null = sdTimeToMinutes(normalized)
+ const error: SdTimeValidationError | null = sdValidateTime(normalized, constraints)
+ const interval: SdTimeRangeValue = { from: normalized, to: '17:00' }
+ const bounds: SdTimeRangeConstraints = { ...constraints, allowOpenEnded: true }
+ const intervalError: SdTimeRangeValidationError | null = sdValidateTimeRange(interval, bounds)
+ const span: SdTimeRangeModelValue = sdNormalizeTimeRange(interval)
+ export const Shift = () => <>
+  <SdTime model={normalized} onModelChange={v => v?.trim()} step={15} />
+  <SdTimeRange model={span} onSdChange={v => v?.from?.trim()} allowOpenEnded />
+ </>
+ // @ts-expect-error The public clock model is a wall-clock string
+ export const dateInTime = <SdTime model={new Date()} />
+ // @ts-expect-error An endpoint cannot be a timestamp
+ export const numberInTimeRange = <SdTimeRange model={{ from: 0 }} />
  type RecordRow = { id:number, label:string }
  const empty: (value:unknown)=>boolean = sdIsEmpty
  const table: SdTableOption<RecordRow> = {
@@ -118,6 +142,13 @@ try {
  const html=renderToString(h(root.SdCoreProvider,{configuration:{language:'en'}},h(Consumer),h(SdInput,{model:'Alpha',label:'Customer'})))
  assert.match(html,/Cancel/)
  assert.match(html,/Alpha/)
+ assert.equal(root.sdTimeToMinutes('00:15'),15)
+ assert.equal(root.sdValidateTimeRange({from:'14:15',to:'12:15'}),'range')
+ const clock=renderToString(h(root.SdTime,{model:'8:15',label:'Appointment'}))
+ assert.match(clock,/08:15/)
+ const span=renderToString(h(root.SdTimeRange,{model:{from:'08:00',to:'17:00'},label:'Shift'}))
+ assert.match(span,/08:00/)
+ assert.match(span,/17:00/)
  for(const key of ${JSON.stringify(entries.map(([key]) => key).filter((k) => k !== '.' && !k.endsWith('.css')))}) await import('@sdcorejs/react'+key.slice(1))
  `,
   );
@@ -141,6 +172,8 @@ try {
   );
   console.log(
     JSON.stringify({
+      react: json(join(cwd, 'node_modules/react/package.json')).version,
+      antd: json(join(cwd, 'node_modules/antd/package.json')).version,
       packedBytes: pack.size,
       unpackedBytes: pack.unpackedSize,
       entries: entries.length,
