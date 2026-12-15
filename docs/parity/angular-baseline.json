@@ -10054,10 +10054,10 @@
       "angularPath": "forms/checkbox/src/checkbox.component.ts",
       "task": "P03-007",
       "reactPath": "forms/checkbox",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -10077,10 +10077,11 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "React form snapshots and stable ids replace Angular control events and UUIDs. Native QA attributes update immediately on parent writes. Ant renders the check mark."
       ],
       "verification": [
-        "forms/checkbox/src/checkbox.component.spec.tsx"
+        "forms/checkbox/src/checkbox.component.spec.tsx",
+        "forms/models/src/registration.spec.tsx"
       ]
     },
     {

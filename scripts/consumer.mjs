@@ -49,6 +49,13 @@ try {
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
  import { SdAutocomplete, type SdAutocompleteRef } from '@sdcorejs/react/forms/autocomplete'
+ import { SdCheckbox, type SdCheckboxRef } from '@sdcorejs/react/forms/checkbox'
+ export const confirm = <SdCheckbox disabled="" viewed="inline" color="success" size="lg" model={false}
+   ref={(field: SdCheckboxRef | null) => { field?.id.trim(); field?.autoId?.trim(); field?.formControl.markAsTouched() }}/>
+ // @ts-expect-error only shared SD sizes are accepted
+ export const checkboxSize = <SdCheckbox size="xs" />
+ // @ts-expect-error checkbox validation uses inlineError
+ export const requiredCheckbox = <SdCheckbox required />
  type CityRow = { id: number, name: string }
  export const Lookup = () => <SdAutocomplete<CityRow> model={0} items={[{id:0,name:'Đà Nẵng'}]}
    valueField="id" displayField="name" onSdSelection={event=>event.selectedItem?.name.trim()}
@@ -239,6 +246,10 @@ try {
  assert.equal(sdIsEmpty([]),true)
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
+ const {SdCheckbox} = await import('@sdcorejs/react/forms/checkbox')
+ assert.equal(SdCheckbox,root.SdCheckbox)
+ assert.match(renderToString(h(SdCheckbox,{disabled:'', viewed:'inline', model:false})),/Không/)
+ assert.match(renderToString(h(SdCheckbox,{disabled:'false',model:0,autoId:'paper'})),/data-autoid="forms-checkbox-paper"/)
  assert.match(renderToString(h(root.SdSearchField,{model:'ABC',ariaLabel:'Find'})),/value="ABC"/)
  assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)

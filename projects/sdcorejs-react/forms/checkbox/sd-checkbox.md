@@ -2,7 +2,7 @@
 
 ## Contract matrix
 
-[Angular v19 forms/checkbox](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/checkbox) exports the control through its secondary index. This mapping follows `src/checkbox.component.ts`, its template, styles and specs.
+[Angular v19 forms/checkbox](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/checkbox) exports the control through its secondary index. This mapping follows `src/checkbox.component.ts`, its template, styles and specs.
 
 | Angular | React | Behavior |
 | --- | --- | --- |
@@ -11,6 +11,15 @@
 | `viewed`, `disabled` | Edit by default | Inline stays interactive unless disabled. Static text uses the checked or unchecked translation. |
 | `size`, `color`, `label` | Ant tokens, native label | Defaults to md and primary. Space toggles the focused checkbox. |
 | `form`, `name`, `autoId` | [Form registry](../models/sd-form-control.md) and `data-autoid="forms-checkbox-…"` | Register on mount, release on name change or unmount. Disabled controls are excluded from submission. |
+
+The source class and `checkbox-size.spec.ts` take precedence over the older Angular guide's two-color example. The component uses the six `Color` values in `@sdcorejs/utils/models`. Null selects primary.
+
+| Boundary | Expected React behavior |
+| --- | --- |
+| Disabled attribute | Bare JSX, an empty string and true disable the field. False, the string "false" and nullish inputs leave it enabled. Disabled inline mode uses the translated view. |
+| Sizes | Small, medium and large use 14, 18 and 22 px squares. Corner radii are 3, 4 and 5 px. Label gaps are 2, 4 and 6 px. Minimum target heights are 32, 40 and 48 px. A coarse pointer has a 44 px minimum. |
+| Name or form changes | Unregister the previous name. Preserve dirty and touched state across a size, color or form change. Keep external writes silent. |
+| Ref | Read the generated `id`, prefixed `autoId`, `isViewed` and the current form snapshot. The interactive input exposes the three QA attributes for disabled state, emptiness and serialized value. |
 
 ## Usage
 
@@ -30,3 +39,11 @@ Parent updates are silent. A user change marks the field dirty. Blur marks it to
 Use `aria-label` when omitting the visible label. Ant renders the check mark and focus indicator. Precise Material geometry is outside this adapter.
 
 See [interaction tests](src/checkbox.component.spec.tsx).
+
+## Reference checks
+
+A separate Angular 19.2.21 TestBed compiled the pinned checkbox, its template, the actual connector, state, viewed, validator and data helpers, and Material 19.2.19. The isolated harness supplied a two-key Vietnamese translation pipe. It compared the Angular host with the built React server output across 1,440 combinations. The inputs covered ten values including false, zero, a list and an object, six disabled inputs, four display modes, three sizes and two label and identifier choices. Colors rotated through the six tokens and a null fallback. The checks compared size and color, native checked and disabled states, visible text and four automation attributes.
+
+On silent parent writes, 231 of those Angular transitions needed a touch and untouch event to refresh cached QA attributes. The comparison observed that delay separately and used the refreshed Angular snapshot. React derives the attributes directly from the current props. After the disabled coercion fix, all 1,440 synchronized snapshots agreed. A separate reference interaction verified callback order, dirty state, error visibility, renaming and cleanup.
+
+The [React tests](src/checkbox.component.spec.tsx) check immediate parent updates, validation, form changes and live language switching in all five locales. The [Chromium tests](../../../../e2e/showcase.spec.ts) measure square dimensions, corner radii, text gaps, minimum hit heights and the default success color. They exercise touch, label clicks, Space and error recovery. Try “Xác nhận thông tin” on `/#checkbox`.

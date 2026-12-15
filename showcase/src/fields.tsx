@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import { FormOutlined } from '@ant-design/icons';
 import {
   SdCheckbox,
+  SdButton,
+  useSdForm,
   SdRadio,
   SdSegmented,
   SdSwitch,
@@ -90,6 +92,62 @@ const views = [
   { value: 'week', label: 'Tuần' },
   { value: 'month', label: 'Tháng' },
 ];
+const sizes = [
+  { value: 'sm', label: 'Nhỏ' },
+  { value: 'md', label: 'Vừa' },
+  { value: 'lg', label: 'Lớn' },
+] as const;
+
+function Confirmation() {
+  const form = useSdForm();
+  const [size, resize] = useState<'sm' | 'md' | 'lg'>('md');
+  const [confirmed, setConfirmed] = useState(false);
+  const [changes, count] = useState(0);
+  return (
+    <section aria-label="Xác nhận thông tin">
+      <h2>Xác nhận thông tin</h2>
+      <p>Nhấn Kiểm tra khi ô còn trống để xem thông báo. Đổi kích thước để thử lại với cùng lựa chọn.</p>
+      <div className="input-example">
+        <SdSegmented
+          label="Kích thước"
+          size="sm"
+          model={size}
+          items={sizes}
+          onModelChange={(next) => {
+            if (typeof next === 'string') resize(next);
+          }}
+        />
+        <SdCheckbox
+          label="Tôi đã kiểm tra thông tin"
+          name="confirmed"
+          form={form}
+          size={size}
+          color="success"
+          autoId="confirm"
+          viewed="inline"
+          model={confirmed}
+          inlineError={confirmed ? null : 'Vui lòng xác nhận thông tin.'}
+          onModelChange={(next) => setConfirmed(Boolean(next))}
+          onSdChange={() => count((n) => n + 1)}
+        />
+        <SdButton title="Kiểm tra" size="sm" type="outline" onClick={() => form.markAllAsTouched()} />
+        <SdButton
+          title="Đặt lại xác nhận"
+          size="sm"
+          type="light"
+          onClick={() => {
+            form.reset();
+            setConfirmed(false);
+            count(0);
+          }}
+        />
+        <output>
+          model = {String(confirmed)} · onSdChange × {changes}
+        </output>
+      </div>
+    </section>
+  );
+}
 export const choices = [
   field<unknown>(
     'checkbox',
@@ -99,6 +157,7 @@ export const choices = [
     'label="Nhận bản tin"',
     (p) => <SdCheckbox {...p} label="Nhận bản tin" />,
     'unknown',
+    <Confirmation />,
   ),
   field<boolean | null | undefined>(
     'switch',

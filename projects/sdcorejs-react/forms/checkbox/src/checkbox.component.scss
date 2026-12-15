@@ -1,15 +1,16 @@
 .sd-checkbox {
+  --sd-checkbox-height: var(--sd-control-height-md, 40px);
   overflow-wrap: anywhere;
   .sd-checkbox__control {
     align-items: center;
-    min-height: var(--sd-control-height-md, 40px);
+    min-height: var(--sd-checkbox-height);
     min-width: 32px;
   }
-  &[data-size='sm'] .sd-checkbox__control {
-    min-height: var(--sd-control-height-sm, 32px);
+  &[data-size='sm'] {
+    --sd-checkbox-height: var(--sd-control-height-sm, 32px);
   }
-  &[data-size='lg'] .sd-checkbox__control {
-    min-height: var(--sd-control-height-lg, 48px);
+  &[data-size='lg'] {
+    --sd-checkbox-height: var(--sd-control-height-lg, 48px);
   }
   .sd-view-label {
     color: var(--sd-text-secondary);
@@ -19,7 +20,7 @@
   }
   @media (pointer: coarse) {
     &[data-size] .sd-checkbox__control {
-      min-height: max(var(--sd-control-height-coarse, 44px), 1lh);
+      min-height: max(var(--sd-checkbox-height), var(--sd-control-height-coarse, 44px), 1lh);
       min-width: 44px;
     }
   }

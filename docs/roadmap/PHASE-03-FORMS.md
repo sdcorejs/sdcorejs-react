@@ -104,3 +104,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [Inline selection](checkpoints/P03-SELECTION-INLINE.md) adds a committed text face and edit button, custom links, keyboard and pointer interaction, and explicit clear for both P03-006 and P03-023. Autocomplete leaves a highlighted result unchanged on Tab. Check public form state and validator timing before deciding parity.
 
 [Selection form state](checkpoints/P03-SELECTION-STATE.md) covers normalized multiple values, delayed validation, silent superseding writes and both types of reset in P03-006 and P03-023. The two delivery examples show form values and errors. Keep the package reviews open for projection and keyboard differences. Next check P03-007.
+
+[Checkbox review](checkpoints/P03-CHECKBOX.md) closes P03-007. All 1,440 synchronized checkbox snapshots matched. The React control now handles bare disabled attributes, keeps the large touch target and exposes its current identifier and view state. The example exercises validation and changing size. Continue P03-008.

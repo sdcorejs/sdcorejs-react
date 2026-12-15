@@ -104,6 +104,52 @@ test('controlled checkbox, radio, switch and segmented keyboard selection', asyn
   }
 });
 
+test('checkbox sizes retain errors, values and touch targets', async ({ page, isMobile }) => {
+  await page.goto('/#checkbox');
+  const area = page.getByRole('region', { name: 'Xác nhận thông tin' });
+  const input = area.getByRole('checkbox', { name: 'Tôi đã kiểm tra thông tin' });
+  const label = area.locator('.sd-checkbox__text');
+  const box = area.locator('.sd-checkbox__box');
+  const target = area.locator('.sd-checkbox__control');
+  const status = area.getByRole('status');
+  await expect(input).toHaveAttribute('data-autoid', 'forms-checkbox-confirm');
+  await expect(input).toHaveAttribute('data-empty', 'false');
+  await expect(area.getByRole('alert')).toHaveCount(0);
+  await area.getByRole('button', { name: 'Kiểm tra', exact: true }).click();
+  await expect(input).toHaveAccessibleDescription('Vui lòng xác nhận thông tin.');
+  await inspect(page);
+  for (const [name, width, radius, gap, height] of [
+    ['Nhỏ', 14, 3, 2, 32],
+    ['Vừa', 18, 4, 4, 40],
+    ['Lớn', 22, 5, 6, 48],
+  ] as const) {
+    await area.getByRole('radio', { name, exact: true }).click();
+    await expect(box).toHaveCSS('width', width + 'px');
+    await expect(box).toHaveCSS('height', width + 'px');
+    await expect(box).toHaveCSS('border-top-left-radius', radius + 'px');
+    await expect(label).toHaveCSS('padding-inline-start', gap + 'px');
+    await expect(target).toHaveCSS('min-height', Math.max(height, isMobile ? 44 : 0) + 'px');
+    await expect(input).toHaveAccessibleDescription('Vui lòng xác nhận thông tin.');
+    await expect(status).toHaveText('model = false · onSdChange × 0');
+  }
+  if (isMobile) await label.tap();
+  else await label.click();
+  await expect(input).toBeChecked();
+  await expect(box).toHaveCSS('background-color', 'rgb(46, 125, 50)');
+  await expect(area.getByRole('alert')).toHaveCount(0);
+  await area.getByRole('radio', { name: 'Nhỏ' }).click();
+  await expect(input).toHaveAttribute('data-value', 'true');
+  await expect(status).toHaveText('model = true · onSdChange × 1');
+  await input.press('Space');
+  await expect(input).not.toBeChecked();
+  await expect(status).toHaveText('model = false · onSdChange × 2');
+  await expect(area.getByRole('alert')).toBeVisible();
+  await area.getByRole('button', { name: 'Đặt lại xác nhận' }).click();
+  await expect(area.getByRole('alert')).toHaveCount(0);
+  await expect(status).toHaveText('model = false · onSdChange × 0');
+  await inspect(page);
+});
+
 test('selection preserves zero, text and color editors expose their values', async ({ page }) => {
   for (const path of ['select', 'autocomplete']) {
     await page.goto('/#' + path);

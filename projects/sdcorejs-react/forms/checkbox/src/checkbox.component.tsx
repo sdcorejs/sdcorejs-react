@@ -13,16 +13,18 @@ const dimensions = {
 
 /** Toggle a controlled value. Inline errors become visible on touch. */
 export function SdCheckbox({ ref, ...props }: SdCheckboxProps) {
-  const { model, autoId, label, size = 'md' } = props;
+  const { model, label, size = 'md' } = props;
   const color = props.color || 'primary';
   const {
     theme: { tokens },
     i18n: { t },
   } = useSdCore();
   const id = 'I' + useId();
-  const field = useSdFormControl({ ...props, name: props.name || id });
+  const autoId = props.autoId ? 'forms-checkbox-' + props.autoId : undefined;
+  const disabled = props.disabled != null && props.disabled !== false && props.disabled !== 'false';
+  const field = useSdFormControl({ ...props, disabled, name: props.name || id });
   const error = field.touched ? field.errorMessage : undefined;
-  useImperativeHandle(ref, () => ({ formControl: field }));
+  useImperativeHandle(ref, () => ({ id, autoId, isViewed: field.isViewed, formControl: field }));
   const { gap, ...box } = dimensions[size];
 
   return (
@@ -55,11 +57,15 @@ export function SdCheckbox({ ref, ...props }: SdCheckboxProps) {
               disabled={field.disabled}
               skipGroup
               styles={{ label: { paddingInlineStart: gap } }}
-              classNames={{ root: 'sd-checkbox__control' }}
+              classNames={{
+                root: 'sd-checkbox__control',
+                icon: 'sd-checkbox__box',
+                label: 'sd-checkbox__text',
+              }}
               aria-label={props['aria-label'] || (!label ? field.name : undefined)}
               aria-invalid={!!error}
               aria-describedby={error ? id + '-error' : undefined}
-              data-autoid={autoId ? 'forms-checkbox-' + autoId : undefined}
+              data-autoid={autoId}
               data-disabled={field.disabled}
               data-empty={sdIsEmpty(model)}
               data-value={sdSerializeDataValue(model)}

@@ -73,3 +73,7 @@ The [autocomplete contract](../../projects/sdcorejs-react/forms/autocomplete/sd-
 ## Inline selection
 
 [Inline editing](../../projects/sdcorejs-react/forms/select/sd-select.md#inline-editing) uses separate native buttons for opening and clearing beside the committed text. Links stay outside the trigger. While the popup is open, a visually separate query reflects keyboard input. Both controls default to a 200 px minimum inline panel width. The Ant autocomplete adapter prevents an implicit suggestion choice on Tab while preserving keyboard retry. Cross-engine focus, native IME and assistive technology remain open.
+
+## Checkbox
+
+[SdCheckbox](../../projects/sdcorejs-react/forms/checkbox/sd-checkbox.md#reference-checks) derives QA attributes from current values, including silent parent writes. The Angular event snapshot can retain older attributes until the next control event. The React registration snapshot and stable id replace the Angular control and UUID. Data attributes are on the native input. Ant supplies the check mark and focus indicator. The label is the full hit area and retains the larger of its size and the coarse-pointer minimum.
