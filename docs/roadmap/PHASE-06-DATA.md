@@ -42,3 +42,7 @@ Separate data processing from Ant Design rendering and use adapters for template
 ## Remaining work and execution
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
+
+## Renderer milestone
+
+[P06 readers](checkpoints/P06-READERS.md) combines P06-002 through P06-004 and P06-008 in a limited renderer. It exercises local table selection, sorting and filtering on two viewport sizes. Deterministic tests cover server reads, lazy trees and stale results. Keep package reviews open for the advanced table columns, personalization, mobile cards, editing, commands and search listed in the feature contracts.

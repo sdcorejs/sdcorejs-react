@@ -124,3 +124,26 @@ test('selection preserves zero, text and color editors expose their values', asy
     await inspect(page);
   }
 });
+
+test('sort, filter and select across pages, then cascade a tree branch', async ({ page }) => {
+  await page.goto('/#table');
+  const table = page.locator('.sd-table');
+  await expect(table.getByText('Nguyễn Hà')).toBeVisible();
+  await table.getByRole('checkbox').nth(1).check();
+  await table.getByRole('button', { name: 'Trang sau' }).click();
+  await expect(table.getByText('An Bình')).toBeVisible();
+  await table.getByRole('checkbox').nth(1).check();
+  await expect(page.locator('.feedback')).toContainText('2 / 4');
+  await table.getByText('Khách hàng', { exact: true }).click();
+  await expect(table.getByText('An Bình')).toBeVisible();
+  await table.getByLabel('Lọc theo Khách hàng').fill('Mai');
+  await expect(table.getByText('An Bình')).toHaveCount(0);
+  await expect(table.getByText('Mai Chi')).toBeVisible();
+  await inspect(page);
+  await page.goto('/#tree');
+  const root = page.getByRole('checkbox', { name: 'Việt Nam' });
+  await root.click();
+  await expect(page.locator('.feedback')).toContainText('HAN');
+  await expect(page.getByRole('checkbox', { name: 'Huế' })).toHaveAttribute('aria-checked', 'true');
+  await inspect(page);
+});

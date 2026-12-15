@@ -16,3 +16,40 @@ Compared with `sd-table` in `versions/v19/projects/sdcorejs-angular/components/t
 | `models/table-command.model.ts`, `table.component.scss` | Command callbacks receive row data. Ant Table owns layout, with SD buttons, fields and pager controls. | Horizontal overflow on small screens. Mobile cards, resizing, persisted settings, grouping, editing, exporting and tree rows remain open. |
 
 The public models use React render types and `@sdcorejs/utils/models`. Private processing receives immutable inputs and creates the SD request and local page. The request hook owns loading, failure and invalidation. The adapter renders a controlled Ant Design 6 Table without a second sort or pagination pass. Applications own the loader and row persistence.
+
+## Use
+
+```tsx
+import { SdTable, type SdTableOption } from '@sdcorejs/react/components/table';
+
+type Person = { id: number; name: string; active: boolean };
+const people: Person[] = [
+  { id: 0, name: 'Minh', active: true },
+  { id: 1, name: 'Alex', active: false },
+];
+const option: SdTableOption<Person> = {
+  type: 'local',
+  rowKey: 'id',
+  items: () => people,
+  sort: { enable: true },
+  paginate: { pageSize: 20 },
+  selector: { visible: true, preserveSelection: true },
+  columns: [
+    { type: 'string', field: 'name', title: 'Name', sortable: true },
+    { type: 'boolean', field: 'active', title: 'Active' },
+  ],
+};
+export function People() {
+  return <SdTable option={option} autoId="people" />;
+}
+```
+
+Keep the option stable across renders. A new option starts a new read and resets sort, paging and selection. Supply a unique primitive `rowKey` for pages that return fresh row objects. Use `type: 'server'` and supply `items: async (filter, paging) => …` returning `{items, total}` or set `paginate.total` to `'unknown'` and return `{items, hasMore}`. Sort and filter before slicing on the server. Neither source mutates input rows. A duplicate key, malformed result or rejected read surfaces as a retryable error.
+
+The `SdTableRef<Person>` exposes the page's `dataItems`, `selectedItems`, `readState`, `getFilterRequest()`, `clearFilter()`, `reload()`, `reloadFirstPage()` and `retryRead()`. Reload methods schedule a React update and return void. Use `onSdReadStateChange` for accepted results.
+
+### Current differences
+
+The adapter supports string, number and boolean fields, synchronous text commands, inline filters and explicitly fixed or hidden columns. It uses locale-aware number formatting, immediate reads, a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. CSV, date/time conversion, dynamic filter configuration, persisted settings, URL synchronization, Angular loading timing, mobile card layouts and the remaining public methods are open. A readable title is required for commands. Raw HTML rendering is excluded. Pass a cell render function for custom content.
+
+See `src/table.types.spec.ts`, `src/table-data.spec.ts` and `src/table.component.spec.tsx` for executable examples.

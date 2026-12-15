@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState, useRef, type ComponentType } from 'react';
+import { lazy, Suspense, StrictMode, useEffect, useState, useRef, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 import { SdCoreProvider } from '@sdcorejs/react';
 import {
@@ -76,6 +76,22 @@ const pages: Page[] = [
     description:
       'Kích hoạt một hành động bằng chuột hoặc bàn phím. Tùy chỉnh kiểu dáng, màu sắc và trạng thái tải.',
     example: ButtonDemo,
+  },
+  {
+    path: 'table',
+    name: 'SdTable',
+    group: 'Dữ liệu',
+    icon: AppstoreOutlined,
+    description: 'Lọc khách hàng, sắp xếp theo tên và chọn bản ghi trên nhiều trang.',
+    example: lazy(() => import('./data').then((mod) => ({ default: mod.TableDemo }))),
+  },
+  {
+    path: 'tree',
+    name: 'SdTree',
+    group: 'Dữ liệu',
+    icon: BranchesOutlined,
+    description: 'Mở từng nhánh và chọn các địa điểm trong cấu trúc phân cấp.',
+    example: lazy(() => import('./data').then((mod) => ({ default: mod.TreeDemo }))),
   },
   {
     path: 'input',
@@ -262,7 +278,9 @@ function Showcase() {
           <p className="lead">{page.description}</p>
           <SdCoreProvider configuration={{ language, theme: dark ? 'dark' : 'light' }}>
             <div lang="vi" className="docs">
-              <page.example />
+              <Suspense fallback={<p role="status">Đang tải…</p>}>
+                <page.example />
+              </Suspense>
             </div>
           </SdCoreProvider>
           <footer>

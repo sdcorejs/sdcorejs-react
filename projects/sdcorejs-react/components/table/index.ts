@@ -19,3 +19,4 @@ export type {
   SdTableRef,
   SdTableProps,
 } from './src/table.types.js';
+export { SdTable } from './src/table.component.js';

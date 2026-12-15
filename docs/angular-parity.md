@@ -99,13 +99,13 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdSwitch | `sd-switch` | `forms/switch/src/switch.component.ts` | `forms/switch` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/switch/src/switch.component.spec.tsx` |
 | SdTab | `sd-tab` | `components/tab/src/tab.component.ts` | — | unported | baseline | — | — |
 | SdTabGroup | `sd-tab-group` | `components/tab/src/tab-group.component.ts` | — | unported | baseline | — | — |
-| SdTable | `sd-table` | `components/table/src/table.component.ts` | — | unported | baseline | — | — |
+| SdTable | `sd-table` | `components/table/src/table.component.ts` | `components/table` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/table/src/table-data.spec.ts` |
 | SdTabRouterOutletComponent | `sd-tab-router-outlet` | `components/tab-router/src/components/tab-router-outlet/tab-router-outlet.component.ts` | — | unported | baseline | — | — |
 | SdTextarea | `sd-textarea` | `forms/textarea/src/textarea.component.ts` | `forms/textarea` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/textarea/src/textarea.component.spec.tsx` |
 | SdTime | `sd-time` | `forms/time/src/time.component.ts` | — | unported | baseline | — | — |
 | SdTimeline | `sd-timeline` | `components/timeline/src/timeline.component.ts` | — | unported | baseline | — | — |
 | SdTimeRange | `sd-time-range` | `forms/time-range/src/time-range.component.ts` | — | unported | baseline | — | — |
-| SdTree | `sd-tree` | `components/tree/src/tree.component.ts` | — | unported | baseline | — | — |
+| SdTree | `sd-tree` | `components/tree/src/tree.component.ts` | `components/tree` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/tree/src/tree.component.spec.tsx` |
 | SdTreeSelect | `sd-tree-select` | `forms/tree-select/src/tree-select.component.ts` | — | unported | baseline | — | — |
 | SdUploadFile | `sd-upload-file` | `components/upload-file/src/upload-file.component.ts` | — | unported | baseline | — | — |
 | SdView | `sd-view` | `components/view/src/view.component.ts` | — | unported | baseline | — | — |

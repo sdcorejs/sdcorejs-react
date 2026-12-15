@@ -1,0 +1,8 @@
+.sd-tree {
+  max-width: 100%;
+  overflow: auto;
+  .sd-tree__count {
+    margin-inline-start: 0.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+}

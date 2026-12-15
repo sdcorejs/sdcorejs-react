@@ -536,8 +536,7 @@ body {
     text-align: left;
     font-size: 14px;
   }
-  td,
-  th {
+  :is(.members, .docs > table) :is(th, td) {
     padding: 13px 17px;
     border-bottom: 1px solid var(--line);
     overflow-wrap: anywhere;
@@ -550,10 +549,10 @@ body {
     margin: 5px 0 0;
     font-size: 13px;
   }
-  tr:last-child td {
+  :is(.members, .docs > table) tr:last-child td {
     border: 0;
   }
-  th {
+  :is(.members, .docs > table) th {
     font-weight: 600;
     background: var(--soft);
   }
@@ -716,8 +715,7 @@ body {
     .filters {
       flex-wrap: wrap;
     }
-    td,
-    th {
+    :is(.members, .docs > table) :is(th, td) {
       padding: 10px 8px;
       font-size: 13px;
     }
@@ -732,4 +730,13 @@ body {
 }
 .shell main > .sd-core {
   background: transparent;
+}
+
+.data-demo {
+  min-width: 0;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
 }

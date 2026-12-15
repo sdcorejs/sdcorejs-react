@@ -24,3 +24,4 @@ export type {
   SdTreeRef,
   SdTreeProps,
 } from './src/tree.types.js';
+export { SdTree } from './src/tree.component.js';

@@ -8478,24 +8478,31 @@
       "name": "SdTable",
       "angularPath": "components/table/src/table.component.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "option",
-        "hideReadError",
+        "hideReadError"
+      ],
+      "missingProperties": [
         "syncQueryParams"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "implementedEvents": [
         "sdReadStateChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/table/src/table-data.spec.ts",
+        "components/table/src/table.component.spec.tsx",
+        "components/table/src/table.types.spec.ts"
+      ]
     },
     {
       "name": "SdTablePaginatorIntl",
@@ -8704,39 +8711,46 @@
       "name": "SdTree",
       "angularPath": "components/tree/src/tree.component.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "option",
         "items",
         "tree",
         "selectedItems",
-        "commands",
         "selectable",
         "showLines",
         "selector",
         "itemTemplate",
-        "activeId",
         "expandedIds"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [
+        "commands",
+        "activeId"
+      ],
+      "implementedEvents": [
         "selectedItemsChange",
         "selectChange",
         "expandChange",
         "collapseChange",
         "loadError",
-        "activeIdChange",
-        "activeChange",
         "expandedIdsChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "activeIdChange",
+        "activeChange"
+      ],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/tree/src/tree.component.spec.tsx",
+        "components/tree/src/tree.types.spec.ts"
+      ]
     },
     {
       "name": "SdTreeAutoIdPart",
