@@ -54,6 +54,11 @@ try {
  export const Label = () => <><SdLabel {...labelProps} /><input id="work" required /></>
  // @ts-expect-error labels have no model binding
  export const invalidLabel = <SdLabel model="hello" />
+ import { SdDatetime, type SdDatetimeModelValue } from '@sdcorejs/react/forms/datetime'
+ const instant: SdDatetimeModelValue = '2026/08/15 09:30:45'
+ export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
+ // @ts-expect-error Datetime only accepts defined wire encodings
+ export const badTransform = <SdDatetime transform="milliseconds" />
  import { SdDateRange, type SdDateRangeValue } from '@sdcorejs/react/forms/date-range'
  const period: SdDateRangeValue = {from:'2026/03/07',to:'2026/03/09'}
  export const Period = () => <SdDateRange model={period} onModelChange={v=>v.from?.trim()} />
@@ -167,6 +172,7 @@ try {
  assert.equal(renderToString(h(root.SdLabel,{label:null,helperText:'Info'})),'')
  assert.equal(new root.SdDateTimeService('UTC').toFormat(0,'yyyy/MM/dd'),'1970/01/01')
  assert.match(renderToString(h(root.SdDate,{model:'2026/08/15',label:'Delivery'})),/15[/]08[/]2026/)
+ assert.match(renderToString(h(root.SdDatetime,{model:'2026/08/15 09:30:45',showSeconds:true})),/15[/]08[/]2026 09:30:45/)
  assert.match(renderToString(h(root.SdDateRange,{model:{from:'2026/03/07',to:'2026/03/09'},viewed:true})),/07[/]03[/]2026 → 09[/]03[/]2026/)
  assert.equal(root.sdTimeToMinutes('00:15'),15)
  assert.equal(root.sdValidateTimeRange({from:'14:15',to:'12:15'}),'range')

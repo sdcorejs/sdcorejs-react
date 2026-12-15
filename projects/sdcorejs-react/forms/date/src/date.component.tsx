@@ -8,17 +8,14 @@ import {
   type Ref,
   type ReactNode,
 } from 'react';
-import { CalendarOutlined, CloseOutlined } from '@ant-design/icons';
-import { Input, type InputRef } from 'antd';
+import { CalendarField } from './calendar-field.js';
+import type { InputRef } from 'antd';
 import type { Operator, Size } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime, type SdDateTimeService } from '../../../services/date-time/index.js';
 import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
 import { noData } from '../../../components/operator/src/operator-adapter.js';
-import { SdModal, type SdModalRef } from '../../../components/modal/index.js';
-import { SdButton } from '../../../components/button/index.js';
-import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
-import { FieldLabel } from '../../label/src/label.component.js';
+import type { SdModalRef } from '../../../components/modal/index.js';
 import {
   useSdFormControl,
   type SdFormControl,
@@ -27,7 +24,6 @@ import {
   type SdLabelPlacement,
   type SdTemporalValueTransform,
 } from '../../models/index.js';
-import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
 import {
   formatDateInput,
   parseDateInput,
@@ -85,18 +81,7 @@ function useModelDay(value: SdDateModelValue, dates: SdDateTimeService) {
 
 /** A calendar day editor. Partial edits never replace the last committed model. */
 export function SdDate({ ref, ...props }: SdDateProps) {
-  const {
-    label,
-    helperText,
-    model,
-    transform,
-    operator,
-    operators,
-    onOperatorChange,
-    dateFilter,
-    autoId,
-    size = 'md',
-  } = props;
+  const { model, transform, operator, operators, onOperatorChange, dateFilter, size = 'md' } = props;
   const { t, locale } = useSdI18n();
   const dates = useSdDateTime();
   const generated = useId();
@@ -152,7 +137,7 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     requiredMessage: t('core.form.date.required'),
     validationError: issue,
   });
-  const { required, isInline, isViewed, readonly, disabled, visibleErrorMessage: error } = field;
+  const { isViewed, readonly, disabled } = field;
   const editable = !disabled && !readonly && !isViewed;
   function commit(next: Date | null) {
     if (!editable) return;
@@ -204,183 +189,50 @@ export function SdDate({ ref, ...props }: SdDateProps) {
       open();
     },
   }));
-  const hint = error ? id + '-error' : helperText ? id + '-hint' : undefined;
-  const name = props['aria-label'] || label || props.placeholder || field.name;
-  const link = safeViewLink(props.hyperlink);
-  if (isViewed) {
-    const rendered = props.renderView ? props.renderView(model, base) : base || '--';
-    return (
-      <div className="sd-input sd-date">
-        {label && <span className="sd-input__label">{label}</span>}
-        {link ? <a href={link}>{rendered}</a> : <span>{rendered}</span>}
-      </div>
-    );
-  }
+
   const pickerDay = asDay(selected, dates);
-  const pickerError = constraint(pickerDay);
-  const floating = props.labelPlacement !== 'top' && !isInline;
-  const pickerTitle = t('core.form.date.open-picker');
-  const auto = autoId ? 'forms-date-' + autoId : undefined;
   return (
-    <div className="sd-input sd-date" data-size={size} data-inline={isInline}>
-      <div
-        className="sd-input__field"
-        data-floating={floating && !!label}
-        data-raised={!!text || !!props.placeholder || props.floatLabel === 'always' || !!chip}
-      >
-        {label && <FieldLabel label={label} id={id} required={required} top={!isInline && !floating} />}
-        <Input
-          ref={input}
-          id={id}
-          name={field.name}
-          value={text}
-          autoComplete="off"
-          inputMode="numeric"
-          required={required}
-          disabled={disabled}
-          readOnly={readonly}
-          size={inputSizes[size]}
-          classNames={{ input: 'sd-input__editor', root: 'sd-input__control' }}
-          variant={
-            isInline
-              ? 'borderless'
-              : (props.appearance ?? props.form?.appearance) === 'fill'
-                ? 'filled'
-                : 'outlined'
-          }
-          placeholder={props.placeholder || 'dd/MM/yyyy'}
-          status={error ? 'error' : undefined}
-          aria-label={props['aria-label'] || (!label ? name : undefined)}
-          aria-invalid={!!error}
-          aria-describedby={hint}
-          aria-busy={field.pending || undefined}
-          data-autoid={auto}
-          data-disabled={disabled}
-          data-invalid={field.invalid}
-          data-empty={!day}
-          data-value={sdSerializeDataValue(field.value)}
-          data-required={required}
-          data-error-message={error}
-          onFocus={props.onSdFocus}
-          onBlur={finish}
-          onChange={(event) =>
-            type(
-              event.target.value,
-              event.target.selectionStart ?? event.target.value.length,
-              !(event.nativeEvent as InputEvent).inputType?.startsWith('delete'),
-            )
-          }
-          onKeyDown={(event) => {
-            if (event.nativeEvent.isComposing) return;
-            if (event.key === 'Enter') {
-              event.preventDefault();
-              finish();
-            }
-            if (event.key === 'ArrowDown' && event.altKey) {
-              event.preventDefault();
-              open();
-            }
-          }}
-          prefix={
-            chip ? (
-              <SdOperator
-                ref={menu}
-                model={operator}
-                operators={operators}
-                disabled={props.disabled}
-                readonly={readonly}
-                size={size === 'sm' ? 'sm' : 'md'}
-                active={!!day}
-                onModelChange={onOperatorChange}
-                onChosen={(op) => {
-                  if (noData(op)) {
-                    clear();
-                    queueMicrotask(() => menu.current?.focus());
-                  } else queueMicrotask(() => input.current?.focus());
-                }}
-              />
-            ) : undefined
-          }
-          suffix={
-            <>
-              {editable && props.clearable && !required && (!!day || !!text) && (
-                <button
-                  type="button"
-                  className="sd-input__clear"
-                  aria-label={t('core.form.select.clear')}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    clear();
-                    input.current?.focus();
-                  }}
-                >
-                  <CloseOutlined aria-hidden="true" />
-                </button>
-              )}
-              <button
-                type="button"
-                disabled={!editable}
-                className="sd-input__clear"
-                aria-label={pickerTitle}
-                aria-haspopup="dialog"
-                onClick={open}
-              >
-                <CalendarOutlined aria-hidden="true" />
-              </button>
-            </>
-          }
-        />
-      </div>
-      {(error || helperText) && (
-        <div className="sd-input__details">
-          <span
-            role={error ? 'alert' : undefined}
-            className={error ? (props.hideInlineError ? 'sd-input__hidden' : 'sd-input__error') : undefined}
-            id={hint}
-          >
-            {error || helperText}
-          </span>
-        </div>
-      )}
-      {editable && (
-        <SdModal
-          ref={modal}
-          title={pickerTitle + ' · ' + name}
-          enableBackdropClose
-          width="360px"
-          onSdClosed={() => input.current?.focus()}
-        >
-          <div className="sd-date__picker">
-            <input
-              type="date"
-              aria-label={name}
-              value={selected}
-              min={display(min, 'yyyy-MM-dd')}
-              max={display(max, 'yyyy-MM-dd')}
-              aria-invalid={!!pickerError}
-              onChange={(e) => select(e.target.value)}
-            />
-            <SdButton
-              title={t('core.confirm.title')}
-              type="fill"
-              color="primary"
-              disabled={!pickerDay || !!pickerError}
-              onClick={() => {
-                if (pickerDay && !pickerError) {
-                  field.markAsTouched();
-                  commit(pickerDay);
-                  modal.current?.forceClose();
-                }
-              }}
-            />
-            {pickerError && (
-              <span className="sd-input__error" role="alert">
-                {pickerError}
-              </span>
-            )}
-          </div>
-        </SdModal>
-      )}
-    </div>
+    <CalendarField
+      kind="date"
+      options={props}
+      field={field}
+      id={id}
+      input={input}
+      modal={modal}
+      base={base}
+      text={text}
+      placeholder="dd/MM/yyyy"
+      selected={selected}
+      select={select}
+      pickerValue={pickerDay}
+      pickerError={constraint(pickerDay)}
+      min={display(min, 'yyyy-MM-dd')}
+      max={display(max, 'yyyy-MM-dd')}
+      commit={commit}
+      type={type}
+      open={open}
+      clear={clear}
+      finish={finish}
+      prefix={
+        chip ? (
+          <SdOperator
+            ref={menu}
+            model={operator}
+            operators={operators}
+            disabled={props.disabled}
+            readonly={readonly}
+            size={size === 'sm' ? 'sm' : 'md'}
+            active={!!day}
+            onModelChange={onOperatorChange}
+            onChosen={(op) => {
+              if (noData(op)) {
+                clear();
+                queueMicrotask(() => menu.current?.focus());
+              } else queueMicrotask(() => input.current?.focus());
+            }}
+          />
+        ) : undefined
+      }
+    />
   );
 }

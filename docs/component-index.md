@@ -22,6 +22,7 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/forms/checkbox` | [SdCheckbox](../projects/sdcorejs-react/forms/checkbox/sd-checkbox.md) |
 | `/forms/date` | [SdDate](../projects/sdcorejs-react/forms/date/sd-date.md) |
 | `/forms/date-range` | [SdDateRange](../projects/sdcorejs-react/forms/date-range/sd-date-range.md) |
+| `/forms/datetime` | [SdDatetime](../projects/sdcorejs-react/forms/datetime/sd-datetime.md) |
 | `/forms/input` | [SdInput](../projects/sdcorejs-react/forms/input/sd-input.md) |
 | `/forms/input-color` | [SdInputColor](../projects/sdcorejs-react/forms/input-color/sd-input-color.md) |
 | `/forms/input-number` | [SdInputNumber](../projects/sdcorejs-react/forms/input-number/sd-input-number.md) |

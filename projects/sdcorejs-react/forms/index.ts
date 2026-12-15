@@ -14,3 +14,4 @@ export * from './time-range/index.js';
 export * from './label/index.js';
 export * from './date/index.js';
 export * from './date-range/index.js';
+export * from './datetime/index.js';

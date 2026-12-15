@@ -207,6 +207,10 @@
     "./forms/date-range": {
       "types": "./dist/forms/date-range/index.d.ts",
       "import": "./dist/forms/date-range/index.js"
+    },
+    "./forms/datetime": {
+      "types": "./dist/forms/datetime/index.d.ts",
+      "import": "./dist/forms/datetime/index.js"
     }
   },
   "peerDependencies": {

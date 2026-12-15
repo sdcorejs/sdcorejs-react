@@ -10315,13 +10315,12 @@
       "name": "SdDatetime",
       "angularPath": "forms/datetime/src/datetime.component.ts",
       "task": "P03-012",
-      "reactPath": null,
+      "reactPath": "forms/datetime",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "size",
@@ -10347,14 +10346,19 @@
         "transform",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdFocus"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "The native datetime-local panel follows the device locale. Inline mode uses a borderless input. See the datetime module guide for remaining checks."
+      ],
+      "verification": [
+        "forms/datetime/src/datetime.component.spec.tsx"
+      ]
     },
     {
       "name": "ɵSdCalendarHeader",

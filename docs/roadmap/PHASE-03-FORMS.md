@@ -68,3 +68,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 date field](checkpoints/P03-DATE.md) implements P03-010 controlled display and entry, draft and calendar validation, labels, calendar confirmation, time-zone conversion and transformed output. It remains partial pending the extended keyboard, filter and cross-control review. Continue with date ranges, date-time and input parity.
 
 [P03 calendar range](checkpoints/P03-RANGE.md) adds separate endpoints with one aggregate form registration, independent midnight conversion, inclusive calendar summaries, grouped events, cancellation on parent reset and shared selection. P03-011 remains partial for operators, floating labels and Angular close-event details.
+
+[P03 date and time](checkpoints/P03-DATETIME.md) implements P03-012 typed drafts, keyboard confirmation, time-zone aware output and native picker confirmation at minute and second precision. All declared Angular inputs and events have a React counterpart. The native panel, inline face and edge cases in the module contract keep the component partial.
