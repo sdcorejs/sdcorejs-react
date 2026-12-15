@@ -282,6 +282,10 @@ body {
       sans-serif;
     color: var(--fg);
   }
+  .docs p a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
   .docs :where(code) {
     font:
       0.91em/1.65 ui-monospace,

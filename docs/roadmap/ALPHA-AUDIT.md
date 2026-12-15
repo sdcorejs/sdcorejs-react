@@ -1,5 +1,24 @@
 # Core React alpha verification
 
+## Search and accessibility review · 2026-12-15
+
+The [search adapter revision](https://github.com/sdcorejs/sdcorejs-reactjs/commit/5bef3017b9f829419fcc37677423738b60ffd1e7) passed [Verify React](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49492984760). A separate installation matched all 503 files in that Git tree before the checks. The following results apply to that package. The subsequent changes affect the showcase, browser tests and documentation.
+
+| Check | Result |
+| --- | --- |
+| Clean installation | npm ci and npm run verify passed on Node 24.22.3 with npm 11.19.1. The optional watcher script remains unapproved. No permissions changed. |
+| Tests | 395 Vitest cases in 61 files. Line coverage 91.94%, statements 89.11%, functions 89.68%, branches 82.18%. 56 Chromium cases at desktop and mobile sizes. |
+| Consumer | React 19.0.0 and 19.3.1 with Ant Design 6.7.4. Checked declarations, rejection cases, SSR and 57 import paths including CSS. A pure utility import compiled to 216–219 bytes. |
+| Packaging | Both independently built archives matched byte for byte. 346 files, 682,944 bytes compressed, 2,943,295 unpacked. The SD stylesheet is 51,465 bytes, 9,072 with gzip. Both npm audits reported zero known findings. |
+| Angular | 118 entry points and 1,462 symbols at 81176b46. 55 verified, 228 partial, 1,163 planned, 16 Angular-specific. 56 React code paths and 393 root exports. Of 105 components, 3 have verified baselines, 36 are partial, 65 planned and 1 Angular-specific. |
+| Direct comparisons | 900 label cases, 1,200 inline text states and 360 search states, plus dedicated event checks. The [reproduction guide](../../scripts/parity/README.md) describes mask, clock, calendar and detector probes. The [serializer difference](../../projects/sdcorejs-react/utilities/data-state/README.md) remains open. |
+
+A separate check opened all 47 showcase routes in light mode at 1366 × 940 and dark mode at 390 × 844. All 94 pages had content, no uncaught page errors or failed local responses and no horizontal viewport overflow. Automated axe checks for WCAG 2.0 and 2.1 A and AA flagged links on the Angular and parity pages and text contrast on the dark theme preview. The fixes underline links in paragraphs and use the higher-contrast black or white text color for each custom primary color. Two new [regression cases](../../e2e/showcase.spec.ts) passed. Rechecking all 94 route and viewport pairs found no violations under those tags. This covers the initial rendered states. Physical assistive devices, scanner hardware, other browser engines and every interaction state still need assessment.
+
+The updated showcase index references 17 scripts, preloads and styles totaling 2,000,261 bytes, 503,704 when compressed separately with gzip level 6. Dynamic route chunks are outside that count. All five catalogs still load eagerly. The remaining work is in the [master plan](MASTER-PLAN.md). Release readiness is open.
+
+## Earlier audit at 16624fb
+
 This is a development audit of [16624fb](https://github.com/sdcorejs/sdcorejs-reactjs/commit/16624fb2cfb0839495df8e3cfe253dff96fde9b3) plus the [route cleanup scenario](../../e2e/cleanup.spec.ts). The library version is 0.1.0-alpha.0. The next development work is tracked in the [master plan](MASTER-PLAN.md). The current surface is unsuitable for a general compatibility claim or publication.
 
 ## Reproduced locally

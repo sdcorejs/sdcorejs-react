@@ -802,3 +802,27 @@ test('search field routes icon focus, keyboard clear and touch sizing', async ({
   await expect(page.locator('.feedback')).toContainText('model = "" · onModelChange × 2');
   await expect(clear).toHaveCount(0);
 });
+
+test('guide links stay distinguishable and custom theme colors keep readable text', async ({ page }) => {
+  test.setTimeout(90000);
+  for (const path of ['angular', 'parity']) {
+    await page.goto('/#' + path);
+    const link = page.locator('main .docs p a').first();
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+    await inspect(page);
+  }
+  await page.goto('/#theme');
+  await page.getByRole('button', { name: 'Chế độ tối' }).click();
+  const button = page.getByRole('button', { name: 'Bản xem trước' });
+  const color = page.getByLabel('Màu chính');
+  await expect(button).toHaveCSS('color', 'rgb(255, 255, 255)');
+  await inspect(page);
+  for (const [value, expected] of [
+    ['#fff4e0', 'rgb(0, 0, 0)'],
+    ['#121212', 'rgb(255, 255, 255)'],
+  ] as const) {
+    await color.fill(value);
+    await expect(button).toHaveCSS('color', expected);
+    await expect(page.locator('main pre').first()).toContainText(value);
+  }
+});
