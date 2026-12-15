@@ -1,6 +1,6 @@
 # SDCoreJS · Core React
 
-Build an enterprise UI library in React, strict TypeScript and Ant Design. Work in this existing checkout (/workspace/sdcorejs-reactjs). Cloud tasks are isolated. Do not create a worktree unless the user explicitly asks. Preserve edits and user configuration. No automatic commit, push, publish, release or deployment.
+Build an enterprise UI library in React, strict TypeScript and Ant Design. Work in this existing checkout (/workspace/sdcorejs-reactjs). Cloud tasks are isolated. Do not create a worktree unless the user explicitly asks. Preserve edits and user configuration. Commit and push only within current user authorization. Publication, release and deployment require separate explicit authorization.
 
 ## Sources and startup
 
@@ -27,8 +27,8 @@ Use project skills under .agents/skills for sdcorejs-react, sdcorejs-angular-to-
 ## Commands and evidence
 
 - `git status -sb`, `node -v`, `npm -v`, `bash /workspace/sdcorejs-cloud/maintain.sh verify` and `node /workspace/sdcorejs-cloud/inventory.mjs`. Inventory prints JSON only. Reconcile manually, never overwrite the tracker.
-- At onboarding React has no manifest. Do not add an application or ports during environment maintenance. When a manifest exists, inspect its scripts and packageManager first. Restore with the matching frozen lockfile command. Run declared checks from the React root (npm run typecheck, npm run lint, npm test, npm run build when defined). Report missing scripts, tests or services.
-- Only the separate fixture in /workspace/sdcorejs-cloud/smoke currently provides `npm run check`, `npm run typecheck`, `npm run lint`, `npm test`, `npm run build`, `npm run browser`, `npm run dev` (5173) and `npm run storybook` (6006). Its output verifies the tools only. Never substitute it for component parity tests.
+- React now uses npm workspaces. Run npm ci from the root. Use npm run dev for the interactive public reference. For a clean integration use npm run verify. Run npm run parity:check -- --live separately when the Angular checkout is available.
+- The Cloud smoke fixture is separate. It verifies installed tools only. Use the React root for package, consumer, showcase, browser and parity verification.
 - Full Cloud refresh from React root runs `bash /workspace/sdcorejs-cloud/maintain.sh setup`. It requires the published helper directory and write access to the user skill directory for a new installation or upgrade. Never put tokens in files or prompts.
 
 ## SDCoreJS React Agent Instructions

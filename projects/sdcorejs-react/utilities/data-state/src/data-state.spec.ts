@@ -14,3 +14,24 @@ describe('QA values', () => {
     expect(() => sdSerializeDataValue(new Date(NaN))).toThrow(RangeError);
   });
 });
+
+it('distinguishes array identity from array-like and falsey objects', () => {
+  for (const value of [
+    new Date(0),
+    new Set(),
+    new Map(),
+    { length: 0 },
+    new Uint8Array(),
+    0n,
+    Symbol('key'),
+    () => null,
+  ]) {
+    expect(sdIsEmpty(value)).toBe(false);
+  }
+  expect(sdIsEmpty(Array(1))).toBe(false);
+  expect(sdIsEmpty(Object.freeze([]))).toBe(true);
+  expect(sdIsEmpty(document.all)).toBe(document.all === undefined);
+});
+it('maintains a string when an object explicitly omits itself from JSON', () => {
+  expect(sdSerializeDataValue({ toJSON: () => undefined })).toBe('');
+});

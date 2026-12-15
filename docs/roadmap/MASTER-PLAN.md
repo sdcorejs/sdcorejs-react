@@ -11,7 +11,7 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 | [05](PHASE-05-SERVICES.md) | Services | In Progress | 2 | 26 |
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
 | [07](PHASE-07-PATTERNS.md) | Patterns | In Progress | 2 | 40 |
-| [08](PHASE-08-SYNC.md) | Sync | In Progress | 1 | 3 |
+| [08](PHASE-08-SYNC.md) | Sync | Verified | 4 | 0 |
 | [09](PHASE-09-RELEASE.md) | Release | Planned | 0 | 5 |
 
 Counts measure milestones and package reviews, not components. Package review includes every symbol mapped to that task, including a decision for internal or Angular-specific items. Phase scope can finish while broader per-symbol parity remains open. Continue P03-003 to P03-004 and outstanding forms. Independent P08 and P09 checks apply to the current surface only. Supporting parity tooling P08-002 was brought forward for integration checks.

@@ -16355,11 +16355,14 @@
       "angularPath": "utilities/data-state/src/data-state.ts",
       "task": "P05-024",
       "reactPath": "utilities/data-state",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "utilities/data-state/src/data-state.spec.ts"
-      ]
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdSerializeDataValue",
@@ -16370,6 +16373,11 @@
       "implementationStatus": "Partial",
       "verification": [
         "utilities/data-state/src/data-state.spec.ts"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Return an empty attribute when custom toJSON returns undefined. Angular can return undefined at runtime."
       ]
     },
     {

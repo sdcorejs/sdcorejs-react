@@ -45,6 +45,28 @@ try {
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
  import { SdInput } from '@sdcorejs/react/forms/input'
+ import { sdIsEmpty } from '@sdcorejs/react/utilities/data-state'
+ import { SdTable, type SdTableOption } from '@sdcorejs/react/components/table'
+ import { SdTree } from '@sdcorejs/react/components/tree'
+ import { SdModal } from '@sdcorejs/react/components/modal'
+ import { SdSideDrawer } from '@sdcorejs/react/components/side-drawer'
+ import { SdServicesProvider, useSdApi } from '@sdcorejs/react/services'
+ type RecordRow = { id:number, label:string }
+ const empty: (value:unknown)=>boolean = sdIsEmpty
+ const table: SdTableOption<RecordRow> = {
+   type:'local', rowKey:'id', items:()=>[],
+   columns:[{field:'label', title:'Customer', type:'string'}]
+ }
+ // @ts-expect-error fields must refer to a member of the row
+ const invalidField: SdTableOption<RecordRow>['rowKey'] = 'another'
+ export function useRecords() {
+   const api=useSdApi()
+   return (signal:AbortSignal)=>api.get<RecordRow[]>('/records',{signal})
+ }
+ export const Views=()=> <SdServicesProvider>
+   <SdModal title="Customers" beforeClose={async()=>empty([])}><SdTable option={table} /></SdModal>
+   <SdSideDrawer title="Regions"><SdTree items={[{id:'r',label:'Region',data:0}]} /></SdSideDrawer>
+ </SdServicesProvider>
  const configuration={language:'vi'} satisfies ISdCoreConfiguration
  export const Example=()=> {
  const {t}=useSdI18n()
@@ -85,6 +107,10 @@ try {
  import {SdInput} from '@sdcorejs/react/forms'
  import {useSdI18n} from '@sdcorejs/react/i18n'
  import {SdCoreProvider} from '@sdcorejs/react/core'
+ import {sdIsEmpty} from '@sdcorejs/react/utilities/data-state'
+ assert.equal(root.sdIsEmpty,sdIsEmpty)
+ assert.equal(sdIsEmpty([]),true)
+ assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
  assert.equal(root.SdInput,SdInput)
  assert.equal(root.SdCoreProvider,SdCoreProvider)

@@ -26,3 +26,7 @@ Only verified rows advance their own baseline. Inventory SHA is a comparison anc
 ## Remaining work and execution
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
+
+## Independent verification
+
+[P08 synchronization](checkpoints/P08-SYNC.md) exercises the four tooling tasks against the current inventory. After the first independently verified function, the historical diff groups the 1,461 comparison-only rows separately from the single verified row. The PDF change affects none of that verified row. Re-run the checks when upstream phases add or change mappings. The tooling gate does not close unimplemented product phases.
