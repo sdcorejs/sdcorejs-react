@@ -17,3 +17,4 @@ export * from './date-range/index.js';
 export * from './datetime/index.js';
 export * from './inline-text/index.js';
 export * from './tree-select/index.js';
+export * from './chip/index.js';

@@ -41,3 +41,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ## Tree selection
 
 [SdTreeSelect](../../projects/sdcorejs-react/forms/tree-select/sd-tree-select.md) uses a render function for node templates. The trigger uses combobox semantics with a dialog. A parent replacement of the key set dismisses obsolete pending changes. Identical selections stay silent. Disabled tree rows and unknown keys remain separate from filtered-out labels.
+
+### Editable chips
+
+[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) handles keyboard interaction inside a native input and a group of focusable items. React uses a static label and a controlled array. Missing lists register as empty arrays and the display collapses exactly equal entries. Browser tests cover duplicate announcements, focus and conditional removal. Material focus timing and visual parity still need comparison.

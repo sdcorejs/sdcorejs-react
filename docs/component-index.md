@@ -20,6 +20,7 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/core` | [SdCoreProvider](../projects/sdcorejs-react/core/README.md) |
 | `/forms/autocomplete` | [SdAutocomplete](../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md) |
 | `/forms/checkbox` | [SdCheckbox](../projects/sdcorejs-react/forms/checkbox/sd-checkbox.md) |
+| `/forms/chip` | [SdChip](../projects/sdcorejs-react/forms/chip/sd-chip.md) |
 | `/forms/date` | [SdDate](../projects/sdcorejs-react/forms/date/sd-date.md) |
 | `/forms/date-range` | [SdDateRange](../projects/sdcorejs-react/forms/date-range/sd-date-range.md) |
 | `/forms/datetime` | [SdDatetime](../projects/sdcorejs-react/forms/datetime/sd-datetime.md) |

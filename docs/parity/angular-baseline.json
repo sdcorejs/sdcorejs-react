@@ -10153,13 +10153,12 @@
       "name": "SdChip",
       "angularPath": "forms/chip/src/chip.component.ts",
       "task": "P03-008",
-      "reactPath": null,
+      "reactPath": "forms/chip",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "appearance",
@@ -10188,13 +10187,18 @@
         "hyperlink",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/chip/src/chip.component.spec.tsx"
+      ]
     },
     {
       "name": "SdDateRange",

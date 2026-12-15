@@ -7,6 +7,8 @@ import {
   SdSelect,
   SdTreeSelect,
   type SdTreeSelectModel,
+  SdChip,
+  type SdChipValue,
   SdAutocomplete,
   SdRadio,
   SdSwitch,
@@ -50,6 +52,7 @@ const venues = [
 function Schedule() {
   const form = useSdForm();
   const [title, rename] = useState<string | null>(null);
+  const [topics, setTopics] = useState<SdChipValue[]>([]);
   const [teams, pickTeams] = useState<SdTreeSelectModel<number>>([3]);
   const [site, locate] = useState<SdSelectValue>(null);
   const [instructor, assign] = useState<string | number | null>(null);
@@ -131,6 +134,16 @@ function Schedule() {
             onSdChange={updated}
           />
         </div>
+        <SdChip
+          form={form}
+          name="topics"
+          label="Chủ đề"
+          model={topics}
+          onModelChange={setTopics}
+          onSdChange={updated}
+          clearable
+          maxCount={4}
+        />
         <SdTreeSelect
           name="teams"
           label="Nhóm tham dự"

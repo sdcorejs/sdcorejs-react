@@ -1,4 +1,6 @@
 import {
+  SdChip,
+  type SdChipValue,
   SdAutocomplete,
   SdSelect,
   SdTreeSelect,
@@ -28,6 +30,17 @@ const cities = [
 const cityProps = `label="Thành phố" items={${JSON.stringify(cities)}}
     valueField="id" displayField="name"`;
 export const editors = [
+  field<SdChipValue[]>(
+    'chip',
+    'SdChip',
+    'Nhập từng chủ đề bằng Enter hoặc dán nhiều dòng. Mục Nội bộ luôn được giữ lại.',
+    ['Nội bộ', 'Đào tạo', 'Hội thảo'],
+    'label="Chủ đề" maxVisible={2} maxCount={5} removable={v=>v!=="Nội bộ"} clearable',
+    (p) => (
+      <SdChip {...p} label="Chủ đề" maxVisible={2} maxCount={5} removable={(v) => v !== 'Nội bộ'} clearable />
+    ),
+    'SdChipValue[]',
+  ),
   field<SdDateModelValue>(
     'date',
     'SdDate',

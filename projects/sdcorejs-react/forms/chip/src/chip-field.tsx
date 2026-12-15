@@ -1,0 +1,220 @@
+import { useState, type ReactNode } from 'react';
+import { CloseOutlined, LockOutlined } from '@ant-design/icons';
+import { useSdI18n } from '../../../core/index.js';
+import type { SdFormControl } from '../../models/index.js';
+import { FieldLabel } from '../../label/src/label.component.js';
+import { safeViewLink } from '../../input/src/input.adapter.js';
+import type { ChipOptions, SdChipValue } from './chip.types.js';
+
+type ChipKind = 'chip' | 'chip-calendar';
+export function useChipLabels(
+  kind: ChipKind,
+  count: number,
+  props: { minCount?: number; maxCount?: number; min?: number; max?: number },
+) {
+  const { t } = useSdI18n();
+  const min = props.minCount ?? props.min ?? 0;
+  const max = props.maxCount ?? props.max ?? 0;
+  const validationError =
+    count > 0 && count < min
+      ? t(`core.form.${kind}.minlength`, { min })
+      : max > 0 && count > max
+        ? t(`core.form.${kind}.maxlength`, { max })
+        : undefined;
+  return {
+    max,
+    full: max > 0 && count >= max,
+    validationError,
+    requiredMessage: t(`core.form.${kind}.required`),
+  };
+}
+export function mayRemove<V>(value: V, removable?: boolean | ((item: V) => boolean)) {
+  return typeof removable === 'function' ? removable(value) : removable !== false;
+}
+
+interface FieldProps<V extends SdChipValue, M> {
+  kind: ChipKind;
+  options: ChipOptions<V, M>;
+  field: SdFormControl<M>;
+  values: readonly V[];
+  id: string;
+  text: (v: V) => string;
+  duplicate?: string;
+  inputError?: string;
+  focus: () => void;
+  blur?: () => void;
+  remove: (v: V) => void;
+  clear: () => void;
+  locked?: () => void;
+  children: (folded: boolean, errorId: string | undefined, last: () => void) => ReactNode;
+  message?: ReactNode;
+}
+export function ChipField<V extends SdChipValue, M>({
+  kind,
+  options,
+  field,
+  id,
+  values,
+  text,
+  duplicate,
+  inputError,
+  remove,
+  clear,
+  focus,
+  blur,
+  locked,
+  children,
+  message,
+}: FieldProps<V, M>) {
+  const { t } = useSdI18n();
+  const [within, setWithin] = useState(false);
+  const { label, size = 'md', removable, maxVisible, clearable, hideInlineError } = options;
+  const { required, disabled, readonly, isInline, isViewed } = field;
+  const editable = !disabled && !readonly && !isViewed;
+  const error = inputError || (field.touched ? field.errorMessage : undefined);
+  const max = options.maxCount ?? options.max ?? 0;
+  if (isViewed) {
+    const url = safeViewLink(options.hyperlink);
+    const content = options.renderView ? options.renderView(values) : values.map(text).join(', ') || '--';
+    return (
+      <div className="sd-input">
+        {label && <span className="sd-input__label">{label}</span>}
+        {url ? <a href={url}>{content}</a> : <span>{content}</span>}
+      </div>
+    );
+  }
+  const shown = within || maxVisible == null || maxVisible < 0 ? values : values.slice(0, maxVisible);
+  const more = values.length - shown.length;
+  const lockedLabel = t(`core.form.${kind}.locked`);
+  const allowClear = editable && clearable && !required;
+  const errorId = error ? id + '-error' : undefined;
+  const clearLabel = t(`core.form.${kind}.clear`);
+  const last = () => {
+    const target = document.getElementById(id + '-chip-' + (values.length - 1));
+    target?.focus();
+  };
+  return (
+    <div
+      className="sd-input sd-chip-field"
+      data-size={size}
+      data-inline={isInline}
+      data-invalid={!!error}
+      onFocus={() => setWithin(true)}
+      onBlur={(e) => {
+        if (e.currentTarget.contains(e.relatedTarget)) return;
+        setWithin(false);
+        field.markAsTouched();
+        blur?.();
+      }}
+    >
+      {label && (
+        <FieldLabel label={label} required={required} id={id} top={options.labelPlacement === 'top'} />
+      )}
+      <div
+        className="sd-chip-field__row"
+        data-appearance={options.appearance ?? options.form?.appearance ?? 'outline'}
+      >
+        <div className="sd-chip-field__items">
+          {shown.map((v, i) => {
+            const allowed = mayRemove(v, removable);
+            const title = text(v);
+            const removeLabel =
+              kind === 'chip'
+                ? t('core.form.chip.remove', { value: title })
+                : t('core.form.chip-calendar.remove', { date: title });
+            return (
+              <span
+                key={typeof v + '-' + v}
+                role="group"
+                aria-label={allowed ? title : title + ', ' + lockedLabel}
+                id={id + '-chip-' + i}
+                className="sd-chip-field__item"
+                data-locked={!allowed}
+                data-duplicate={String(v) === duplicate}
+                tabIndex={-1}
+                onKeyDown={(e) => {
+                  if (!editable) return;
+                  if (e.key === 'Delete' || e.key === 'Backspace') {
+                    e.preventDefault();
+                    if (allowed) remove(v);
+                    else locked?.();
+                  }
+                  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    const n = i + (e.key === 'ArrowLeft' ? -1 : 1);
+                    if (n >= shown.length) focus();
+                    else if (n >= 0) e.currentTarget.ownerDocument.getElementById(id + '-chip-' + n)?.focus();
+                  }
+                }}
+              >
+                <span className="sd-chip-field__text" title={title}>
+                  {title}
+                </span>
+                {editable &&
+                  (allowed ? (
+                    <button
+                      type="button"
+                      aria-label={removeLabel}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => remove(v)}
+                    >
+                      <CloseOutlined aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <span title={lockedLabel}>
+                      <LockOutlined aria-hidden="true" />
+                    </span>
+                  ))}
+              </span>
+            );
+          })}
+          {!!more && (
+            <button
+              type="button"
+              className="sd-chip-field__more"
+              disabled={disabled}
+              aria-label={t(`core.form.${kind}.more`, { count: more })}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={focus}
+            >
+              +{more}
+            </button>
+          )}
+          {children(!!more, errorId, last)}
+        </div>
+        {allowClear && (
+          <button
+            type="button"
+            className="sd-input__clear"
+            aria-label={clearLabel}
+            title={clearLabel}
+            disabled={!values.some((v) => mayRemove(v, removable))}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={clear}
+          >
+            <CloseOutlined aria-hidden="true" />
+          </button>
+        )}
+      </div>
+      <div className="sd-input__details">
+        {error && (
+          <span
+            id={errorId}
+            role="alert"
+            className={hideInlineError ? 'sd-input__hidden' : 'sd-input__error'}
+          >
+            {error}
+          </span>
+        )}
+        {max > 0 && (
+          <span className="sd-input__counter">
+            {values.length}/{max}
+          </span>
+        )}
+      </div>
+      <span className="sd-input__hidden" role="status">
+        {message}
+      </span>
+    </div>
+  );
+}

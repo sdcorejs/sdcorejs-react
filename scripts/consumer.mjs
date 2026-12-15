@@ -83,6 +83,11 @@ try {
  export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
  // @ts-expect-error Datetime only accepts defined wire encodings
  export const badTransform = <SdDatetime transform="milliseconds" />
+ import {SdChip, type SdChipValue} from '@sdcorejs/react/forms/chip'
+ const tags: SdChipValue[] = [0,'a']
+ export const StableTags = () => <SdChip model={tags} removable={v => v !== 0} onModelChange={v => v.map(String)}/>
+ // @ts-expect-error chip lists exclude object values
+ export const badChip = <SdChip model={[{id:1}]} />
  import {SdTreeSelect, normalizeTreeSelectKeys, type SdTreeSelectModel, type SdTreeSelectTemplateContext} from '@sdcorejs/react/forms/tree-select'
  type Team = {code:number, meta:{label:string}}
  const groups: SdTreeSelectModel<number> = [0]
@@ -192,6 +197,7 @@ try {
  assert.equal(sdIsEmpty([]),true)
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
+ assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
  assert.equal(root.SdInput,SdInput)
  assert.deepEqual(root.normalizeTreeSelectKeys([0,1],false),[0])
  assert.match(renderToString(h(root.SdTreeSelect,{viewed:true,items:[{id:'a',label:'HQ',data:{key:0,text:'HQ'}}],valueField:'key',displayField:'text',model:0})),/HQ/)

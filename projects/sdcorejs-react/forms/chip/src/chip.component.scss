@@ -1,0 +1,113 @@
+.sd-chip-field {
+  --sd-chip-height: 28px;
+  &[data-size='sm'] {
+    --sd-chip-height: 24px;
+  }
+  &[data-size='lg'] {
+    --sd-chip-height: 34px;
+  }
+  &__row,
+  &__items,
+  &__item,
+  &__more {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    min-width: 0;
+  }
+  &__row {
+    min-height: var(--sd-input-height);
+    padding: 4px 8px;
+    border: 1px solid var(--sd-text-secondary, #44474f);
+    color: inherit;
+    border-radius: 6px;
+    &[data-appearance='fill'] {
+      background: color-mix(in srgb, currentColor 5%, transparent);
+    }
+    &:focus-within {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+      outline-offset: 1px;
+    }
+  }
+  &[data-invalid='true'] &__row {
+    border-color: var(--sd-error, #ba1a1a);
+  }
+  &[data-inline='true'] &__row {
+    border-color: transparent;
+  }
+  &__items {
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  &__item,
+  &__more {
+    color: inherit;
+    background: var(--sd-surface, white);
+    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    border-radius: 6px;
+    padding: 0 6px;
+    min-height: var(--sd-chip-height);
+    max-width: 100%;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 14px;
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    }
+  }
+  &__item[data-locked='true'] {
+    background: color-mix(in srgb, currentColor 9%, transparent);
+  }
+  &__item[data-duplicate='true'] {
+    outline: 2px solid var(--sd-primary, #005cbb);
+  }
+  &__item button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    min-width: 22px;
+    min-height: 22px;
+    cursor: pointer;
+  }
+  &__more {
+    cursor: pointer;
+  }
+  &__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 240px;
+  }
+  &__editor {
+    flex: 1 1 80px;
+    min-width: min(80px, 100%);
+    max-width: 100%;
+    min-height: var(--sd-chip-height);
+    background: transparent;
+    color: inherit;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    &:focus {
+      outline: none;
+    }
+    &::placeholder {
+      color: var(--sd-text-secondary, #44474f);
+      opacity: 1;
+    }
+    &[data-folded='true'] {
+      min-width: 1px;
+      flex-basis: 1px;
+    }
+  }
+  @media (pointer: coarse) {
+    &__editor {
+      font-size: 16px;
+    }
+    &__item button {
+      min-width: 28px;
+      min-height: 28px;
+    }
+  }
+}

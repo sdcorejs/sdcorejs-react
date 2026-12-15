@@ -560,6 +560,10 @@ test('training form submits visible fields, excludes disabled site, and resets d
   for (const field of [title, lecturer, site]) await expect(field).toHaveAttribute('aria-invalid', 'true');
   await inspect(page);
   await title.fill('  Kỹ năng bán hàng  ');
+  const topic = form.getByRole('textbox', { name: 'Chủ đề' });
+  await topic.fill('Chăm sóc');
+  await topic.press('Enter');
+  await expect(form.getByRole('group', { name: 'Chăm sóc' })).toBeVisible();
   await lecturer.click();
   await lecturer.fill('Mai');
   await page.getByText('Lê Mai', { exact: true }).last().click();
@@ -577,7 +581,7 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await start.fill('09:15');
   await save.click();
   await expect(result).toBeVisible();
-  const shared = { title: 'Kỹ năng bán hàng', instructor: 0, teams: [3] };
+  const shared = { title: 'Kỹ năng bán hàng', instructor: 0, teams: [3], topics: ['Chăm sóc'] };
   expect(JSON.parse(await result.innerText())).toEqual({
     ...shared,
     site: 0,
@@ -628,6 +632,7 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await expect(alarm).toHaveAttribute('aria-invalid', 'true');
   await form.getByRole('button', { name: 'Đặt lại' }).click();
   await expect(title).toHaveValue('');
+  await expect(form.getByRole('group', { name: 'Chăm sóc' })).toHaveCount(0);
   await expect(site).toBeEnabled();
   await expect(alarm).toHaveCount(0);
   await expect(form.getByRole('alert')).toHaveCount(0);
@@ -666,5 +671,28 @@ test('tree select preserves pending choices across filters and cancels without e
   await expect(feedback).toContainText('model = [0,1,2,3] · onModelChange × 1');
   await stage.getByRole('button', { name: 'Xóa lựa chọn' }).click();
   await expect(feedback).toContainText('model = [] · onModelChange × 2');
+  await inspect(page);
+});
+
+test('chip expands, announces duplicates, restores keyboard focus and preserves locked values', async ({
+  page,
+}) => {
+  await page.goto('/#chip');
+  const stage = page.locator('.stage');
+  const input = stage.getByRole('textbox', { name: 'Chủ đề' });
+  await stage.getByRole('button', { name: 'Xem thêm 1' }).click();
+  await expect(input).toBeFocused();
+  await input.fill('Nội bộ');
+  await input.press('Enter');
+  await expect(stage.locator('.sd-chip-field').getByRole('status')).toContainText('đã có');
+  await expect(page.locator('.feedback')).toContainText('onModelChange × 0');
+  await input.press('ArrowLeft');
+  const last = stage.getByRole('group', { name: 'Hội thảo' });
+  await expect(last).toBeFocused();
+  await last.press('Delete');
+  await expect(input).toBeFocused();
+  await expect(last).toHaveCount(0);
+  await stage.getByRole('button', { name: 'Xoá tất cả' }).click();
+  await expect(page.locator('.feedback')).toContainText('model = ["Nội bộ"] · onModelChange × 2');
   await inspect(page);
 });

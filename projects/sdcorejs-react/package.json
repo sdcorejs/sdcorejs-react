@@ -219,6 +219,10 @@
     "./forms/tree-select": {
       "types": "./dist/forms/tree-select/index.d.ts",
       "import": "./dist/forms/tree-select/index.js"
+    },
+    "./forms/chip": {
+      "types": "./dist/forms/chip/index.d.ts",
+      "import": "./dist/forms/chip/index.js"
     }
   },
   "peerDependencies": {

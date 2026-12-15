@@ -29,7 +29,7 @@ export function field<T>(
       count((n) => n + 1);
     };
     const code = `import { useState } from 'react';
-import { ${name}${initialType.startsWith('Sd') ? ', type ' + initialType.split('<')[0] : ''} } from '@sdcorejs/react/forms/${path}';
+import { ${name}${initialType.startsWith('Sd') ? ', type ' + initialType.split(/[<[]/)[0] : ''} } from '@sdcorejs/react/forms/${path}';
 
 export function Example() {
   const [model, setModel] = useState<${initialType}>(${JSON.stringify(initial)});

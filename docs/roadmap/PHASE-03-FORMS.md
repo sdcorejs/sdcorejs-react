@@ -78,3 +78,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 training schedule](checkpoints/P03-SCHEDULE.md) extends P03-004 with all currently implemented choice, date and time editors. The browser test compares complete objects for two schedules, checks disabled and unmounted fields and resets an invalid draft. Add tree select and the two remaining chip controls when available.
 
 [P03 tree select](checkpoints/P03-TREE-SELECT.md) extends P03-004 with attendee groups. P03-028 now supports filtering, static and lazy sources, nested labels, disabled descendants, unknown keys and typed renderNode. The normalization helper has a verified baseline. The overall component remains partial.
+
+[P03 chips](checkpoints/P03-CHIP.md) adds editable training topics to P03-004. P03-008 covers paste, validation, locked entries, folding and keyboard interaction. The Angular comparison remains partial. Next add multi-date selection under P03-009.

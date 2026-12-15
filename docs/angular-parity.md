@@ -30,7 +30,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdCard | `sd-card` | `components/card/src/card.component.ts` | `components/card` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/card/src/card.component.spec.tsx` |
 | SdCardGroup | `sd-card-group` | `components/card/src/card-group.component.ts` | `components/card` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/card/src/card.component.spec.tsx` |
 | SdCheckbox | `sd-checkbox` | `forms/checkbox/src/checkbox.component.ts` | `forms/checkbox` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/checkbox/src/checkbox.component.spec.tsx` |
-| SdChip | `sd-chip` | `forms/chip/src/chip.component.ts` | — | unported | baseline | — | — |
+| SdChip | `sd-chip` | `forms/chip/src/chip.component.ts` | `forms/chip` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/chip/src/chip.component.spec.tsx` |
 | SdChipCalendar | `sd-chip-calendar` | `forms/chip-calendar/src/chip-calendar.component.ts` | — | unported | baseline | — | — |
 | SdCKEditorStyles | `sd-ckeditor-styles` | `components/ckeditor-styles/src/ckeditor-styles.component.ts` | — | unported | baseline | — | — |
 | SdCodeEditor | `sd-code-editor` | `components/code-editor/src/code-editor.component.ts` | — | unported | baseline | — | — |
