@@ -1,0 +1,63 @@
+// Restrict every declaration to a Core subtree. No document reset or bundled fonts.
+.sd-core {
+  color: var(--sd-text);
+  background-color: var(--sd-surface);
+  font-family: var(--sd-font-family);
+  font-size: var(--sd-font-size);
+  line-height: 1.5;
+
+  @each $size in 0, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48 {
+    --sd-space-#{$size}: #{$size}px;
+  }
+  @each $size in 2, 4, 6, 8, 10, 12, 16, 24, 999 {
+    --sd-radius-#{$size}: #{$size}px;
+  }
+  @each $size in 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 48 {
+    --sd-font-size-#{$size}: #{$size}px;
+  }
+  @each $size in 16, 18, 20, 22, 24, 28 {
+    --sd-line-height-#{$size}: #{$size}px;
+  }
+  --sd-font-weight-regular: 400;
+  --sd-font-weight-medium: 500;
+  --sd-font-weight-semibold: 600;
+  --sd-font-weight-bold: 700;
+  --sd-focus-ring-width: 2px;
+  --sd-focus-ring-offset: 2px;
+  --sd-text-muted: color-mix(in srgb, var(--sd-text) 62%, transparent);
+  --sd-disabled-text: color-mix(in srgb, var(--sd-text) 60%, transparent);
+  --sd-disabled-bg: color-mix(in srgb, var(--sd-text) 8%, transparent);
+  --sd-surface-inverse: var(--sd-text);
+  --sd-text-on-solid: var(--sd-primary-contrast);
+  --sd-link: var(--sd-primary);
+  --sd-overlay-surface: var(--sd-surface);
+  --sd-border-danger: var(--sd-error);
+  --sd-border-focus: var(--sd-primary);
+  --sd-focus-ring-color: var(--sd-primary);
+  --sd-control-border: color-mix(in srgb, var(--sd-border-strong) 60%, var(--sd-surface));
+  --sd-control-border-hover: var(--sd-border-strong);
+  --sd-control-border-focus: var(--sd-border-focus);
+  --sd-control-border-disabled: var(--sd-border);
+  --sd-control-bg-disabled: var(--sd-disabled-bg);
+  --sd-control-ring: 0 0 0 3px color-mix(in srgb, var(--sd-focus-ring-color) 20%, transparent);
+  --sd-control-ring-error: 0 0 0 3px color-mix(in srgb, var(--sd-error) 18%, transparent);
+  --sd-overlay-backdrop: color-mix(in srgb, black 32%, transparent);
+
+  @each $family in primary, secondary, info, success, warning, error {
+    --sd-#{$family}-light: color-mix(in srgb, var(--sd-#{$family}) 14%, white);
+    --sd-#{$family}-dark: color-mix(in srgb, var(--sd-#{$family}) 84%, black);
+  }
+  --sd-secondary-light: color-mix(in srgb, var(--sd-secondary) 12%, white);
+
+  &[data-sd-theme='dark'] {
+    --sd-overlay-backdrop: color-mix(in srgb, black 60%, transparent);
+    @each $family in primary, secondary, info, success, warning, error {
+      --sd-#{$family}-light: color-mix(in srgb, var(--sd-#{$family}) 16%, var(--sd-surface));
+      --sd-#{$family}-dark: color-mix(in srgb, var(--sd-#{$family}) 72%, white);
+    }
+  }
+  @each $family in info, success, warning, error {
+    --sd-status-#{$family}-bg: var(--sd-#{$family}-light);
+    --sd-status-#{$family}-fg: var(--sd-#{$family}-dark);
+  }
+}

@@ -1,0 +1,160 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
+import { theme } from 'antd';
+import { SD_THEME_TOKENS } from '../assets/index.js';
+import { SdCoreProvider, useSdConfiguration, useSdI18n, useSdTheme, useSdCore } from './index.js';
+
+function Settings({ id = 'settings' }: { id?: string }) {
+  const configuration = useSdConfiguration();
+  const active = useSdTheme();
+  const { t } = useSdI18n();
+  return (
+    <output data-testid={id}>
+      {[
+        configuration.language,
+        configuration.timeZone,
+        configuration.format.number,
+        active.mode,
+        active.tokens.primary,
+        t('core.common.cancel'),
+      ].join('|')}
+    </output>
+  );
+}
+
+function AntProbe() {
+  const { token } = theme.useToken();
+  return <span>{[token.colorPrimary, token.controlHeight, token.fontSize].join('|')}</span>;
+}
+
+describe('SdCoreProvider', () => {
+  it('supplies defaults with or without a provider', () => {
+    render(
+      <>
+        <Settings id="bare" />
+        <SdCoreProvider>
+          <Settings />
+        </SdCoreProvider>
+      </>,
+    );
+    expect(screen.getAllByText('vi|local|1,234,567.89|light|#005cbb|Hủy')).toHaveLength(2);
+  });
+
+  it('inherits settings without leaking nested overrides or modifying caller objects', () => {
+    const tokens = Object.freeze({ primary: '#445566' });
+    const configuration = Object.freeze({
+      language: 'en',
+      timeZone: 'Asia/Ho_Chi_Minh',
+      theme: 'dark',
+      tokens,
+      format: Object.freeze({ number: '1.234.567,89' }),
+    } as const);
+    render(
+      <SdCoreProvider configuration={configuration}>
+        <SdCoreProvider configuration={{ language: 'zh', theme: 'light', tokens: { primary: '#334455' } }}>
+          <Settings id="child" />
+        </SdCoreProvider>
+        <Settings />
+      </SdCoreProvider>,
+    );
+    expect(screen.getByTestId('child').textContent).toBe(
+      'zh|Asia/Ho_Chi_Minh|1.234.567,89|light|#334455|取消',
+    );
+    expect(screen.getByTestId('settings').textContent).toBe(
+      'en|Asia/Ho_Chi_Minh|1.234.567,89|dark|#445566|Cancel',
+    );
+    expect(configuration.tokens).toEqual({ primary: '#445566' });
+  });
+
+  it('updates CSS, Ant tokens and language in exactly one mounted root', () => {
+    const first = render(
+      <SdCoreProvider>
+        <Settings />
+        <AntProbe />
+      </SdCoreProvider>,
+    );
+    render(
+      <SdCoreProvider configuration={{ language: 'ko' }}>
+        <Settings id="second" />
+      </SdCoreProvider>,
+    );
+    expect(screen.getByText('#005cbb|40|14')).toBeDefined();
+    first.rerender(
+      <SdCoreProvider
+        configuration={{
+          language: 'en',
+          theme: 'dark',
+          timeZone: 'UTC',
+          tokens: { primary: '#55ffaa', controlHeightMd: 46, fontSize: 16 },
+        }}
+      >
+        <Settings />
+        <AntProbe />
+      </SdCoreProvider>,
+    );
+    expect(screen.getByText('#55ffaa|46|16')).toBeDefined();
+    const root = screen.getByTestId('settings').parentElement!;
+    expect(root.lang).toBe('en-US');
+    expect(root.dataset.sdTheme).toBe('dark');
+    expect(root.style.getPropertyValue('--sd-primary')).toBe('#55ffaa');
+    expect(root.style.getPropertyValue('--sd-control-height-md')).toBe('46px');
+    expect(root.style.getPropertyValue('--sd-surface')).toBe('#121316');
+    expect(screen.getByTestId('second').textContent).toBe('ko|local|1,234,567.89|light|#005cbb|취소');
+    first.rerender(
+      <SdCoreProvider>
+        <Settings />
+        <AntProbe />
+      </SdCoreProvider>,
+    );
+    expect(screen.getByText('#005cbb|40|14')).toBeDefined();
+    expect(root.dataset.sdTheme).toBe('light');
+  });
+
+  it('exposes the same snapshots via useSdCore and individual hooks', () => {
+    function Snapshot() {
+      const core = useSdCore();
+      const theme = useSdTheme();
+      const config = useSdConfiguration();
+      const i18n = useSdI18n();
+      return (
+        <span>{String(core.theme === theme && core.configuration === config && core.i18n === i18n)}</span>
+      );
+    }
+    render(
+      <SdCoreProvider>
+        <Snapshot />
+      </SdCoreProvider>,
+    );
+    expect(screen.getByText('true')).toBeDefined();
+  });
+
+  it.each(['+07:00', 'Mars/Base', ''])('rejects invalid time zone "%s" during SSR', (timeZone) => {
+    expect(() => renderToString(<SdCoreProvider configuration={{ timeZone }} />)).toThrow(
+      /ISdCoreConfiguration.timeZone/,
+    );
+  });
+
+  it.each(['light', 'dark'] as const)(
+    'maintains readable default text and primary contrast in %s',
+    (mode) => {
+      function luminance(hex: string) {
+        const linear = (offset: number) => {
+          const x = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+          return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+        };
+        return 0.2126 * linear(1) + 0.7152 * linear(3) + 0.0722 * linear(5);
+      }
+      const tokens = SD_THEME_TOKENS[mode];
+      for (const [fg, bg] of [
+        [tokens.text, tokens.surface],
+        [tokens.primary, tokens.primaryContrast],
+        [tokens.error, tokens.surface],
+      ] as const) {
+        const a = luminance(fg),
+          b = luminance(bg);
+        expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(4.5);
+      }
+    },
+  );
+});

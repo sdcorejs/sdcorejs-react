@@ -22,7 +22,44 @@
     "./utilities/data-state": {
       "types": "./dist/utilities/data-state/index.d.ts",
       "import": "./dist/utilities/data-state/index.js"
-    }
+    },
+    "./configurations": {
+      "types": "./dist/configurations/index.d.ts",
+      "import": "./dist/configurations/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./assets": {
+      "types": "./dist/assets/index.d.ts",
+      "import": "./dist/assets/index.js"
+    },
+    "./i18n": {
+      "types": "./dist/i18n/index.d.ts",
+      "import": "./dist/i18n/index.js"
+    },
+    "./i18n/locales/vi": {
+      "types": "./dist/i18n/locales/vi/index.d.ts",
+      "import": "./dist/i18n/locales/vi/index.js"
+    },
+    "./i18n/locales/ja": {
+      "types": "./dist/i18n/locales/ja/index.d.ts",
+      "import": "./dist/i18n/locales/ja/index.js"
+    },
+    "./i18n/locales/ko": {
+      "types": "./dist/i18n/locales/ko/index.d.ts",
+      "import": "./dist/i18n/locales/ko/index.js"
+    },
+    "./i18n/locales/zh": {
+      "types": "./dist/i18n/locales/zh/index.d.ts",
+      "import": "./dist/i18n/locales/zh/index.js"
+    },
+    "./i18n/locales/en": {
+      "types": "./dist/i18n/locales/en/index.d.ts",
+      "import": "./dist/i18n/locales/en/index.js"
+    },
+    "./assets/css/sd-core.css": "./dist/assets/css/sd-core.css"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -34,6 +71,6 @@
     "@ant-design/icons": "6.3.4"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.json"
+    "build": "vite build && tsc -p tsconfig.json && sass --style=compressed --no-source-map sd-core.scss dist/assets/css/sd-core.css"
   }
 }

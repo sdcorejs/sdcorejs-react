@@ -9204,33 +9204,67 @@
       "name": "ISdCoreConfiguration",
       "angularPath": "configurations/src/sd-core.configuration.ts",
       "task": "P02-002",
-      "reactPath": null,
+      "reactPath": "configurations",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "core/provider.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React configuration has additional theme and translation settings."
+      ]
     },
     {
       "name": "SD_CORE_CONFIGURATION",
       "angularPath": "configurations/src/sd-core.configuration.ts",
       "task": "P02-002",
-      "reactPath": null,
+      "reactPath": "configurations",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "reactName": "useSdConfiguration",
+      "verification": [
+        "core/provider.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React configuration has additional theme and translation settings."
+      ]
     },
     {
       "name": "SdTimeZone",
       "angularPath": "configurations/src/sd-core.configuration.ts",
       "task": "P02-002",
-      "reactPath": null,
+      "reactPath": "configurations",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "core/provider.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React configuration has additional theme and translation settings."
+      ]
     },
     {
       "name": "provideSdCore",
       "angularPath": "core/index.ts",
       "task": "P02-002",
-      "reactPath": null,
+      "reactPath": "core",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "reactName": "SdCoreProvider",
+      "verification": [
+        "core/provider.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Provider and hooks replace Angular injection and global side effects."
+      ]
     },
     {
       "name": "SdDesktopDirective",
@@ -11445,17 +11479,33 @@
       "name": "EN_MESSAGES",
       "angularPath": "i18n/src/en.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "I18N_MESSAGES",
       "angularPath": "i18n/src/i18n.messages.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "SD_I18N_PRELOADED",
@@ -11485,17 +11535,22 @@
       "name": "I18nService",
       "angularPath": "i18n/src/i18n.service.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "core",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Provider and hooks replace Angular injection and global side effects."
+      ],
+      "verification": [
+        "core/provider.spec.tsx"
+      ],
+      "reactName": "useSdI18n"
     },
     {
       "name": "I18N_STORAGE_KEY",
@@ -11509,49 +11564,97 @@
       "name": "CustomLanguageProvider",
       "angularPath": "i18n/src/i18n.types.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "I18nCatalog",
       "angularPath": "i18n/src/i18n.types.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "I18nKey",
       "angularPath": "i18n/src/i18n.types.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "I18nParams",
       "angularPath": "i18n/src/i18n.types.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "JA_MESSAGES",
       "angularPath": "i18n/src/ja.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "KO_MESSAGES",
       "angularPath": "i18n/src/ko.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "provideSdI18n",
@@ -11565,17 +11668,33 @@
       "name": "VI_MESSAGES",
       "angularPath": "i18n/src/vi.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "ZH_MESSAGES",
       "angularPath": "i18n/src/zh.ts",
       "task": "P02-004",
-      "reactPath": null,
+      "reactPath": "i18n",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "i18n/i18n.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Eager catalogs. No persisted language or async loader."
+      ]
     },
     {
       "name": "SD_NO_INTERNET_PROBE_URL",
