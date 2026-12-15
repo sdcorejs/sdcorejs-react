@@ -4,6 +4,7 @@ import { PlusOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
+import { useSelectionActions } from '../../select/src/selection-actions.js';
 import { useSelectionSource } from '../../select/src/search.js';
 import { editorProps, SelectionField, SelectionPopup } from '../../select/src/selection-field.js';
 import type { SdAutocompleteProps } from './autocomplete.types.js';
@@ -102,6 +103,16 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
     clear,
     reValidate: field.reValidate,
   }));
+  const actions = useSelectionActions({
+    id,
+    empty: options.length === 0,
+    open,
+    disabled: field.disabled,
+    source,
+    props,
+    focus: () => input.current?.focus(),
+    close,
+  });
   return (
     <SelectionField
       props={props}
@@ -110,6 +121,8 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
       source={source}
       clear={clear}
       raised={open}
+      onKeyDownCapture={actions.onKeyDownCapture}
+      closedError={actions.closedError}
       extra={
         props.addable &&
         props.onSdAdd && (
@@ -133,6 +146,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         popupRender={(menu) => (
           <SelectionPopup label={props['aria-label'] || props.label || props.placeholder || field.name}>
             {menu}
+            {actions.popup}
           </SelectionPopup>
         )}
         open={open && editable}
@@ -140,8 +154,12 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         placeholder={(open && display) || props.placeholder || (field.isInline ? props.label : undefined)}
         showSearch={{ filterOption: false }}
         onFocus={openPanel}
-        onOpenChange={(next) => (next ? openPanel() : close())}
+        onOpenChange={(next) => {
+          if (next) openPanel();
+          else if (!actions.hasFocus()) close();
+        }}
         onBlur={() => {
+          if (actions.hasFocus()) return;
           close();
           field.markAsTouched();
         }}
@@ -152,9 +170,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
           }
         }}
         onSelect={(_, option) => onSelect(option.item)}
-        notFoundContent={
-          loading ? t('core.component.data-state.loading.title') : t('core.component.data-state.empty.title')
-        }
+        notFoundContent={actions.notFoundContent}
       />
     </SelectionField>
   );

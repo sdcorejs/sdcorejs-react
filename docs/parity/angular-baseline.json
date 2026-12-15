@@ -10029,11 +10029,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The promise loader retains resolved labels. IME and keyboard retry behavior remain under review. The public promise contract excludes RxJS streams."
+        "Promise loaders retain labels. The popup offers keyboard retry. IME and virtual list behavior remain under review."
       ],
       "verification": [
         "forms/autocomplete/src/autocomplete.component.spec.tsx",
-        "forms/select/src/search.spec.tsx"
+        "forms/select/src/search.spec.tsx",
+        "forms/select/src/selection-retry.spec.tsx"
       ]
     },
     {
@@ -12238,13 +12239,14 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The footer uses renderFooter and SdSelectFooterAction. Operator and selection are controlled separately. Virtual keyboard behavior and read-error navigation remain under review."
+        "The popup includes keyboard retry and a conditional footer. Virtual list key handling and inline interaction remain under review."
       ],
       "verification": [
         "forms/select/src/select.component.spec.tsx",
         "forms/select/src/select.operator.spec.tsx",
         "forms/select/src/search.spec.tsx",
-        "forms/select/src/select-footer-action.spec.tsx"
+        "forms/select/src/select-footer-action.spec.tsx",
+        "forms/select/src/selection-retry.spec.tsx"
       ]
     },
     {

@@ -49,16 +49,28 @@ const loadWarehouse: SdSearch<(typeof warehouses)[number]> = async ({ type, sear
 const canListWarehouses: SdSelectFooterActionWhenFn<(typeof warehouses)[number]> = async ({
   filteredItems,
 }) => filteredItems.length > 0;
+function failingWarehouseLookup(): typeof loadWarehouse {
+  let firstSearch = true;
+  return async (request) => {
+    if (firstSearch && request.type === 'SEARCH') {
+      firstSearch = false;
+      throw new Error('Simulated warehouse lookup failure');
+    }
+    return loadWarehouse(request);
+  };
+}
+
 function WarehouseLookup({ autocomplete = false }: { autocomplete?: boolean }) {
   const [zone, setZone] = useState<SdSelectValue>(0);
   const [warehouse, setWarehouse] = useState<string | number | null>(null);
+  const [items, setItems] = useState<typeof loadWarehouse>(() => loadWarehouse);
   const [summary, summarize] = useState('');
   const [edits, record] = useState(0);
   const common = {
     label: 'Kho xuất hàng',
     valueField: 'id',
     displayField: 'name',
-    items: loadWarehouse,
+    items,
     onSdChange: () => record((n) => n + 1),
   } as const;
   return (
@@ -100,6 +112,16 @@ function WarehouseLookup({ autocomplete = false }: { autocomplete?: boolean }) {
         <p>Nhấn Tab trong danh sách để tới nút “Xem danh sách kho”. Nhấn Escape để trở về ô chọn.</p>
       )}
       {summary && <p aria-live="polite">{summary}</p>}
+      <SdButton
+        type="outline"
+        size="sm"
+        title="Giả lập lỗi tìm kho"
+        onClick={() => setItems(failingWarehouseLookup)}
+      />
+      <p className="note">
+        Sau khi bật giả lập, nhập “Nam” để gặp lỗi. Nhấn Tab tới “Thử lại” rồi nhấn Enter để giữ từ khóa và
+        tìm lại.
+      </p>
       <p className="note">
         Ví dụ dùng dữ liệu cục bộ để mô phỏng yêu cầu bất đồng bộ. Tra cứu theo mã trả về danh sách rỗng. Chỉ
         tìm kiếm theo tên mới trả về bản ghi.

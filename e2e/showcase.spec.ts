@@ -152,6 +152,40 @@ test('remote selection keeps a resolved label after close without reporting a mo
   await inspect(page);
 });
 
+test('Tab retries a failed warehouse search without clearing text or committing a selection', async ({
+  page,
+}) => {
+  for (const path of ['select', 'autocomplete']) {
+    await page.goto('/#' + path);
+    await expect(
+      page.getByRole('heading', { name: path === 'select' ? 'SdSelect' : 'SdAutocomplete', exact: true }),
+    ).toBeVisible();
+    const area = page.getByRole('region', { name: 'Tra cứu kho' });
+    await area.getByRole('button', { name: 'Giả lập lỗi tìm kho' }).click();
+    const editor = area.getByRole('combobox', { name: 'Kho xuất hàng' });
+    await editor.click();
+    await editor.fill('Nam');
+    const retry = page.getByRole('button', { name: 'Thử lại', exact: true });
+    await expect(retry).toBeVisible();
+    await editor.press('Tab');
+    await expect(retry).toBeFocused();
+    await expect(editor).toHaveValue('Nam');
+    await expect(editor).toHaveAttribute('aria-expanded', 'true');
+    await inspect(page);
+    await retry.press('Enter');
+    await expect(page.getByRole('option', { name: 'Kho phía Nam' })).toBeVisible();
+    await expect(editor).toBeFocused();
+    await expect(editor).toHaveValue('Nam');
+    await expect(area.getByRole('status')).toHaveText(
+      'model = ' + (path === 'select' ? '0' : 'null') + ' · onSdChange × 0',
+    );
+    await expect(retry).toBeHidden();
+    await inspect(page);
+    await editor.press('Escape');
+    await expect(editor).toHaveAttribute('aria-expanded', 'false');
+  }
+});
+
 test('select footer activates with Tab and Enter, then Escape restores the field', async ({ page }) => {
   await page.goto('/#select');
   const area = page.getByRole('region', { name: 'Tra cứu kho' });

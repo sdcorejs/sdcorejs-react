@@ -1,5 +1,17 @@
 # Core React alpha verification
 
+## Selection integration · 2026-12-15
+
+All 516 tracked files in a separate installation matched [a970877](https://github.com/sdcorejs/sdcorejs-reactjs/commit/a97087737abf6363b73f11e420d6e9a3466d0410). Both the independent npm ci and npm run verify sequence and [GitHub verification](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49497876595) passed. No permission changes were needed for the optional watcher script. The later [retry change](checkpoints/P03-READ-RETRY.md) has separate evidence.
+
+| Check | Verified at a970877 |
+| --- | --- |
+| Automated tests | 418 Vitest cases in 64 files and 64 Chromium cases on desktop and mobile. V8 coverage reached 91.97% lines, 89.22% statements, 89.81% functions and 82.63% branches. |
+| Public package | Two independent archives matched byte for byte. Both had 349 files, 688,744 bytes compressed and 2,964,108 unpacked. Both npm audits returned zero known findings. |
+| Consumer | The two React 19.0.0 and 19.3.1 installations with Ant Design 6.7.4 passed type and SSR probes for 57 paths including CSS. A single pure utility bundled to 216 bytes. |
+| Navigation and accessibility | 47 initial routes in light desktop and dark mobile settings. All 94 visits passed the WCAG 2.0 and 2.1 A and AA axe checks with no uncaught exceptions, failed local responses or viewport overflow. Hardware and other engines remain untested. |
+| Compatibility | Three footer types were compared in both directions. The built presets matched 108 reference cases. Of 1,462 symbols, 58 are verified, 226 partial, 1,162 planned and 16 Angular-specific. The library has 395 root exports and 56 code paths. |
+
 ## Search and accessibility review · 2026-12-15
 
 The [search adapter revision](https://github.com/sdcorejs/sdcorejs-reactjs/commit/5bef3017b9f829419fcc37677423738b60ffd1e7) passed [Verify React](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49492984760). A separate installation matched all 503 files in that Git tree before the checks. The following results apply to that package. The subsequent changes affect the showcase, browser tests and documentation.

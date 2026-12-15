@@ -35,6 +35,12 @@ The per-control cache holds pages and item references for the current loader, fi
 
 The two read channels expose frozen status snapshots. A failed VALUE takes precedence over SEARCH. Each error has its own retry. Calling a saved retry after success or source replacement has no effect. A new failure exposes a new retry. Loader promises may finish after invalidation. Late rows do not update the active control. See [read tests](src/search.spec.tsx) and the warehouse lookup at `/#select`.
 
+## Retry from the keyboard
+
+In an open list a failed read adds a retry button before other commands. Press Tab in the field, then Enter to issue the failed request once and return focus to the editor. The popup stays open with the original query and value. Escape or Shift + Tab from the retry button dismisses the popup and restores field focus. A failed label lookup can also be retried beside the closed field. When another read is pending the loading state takes precedence.
+
+Use a real button or link when supplying `renderDataState`. Call its retry argument to run the current request. The default UI never displays the raw exception. Use `onSdReadStateChange` for application diagnostics. The [tests](src/selection-retry.spec.tsx) cover both channels, selection modes, form submission, focus and cleanup. At `/#select` choose “Giả lập lỗi tìm kho” to try a failed search.
+
 ## Filter conditions
 
 Pass a list of `operators`, the controlled `operator` and `onOperatorChange`. A single choice is synchronized once without a menu. Multiple choices show a trigger before the field. Alt + Down opens that menu. The [operator example](../../../../showcase/src/operator.tsx) uses a delivery zone with key zero.
@@ -66,4 +72,4 @@ When the panel is open, Tab moves to the first available button or link. Shift +
 
 ## Differences
 
-Angular signals become updated arrays. Ant owns the popup, typeahead and tags. A render callback receives footer context in place of projected Angular directives. Keyboard retry from the open popup and exact Material virtual keyboard behavior remain open. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.
+Angular signals become updated arrays. Ant owns the popup, typeahead and tags. A render callback receives footer context in place of projected Angular directives. Exact virtual list keyboard behavior and inline interaction remain under review. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.

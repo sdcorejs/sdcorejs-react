@@ -92,3 +92,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [Selection reads](checkpoints/P03-SEARCH-READS.md) covers retained remote labels, failed reads, stale results, checksum changes and guarded retry in P03-006 and P03-023. The warehouse examples simulate asynchronous lookups in both controls. Full reviews remain open.
 
 [Selection footer](checkpoints/P03-SELECT-FOOTER.md) covers the P03-023 footer context and two predicate types at the pinned Angular revision. The React adapter supports ordered, conditional content and keyboard entry. Select and its directive mapping remain partial. Check keyboard retry and virtual lists separately.
+
+[Retry from the keyboard](checkpoints/P03-READ-RETRY.md) covers both query and label failures, focus restoration and no extra edit or submission in P03-006 and P03-023. The two warehouse examples allow a one-shot search failure. Composite input, inline interaction and full virtual keyboard review remain open.

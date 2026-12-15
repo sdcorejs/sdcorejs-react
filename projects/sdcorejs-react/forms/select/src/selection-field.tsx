@@ -6,7 +6,7 @@ import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
 import type { SdFormControl } from '../../models/index.js';
-import type { SelectionProps, SdSearchReadState } from './select.types.js';
+import type { SelectionProps } from './select.types.js';
 
 export function editorProps<T, V>(
   props: SelectionProps<T, V, string>,
@@ -59,6 +59,7 @@ export function SelectionField<T, V>({
   clear,
   children,
   raised,
+  closedError,
   onKeyDownCapture,
   prefix,
   extra,
@@ -69,13 +70,11 @@ export function SelectionField<T, V>({
   source: {
     display: string;
     selectedItems: T[];
-    readState: SdSearchReadState;
-    retryRead: () => Promise<void>;
-    loading: boolean;
   };
   clear: () => void;
   children: ReactNode;
   raised?: boolean;
+  closedError?: ReactNode;
   onKeyDownCapture?: KeyboardEventHandler<HTMLDivElement>;
   prefix?: ReactNode;
   extra?: ReactNode;
@@ -83,24 +82,10 @@ export function SelectionField<T, V>({
   const { t } = useSdI18n();
   const { label, helperText, model } = props;
   const { isViewed, isInline, required, disabled, readonly } = field;
-  const { readState, loading, retryRead, display, selectedItems } = source;
+  const { display, selectedItems } = source;
   const href = safeViewLink(props.hyperlink);
   const error = field.touched && field.errorMessage;
   const showClear = !required && !disabled && !readonly && (props.clearable ?? true) && !sdIsEmpty(model);
-  const retry =
-    !loading &&
-    !props.hideReadError &&
-    readState.status === 'error' &&
-    (props.renderDataState ? (
-      props.renderDataState(readState, retryRead)
-    ) : (
-      <div role="alert" className="sd-input__error">
-        {t('core.component.data-state.error.title')}{' '}
-        <button type="button" disabled={disabled} onClick={retryRead}>
-          {t('core.common.retry')}
-        </button>
-      </div>
-    ));
   if (isViewed)
     return (
       <div className="sd-input sd-input--view">
@@ -112,7 +97,7 @@ export function SelectionField<T, V>({
         ) : (
           <span>{display || '--'}</span>
         )}
-        {retry}
+        {closedError}
       </div>
     );
   return (
@@ -165,7 +150,7 @@ export function SelectionField<T, V>({
           helperText && <span id={id + '-hint'}>{helperText}</span>
         )}
       </div>
-      {retry}
+      {closedError}
     </div>
   );
 }
