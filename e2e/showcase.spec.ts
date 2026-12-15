@@ -368,3 +368,14 @@ test('label targets, keyboard help and required indication', async ({ page }) =>
   await expect(box).toBeFocused();
   await inspect(page);
 });
+test('configured time zone follows historical changes', async ({ page }) => {
+  await page.goto('/#configuration');
+  const select = page.getByRole('combobox', { name: 'Múi giờ' });
+  const result = page.getByRole('status', { name: 'Giờ tại địa phương' });
+  await expect(result).toHaveText('20/05/1960 00:00');
+  await select.selectOption('Asia/Bangkok');
+  await expect(result).toHaveText('19/05/1960 23:00');
+  await select.selectOption('UTC');
+  await expect(result).toHaveText('19/05/1960 16:00');
+  await inspect(page);
+});

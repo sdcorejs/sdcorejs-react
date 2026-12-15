@@ -15098,17 +15098,22 @@
       "name": "SdDateTimeService",
       "angularPath": "services/date-time/src/date-time.service.ts",
       "task": "P05-013",
-      "reactPath": null,
+      "reactPath": "services/date-time",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Time zone comes from the nearest provider hook or constructor. Provider changes update the hook. Standalone invalid zones throw a React-specific RangeError."
+      ],
+      "verification": [
+        "services/date-time/date-time.service.spec.ts",
+        "services/date-time/use-date-time.spec.tsx"
+      ]
     },
     {
       "name": "ɵSD_LOCAL_DATE_TIME",
@@ -15116,7 +15121,10 @@
       "task": "P05-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal Angular injection support. React reads the provider with useSdDateTime and uses a local constructor outside React."
+      ]
     },
     {
       "name": "ɵsdInjectDateTime",
@@ -15124,7 +15132,10 @@
       "task": "P05-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal Angular injection support. React reads the provider with useSdDateTime and uses a local constructor outside React."
+      ]
     },
     {
       "name": "SdExcelColumn",

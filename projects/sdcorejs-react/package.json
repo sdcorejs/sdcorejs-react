@@ -195,6 +195,10 @@
     "./forms/label": {
       "types": "./dist/forms/label/index.d.ts",
       "import": "./dist/forms/label/index.js"
+    },
+    "./services/date-time": {
+      "types": "./dist/services/date-time/index.d.ts",
+      "import": "./dist/services/date-time/index.js"
     }
   },
   "peerDependencies": {

@@ -39,3 +39,5 @@ The [clock package check](checkpoints/P08-CLOCK.md) exercises the current React 
 [P09 current alpha audit](checkpoints/P09-AUDIT.md) completes the present P09-003 local review. See [measurements, scripts and limitations](ALPHA-AUDIT.md) for package size, installed compatibility, integration tests and resource lifetime. Repeat the audit whenever the scope changes. P09-004 tracks the hosted workflow separately.
 
 [P09 workflow preparation](checkpoints/P09-CI.md) includes the workflow definitions for verification and manual dry-run inspection. Local YAML and command checks do not prove hosted execution or environment protection. Confirm the GitHub run against the pushed SHA before closing hosted verification. Keep the release gate closed.
+
+[GitHub Actions run 49480624492](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49480624492) succeeded on the pushed commit `9cb1763f1c9d04d5c332bdb96231064afb9f0fe0`. Checkout, Node setup, npm ci, Playwright installation and the complete verification command passed on GitHub. This closes workflow preparation P09-004. The manual release inspection was never dispatched. P09-005 remains open.

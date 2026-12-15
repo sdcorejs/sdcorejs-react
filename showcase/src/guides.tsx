@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SdCoreProvider, SdButton, useSdI18n, useSdTheme } from '@sdcorejs/react';
+import { SdCoreProvider, SdButton, useSdDateTime, useSdI18n, useSdTheme } from '@sdcorejs/react';
 import meta from 'virtual:sd-api';
 import { Snippet } from './ui';
 
@@ -34,7 +34,16 @@ export function App() {
     </>
   );
 }
+function LocalTime() {
+  const dates = useSdDateTime();
+  return (
+    <output aria-label="Giờ tại địa phương">
+      {dates.toFormat('1960-05-19T16:00:00Z', 'dd/MM/yyyy HH:mm')}
+    </output>
+  );
+}
 export function Configuration() {
+  const [zone, setZone] = useState('Asia/Ho_Chi_Minh');
   return (
     <>
       <p>
@@ -54,6 +63,40 @@ const configuration = {
 <SdCoreProvider configuration={configuration}>
   <App />
 </SdCoreProvider>`}
+      />
+      <h2>Cùng một thời điểm ở ba múi giờ</h2>
+      <p>
+        Vào tháng 5 năm 1960, giờ địa phương ở TP.HCM đi trước Bangkok một giờ. Thử đổi múi giờ cho mốc 16 giờ
+        UTC ngày 19/05/1960.
+      </p>
+      <div className="filters">
+        <label>
+          Múi giờ{' '}
+          <select value={zone} onChange={(e) => setZone(e.target.value)}>
+            {['Asia/Ho_Chi_Minh', 'Asia/Bangkok', 'UTC'].map((id) => (
+              <option key={id} value={id}>
+                {id}
+              </option>
+            ))}
+          </select>
+        </label>
+        <SdCoreProvider configuration={{ timeZone: zone }}>
+          <LocalTime />
+        </SdCoreProvider>
+      </div>
+      <Snippet
+        code={`import { SdCoreProvider, useSdDateTime } from '@sdcorejs/react';
+
+function LocalTime() {
+  const dates = useSdDateTime();
+  return <time>{dates.toFormat('1960-05-19T16:00:00Z', 'dd/MM/yyyy HH:mm')}</time>;
+}
+
+export function Example() {
+  return <SdCoreProvider configuration={{ timeZone: '${zone}' }}>
+    <LocalTime />
+  </SdCoreProvider>;
+}`}
       />
       <h2>Chuyển từ Angular</h2>
       <p>

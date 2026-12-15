@@ -34,6 +34,7 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/forms/time-range` | [SdTimeRange](../projects/sdcorejs-react/forms/time-range/sd-time-range.md) |
 | `/services/api` | [SdApiService](../projects/sdcorejs-react/services/api/sd-api.md) |
 | `/services/cache` | [SdCacheService](../projects/sdcorejs-react/services/cache/sd-cache.md) |
+| `/services/date-time` | [SdDateTimeService](../projects/sdcorejs-react/services/date-time/sd-date-time.md) |
 | `/services/loading` | [SdLoadingService](../projects/sdcorejs-react/services/loading/sd-loading.md) |
 | `/services/persistence` | [Persistence and graph format](../projects/sdcorejs-react/services/persistence/sd-persistence.md) |
 | `/services/storage` | [SdStorageService](../projects/sdcorejs-react/services/storage/sd-storage.md) |

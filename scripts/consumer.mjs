@@ -61,6 +61,9 @@ try {
  import { SdTree } from '@sdcorejs/react/components/tree'
  import { SdModal } from '@sdcorejs/react/components/modal'
  import { SdSideDrawer } from '@sdcorejs/react/components/side-drawer'
+ import { SdDateTimeService, useSdDateTime } from '@sdcorejs/react/services/date-time'
+ export const boundary: Date | null = new SdDateTimeService('UTC').beginOfNextDay('2026/01/01')
+ export const Clock = () => <time>{useSdDateTime().toFormat(0, 'yyyy/MM/dd')}</time>
  import { SdServicesProvider, useSdApi } from '@sdcorejs/react/services'
  const constraints: SdTimeConstraints = { min: '08:00', max: '17:00', step: 15 }
  const picker: SdTimePickerAdapter<Date> = new SdDateTimePickerAdapter()
@@ -152,6 +155,7 @@ try {
  assert.match(label,/id="tag"/)
  assert.match(label,/aria-hidden="true"/)
  assert.equal(renderToString(h(root.SdLabel,{label:null,helperText:'Info'})),'')
+ assert.equal(new root.SdDateTimeService('UTC').toFormat(0,'yyyy/MM/dd'),'1970/01/01')
  assert.equal(root.sdTimeToMinutes('00:15'),15)
  assert.equal(root.sdValidateTimeRange({from:'14:15',to:'12:15'}),'range')
  const clock=renderToString(h(root.SdTime,{model:'8:15',label:'Appointment'}))
