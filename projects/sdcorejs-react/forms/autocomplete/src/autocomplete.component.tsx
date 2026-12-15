@@ -1,0 +1,161 @@
+import { useId, useImperativeHandle, useRef, useState, useEffect } from 'react';
+import { AutoComplete, Button, type RefSelectProps } from 'antd';
+import { PlusOutlined } from '@ant-design/icons';
+import { useSdI18n } from '../../../core/index.js';
+import { sdIsEmpty } from '../../../utilities/data-state/index.js';
+import { useSdFormControl } from '../../models/index.js';
+import { useSelectionSource } from '../../select/src/search.js';
+import { editorProps, SelectionField, SelectionPopup } from '../../select/src/selection-field.js';
+import type { SdAutocompleteProps } from './autocomplete.types.js';
+
+/** The query stays local until the user chooses an option. */
+export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompleteProps<T>) {
+  const { t } = useSdI18n();
+  const generated = useId();
+  const id = props.id || 'A' + generated;
+  const { model, limit = 100 } = props;
+  const field = useSdFormControl<string | number>({
+    ...props,
+    name: props.name ?? id,
+    requiredMessage: t('core.form.autocomplete.required'),
+  });
+  const editable = !field.disabled && !field.readonly && !field.isViewed;
+  const input = useRef<RefSelectProps>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  if (!editable && open) {
+    setOpen(false);
+    setQuery('');
+  }
+  const source = useSelectionSource<T>(props, query, open);
+  const { itemValue, itemDisplay, itemDisabled, display, selectedItems, loading } = source;
+  const needle = query.toLowerCase();
+  const matches = [...source.rows.entries()].filter(
+    ([key, item]) =>
+      source.loader ||
+      String(key).toLowerCase().includes(needle) ||
+      itemDisplay(item).toLowerCase().includes(needle),
+  );
+  const options = (props.virtualScroll || source.loader ? matches : matches.slice(0, limit)).map(
+    ([key, item]) => ({
+      item,
+      value: typeof key + '-' + String(key),
+      label: props.renderItem ? props.renderItem(item) : itemDisplay(item),
+      disabled: itemDisabled(item),
+    }),
+  );
+  const filteredItems = options.map((option) => option.item);
+  function close() {
+    setOpen(false);
+    setQuery('');
+  }
+  function openPanel() {
+    if (editable) setOpen(true);
+  }
+  function commit(next: string | number | null, item: T | null) {
+    if (!editable) return;
+    close();
+    if (next === model) return;
+    field.markAsDirty();
+    props.onModelChange?.(next);
+    props.onSdChange?.(next);
+    props.onSdSelection?.({
+      values: [next],
+      value: next,
+      selectedItems: item === null ? [] : [item],
+      selectedItem: item,
+    });
+  }
+  function onSelect(item: T) {
+    const key = itemValue(item);
+    if (!itemDisabled(item) && (typeof key === 'string' || typeof key === 'number')) commit(key, item);
+  }
+  function clear() {
+    if (!editable || field.required || sdIsEmpty(model)) return;
+    commit(null, null);
+    input.current?.focus();
+  }
+  function focus() {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => {
+      input.current?.focus();
+      openPanel();
+    }, 100);
+  }
+  useImperativeHandle(ref, () => ({
+    formControl: field,
+    selected: selectedItems[0],
+    filteredItems,
+    display,
+    loading,
+    readState: source.readState,
+    retryRead: source.retryRead,
+    onSelect,
+    focus,
+    open: focus,
+    blur: () => input.current?.blur(),
+    enterInlineEdit() {
+      if (field.isInline) focus();
+    },
+    clear,
+    reValidate: field.reValidate,
+  }));
+  return (
+    <SelectionField
+      props={props}
+      field={field}
+      id={id}
+      source={source}
+      clear={clear}
+      raised={open}
+      extra={
+        props.addable &&
+        props.onSdAdd && (
+          <Button
+            htmlType="button"
+            icon={<PlusOutlined />}
+            type="text"
+            disabled={!editable}
+            aria-label={t('core.form.entity-picker.add')}
+            onClick={() => props.onSdAdd?.()}
+          />
+        )
+      }
+    >
+      <AutoComplete<string, (typeof options)[number]>
+        {...editorProps(props, field, id, loading)}
+        data-autoid={props.autoId ? 'forms-autocomplete-' + props.autoId : undefined}
+        ref={input}
+        options={options}
+        defaultActiveFirstOption
+        popupRender={(menu) => (
+          <SelectionPopup label={props['aria-label'] || props.label || props.placeholder || field.name}>
+            {menu}
+          </SelectionPopup>
+        )}
+        open={open && editable}
+        value={open ? query : display}
+        placeholder={(open && display) || props.placeholder || (field.isInline ? props.label : undefined)}
+        showSearch={{ filterOption: false }}
+        onFocus={openPanel}
+        onOpenChange={(next) => (next ? openPanel() : close())}
+        onBlur={() => {
+          close();
+          field.markAsTouched();
+        }}
+        onChange={(text) => {
+          if (editable) {
+            setQuery(text ?? '');
+            setOpen(true);
+          }
+        }}
+        onSelect={(_, option) => onSelect(option.item)}
+        notFoundContent={
+          loading ? t('core.component.data-state.loading.title') : t('core.component.data-state.empty.title')
+        }
+      />
+    </SelectionField>
+  );
+}

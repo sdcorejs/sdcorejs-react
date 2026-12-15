@@ -1,0 +1,14 @@
+.sd-input-color__swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--sd-border-strong, #79747e);
+  border-radius: 5px;
+  cursor: pointer;
+  &:disabled {
+    cursor: default;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+  }
+}

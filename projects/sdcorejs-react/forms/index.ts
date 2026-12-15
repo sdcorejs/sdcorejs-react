@@ -4,3 +4,8 @@ export * from './checkbox/index.js';
 export * from './radio/index.js';
 export * from './switch/index.js';
 export * from './segmented/index.js';
+export * from './select/index.js';
+export * from './autocomplete/index.js';
+export * from './input-number/index.js';
+export * from './textarea/index.js';
+export * from './input-color/index.js';

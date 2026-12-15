@@ -54,3 +54,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 ## Integration evidence
 
 [P03 registry and choices](checkpoints/P03-CHOICES.md) covers the registration and validator tasks P03-001 and P03-002. The multi-field interaction test exercises invalid submission, disabled values, zero, false, dependent enabled fields, reset and exactly one checkbox update. P03-007, P03-020, P03-022 and P03-024 have working adapters with partial compatibility. Their package reviews stay open until the differences in each feature document have been resolved or accepted.
+
+[P03 editors](checkpoints/P03-EDITORS.md) adds the interactive adapters for P03-006, P03-016, P03-017, P03-023 and P03-025. The select and autocomplete popups have separate listbox labels. The autocomplete activates the first matching option for a valid keyboard target. Inspect remote replacement, footer predicates, IME, selection and virtual keyboard differences before promoting a baseline.

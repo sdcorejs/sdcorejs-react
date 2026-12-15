@@ -1,0 +1,29 @@
+.sd-selection {
+  &__row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    min-width: 0;
+  }
+  &__row > .sd-input__control {
+    flex: 1;
+    min-width: 0;
+  }
+  &__row > button {
+    flex-shrink: 0;
+  }
+  &__all {
+    display: block;
+    padding: 8px 12px;
+    color: inherit;
+  }
+  &__all small {
+    margin-inline-start: 8px;
+  }
+  &__option {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}

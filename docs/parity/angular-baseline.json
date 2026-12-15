@@ -9691,13 +9691,12 @@
       "name": "SdAutocomplete",
       "angularPath": "forms/autocomplete/src/autocomplete.component.ts",
       "task": "P03-006",
-      "reactPath": null,
+      "reactPath": "forms/autocomplete",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "size",
@@ -9726,16 +9725,21 @@
         "appearance",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdReadStateChange",
         "modelChange",
         "sdChange",
         "sdSelection",
         "sdAdd"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/autocomplete/src/autocomplete.component.spec.tsx"
+      ]
     },
     {
       "name": "SdCheckbox",
@@ -10376,21 +10380,28 @@
       "name": "SD_INPUT_COLOR_HEX_PATTERN",
       "angularPath": "forms/input-color/src/input-color.component.ts",
       "task": "P03-016",
-      "reactPath": null,
+      "reactPath": "forms/input-color",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input-color/src/input-color.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdInputColor",
       "angularPath": "forms/input-color/src/input-color.component.ts",
       "task": "P03-016",
-      "reactPath": null,
+      "reactPath": "forms/input-color",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "label",
         "helperText",
         "placeholder",
@@ -10407,30 +10418,32 @@
         "viewed",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/input-color/src/input-color.component.spec.tsx"
+      ]
     },
     {
       "name": "SdInputNumber",
       "angularPath": "forms/input-number/src/input-number.component.ts",
       "task": "P03-017",
-      "reactPath": null,
+      "reactPath": "forms/input-number",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "size",
-        "operators",
-        "operator",
         "form",
         "label",
         "helperText",
@@ -10456,9 +10469,11 @@
         "inputmode",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "operatorChange",
+      "missingProperties": [
+        "operators",
+        "operator"
+      ],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdFocus",
@@ -10467,8 +10482,15 @@
         "cleared",
         "sdFocusForceBlur"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "operatorChange"
+      ],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/input-number/src/input-number.component.spec.tsx"
+      ]
     },
     {
       "name": "SD_INPUT_MASKS",
@@ -10940,25 +10962,49 @@
       "name": "SdSearch",
       "angularPath": "forms/models/src/sd-search.model.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSearchReq",
       "angularPath": "forms/models/src/sd-search.model.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSelectionData",
       "angularPath": "forms/models/src/sd-selection-data.model.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdStrictDateFnsAdapter",
@@ -11517,9 +11563,17 @@
       "name": "SdSelectFooterActionContext",
       "angularPath": "forms/select/src/select-footer-action.directive.ts",
       "task": "P03-023",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSelectFooterActionDirective",
@@ -11543,34 +11597,47 @@
       "name": "SdSelectFooterActionWhen",
       "angularPath": "forms/select/src/select-footer-action.directive.ts",
       "task": "P03-023",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSelectFooterActionWhenFn",
       "angularPath": "forms/select/src/select-footer-action.directive.ts",
       "task": "P03-023",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSelect",
       "angularPath": "forms/select/src/select.component.ts",
       "task": "P03-023",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "size",
-        "operators",
-        "operator",
         "form",
         "label",
         "helperText",
@@ -11600,16 +11667,25 @@
         "items",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "operatorChange",
+      "missingProperties": [
+        "operators",
+        "operator"
+      ],
+      "implementedEvents": [
         "sdReadStateChange",
         "modelChange",
         "sdChange",
         "sdSelection"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "operatorChange"
+      ],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ]
     },
     {
       "name": "SdFormsModule",
@@ -11658,13 +11734,12 @@
       "name": "SdTextarea",
       "angularPath": "forms/textarea/src/textarea.component.ts",
       "task": "P03-025",
-      "reactPath": null,
+      "reactPath": "forms/textarea",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "size",
@@ -11688,13 +11763,18 @@
         "labelPlacement",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/textarea/src/textarea.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTimeRangeConstraints",
@@ -15589,9 +15669,17 @@
       "name": "SdSearchReadState",
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/select/src/select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "cloneReadRequest",

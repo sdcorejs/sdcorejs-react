@@ -96,3 +96,31 @@ test('controlled checkbox, radio, switch and segmented keyboard selection', asyn
     await expect(control).toBeDisabled();
   }
 });
+
+test('selection preserves zero, text and color editors expose their values', async ({ page }) => {
+  for (const path of ['select', 'autocomplete']) {
+    await page.goto('/#' + path);
+    const input = page.getByRole('combobox', { name: 'Thành phố' });
+    await input.click();
+    if (path === 'autocomplete') await input.fill('Đà');
+    await expect(page.getByRole('listbox', { name: 'Thành phố' })).toBeVisible();
+    await inspect(page);
+    await page.getByText('Đà Nẵng', { exact: true }).last().click();
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('.feedback')).toContainText('model = 0');
+    await expect(page.locator('.feedback')).toContainText('onModelChange × 1');
+    await inspect(page);
+  }
+  for (const [path, value] of [
+    ['textarea', 'Tháng 3'],
+    ['input-number', '1234'],
+    ['input-color', '#654321'],
+  ] as const) {
+    await page.goto('/#' + path);
+    const input = page.locator('.stage').getByRole('textbox');
+    await input.fill(value);
+    await input.blur();
+    await expect(page.locator('.feedback')).toContainText(value);
+    await inspect(page);
+  }
+});

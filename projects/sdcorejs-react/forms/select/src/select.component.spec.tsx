@@ -1,0 +1,131 @@
+import type {} from '@testing-library/jest-dom/vitest';
+import { createRef, useState } from 'react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, it, expect, vi } from 'vitest';
+import { SdSelect, type SdSelectValue, type SdSelectRef } from '../index.js';
+
+const items = [
+  { id: 0, info: { name: 'Hà Nội' }, locked: false },
+  { id: 1, info: { name: 'Huế' }, locked: true },
+  { id: 2, info: { name: 'Đà Nẵng' }, locked: false },
+];
+type City = (typeof items)[number];
+
+describe('SdSelect', () => {
+  it('resolves nested labels and reports zero once, before the selection payload', async () => {
+    const calls: unknown[] = [];
+    function Example() {
+      const [value, setValue] = useState<SdSelectValue>(null);
+      return (
+        <SdSelect
+          label="City"
+          valueField="id"
+          displayField="info.name"
+          items={items}
+          model={value}
+          onModelChange={(next) => {
+            calls.push(['model', next]);
+            setValue(next);
+          }}
+          onSdChange={(next) => calls.push(['sd', next])}
+          onSdSelection={(next) => calls.push(next)}
+        />
+      );
+    }
+    render(<Example />);
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('combobox', { name: 'City' }));
+    await user.click(await screen.findByText('Hà Nội'));
+    expect(calls).toEqual([
+      ['model', 0],
+      ['sd', 0],
+      { multiple: false, values: [0], value: 0, selectedItems: [items[0]], selectedItem: items[0] },
+    ]);
+    await user.click(screen.getByRole('button', { name: 'Xóa' }));
+    expect(calls.slice(3)).toEqual([
+      ['model', null],
+      ['sd', null],
+      { multiple: false, values: [], selectedItems: [], value: null, selectedItem: null },
+    ]);
+  });
+  it('selects beyond the local limit, retaining disabled values, and commits only on changed close', async () => {
+    const model = vi.fn();
+    const change = vi.fn();
+    const ref = createRef<SdSelectRef<City>>();
+    const options = {
+      items,
+      ref,
+      multiple: true,
+      limit: 1,
+      showSelectAll: true,
+      disabledField: 'locked',
+      valueField: 'id',
+      displayField: 'info.name',
+      onModelChange: model,
+      onSdChange: change,
+    } as const;
+    const view = render(<SdSelect {...options} model={[1]} />);
+    act(() => ref.current?.open());
+    act(() => ref.current?.toggleSelectAll());
+    expect(model).toHaveBeenCalledExactlyOnceWith([1, 0, 2]);
+    expect(change).not.toHaveBeenCalled();
+    view.rerender(<SdSelect {...options} model={[1, 0, 2]} />);
+    expect(ref.current?.filteredItems).toHaveLength(3);
+    fireEvent.keyDown(screen.getByRole('combobox'), { key: 'Escape', keyCode: 27 });
+    await waitFor(() => expect(change).toHaveBeenCalledExactlyOnceWith([1, 0, 2]));
+  });
+  it('preserves a false value, switches to static mode, and never echoes parent writes', () => {
+    const changed = vi.fn();
+    const view = render(
+      <SdSelect
+        items={[{ flag: false, text: 'Off' }]}
+        model={false}
+        valueField="flag"
+        displayField="text"
+        disabled
+        viewed="inline"
+        onSdChange={changed}
+      />,
+    );
+    expect(screen.getByText('Off')).toBeVisible();
+    expect(screen.queryByRole('combobox')).toBeNull();
+    view.rerender(<SdSelect items={['one', 'two']} model="two" required onSdChange={changed} />);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(changed).not.toHaveBeenCalled();
+  });
+  it('keeps an obsolete label read from replacing the current result and retries without edits', async () => {
+    let finish: (rows: City[]) => void = () => {};
+    const loader = vi
+      .fn()
+      .mockImplementationOnce(
+        () =>
+          new Promise<City[]>((resolve) => {
+            finish = resolve;
+          }),
+      )
+      .mockRejectedValueOnce(Error('offline'))
+      .mockResolvedValueOnce([items[2]]);
+    const ref = createRef<SdSelectRef<City>>();
+    const change = vi.fn();
+    const props = {
+      ref,
+      items: loader,
+      valueField: 'id',
+      displayField: 'info.name',
+      viewed: true,
+      onModelChange: change,
+    } as const;
+    const view = render(<SdSelect<City> {...props} model={0} />);
+    await waitFor(() => expect(loader).toHaveBeenCalledWith({ type: 'VALUE', value: 0 }));
+    view.rerender(<SdSelect<City> {...props} model={2} />);
+    await screen.findByRole('alert');
+    await act(async () => {
+      await ref.current?.retryRead();
+      finish(items);
+    });
+    expect(ref.current?.readState.channels.VALUE.status).toBe('ready');
+    expect(screen.getByText('Đà Nẵng')).toBeVisible();
+    expect(change).not.toHaveBeenCalled();
+  });
+});

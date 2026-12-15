@@ -15,7 +15,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdAnchorItem | `sd-anchor-item` | `components/anchor/src/components/anchor-item/anchor-item.component.ts` | — | unported | baseline | — | — |
 | SdApiContractBuilder | `sd-api-contract-builder` | `components/api-contract-builder/src/api-contract-builder.component.ts` | — | unported | baseline | — | — |
 | SdAuditDiff | `sd-audit-diff` | `components/audit-diff/src/audit-diff.component.ts` | — | unported | baseline | — | — |
-| SdAutocomplete | `sd-autocomplete` | `forms/autocomplete/src/autocomplete.component.ts` | — | unported | baseline | — | — |
+| SdAutocomplete | `sd-autocomplete` | `forms/autocomplete/src/autocomplete.component.ts` | `forms/autocomplete` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/autocomplete/src/autocomplete.component.spec.tsx` |
 | SdAutoidInspector | `sd-autoid-inspector` | `components/autoid-inspector/src/autoid-inspector.component.ts` | — | unported | baseline | — | — |
 | SdAvatar | `sd-avatar` | `components/avatar/src/avatar.component.ts` | — | unported | baseline | — | — |
 | SdAvatarGroup | `sd-avatar-group` | `components/avatar/src/avatar-group.component.ts` | — | unported | baseline | — | — |
@@ -52,8 +52,8 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdInform | `sd-inform` | `components/inform/src/inform.component.ts` | — | unported | baseline | — | — |
 | SdInlineText | `sd-inline-text` | `forms/inline-text/src/inline-text.component.ts` | — | unported | baseline | — | — |
 | SdInput | `sd-input` | `forms/input/src/input.component.ts` | `forms/input` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Controlled string model, React refs and render slots. No operator chip. | `forms/input/src/input-mask.spec.ts` |
-| SdInputColor | `sd-input-color` | `forms/input-color/src/input-color.component.ts` | — | unported | baseline | — | — |
-| SdInputNumber | `sd-input-number` | `forms/input-number/src/input-number.component.ts` | — | unported | baseline | — | — |
+| SdInputColor | `sd-input-color` | `forms/input-color/src/input-color.component.ts` | `forms/input-color` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/input-color/src/input-color.component.spec.tsx` |
+| SdInputNumber | `sd-input-number` | `forms/input-number/src/input-number.component.ts` | `forms/input-number` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/input-number/src/input-number.component.spec.tsx` |
 | SdJobProgress | `sd-job-progress` | `components/job-progress/src/job-progress.component.ts` | — | unported | baseline | — | — |
 | SdKanban | `sd-kanban` | `components/kanban/src/kanban.component.ts` | — | unported | baseline | — | — |
 | SdLabel | `sd-label` | `forms/label/src/label.component.ts` | — | unported | baseline | — | — |
@@ -82,7 +82,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdSection | `sd-section` | `components/section/src/section.component.ts` | — | unported | baseline | — | — |
 | SdSectionItem | `sd-section-item` | `components/section/src/section-item/section-item.component.ts` | — | unported | baseline | — | — |
 | SdSegmentedComponent | `sd-segmented` | `forms/segmented/src/segmented.component.ts` | `forms/segmented` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/segmented/src/segmented.component.spec.tsx` |
-| SdSelect | `sd-select` | `forms/select/src/select.component.ts` | — | unported | baseline | — | — |
+| SdSelect | `sd-select` | `forms/select/src/select.component.ts` | `forms/select` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/select/src/select.component.spec.tsx` |
 | SdSidebarMobileOverlay | `sd-sidebar-mobile-overlay` | `modules/layout/components/sidebar-mobile-v1/components/sidebar/sidebar.component.ts` | — | unported | baseline | — | — |
 | SdSidebarMobileV1 | `sd-sidebar-mobile-v1` | `modules/layout/components/sidebar-mobile-v1/main.component.ts` | — | unported | baseline | — | — |
 | SdSidebarMobileV2 | `sd-sidebar-mobile-v2` | `modules/layout/components/sidebar-mobile-v2/main.component.ts` | — | unported | baseline | — | — |
@@ -101,7 +101,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdTabGroup | `sd-tab-group` | `components/tab/src/tab-group.component.ts` | — | unported | baseline | — | — |
 | SdTable | `sd-table` | `components/table/src/table.component.ts` | — | unported | baseline | — | — |
 | SdTabRouterOutletComponent | `sd-tab-router-outlet` | `components/tab-router/src/components/tab-router-outlet/tab-router-outlet.component.ts` | — | unported | baseline | — | — |
-| SdTextarea | `sd-textarea` | `forms/textarea/src/textarea.component.ts` | — | unported | baseline | — | — |
+| SdTextarea | `sd-textarea` | `forms/textarea/src/textarea.component.ts` | `forms/textarea` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/textarea/src/textarea.component.spec.tsx` |
 | SdTime | `sd-time` | `forms/time/src/time.component.ts` | — | unported | baseline | — | — |
 | SdTimeline | `sd-timeline` | `components/timeline/src/timeline.component.ts` | — | unported | baseline | — | — |
 | SdTimeRange | `sd-time-range` | `forms/time-range/src/time-range.component.ts` | — | unported | baseline | — | — |

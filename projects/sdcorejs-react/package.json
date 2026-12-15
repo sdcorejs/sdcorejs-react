@@ -103,6 +103,26 @@
     "./forms/segmented": {
       "types": "./dist/forms/segmented/index.d.ts",
       "import": "./dist/forms/segmented/index.js"
+    },
+    "./forms/select": {
+      "types": "./dist/forms/select/index.d.ts",
+      "import": "./dist/forms/select/index.js"
+    },
+    "./forms/autocomplete": {
+      "types": "./dist/forms/autocomplete/index.d.ts",
+      "import": "./dist/forms/autocomplete/index.js"
+    },
+    "./forms/input-number": {
+      "types": "./dist/forms/input-number/index.d.ts",
+      "import": "./dist/forms/input-number/index.js"
+    },
+    "./forms/textarea": {
+      "types": "./dist/forms/textarea/index.d.ts",
+      "import": "./dist/forms/textarea/index.js"
+    },
+    "./forms/input-color": {
+      "types": "./dist/forms/input-color/index.d.ts",
+      "import": "./dist/forms/input-color/index.js"
     }
   },
   "peerDependencies": {

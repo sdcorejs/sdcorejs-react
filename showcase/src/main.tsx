@@ -21,6 +21,7 @@ import {
   CloseOutlined,
 } from '@ant-design/icons';
 import { choices } from './fields';
+import { editors } from './editors';
 import { ButtonDemo, InputDemo } from './demos';
 import { Configuration, Locales, Migration, Parity, Start, Theme } from './guides';
 import '@sdcorejs/react/assets/css/sd-core.css';
@@ -85,6 +86,7 @@ const pages: Page[] = [
     example: InputDemo,
   },
   ...choices,
+  ...editors,
   {
     path: 'angular',
     name: 'Từ Angular sang React',
