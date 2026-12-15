@@ -1,2 +1,47 @@
-# sdcorejs-reactjs
-Core UI React using Ant Design 
+# SDCoreJS React
+
+Core UI React using Ant Design. Thư viện `@sdcorejs/react` dùng React 19, TypeScript strict và Ant Design 6. API và hành vi lấy Core Angular v19 làm nguồn đối chiếu. Bản alpha đang phát triển trên `codex/core-react-roadmap`. Chưa phát hành lên npm.
+
+## Chạy thử
+
+Dùng Node.js 24 và npm 11. Tại thư mục gốc, chạy lần lượt các lệnh sau. Mở địa chỉ do Vite in ra. Trang mặc định là SdButton.
+
+```sh
+npm ci
+npm run dev
+```
+
+| Đường dẫn | Nội dung |
+| --- | --- |
+| `/#start`, `/#configuration`, `/#theme`, `/#i18n` | Cài đặt, cấu hình, theme và bản dịch |
+| `/#button`, `/#input`, `/#operator` | Playground, mã nguồn, API, sự kiện và phương thức |
+| `/#select`, `/#autocomplete`, `/#input-number` | Tìm kiếm và cập nhật model |
+| `/#table`, `/#tree` | Lọc, phân trang và chọn dữ liệu |
+| `/#modal`, `/#side-drawer`, `/#services` | Xác nhận đóng, hủy yêu cầu và lỗi mạng mô phỏng |
+| `/#customers`, `/#products` | Tạo, chỉnh sửa, xác nhận xóa và bỏ thay đổi trong bộ dữ liệu mẫu |
+| `/#angular`, `/#parity` | Chuyển đổi API và đối chiếu từng export |
+
+Nhấn Ctrl hoặc Command + K để tìm trang. Mỗi ví dụ import từ gói đã build. Chạy lại `npm run build:lib` khi thay đổi thư viện trong lúc phát triển.
+
+## Tài liệu
+
+- [Cài đặt gói và ví dụ biểu mẫu](README.npm.md) · [Cấu hình, theme và i18n](projects/sdcorejs-react/core/README.md)
+- [Các component và form control](docs/component-index.md) · [Dịch vụ](projects/sdcorejs-react/services/README.md) · [Hai ứng dụng mẫu](docs/architecture/business-examples.md)
+- [Kiến trúc](docs/architecture/overview.md) · [Ánh xạ Angular sang React](docs/conventions/angular-react-mapping.md) · [Hướng dẫn đóng góp](CONTRIBUTING.md)
+- [Lộ trình](docs/roadmap/MASTER-PLAN.md) · [Đồng bộ Angular](docs/conventions/angular-sync-workflow.md) · [Khác biệt](docs/parity/known-differences.md)
+- [Khôi phục Cloud](docs/cloud-recovery.md) · [Hướng dẫn cho agent](AGENTS.md) · [Chuẩn bị phát hành](docs/release.md) · [Thay đổi](CHANGELOG.md)
+
+## Kiểm tra
+
+Cài Chromium cho Playwright nếu máy chưa có Chromium. Có thể chỉ định đường dẫn thực thi qua biến môi trường CHROMIUM_PATH.
+
+```sh
+npx playwright install chromium
+npm run verify
+npm run test:coverage
+npm run parity:report -- --offline
+```
+
+`npm run verify` chạy kiểm tra kiểu, ESLint, Prettier, Vitest, build thư viện và showcase, cài tarball độc lập, SSR, kiểm tra manifest và Playwright kèm axe. Bước so sánh offline dùng snapshot có sẵn. Khi có bản Angular đặt cạnh repo này, chạy thêm `npm run parity:check -- --live`.
+
+Bản build thành công chỉ xác nhận phạm vi đã kiểm thử. Xem trạng thái từng mục trong [manifest](docs/parity/angular-baseline.json). Nội dung theo [giấy phép MIT](LICENSE).

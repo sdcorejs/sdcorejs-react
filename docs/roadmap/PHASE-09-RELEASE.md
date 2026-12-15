@@ -27,3 +27,7 @@ An approved preflight does not publish a release.
 ## Remaining work and execution
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
+
+## Current alpha
+
+[P09 documentation](checkpoints/P09-DOCS.md) covers the development, installation, feature, migration, release and recovery guides for the implemented surface. Extend the feature index and compatibility notes with each additional port. Earlier product work and release approval remain open.

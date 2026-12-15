@@ -1,0 +1,39 @@
+# Public feature guides
+
+Use the package subpath shown below after @sdcorejs/react. The showcase reads the compiled declarations for property, event and method tables. Angular coverage is recorded separately in the [component matrix](angular-parity.md).
+
+| Import suffix | Documentation |
+| --- | --- |
+| `/components/avatar` | [avatar](../projects/sdcorejs-react/components/avatar/sd-avatar.md) |
+| `/components/badge` | [SdBadgePicker](../projects/sdcorejs-react/components/badge/sd-badge-picker.md) |
+| `/components/badge` | [badge](../projects/sdcorejs-react/components/badge/sd-badge.md) |
+| `/components/button` | [SdButton](../projects/sdcorejs-react/components/button/sd-button.md) |
+| `/components/card` | [card](../projects/sdcorejs-react/components/card/sd-card.md) |
+| `/components/data-state` | [data-state](../projects/sdcorejs-react/components/data-state/sd-data-state.md) |
+| `/components/highlight` | [highlight](../projects/sdcorejs-react/components/highlight/sd-highlight.md) |
+| `/components/inform` | [inform](../projects/sdcorejs-react/components/inform/sd-inform.md) |
+| `/components/modal` | [SdModal](../projects/sdcorejs-react/components/modal/sd-modal.md) |
+| `/components/operator` | [SdOperator](../projects/sdcorejs-react/components/operator/sd-operator.md) |
+| `/components/side-drawer` | [SdSideDrawer](../projects/sdcorejs-react/components/side-drawer/sd-side-drawer.md) |
+| `/components/table` | [SdTable](../projects/sdcorejs-react/components/table/sd-table.md) |
+| `/components/tree` | [SdTree](../projects/sdcorejs-react/components/tree/sd-tree.md) |
+| `/core` | [SdCoreProvider](../projects/sdcorejs-react/core/README.md) |
+| `/forms/autocomplete` | [SdAutocomplete](../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md) |
+| `/forms/checkbox` | [SdCheckbox](../projects/sdcorejs-react/forms/checkbox/sd-checkbox.md) |
+| `/forms/input` | [SdInput](../projects/sdcorejs-react/forms/input/sd-input.md) |
+| `/forms/input-color` | [SdInputColor](../projects/sdcorejs-react/forms/input-color/sd-input-color.md) |
+| `/forms/input-number` | [SdInputNumber](../projects/sdcorejs-react/forms/input-number/sd-input-number.md) |
+| `/forms/models` | [Controlled form state](../projects/sdcorejs-react/forms/models/sd-form-control.md) |
+| `/forms/radio` | [SdRadio](../projects/sdcorejs-react/forms/radio/sd-radio.md) |
+| `/forms/segmented` | [SdSegmentedComponent](../projects/sdcorejs-react/forms/segmented/sd-segmented.md) |
+| `/forms/select` | [SdSelect](../projects/sdcorejs-react/forms/select/sd-select.md) |
+| `/forms/switch` | [SdSwitch](../projects/sdcorejs-react/forms/switch/sd-switch.md) |
+| `/forms/textarea` | [SdTextarea](../projects/sdcorejs-react/forms/textarea/sd-textarea.md) |
+| `/services/api` | [SdApiService](../projects/sdcorejs-react/services/api/sd-api.md) |
+| `/services/cache` | [SdCacheService](../projects/sdcorejs-react/services/cache/sd-cache.md) |
+| `/services/loading` | [SdLoadingService](../projects/sdcorejs-react/services/loading/sd-loading.md) |
+| `/services/persistence` | [Persistence and graph format](../projects/sdcorejs-react/services/persistence/sd-persistence.md) |
+| `/services/storage` | [SdStorageService](../projects/sdcorejs-react/services/storage/sd-storage.md) |
+| `/utilities/data-state` | [Data attributes](../projects/sdcorejs-react/utilities/data-state/README.md) |
+
+See [service lifetimes](../projects/sdcorejs-react/services/README.md), [useSdForm](../projects/sdcorejs-react/forms/models/sd-form-control.md) and [the package example](../README.npm.md).
