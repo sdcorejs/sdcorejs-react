@@ -100,3 +100,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [Virtual autocomplete](checkpoints/P03-AUTOCOMPLETE-VIRTUAL.md) adds the 10,000-product example, six visible rows, wrapping arrows, disabled rows and lazy item rendering. P03-006 remains partial for inline and template behavior. Continue P03-023.
 
 [Virtual select](checkpoints/P03-SELECT-VIRTUAL.md) covers navigation in closed and open fields, filtered choices, unknown and disabled values, multiple selection, and remote labels outside the viewport. Compare the inline and projected value behavior before deciding whole-component parity.
+
+[Inline selection](checkpoints/P03-SELECTION-INLINE.md) adds a committed text face and edit button, custom links, keyboard and pointer interaction, and explicit clear for both P03-006 and P03-023. Autocomplete leaves a highlighted result unchanged on Tab. Check public form state and validator timing before deciding parity.

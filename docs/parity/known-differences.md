@@ -69,3 +69,7 @@ The [autocomplete contract](../../projects/sdcorejs-react/forms/autocomplete/sd-
 ## Virtual options
 
 [SdSelect](../../projects/sdcorejs-react/forms/select/sd-select.md#virtual-navigation) combines search and the trigger in one combobox. A virtual multi-select uses a summary and an enabled-row bulk action. The closed single trigger steps through local source order. [SdAutocomplete](../../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md#virtual-results) wraps on vertical arrows. Both use an SD listbox in Ant's popup slot and a fixed row height. Custom content must fit within the chosen height. Filtering still processes the data array.
+
+## Inline selection
+
+[Inline editing](../../projects/sdcorejs-react/forms/select/sd-select.md#inline-editing) uses separate native buttons for opening and clearing beside the committed text. Links stay outside the trigger. While the popup is open, a visually separate query reflects keyboard input. Both controls default to a 200 px minimum inline panel width. The Ant autocomplete adapter prevents an implicit suggestion choice on Tab while preserving keyboard retry. Cross-engine focus, native IME and assistive technology remain open.

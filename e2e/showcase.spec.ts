@@ -268,6 +268,64 @@ test('virtual multi-select keeps a bounded list and commits only the final group
   await inspect(page);
 });
 
+for (const path of ['select', 'autocomplete']) {
+  test(
+    'inline ' + path + ' preserves the visible label and restores focus without reopening',
+    async ({ page }) => {
+      await page.goto('/#' + path);
+      const area = page.getByRole('region', { name: 'Cập nhật nơi nhận' });
+      const edit = area.getByRole('button', { name: 'Chỉnh sửa Nơi nhận' });
+      const editor = area.getByRole('combobox', { name: 'Nơi nhận' });
+      const status = area.getByRole('status');
+      const panel = page.getByRole('listbox', { name: 'Nơi nhận' });
+      await expect(edit).toHaveAccessibleDescription('Hà Nội');
+      await edit.focus();
+      await edit.press('Enter');
+      await expect(editor).toBeFocused();
+      await expect(panel).toBeVisible();
+      const popup = page.locator('.sd-selection__popup').filter({ has: panel });
+      await expect(popup).toHaveCSS('min-width', '200px');
+      await expect.poll(async () => (await popup.boundingBox())?.width ?? 0).toBeGreaterThanOrEqual(200);
+      await expect(edit).toHaveAccessibleDescription('Hà Nội');
+      await expect(area.locator('.sd-selection__view')).toHaveText('Hà Nội');
+      await expect(area.locator('.sd-selection__view')).toBeVisible();
+      if (path === 'autocomplete') {
+        await editor.fill('Đà');
+        await expect(area.locator('.sd-selection__query')).toHaveText('Đà');
+        await expect(area.locator('.sd-selection__query')).toBeVisible();
+        await expect(editor).toHaveValue('Đà');
+        await expect(edit).toHaveAccessibleDescription('Hà Nội');
+      }
+      await page.keyboard.press('Escape');
+      await expect(edit).toBeFocused();
+      await expect(panel).toBeHidden();
+      await expect(status).toHaveText('model = 1 · onSdChange × 0');
+      await edit.click();
+      await expect(editor).toBeFocused();
+      await inspect(page);
+      await panel.getByRole('option', { name: 'Đà Nẵng' }).click();
+      await expect(edit).toBeFocused();
+      await expect(edit).toHaveAccessibleDescription('Đà Nẵng');
+      await expect(status).toHaveText('model = 0 · onSdChange × 1');
+      await area.getByRole('button', { name: 'Xóa' }).click();
+      await expect(edit).toBeFocused();
+      await expect(edit).toHaveAttribute('aria-expanded', 'false');
+      await expect(editor).toHaveCount(0);
+      await expect(status).toHaveText('model = null · onSdChange × 2');
+      if (path === 'autocomplete') {
+        await edit.click();
+        await editor.fill('Huế');
+        await expect(panel.getByRole('option', { name: 'Huế' })).toBeVisible();
+        await page.keyboard.press('Tab');
+        await expect(panel).toBeHidden();
+        await expect(edit).not.toBeFocused();
+        await expect(status).toHaveText('model = null · onSdChange × 2');
+      }
+      await inspect(page);
+    },
+  );
+}
+
 test('remote selection keeps a resolved label after close without reporting a model edit', async ({
   page,
 }) => {

@@ -60,6 +60,36 @@ function failingWarehouseLookup(): typeof loadWarehouse {
   };
 }
 
+function InlineDelivery({ autocomplete = false }: { autocomplete?: boolean }) {
+  const [model, setModel] = useState<SdSelectValue>(1);
+  const [address, setAddress] = useState<string | number | null>(1);
+  const [changes, count] = useState(0);
+  const common = {
+    label: 'Nơi nhận',
+    items: cities,
+    valueField: 'id',
+    displayField: 'name',
+    viewed: 'inline',
+    onSdChange: () => count((n) => n + 1),
+  } as const;
+  return (
+    <section aria-label="Cập nhật nơi nhận">
+      <h2>Chỉnh sửa tại chỗ</h2>
+      <p>Chọn tên thành phố để sửa nơi nhận. Nhấn Escape để giữ giá trị hiện tại.</p>
+      <div className="input-example">
+        {autocomplete ? (
+          <SdAutocomplete {...common} model={address} onModelChange={setAddress} />
+        ) : (
+          <SdSelect {...common} model={model} onModelChange={setModel} />
+        )}
+        <output>
+          model = {JSON.stringify(autocomplete ? address : model)} · onSdChange × {changes}
+        </output>
+      </div>
+    </section>
+  );
+}
+
 function ProductLookup({ select = false }: { select?: boolean }) {
   const [items] = useState(() =>
     Array.from({ length: 10000 }, (_, id) => ({
@@ -348,6 +378,7 @@ export const editors = [
     'SdSelectValue',
     <>
       <WarehouseLookup />
+      <InlineDelivery />
       <ProductLookup select />
     </>,
   ),
@@ -361,6 +392,7 @@ export const editors = [
     'string | number | null',
     <>
       <WarehouseLookup autocomplete />
+      <InlineDelivery autocomplete />
       <ProductLookup />
     </>,
   ),

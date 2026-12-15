@@ -78,3 +78,16 @@ describe('SdAutocomplete', () => {
     expect(change).not.toHaveBeenCalled();
   });
 });
+
+it('lets Tab leave an active suggestion without selecting or blocking the native focus move', () => {
+  const change = vi.fn();
+  render(<SdAutocomplete label="City" items={['Hà Nội', 'Huế']} model="Hà Nội" onModelChange={change} />);
+  const input = screen.getByRole('combobox');
+  fireEvent.focus(input);
+  fireEvent.change(input, { target: { value: 'Huế' } });
+  const allowTab = fireEvent.keyDown(input, { key: 'Tab', keyCode: 9, which: 9 });
+  fireEvent.blur(input);
+  expect(change).not.toHaveBeenCalled();
+  expect(allowTab).toBe(true);
+  expect(input).toHaveValue('Hà Nội');
+});

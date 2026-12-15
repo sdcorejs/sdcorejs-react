@@ -244,6 +244,13 @@ try {
  const inventory={items:[{id:0,text:'North'},{id:1,text:'South'}],valueField:'id',displayField:'text',virtualScroll:true}
  assert.match(renderToString(h(root.SdSelect,{...inventory,multiple:true,model:[1,0]})),/South, North/)
  assert.match(renderToString(h(root.SdAutocomplete,{...inventory,model:0})),/North/)
+ for (const Control of [root.SdSelect,root.SdAutocomplete]){
+   const inline=renderToString(h(Control,{...inventory,label:'Delivery',model:0,viewed:'inline'}))
+   assert.match(inline,/aria-haspopup="listbox"/)
+   assert.match(inline,/aria-label="[^"]*Delivery"/)
+   assert.match(inline,/North/)
+   assert.doesNotMatch(renderToString(h(Control,{...inventory,model:0,viewed:'inline',disabled:true})),/role="combobox"/)
+ }
  const footer={searchText:'query',filteredItems:[],selectedItems:[]}
  assert.match(renderToString(h(root.SdSelectFooterAction,{context:footer,when:'empty'},'Add result')),/Add result/)
  assert.equal(renderToString(h(root.SdSelectFooterAction,{context:footer,when:'has-result'},'Use result')),'')

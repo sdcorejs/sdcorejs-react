@@ -10,7 +10,7 @@ Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` in `versions/v1
 | `valueField`, `displayField`, `disabledField` default empty | Typed nested paths, primitive fallback, Ant options with private keys | Search by value or display ignoring accents |
 | `multiple`, `showSelectAll` default false, `limit` 50 | Selected values retained beside one unselected page, bulk selection over enabled local matches | Preserve selections outside the search |
 | Change timing | `onModelChange` on edit, then `onSdChange` and `onSdSelection` once on changed close | Clear immediately emits null or [] and empty selection |
-| `clearable` true, required, disabled, viewed, form | Registered control, hint replaced by linked error, static or borderless inline | No editing disabled, no required clear |
+| `clearable` true, required, disabled, viewed, form | Registered control, hint replaced by linked error, static view or inline edit trigger | No editing disabled, no required clear |
 | Lazy `SdSearch`, `cacheChecksum` | Independent VALUE and SEARCH reads with 500 ms search debounce, success cache and retry | Discard stale responses, preserve model on errors |
 | `virtualScroll` false, `itemSize` 36 | Six visible rows plus a buffer, uncapped results | Test boundaries, disabled choices and offscreen labels |
 
@@ -89,3 +89,18 @@ Compared at `4aa403a16790db3d544f3b005d49a7f01788a25b` using `select.component.t
 The React combobox combines the trigger and search input. While the popup is open, typing in a searchable control filters the results and activates the first matching enabled choice. Ctrl+A in a nonempty query belongs to text editing. A short list without search offers prefix navigation and Space to choose. When closed, single local navigation follows the source order, independent of popup pinning. Virtual multiple selection uses a single summary. Provide `renderSelected` to shorten it for large selections.
 
 The [virtual tests](src/select.virtual.spec.tsx) include 10,000 local rows, 3,000 preselected values, a retained unknown key, four combinations of remote failure and selection mode, and RTL movement. The [showcase](../../../../showcase/src/editors.tsx) at `/#select` has two 10,000-product fields. Exercise the [browser checks](../../../../e2e/showcase.spec.ts) with `npm run test:e2e -- -g virtual`.
+
+## Inline editing
+
+Angular v19 uses the `sd-view` text and a mounted editor in both `select.component.html` and `autocomplete.component.html`. The reference tests exercise the trigger, template, pointer targets, disabled state and clear affordance. In React use `viewed="inline"` for an editable text value and `viewed` for a static value.
+
+| State | React interaction |
+| --- | --- |
+| Closed | Show the label and committed text. A native edit button opens the list with a click, Enter or Space. Keep the editor mounted and out of the tab sequence. |
+| Open | Keep the text visible. Focus the combobox and show the typed query separately. Allow pointer selection in the popup. Default inline minimum width is 200 px. |
+| Escape or selection | Return focus to the edit button when the editor still owns it. External focus changes remain intact. |
+| Optional value | A separate localized clear button empties the field without opening the list. Required, empty and `clearable={false}` suppress it. |
+| Disabled or readonly | Display static content. A filter condition that locks the value retains its own unlock control. |
+| Custom view or link | `renderView` receives model, resolved text and ordered selected rows. A custom view takes precedence over a safe `hyperlink`. Keep links separate from the edit button. |
+
+Try “Chỉnh sửa tại chỗ” on `/#select`. The [shared tests](src/selection-inline.spec.tsx) cover both controls, remote labels and custom links. The keyboard can reach the edit button, explicit clear and links independently. The visible text remains available while the input anchors the popup.

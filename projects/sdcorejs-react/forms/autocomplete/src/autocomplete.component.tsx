@@ -29,7 +29,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
   const input = useRef<RefSelectProps>(null);
   const list = useRef<VirtualOptionsRef>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => clearTimeout(timer.current), [editable, field.isInline]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [composition, setComposition] = useState<{ model: typeof model; draft: string }>();
@@ -83,7 +83,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
   function clear() {
     if (!editable || field.required || sdIsEmpty(model)) return;
     commit(null, null);
-    input.current?.focus();
+    if (!field.isInline) input.current?.focus();
   }
   function focus() {
     clearTimeout(timer.current);
@@ -127,6 +127,9 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
       id={id}
       source={source}
       clear={clear}
+      open={open}
+      openPanel={openPanel}
+      query={composition?.draft ?? query}
       raised={open}
       onCompositionStartCapture={(event) => {
         if (!editable || !(event.target instanceof HTMLInputElement) || event.target.id !== id) return;
@@ -139,17 +142,17 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         setQuery(event.target.value);
       }}
       onKeyDownCapture={(event) => {
-        if (
-          event.target instanceof HTMLInputElement &&
-          event.target.id === id &&
-          (composition || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)
-        ) {
+        if (!(event.target instanceof HTMLInputElement) || event.target.id !== id) return;
+        if (composition || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) {
           // Leave the browser default intact for the candidate window.
           event.stopPropagation();
           return;
         }
-        if (event.target instanceof HTMLInputElement && event.target.id === id) list.current?.keyDown(event);
         actions.onKeyDownCapture(event);
+        // Ant selects the highlighted item on Tab. Only a retry action should override
+        // the native focus move. Blur will discard the uncommitted text.
+        if (open && event.key === 'Tab') event.stopPropagation();
+        else list.current?.keyDown(event);
       }}
       closedError={actions.closedError}
       extra={
@@ -171,6 +174,8 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         data-autoid={props.autoId ? 'forms-autocomplete-' + props.autoId : undefined}
         ref={input}
         options={props.virtualScroll ? [] : options}
+        classNames={field.isInline ? { popup: { root: 'sd-selection__popup' } } : undefined}
+        styles={field.isInline ? { popup: { root: { minWidth: 200 } } } : undefined}
         optionRender={({ data }) => (props.renderItem ? props.renderItem(data.item) : data.label)}
         defaultActiveFirstOption={!props.virtualScroll}
         popupRender={(menu) => (

@@ -64,3 +64,76 @@
     }
   }
 }
+
+.sd-selection {
+  &__inline {
+    min-width: 0;
+    position: relative;
+  }
+
+  &__face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 4px;
+  }
+
+  &__caption,
+  &__query {
+    color: var(--sd-text-secondary, #44474f);
+    font-size: 0.875em;
+  }
+
+  &__view {
+    min-width: 0;
+    :is(a, button, input, select, textarea, [tabindex]) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &__edit {
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    padding: 4px;
+    cursor: pointer;
+    min-width: 24px;
+    min-height: 24px;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &__inline:focus-within .sd-selection__face {
+    outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    outline-offset: 1px;
+  }
+
+  // The Ant popup is portalled. Only its local input sits behind the visible value.
+  &__editor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    .sd-input__control {
+      min-height: 0;
+      height: 100%;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &__inline ~ .sd-input__clear {
+      opacity: 0;
+    }
+    &__row:is(:focus-within, :hover) .sd-input__clear {
+      opacity: 1;
+    }
+  }
+}

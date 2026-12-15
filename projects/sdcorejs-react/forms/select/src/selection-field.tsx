@@ -1,7 +1,8 @@
 import { FieldLabel } from '../../label/src/label.component.js';
+import { useLayoutEffect, useRef } from 'react';
 import type { CompositionEventHandler, KeyboardEventHandler, ReactNode } from 'react';
 import { Tooltip } from 'antd';
-import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import { EditOutlined, CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
@@ -58,6 +59,9 @@ export function SelectionField<T, V>({
   source,
   clear,
   children,
+  open,
+  openPanel,
+  query,
   raised,
   closedError,
   onKeyDownCapture,
@@ -75,6 +79,9 @@ export function SelectionField<T, V>({
   };
   clear: () => void;
   children: ReactNode;
+  open: boolean;
+  openPanel: () => void;
+  query: string;
   raised?: boolean;
   closedError?: ReactNode;
   onKeyDownCapture?: KeyboardEventHandler<HTMLDivElement>;
@@ -90,17 +97,31 @@ export function SelectionField<T, V>({
   const href = safeViewLink(props.hyperlink);
   const error = field.touched && field.errorMessage;
   const showClear = !required && !disabled && !readonly && (props.clearable ?? true) && !sdIsEmpty(model);
-  if (isViewed)
+  const trigger = useRef<HTMLButtonElement>(null);
+  const inline = isInline && !readonly && !disabled;
+  useLayoutEffect(() => {
+    if (!inline || !open) return;
+    const button = trigger.current;
+    const input = button?.ownerDocument.getElementById(id);
+    if (!button || !input) return;
+    input.focus({ preventScroll: true });
+    return () => {
+      // Leave external clicks and Tab alone. A completed in-place edit returns to its trigger.
+      if (input.ownerDocument.activeElement === input) button.focus({ preventScroll: true });
+    };
+  }, [id, inline, open]);
+
+  function view() {
+    if (props.renderView) return props.renderView(model, display, selectedItems);
+    if (href) return <a href={href}>{display || '--'}</a>;
+    return <span>{display || '--'}</span>;
+  }
+
+  if (isViewed || (isInline && readonly))
     return (
       <div className="sd-input sd-input--view">
         {label && <span className="sd-input__label">{label}</span>}
-        {props.renderView ? (
-          props.renderView(model, display, selectedItems)
-        ) : href ? (
-          <a href={href}>{display || '--'}</a>
-        ) : (
-          <span>{display || '--'}</span>
-        )}
+        {view()}
         {closedError}
       </div>
     );
@@ -126,14 +147,52 @@ export function SelectionField<T, V>({
           onCompositionEndCapture={onCompositionEndCapture}
         >
           {prefix}
-          {children}
+          {inline ? (
+            <div className="sd-selection__inline">
+              <div className="sd-selection__face">
+                {label && <span className="sd-selection__caption">{label}</span>}
+                <div id={id + '-view'} className="sd-selection__view">
+                  {view()}
+                </div>
+                <button
+                  type="button"
+                  className="sd-selection__edit"
+                  ref={trigger}
+                  aria-label={
+                    t('core.component.form-builder.value-box.edit') +
+                    ' ' +
+                    (props['aria-label'] || label || props.placeholder || field.name)
+                  }
+                  aria-haspopup="listbox"
+                  aria-expanded={open}
+                  aria-describedby={id + '-view' + (error ? ' ' + id + '-error' : '')}
+                  onClick={openPanel}
+                >
+                  <EditOutlined aria-hidden="true" />
+                </button>
+              </div>
+              {open && query && (
+                <span className="sd-selection__query" aria-hidden="true">
+                  {query}
+                </span>
+              )}
+              <div className="sd-selection__editor" inert={!open} hidden={!open}>
+                {children}
+              </div>
+            </div>
+          ) : (
+            children
+          )}
           {showClear && (
             <button
               className="sd-input__clear"
               type="button"
               aria-label={t('core.form.select.clear')}
               onMouseDown={(e) => e.preventDefault()}
-              onClick={clear}
+              onClick={() => {
+                clear();
+                if (inline) trigger.current?.focus({ preventScroll: true });
+              }}
             >
               <CloseOutlined aria-hidden="true" />
             </button>

@@ -10037,14 +10037,15 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "IME drafts suspend search. Virtual results use a six-row listbox with wrapping arrows. Inline editing, template mapping and native IME behavior remain under review."
+        "IME text is buffered. Tab dismisses uncommitted text. Native inline actions and virtual results are covered. Full input and template parity remains under review."
       ],
       "verification": [
         "forms/autocomplete/src/autocomplete.component.spec.tsx",
         "forms/select/src/search.spec.tsx",
         "forms/select/src/selection-retry.spec.tsx",
         "forms/autocomplete/src/autocomplete.composition.spec.tsx",
-        "forms/autocomplete/src/autocomplete.virtual.spec.tsx"
+        "forms/autocomplete/src/autocomplete.virtual.spec.tsx",
+        "forms/select/src/selection-inline.spec.tsx"
       ]
     },
     {
@@ -12249,7 +12250,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Virtual lists use a fixed-height SD listbox in the Ant popup. The combined search and trigger, inline face and footer projection differ from Material."
+        "The virtual list and inline trigger use an SD adapter. Combined search, multiple-value summaries and footer projection differ from Material."
       ],
       "verification": [
         "forms/select/src/select.component.spec.tsx",
@@ -12257,7 +12258,8 @@
         "forms/select/src/search.spec.tsx",
         "forms/select/src/select-footer-action.spec.tsx",
         "forms/select/src/selection-retry.spec.tsx",
-        "forms/select/src/select.virtual.spec.tsx"
+        "forms/select/src/select.virtual.spec.tsx",
+        "forms/select/src/selection-inline.spec.tsx"
       ]
     },
     {

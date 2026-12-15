@@ -43,7 +43,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const [searchText, setSearchText] = useState('');
   const session = useRef<{ initial: string; change?: SdSelectValue } | undefined>(undefined);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(timer.current), []);
+  useEffect(() => () => clearTimeout(timer.current), [editable, field.isInline]);
   if (!editable && open) {
     setOpen(false);
     setSearchText('');
@@ -145,7 +145,8 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     field.markAsDirty();
     props.onModelChange?.(next);
     notify(next);
-    if (!fromCondition) selector.current?.focus();
+    if (field.isInline && open) onOpenChange(false);
+    if (!fromCondition && !field.isInline) selector.current?.focus();
   }
   function clear() {
     clearValue(false);
@@ -282,6 +283,9 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       id={id}
       source={source}
       clear={clear}
+      open={open}
+      openPanel={openPanel}
+      query={searchText}
       raised={chip || open || !!searchText}
       onKeyDownCapture={handleKeys}
       closedError={actions.closedError}
@@ -334,9 +338,15 @@ export function SdSelect<T extends object | string | number = Record<string, unk
               : false
           }
           options={props.virtualScroll ? [] : options}
+          classNames={field.isInline ? { popup: { root: 'sd-selection__popup' } } : undefined}
           styles={{
             popup: {
-              root: { minWidth: props.minWidthPanel ?? undefined },
+              root: {
+                minWidth:
+                  field.isInline && (!props.minWidthPanel || props.minWidthPanel === 'auto')
+                    ? 200
+                    : (props.minWidthPanel ?? undefined),
+              },
             },
           }}
           optionRender={(option) =>

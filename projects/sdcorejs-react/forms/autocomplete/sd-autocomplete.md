@@ -50,3 +50,9 @@ The v19 `autocomplete.virtual-scroll.spec.ts` covers 10,000 options, an initial 
 With `virtualScroll` enabled, supply a fixed row height with `itemSize` (36 pixels by default). Keep custom row content within that height. Arrow keys wrap, including through disabled rows. Enter on a disabled row leaves the panel open. A new query resets navigation. Try the 10,000-product example at `/#autocomplete`.
 
 The [virtual tests](src/autocomplete.virtual.spec.tsx) exercise lazy item rendering, 40 px rows and pointer selection. The [composition tests](src/autocomplete.composition.spec.tsx) cover draft cancellation and event order. The [browser tests](../../../../e2e/showcase.spec.ts) exercise both modes at desktop and mobile widths.
+
+## Inline editing
+
+Use `viewed="inline"` to show a committed value and a keyboard-accessible edit button. Opening it keeps the label visible as you type. Enter chooses a suggestion. Escape closes and returns focus to the button. Tab moves to retry after a failed read, otherwise Tab leaves without choosing the highlighted result. The separate clear button is available for optional values, including zero. Disabled and readonly values are static. Supply `renderView` to customize the value or a safe `hyperlink` to link it.
+
+The [inline guide](../select/sd-select.md#inline-editing) and [tests](../select/src/selection-inline.spec.tsx) cover the shared behavior. See “Chỉnh sửa tại chỗ” on `/#autocomplete`.
