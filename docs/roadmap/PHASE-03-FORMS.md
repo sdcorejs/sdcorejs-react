@@ -50,3 +50,7 @@ DOM focus and controlled props replace Angular form bindings. Entity picker depe
 ## Remaining work and execution
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
+
+## Integration evidence
+
+[P03 registry and choices](checkpoints/P03-CHOICES.md) covers the registration and validator tasks P03-001 and P03-002. The multi-field interaction test exercises invalid submission, disabled values, zero, false, dependent enabled fields, reset and exactly one checkbox update. P03-007, P03-020, P03-022 and P03-024 have working adapters with partial compatibility. Their package reviews stay open until the differences in each feature document have been resolved or accepted.

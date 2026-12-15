@@ -174,7 +174,7 @@ function Members({ title, items }: { title: string; items: Member[] }) {
 export function Reference({ name, path, children }: { name: string; path: string; children?: ReactNode }) {
   const api = meta.api[name + 'Props'] ?? [];
   const methods = meta.api[name + 'Ref'] ?? [];
-  const entry = meta.parity.find((x) => x.name === name);
+  const entry = meta.parity.find((x) => x.name === name || x.name === name + 'Component');
   return (
     <>
       <h2>Import</h2>

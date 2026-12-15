@@ -78,3 +78,21 @@ test('search, navigation and public prop tables', async ({ page, isMobile }) => 
   await expect(page.getByRole('link', { name: 'SdButton', exact: true }).last()).toBeVisible();
   await expect(page.getByRole('status')).toContainText(String(metadataCount));
 });
+
+test('controlled checkbox, radio, switch and segmented keyboard selection', async ({ page }) => {
+  for (const [path, role, label, next] of [
+    ['checkbox', 'checkbox', 'Nhận bản tin', 'true'],
+    ['switch', 'switch', 'Thông báo', 'false'],
+    ['radio', 'radio', 'SMS', '1'],
+    ['segmented', 'radio', 'Tháng', '"month"'],
+  ] as const) {
+    await page.goto('/#' + path);
+    const control = page.getByRole(role, { name: label, exact: true });
+    await control.focus();
+    await control.press('Space');
+    await expect(page.locator('.feedback')).toContainText('model = ' + next + ' · onModelChange × 1');
+    await inspect(page);
+    await page.getByRole('switch', { name: 'disabled', exact: true }).check();
+    await expect(control).toBeDisabled();
+  }
+});

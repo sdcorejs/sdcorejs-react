@@ -1,0 +1,26 @@
+.sd-checkbox {
+  overflow-wrap: anywhere;
+  .sd-checkbox__control {
+    align-items: center;
+    min-height: var(--sd-control-height-md, 40px);
+    min-width: 32px;
+  }
+  &[data-size='sm'] .sd-checkbox__control {
+    min-height: var(--sd-control-height-sm, 32px);
+  }
+  &[data-size='lg'] .sd-checkbox__control {
+    min-height: var(--sd-control-height-lg, 48px);
+  }
+  .sd-view-label {
+    color: var(--sd-text-secondary);
+  }
+  &__error {
+    color: var(--sd-error, #ba1a1a);
+  }
+  @media (pointer: coarse) {
+    &[data-size] .sd-checkbox__control {
+      min-height: max(var(--sd-control-height-coarse, 44px), 1lh);
+      min-width: 44px;
+    }
+  }
+}

@@ -29,7 +29,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdCalendar | `sd-calendar` | `components/calendar/src/calendar.component.ts` | — | unported | baseline | — | — |
 | SdCard | `sd-card` | `components/card/src/card.component.ts` | — | unported | baseline | — | — |
 | SdCardGroup | `sd-card-group` | `components/card/src/card-group.component.ts` | — | unported | baseline | — | — |
-| SdCheckbox | `sd-checkbox` | `forms/checkbox/src/checkbox.component.ts` | — | unported | baseline | — | — |
+| SdCheckbox | `sd-checkbox` | `forms/checkbox/src/checkbox.component.ts` | `forms/checkbox` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/checkbox/src/checkbox.component.spec.tsx` |
 | SdChip | `sd-chip` | `forms/chip/src/chip.component.ts` | — | unported | baseline | — | — |
 | SdChipCalendar | `sd-chip-calendar` | `forms/chip-calendar/src/chip-calendar.component.ts` | — | unported | baseline | — | — |
 | SdCKEditorStyles | `sd-ckeditor-styles` | `components/ckeditor-styles/src/ckeditor-styles.component.ts` | — | unported | baseline | — | — |
@@ -76,12 +76,12 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdQueryBar | `sd-query-bar` | `components/query-bar/src/query-bar.component.ts` | — | unported | baseline | — | — |
 | SdQueryBuilder | `sd-query-builder` | `components/query-builder/src/query-builder.component.ts` | — | unported | baseline | — | — |
 | SdQuickAction | `sd-quick-action` | `components/quick-action/src/quick-action.component.ts` | — | unported | baseline | — | — |
-| SdRadio | `sd-radio` | `forms/radio/src/radio.component.ts` | — | unported | baseline | — | — |
+| SdRadio | `sd-radio` | `forms/radio/src/radio.component.ts` | `forms/radio` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/radio/src/radio.component.spec.tsx` |
 | SdScanInput | `sd-scan-input` | `forms/scan-input/src/scan-input.component.ts` | — | unported | baseline | — | — |
 | SdScheduler | `sd-scheduler` | `components/scheduler/src/scheduler.component.ts` | — | unported | baseline | — | — |
 | SdSection | `sd-section` | `components/section/src/section.component.ts` | — | unported | baseline | — | — |
 | SdSectionItem | `sd-section-item` | `components/section/src/section-item/section-item.component.ts` | — | unported | baseline | — | — |
-| SdSegmentedComponent | `sd-segmented` | `forms/segmented/src/segmented.component.ts` | — | unported | baseline | — | — |
+| SdSegmentedComponent | `sd-segmented` | `forms/segmented/src/segmented.component.ts` | `forms/segmented` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/segmented/src/segmented.component.spec.tsx` |
 | SdSelect | `sd-select` | `forms/select/src/select.component.ts` | — | unported | baseline | — | — |
 | SdSidebarMobileOverlay | `sd-sidebar-mobile-overlay` | `modules/layout/components/sidebar-mobile-v1/components/sidebar/sidebar.component.ts` | — | unported | baseline | — | — |
 | SdSidebarMobileV1 | `sd-sidebar-mobile-v1` | `modules/layout/components/sidebar-mobile-v1/main.component.ts` | — | unported | baseline | — | — |
@@ -96,7 +96,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdSplitterPanelComponent | `sd-splitter-panel` | `components/splitter/src/splitter-panel/splitter-panel.component.ts` | — | unported | baseline | — | — |
 | SdStep | `sd-step` | `components/stepper/src/step.component.ts` | — | unported | baseline | — | — |
 | SdStepper | `sd-stepper` | `components/stepper/src/stepper.component.ts` | — | unported | baseline | — | — |
-| SdSwitch | `sd-switch` | `forms/switch/src/switch.component.ts` | — | unported | baseline | — | — |
+| SdSwitch | `sd-switch` | `forms/switch/src/switch.component.ts` | `forms/switch` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/switch/src/switch.component.spec.tsx` |
 | SdTab | `sd-tab` | `components/tab/src/tab.component.ts` | — | unported | baseline | — | — |
 | SdTabGroup | `sd-tab-group` | `components/tab/src/tab-group.component.ts` | — | unported | baseline | — | — |
 | SdTable | `sd-table` | `components/table/src/table.component.ts` | — | unported | baseline | — | — |

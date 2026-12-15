@@ -87,6 +87,22 @@
     "./components/tree": {
       "types": "./dist/components/tree/index.d.ts",
       "import": "./dist/components/tree/index.js"
+    },
+    "./forms/checkbox": {
+      "types": "./dist/forms/checkbox/index.d.ts",
+      "import": "./dist/forms/checkbox/index.js"
+    },
+    "./forms/radio": {
+      "types": "./dist/forms/radio/index.d.ts",
+      "import": "./dist/forms/radio/index.js"
+    },
+    "./forms/switch": {
+      "types": "./dist/forms/switch/index.d.ts",
+      "import": "./dist/forms/switch/index.js"
+    },
+    "./forms/segmented": {
+      "types": "./dist/forms/segmented/index.d.ts",
+      "import": "./dist/forms/segmented/index.js"
     }
   },
   "peerDependencies": {

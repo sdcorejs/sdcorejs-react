@@ -1,0 +1,128 @@
+import { useState, type ReactNode } from 'react';
+import { FormOutlined } from '@ant-design/icons';
+import {
+  SdCheckbox,
+  SdRadio,
+  SdSegmented,
+  SdSwitch,
+  type SdRadioValue,
+  type SdSegmentedModel,
+} from '@sdcorejs/react';
+import { Playground, Reference, Toggle } from './ui';
+
+type Settings<T> = { model: T; onModelChange: (next: T) => void; disabled: boolean; name: string };
+export function field<T>(
+  path: string,
+  name: string,
+  description: string,
+  initial: T,
+  jsx: string,
+  render: (settings: Settings<T>) => ReactNode,
+  initialType: string,
+) {
+  function Example() {
+    const [model, setModel] = useState<T>(() => initial);
+    const [disabled, disable] = useState(false);
+    const [events, count] = useState(0);
+    const change = (next: T) => {
+      setModel(() => next);
+      count((n) => n + 1);
+    };
+    const code = `import { useState } from 'react';
+import { ${name}${initialType.startsWith('Sd') ? ', type ' + initialType : ''} } from '@sdcorejs/react/forms/${path}';
+
+export function Example() {
+  const [model, setModel] = useState<${initialType}>(${JSON.stringify(initial)});
+  return <${name}
+    name="${path}" ${jsx}
+    disabled={${disabled}}
+    model={model}
+    onModelChange={setModel}
+  />;
+}`;
+    return (
+      <>
+        <Playground
+          code={code}
+          onReset={() => {
+            disable(false);
+            setModel(() => initial);
+            count(0);
+          }}
+          controls={
+            <>
+              <Toggle label="disabled" value={disabled} set={disable} />
+              <p>Thay đổi giá trị để xem số lần nhận sự kiện.</p>
+            </>
+          }
+          feedback={
+            <>
+              model = {JSON.stringify(model) ?? 'undefined'} · onModelChange × {events}
+            </>
+          }
+        >
+          <div className="input-example">
+            {render({ model, onModelChange: change, disabled, name: path })}
+          </div>
+        </Playground>
+        <Reference name={name} path={'forms/' + path}>
+          <p className="note">
+            Trong Angular, <code>[(model)]</code> liên kết hai chiều. Với React, truyền giá trị qua{' '}
+            <code>model</code> và lưu giá trị mới trong <code>onModelChange</code>. Khi có <code>form</code>,
+            dùng <code>name</code> duy nhất cho từng trường.
+          </p>
+        </Reference>
+      </>
+    );
+  }
+  return { path, name, description, group: 'Biểu mẫu', icon: FormOutlined, example: Example };
+}
+const channels = [
+  { id: 0, name: 'Email' },
+  { id: 1, name: 'SMS' },
+];
+const views = [
+  { value: 'day', label: 'Ngày' },
+  { value: 'week', label: 'Tuần' },
+  { value: 'month', label: 'Tháng' },
+];
+export const choices = [
+  field<unknown>(
+    'checkbox',
+    'SdCheckbox',
+    'Đánh dấu một lựa chọn và nhận giá trị boolean.',
+    false,
+    'label="Nhận bản tin"',
+    (p) => <SdCheckbox {...p} label="Nhận bản tin" />,
+    'unknown',
+  ),
+  field<boolean | null | undefined>(
+    'switch',
+    'SdSwitch',
+    'Bật hoặc tắt một tùy chọn có hiệu lực ngay.',
+    true,
+    'label="Thông báo"',
+    (p) => <SdSwitch {...p} label="Thông báo" />,
+    'boolean | null | undefined',
+  ),
+  field<SdRadioValue>(
+    'radio',
+    'SdRadio',
+    'Chọn một kênh liên lạc. Giá trị 0 vẫn là một lựa chọn hợp lệ.',
+    0,
+    `label="Kênh liên lạc"
+    valueField="id" displayField="name" items={${JSON.stringify(channels)}}`,
+    (p) => <SdRadio {...p} label="Kênh liên lạc" items={channels} valueField="id" displayField="name" />,
+    'SdRadioValue',
+  ),
+  field<SdSegmentedModel>(
+    'segmented',
+    'SdSegmented',
+    'Chuyển khoảng thời gian bằng chuột hoặc phím mũi tên.',
+    'week',
+    `label="Khoảng thời gian"
+    items={${JSON.stringify(views)}}`,
+    (p) => <SdSegmented {...p} label="Khoảng thời gian" items={views} />,
+    'SdSegmentedModel',
+  ),
+];

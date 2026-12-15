@@ -1,0 +1,29 @@
+.sd-switch {
+  overflow-wrap: anywhere;
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    label {
+      cursor: pointer;
+    }
+    button {
+      flex: none;
+    }
+    button:disabled + label {
+      color: var(--sd-text-secondary);
+      cursor: not-allowed;
+    }
+    @media (pointer: coarse) {
+      min-height: var(--sd-control-height-coarse, 44px);
+    }
+  }
+  .sd-view-label {
+    color: var(--sd-text-secondary);
+  }
+  &__error,
+  &__row label span {
+    color: var(--sd-error, #ba1a1a);
+  }
+}

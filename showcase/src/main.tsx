@@ -20,6 +20,7 @@ import {
   SunOutlined,
   CloseOutlined,
 } from '@ant-design/icons';
+import { choices } from './fields';
 import { ButtonDemo, InputDemo } from './demos';
 import { Configuration, Locales, Migration, Parity, Start, Theme } from './guides';
 import '@sdcorejs/react/assets/css/sd-core.css';
@@ -83,6 +84,7 @@ const pages: Page[] = [
     description: 'Nhập văn bản, kiểm tra dữ liệu và theo dõi sự kiện khi thay đổi giá trị.',
     example: InputDemo,
   },
+  ...choices,
   {
     path: 'angular',
     name: 'Từ Angular sang React',

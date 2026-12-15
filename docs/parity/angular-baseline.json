@@ -9741,13 +9741,12 @@
       "name": "SdCheckbox",
       "angularPath": "forms/checkbox/src/checkbox.component.ts",
       "task": "P03-007",
-      "reactPath": null,
+      "reactPath": "forms/checkbox",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -9759,13 +9758,18 @@
         "inlineError",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/checkbox/src/checkbox.component.spec.tsx"
+      ]
     },
     {
       "name": "SdChipCalendar",
@@ -11120,13 +11124,12 @@
       "name": "SdRadio",
       "angularPath": "forms/radio/src/radio.component.ts",
       "task": "P03-020",
-      "reactPath": null,
+      "reactPath": "forms/radio",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -11144,14 +11147,19 @@
         "hyperlink",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdSelection"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/radio/src/radio.component.spec.tsx"
+      ]
     },
     {
       "name": "SdScanInput",
@@ -11354,13 +11362,12 @@
       "name": "SdSegmentedComponent",
       "angularPath": "forms/segmented/src/segmented.component.ts",
       "task": "P03-022",
-      "reactPath": null,
+      "reactPath": "forms/segmented",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "items",
         "option",
         "model",
@@ -11379,13 +11386,18 @@
         "name",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/segmented/src/segmented.component.spec.tsx"
+      ]
     },
     {
       "name": "SdSegmentedItemTemplateDirective",
@@ -11409,49 +11421,97 @@
       "name": "SdSegmentedItem",
       "angularPath": "forms/segmented/src/segmented.model.ts",
       "task": "P03-022",
-      "reactPath": null,
+      "reactPath": "forms/segmented",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/segmented/src/segmented.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSegmentedItemTemplateContext",
       "angularPath": "forms/segmented/src/segmented.model.ts",
       "task": "P03-022",
-      "reactPath": null,
+      "reactPath": "forms/segmented",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/segmented/src/segmented.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSegmentedModel",
       "angularPath": "forms/segmented/src/segmented.model.ts",
       "task": "P03-022",
-      "reactPath": null,
+      "reactPath": "forms/segmented",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/segmented/src/segmented.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSegmentedOption",
       "angularPath": "forms/segmented/src/segmented.model.ts",
       "task": "P03-022",
-      "reactPath": null,
+      "reactPath": "forms/segmented",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/segmented/src/segmented.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSegmentedType",
       "angularPath": "forms/segmented/src/segmented.model.ts",
       "task": "P03-022",
-      "reactPath": null,
+      "reactPath": "forms/segmented",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/segmented/src/segmented.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSegmentedValue",
       "angularPath": "forms/segmented/src/segmented.model.ts",
       "task": "P03-022",
-      "reactPath": null,
+      "reactPath": "forms/segmented",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/segmented/src/segmented.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdSelectFooterActionContext",
@@ -11563,13 +11623,12 @@
       "name": "SdSwitch",
       "angularPath": "forms/switch/src/switch.component.ts",
       "task": "P03-024",
-      "reactPath": null,
+      "reactPath": "forms/switch",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -11582,13 +11641,18 @@
         "required",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/switch/src/switch.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTextarea",

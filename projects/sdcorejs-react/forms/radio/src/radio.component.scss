@@ -1,0 +1,28 @@
+.sd-radio {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  .c-radio-group-row,
+  .c-radio-group-column {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 8px;
+    label {
+      min-height: 32px;
+      align-items: center;
+      @media (pointer: coarse) {
+        min-height: var(--sd-control-height-coarse, 44px);
+      }
+    }
+  }
+  .c-radio-group-column {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sd-view-label {
+    color: var(--sd-text-secondary);
+  }
+  &__required,
+  &__error {
+    color: var(--sd-error, #ba1a1a);
+  }
+}
