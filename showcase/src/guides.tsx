@@ -1,0 +1,211 @@
+import { useState } from 'react';
+import { SdCoreProvider, SdButton, useSdI18n, useSdTheme } from '@sdcorejs/react';
+import meta from 'virtual:sd-api';
+import { Snippet } from './ui';
+
+export function Start() {
+  return (
+    <>
+      <h2>Cài đặt</h2>
+      <p>
+        Bản alpha đang được phát triển trên nhánh <code>codex/core-react-roadmap</code>. Tạo gói cục bộ trong
+        thư mục gốc của repo.
+      </p>
+      <Snippet code={'npm ci\nnpm run build:lib\nnpm pack -w @sdcorejs/react'} />
+      <p>Trong một ứng dụng React 19, cài tệp vừa tạo và Ant Design 6.</p>
+      <Snippet code={'npm install antd@^6.7.4 ./sdcorejs-react-0.1.0-alpha.0.tgz'} />
+      <h2>Ví dụ đầu tiên</h2>
+      <Snippet
+        code={`import { SdCoreProvider, SdButton } from '@sdcorejs/react';
+import '@sdcorejs/react/assets/css/sd-core.css';
+
+export function App() {
+  return (
+    <SdCoreProvider configuration={{ language: 'vi' }}>
+      <SdButton title="Lưu" color="primary" type="fill"
+        onClick={() => console.log('save')} />
+    </SdCoreProvider>
+  );
+}`}
+      />
+      <p>
+        <a href="#button">Thử SdButton</a> hoặc xem cách <a href="#input">quản lý dữ liệu biểu mẫu</a>.
+      </p>
+    </>
+  );
+}
+export function Configuration() {
+  return (
+    <>
+      <p>
+        Mỗi provider quản lý một vùng giao diện. Để cập nhật ứng dụng, truyền đối tượng cấu hình mới vào
+        provider. Dùng hook <code>useSdConfiguration()</code> trong component con để đọc cấu hình.
+      </p>
+      <Snippet
+        code={`import { SdCoreProvider, type ISdCoreConfiguration } from '@sdcorejs/react';
+
+const configuration = {
+  language: 'vi',
+  timeZone: 'local',
+  theme: 'light',
+  format: { number: '1,234,567.89' },
+} satisfies ISdCoreConfiguration;
+
+<SdCoreProvider configuration={configuration}>
+  <App />
+</SdCoreProvider>`}
+      />
+      <h2>Chuyển từ Angular</h2>
+      <p>
+        Thay <code>provideSdCore()</code> bằng <code>SdCoreProvider</code>. Giữ nguyên tên và kiểu dữ liệu đã
+        công bố của các prop. Các công cụ định dạng phải đọc cấu hình này khi hiển thị số và ngày.
+      </p>
+    </>
+  );
+}
+export function Theme() {
+  const { tokens, mode } = useSdTheme();
+  const [color, set] = useState('#7350cf');
+  return (
+    <>
+      <div className="example">
+        <label className="picker">
+          Màu chính <input type="color" value={color} onChange={(e) => set(e.target.value)} />
+        </label>
+        <SdCoreProvider configuration={{ theme: mode, tokens: { primary: color } }}>
+          <SdButton color="primary" type="fill" title="Bản xem trước" onClick={() => set('#1357b8')} />
+        </SdCoreProvider>
+      </div>
+      <Snippet
+        code={`<SdCoreProvider configuration={{ theme: '${mode}', tokens: { primary: '${color}' } }}>
+  <App />
+</SdCoreProvider>`}
+      />
+      <h2>Bảng màu hiện tại</h2>
+      <div className="palette">
+        {Object.entries(tokens)
+          .filter(([, v]) => typeof v === 'string' && /^#/.test(v))
+          .map(([key, value]) => (
+            <div key={key}>
+              <i style={{ backgroundColor: String(value) }} />
+              <strong>{key}</strong>
+              <code>{String(value)}</code>
+            </div>
+          ))}
+      </div>
+    </>
+  );
+}
+export function Locales() {
+  const { language, t } = useSdI18n();
+  return (
+    <>
+      <p>
+        Thay đổi ngôn ngữ ở đầu trang để thử thông báo của thư viện và locale của Ant Design. Nội dung hướng
+        dẫn được viết bằng tiếng Việt.
+      </p>
+      <div className="example" lang={language}>
+        {t('core.form.input.minlength', { min: 3 })}
+      </div>
+      <Snippet
+        code={`const { t } = useSdI18n();
+t('core.form.input.minlength', { min: 3 });
+
+<SdCoreProvider configuration={{
+  language: '${language}',
+  translations: { vi: { 'core.form.input.required': 'Hãy nhập họ tên' } }
+}}>
+  <App />
+</SdCoreProvider>`}
+      />
+    </>
+  );
+}
+export function Migration() {
+  return (
+    <>
+      <h2>Từ template sang JSX</h2>
+      <Snippet
+        code={`<sd-input [(model)]="name" [maxlength]="50"
+  (sdChange)="track($event)" />`}
+      />
+      <Snippet
+        code={`const [name, setName] = useState<string | null>(null);
+
+<SdInput model={name} onModelChange={setName}
+  maxlength={50} onSdChange={track} />`}
+      />
+      <p>
+        Giữ <code>onModelChange</code> để cập nhật state và <code>onSdChange</code> cho tác vụ phụ. Dùng ref
+        để gọi phương thức công khai. Thay nội dung chiếu bằng children hoặc hàm render có kiểu rõ ràng.
+      </p>
+      <h2>Trước khi chuyển một màn hình</h2>
+      <p>
+        Kiểm tra <a href="#parity">trạng thái từng API</a> và đối chiếu hành vi thực tế với source Angular
+        v19. Các thành phần còn thiếu có mã công việc riêng trong roadmap.
+      </p>
+    </>
+  );
+}
+export function Parity() {
+  const [q, search] = useState(''),
+    [filter, select] = useState('All');
+  const entries = meta.parity.filter(
+    (item) =>
+      (filter === 'All' || item.implementationStatus === filter) &&
+      [item.name, item.angularPath, item.task].join(' ').toLowerCase().includes(q.toLowerCase()),
+  );
+  return (
+    <>
+      <p>
+        Mốc khảo sát Angular{' '}
+        <a href={`https://github.com/sdcorejs/sdcorejs-angular/tree/${meta.inventorySha}`}>
+          {meta.inventorySha.slice(0, 10)}
+        </a>
+        . Chỉ các dòng Verified đã qua kiểm tra tương thích đầy đủ.
+      </p>
+      <div className="filters">
+        <input
+          aria-label="Tìm API"
+          placeholder="Tìm tên, đường dẫn, mã việc..."
+          type="search"
+          value={q}
+          onChange={(e) => search(e.target.value)}
+        />
+        <select aria-label="Trạng thái" value={filter} onChange={(e) => select(e.target.value)}>
+          <option value="All">Tất cả</option>
+          {[...new Set(meta.parity.map((p) => p.implementationStatus))].map((s) => (
+            <option key={s}>{s}</option>
+          ))}
+        </select>
+      </div>
+      <p role="status">
+        {entries.length} / {meta.parity.length} API
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Tên export</th>
+            <th>Trạng thái</th>
+            <th>Công việc</th>
+          </tr>
+        </thead>
+        <tbody>
+          {entries.map((e) => (
+            <tr key={e.name + e.angularPath}>
+              <td>
+                <a
+                  href={`https://github.com/sdcorejs/sdcorejs-angular/blob/${meta.inventorySha}/versions/v19/projects/sdcorejs-angular/${e.angularPath}`}
+                >
+                  {e.name}
+                </a>
+              </td>
+              <td>{e.implementationStatus}</td>
+              <td>{e.task}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}

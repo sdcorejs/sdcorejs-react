@@ -1,0 +1,24 @@
+# Angular comparison tools
+
+Run from the React root with locked dependencies installed. These commands never fetch, change either checkout, edit the manifest or promote a baseline. Verification runs the project's tests and propagates failures.
+
+| Command | Result |
+| --- | --- |
+| `npm run parity:inventory -- --live` | JSON containing canonical v19 exports, entry dependencies, assets, pattern files and the React package's public source exports and callable parameters |
+| `npm run parity:report -- --offline` | Counts for implementation, API, behavior and verified baselines plus mapped rows and their remaining gaps |
+| `npm run parity:check -- --offline` | CI validation using [the snapshot](../../docs/parity/angular-inventory.json), [the decisions](../../docs/parity/angular-baseline.json), roadmap tasks, public React source and evidence files |
+| `npm run parity:check -- --live` | Repeat validation and detect additions, removals, changed entry membership, direct bindings, signatures including visible transforms and defaults, selectors and methods at local Angular HEAD |
+| `npm run parity:diff -- HEAD~1` | Compare each verified SHA or its explicitly labeled inventory fallback to a local Angular commit. Omit the argument for HEAD. Paths include both sides of renames, tests, docs and files outside v19. Only canonical sources and shared configuration drive affected entries, symbols, tasks and tests |
+| `npm run parity:verify -- --offline sdIsEmpty` | Validate and run Vitest for the named Angular symbol. A React feature path also works. Omit the filter for all mapped tests. An empty selection fails |
+
+Use `node scripts/parity/cli.mjs check --offline` for JSON without npm's command banner. Use explicit modes in CI. The default scans a sibling `../sdcorejs-angular` checkout when present and labels the result offline otherwise. Set `SDCOREJS_ANGULAR` to select a different local checkout. Live mode requires the v19 path confirmed by Angular AGENTS.md and clean canonical sources. Diff always requires local Git history. Missing commits fail. No command establishes remote freshness.
+
+## Updating a mapping
+
+Match Angular path and exported name. Keep the roadmap task. Set `reactPath` to a public subpath relative to `projects/sdcorejs-react` and optionally `reactName` for a renamed export. Include nonempty package-relative `.spec.ts` or `.spec.tsx` file paths in `verification`. List every property and event exactly once under implemented or missing, using Angular aliases. A model creates a change event. The checker looks for corresponding public React properties and callable `onX` handlers. Verify intentional differences in the source contract and tests.
+
+Implementation may be Planned, Angular-only, Partial, Implemented or Verified. Record API and behavior independently as Pending, Partial or Verified. Only Verified rows carry a full Angular SHA and must have both axes verified. A passing static check or focused test run does not authorize this change. Review each baseline separately after the full integration checks.
+
+## Limits
+
+The snapshot captures statically visible declarations. A rename appears as removal and addition. Inspect inherited APIs, dynamically configured aliases, shared type definitions, validation, defaults, lifecycle, accessibility and event timing by hand. Source exports need separate packed-consumer checks. Offline checks cannot establish that a commit exists. Historical diff lists file impact using the recorded dependency graph, including transitive consumers. New graph edges, dynamic imports and relative cross-entry references require manual review. Inspect source and test diffs even if the exported signatures have not changed.

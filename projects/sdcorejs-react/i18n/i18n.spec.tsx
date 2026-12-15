@@ -99,8 +99,8 @@ describe('Core catalogs', () => {
     );
     expect(warn).toHaveBeenCalledWith('[I18n] Custom language fn threw:', expect.any(Error));
     expect(screen.getByText('vi-VN|Hủy|Xóa')).toBeDefined();
-    // @ts-expect-error Validate fallback for JavaScript consumers.
     app.rerender(
+      // @ts-expect-error Validate fallback for JavaScript consumers.
       <SdCoreProvider configuration={{ language: 'fr' }}>
         <Labels />
       </SdCoreProvider>,

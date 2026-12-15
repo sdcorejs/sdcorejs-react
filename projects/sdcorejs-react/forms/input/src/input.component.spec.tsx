@@ -235,3 +235,10 @@ describe('SdInput', () => {
     expect(screen.getByText('web')).toBeInTheDocument();
   });
 });
+
+it('uses a valid autocomplete fallback and preserves an explicit browser hint', () => {
+  const view = render(<SdInput label="Name" />);
+  expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'off');
+  view.rerender(<SdInput label="Name" autocomplete="given-name" />);
+  expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'given-name');
+});

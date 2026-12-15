@@ -27,7 +27,7 @@
   }
 
   @each $name, $fallback in (primary, #005cbb), (secondary, #575e71), (info, #006a6a), (success, #2e7d32),
-    (warning, #a66300), (error, #ba1a1a), (black, #000)
+    (warning, #a66300), (error, #ba1a1a), ('black', #000)
   {
     [data-color='#{$name}'] {
       --_ink: var(--sd-#{$name}, #{$fallback});

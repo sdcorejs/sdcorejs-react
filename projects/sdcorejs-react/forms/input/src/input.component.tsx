@@ -165,7 +165,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
           placeholder={placeholder}
           type={mask ? 'text' : type}
           inputMode={mask?.inputMode ?? props.inputmode ?? undefined}
-          autoComplete={props.autocomplete || id}
+          autoComplete={props.autocomplete || 'off'}
           autoCorrect="off"
           step={1}
           size={inputSizes[size]}

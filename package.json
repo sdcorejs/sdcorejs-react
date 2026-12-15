@@ -18,7 +18,18 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "dev": "npm run build:lib && npm run dev -w sdcorejs-react-showcase",
+    "build": "npm run build:lib && npm run build:showcase",
+    "build:showcase": "npm run build -w sdcorejs-react-showcase",
+    "test:consumer": "node scripts/consumer.mjs",
+    "test:e2e": "playwright test",
+    "parity:inventory": "node scripts/parity/cli.mjs inventory",
+    "parity:check": "node scripts/parity/cli.mjs check",
+    "parity:report": "node scripts/parity/cli.mjs report",
+    "parity:diff": "node scripts/parity/cli.mjs diff",
+    "parity:verify": "node scripts/parity/cli.mjs verify",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm run test:consumer && npm run parity:check -- --offline && npm run test:e2e"
   },
   "devDependencies": {
     "@ant-design/icons": "6.3.4",

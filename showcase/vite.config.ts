@@ -1,0 +1,68 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import ts from 'typescript';
+import type { Metadata } from './src/metadata';
+
+// Generate the reference from the built public contract. No library sources enter the app.
+function metadata(): Metadata {
+  const main = fileURLToPath(import.meta.resolve('@sdcorejs/react')).replace(/\.js$/, '.d.ts');
+  const program = ts.createProgram([main], {
+    noEmit: true,
+    types: [],
+    skipLibCheck: true,
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+  });
+  const checker = program.getTypeChecker();
+  const file = program.getSourceFile(main);
+  const mod = file && checker.getSymbolAtLocation(file);
+  if (!mod) throw Error('Build @sdcorejs/react before the showcase');
+  const api: Metadata['api'] = {};
+  for (const sym of checker.getExportsOfModule(mod)) {
+    const name = sym.getName();
+    if (!/^Sd\w+(Props|Ref)$/.test(name)) continue;
+    const type = checker.getDeclaredTypeOfSymbol(sym);
+    api[name] = checker.getPropertiesOfType(type).map((p) => {
+      const d = p.valueDeclaration ?? p.declarations?.[0] ?? file;
+      const text = checker.typeToString(
+        checker.getTypeOfSymbolAtLocation(p, d),
+        d,
+        ts.TypeFormatFlags.NoTruncation,
+      );
+      return {
+        name: p.getName(),
+        type: text,
+        description: ts.displayPartsToString(p.getDocumentationComment(checker)),
+      };
+    });
+  }
+  const { inventorySha, items } = JSON.parse(
+    readFileSync(new URL('../docs/parity/angular-baseline.json', import.meta.url), 'utf8'),
+  ) as { inventorySha: string; items: Metadata['parity'] };
+  return {
+    api,
+    inventorySha,
+    parity: items.map(({ name, implementationStatus, task, angularPath }) => ({
+      name,
+      implementationStatus,
+      task,
+      angularPath,
+    })),
+  };
+}
+export default defineConfig({
+  plugins: [
+    react(),
+    {
+      name: 'sd-public-docs',
+      resolveId(id) {
+        if (id === 'virtual:sd-api') return '\0' + id;
+      },
+      load(id) {
+        if (id === '\0virtual:sd-api') return 'export default ' + JSON.stringify(metadata());
+      },
+    },
+  ],
+});

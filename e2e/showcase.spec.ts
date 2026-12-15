@@ -1,0 +1,80 @@
+import { readFileSync } from 'node:fs';
+const metadataCount = JSON.parse(readFileSync('docs/parity/angular-baseline.json', 'utf8')).items.length;
+import { test, expect, type Page } from '@playwright/test';
+import { AxeBuilder } from '@axe-core/playwright';
+async function inspect(page: Page) {
+  // Measure settled theme colors after Ant Design transitions. Ignore infinite loading indicators.
+  await page.evaluate(async () => {
+    await new Promise(requestAnimationFrame);
+    const transitions = document.getAnimations().filter((a) => a instanceof CSSTransition);
+    await Promise.allSettled(transitions.map((a) => a.finished));
+  });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(
+    violations.map((v) => ({
+      id: v.id,
+      targets: v.nodes.map((n) => n.target),
+      issue: v.nodes[0]?.failureSummary,
+    })),
+  ).toEqual([]);
+}
+test('command button, live source, keyboard and busy states', async ({ page }) => {
+  await page.goto('/#button');
+  const button = page.getByRole('button', { name: 'Lưu thay đổi' });
+  await expect(button).toBeVisible();
+  await page.getByRole('button', { name: 'Đặt lại' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(button).toBeFocused();
+  await expect.poll(() => button.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('status')).toHaveText('onClick × 1');
+  await page.getByRole('switch', { name: 'loading' }).check();
+  await expect(button).toHaveAttribute('aria-busy', 'true');
+  await button.dispatchEvent('click');
+  await expect(page.getByRole('status')).toHaveText('onClick × 1');
+  await page.getByRole('button', { name: 'Mã nguồn' }).click();
+  await expect(page.locator('.playground pre')).toContainText('loading');
+  await page.getByRole('button', { name: 'Đặt lại' }).click();
+  await page.getByRole('switch', { name: 'disabled' }).check();
+  await expect(button).toBeDisabled();
+  await page.getByRole('switch', { name: 'disabled' }).uncheck();
+  await inspect(page);
+  await page.getByRole('button', { name: 'Chế độ tối' }).click();
+  await expect(page.locator('main>.sd-core')).toHaveAttribute('data-sd-theme', 'dark');
+  await inspect(page);
+});
+test('input validation, clear, parent events and runtime language', async ({ page }) => {
+  await page.goto('/#input');
+  const box = page.getByRole('textbox', { name: /Tên khách hàng/ });
+  await box.focus();
+  await page.getByRole('button', { name: 'Xóa', exact: true }).click();
+  await expect(box).toHaveValue('');
+  await expect(page.getByRole('status')).toHaveText('onCleared · null');
+  await page.getByRole('switch', { name: 'required' }).check();
+  await expect(page.getByRole('alert')).toHaveText('Vui lòng nhập thông tin');
+  await page.getByLabel('Ngôn ngữ ví dụ').selectOption('en');
+  await expect(page.getByRole('alert')).toHaveText('Please enter information');
+  await inspect(page);
+  await box.fill('  Mai  ');
+  await box.blur();
+  await expect(box).toHaveValue('Mai');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await page.getByRole('switch', { name: 'readonly' }).check();
+  await expect(box).not.toBeEditable();
+  await page.getByRole('button', { name: 'Chế độ tối' }).click();
+  await inspect(page);
+});
+test('search, navigation and public prop tables', async ({ page, isMobile }) => {
+  await page.goto('/#start');
+  if (isMobile) await page.getByRole('button', { name: 'Danh mục' }).click();
+  const search = page.getByRole('searchbox', { name: 'Tìm kiếm tài liệu' });
+  await search.fill('SdInput');
+  await search.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('SdInput');
+  await expect(page.getByRole('cell', { name: 'onCleared', exact: true })).toBeVisible();
+  await page.goto('/#parity');
+  await page.getByRole('searchbox', { name: 'Tìm API' }).fill('SdButton');
+  await expect(page.getByRole('link', { name: 'SdButton', exact: true }).last()).toBeVisible();
+  await expect(page.getByRole('status')).toContainText(String(metadataCount));
+});

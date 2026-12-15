@@ -1,0 +1,200 @@
+import { CheckOutlined, CopyOutlined, ReloadOutlined, CodeOutlined, EyeOutlined } from '@ant-design/icons';
+import { useState, type ReactNode } from 'react';
+import meta from 'virtual:sd-api';
+import type { Member } from './metadata';
+
+export function Snippet({ code }: { code: string }) {
+  const [copied, setCopied] = useState('');
+  const pieces = code.split(/(".*?"|'.*?'|\b(?:const|import|from|return|function|type|export)\b|\bSd\w+\b)/g);
+  return (
+    <div className="snippet">
+      <pre tabIndex={0}>
+        <code>
+          {pieces.map((part, i) => (
+            <span
+              key={i}
+              className={
+                /^['"]/.test(part) ? 'literal' : /^Sd/.test(part) ? 'symbol' : i % 2 ? 'keyword' : ''
+              }
+            >
+              {part}
+            </span>
+          ))}
+        </code>
+      </pre>
+      <button
+        className="icon"
+        type="button"
+        title="Sao chép"
+        aria-label="Sao chép"
+        onClick={async (e) => {
+          const el = e.currentTarget.previousElementSibling;
+          try {
+            await navigator.clipboard.writeText(code);
+            setCopied(code);
+          } catch {
+            if (el) {
+              const r = document.createRange();
+              r.selectNodeContents(el);
+              window.getSelection()?.removeAllRanges();
+              window.getSelection()?.addRange(r);
+            }
+          }
+        }}
+      >
+        {copied === code ? <CheckOutlined /> : <CopyOutlined />}
+      </button>
+    </div>
+  );
+}
+
+export function Choice<T extends string>({
+  label,
+  values,
+  value,
+  set,
+}: {
+  label: string;
+  values: readonly T[];
+  value: T;
+  set: (next: T) => void;
+}) {
+  return (
+    <div className="option">
+      <span>{label}</span>
+      <div className="segments" role="group" aria-label={label}>
+        {values.map((v) => (
+          <button key={v} type="button" aria-pressed={v === value} onClick={() => set(v)}>
+            {v}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+export function Toggle({
+  label,
+  value,
+  set,
+}: {
+  label: string;
+  value: boolean;
+  set: (next: boolean) => void;
+}) {
+  return (
+    <label className="toggle">
+      <input type="checkbox" role="switch" checked={value} onChange={(e) => set(e.target.checked)} />
+      {label}
+    </label>
+  );
+}
+
+export function Playground({
+  children,
+  controls,
+  code,
+  onReset,
+  feedback,
+}: {
+  children: ReactNode;
+  controls: ReactNode;
+  code: string;
+  onReset: () => void;
+  feedback?: ReactNode;
+}) {
+  const [source, setSource] = useState(false);
+  return (
+    <section aria-label="Thử trực tiếp" className="playground">
+      <div className="toolbar">
+        <button aria-pressed={!source} onClick={() => setSource(false)}>
+          <EyeOutlined />
+          Xem trước
+        </button>
+        <button aria-pressed={source} onClick={() => setSource(true)}>
+          <CodeOutlined />
+          Mã nguồn
+        </button>
+        <button
+          className="reset"
+          onClick={() => {
+            onReset();
+            setSource(false);
+          }}
+        >
+          <ReloadOutlined />
+          Đặt lại
+        </button>
+      </div>
+      <div className="playbody">
+        {source ? (
+          <Snippet code={code} />
+        ) : (
+          <div className="stage">
+            <div className="stage-inner">{children}</div>
+            <div className="feedback" role="status">
+              {feedback}
+            </div>
+          </div>
+        )}
+        <div className="panel">{controls}</div>
+      </div>
+    </section>
+  );
+}
+
+function Members({ title, items }: { title: string; items: Member[] }) {
+  if (!items.length) return null;
+  return (
+    <section className="members">
+      <h3>{title}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Tên</th>
+            <th>Kiểu dữ liệu</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((m) => (
+            <tr key={m.name}>
+              <td>
+                <code>{m.name}</code>
+              </td>
+              <td>
+                <code>{m.type}</code>
+                {m.description && <p>{m.description}</p>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}
+export function Reference({ name, path, children }: { name: string; path: string; children?: ReactNode }) {
+  const api = meta.api[name + 'Props'] ?? [];
+  const methods = meta.api[name + 'Ref'] ?? [];
+  const entry = meta.parity.find((x) => x.name === name);
+  return (
+    <>
+      <h2>Import</h2>
+      <Snippet code={`import { ${name} } from '@sdcorejs/react/${path}';`} />
+      {children}
+      <h2>API</h2>
+      <Members title="Thuộc tính" items={api.filter((m) => !m.name.startsWith('on'))} />
+      <Members title="Sự kiện" items={api.filter((m) => m.name.startsWith('on'))} />
+      <Members title="Phương thức" items={methods} />
+      {entry && (
+        <p className="note">
+          Angular ·{' '}
+          <a
+            href={`https://github.com/sdcorejs/sdcorejs-angular/blob/${meta.inventorySha}/versions/v19/projects/sdcorejs-angular/${entry.angularPath}`}
+          >
+            {entry.angularPath}
+          </a>{' '}
+          · {entry.implementationStatus}
+        </p>
+      )}
+    </>
+  );
+}
