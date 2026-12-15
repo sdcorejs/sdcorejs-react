@@ -23,6 +23,7 @@ export function field<T>(
   function Example() {
     const [model, setModel] = useState<T>(() => initial);
     const [disabled, disable] = useState(false);
+    const [revision, reset] = useState(0);
     const [events, count] = useState(0);
     const change = (next: T) => {
       setModel(() => next);
@@ -48,6 +49,7 @@ export function Example() {
             disable(false);
             setModel(() => initial);
             count(0);
+            reset((v) => v + 1);
           }}
           controls={
             <>
@@ -61,7 +63,7 @@ export function Example() {
             </>
           }
         >
-          <div className="input-example">
+          <div key={revision} className="input-example">
             {render({ model, onModelChange: change, disabled, name: path })}
           </div>
         </Playground>

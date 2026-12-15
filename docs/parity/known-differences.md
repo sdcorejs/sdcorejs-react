@@ -49,3 +49,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ### Multiple calendar days
 
 [SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a Monday-first month table inside SdModal. PageUp and PageDown support month navigation and Shift changes the year. The template, position and month and year selection panels differ from Material. Invalid entries are skipped silently. The four public value aliases and normalized day lists have direct reference checks. Complete overlay and interaction parity remains open.
+
+### Scan input
+
+[SdScanInput](../../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) uses a local input buffer and a controlled accepted code. SdScanDecoderContext and a per-field decoder prop replace Angular injection. The default adapter and model declarations have independent reference evidence. Real camera behavior and scanner timing remain unverified. The modal layout and result feedback differ from Material.

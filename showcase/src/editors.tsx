@@ -1,4 +1,5 @@
 import {
+  SdScanInput,
   SdChipCalendar,
   type SdChipCalendarModel,
   SdChip,
@@ -32,6 +33,27 @@ const cities = [
 const cityProps = `label="Thành phố" items={${JSON.stringify(cities)}}
     valueField="id" displayField="name"`;
 export const editors = [
+  field<string | null>(
+    'scan-input',
+    'SdScanInput',
+    'Nhập mã kiện hàng rồi nhấn Enter. Quét lại cùng mã để thử cảnh báo trùng. Mã bắt đầu bằng X- sẽ bị từ chối. Ví dụ xử lý tại chỗ và không dùng camera.',
+    null,
+    'label="Mã kiện hàng" camera="off" autoId="parcel" historySize={5} undoable validate={async code=>code.startsWith("X-")?{status:"rejected",message:"Ngoài danh sách"}:{status:"accepted"}}',
+    (p) => (
+      <SdScanInput
+        {...p}
+        label="Mã kiện hàng"
+        camera="off"
+        autoId="parcel"
+        historySize={5}
+        undoable
+        validate={async (code) =>
+          code.startsWith('X-') ? { status: 'rejected', message: 'Ngoài danh sách' } : { status: 'accepted' }
+        }
+      />
+    ),
+    'string | null',
+  ),
   field<SdChipCalendarModel>(
     'chip-calendar',
     'SdChipCalendar',

@@ -77,7 +77,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdQueryBuilder | `sd-query-builder` | `components/query-builder/src/query-builder.component.ts` | — | unported | baseline | — | — |
 | SdQuickAction | `sd-quick-action` | `components/quick-action/src/quick-action.component.ts` | — | unported | baseline | — | — |
 | SdRadio | `sd-radio` | `forms/radio/src/radio.component.ts` | `forms/radio` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/radio/src/radio.component.spec.tsx` |
-| SdScanInput | `sd-scan-input` | `forms/scan-input/src/scan-input.component.ts` | — | unported | baseline | — | — |
+| SdScanInput | `sd-scan-input` | `forms/scan-input/src/scan-input.component.ts` | `forms/scan-input` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React decoder context and a local text buffer. Hardware behavior is unverified. | [Models, 102 detector comparisons, camera and queue tests](../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) |
 | SdScheduler | `sd-scheduler` | `components/scheduler/src/scheduler.component.ts` | — | unported | baseline | — | — |
 | SdSection | `sd-section` | `components/section/src/section.component.ts` | — | unported | baseline | — | — |
 | SdSectionItem | `sd-section-item` | `components/section/src/section-item/section-item.component.ts` | — | unported | baseline | — | — |

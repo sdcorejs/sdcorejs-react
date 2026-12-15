@@ -83,6 +83,14 @@ try {
  export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
  // @ts-expect-error Datetime only accepts defined wire encodings
  export const badTransform = <SdDatetime transform="milliseconds" />
+ import {SdScanDecoderContext, SdScanInput, SD_SCAN_FORMATS, type SdScanValidator, type SdScanDecoder} from '@sdcorejs/react/forms/scan-input'
+ const checkCode:SdScanValidator=async (code,ctx)=>({status:code && !ctx.signal.aborted?'accepted':'rejected',message:String(ctx.count)})
+ const scanner:SdScanDecoder={isSupported:async()=>true, detect:async()=>[{rawValue:'A',format:'qr_code'}]}
+ export const Scan = <SdScanDecoderContext value={scanner}><SdScanInput validate={checkCode} onSdScan={event=>event.at.getTime()} formats={SD_SCAN_FORMATS}/></SdScanDecoderContext>
+ // @ts-expect-error unsupported decoder format
+ export const badFormat = <SdScanInput formats={['QR']}/>
+ // @ts-expect-error validator returns a typed decision
+ export const badDecision = <SdScanInput validate={async()=>true}/>
  import {SdChipCalendar, type SdChipCalendarModel, type SdChipCalendarRemovable} from '@sdcorejs/react/forms/chip-calendar'
  const sessions:SdChipCalendarModel = [new Date(0), 0, '2026/03/07']
  const canRemove: SdChipCalendarRemovable = day=>day!=='2026/03/07'
@@ -203,6 +211,7 @@ try {
  assert.equal(sdIsEmpty([]),true)
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
+ assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
  assert.equal(root.SdInput,SdInput)

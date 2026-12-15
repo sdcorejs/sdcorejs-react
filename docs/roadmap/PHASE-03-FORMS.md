@@ -82,3 +82,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 chips](checkpoints/P03-CHIP.md) adds editable training topics to P03-004. P03-008 covers paste, validation, locked entries, folding and keyboard interaction. The Angular comparison remains partial. Next add multi-date selection under P03-009.
 
 [P03 calendar chips](checkpoints/P03-CHIP-CALENDAR.md) closes P03-004. A series can now exclude individual days within its range. Desktop and mobile browser tests submit and compare both complete schedules. They also exercise validation, unregistration, disabled values and reset. P03-009 has four verified type aliases. The overall calendar port remains partial.
+
+[P03 scan input](checkpoints/P03-SCAN.md) adds keyboard bursts, serial validation, duplicate policy, undo, bounded history, a camera adapter and decoder context. P03-021 has 17 independently verified exports. The whole control and provider remain partial pending device and Angular interaction checks. Next review P03-013.

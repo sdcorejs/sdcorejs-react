@@ -11622,13 +11622,12 @@
       "name": "SdScanInput",
       "angularPath": "forms/scan-input/src/scan-input.component.ts",
       "task": "P03-021",
-      "reactPath": null,
+      "reactPath": "forms/scan-input",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -11657,8 +11656,8 @@
         "undoable",
         "feedback"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "keepFocusChange",
         "sdChange",
@@ -11668,152 +11667,269 @@
         "sdScanError",
         "sdUndo"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "React controls the last accepted code. The scan buffer is local. Static label, responsive dialog, no flash animation. No physical device verification yet."
+      ],
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx",
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ]
     },
     {
       "name": "SD_SCAN_DECODER",
       "angularPath": "forms/scan-input/src/scan-input.decoder.ts",
       "task": "P03-021",
-      "reactPath": null,
+      "reactPath": "forms/scan-input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "reactName": "SdScanDecoderContext",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ],
+      "knownDifferences": [
+        "React context supplies the decoder to descendants. A field can override the context."
+      ]
     },
     {
       "name": "sdBarcodeDetectorScanDecoder",
       "angularPath": "forms/scan-input/src/scan-input.decoder.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_SCAN_FORMATS",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanCameraMode",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanContext",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanDecoder",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanDetection",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanDuplicateMode",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanError",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanErrorReason",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanEvent",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanFeedback",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanFormat",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.camera.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanInputSize",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanResult",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanSource",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanTerminator",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdScanValidator",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/scan-input",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/scan-input/src/scan-input.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdSegmentedComponent",

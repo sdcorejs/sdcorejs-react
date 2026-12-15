@@ -50,3 +50,7 @@ TZ=America/Los_Angeles node scripts/parity/compare-calendar.mjs
 ```
 
 The check compares four exported Angular type aliases against the emitted React declarations using the TypeScript printer. It reads two reviewed calendar and temporal helpers from the pinned Angular Git object. The comparison uses one date-time service implementation and tests rendered day keys under six provider settings for single values, mixed lists and reversed lists. This isolates normalization, deduplication and sorting. The existing date-time service review covers the zone conversion itself. Keep the Angular revision pinned until both sources and imports have been reviewed.
+
+## Reproduce the scan comparisons
+
+Run `npm run build:lib` followed by `node scripts/parity/compare-scan.mjs` with the pinned Angular Git objects available. The [comparison](compare-scan.mjs) reads the exported declarations, format constant and default detector factory from the reviewed source. It uses in-memory detector implementations for unavailable, unsupported, partially supported, fully supported and error cases. It requests no device access. The component tests cover media lifecycle and scan ordering separately.
