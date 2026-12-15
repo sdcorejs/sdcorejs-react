@@ -51,7 +51,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdImportExcel | `sd-import-excel` | `components/import-excel/src/import-excel.component.ts` | — | unported | baseline | — | — |
 | SdInform | `sd-inform` | `components/inform/src/inform.component.ts` | `components/inform` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/inform/src/inform.component.spec.tsx` |
 | SdInlineText | `sd-inline-text` | `forms/inline-text/src/inline-text.component.ts` | — | unported | baseline | — | — |
-| SdInput | `sd-input` | `forms/input/src/input.component.ts` | `forms/input` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Controlled string model, React refs and render slots. No operator chip. | `forms/input/src/input-mask.spec.ts` |
+| SdInput | `sd-input` | `forms/input/src/input.component.ts` | `forms/input` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Controlled string model, React refs and render slots. Operator chip locks editing for NULL and NOT_NULL. | `forms/input/src/input-mask.spec.ts` |
 | SdInputColor | `sd-input-color` | `forms/input-color/src/input-color.component.ts` | `forms/input-color` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/input-color/src/input-color.component.spec.tsx` |
 | SdInputNumber | `sd-input-number` | `forms/input-number/src/input-number.component.ts` | `forms/input-number` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/input-number/src/input-number.component.spec.tsx` |
 | SdJobProgress | `sd-job-progress` | `components/job-progress/src/job-progress.component.ts` | — | unported | baseline | — | — |
@@ -65,7 +65,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdMiniEditor | `sd-mini-editor` | `components/mini-editor/src/mini-editor.component.ts` | — | unported | baseline | — | — |
 | SdModal | `sd-modal` | `components/modal/src/modal.component.ts` | — | unported | baseline | — | — |
 | SdModalResizable | `sd-window, sd-modal-resizable` | `components/window/src/window.component.ts` | — | unported | baseline | — | — |
-| SdOperator | `sd-operator` | `components/operator/src/operator.component.ts` | — | unported | baseline | — | — |
+| SdOperator | `sd-operator` | `components/operator/src/operator.component.ts` | `components/operator` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/operator/src/operator.component.spec.tsx` |
 | SdOrgChart | `sd-org-chart` | `components/org-chart/src/org-chart.component.ts` | — | unported | baseline | — | — |
 | SdPageComponent | `sd-page, sd-page-detail, sd-page-form` | `modules/layout/components/page/page.component.ts` | — | unported | baseline | — | — |
 | SdPageList | `sd-page-list` | `modules/layout/components/page-list/page-list.component.ts` | — | unported | baseline | — | — |

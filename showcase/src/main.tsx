@@ -80,6 +80,14 @@ const pages: Page[] = [
   },
   ...displayPages,
   {
+    path: 'operator',
+    name: 'SdOperator',
+    group: 'Thành phần',
+    icon: ControlOutlined,
+    description: 'Chọn điều kiện lọc độc lập hoặc ở đầu trường nhập liệu.',
+    example: lazy(() => import('./operator')),
+  },
+  {
     path: 'table',
     name: 'SdTable',
     group: 'Dữ liệu',

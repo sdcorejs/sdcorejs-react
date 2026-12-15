@@ -1,6 +1,8 @@
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { Input, Tooltip, type InputRef } from 'antd';
 import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
+import { noData } from '../../../components/operator/src/operator-adapter.js';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
@@ -24,6 +26,22 @@ export function SdInput({ ref, ...props }: SdInputProps) {
     autoId,
     pattern,
   } = props;
+  const condition = useRef<SdOperatorRef>(null);
+  const choices = props.operators;
+  const single = choices?.length === 1 ? choices[0] : undefined;
+  const chip = !!choices && choices.length > 1;
+  const locked = !!choices?.length && noData(single ?? props.operator);
+  const lastSync = useRef<typeof single>(undefined);
+  const { operator, onOperatorChange } = props;
+  useEffect(() => {
+    if (!single || single === operator || !onOperatorChange) {
+      lastSync.current = undefined;
+      return;
+    }
+    if (lastSync.current === single) return;
+    lastSync.current = single;
+    onOperatorChange(single);
+  }, [single, operator, onOperatorChange]);
   const generated = useId();
   const id = props.id || 'I' + generated;
   const input = useRef<InputRef>(null);
@@ -41,6 +59,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   const maskStatus = formatted?.status ?? 'empty';
   const field = useSdFormControl<string>({
     ...props,
+    disabled: props.disabled || locked,
     name: props.name ?? id,
     validationError: inputError(props, maskStatus, t),
   });
@@ -129,7 +148,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   }
 
   const floating = labelPlacement === 'float' && !isInline;
-  const placeholder = props.placeholder || (floating || isInline ? label : undefined) || '';
+  const placeholder = props.placeholder || (!chip && (floating || isInline) ? label : undefined) || '';
   const appearance = props.appearance ?? props.form?.appearance ?? 'outline';
   const showClear = editable && props.clearable && !required && !empty;
   const clearText = t('core.form.select.clear');
@@ -139,7 +158,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
       <div
         className="sd-input__field"
         data-floating={floating && !!label}
-        data-raised={!!display || !!draft || props.floatLabel === 'always' || !!props.placeholder}
+        data-raised={chip || !!display || !!draft || props.floatLabel === 'always' || !!props.placeholder}
       >
         {label && (
           <label id={id + '-label'} className="sd-input__label" htmlFor={id}>
@@ -153,6 +172,29 @@ export function SdInput({ ref, ...props }: SdInputProps) {
           </label>
         )}
         <Input
+          prefix={
+            chip ? (
+              <SdOperator
+                ref={condition}
+                model={operator}
+                operators={choices}
+                disabled={props.disabled}
+                readonly={readonly}
+                size={size === 'sm' ? 'sm' : 'md'}
+                active={!empty}
+                autoId={autoId ? autoId + '-operator' : undefined}
+                onModelChange={onOperatorChange}
+                onChosen={(value) => {
+                  if (noData(value)) {
+                    clear();
+                    queueMicrotask(() => condition.current?.focus());
+                    return;
+                  }
+                  queueMicrotask(() => input.current?.focus());
+                }}
+              />
+            ) : undefined
+          }
           ref={input}
           id={id}
           name={field.name}

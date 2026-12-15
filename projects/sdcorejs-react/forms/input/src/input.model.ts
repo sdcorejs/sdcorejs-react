@@ -1,4 +1,4 @@
-import type { Size, ValidationPatternType } from '@sdcorejs/utils/models';
+import type { Operator, Size, ValidationPatternType } from '@sdcorejs/utils/models';
 import type { ReactNode, Ref } from 'react';
 import type {
   ISdFormConfiguration,
@@ -29,6 +29,10 @@ export interface SdInputProps
   extends
     ISdFormConfiguration,
     Omit<SdFormControlOptions<string>, 'validationError' | 'empty' | 'requiredMessage'> {
+  /** Multiple values display a condition trigger before the editor. */
+  operators?: readonly Operator[];
+  operator?: Operator;
+  onOperatorChange?: (operator: Operator | undefined) => void;
   ref?: Ref<SdInputRef>;
   id?: string;
   autoId?: string | null;

@@ -214,3 +214,21 @@ test('scoped service loading, abort, HTTP error, retry and local result', async 
   await page.getByRole('button', { name: 'Đặt lại' }).click();
   await expect(feedback).toHaveText('Chưa có yêu cầu');
 });
+
+test('operator keyboard choice locks the editor and returns focus after unlocking', async ({ page }) => {
+  await page.goto('/#operator');
+  const preview = page.locator('.stage');
+  const trigger = preview.getByRole('button', { name: /Điều kiện/ });
+  const editor = preview.getByRole('textbox');
+  await trigger.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Trống', exact: true }).click();
+  await expect(editor).toBeDisabled();
+  await expect(editor).toHaveValue('');
+  await expect(trigger).toBeFocused();
+  await inspect(page);
+  await trigger.click();
+  await page.getByRole('menuitem', { name: 'Bằng', exact: true }).click();
+  await expect(editor).toBeFocused();
+  await editor.fill('ABC');
+  await expect(page.locator('.feedback')).toContainText('EQUAL · model = "ABC"');
+});

@@ -50,8 +50,12 @@ The ref exposes `focus()` with a scoped 100 ms timer, `blur()`, `clear()`, `ente
 
 ## React differences and open scope
 
-The model remains a string for `type="number"`. Use `null` for clear and omit the initial value for pristine undefined. The caller updates the model and owns resets. React IDs replace random UUIDs for hydration. Labels and Ant variants use the current theme. The clear action is keyboard reachable and translated. A programmatic clear can empty a required editor. Disabled, read-only and static controls reject edits. Static passwords are concealed. Angular Material geometry, projected template references, the operator chip and full Angular FormGroup interoperability remain outside this implementation.
+The model remains a string for `type="number"`. Use `null` for clear and omit the initial value for pristine undefined. The caller updates the model and owns resets. React IDs replace random UUIDs for hydration. Labels and Ant variants use the current theme. The clear action is keyboard reachable and translated. A programmatic clear can empty a required editor. Disabled, read-only and static controls reject edits. Static passwords are concealed. Angular Material geometry, projected template references and full Angular FormGroup interoperability remain outside this implementation.
 
 See `src/input.component.spec.tsx` and `src/input-mask.spec.ts` for interaction and adapter coverage.
 
 When autocomplete is omitted or empty, the input uses the valid HTML hint `off`. The v19 fallback uses a generated ID. That value is not an HTML autocomplete token and triggers axe's autocomplete-valid rule.
+
+## Conditions
+
+Pass an ordered array of `operators`, a controlled `operator` and `onOperatorChange`. A single entry synchronizes once without a trigger. With multiple choices, Alt + Down opens the [condition menu](../../components/operator/sd-operator.md). A change to NULL or NOT_NULL clears an existing value after the operator callback, locks the editor and leaves focus on the trigger. Other choices preserve text. Clear only changes the text model.

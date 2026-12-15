@@ -8,3 +8,4 @@ export * from './card/index.js';
 export * from './data-state/index.js';
 export * from './highlight/index.js';
 export * from './inform/index.js';
+export * from './operator/index.js';

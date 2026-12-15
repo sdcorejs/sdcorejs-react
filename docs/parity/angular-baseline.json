@@ -5948,13 +5948,12 @@
       "name": "SdOperator",
       "angularPath": "components/operator/src/operator.component.ts",
       "task": "P04-017",
-      "reactPath": null,
+      "reactPath": "components/operator",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "model",
         "operators",
         "disabled",
@@ -5964,20 +5963,33 @@
         "active",
         "showCode"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "components/operator/src/operator.component.spec.tsx"
+      ]
     },
     {
       "name": "SdOperatorSize",
       "angularPath": "components/operator/src/operator.component.ts",
       "task": "P04-017",
-      "reactPath": null,
+      "reactPath": "components/operator",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/operator/src/operator.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdOrgChartItemDefDirective",
@@ -10967,12 +10979,11 @@
         "validator",
         "inlineError",
         "hyperlink",
-        "model"
-      ],
-      "missingProperties": [
+        "model",
         "operators",
         "operator"
       ],
+      "missingProperties": [],
       "implementedEvents": [
         "modelChange",
         "sdChange",
@@ -10980,17 +10991,17 @@
         "sdBlur",
         "keyupEnter",
         "cleared",
-        "sdFocusForceBlur"
-      ],
-      "missingEvents": [
+        "sdFocusForceBlur",
         "operatorChange"
       ],
+      "missingEvents": [],
       "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
+        "Controlled string model, React refs and render slots. Disabled and readonly states guard the condition trigger."
       ],
       "verification": [
         "forms/input/src/input-mask.spec.ts",
-        "forms/input/src/input.component.spec.tsx"
+        "forms/input/src/input.component.spec.tsx",
+        "components/operator/src/operator.component.spec.tsx"
       ]
     },
     {

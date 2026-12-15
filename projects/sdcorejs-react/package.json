@@ -171,6 +171,10 @@
     "./services/storage": {
       "types": "./dist/services/storage/index.d.ts",
       "import": "./dist/services/storage/index.js"
+    },
+    "./components/operator": {
+      "types": "./dist/components/operator/index.d.ts",
+      "import": "./dist/components/operator/index.js"
     }
   },
   "peerDependencies": {

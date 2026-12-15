@@ -10,6 +10,6 @@ The default locale is vi. The host owns language persistence. React uses synchro
 
 The button uses a native MouseEvent. Its string icon adapter maps common names. Supply a React node for custom icons. Menu definitions must be direct children or fragments. See [button](../../projects/sdcorejs-react/components/button/sd-button.md).
 
-The input accepts controlled strings with null for explicit clear and undefined for an unset model. React refs expose supported methods. Readonly and disabled also guard imperative clear. The registry manages interaction state, while the caller resets values. Operator chip support remains open in P03-003. See [input](../../projects/sdcorejs-react/forms/input/sd-input.md).
+The input accepts controlled strings with null for explicit clear and undefined for an unset model. React refs expose supported methods. Readonly and disabled also guard imperative clear. The registry manages interaction state, while the caller resets values. The [condition trigger](../../projects/sdcorejs-react/components/operator/sd-operator.md) respects explicit disabled and read-only states. See [input](../../projects/sdcorejs-react/forms/input/sd-input.md).
 
 The input uses autocomplete="off" for an unspecified hint. The generated ID fallback in Angular fails the HTML autocomplete-valid accessibility check.
