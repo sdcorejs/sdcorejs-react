@@ -1,5 +1,5 @@
 {
-  "sha": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+  "sha": "4aa403a16790db3d544f3b005d49a7f01788a25b",
   "canonical": "versions/v19/projects/sdcorejs-angular",
   "dependencies": {
     ".": [
@@ -10447,6 +10447,7 @@
         "setScrollMode",
         "downloadFile",
         "downloadFileAsync",
+        "openInNewTab",
         "toggleFullscreen",
         "requestClose",
         "retryLoad",
@@ -10599,6 +10600,17 @@
     },
     {
       "name": "SdPdfTextItem",
+      "path": "components/preview/src/preview-pdf/preview-pdf.pdfjs.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "components",
+        "components/preview"
+      ]
+    },
+    {
+      "name": "SdPdfTextLayer",
       "path": "components/preview/src/preview-pdf/preview-pdf.pdfjs.ts",
       "kind": "Interface",
       "strategy": "Shared TypeScript candidate",

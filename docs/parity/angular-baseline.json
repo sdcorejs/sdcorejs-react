@@ -1,5 +1,5 @@
 {
-  "inventorySha": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+  "inventorySha": "4aa403a16790db3d544f3b005d49a7f01788a25b",
   "items": [
     {
       "name": "SdAiChat",
@@ -6305,6 +6305,14 @@
     },
     {
       "name": "SdPdfTextItem",
+      "angularPath": "components/preview/src/preview-pdf/preview-pdf.pdfjs.ts",
+      "task": "P07-031",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Planned"
+    },
+    {
+      "name": "SdPdfTextLayer",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.pdfjs.ts",
       "task": "P07-031",
       "reactPath": null,

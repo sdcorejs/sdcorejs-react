@@ -13,6 +13,20 @@ function Labels() {
 
 describe('Core catalogs', () => {
   it.each([
+    ['vi', 'Mở trong tab mới', 'Thêm tùy chọn'],
+    ['en', 'Open in new tab', 'More options'],
+    ['ja', '新しいタブで開く', 'その他のオプション'],
+    ['ko', '새 탭에서 열기', '옵션 더보기'],
+    ['zh', '在新标签页中打开', '更多选项'],
+  ] as const)('resolves both PDF toolbar labels in %s', (language, open, more) => {
+    const { result } = renderHook(useSdI18n, {
+      wrapper: ({ children }) => <SdCoreProvider configuration={{ language }}>{children}</SdCoreProvider>,
+    });
+    expect(result.current.t('core.component.preview-pdf.open-new-tab')).toBe(open);
+    expect(result.current.t('core.component.preview-pdf.more')).toBe(more);
+  });
+
+  it.each([
     ['vi', 'vi-VN', 'Hủy', 'Xóa', 'Trống'],
     ['en', 'en-US', 'Cancel', 'Clear', 'No data'],
     ['ja', 'ja-JP', 'キャンセル', 'クリア', 'データがありません'],

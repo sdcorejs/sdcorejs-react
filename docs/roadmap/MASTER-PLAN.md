@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P09-POPUP-AUDIT.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P08-PDF-CATALOGS.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -16,7 +16,7 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 
 Counts measure milestones and package reviews, not components. Package review includes every symbol mapped to that task, including a decision for internal or Angular-specific items. Phase scope can finish while broader per-symbol parity remains open. Continue the outstanding forms reviews. Independent P08 and P09 checks apply to the current surface only. Supporting parity tooling P08-002 was brought forward for integration checks.
 
-The [inventory](../parity/angular-inventory.json) records 118 entry points, 1462 distinct path/name pairs and 11 pattern documents. The [manifest](../parity/angular-baseline.json) alone owns implementation status. See [differences](../parity/known-differences.md). Never infer parity from a green build.
+The [inventory](../parity/angular-inventory.json) records 118 entry points, 1463 distinct path/name pairs and 11 pattern documents. The [manifest](../parity/angular-baseline.json) alone owns implementation status. See [differences](../parity/known-differences.md). Never infer parity from a green build.
 
 Work in phase order. Within phases first settle shared types, then behavior, adapters and integrations. A blocked dependency allows independent work. Review each milestone, record real checks and remaining risks and verify the GitHub SHA. Resume WIP before starting another unit.
 

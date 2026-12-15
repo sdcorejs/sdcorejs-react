@@ -2,6 +2,8 @@
 
 Initial inventory from `versions/v19/projects/sdcorejs-angular/` at `81176b46ae4ce4642163adc8b62b9a67483c4be8` (118 package entry points). Paths below are relative to this directory. Includes exported classes decorated with @Component. Also inspect directives, services, forms, models and non-component exports when porting.
 
+The [current snapshot](parity/angular-inventory.json) includes the [PDF changes](roadmap/checkpoints/P08-PDF-CATALOGS.md) through `4aa403a16790db3d544f3b005d49a7f01788a25b`. The 105 component identities are unchanged. Each row retains its own comparison or verification date in Git history.
+
 The baseline SHA identifies inspected source only. Replace the reference per row with the full Angular SHA verified for that component. Record the React path, accepted differences with reasons and linked test evidence. Use unported, in progress, partial or verified. A build or the cloud probe alone cannot establish parity. Refresh with `node /workspace/sdcorejs-cloud/inventory.mjs` and reconcile by hand to retain decisions.
 
 | Component | Selector | Angular path | React path | Status | Angular ref | Accepted differences | Proof |
@@ -70,7 +72,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdPageComponent | `sd-page, sd-page-detail, sd-page-form` | `modules/layout/components/page/page.component.ts` | — | unported | baseline | — | — |
 | SdPageList | `sd-page-list` | `modules/layout/components/page-list/page-list.component.ts` | — | unported | baseline | — | — |
 | SdPreviewImage | `sd-preview-image` | `components/preview/src/preview-image/preview-image.component.ts` | — | unported | baseline | — | — |
-| SdPreviewPdf | `sd-preview-pdf` | `components/preview/src/preview-pdf/preview-pdf.component.ts` | — | unported | baseline | — | — |
+| SdPreviewPdf | `sd-preview-pdf` | `components/preview/src/preview-pdf/preview-pdf.component.ts` | — | unported | compared `4aa403a16790db3d544f3b005d49a7f01788a25b` | P07-031 covers the selectable text layer, toolbar and openInNewTab. Only the catalog entries are available. | [Catalog checks](../projects/sdcorejs-react/i18n/i18n.spec.tsx) |
 | SdPreviewVideo | `sd-preview-video` | `components/preview/src/preview-video/preview-video.component.ts` | — | unported | baseline | — | — |
 | SdPrintSheet | `sd-print-sheet` | `components/print-sheet/src/print-sheet.component.ts` | — | unported | baseline | — | — |
 | SdQueryBar | `sd-query-bar` | `components/query-bar/src/query-bar.component.ts` | — | unported | baseline | — | — |

@@ -32,3 +32,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P08 synchronization](checkpoints/P08-SYNC.md) exercises the four tooling tasks against the current inventory. After the first independently verified function, the historical diff groups the 1,461 comparison-only rows separately from the single verified row. The PDF change affects none of that verified row. Re-run the checks when upstream phases add or change mappings. The tooling gate does not close unimplemented product phases.
 
 [P08 clock comparison](checkpoints/P08-CLOCK.md) adds a reproducible comparison against three reviewed v19 value modules. Fourteen additional symbols have independently reviewed baselines. Keep the two UI entries partial.
+
+[PDF catalog refresh](checkpoints/P08-PDF-CATALOGS.md) accounts for the new SdPdfTextLayer export and openInNewTab method. All five message catalogs match 1,744 entries per language. The 58 verified source revisions stay pinned.

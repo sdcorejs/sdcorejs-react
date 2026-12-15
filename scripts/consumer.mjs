@@ -182,6 +182,8 @@ try {
  const configuration={language:'vi'} satisfies ISdCoreConfiguration
  export const Example=()=> {
  const {t}=useSdI18n()
+ t('core.component.preview-pdf.open-new-tab')
+ t('core.component.preview-pdf.more')
  // @ts-expect-error unknown key
  t('not.a.key')
  return <SdCoreProvider configuration={configuration}>

@@ -68,3 +68,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 ## Integration evidence
 
 [Customer and product examples](../architecture/business-examples.md) and [P07 records](checkpoints/P07-RECORDS.md) cover P07-001 and P07-002 in the local fixture. The pattern components and application modules have separate tasks. Route-level permission enforcement, data access and persistence are outside these two sample screens.
+
+[P07-031 source update](checkpoints/P08-PDF-CATALOGS.md) adds selectable text, optional PDF.js TextLayer and browser openInNewTab support to the work still planned. Test rendering without text support, cancellation and replacement, toolbar keyboard access, browser restrictions and host layout during text measurement.

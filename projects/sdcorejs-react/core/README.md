@@ -2,6 +2,8 @@
 
 ## Contract and source evidence
 
+Catalog data was checked again at `4aa403a16790db3d544f3b005d49a7f01788a25b`. All five catalogs include `core.component.preview-pdf.open-new-tab` and `core.component.preview-pdf.more`. Use these message IDs with `useSdI18n().t` for localized PDF actions.
+
 Compared with `sdcorejs-angular@81176b46ae4ce4642163adc8b62b9a67483c4be8` under `versions/v19/projects/sdcorejs-angular/`. These mappings cover P02-002 through P02-004. The Angular services and global styles have additional behavior outside this scope.
 
 | Angular reference | React contract | Checks |
