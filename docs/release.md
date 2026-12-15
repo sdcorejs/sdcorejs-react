@@ -25,3 +25,9 @@ Obtain separate authorization for any release. Resolve or explicitly scope compa
 ## React version coverage
 
 After `npm run build:lib`, run `npm run test:consumer` for the locked workspace versions and `npm run test:consumer -- --react-floor` for React, React DOM and their declarations at 19.0.0. Each run installs the packed archive in a temporary project and checks import paths, typed usage, static server rendering and removal of UI code from a pure import. These probes cover Ant Design 6.7.4. The full browser suite uses the workspace versions. A consumer result does not establish browser support for every version in a peer range.
+
+## Hosted checks
+
+[Verify React](../.github/workflows/verify.yml) runs on pushes to the development branch, pull requests and a manual dispatch. It checks out without persisted credentials, requests only contents read access, installs the lockfile, installs Chromium and runs `npm run verify`. Check the exact head SHA and the run conclusion under GitHub Actions. A local passing suite and a confirmed remote SHA do not establish a passing hosted run.
+
+[Inspect release candidate](../.github/workflows/prepare-release.yml) has only a manual trigger. It checks the boolean approval and expected commit SHA before using the release-review environment. It also runs the minimum React consumer, coverage, production audit and dry run. Dispatch in GitHub requires a workflow present on the default branch, so an unmerged development workflow may not be available in the Actions UI. No default-branch change or environment protection setting is applied by this repository change.

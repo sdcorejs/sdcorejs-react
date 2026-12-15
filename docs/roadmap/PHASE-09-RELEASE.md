@@ -37,3 +37,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 The [clock package check](checkpoints/P08-CLOCK.md) exercises the current React version and the minimum declared React version against the packed archive. Both accept the new time props and models, reject Date and numeric endpoint misuse and server-render both components. The full interaction suite runs on the locked version.
 
 [P09 current alpha audit](checkpoints/P09-AUDIT.md) completes the present P09-003 local review. See [measurements, scripts and limitations](ALPHA-AUDIT.md) for package size, installed compatibility, integration tests and resource lifetime. Repeat the audit whenever the scope changes. P09-004 tracks the hosted workflow separately.
+
+[P09 workflow preparation](checkpoints/P09-CI.md) includes the workflow definitions for verification and manual dry-run inspection. Local YAML and command checks do not prove hosted execution or environment protection. Confirm the GitHub run against the pushed SHA before closing hosted verification. Keep the release gate closed.
