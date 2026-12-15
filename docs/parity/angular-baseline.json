@@ -14329,17 +14329,21 @@
       "name": "SdApiHandlerRegistry",
       "angularPath": "services/api/src/api-handler-registry.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ]
     },
     {
       "name": "provideSdApiConfiguration",
@@ -14353,9 +14357,17 @@
       "name": "ISdApiConfiguration",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_API_CONFIG",
@@ -14377,97 +14389,193 @@
       "name": "SdApiError",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdApiHandler",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdApiHttpOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdApiOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdApiRequestUpdate",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdApiResponseType",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdApiRetryOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdDeleteOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGetOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPatchOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPostOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPutOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_API_MISSING_HTTP_CLIENT_MESSAGE",
@@ -14489,17 +14597,21 @@
       "name": "SdApiService",
       "angularPath": "services/api/src/api.service.ts",
       "task": "P05-010",
-      "reactPath": null,
+      "reactPath": "services/api",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "services/api/api.service.spec.ts"
+      ]
     },
     {
       "name": "SdHttpInterceptor",
@@ -14521,9 +14633,17 @@
       "name": "ISdCacheConfiguration",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_CACHE_CONFIG",
@@ -14545,105 +14665,197 @@
       "name": "SD_CACHE_DEFAULT_MAX_MEMORY_ENTRIES",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCache",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheGetCallback",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheOption",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheRemoveCallback",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheSetCallback",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheSnapshot",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheStoredValue",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheWithDefault",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdLegacyCacheCallbacks",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "adaptLegacySdCacheCallbacks",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdCacheService",
       "angularPath": "services/cache/src/cache.service.ts",
       "task": "P05-011",
-      "reactPath": null,
+      "reactPath": "services/cache",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "services/cache/cache.service.spec.ts"
+      ]
     },
     {
       "name": "SdConfirmService",
@@ -14753,25 +14965,37 @@
       "name": "SdLoadingRef",
       "angularPath": "services/loading/src/loading.service.ts",
       "task": "P05-015",
-      "reactPath": null,
+      "reactPath": "services/loading",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/loading/loading.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdLoadingService",
       "angularPath": "services/loading/src/loading.service.ts",
       "task": "P05-015",
-      "reactPath": null,
+      "reactPath": "services/loading",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "services/loading/loading.service.spec.ts"
+      ]
     },
     {
       "name": "SdNotifyOption",
@@ -14817,273 +15041,613 @@
       "name": "SD_GRAPH_HARD_LIMITS",
       "angularPath": "services/persistence/src/graph-serializer.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphSerializer",
       "angularPath": "services/persistence/src/graph-serializer.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceError",
       "angularPath": "services/persistence/src/graph-serializer.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_PERSISTENCE_ENVELOPE_FORMAT",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_PERSISTENCE_ENVELOPE_HARD_LIMITS",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_PERSISTENCE_ENVELOPE_VERSION",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceEnvelopeLimits",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceTombstoneEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceValueEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "parseSdPersistenceEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "stringifySdPersistenceTombstoneEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "stringifySdPersistenceValueEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphIdentityCanonicalizer",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceIdentityError",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceKeyField",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "buildSdPersistenceKey",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "canonicalizeSdPersistenceValue",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "digestSdPersistenceKey",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_GRAPH_FORMAT",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_GRAPH_VERSION",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphArrayNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphDateNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphEnvelope",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphMapNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphObjectNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphSerializerLimits",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphSetNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphSpecialNumber",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdGraphValue",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceErrorCode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceIdentityCanonicalizer",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceSerializer",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_PERSISTENCE_STORAGE_ADAPTER",
@@ -15097,49 +15661,95 @@
       "name": "SdBrowserStorageAdapter",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ]
     },
     {
       "name": "SdPersistenceStorageAdapter",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceStorageArea",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdPersistenceStorageRead",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "readSdPersistenceStorageItem",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
-      "reactPath": null,
+      "reactPath": "services/persistence",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/persistence/graph-serializer.spec.ts",
+        "services/persistence/persistence-envelope.spec.ts",
+        "services/persistence/persistence-key.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "ɵSdQueryParamState",
@@ -15201,9 +15811,17 @@
       "name": "ISdStorageConfiguration",
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
-      "reactPath": null,
+      "reactPath": "services/storage",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/storage/storage.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SD_STORAGE_CONFIG",
@@ -15225,41 +15843,69 @@
       "name": "SdStorage",
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
-      "reactPath": null,
+      "reactPath": "services/storage",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/storage/storage.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdStorageOption",
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
-      "reactPath": null,
+      "reactPath": "services/storage",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/storage/storage.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdStorageWithDefault",
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
-      "reactPath": null,
+      "reactPath": "services/storage",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "services/storage/storage.service.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdStorageService",
       "angularPath": "services/storage/src/storage.service.ts",
       "task": "P05-019",
-      "reactPath": null,
+      "reactPath": "services/storage",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "services/storage/storage.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskActionContext",

@@ -50,3 +50,7 @@ Use fetch and AbortSignal, React hooks and plain functions in place of RxJS bind
 ## Remaining work and execution
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
+
+## Request and persistence scope
+
+[P05 request and persistence](checkpoints/P05-SERVICES.md) verifies retry, timeout, interceptors, cancellation, overlay lifetime, invalidation, restoration and shared graph identity for P05-002 and P05-003. The service provider is covered by Strict Mode and SSR tests. Continue P05-001 with error boundary integration. The five subpackage mappings stay partial.

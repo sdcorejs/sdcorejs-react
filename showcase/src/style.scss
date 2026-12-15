@@ -747,3 +747,14 @@ body {
   border-radius: 10px;
   background: var(--bg);
 }
+.request-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  #service-host {
+    position: relative;
+    padding: 12px;
+  }
+}

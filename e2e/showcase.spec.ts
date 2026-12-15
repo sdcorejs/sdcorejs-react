@@ -192,3 +192,25 @@ test('action menu restores focus and runs one keyboard command', async ({ page }
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
 });
+
+test('scoped service loading, abort, HTTP error, retry and local result', async ({ page }) => {
+  await page.goto('/#services');
+  const start = page.getByRole('button', { name: 'Tải khách hàng' });
+  const host = page.locator('#service-host');
+  const feedback = page.locator('.feedback');
+  await start.click();
+  await expect(host).toHaveAttribute('aria-busy', 'true');
+  await page.getByRole('button', { name: 'Hủy yêu cầu' }).click();
+  await expect(feedback).toHaveText('Đã hủy');
+  await expect(host).not.toHaveAttribute('aria-busy', 'true');
+  await page.getByRole('switch', { name: 'Giả lập lỗi 503' }).check();
+  await start.click();
+  await expect(feedback).toHaveText('Không thể tải dữ liệu');
+  await page.getByRole('switch', { name: 'Giả lập lỗi 503' }).uncheck();
+  await page.getByRole('switch', { name: 'Lưu số bản ghi' }).check();
+  await start.click();
+  await expect(feedback).toContainText('Mai Chi');
+  await inspect(page);
+  await page.getByRole('button', { name: 'Đặt lại' }).click();
+  await expect(feedback).toHaveText('Chưa có yêu cầu');
+});

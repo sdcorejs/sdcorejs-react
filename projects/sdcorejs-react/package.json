@@ -147,6 +147,30 @@
     "./components/inform": {
       "types": "./dist/components/inform/index.d.ts",
       "import": "./dist/components/inform/index.js"
+    },
+    "./services": {
+      "types": "./dist/services/index.d.ts",
+      "import": "./dist/services/index.js"
+    },
+    "./services/api": {
+      "types": "./dist/services/api/index.d.ts",
+      "import": "./dist/services/api/index.js"
+    },
+    "./services/cache": {
+      "types": "./dist/services/cache/index.d.ts",
+      "import": "./dist/services/cache/index.js"
+    },
+    "./services/loading": {
+      "types": "./dist/services/loading/index.d.ts",
+      "import": "./dist/services/loading/index.js"
+    },
+    "./services/persistence": {
+      "types": "./dist/services/persistence/index.d.ts",
+      "import": "./dist/services/persistence/index.js"
+    },
+    "./services/storage": {
+      "types": "./dist/services/storage/index.d.ts",
+      "import": "./dist/services/storage/index.js"
     }
   },
   "peerDependencies": {

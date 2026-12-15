@@ -111,3 +111,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdView | `sd-view` | `components/view/src/view.component.ts` | — | unported | baseline | — | — |
 | SdViewTabs | `sd-view-tabs` | `components/view-tabs/src/view-tabs.component.ts` | — | unported | baseline | — | — |
 | SdWindow | `sd-window, sd-modal-resizable` | `components/window/src/window.component.ts` | — | unported | baseline | — | — |
+
+## Service contracts
+
+The [service matrix](../projects/sdcorejs-react/services/README.md) compares API, loading, persistence, cache and storage with Angular v19 at `81176b46ae4ce4642163adc8b62b9a67483c4be8`. The [manifest](parity/angular-baseline.json) records public types and exact test paths. These are partial ports. Fetch, registered handlers and scoped React providers replace framework injection. The [showcase](../showcase/src/services.tsx) demonstrates cancellation and retries against fixtures.

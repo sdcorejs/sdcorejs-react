@@ -106,6 +106,14 @@ const pages: Page[] = [
   ...choices,
   ...editors,
   {
+    path: 'services',
+    name: 'API và lưu trữ',
+    group: 'Dịch vụ',
+    icon: ControlOutlined,
+    description: 'Thử tải dữ liệu, xử lý lỗi và hủy một yêu cầu trong phạm vi riêng.',
+    example: lazy(() => import('./services')),
+  },
+  {
     path: 'angular',
     name: 'Từ Angular sang React',
     group: 'Đối chiếu',
