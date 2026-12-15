@@ -1,0 +1,28 @@
+# Sync · P08
+
+## Objective and scope
+
+Detect Angular drift without rewriting verified history. Follow the detailed scope in [the brief](MASTER-PROMPT.md), part 07. Use the symbol-to-task assignments in [the manifest](../parity/angular-baseline.json).
+
+## Dependencies and Angular reference
+
+Requires P07. Inspect AGENTS.md, all entry points, exports, asset and dependency graph at the [inventory revision](../parity/angular-inventory.json) and read the applicable secondary entry and shared dependencies before porting.
+
+## Milestones and expected deliverables
+
+- P08-001 — Validate per-symbol compatibility and baseline semantics
+- P08-002 — Read-only inventory, report, check, diff and verify with fixtures
+- P08-003 — Check five project skills, references and discovery
+- P08-004 — Document sync and rehearse a scoped update
+
+## Acceptance and verification
+
+Fixture-test new, removed, renamed and shared symbols. Run offline CI and a live comparison separately. Reject invalid mappings. Each port includes public exports, source contract, documented differences, examples and test evidence. Use focused checks for individual tasks and full verification on integration.
+
+## Known differences
+
+Only verified rows advance their own baseline. Inventory SHA is a comparison anchor.
+
+## Remaining work and execution
+
+Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).

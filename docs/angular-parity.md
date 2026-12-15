@@ -1,0 +1,113 @@
+# Core React · Angular parity
+
+Initial inventory from `versions/v19/projects/sdcorejs-angular/` at `81176b46ae4ce4642163adc8b62b9a67483c4be8` (118 package entry points). Paths below are relative to this directory. Includes exported classes decorated with @Component. Also inspect directives, services, forms, models and non-component exports when porting.
+
+The baseline SHA identifies inspected source only. Replace the reference per row with the full Angular SHA verified for that component. Record the React path, accepted differences with reasons and linked test evidence. Use unported, in progress, partial or verified. A build or the cloud probe alone cannot establish parity. Refresh with `node /workspace/sdcorejs-cloud/inventory.mjs` and reconcile by hand to retain decisions.
+
+| Component | Selector | Angular path | React path | Status | Angular ref | Accepted differences | Proof |
+|---|---|---|---|---|---|---|---|
+| ɵSdCalendarHeader | `sd-calendar-header` | `forms/directives/src/calendar-header.component.ts` | — | internal · review | baseline | — | — |
+| ɵSdOperatorChip | `sd-operator-chip` | `components/operator/src/operator-chip.component.ts` | — | internal · review | baseline | — | — |
+| ɵSdSearchField | `sd-search-field` | `forms/directives/src/search-field.component.ts` | — | internal · review | baseline | — | — |
+| ɵSdSelectionBar | `sd-selection-bar` | `components/quick-action/src/selection-bar/selection-bar.component.ts` | — | internal · review | baseline | — | — |
+| SdAiChat | `sd-ai-chat` | `components/ai-chat/src/ai-chat.component.ts` | — | unported | baseline | — | — |
+| SdAnchor | `sd-anchor` | `components/anchor/src/components/anchor/anchor.component.ts` | — | unported | baseline | — | — |
+| SdAnchorItem | `sd-anchor-item` | `components/anchor/src/components/anchor-item/anchor-item.component.ts` | — | unported | baseline | — | — |
+| SdApiContractBuilder | `sd-api-contract-builder` | `components/api-contract-builder/src/api-contract-builder.component.ts` | — | unported | baseline | — | — |
+| SdAuditDiff | `sd-audit-diff` | `components/audit-diff/src/audit-diff.component.ts` | — | unported | baseline | — | — |
+| SdAutocomplete | `sd-autocomplete` | `forms/autocomplete/src/autocomplete.component.ts` | — | unported | baseline | — | — |
+| SdAutoidInspector | `sd-autoid-inspector` | `components/autoid-inspector/src/autoid-inspector.component.ts` | — | unported | baseline | — | — |
+| SdAvatar | `sd-avatar` | `components/avatar/src/avatar.component.ts` | — | unported | baseline | — | — |
+| SdAvatarGroup | `sd-avatar-group` | `components/avatar/src/avatar-group.component.ts` | — | unported | baseline | — | — |
+| SdBadge | `sd-badge` | `components/badge/src/badge.component.ts` | — | unported | baseline | — | — |
+| SdBadgePicker | `sd-badge-picker` | `components/badge/src/badge-picker.component.ts` | — | unported | baseline | — | — |
+| SdBarcode | `sd-barcode` | `components/barcode/src/barcode.component.ts` | — | unported | baseline | — | — |
+| SdBreadcrumb | `sd-breadcrumb` | `components/breadcrumb/src/breadcrumb.component.ts` | — | unported | baseline | — | — |
+| SdButton | `sd-button` | `components/button/src/button.component.ts` | — | unported | baseline | — | — |
+| SdButtonItem | `sd-button-item` | `components/button/src/button-item.component.ts` | — | unported | baseline | — | — |
+| SdButtonItemDivider | `sd-button-item-divider` | `components/button/src/button-item-divider.component.ts` | — | unported | baseline | — | — |
+| SdCalendar | `sd-calendar` | `components/calendar/src/calendar.component.ts` | — | unported | baseline | — | — |
+| SdCard | `sd-card` | `components/card/src/card.component.ts` | — | unported | baseline | — | — |
+| SdCardGroup | `sd-card-group` | `components/card/src/card-group.component.ts` | — | unported | baseline | — | — |
+| SdCheckbox | `sd-checkbox` | `forms/checkbox/src/checkbox.component.ts` | — | unported | baseline | — | — |
+| SdChip | `sd-chip` | `forms/chip/src/chip.component.ts` | — | unported | baseline | — | — |
+| SdChipCalendar | `sd-chip-calendar` | `forms/chip-calendar/src/chip-calendar.component.ts` | — | unported | baseline | — | — |
+| SdCKEditorStyles | `sd-ckeditor-styles` | `components/ckeditor-styles/src/ckeditor-styles.component.ts` | — | unported | baseline | — | — |
+| SdCodeEditor | `sd-code-editor` | `components/code-editor/src/code-editor.component.ts` | — | unported | baseline | — | — |
+| SdDataState | `sd-data-state` | `components/data-state/src/data-state.component.ts` | — | unported | baseline | — | — |
+| SdDate | `sd-date` | `forms/date/src/date.component.ts` | — | unported | baseline | — | — |
+| SdDateRange | `sd-date-range` | `forms/date-range/src/date-range.component.ts` | — | unported | baseline | — | — |
+| SdDatetime | `sd-datetime` | `forms/datetime/src/datetime.component.ts` | — | unported | baseline | — | — |
+| SdDispatchBoard | `sd-dispatch-board` | `components/dispatch-board/src/dispatch-board.component.ts` | — | unported | baseline | — | — |
+| SdEditor | `sd-editor` | `components/editor/src/editor.component.ts` | — | unported | baseline | — | — |
+| SdEditorSurface | `sd-editor-surface` | `components/editor-engine/src/surface/editor-surface.component.ts` | — | unported | baseline | — | — |
+| SdEntityPicker | `sd-entity-picker` | `forms/entity-picker/src/entity-picker.component.ts` | — | unported | baseline | — | — |
+| SdFileExplorer | `sd-file-explorer` | `components/file-explorer/src/file-explorer.component.ts` | — | unported | baseline | — | — |
+| SdFormBuilder | `sd-form-builder` | `components/form-generic/src/components/form-builder/form-builder.component.ts` | — | unported | baseline | — | — |
+| SdFormRender | `sd-form-render` | `components/form-generic/src/components/form-render/form-render.component.ts` | — | unported | baseline | — | — |
+| SdHighlight | `sd-highlight` | `components/highlight/src/highlight.component.ts` | — | unported | baseline | — | — |
+| SdIcon | `sd-icon` | `modules/icon/src/icon.component.ts` | — | unported | baseline | — | — |
+| SdImageEditor | `sd-image-editor` | `components/image-editor/src/image-editor.component.ts` | — | unported | baseline | — | — |
+| SdImportExcel | `sd-import-excel` | `components/import-excel/src/import-excel.component.ts` | — | unported | baseline | — | — |
+| SdInform | `sd-inform` | `components/inform/src/inform.component.ts` | — | unported | baseline | — | — |
+| SdInlineText | `sd-inline-text` | `forms/inline-text/src/inline-text.component.ts` | — | unported | baseline | — | — |
+| SdInput | `sd-input` | `forms/input/src/input.component.ts` | — | unported | baseline | — | — |
+| SdInputColor | `sd-input-color` | `forms/input-color/src/input-color.component.ts` | — | unported | baseline | — | — |
+| SdInputNumber | `sd-input-number` | `forms/input-number/src/input-number.component.ts` | — | unported | baseline | — | — |
+| SdJobProgress | `sd-job-progress` | `components/job-progress/src/job-progress.component.ts` | — | unported | baseline | — | — |
+| SdKanban | `sd-kanban` | `components/kanban/src/kanban.component.ts` | — | unported | baseline | — | — |
+| SdLabel | `sd-label` | `forms/label/src/label.component.ts` | — | unported | baseline | — | — |
+| SdLayoutComponent | `sd-layout` | `modules/layout/components/layout-main/layout-main.component.ts` | — | unported | baseline | — | — |
+| SdLayoutContextSwitcher | `sd-layout-context-switcher` | `modules/layout/components/shared/context-switcher/context-switcher.component.ts` | — | unported | baseline | — | — |
+| SdLayoutMenuTreeComponent | `sd-layout-menu-tree` | `modules/layout/components/shared/menu-tree/menu-tree.component.ts` | — | unported | baseline | — | — |
+| SdLayoutUserMenuComponent | `sd-layout-user-menu` | `modules/layout/components/shared/user-menu/user-menu.component.ts` | — | unported | baseline | — | — |
+| SdMapPanel | `sd-map-panel` | `components/map-panel/src/map-panel.component.ts` | — | unported | baseline | — | — |
+| SdMiniEditor | `sd-mini-editor` | `components/mini-editor/src/mini-editor.component.ts` | — | unported | baseline | — | — |
+| SdModal | `sd-modal` | `components/modal/src/modal.component.ts` | — | unported | baseline | — | — |
+| SdModalResizable | `sd-window, sd-modal-resizable` | `components/window/src/window.component.ts` | — | unported | baseline | — | — |
+| SdOperator | `sd-operator` | `components/operator/src/operator.component.ts` | — | unported | baseline | — | — |
+| SdOrgChart | `sd-org-chart` | `components/org-chart/src/org-chart.component.ts` | — | unported | baseline | — | — |
+| SdPageComponent | `sd-page, sd-page-detail, sd-page-form` | `modules/layout/components/page/page.component.ts` | — | unported | baseline | — | — |
+| SdPageList | `sd-page-list` | `modules/layout/components/page-list/page-list.component.ts` | — | unported | baseline | — | — |
+| SdPreviewImage | `sd-preview-image` | `components/preview/src/preview-image/preview-image.component.ts` | — | unported | baseline | — | — |
+| SdPreviewPdf | `sd-preview-pdf` | `components/preview/src/preview-pdf/preview-pdf.component.ts` | — | unported | baseline | — | — |
+| SdPreviewVideo | `sd-preview-video` | `components/preview/src/preview-video/preview-video.component.ts` | — | unported | baseline | — | — |
+| SdPrintSheet | `sd-print-sheet` | `components/print-sheet/src/print-sheet.component.ts` | — | unported | baseline | — | — |
+| SdQueryBar | `sd-query-bar` | `components/query-bar/src/query-bar.component.ts` | — | unported | baseline | — | — |
+| SdQueryBuilder | `sd-query-builder` | `components/query-builder/src/query-builder.component.ts` | — | unported | baseline | — | — |
+| SdQuickAction | `sd-quick-action` | `components/quick-action/src/quick-action.component.ts` | — | unported | baseline | — | — |
+| SdRadio | `sd-radio` | `forms/radio/src/radio.component.ts` | — | unported | baseline | — | — |
+| SdScanInput | `sd-scan-input` | `forms/scan-input/src/scan-input.component.ts` | — | unported | baseline | — | — |
+| SdScheduler | `sd-scheduler` | `components/scheduler/src/scheduler.component.ts` | — | unported | baseline | — | — |
+| SdSection | `sd-section` | `components/section/src/section.component.ts` | — | unported | baseline | — | — |
+| SdSectionItem | `sd-section-item` | `components/section/src/section-item/section-item.component.ts` | — | unported | baseline | — | — |
+| SdSegmentedComponent | `sd-segmented` | `forms/segmented/src/segmented.component.ts` | — | unported | baseline | — | — |
+| SdSelect | `sd-select` | `forms/select/src/select.component.ts` | — | unported | baseline | — | — |
+| SdSidebarMobileOverlay | `sd-sidebar-mobile-overlay` | `modules/layout/components/sidebar-mobile-v1/components/sidebar/sidebar.component.ts` | — | unported | baseline | — | — |
+| SdSidebarMobileV1 | `sd-sidebar-mobile-v1` | `modules/layout/components/sidebar-mobile-v1/main.component.ts` | — | unported | baseline | — | — |
+| SdSidebarMobileV2 | `sd-sidebar-mobile-v2` | `modules/layout/components/sidebar-mobile-v2/main.component.ts` | — | unported | baseline | — | — |
+| SdSidebarMobileV3 | `sd-sidebar-mobile-v3` | `modules/layout/components/sidebar-mobile-v3/main.component.ts` | — | unported | baseline | — | — |
+| SdSidebarMobileV4 | `sd-sidebar-mobile-v4` | `modules/layout/components/sidebar-mobile-v4/main.component.ts` | — | unported | baseline | — | — |
+| SdSidebarV2 | `sd-sidebar-v2` | `modules/layout/components/sidebar-v2/main.component.ts` | — | unported | baseline | — | — |
+| SdSidebarV3 | `sd-sidebar-v3` | `modules/layout/components/sidebar-v3/main.component.ts` | — | unported | baseline | — | — |
+| SdSidebarV4 | `sd-sidebar-v4` | `modules/layout/components/sidebar-v4/main.component.ts` | — | unported | baseline | — | — |
+| SdSideDrawer | `sd-side-drawer` | `components/side-drawer/src/side-drawer.component.ts` | — | unported | baseline | — | — |
+| SdSplitterComponent | `sd-splitter` | `components/splitter/src/splitter.component.ts` | — | unported | baseline | — | — |
+| SdSplitterPanelComponent | `sd-splitter-panel` | `components/splitter/src/splitter-panel/splitter-panel.component.ts` | — | unported | baseline | — | — |
+| SdStep | `sd-step` | `components/stepper/src/step.component.ts` | — | unported | baseline | — | — |
+| SdStepper | `sd-stepper` | `components/stepper/src/stepper.component.ts` | — | unported | baseline | — | — |
+| SdSwitch | `sd-switch` | `forms/switch/src/switch.component.ts` | — | unported | baseline | — | — |
+| SdTab | `sd-tab` | `components/tab/src/tab.component.ts` | — | unported | baseline | — | — |
+| SdTabGroup | `sd-tab-group` | `components/tab/src/tab-group.component.ts` | — | unported | baseline | — | — |
+| SdTable | `sd-table` | `components/table/src/table.component.ts` | — | unported | baseline | — | — |
+| SdTabRouterOutletComponent | `sd-tab-router-outlet` | `components/tab-router/src/components/tab-router-outlet/tab-router-outlet.component.ts` | — | unported | baseline | — | — |
+| SdTextarea | `sd-textarea` | `forms/textarea/src/textarea.component.ts` | — | unported | baseline | — | — |
+| SdTime | `sd-time` | `forms/time/src/time.component.ts` | — | unported | baseline | — | — |
+| SdTimeline | `sd-timeline` | `components/timeline/src/timeline.component.ts` | — | unported | baseline | — | — |
+| SdTimeRange | `sd-time-range` | `forms/time-range/src/time-range.component.ts` | — | unported | baseline | — | — |
+| SdTree | `sd-tree` | `components/tree/src/tree.component.ts` | — | unported | baseline | — | — |
+| SdTreeSelect | `sd-tree-select` | `forms/tree-select/src/tree-select.component.ts` | — | unported | baseline | — | — |
+| SdUploadFile | `sd-upload-file` | `components/upload-file/src/upload-file.component.ts` | — | unported | baseline | — | — |
+| SdView | `sd-view` | `components/view/src/view.component.ts` | — | unported | baseline | — | — |
+| SdViewTabs | `sd-view-tabs` | `components/view-tabs/src/view-tabs.component.ts` | — | unported | baseline | — | — |
+| SdWindow | `sd-window, sd-modal-resizable` | `components/window/src/window.component.ts` | — | unported | baseline | — | — |

@@ -1,0 +1,29 @@
+# Release · P09
+
+## Objective and scope
+
+Establish reproducible release evidence. Follow the detailed scope in [the brief](MASTER-PROMPT.md), part 07. Use the symbol-to-task assignments in [the manifest](../parity/angular-baseline.json).
+
+## Dependencies and Angular reference
+
+Requires P08. Inspect All entries and tracked React counterparts at the [inventory revision](../parity/angular-inventory.json) and read the applicable secondary entry and shared dependencies before porting.
+
+## Milestones and expected deliverables
+
+- P09-001 — Contributor, usage, migration, Cloud and release guides
+- P09-002 — Responsive searchable showcase audit
+- P09-003 — Clean CI, consumer, tree shaking, accessibility, memory and bundle audit
+- P09-004 — GitHub Actions and manually gated release preparation
+- P09-005 — Final inventory comparison and readiness report
+
+## Acceptance and verification
+
+Run clean verification, consumer, SSR, compatibility matrix, coverage, axe and package audit. Report residual risks and obtain separate publication authorization. Each port includes public exports, source contract, documented differences, examples and test evidence. Use focused checks for individual tasks and full verification on integration.
+
+## Known differences
+
+An approved preflight does not publish a release.
+
+## Remaining work and execution
+
+Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).

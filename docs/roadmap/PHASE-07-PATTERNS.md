@@ -1,0 +1,66 @@
+# Patterns · P07
+
+## Objective and scope
+
+Demonstrate working business flows and evaluate advanced modules. Follow the detailed scope in [the brief](MASTER-PROMPT.md), part 07. Use the symbol-to-task assignments in [the manifest](../parity/angular-baseline.json).
+
+## Dependencies and Angular reference
+
+Requires P06. Inspect modules/pattern, modules/* and advanced component entries at the [inventory revision](../parity/angular-inventory.json) and read the applicable secondary entry and shared dependencies before porting.
+
+## Milestones and expected deliverables
+
+- P07-001 — Customer and product search, create, update and master-detail with fixture records
+- P07-002 — Modal, drawer, validation, notification and unsaved flows
+- P07-003 — License and dependency decisions for advanced modules
+- P07-004 — Reconcile all public symbols and residual backlog
+- P07-005 — Implement pattern detail
+- P07-006 — Implement pattern drawer
+- P07-007 — Implement pattern flow
+- P07-008 — Implement pattern form
+- P07-009 — Implement pattern header-actions
+- P07-010 — Implement pattern list
+- P07-011 — Implement pattern record-360
+- P07-012 — Implement pattern relation
+- P07-013 — Implement pattern select
+- P07-014 — Implement pattern split
+- P07-015 — Implement pattern states
+- P07-016 — Port and verify components/ai-chat
+- P07-017 — Port and verify components/api-contract-builder
+- P07-018 — Port and verify components/barcode
+- P07-019 — Port and verify components/calendar
+- P07-020 — Port and verify components/ckeditor-styles
+- P07-021 — Port and verify components/code-editor
+- P07-022 — Port and verify components/dispatch-board
+- P07-023 — Port and verify components/editor
+- P07-024 — Port and verify components/editor-engine
+- P07-025 — Port and verify components/form-generic
+- P07-026 — Port and verify components/image-editor
+- P07-027 — Port and verify components/kanban
+- P07-028 — Port and verify components/map-panel
+- P07-029 — Port and verify components/mini-editor
+- P07-030 — Port and verify components/org-chart
+- P07-031 — Port and verify components/preview
+- P07-032 — Port and verify components/print-sheet
+- P07-033 — Port and verify components/scheduler
+- P07-034 — Port and verify components/timeline
+- P07-035 — Port and verify modules
+- P07-036 — Port and verify modules/auth
+- P07-037 — Port and verify modules/generic
+- P07-038 — Port and verify modules/icon
+- P07-039 — Port and verify modules/keycloak
+- P07-040 — Port and verify modules/layout
+- P07-041 — Port and verify modules/pattern
+- P07-042 — Port and verify modules/permission
+
+## Acceptance and verification
+
+Run local customer and product CRUD, permission, error, empty, loading, cancel and unsaved paths in a browser. Reconcile every symbol with the manifest. Each port includes public exports, source contract, documented differences, examples and test evidence. Use focused checks for individual tasks and full verification on integration.
+
+## Known differences
+
+Fixtures only. Review licenses before choosing editor, PDF or scheduler integrations.
+
+## Remaining work and execution
+
+Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).

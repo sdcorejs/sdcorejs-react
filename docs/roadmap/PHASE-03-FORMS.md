@@ -1,0 +1,52 @@
+# Forms · P03
+
+## Objective and scope
+
+Deliver registered, accessible controls with one event per edit. Follow the detailed scope in [the brief](MASTER-PROMPT.md), part 07. Use the symbol-to-task assignments in [the manifest](../parity/angular-baseline.json).
+
+## Dependencies and Angular reference
+
+Requires P02. Inspect forms except entity-picker, components/operator at the [inventory revision](../parity/angular-inventory.json) and read the applicable secondary entry and shared dependencies before porting.
+
+## Milestones and expected deliverables
+
+- P03-001 — Registration, form policy, touched, dirty and reset
+- P03-002 — Custom and asynchronous validators, cancellation and errors
+- P03-003 — Input mask, operators, inline, advanced input and templates
+- P03-004 — Integrate a multi-field form and validate all selection and date flows
+- P03-005 — Port and verify forms
+- P03-006 — Port and verify forms/autocomplete
+- P03-007 — Port and verify forms/checkbox
+- P03-008 — Port and verify forms/chip
+- P03-009 — Port and verify forms/chip-calendar
+- P03-010 — Port and verify forms/date
+- P03-011 — Port and verify forms/date-range
+- P03-012 — Port and verify forms/datetime
+- P03-013 — Port and verify forms/directives
+- P03-014 — Port and verify forms/inline-text
+- P03-015 — Port and verify forms/input
+- P03-016 — Port and verify forms/input-color
+- P03-017 — Port and verify forms/input-number
+- P03-018 — Port and verify forms/label
+- P03-019 — Port and verify forms/models
+- P03-020 — Port and verify forms/radio
+- P03-021 — Port and verify forms/scan-input
+- P03-022 — Port and verify forms/segmented
+- P03-023 — Port and verify forms/select
+- P03-024 — Port and verify forms/switch
+- P03-025 — Port and verify forms/textarea
+- P03-026 — Port and verify forms/time
+- P03-027 — Port and verify forms/time-range
+- P03-028 — Port and verify forms/tree-select
+
+## Acceptance and verification
+
+Exercise a real multi-field form, touched, dirty, reset, async races, static and inline modes. Include each control in docs, showcase, type and interaction tests. Each port includes public exports, source contract, documented differences, examples and test evidence. Use focused checks for individual tasks and full verification on integration.
+
+## Known differences
+
+DOM focus and controlled props replace Angular form bindings. Entity picker depends on P06.
+
+## Remaining work and execution
+
+Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
