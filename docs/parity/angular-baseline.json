@@ -10045,7 +10045,8 @@
         "forms/select/src/selection-retry.spec.tsx",
         "forms/autocomplete/src/autocomplete.composition.spec.tsx",
         "forms/autocomplete/src/autocomplete.virtual.spec.tsx",
-        "forms/select/src/selection-inline.spec.tsx"
+        "forms/select/src/selection-inline.spec.tsx",
+        "forms/select/src/selection-state.spec.tsx"
       ]
     },
     {
@@ -12259,7 +12260,8 @@
         "forms/select/src/select-footer-action.spec.tsx",
         "forms/select/src/selection-retry.spec.tsx",
         "forms/select/src/select.virtual.spec.tsx",
-        "forms/select/src/selection-inline.spec.tsx"
+        "forms/select/src/selection-inline.spec.tsx",
+        "forms/select/src/selection-state.spec.tsx"
       ]
     },
     {

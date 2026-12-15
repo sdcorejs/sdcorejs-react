@@ -302,6 +302,9 @@ for (const path of ['select', 'autocomplete']) {
       await expect(status).toHaveText('model = 1 · onSdChange × 0');
       await edit.click();
       await expect(editor).toBeFocused();
+      // The portalled list may mount several frames before its entrance animation starts.
+      await expect(panel).toBeVisible();
+      await expect(popup).toHaveCSS('opacity', '1');
       await inspect(page);
       await panel.getByRole('option', { name: 'Đà Nẵng' }).click();
       await expect(edit).toBeFocused();
@@ -357,6 +360,37 @@ test('remote selection keeps a resolved label after close without reporting a mo
   await expect(page.getByRole('listbox', { name: 'Kho xuất hàng' })).toBeHidden();
   await expect(editor).toHaveValue('Kho phía Nam');
   await inspect(page);
+});
+
+test('selection form validates zero, clear and reset with linked errors', async ({ page }) => {
+  for (const path of ['select', 'autocomplete']) {
+    await page.goto('/#' + path);
+    await expect(
+      page.getByRole('heading', { name: path === 'select' ? 'SdSelect' : 'SdAutocomplete', exact: true }),
+    ).toBeVisible();
+    const area = page.getByRole('region', { name: 'Kiểm tra tuyến giao hàng' });
+    const input = area.getByRole('combobox', { name: 'Điểm giao hàng' });
+    const check = area.getByRole('button', { name: 'Kiểm tra tuyến', exact: true });
+    const reset = area.getByRole('button', { name: 'Đặt lại tuyến' });
+    await check.click();
+    const expected = 'Mã điểm đến trong biểu mẫu = ' + (path === 'select' ? '[0]' : '0');
+    await expect(area.getByRole('status')).toHaveText(expected);
+    await area.getByRole('button', { name: 'Xóa', exact: true }).click();
+    await check.click();
+    await expect(input).toHaveAccessibleDescription('Hãy chọn điểm giao hàng.');
+    await expect(input).toHaveAttribute('aria-invalid', 'true');
+    await input.click();
+    await page.getByRole('option', { name: 'Huế', exact: true }).click();
+    if (path === 'select') await input.press('Escape');
+    await expect(input).toHaveAccessibleDescription('Hôm nay chưa có chuyến đến Huế.');
+    await expect(area.getByRole('status')).toBeEmpty();
+    await inspect(page);
+    await reset.click();
+    await expect(area.getByRole('alert')).toHaveCount(0);
+    await expect(input).toHaveAccessibleDescription('Chọn Huế để thử một tuyến tạm ngừng.');
+    await check.click();
+    await expect(area.getByRole('status')).toHaveText(expected);
+  }
 });
 
 test('Tab retries a failed warehouse search without clearing text or committing a selection', async ({

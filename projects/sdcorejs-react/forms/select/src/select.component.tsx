@@ -1,4 +1,13 @@
-import { useEffect, useId, useImperativeHandle, useRef, useState, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
 import { Select, Checkbox, Tooltip, type RefSelectProps } from 'antd';
 import { StringUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
@@ -16,6 +25,17 @@ import { SelectionField, SelectionPopup, editorProps } from './selection-field.j
 type Key = string | number | boolean;
 const encode = (key: Key) => typeof key + '-' + String(key);
 
+function useSelectFormValue(model: SdSelectValue | undefined, multiple: boolean) {
+  // The form owns an array in multiple mode. VALUE reads keep the caller's original key.
+  return useMemo(
+    () =>
+      multiple && (typeof model === 'number' || (typeof model === 'string' && model !== ''))
+        ? [model]
+        : model,
+    [multiple, model],
+  );
+}
+
 /** Controlled selection. SD callbacks report net changes when the user closes the panel. */
 export function SdSelect<T extends object | string | number = Record<string, unknown>>({
   ref,
@@ -27,9 +47,12 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const id = props.id || 'S' + generated;
   const condition = useRef<SdOperatorRef>(null);
   const { chip, locked } = useFieldOperator(props);
+  const formValue = useSelectFormValue(model, multiple);
+  const formKey = useMemo(() => JSON.stringify(formValue ?? null), [formValue]);
   const field = useFormControlState<SdSelectValue>(
     {
       ...props,
+      model: formValue,
       name: props.name ?? id,
       requiredMessage: t('core.form.select.required'),
     },
@@ -42,6 +65,11 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const [open, setOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const session = useRef<{ initial: string; change?: SdSelectValue } | undefined>(undefined);
+  useLayoutEffect(() => {
+    // A different controlled write supersedes the pending edit. An echo of it keeps the original baseline.
+    const edits = session.current;
+    if (edits && formKey !== JSON.stringify(edits.change)) session.current = { initial: formKey };
+  }, [formKey]);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), [editable, field.isInline]);
   if (!editable && open) {
@@ -118,7 +146,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     }
   }
   function change(next: SdSelectValue, closedStep = false) {
-    if (!editable || JSON.stringify(next) === JSON.stringify(model)) return;
+    if (!editable || JSON.stringify(next) === formKey) return;
     field.markAsDirty();
     props.onModelChange?.(next);
     if (closedStep) return;
@@ -128,7 +156,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   function onOpenChange(show: boolean) {
     if (!editable) return;
     if (show) {
-      if (!open) session.current = { initial: JSON.stringify(model ?? null) };
+      if (!open) session.current = { initial: formKey };
     } else {
       const edits = session.current;
       session.current = undefined;
@@ -141,7 +169,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   function clearValue(fromCondition: boolean) {
     if (!editable || (!fromCondition && field.required) || sdIsEmpty(model)) return;
     const next = multiple ? [] : null;
-    session.current = { initial: JSON.stringify(next) };
+    if (open) session.current = { initial: JSON.stringify(next) };
     field.markAsDirty();
     props.onModelChange?.(next);
     notify(next);

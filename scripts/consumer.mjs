@@ -116,6 +116,9 @@ try {
  export const badChip = <SdChip model={[{id:1}]} />
  import {SdSelect,SdSelectFooterAction,type SdSelectFooterActionWhen} from '@sdcorejs/react/forms/select'
  const visible:SdSelectFooterActionWhen<{code:number}>=async ctx=>ctx.filteredItems.some(row=>row.code===0)
+ export const registeredDestinations = <SdSelect multiple model={0} validator={async value => Array.isArray(value) && value.length ? '' : 'Missing'} ref={field => {field?.formControl.reValidate()}} />
+ // @ts-expect-error validators return a message, including for async verdicts
+ export const invalidVerdict = <SdAutocomplete validator={async () => true} />
  export const More = <SdSelect items={[{code:0}]} valueField="code" renderFooter={ctx=><SdSelectFooterAction when={visible} context={ctx}>{state=>state.selectedItems[0]?.code}</SdSelectFooterAction>}/>
  // @ts-expect-error footer predicates return boolean or Promise<boolean>
  export const badAction = <SdSelectFooterAction context={{searchText:'x',filteredItems:[],selectedItems:[]}} when={async()=>1}>Invalid</SdSelectFooterAction>

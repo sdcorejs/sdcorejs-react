@@ -104,3 +104,20 @@ Angular v19 uses the `sd-view` text and a mounted editor in both `select.compone
 | Custom view or link | `renderView` receives model, resolved text and ordered selected rows. A custom view takes precedence over a safe `hyperlink`. Keep links separate from the edit button. |
 
 Try “Chỉnh sửa tại chỗ” on `/#select`. The [shared tests](src/selection-inline.spec.tsx) cover both controls, remote labels and custom links. The keyboard can reach the edit button, explicit clear and links independently. The visible text remains available while the input anchors the popup.
+
+## Form state and validation
+
+The v19 contract comes from `normalizedValue`, the form sync effect, `onOpenedChange` and `selectedItems$` in `select.component.ts`, plus `forms/models/src/form-control-state.ts` and `sd-custom-validator.model.ts`. Compare the [form tests](src/selection-state.spec.tsx) for both selection controls.
+
+| Case | Expected public behavior |
+| --- | --- |
+| Single value | Keep 0 and false in the form. The v19 validator receives 0 unchanged and false as null. |
+| Multiple, one string or numeric key | Normalize the form value and validator input to an array. Keep the parent's original key for remote VALUE. Emit no write during normalization. Use arrays for multiple selection. Boolean options are single-select only. |
+| Missing required selection | Null, undefined, the empty string and an empty array fail required. Synchronous errors take precedence over the custom validator. |
+| User edits | Mark dirty. Close marks the select touched. Defer the two selection callbacks to a net edit. A parent replacement supersedes a pending edit silently. |
+| Validation | Expose pending while validation runs. Show a linked error on touch. Keep hidden errors accessible. Only the latest verdict applies. Recheck external rules with `reValidate()`. |
+| Reset or disable | Reset clears interaction flags while the caller owns the value. Disabled fields skip validation and submission. |
+
+The selection element exposes `data-empty`, `data-value` and `data-invalid` for its form state. A dirty invalid field may report `data-invalid="true"` before its first blur. The linked message and `aria-invalid` wait for touch.
+
+Try “Kiểm tra tuyến giao hàng” on `/#select`. Check the initial form value, clear the choices, choose Huế to trigger a route error and reset the field. The [same example](../../../../showcase/src/editors.tsx) on `/#autocomplete` registers one scalar key.

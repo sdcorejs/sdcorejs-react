@@ -56,3 +56,7 @@ The [virtual tests](src/autocomplete.virtual.spec.tsx) exercise lazy item render
 Use `viewed="inline"` to show a committed value and a keyboard-accessible edit button. Opening it keeps the label visible as you type. Enter chooses a suggestion. Escape closes and returns focus to the button. Tab moves to retry after a failed read, otherwise Tab leaves without choosing the highlighted result. The separate clear button is available for optional values, including zero. Disabled and readonly values are static. Supply `renderView` to customize the value or a safe `hyperlink` to link it.
 
 The [inline guide](../select/sd-select.md#inline-editing) and [tests](../select/src/selection-inline.spec.tsx) cover the shared behavior. See “Chỉnh sửa tại chỗ” on `/#autocomplete`.
+
+## Form state and validation
+
+The v19 `inputControl` owns text while `formControl` owns validation. Only a committed selection or a clear changes the registered value. Zero is a valid key. Clearing it sends null to the validator. A blur marks the control touched. Rechecking an external rule updates the error without editing the selection. See the [shared form contract](../select/sd-select.md#form-state-and-validation) and [state tests](../select/src/selection-state.spec.tsx).

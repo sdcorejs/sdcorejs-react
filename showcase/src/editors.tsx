@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { SdSearch, SdSelectFooterActionWhenFn } from '@sdcorejs/react/forms/select';
 import {
+  useSdForm,
   SdSearchField,
   SdButton,
   SdSelectFooterAction,
@@ -85,6 +86,87 @@ function InlineDelivery({ autocomplete = false }: { autocomplete?: boolean }) {
         <output>
           model = {JSON.stringify(autocomplete ? address : model)} · onSdChange × {changes}
         </output>
+      </div>
+    </section>
+  );
+}
+
+async function validateRoute(value: SdSelectValue) {
+  const keys = Array.isArray(value) ? value : [value];
+  if (value === null || !keys.length) return 'Hãy chọn điểm giao hàng.';
+  return keys.includes(2) ? 'Hôm nay chưa có chuyến đến Huế.' : '';
+}
+
+function DeliveryCheck({ autocomplete = false }: { autocomplete?: boolean }) {
+  const form = useSdForm();
+  const [route, setRoute] = useState<SdSelectValue>(0);
+  const [city, setCity] = useState<number | string | null>(0);
+  const [result, show] = useState('');
+  const common = {
+    form,
+    name: 'destinations',
+    label: 'Điểm giao hàng',
+    items: cities,
+    valueField: 'id',
+    displayField: 'name',
+    helperText: 'Chọn Huế để thử một tuyến tạm ngừng.',
+    validator: validateRoute,
+  } as const;
+  return (
+    <section aria-label="Kiểm tra tuyến giao hàng">
+      <h2>Kiểm tra tuyến giao hàng</h2>
+      <p>
+        Đà Nẵng có mã 0.{' '}
+        {autocomplete
+          ? 'Biểu mẫu lưu một mã điểm đến.'
+          : 'Biểu mẫu lưu danh sách mã, kể cả khi chỉ có một điểm đến.'}
+      </p>
+      <div className="input-example">
+        {autocomplete ? (
+          <SdAutocomplete
+            {...common}
+            model={city}
+            onModelChange={(next) => {
+              setCity(next);
+              show('');
+            }}
+          />
+        ) : (
+          <SdSelect
+            {...common}
+            multiple
+            model={route}
+            onModelChange={(next) => {
+              setRoute(next);
+              show('');
+            }}
+          />
+        )}
+        <div>
+          <SdButton
+            type="outline"
+            size="sm"
+            title="Kiểm tra tuyến"
+            onClick={() => {
+              form.markAllAsTouched();
+              show(
+                form.valid ? 'Mã điểm đến trong biểu mẫu = ' + JSON.stringify(form.value.destinations) : '',
+              );
+            }}
+          />
+          <SdButton
+            type="light"
+            size="sm"
+            title="Đặt lại tuyến"
+            onClick={() => {
+              form.reset();
+              setRoute(0);
+              setCity(0);
+              show('');
+            }}
+          />
+        </div>
+        <output>{result}</output>
       </div>
     </section>
   );
@@ -380,6 +462,7 @@ export const editors = [
       <WarehouseLookup />
       <InlineDelivery />
       <ProductLookup select />
+      <DeliveryCheck />
     </>,
   ),
   field<string | number | null>(
@@ -394,6 +477,7 @@ export const editors = [
       <WarehouseLookup autocomplete />
       <InlineDelivery autocomplete />
       <ProductLookup />
+      <DeliveryCheck autocomplete />
     </>,
   ),
   field<number | null>(
