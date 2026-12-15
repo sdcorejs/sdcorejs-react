@@ -10643,13 +10643,12 @@
       "name": "SdInlineText",
       "angularPath": "forms/inline-text/src/inline-text.component.ts",
       "task": "P03-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "forms/inline-text",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "value",
         "control",
         "placeholder",
@@ -10661,8 +10660,8 @@
         "autofocus",
         "minSize"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "valueChange",
         "cleared",
         "keyupEnter",
@@ -10674,24 +10673,41 @@
         "sdCompositionStart",
         "sdCompositionEnd"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "The control uses a React snapshot and setter. Keyboard clear restores focus. Enter waits for composition to finish."
+      ],
+      "verification": [
+        "forms/inline-text/src/inline-text.component.spec.tsx"
+      ]
     },
     {
       "name": "SdInlineTextChrome",
       "angularPath": "forms/inline-text/src/inline-text.component.ts",
       "task": "P03-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/inline-text",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/inline-text/src/inline-text.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInlineTextState",
       "angularPath": "forms/inline-text/src/inline-text.component.ts",
       "task": "P03-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/inline-text",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/inline-text/src/inline-text.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_INPUT_COLOR_HEX_PATTERN",
@@ -11033,12 +11049,13 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Controlled string model, React refs and render slots. Disabled and readonly states guard the condition trigger."
+        "Controlled strings, React refs and render functions. Disabled and readonly guard the condition trigger. Inline input uses a native editor and accessible clear action."
       ],
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx",
-        "components/operator/src/operator.component.spec.tsx"
+        "components/operator/src/operator.component.spec.tsx",
+        "forms/inline-text/src/inline-text.component.spec.tsx"
       ]
     },
     {

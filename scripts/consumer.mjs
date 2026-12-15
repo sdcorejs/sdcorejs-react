@@ -64,6 +64,15 @@ try {
  result.selectionEnd=3
  // @ts-expect-error a mask cannot return an arbitrary status
  export const badStatus: SdInputMaskStatus = 'ready'
+ import { SdInlineText, type SdInlineTextControl, type SdInlineTextRef, type SdInlineTextState, type SdInlineTextChrome } from '@sdcorejs/react/forms/inline-text'
+ const chrome: SdInlineTextChrome = 'seamless'
+ const state: SdInlineTextState = 'pending'
+ const textControl: SdInlineTextControl = {value:'Example', setValue(text){text.trim()}}
+ export const Inline = () => <SdInlineText state={state} chrome={chrome} control={textControl} onSdKeydown={event=>event.key} ref={(element: SdInlineTextRef|null)=>element?.focus()} />
+ // @ts-expect-error state is a closed union
+ export const wrongState = <SdInlineText state="hidden" />
+ // @ts-expect-error clear yields empty string
+ export const wrongValue = <SdInlineText value={null} />
  import { SdLabel, type SdLabelProps } from '@sdcorejs/react/forms/label'
  const labelProps = { for:'work', required:'', label:'Work', labelId:'tag', description:'Email', helperText:'Company account' } satisfies SdLabelProps
  export const Label = () => <><SdLabel {...labelProps} /><input id="work" required /></>
@@ -175,6 +184,7 @@ try {
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
  assert.equal(root.SdInput,SdInput)
+ assert.match(renderToString(h(root.SdInlineText,{value:'Coffee'})),/size="6"/)
  assert.equal(root.sdResolveInputMask('VN_PHONE'),root.SD_INPUT_MASKS.VN_PHONE)
  assert.equal(root.sdCreateInputMask('AA-##').parse('AB-12').raw,'AB12')
  assert.match(renderToString(h(SdInput,{mask:'VN_PHONE',model:'0901234567'})),/0901 234 567/)

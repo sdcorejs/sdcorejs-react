@@ -50,7 +50,7 @@ The ref exposes `focus()` with a scoped 100 ms timer, `blur()`, `clear()`, `ente
 
 ## React differences and open scope
 
-The model remains a string for `type="number"`. Use `null` for clear and omit the initial value for pristine undefined. The caller updates the model and owns resets. React IDs replace random UUIDs for hydration. Labels and Ant variants use the current theme. The clear action is keyboard reachable and translated. A programmatic clear can empty a required editor. Disabled, read-only and static controls reject edits. Static passwords are concealed. Angular Material geometry, projected template references and full Angular FormGroup interoperability remain outside this implementation.
+The model remains a string for `type="number"`. Use `null` for the standard clear action and omit the initial value for pristine undefined. The caller updates the model and owns resets. React IDs replace random UUIDs for hydration. Labels and Ant variants use the current theme. The clear action is keyboard reachable and translated. A programmatic clear can empty a required editor. Disabled, read-only and static controls reject edits. Static passwords are concealed. Angular Material geometry, projected template references and full Angular FormGroup interoperability remain outside this implementation.
 
 See `src/input.component.spec.tsx` and `src/input-mask.spec.ts` for interaction and adapter coverage.
 
@@ -77,3 +77,9 @@ const entry = registration.parse('ab-1234', 1, 5);
 Mask slots and selection offsets count UTF-16 code units. A character outside the basic multilingual plane can occupy two slots. Use a custom adapter if a field counts grapheme clusters. A parent update or a different mask cancels a pending composition. Keep custom adapter identity stable during an edit.
 
 [Direct comparison](../../../../scripts/parity/README.md) at `81176b46ae4ce4642163adc8b62b9a67483c4be8` covers the five presets, the resolver, the factory and the associated public types. The React factory clones a caller's regular expression to protect its lastIndex. The resolver can be called without arguments. The component's controlled state and inline behavior are tracked separately.
+
+## Inline editing
+
+Set `viewed="inline"` to use the [native inline editor](../inline-text/sd-inline-text.md). The editor sizes to the current display. It preserves the suffix, mask selection, form registration and accessible label. In this mode the inline clear button empties the text to `''` before onCleared, as in Angular. The imperative clear() and the standard input clear button send `null`. A required field hides both clear buttons. Disabled inline fields render their static view.
+
+Use `renderLabel(label)` for the static label and `renderView(value, display)` for the static value. They correspond to the Angular label and value templates. In edit mode the original string label stays associated with the native control. The `suffix` prop supplies the edit or inline accessory.

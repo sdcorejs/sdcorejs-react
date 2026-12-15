@@ -24,6 +24,7 @@ import { choices } from './fields';
 import { LabelDemo } from './label';
 import { editors } from './editors';
 import { displayPages } from './displays';
+import { InlineTextDemo } from './inline-text';
 import { ButtonDemo, InputDemo } from './demos';
 import { Configuration, Locales, Migration, Parity, Start, Theme } from './guides';
 import '@sdcorejs/react/assets/css/sd-core.css';
@@ -127,6 +128,14 @@ const pages: Page[] = [
     icon: FormOutlined,
     description: 'Nhập văn bản, kiểm tra dữ liệu và theo dõi sự kiện khi thay đổi giá trị.',
     example: InputDemo,
+  },
+  {
+    path: 'inline-text',
+    name: 'SdInlineText',
+    group: 'Biểu mẫu',
+    icon: FormOutlined,
+    description: 'Sửa trực tiếp trong dòng và theo dõi sự kiện bàn phím.',
+    example: InlineTextDemo,
   },
   {
     path: 'label',

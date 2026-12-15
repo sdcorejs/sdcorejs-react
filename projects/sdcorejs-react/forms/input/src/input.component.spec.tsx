@@ -305,3 +305,20 @@ it('passes raw values through custom adapters, render slots and the readonly gua
   );
   expect(screen.getByText('BB / [BB]')).toBeVisible();
 });
+
+it('passes the label and formatted value to separate static templates', () => {
+  const { rerender } = render(
+    <SdInput
+      viewed
+      label="Contact"
+      mask="VN_PHONE"
+      model="0901234567"
+      renderLabel={(label) => <strong>{label} details</strong>}
+      renderView={(raw, text) => <a href={'tel:' + raw}>{text}</a>}
+    />,
+  );
+  expect(screen.getByText('Contact details')).toBeVisible();
+  expect(screen.getByRole('link', { name: '0901 234 567' })).toHaveAttribute('href', 'tel:0901234567');
+  rerender(<SdInput label="Contact" model="new" renderLabel={() => null} />);
+  expect(screen.getByRole('textbox', { name: 'Contact' })).toHaveValue('new');
+});

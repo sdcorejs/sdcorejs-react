@@ -1,3 +1,5 @@
+import { InlineEditor } from '../../inline-text/src/inline-text.component.js';
+import type { ChangeEvent, CompositionEvent, KeyboardEvent } from 'react';
 import { FieldLabel } from '../../label/src/label.component.js';
 import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { Input, Tooltip, type InputRef } from 'antd';
@@ -46,6 +48,8 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   const generated = useId();
   const id = props.id || 'I' + generated;
   const input = useRef<InputRef>(null);
+  const inline = useRef<HTMLInputElement>(null);
+  const element = () => inline.current ?? input.current?.input;
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const [composition, setComposition] = useState<{
@@ -84,12 +88,13 @@ export function SdInput({ ref, ...props }: SdInputProps) {
     props.onModelChange?.(value);
     props.onSdChange?.(value);
   }
-  function clear() {
+  function clearValue(next: string | null) {
     if (!editable || empty) return;
     setComposition(undefined);
-    change(null);
+    change(next);
     props.onCleared?.();
   }
+  const clear = () => clearValue(null);
   function readInput(target: HTMLInputElement, finishing = false) {
     if (!editable) return;
     if (!mask) return change(target.value);
@@ -97,14 +102,9 @@ export function SdInput({ ref, ...props }: SdInputProps) {
     const result = mask.parse(target.value, target.selectionStart, target.selectionEnd);
     setEdit({ adapter: mask, result });
     change(result.raw);
-    const editor = input.current?.input;
+    const editor = element();
     queueMicrotask(() => {
-      if (
-        editor &&
-        input.current?.input === editor &&
-        editor.type === 'text' &&
-        editor.value === result.display
-      ) {
+      if (editor && element() === editor && editor.type === 'text' && editor.value === result.display) {
         editor.setSelectionRange(result.selectionStart, result.selectionEnd);
       }
     });
@@ -117,7 +117,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   }
   function blur() {
     clearTimeout(timer.current);
-    input.current?.blur();
+    element()?.blur();
   }
 
   useImperativeHandle(ref, () => ({
@@ -128,10 +128,10 @@ export function SdInput({ ref, ...props }: SdInputProps) {
     reValidate: field.reValidate,
     focus() {
       clearTimeout(timer.current);
-      timer.current = setTimeout(() => input.current?.focus(), 100);
+      timer.current = setTimeout(() => element()?.focus(), 100);
     },
     enterInlineEdit() {
-      if (isInline) input.current?.focus();
+      if (isInline) element()?.focus();
     },
     getCurrentLength: () => length,
     isMaxlengthExceeded: () => exceeded,
@@ -142,7 +142,9 @@ export function SdInput({ ref, ...props }: SdInputProps) {
     const text = type === 'password' && display ? '••••' : display || '--';
     return (
       <div className="sd-input sd-input--view">
-        {label && <span className="sd-input__label">{label}</span>}
+        {props.renderLabel
+          ? props.renderLabel(label)
+          : label && <span className="sd-input__label">{label}</span>}
         {props.renderView ? (
           props.renderView(model, display)
         ) : href ? (
@@ -157,9 +159,74 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   const floating = labelPlacement === 'float' && !isInline;
   const placeholder = props.placeholder || (!chip && (floating || isInline) ? label : undefined) || '';
   const appearance = props.appearance ?? props.form?.appearance ?? 'outline';
-  const showClear = editable && props.clearable && !required && !empty;
+  const showClear = editable && !!props.clearable && !required && !empty;
   const clearText = t('core.form.select.clear');
   const describedBy = error ? id + '-error' : helperText ? id + '-hint' : undefined;
+  const bindings = {
+    id: id,
+    name: field.name,
+    'aria-label': props['aria-label'] || (!label ? placeholder || field.name : undefined),
+    'aria-describedby': describedBy,
+    'aria-invalid': error ? true : undefined,
+    'aria-busy': field.pending || undefined,
+    value: draft ?? display,
+    placeholder: placeholder,
+    type: mask ? ('text' as const) : type,
+    inputMode: mask?.inputMode ?? props.inputmode ?? undefined,
+    autoComplete: props.autocomplete || 'off',
+    autoCorrect: 'off',
+    step: 1,
+    readOnly: readonly,
+    disabled: disabled,
+    required: required,
+    maxLength: mask?.maxDisplayLength,
+    'data-autoid': isInline ? (autoId ?? undefined) : autoId ? 'forms-input-' + autoId : undefined,
+    'data-disabled': String(disabled),
+    'data-required': String(required),
+    'data-empty': String(empty),
+    'data-invalid': String(!!error),
+    'data-value': type === 'password' ? undefined : sdSerializeDataValue(model),
+    'data-maxlength': maxlength == null ? undefined : String(maxlength),
+    'data-minlength': minlength == null ? undefined : String(minlength),
+    'data-pattern': pattern || undefined,
+    'data-error-message': field.errorMessage,
+    onChange: (event: ChangeEvent<HTMLInputElement>) => readInput(event.currentTarget),
+    onCompositionStart: () => {
+      if (mask && editable) setComposition({ adapter: mask, model });
+    },
+    onCompositionEnd: (event: CompositionEvent<HTMLInputElement>) => {
+      if (!composition) return;
+      setComposition(undefined);
+      readInput(event.currentTarget, true);
+    },
+    onFocus: () => {
+      if (disabled) return;
+      props.onSdFocus?.();
+      if (props.onSdFocusForceBlur) {
+        blur();
+        props.onSdFocusForceBlur();
+      }
+    },
+    onBlur: () => {
+      field.markAsTouched();
+      const value = viaEnter.current ? viaEnter.current.value : trim();
+      props.onSdBlur?.(value);
+    },
+    onKeyUp: (event: KeyboardEvent<HTMLInputElement>) => {
+      if (disabled || event.key !== 'Enter' || event.nativeEvent.isComposing || composition) return;
+      const value = trim();
+      props.onKeyupEnter?.(value);
+      if (props.blurOnEnter) {
+        // The nested blur runs before the parent has committed the trimmed value.
+        viaEnter.current = { value };
+        try {
+          blur();
+        } finally {
+          viaEnter.current = undefined;
+        }
+      }
+    },
+  };
   return (
     <div className="sd-input" data-size={size} data-inline={isInline}>
       <div
@@ -175,127 +242,80 @@ export function SdInput({ ref, ...props }: SdInputProps) {
             top={!isInline && props.labelPlacement === 'top'}
           />
         )}
-        <Input
-          prefix={
-            chip ? (
-              <SdOperator
-                ref={condition}
-                model={operator}
-                operators={choices}
-                disabled={props.disabled}
-                readonly={readonly}
-                size={size === 'sm' ? 'sm' : 'md'}
-                active={!empty}
-                autoId={autoId ? autoId + '-operator' : undefined}
-                onModelChange={onOperatorChange}
-                onChosen={(value) => {
-                  if (noData(value)) {
-                    clear();
-                    queueMicrotask(() => condition.current?.focus());
-                    return;
-                  }
-                  queueMicrotask(() => input.current?.focus());
-                }}
-              />
-            ) : undefined
-          }
-          ref={input}
-          id={id}
-          name={field.name}
-          aria-label={props['aria-label'] || (!label ? placeholder || field.name : undefined)}
-          aria-describedby={describedBy}
-          aria-invalid={error ? true : undefined}
-          aria-busy={field.pending || undefined}
-          classNames={{ input: 'sd-input__editor', root: 'sd-input__control' }}
-          value={draft ?? display}
-          placeholder={placeholder}
-          type={mask ? 'text' : type}
-          inputMode={mask?.inputMode ?? props.inputmode ?? undefined}
-          autoComplete={props.autocomplete || 'off'}
-          autoCorrect="off"
-          step={1}
-          size={inputSizes[size]}
-          variant={isInline ? 'borderless' : appearance === 'fill' ? 'filled' : 'outlined'}
-          readOnly={readonly}
-          disabled={disabled}
-          required={required}
-          maxLength={mask?.maxDisplayLength}
-          status={error ? 'error' : undefined}
-          data-autoid={autoId ? 'forms-input-' + autoId : undefined}
-          data-disabled={String(disabled)}
-          data-required={String(required)}
-          data-empty={String(empty)}
-          data-invalid={String(!!error)}
-          data-value={type === 'password' ? undefined : sdSerializeDataValue(model)}
-          data-maxlength={maxlength == null ? undefined : String(maxlength)}
-          data-minlength={minlength == null ? undefined : String(minlength)}
-          data-pattern={pattern || undefined}
-          data-error-message={field.errorMessage}
-          onChange={(event) => readInput(event.currentTarget)}
-          onCompositionStart={() => {
-            if (mask && editable) setComposition({ adapter: mask, model });
-          }}
-          onCompositionEnd={(event) => {
-            if (!composition) return;
-            setComposition(undefined);
-            readInput(event.currentTarget, true);
-          }}
-          onFocus={() => {
-            if (disabled) return;
-            props.onSdFocus?.();
-            if (props.onSdFocusForceBlur) {
-              blur();
-              props.onSdFocusForceBlur();
-            }
-          }}
-          onBlur={() => {
-            field.markAsTouched();
-            const value = viaEnter.current ? viaEnter.current.value : trim();
-            props.onSdBlur?.(value);
-          }}
-          onKeyUp={(event) => {
-            if (disabled || event.key !== 'Enter' || event.nativeEvent.isComposing || composition) return;
-            const value = trim();
-            props.onKeyupEnter?.(value);
-            if (props.blurOnEnter) {
-              // The nested blur runs before the parent has committed the trimmed value.
-              viaEnter.current = { value };
-              try {
-                blur();
-              } finally {
-                viaEnter.current = undefined;
-              }
-            }
-          }}
-          suffix={
-            <>
-              {showClear && (
-                <button
-                  type="button"
-                  className="sd-input__clear"
-                  aria-label={clearText}
-                  title={clearText}
-                  onMouseDown={(event) => event.preventDefault()}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    clear();
-                    input.current?.focus();
+        {isInline ? (
+          <span className="sd-input__inline">
+            <InlineEditor
+              editor={{ ...bindings, ref: inline }}
+              state={field.invalid ? 'error' : 'auto'}
+              clearable={showClear}
+              clear={() => {
+                clearValue('');
+                inline.current?.focus();
+              }}
+            />
+            {props.suffix}
+          </span>
+        ) : (
+          <Input
+            prefix={
+              chip ? (
+                <SdOperator
+                  ref={condition}
+                  model={operator}
+                  operators={choices}
+                  disabled={props.disabled}
+                  readonly={readonly}
+                  size={size === 'sm' ? 'sm' : 'md'}
+                  active={!empty}
+                  autoId={autoId ? autoId + '-operator' : undefined}
+                  onModelChange={onOperatorChange}
+                  onChosen={(value) => {
+                    if (noData(value)) {
+                      clear();
+                      queueMicrotask(() => condition.current?.focus());
+                      return;
+                    }
+                    queueMicrotask(() => element()?.focus());
                   }}
-                >
-                  <CloseOutlined aria-hidden="true" />
-                </button>
-              )}
-              {error && hideInlineError && (
-                <Tooltip title={error}>
-                  <span className="sd-input__error" aria-hidden="true">
-                    <ExclamationCircleOutlined />
-                  </span>
-                </Tooltip>
-              )}
-              {props.suffix}
-            </>
-          }
-        />
+                />
+              ) : undefined
+            }
+            ref={input}
+            {...bindings}
+            classNames={{ input: 'sd-input__editor', root: 'sd-input__control' }}
+            size={inputSizes[size]}
+            variant={appearance === 'fill' ? 'filled' : 'outlined'}
+            status={error ? 'error' : undefined}
+            suffix={
+              <>
+                {showClear && (
+                  <button
+                    type="button"
+                    className="sd-input__clear"
+                    aria-label={clearText}
+                    title={clearText}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      clear();
+                      element()?.focus();
+                    }}
+                  >
+                    <CloseOutlined aria-hidden="true" />
+                  </button>
+                )}
+                {error && hideInlineError && (
+                  <Tooltip title={error}>
+                    <span className="sd-input__error" aria-hidden="true">
+                      <ExclamationCircleOutlined />
+                    </span>
+                  </Tooltip>
+                )}
+                {props.suffix}
+              </>
+            }
+          />
+        )}
       </div>
       <div className="sd-input__details">
         {error ? (

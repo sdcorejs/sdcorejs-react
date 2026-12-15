@@ -211,6 +211,10 @@
     "./forms/datetime": {
       "types": "./dist/forms/datetime/index.d.ts",
       "import": "./dist/forms/datetime/index.js"
+    },
+    "./forms/inline-text": {
+      "types": "./dist/forms/inline-text/index.d.ts",
+      "import": "./dist/forms/inline-text/index.js"
     }
   },
   "peerDependencies": {

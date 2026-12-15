@@ -1,12 +1,12 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-MASK.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-INLINE.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
 | [01](PHASE-01-ENVIRONMENT.md) | Environment | Verified | 4 | 0 |
 | [02](PHASE-02-FOUNDATION.md) | Foundation | Verified | 9 | 0 |
-| [03](PHASE-03-FORMS.md) | Forms | In Progress | 3 | 25 |
+| [03](PHASE-03-FORMS.md) | Forms | In Progress | 5 | 23 |
 | [04](PHASE-04-COMPONENTS.md) | Components | In Progress | 1 | 26 |
 | [05](PHASE-05-SERVICES.md) | Services | In Progress | 3 | 25 |
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
@@ -14,7 +14,7 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 | [08](PHASE-08-SYNC.md) | Sync | Verified | 4 | 0 |
 | [09](PHASE-09-RELEASE.md) | Release | In Progress | 4 | 1 |
 
-Counts measure milestones and package reviews, not components. Package review includes every symbol mapped to that task, including a decision for internal or Angular-specific items. Phase scope can finish while broader per-symbol parity remains open. Continue P03-003 to P03-004 and outstanding forms. Independent P08 and P09 checks apply to the current surface only. Supporting parity tooling P08-002 was brought forward for integration checks.
+Counts measure milestones and package reviews, not components. Package review includes every symbol mapped to that task, including a decision for internal or Angular-specific items. Phase scope can finish while broader per-symbol parity remains open. Continue P03-004 and outstanding forms. Independent P08 and P09 checks apply to the current surface only. Supporting parity tooling P08-002 was brought forward for integration checks.
 
 The [inventory](../parity/angular-inventory.json) records 118 entry points, 1462 distinct path/name pairs and 11 pattern documents. The [manifest](../parity/angular-baseline.json) alone owns implementation status. See [differences](../parity/known-differences.md). Never infer parity from a green build.
 
@@ -22,6 +22,6 @@ Work in phase order. Within phases first settle shared types, then behavior, ada
 
 ## Current integration
 
-See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified component scope is currently SdLabel. The latest label decision does not change the status of its parent form controls. The 28 verified symbols include the label, date-time service, 11 mask exports and 15 utility and clock contracts.
+See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdLabel and SdInlineText. Their parent controls retain separate statuses. The 31 verified symbols include both components, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
 
-Resume P03. Implement P03-014 inline text and integrate the editor with SdInput. Recheck inline, operator and template interactions against the canonical input tests. Review calendar differences in P03-010 through P03-012 and extend the multi-field example in P03-004. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.
+Resume P03. Extend the multi-field example in P03-004 to use all available selection and calendar controls. Review calendar differences in P03-010 through P03-012 and close the remaining package reviews individually. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.

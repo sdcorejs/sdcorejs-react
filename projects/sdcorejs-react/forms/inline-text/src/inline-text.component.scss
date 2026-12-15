@@ -1,0 +1,91 @@
+.sd-inline-text {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+  vertical-align: middle;
+  border-radius: 4px;
+  &__input {
+    appearance: none;
+    border: 0;
+    outline: none;
+    padding: 0;
+    min-width: 0;
+    max-width: 240px;
+    min-height: 24px;
+    color: inherit;
+    font: inherit;
+    background: transparent;
+    &::placeholder {
+      color: var(--sd-text-secondary, #44474f);
+      opacity: 1;
+    }
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+  &:focus-within {
+    outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    outline-offset: 2px;
+  }
+  &[data-state='error'] {
+    box-shadow: inset 0 0 0 1px var(--sd-error, #ba1a1a);
+  }
+  &--standalone {
+    padding: 1px 6px;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+    &:hover {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+  }
+  &--seamless {
+    .sd-inline-text__input {
+      font-weight: 500;
+    }
+    .sd-inline-text__input::placeholder {
+      font-style: italic;
+    }
+    &[data-state='active'] .sd-inline-text__input {
+      color: var(--sd-primary, #005cbb);
+    }
+    &[data-state='error'] .sd-inline-text__input {
+      color: var(--sd-error, #ba1a1a);
+    }
+  }
+  &__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    margin-inline-start: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    color: var(--sd-text-secondary, #44474f);
+    &:hover {
+      color: var(--sd-error, #ba1a1a);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    }
+  }
+  @media (hover: hover) {
+    &--standalone:not(:hover, :focus-within) &__clear {
+      opacity: 0;
+    }
+  }
+  @media (pointer: coarse) {
+    &__input {
+      font-size: 16px;
+      min-height: 36px;
+    }
+    &__clear {
+      min-height: 36px;
+      min-width: 36px;
+    }
+  }
+}

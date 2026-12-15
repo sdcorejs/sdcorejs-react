@@ -16,6 +16,12 @@
   .sd-input__control {
     min-height: var(--sd-input-height);
   }
+  &__inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+  }
   &__field {
     position: relative;
     min-width: 0;

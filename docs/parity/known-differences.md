@@ -33,3 +33,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ## Input masks
 
 [The mask factory](../../projects/sdcorejs-react/forms/input/sd-input.md) protects the caller's regular expression state by cloning the pattern. The resolver permits an omitted argument. Slot counts, selections and status follow the pinned Angular UTF-16 behavior. The comparison matrix checks returned values separately from React composition handling.
+
+## Inline editors
+
+[SdInlineText](../../projects/sdcorejs-react/forms/inline-text/sd-inline-text.md) accepts a React control snapshot in place of the Angular form subscription. It localizes its clear action, supports keyboard activation with focus restoration and ignores Enter while composing. A disabled owner locks the editor. Its native input is shared with SdInput, which keeps the suffix slot in inline mode. The inline clear action emits an empty string. The standard clear action and ref method keep null.

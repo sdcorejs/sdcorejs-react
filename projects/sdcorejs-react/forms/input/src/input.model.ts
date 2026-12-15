@@ -56,6 +56,8 @@ export interface SdInputProps
   patternErrorMessage?: string | null;
   hyperlink?: string | null;
   suffix?: ReactNode;
+  /** Supply the static view label, corresponding to the Angular sdLabel template. */
+  renderLabel?: (label: string | undefined) => ReactNode;
   renderView?: (value: string | null | undefined, display: string) => ReactNode;
   /** First notification of a user edit. Explicit clear emits null. */
   onModelChange?: (model: string | null) => void;
