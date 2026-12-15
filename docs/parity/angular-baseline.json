@@ -10200,18 +10200,15 @@
       "name": "SdDateRange",
       "angularPath": "forms/date-range/src/date-range.component.ts",
       "task": "P03-011",
-      "reactPath": null,
+      "reactPath": "forms/date-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "size",
-        "operators",
-        "operator",
         "form",
         "label",
         "helperText",
@@ -10221,28 +10218,45 @@
         "viewed",
         "clearable",
         "appearance",
-        "floatLabel",
         "min",
         "max",
         "transform",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "operatorChange",
+      "missingProperties": [
+        "operators",
+        "operator",
+        "floatLabel"
+      ],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "operatorChange"
+      ],
+      "knownDifferences": [
+        "Shared native picker uses confirmation and keeps cancellation silent. Operator and floatLabel remain open."
+      ],
+      "verification": [
+        "forms/date-range/src/date-range.component.spec.tsx"
+      ]
     },
     {
       "name": "SdDateRangeValue",
       "angularPath": "forms/date-range/src/date-range.component.ts",
       "task": "P03-011",
-      "reactPath": null,
+      "reactPath": "forms/date-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/date-range/src/date-range.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdDate",

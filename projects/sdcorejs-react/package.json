@@ -203,6 +203,10 @@
     "./forms/date": {
       "types": "./dist/forms/date/index.d.ts",
       "import": "./dist/forms/date/index.js"
+    },
+    "./forms/date-range": {
+      "types": "./dist/forms/date-range/index.d.ts",
+      "import": "./dist/forms/date-range/index.js"
     }
   },
   "peerDependencies": {

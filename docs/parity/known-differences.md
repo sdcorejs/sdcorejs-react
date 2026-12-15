@@ -25,3 +25,5 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ## Calendar dates and zones
 
 [SdDate](../../projects/sdcorejs-react/forms/date/sd-date.md) uses an Ant Design text field with a native date input inside a guarded modal. A filtered date cannot be confirmed. Native calendar cells can remain selectable until validation. The date-time hook follows the nearest provider and invalid standalone zones throw RangeError. Use a configured IANA zone for consistent conversion across hosts.
+
+[SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) presents two native date controls in a shared modal. It waits for confirmation and does not emit a change on picker cancellation. Operator selection, the floating label and Material calendar header behavior remain open.

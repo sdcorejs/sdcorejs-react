@@ -36,7 +36,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdCodeEditor | `sd-code-editor` | `components/code-editor/src/code-editor.component.ts` | — | unported | baseline | — | — |
 | SdDataState | `sd-data-state` | `components/data-state/src/data-state.component.ts` | `components/data-state` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/data-state/src/data-state.component.spec.tsx` |
 | SdDate | `sd-date` | `forms/date/src/date.component.ts` | `forms/date` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Native date field with confirmation-time filter. See [date contract](../projects/sdcorejs-react/forms/date/sd-date.md). | `forms/date/src/date.component.spec.tsx` |
-| SdDateRange | `sd-date-range` | `forms/date-range/src/date-range.component.ts` | — | unported | baseline | — | — |
+| SdDateRange | `sd-date-range` | `forms/date-range/src/date-range.component.ts` | `forms/date-range` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Native picker confirmation. See [range contract](../projects/sdcorejs-react/forms/date-range/sd-date-range.md). | `forms/date-range/src/date-range.component.spec.tsx` |
 | SdDatetime | `sd-datetime` | `forms/datetime/src/datetime.component.ts` | — | unported | baseline | — | — |
 | SdDispatchBoard | `sd-dispatch-board` | `components/dispatch-board/src/dispatch-board.component.ts` | — | unported | baseline | — | — |
 | SdEditor | `sd-editor` | `components/editor/src/editor.component.ts` | — | unported | baseline | — | — |

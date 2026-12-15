@@ -66,3 +66,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 label](checkpoints/P03-LABEL.md) completes P03-018 for all six label inputs. The comparison matrix, SSR, declaration probes and top-label tests are documented in [the module guide](../../projects/sdcorejs-react/forms/label/sd-label.md). This decision covers the standalone label only. Keep the containing editors under their own reviews.
 
 [P03 date field](checkpoints/P03-DATE.md) implements P03-010 controlled display and entry, draft and calendar validation, labels, calendar confirmation, time-zone conversion and transformed output. It remains partial pending the extended keyboard, filter and cross-control review. Continue with date ranges, date-time and input parity.
+
+[P03 calendar range](checkpoints/P03-RANGE.md) adds separate endpoints with one aggregate form registration, independent midnight conversion, inclusive calendar summaries, grouped events, cancellation on parent reset and shared selection. P03-011 remains partial for operators, floating labels and Angular close-event details.

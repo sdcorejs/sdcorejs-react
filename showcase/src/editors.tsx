@@ -6,6 +6,8 @@ import {
   SdTextarea,
   SdTime,
   SdDate,
+  SdDateRange,
+  type SdDateRangeModelValue,
   type SdDateModelValue,
   SdTimeRange,
   type SdTimeModelValue,
@@ -38,6 +40,15 @@ export const editors = [
       />
     ),
     'SdDateModelValue',
+  ),
+  field<SdDateRangeModelValue>(
+    'date-range',
+    'SdDateRange',
+    'Chọn khoảng ngày cho báo cáo. Tổng số ngày bao gồm ngày bắt đầu và ngày kết thúc.',
+    { from: '2026/03/07', to: '2026/03/09' },
+    'label="Kỳ báo cáo" clearable',
+    (p) => <SdDateRange {...p} label="Kỳ báo cáo" clearable />,
+    'SdDateRangeModelValue',
   ),
   field<SdTimeModelValue>(
     'time',
