@@ -132,6 +132,34 @@ test('selection preserves zero, text and color editors expose their values', asy
   }
 });
 
+test('autocomplete waits for IME confirmation before filtering and committing a zero key', async ({
+  page,
+}) => {
+  await page.goto('/#autocomplete');
+  const input = page.getByRole('combobox', { name: 'Thành phố' });
+  await input.click();
+  const browser = await page.context().newCDPSession(page);
+  try {
+    await browser.send('Input.imeSetComposition', { text: 'Đ', selectionStart: 1, selectionEnd: 1 });
+    await expect(input).toHaveValue('Đ');
+    await expect(page.getByRole('option', { name: 'Huế' })).toBeVisible();
+    await input.dispatchEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 229, isComposing: true });
+    await input.dispatchEvent('keyup', { key: 'Enter', code: 'Enter' });
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    await browser.send('Input.insertText', { text: 'Đà' });
+  } finally {
+    await browser.detach();
+  }
+  await expect(input).toHaveValue('Đà');
+  const list = page.getByRole('listbox', { name: 'Thành phố' });
+  await expect(list.getByRole('option')).toHaveText(['Đà Nẵng']);
+  await expect(page.locator('.feedback')).toContainText('onModelChange × 0');
+  await input.press('Enter');
+  await expect(input).toHaveValue('Đà Nẵng');
+  await expect(page.locator('.feedback')).toContainText('model = 0 · onModelChange × 1');
+  await inspect(page);
+});
+
 test('remote selection keeps a resolved label after close without reporting a model edit', async ({
   page,
 }) => {

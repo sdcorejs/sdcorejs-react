@@ -61,3 +61,7 @@ The [form mapping](component-parity.md#form-template-and-picker-adapters) record
 ## Selection reads
 
 [Select](../../projects/sdcorejs-react/forms/select/sd-select.md#remote-labels) and [autocomplete](../../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md) accept promise loaders. The Angular SdSearch type also declares a Promise. The Angular autocomplete tests additionally exercise RxJS streams. The React loader does not subscribe to those streams. React distinguishes numeric and string keys in a Map. Unresolved keys display their raw value. A missing record is omitted from typed selected items to avoid manufacturing a domain object. Opaque checksum tokens use identity. The cache holds successful pages and records until the context changes or the control is unmounted. Failed reads have independent retries. Use stable loaders and immutable rows.
+
+## Autocomplete input
+
+The [autocomplete contract](../../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md#composing-text-and-event-order) buffers IME text and cancels older searches. The Angular template delegates composition to its form input and Material. The React adapter guards candidate keystrokes before Ant handles them. Chromium exercises composition and a separate selection. Native keyboard behavior on other engines remains unverified.

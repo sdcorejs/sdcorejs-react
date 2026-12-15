@@ -9,7 +9,11 @@ import { useSelectionSource } from '../../select/src/search.js';
 import { editorProps, SelectionField, SelectionPopup } from '../../select/src/selection-field.js';
 import type { SdAutocompleteProps } from './autocomplete.types.js';
 
-/** The query stays local until the user chooses an option. */
+/**
+ * Choose a string or numeric key. Typing and IME composition edit a local query only.
+ * Choosing a different key or clearing emits onModelChange, onSdChange and onSdSelection
+ * in order. The owner supplies the next model. Blur discards an unfinished query.
+ */
 export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompleteProps<T>) {
   const { t } = useSdI18n();
   const generated = useId();
@@ -26,11 +30,10 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
   useEffect(() => () => clearTimeout(timer.current), []);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
-  if (!editable && open) {
-    setOpen(false);
-    setQuery('');
-  }
-  const source = useSelectionSource<T>(props, query, open);
+  const [composition, setComposition] = useState<{ model: typeof model; draft: string }>();
+  if (open && (!editable || (composition && composition.model !== model))) close();
+  // Keep label resolution alive but invalidate any search started before the IME draft.
+  const source = useSelectionSource<T>(props, query, open && !composition);
   const { itemValue, itemDisplay, itemDisabled, display, selectedItems, loading } = source;
   const needle = query.toLowerCase();
   const matches = [...source.rows.entries()].filter(
@@ -49,6 +52,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
   );
   const filteredItems = options.map((option) => option.item);
   function close() {
+    setComposition(undefined);
     setOpen(false);
     setQuery('');
   }
@@ -121,7 +125,28 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
       source={source}
       clear={clear}
       raised={open}
-      onKeyDownCapture={actions.onKeyDownCapture}
+      onCompositionStartCapture={(event) => {
+        if (!editable || !(event.target instanceof HTMLInputElement) || event.target.id !== id) return;
+        setOpen(true);
+        setComposition({ model, draft: event.target.value });
+      }}
+      onCompositionEndCapture={(event) => {
+        if (!composition || !(event.target instanceof HTMLInputElement) || event.target.id !== id) return;
+        setComposition(undefined);
+        setQuery(event.target.value);
+      }}
+      onKeyDownCapture={(event) => {
+        if (
+          event.target instanceof HTMLInputElement &&
+          event.target.id === id &&
+          (composition || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229)
+        ) {
+          // Leave the browser default intact for the candidate window.
+          event.stopPropagation();
+          return;
+        }
+        actions.onKeyDownCapture(event);
+      }}
       closedError={actions.closedError}
       extra={
         props.addable &&
@@ -150,7 +175,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
           </SelectionPopup>
         )}
         open={open && editable}
-        value={open ? query : display}
+        value={open ? (composition?.draft ?? query) : display}
         placeholder={(open && display) || props.placeholder || (field.isInline ? props.label : undefined)}
         showSearch={{ filterOption: false }}
         onFocus={openPanel}
@@ -165,7 +190,8 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         }}
         onChange={(text) => {
           if (editable) {
-            setQuery(text ?? '');
+            if (composition) setComposition({ model, draft: text ?? '' });
+            else setQuery(text ?? '');
             setOpen(true);
           }
         }}

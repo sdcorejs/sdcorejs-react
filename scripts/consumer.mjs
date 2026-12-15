@@ -48,6 +48,13 @@ try {
     'consumer.tsx',
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
+ import { SdAutocomplete, type SdAutocompleteRef } from '@sdcorejs/react/forms/autocomplete'
+ type CityRow = { id: number, name: string }
+ export const Lookup = () => <SdAutocomplete<CityRow> model={0} items={[{id:0,name:'Đà Nẵng'}]}
+   valueField="id" displayField="name" onSdSelection={event=>event.selectedItem?.name.trim()}
+   ref={(field: SdAutocompleteRef<CityRow>|null)=>{field?.selected?.id.toFixed()}} />
+ // @ts-expect-error an autocomplete commits one key at a time
+ export const multiLookup = <SdAutocomplete model={[0]} />
  import { SdInput, SD_INPUT_MASKS, sdResolveInputMask, sdCreateInputMask, type SdInputMask, type SdInputMaskPreset, type SdInputMaskAdapter, type SdInputMaskInputMode, type SdInputMaskStatus, type SdInputMaskToken, type SdCreateInputMaskOptions, type SdInputMaskResult } from '@sdcorejs/react/forms/input'
  const preset: SdInputMaskPreset = 'VN_PHONE'
  const token: SdInputMaskToken = { pattern:/[A-Z]/i, transform:c=>c.toUpperCase() }

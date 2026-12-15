@@ -1,5 +1,5 @@
 import { FieldLabel } from '../../label/src/label.component.js';
-import type { KeyboardEventHandler, ReactNode } from 'react';
+import type { CompositionEventHandler, KeyboardEventHandler, ReactNode } from 'react';
 import { Tooltip } from 'antd';
 import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
@@ -61,6 +61,8 @@ export function SelectionField<T, V>({
   raised,
   closedError,
   onKeyDownCapture,
+  onCompositionStartCapture,
+  onCompositionEndCapture,
   prefix,
   extra,
 }: {
@@ -76,6 +78,8 @@ export function SelectionField<T, V>({
   raised?: boolean;
   closedError?: ReactNode;
   onKeyDownCapture?: KeyboardEventHandler<HTMLDivElement>;
+  onCompositionStartCapture?: CompositionEventHandler<HTMLDivElement>;
+  onCompositionEndCapture?: CompositionEventHandler<HTMLDivElement>;
   prefix?: ReactNode;
   extra?: ReactNode;
 }) {
@@ -115,7 +119,12 @@ export function SelectionField<T, V>({
             top={!isInline && props.labelPlacement === 'top'}
           />
         )}
-        <div className="sd-selection__row" onKeyDownCapture={onKeyDownCapture}>
+        <div
+          className="sd-selection__row"
+          onKeyDownCapture={onKeyDownCapture}
+          onCompositionStartCapture={onCompositionStartCapture}
+          onCompositionEndCapture={onCompositionEndCapture}
+        >
           {prefix}
           {children}
           {showClear && (

@@ -31,3 +31,14 @@ Ant manages focus, popup and virtual rows. Search is internal until an option is
 Choosing an option retains its label across blur. With a `valueField`, a known record can satisfy a subsequent VALUE read locally. The [shared selection source](../select/sd-select.md#remote-labels) describes cache scope, checksum comparison, stale responses and retry. The [read tests](../select/src/search.spec.tsx) cover races in both controls. Try the warehouse at `/#autocomplete` to see a search result whose direct key lookup would be empty.
 
 When the search fails, Tab focuses the retry button. Enter repeats the same query and focuses the input without submitting its form. The warehouse example at `/#autocomplete` can simulate the next failed search. See the [shared retry behavior](../select/sd-select.md#retry-from-the-keyboard).
+
+## Composing text and event order
+
+At Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` the template binds the native input to `inputControl`. The search subscription uses that control, while `formControl.valueChanges`, `onSelect`, `clear` and `onBlur` govern the selected model. There is no explicit IME policy in the Angular component. The React adapter uses the following input rules.
+
+| Action | Query and popup | Model and events |
+| --- | --- | --- |
+| Start or update a composition | Keep the visible draft. Suspend SEARCH and ignore stale results. Keep VALUE independent. | No edit. Let the input method handle candidate keys. |
+| Finish a composition | Filter on the complete text. Start the 500 ms remote delay once. | Wait for a separate option choice. |
+| Blur, disable or replace the model during composition | Discard the draft and restore the current label. | A late composition end cannot commit an edit. |
+| Choose a new key or clear an optional value | Close the popup and reset search. | Mark dirty, call model, change and selection handlers once, in that order. Repeating the current choice is silent. |

@@ -10037,12 +10037,13 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Promise loaders retain labels. The popup offers keyboard retry. IME and virtual list behavior remain under review."
+        "IME drafts suspend search until composition ends. Keyboard retry and retained labels are covered. Virtual lists and inline interaction remain under review."
       ],
       "verification": [
         "forms/autocomplete/src/autocomplete.component.spec.tsx",
         "forms/select/src/search.spec.tsx",
-        "forms/select/src/selection-retry.spec.tsx"
+        "forms/select/src/selection-retry.spec.tsx",
+        "forms/autocomplete/src/autocomplete.composition.spec.tsx"
       ]
     },
     {

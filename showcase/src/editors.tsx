@@ -285,7 +285,7 @@ export const editors = [
   field<string | number | null>(
     'autocomplete',
     'SdAutocomplete',
-    'Gõ vài ký tự để lọc danh sách rồi chọn một thành phố.',
+    'Gõ “Đà” để tìm Đà Nẵng. Nếu dùng bộ gõ, hãy xác nhận chữ trước rồi nhấn Enter để chọn thành phố.',
     null,
     cityProps,
     (p) => <SdAutocomplete {...p} label="Thành phố" items={cities} valueField="id" displayField="name" />,
