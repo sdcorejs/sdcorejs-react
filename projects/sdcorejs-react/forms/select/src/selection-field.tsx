@@ -59,6 +59,7 @@ export function SelectionField<T, V>({
   clear,
   children,
   raised,
+  prefix,
   extra,
 }: {
   props: SelectionProps<T, V, string>;
@@ -74,6 +75,7 @@ export function SelectionField<T, V>({
   clear: () => void;
   children: ReactNode;
   raised?: boolean;
+  prefix?: ReactNode;
   extra?: ReactNode;
 }) {
   const { t } = useSdI18n();
@@ -127,6 +129,7 @@ export function SelectionField<T, V>({
           />
         )}
         <div className="sd-selection__row">
+          {prefix}
           {children}
           {showClear && (
             <button

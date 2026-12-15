@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { SdOperator, SdInput } from '@sdcorejs/react';
+import { SdOperator, SdInput, SdSelect, type SdSelectValue } from '@sdcorejs/react';
 import type { Operator } from '@sdcorejs/utils/models';
 import { Playground, Reference, Toggle } from './ui';
 const options: Operator[] = ['CONTAIN', 'START_WITH', 'EQUAL', 'NULL', 'NOT_NULL'];
 export default function OperatorDemo() {
   const [value, setValue] = useState<string | null>('Hà Nội');
   const [op, change] = useState<Operator | undefined>('CONTAIN');
+  const [region, setRegion] = useState<SdSelectValue>(0);
+  const [regionOperator, setRegionOperator] = useState<Operator | undefined>('EQUAL');
   const [showCode, codes] = useState(false),
     [disabled, toggle] = useState(false);
   const code = `const operators = ${JSON.stringify(options)} as const;
@@ -29,6 +31,8 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           toggle(false);
           change('CONTAIN');
           setValue('Hà Nội');
+          setRegion(0);
+          setRegionOperator('EQUAL');
         }}
         controls={
           <>
@@ -65,6 +69,32 @@ const [value, setValue] = useState<string | null>('Hà Nội');
         Nhấn Alt + ↓ để chọn hoặc Escape để đóng. Khi chọn “Trống” trong ô địa chỉ, ô được xóa và khóa cho đến
         khi chọn điều kiện cần dữ liệu. Nút riêng bên dưới chỉ đổi điều kiện.
       </p>
+      <section aria-label="Bộ lọc vùng">
+        <h2>Điều kiện cho danh sách</h2>
+        <p>
+          Chọn “Khác” để giữ nguyên vùng. Chọn “Trống” để bỏ vùng và khóa danh sách. Chọn “Bằng” để nhập lại.
+        </p>
+        <div className="input-example">
+          <SdSelect
+            label="Vùng giao hàng"
+            items={[
+              { code: 0, name: 'Nội thành' },
+              { code: 1, name: 'Ngoại thành' },
+            ]}
+            valueField="code"
+            displayField="name"
+            operators={['EQUAL', 'NOT_EQUAL', 'NULL', 'NOT_NULL']}
+            operator={regionOperator}
+            onOperatorChange={setRegionOperator}
+            model={region}
+            onModelChange={setRegion}
+            disabled={disabled}
+          />
+          <output>
+            {regionOperator} · model = {JSON.stringify(region)}
+          </output>
+        </div>
+      </section>
       <Reference name="SdOperator" path="components/operator" />
     </>
   );

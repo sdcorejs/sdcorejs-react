@@ -86,3 +86,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 scan input](checkpoints/P03-SCAN.md) adds keyboard bursts, serial validation, duplicate policy, undo, bounded history, a camera adapter and decoder context. P03-021 has 17 independently verified exports. The whole control and provider remain partial pending device and Angular interaction checks. Next review P03-013.
 
 [P03 template and search adapters](checkpoints/P03-ADAPTERS.md) closes P03-013. The [decision table](../parity/component-parity.md#form-template-and-picker-adapters) maps all eight exports. The controlled search field and size type are verified. Filter reuse now covers table columns and tree selection. Range and month headings use localized summaries. Outstanding picker and selection differences stay with their editor tasks.
+
+[Select filter conditions](checkpoints/P03-SELECT-OPERATOR.md) adds operator selection to P03-023. All directly declared inputs and events have a React mapping. Keep the component partial pending remote label reconciliation, footer predicates and virtual keyboard review.

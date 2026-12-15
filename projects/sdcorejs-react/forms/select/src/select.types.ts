@@ -1,4 +1,4 @@
-import type { NestedKeyOf, Size } from '@sdcorejs/utils/models';
+import type { NestedKeyOf, Operator, Size } from '@sdcorejs/utils/models';
 import type { ReactNode, Ref } from 'react';
 import type {
   ISdFormConfiguration,
@@ -92,6 +92,9 @@ export interface SdSelectProps<
   ref?: Ref<SdSelectRef<T>>;
   multiple?: boolean;
   showSelectAll?: boolean;
+  operators?: readonly Operator[];
+  operator?: Operator;
+  onOperatorChange?: (operator: Operator | undefined) => void;
   minWidthPanel?: string | number | null;
   renderFooter?: (context: SdSelectFooterActionContext<T>) => ReactNode;
   renderSelected?: (items: T[], display: string) => ReactNode;

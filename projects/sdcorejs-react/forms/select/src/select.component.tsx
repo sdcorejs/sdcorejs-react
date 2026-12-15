@@ -3,7 +3,9 @@ import { Select, Checkbox, Tooltip, type RefSelectProps } from 'antd';
 import { StringUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
-import { useSdFormControl } from '../../models/index.js';
+import { useFormControlState } from '../../models/src/form-control.js';
+import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
+import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
 import type { SdSelectProps, SdSelectValue } from './select.types.js';
 import { useSelectionSource } from './search.js';
 import { SelectionField, SelectionPopup, editorProps } from './selection-field.js';
@@ -20,11 +22,16 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const { model, multiple = false, limit = 50, itemSize = 36 } = props;
   const generated = useId();
   const id = props.id || 'S' + generated;
-  const field = useSdFormControl<SdSelectValue>({
-    ...props,
-    name: props.name ?? id,
-    requiredMessage: t('core.form.select.required'),
-  });
+  const condition = useRef<SdOperatorRef>(null);
+  const { chip, locked } = useFieldOperator(props);
+  const field = useFormControlState<SdSelectValue>(
+    {
+      ...props,
+      name: props.name ?? id,
+      requiredMessage: t('core.form.select.required'),
+    },
+    locked,
+  );
   const editable = !field.disabled && !field.readonly && !field.isViewed;
   const selector = useRef<RefSelectProps>(null);
   const [open, setOpen] = useState(false);
@@ -32,7 +39,10 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const session = useRef<{ initial: string; change?: SdSelectValue } | undefined>(undefined);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  if (!editable && open) setOpen(false);
+  if (!editable && open) {
+    setOpen(false);
+    setSearchText('');
+  }
   const source = useSelectionSource<T>(props, searchText, open);
   const { keys, rows, index, itemDisplay, itemDisabled, display, selectedItems, loading } = source;
   const selected = new Set(keys);
@@ -118,14 +128,17 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     }
     setOpen(show);
   }
-  function clear() {
-    if (!editable || field.required || sdIsEmpty(model)) return;
+  function clearValue(fromCondition: boolean) {
+    if (!editable || (!fromCondition && field.required) || sdIsEmpty(model)) return;
     const next = multiple ? [] : null;
     session.current = { initial: JSON.stringify(next) };
     field.markAsDirty();
     props.onModelChange?.(next);
     notify(next);
-    selector.current?.focus();
+    if (!fromCondition) selector.current?.focus();
+  }
+  function clear() {
+    clearValue(false);
   }
   function toggleSelectAll() {
     if (!editable || !multiple || source.loader || !scope.length) return;
@@ -176,7 +189,30 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       id={id}
       source={source}
       clear={clear}
-      raised={open || !!searchText}
+      raised={chip || open || !!searchText}
+      prefix={
+        chip && (
+          <SdOperator
+            ref={condition}
+            operators={props.operators}
+            model={props.operator}
+            disabled={props.disabled}
+            readonly={field.readonly}
+            size={props.size === 'sm' ? 'sm' : 'md'}
+            active={!sdIsEmpty(model)}
+            autoId={props.autoId ? props.autoId + '-operator' : undefined}
+            onModelChange={props.onOperatorChange}
+            onChosen={(value) => {
+              if (noData(value)) {
+                clearValue(true);
+                queueMicrotask(() => condition.current?.focus());
+                return;
+              }
+              queueMicrotask(() => selector.current?.focus());
+            }}
+          />
+        )
+      }
     >
       <Tooltip title={tooltip}>
         <Select<string | string[] | null, (typeof options)[number]>
@@ -188,7 +224,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
           open={editable && open}
           onOpenChange={onOpenChange}
           loading={loading}
-          placeholder={props.placeholder || (field.isInline ? props.label : undefined)}
+          placeholder={props.placeholder || (field.isInline && !chip ? props.label : undefined)}
           showSearch={
             searchable
               ? {

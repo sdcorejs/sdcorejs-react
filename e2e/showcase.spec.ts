@@ -236,6 +236,30 @@ test('operator keyboard choice locks the editor and returns focus after unlockin
   await expect(page.locator('.feedback')).toContainText('EQUAL · model = "ABC"');
 });
 
+test('select conditions keep zero, lock an empty field and restore keyboard focus', async ({ page }) => {
+  await page.goto('/#operator');
+  const region = page.getByRole('region', { name: 'Bộ lọc vùng' });
+  const trigger = region.getByRole('button', { name: /Điều kiện/ });
+  const editor = region.getByRole('combobox', { name: 'Vùng giao hàng' });
+  await trigger.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Khác', exact: true }).click();
+  await expect(region).toContainText('NOT_EQUAL · model = 0');
+  await expect(editor).toBeFocused();
+  await trigger.click();
+  await page.getByRole('menuitem', { name: 'Trống', exact: true }).click();
+  await expect(region).toContainText('NULL · model = null');
+  await expect(editor).toBeDisabled();
+  await expect(trigger).toBeFocused();
+  await inspect(page);
+  await trigger.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Bằng', exact: true }).click();
+  await expect(editor).toBeFocused();
+  await editor.press('Enter');
+  await page.getByRole('option', { name: 'Ngoại thành' }).click();
+  await expect(region).toContainText('EQUAL · model = 1');
+  await inspect(page);
+});
+
 test('overlays retain focus on a veto and restore the invoker after close', async ({ page }) => {
   for (const path of ['modal', 'side-drawer']) {
     await page.goto('/#' + path);

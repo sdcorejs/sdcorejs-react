@@ -107,6 +107,10 @@ try {
  export const StableTags = () => <SdChip model={tags} removable={v => v !== 0} onModelChange={v => v.map(String)}/>
  // @ts-expect-error chip lists exclude object values
  export const badChip = <SdChip model={[{id:1}]} />
+ import {SdSelect} from '@sdcorejs/react/forms/select'
+ export const Region = <SdSelect items={[{code:0,text:'Local'}]} valueField="code" displayField="text" model={0} operators={['EQUAL','NULL']} operator="EQUAL" onOperatorChange={next=>next?.toLowerCase()}/>
+ // @ts-expect-error operator names must come from the shared vocabulary
+ export const badOperator = <SdSelect operator="NOT_A_CONDITION" />
  import {SdTreeSelect, normalizeTreeSelectKeys, type SdTreeSelectModel, type SdTreeSelectTemplateContext} from '@sdcorejs/react/forms/tree-select'
  type Team = {code:number, meta:{label:string}}
  const groups: SdTreeSelectModel<number> = [0]
@@ -221,6 +225,7 @@ try {
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
  assert.equal(root.SdInput,SdInput)
+ assert.match(renderToString(h(root.SdSelect,{items:[0,1],model:0,operators:['EQUAL','NULL'],operator:'NULL'})),/data-disabled="true"/)
  assert.deepEqual(root.normalizeTreeSelectKeys([0,1],false),[0])
  assert.match(renderToString(h(root.SdTreeSelect,{viewed:true,items:[{id:'a',label:'HQ',data:{key:0,text:'HQ'}}],valueField:'key',displayField:'text',model:0})),/HQ/)
  assert.match(renderToString(h(root.SdInlineText,{value:'Coffee'})),/size="6"/)

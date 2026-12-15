@@ -82,7 +82,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdSection | `sd-section` | `components/section/src/section.component.ts` | — | unported | baseline | — | — |
 | SdSectionItem | `sd-section-item` | `components/section/src/section-item/section-item.component.ts` | — | unported | baseline | — | — |
 | SdSegmentedComponent | `sd-segmented` | `forms/segmented/src/segmented.component.ts` | `forms/segmented` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/segmented/src/segmented.component.spec.tsx` |
-| SdSelect | `sd-select` | `forms/select/src/select.component.ts` | `forms/select` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/select/src/select.component.spec.tsx` |
+| SdSelect | `sd-select` | `forms/select/src/select.component.ts` | `forms/select` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React controls the operator and the model separately. Ant owns the popup and keyboard. Remote label reconciliation and footer predicates remain under review. | `forms/select/src/select.component.spec.tsx` and `forms/select/src/select.operator.spec.tsx` |
 | SdSidebarMobileOverlay | `sd-sidebar-mobile-overlay` | `modules/layout/components/sidebar-mobile-v1/components/sidebar/sidebar.component.ts` | — | unported | baseline | — | — |
 | SdSidebarMobileV1 | `sd-sidebar-mobile-v1` | `modules/layout/components/sidebar-mobile-v1/main.component.ts` | — | unported | baseline | — | — |
 | SdSidebarMobileV2 | `sd-sidebar-mobile-v2` | `modules/layout/components/sidebar-mobile-v2/main.component.ts` | — | unported | baseline | — | — |

@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { createElement, useEffect, useRef } from 'react';
 import { OPERATORS } from '@sdcorejs/utils/constants';
 import type { Operator } from '@sdcorejs/utils/models';
 import { isI18nKey, type SdI18n } from '../../../i18n/index.js';
@@ -82,4 +82,28 @@ export function resolveOptions(values: readonly Operator[], t: SdI18n['t']) {
 }
 export function noData(value: Operator | undefined) {
   return value === 'NULL' || value === 'NOT_NULL';
+}
+
+/** A single allowed operator is implicit. Notify the owner once even on StrictMode effect replay. */
+export function useFieldOperator({
+  operators,
+  operator,
+  onOperatorChange,
+}: {
+  operators?: readonly Operator[];
+  operator?: Operator;
+  onOperatorChange?: (operator: Operator | undefined) => void;
+}) {
+  const single = operators?.length === 1 ? operators[0] : undefined;
+  const lastSync = useRef<Operator>(undefined);
+  useEffect(() => {
+    if (!single || single === operator || !onOperatorChange) {
+      lastSync.current = undefined;
+      return;
+    }
+    if (lastSync.current === single) return;
+    lastSync.current = single;
+    onOperatorChange(single);
+  }, [single, operator, onOperatorChange]);
+  return { chip: (operators?.length ?? 0) > 1, locked: !!operators?.length && noData(single ?? operator) };
 }

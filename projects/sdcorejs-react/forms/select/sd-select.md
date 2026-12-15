@@ -27,6 +27,14 @@ function Cities() {
 
 Pass a stable loader for remote data. Replace it or change `cacheChecksum` to invalidate successful reads. A rejected read can be retried with `ref.current?.retryRead()`. The caller still owns the value on form reset.
 
+## Filter conditions
+
+Pass a list of `operators`, the controlled `operator` and `onOperatorChange`. A single choice is synchronized once without a menu. Multiple choices show a trigger before the field. Alt + Down opens that menu. The [operator example](../../../../showcase/src/operator.tsx) uses a delivery zone with key zero.
+
+Selecting `NULL` or `NOT_NULL` reports the condition first. If the field has a value it then reports `onModelChange`, `onSdChange` and `onSdSelection` once, even when required. Single selection clears to null and multiple selection clears to an empty array. Zero and false are values. Other conditions keep the selection and focus the editor. A normal clear leaves the condition unchanged.
+
+A condition that takes no data excludes the value from form submission and validation. Its trigger stays available in inline mode. An explicit disabled or readonly setting prevents changes to the condition. Parent writes do not emit a clear. See the [selection tests](src/select.operator.spec.tsx).
+
 ## Differences
 
-Angular signals become updated arrays. Ant owns the popup, typeahead and tags. A render callback receives footer context in place of projected Angular directives. The operator chip, asynchronous footer visibility predicates and exact Material virtual keyboard behavior remain open. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.
+Angular signals become updated arrays. Ant owns the popup, typeahead and tags. A render callback receives footer context in place of projected Angular directives. Asynchronous footer visibility predicates and exact Material virtual keyboard behavior remain open. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.

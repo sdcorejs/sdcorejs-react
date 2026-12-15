@@ -138,9 +138,15 @@ interface Resolution<T> {
 
 /** Coordinate registration and validation while leaving values and change events to the editor. */
 export function useSdFormControl<T>(options: SdFormControlOptions<T>): SdFormControl<T> {
+  return useFormControlState(options, false);
+}
+
+/** A no-data condition disables model validation and submission but keeps the inline trigger mounted. */
+export function useFormControlState<T>(options: SdFormControlOptions<T>, locked: boolean): SdFormControl<T> {
   const { t } = useSdI18n();
   const generatedName = useId();
-  const { model, form, required = false, disabled = false, readonly = false } = options;
+  const { model, form, required = false, readonly = false } = options;
+  const disabled = !!options.disabled || locked;
   const name = options.name ?? generatedName;
   const viewed = sdViewedTransform(options.viewed);
   const [touched, setTouched] = useState(false);
@@ -188,8 +194,8 @@ export function useSdFormControl<T>(options: SdFormControlOptions<T>): SdFormCon
     disabled,
     readonly,
     required,
-    isInline: viewed === 'inline' && !disabled,
-    isViewed: viewed === true || (viewed === 'inline' && disabled),
+    isInline: viewed === 'inline' && !options.disabled,
+    isViewed: viewed === true || (viewed === 'inline' && !!options.disabled),
     touched,
     dirty,
     invalid: !!errorMessage,

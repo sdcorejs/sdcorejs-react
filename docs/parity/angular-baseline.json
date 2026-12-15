@@ -12189,6 +12189,8 @@
         "autoId",
         "name",
         "size",
+        "operators",
+        "operator",
         "form",
         "label",
         "helperText",
@@ -12218,24 +12220,21 @@
         "items",
         "model"
       ],
-      "missingProperties": [
-        "operators",
-        "operator"
-      ],
+      "missingProperties": [],
       "implementedEvents": [
+        "operatorChange",
         "sdReadStateChange",
         "modelChange",
         "sdChange",
         "sdSelection"
       ],
-      "missingEvents": [
-        "operatorChange"
-      ],
+      "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "React controls the operator and the model separately. Ant owns the popup and keyboard. Remote label reconciliation and footer predicates remain under review."
       ],
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select.component.spec.tsx",
+        "forms/select/src/select.operator.spec.tsx"
       ]
     },
     {
