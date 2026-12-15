@@ -11327,49 +11327,109 @@
       "name": "SD_TEMPORAL_VALUE_TRANSFORMS",
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/registration.spec.tsx",
+        "forms/models/src/sd-temporal-transform.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "SdTemporalValueTransform",
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/registration.spec.tsx",
+        "forms/models/src/sd-temporal-transform.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "sdIsTemporalValueTransform",
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/registration.spec.tsx",
+        "forms/models/src/sd-temporal-transform.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "sdLocalStartOfDay",
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/registration.spec.tsx",
+        "forms/models/src/sd-temporal-transform.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "sdParseTransformedTemporal",
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/registration.spec.tsx",
+        "forms/models/src/sd-temporal-transform.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "sdSerializeTemporalValue",
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/registration.spec.tsx",
+        "forms/models/src/sd-temporal-transform.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "ɵsdParseTransformedInstant",
@@ -12073,41 +12133,81 @@
       "name": "SdTimeRangeConstraints",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
-      "reactPath": null,
+      "reactPath": "forms/time-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time-range/src/time-range-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTimeRangeValidationError",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
-      "reactPath": null,
+      "reactPath": "forms/time-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time-range/src/time-range-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTimeRangeValue",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
-      "reactPath": null,
+      "reactPath": "forms/time-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time-range/src/time-range-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "sdNormalizeTimeRange",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
-      "reactPath": null,
+      "reactPath": "forms/time-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time-range/src/time-range-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "sdValidateTimeRange",
       "angularPath": "forms/time-range/src/time-range-value.ts",
       "task": "P03-027",
-      "reactPath": null,
+      "reactPath": "forms/time-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time-range/src/time-range-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTimeRange",
@@ -12164,73 +12264,154 @@
       "name": "SdDateTimePickerAdapter",
       "angularPath": "forms/time/src/time-picker.adapter.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTimePickerAdapter",
       "angularPath": "forms/time/src/time-picker.adapter.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTimeConstraints",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTimeParts",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTimeValidationError",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "sdNormalizeTime",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "sdParseTime",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "sdTimeToMinutes",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "sdValidateTime",
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTime",

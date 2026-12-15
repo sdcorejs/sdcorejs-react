@@ -36,3 +36,7 @@ Read `form.get(name)`, `form.value`, `form.valid`, `form.invalid` and `form.pend
 `form.reset()` resets touched and dirty flags. Restore controlled models in the parent in the same event. Parent writes never emit SD changes. The hook also accepts `empty`, `requiredMessage` and `validationError` for control-specific rules. A synchronous failure suppresses the custom validator. Rejections produce a localized error and late promises cannot overwrite newer results. Keep validator identity stable for expensive remote checks.
 
 This adapter covers the React lifecycle for controlled fields. Angular signals, RxJS subscriptions, NgForm wrappers, programmatic patching of parent models and date adapter utilities have separate contracts. See `src/form-control.spec.tsx`.
+
+## Temporal value transforms
+
+The date-only and instant helpers are adapted from Angular v19 [sd-temporal-transform](https://github.com/sdcorejs/sdcorejs-angular/blob/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/models/src/sd-temporal-transform.ts). ISOString and UTCString select committed output serialization. Unusable dates return null. Date-only ISO text is parsed in local calendar time. Offset-bearing timestamps represent instants. React checks for an own property when validating a strategy so inherited object method names cannot be used as transforms. Keep ɵ parsing details private.

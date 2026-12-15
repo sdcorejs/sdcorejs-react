@@ -58,3 +58,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 editors](checkpoints/P03-EDITORS.md) adds the interactive adapters for P03-006, P03-016, P03-017, P03-023 and P03-025. The select and autocomplete popups have separate listbox labels. The autocomplete activates the first matching option for a valid keyboard target. Inspect remote replacement, footer predicates, IME, selection and virtual keyboard differences before promoting a baseline.
 
 [P03 operator](checkpoints/P03-OPERATOR.md) connects P04-017 to SdInput. All directly declared SdInput bindings now have public counterparts. This static result alone does not verify transforms, behavior or styling. Continue number and selection adapters separately.
+
+[P03 temporal values](checkpoints/P03-TEMPORAL.md) establishes the time-only model, range constraints, local calendar-day behavior and timestamp serialization. Tests run independently in Asia/Ho_Chi_Minh and America/Los_Angeles. UI controls have separate evidence.

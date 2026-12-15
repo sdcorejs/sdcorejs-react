@@ -9,3 +9,5 @@ export * from './autocomplete/index.js';
 export * from './input-number/index.js';
 export * from './textarea/index.js';
 export * from './input-color/index.js';
+export * from './time/index.js';
+export * from './time-range/index.js';

@@ -29,6 +29,8 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/forms/select` | [SdSelect](../projects/sdcorejs-react/forms/select/sd-select.md) |
 | `/forms/switch` | [SdSwitch](../projects/sdcorejs-react/forms/switch/sd-switch.md) |
 | `/forms/textarea` | [SdTextarea](../projects/sdcorejs-react/forms/textarea/sd-textarea.md) |
+| `/forms/time` | [SdTime](../projects/sdcorejs-react/forms/time/sd-time.md) |
+| `/forms/time-range` | [SdTimeRange](../projects/sdcorejs-react/forms/time-range/sd-time-range.md) |
 | `/services/api` | [SdApiService](../projects/sdcorejs-react/services/api/sd-api.md) |
 | `/services/cache` | [SdCacheService](../projects/sdcorejs-react/services/cache/sd-cache.md) |
 | `/services/loading` | [SdLoadingService](../projects/sdcorejs-react/services/loading/sd-loading.md) |
