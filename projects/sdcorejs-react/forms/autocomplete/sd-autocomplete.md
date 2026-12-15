@@ -2,7 +2,7 @@
 
 ## Source contract
 
-Compared with Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8`, `versions/v19/projects/sdcorejs-angular/forms/autocomplete/src/autocomplete.component.ts`, its template and component, read-state and virtual-scroll specs. Status is partial.
+Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b`, `versions/v19/projects/sdcorejs-angular/forms/autocomplete/src/autocomplete.component.ts`, its template and component, read-state and virtual-scroll specs. Status is partial.
 
 | Angular behavior | React mapping | Check |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ function Airport() {
 }
 ```
 
-Ant manages focus, popup and virtual rows. Search is internal until an option is chosen. The retry action sits inside the open popup or beside the closed field. The add action stays beside the editor. Angular projection and exact Material key handling remain partial. Replace the loader or change `cacheChecksum` when the source changes.
+Ant manages focus and popup placement. SD renders virtual rows in the popup slot. Search is internal until an option is chosen. The retry action sits inside the open popup or beside the closed field. The add action stays beside the editor. Angular projection and exact Material key handling remain partial. Replace the loader or change `cacheChecksum` when the source changes.
 
 ## Labels from asynchronous search
 
@@ -42,3 +42,11 @@ At Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` the template binds the nat
 | Finish a composition | Filter on the complete text. Start the 500 ms remote delay once. | Wait for a separate option choice. |
 | Blur, disable or replace the model during composition | Discard the draft and restore the current label. | A late composition end cannot commit an edit. |
 | Choose a new key or clear an optional value | Close the popup and reset search. | Mark dirty, call model, change and selection handlers once, in that order. Repeating the current choice is silent. |
+
+## Virtual results
+
+The v19 `autocomplete.virtual-scroll.spec.ts` covers 10,000 options, an initial position before the first row, wrapping arrows, Enter and the default 100-result limit. The adapter keeps the search input and popup in Ant Design. A fixed-height listbox owns the active option and renders at most six visible rows plus a small buffer on each side. The input refers to a mounted option only. The selected label comes from the data source independently of the scroll position.
+
+With `virtualScroll` enabled, supply a fixed row height with `itemSize` (36 pixels by default). Keep custom row content within that height. Arrow keys wrap, including through disabled rows. Enter on a disabled row leaves the panel open. A new query resets navigation. Try the 10,000-product example at `/#autocomplete`.
+
+The [virtual tests](src/autocomplete.virtual.spec.tsx) exercise lazy item rendering, 40 px rows and pointer selection. The [composition tests](src/autocomplete.composition.spec.tsx) cover draft cancellation and event order. The [browser tests](../../../../e2e/showcase.spec.ts) exercise both modes at desktop and mobile widths.

@@ -60,6 +60,41 @@ function failingWarehouseLookup(): typeof loadWarehouse {
   };
 }
 
+function ProductLookup() {
+  const [items] = useState(() =>
+    Array.from({ length: 10000 }, (_, id) => ({
+      id,
+      name: 'Sản phẩm ' + String(id).padStart(4, '0'),
+      locked: id === 1,
+    })),
+  );
+  const [model, setModel] = useState<string | number | null>(null);
+  const [edits, record] = useState(0);
+  return (
+    <section aria-label="Tra cứu sản phẩm">
+      <h2>Tìm trong 10.000 sản phẩm</h2>
+      <p>Dùng phím mũi tên để di chuyển. Sản phẩm 0001 đã khóa. Nhấn Enter để chọn một dòng khác.</p>
+      <div className="input-example">
+        <SdAutocomplete
+          label="Mã sản phẩm"
+          model={model}
+          items={items}
+          virtualScroll
+          itemSize={40}
+          valueField="id"
+          displayField="name"
+          disabledField="locked"
+          onModelChange={setModel}
+          onSdChange={() => record((n) => n + 1)}
+        />
+        <output>
+          model = {JSON.stringify(model)} · onSdChange × {edits}
+        </output>
+      </div>
+    </section>
+  );
+}
+
 function WarehouseLookup({ autocomplete = false }: { autocomplete?: boolean }) {
   const [zone, setZone] = useState<SdSelectValue>(0);
   const [warehouse, setWarehouse] = useState<string | number | null>(null);
@@ -290,7 +325,10 @@ export const editors = [
     cityProps,
     (p) => <SdAutocomplete {...p} label="Thành phố" items={cities} valueField="id" displayField="name" />,
     'string | number | null',
-    <WarehouseLookup autocomplete />,
+    <>
+      <WarehouseLookup autocomplete />
+      <ProductLookup />
+    </>,
   ),
   field<number | null>(
     'input-number',

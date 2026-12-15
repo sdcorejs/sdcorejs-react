@@ -160,6 +160,49 @@ test('autocomplete waits for IME confirmation before filtering and committing a 
   await inspect(page);
 });
 
+test('virtual autocomplete navigates 10,000 products and retains focus at the window boundary', async ({
+  page,
+}) => {
+  await page.goto('/#autocomplete');
+  const area = page.getByRole('region', { name: 'Tra cứu sản phẩm' });
+  const input = area.getByRole('combobox');
+  const list = page.getByRole('listbox', { name: 'Mã sản phẩm' });
+  const option = (name: string) => list.getByRole('option', { name });
+  const active = async (name: string) => {
+    const row = option(name);
+    await expect(row).toBeInViewport({ ratio: 0.98 });
+    await expect(input).toHaveAttribute('aria-activedescendant', (await row.getAttribute('id'))!);
+    await expect(input).toBeFocused();
+  };
+  await input.click();
+  await expect(list).toBeVisible();
+  expect(await list.getByRole('option').count()).toBeLessThan(80);
+  await expect(list).toHaveCSS('height', '240px');
+  await expect(option('Sản phẩm 0000')).toHaveCSS('height', '40px');
+  await input.press('ArrowUp');
+  await active('Sản phẩm 9999');
+  await expect(option('Sản phẩm 0000')).toHaveCount(0);
+  await input.press('ArrowDown');
+  await active('Sản phẩm 0000');
+  await input.press('ArrowDown');
+  await active('Sản phẩm 0001');
+  await input.press('Enter');
+  await expect(area.getByRole('status')).toContainText('onSdChange × 0');
+  for (let i = 2; i < 30; i++) await input.press('ArrowDown');
+  await active('Sản phẩm 0029');
+  await inspect(page);
+  await input.press('Enter');
+  await expect(input).toHaveValue('Sản phẩm 0029');
+  await expect(area.getByRole('status')).toHaveText('model = 29 · onSdChange × 1');
+  await input.click();
+  await input.fill('9999');
+  await expect(list.getByRole('option')).toHaveText(['Sản phẩm 9999']);
+  await option('Sản phẩm 9999').click();
+  await expect(input).toHaveValue('Sản phẩm 9999');
+  await expect(area.getByRole('status')).toHaveText('model = 9999 · onSdChange × 2');
+  await inspect(page);
+});
+
 test('remote selection keeps a resolved label after close without reporting a model edit', async ({
   page,
 }) => {

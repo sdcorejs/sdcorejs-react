@@ -42,3 +42,20 @@
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+
+.sd-selection__list {
+  overflow: auto;
+  overscroll-behavior: contain;
+
+  .sd-selection__option {
+    position: absolute;
+    inset-inline: 0;
+    padding-inline: 12px;
+    outline-offset: -2px;
+    cursor: pointer;
+
+    &[aria-disabled='true'] {
+      cursor: not-allowed;
+    }
+  }
+}

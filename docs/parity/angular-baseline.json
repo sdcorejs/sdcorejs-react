@@ -10037,13 +10037,14 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "IME drafts suspend search until composition ends. Keyboard retry and retained labels are covered. Virtual lists and inline interaction remain under review."
+        "IME drafts suspend search. Virtual results use a six-row listbox with wrapping arrows. Inline editing, template mapping and native IME behavior remain under review."
       ],
       "verification": [
         "forms/autocomplete/src/autocomplete.component.spec.tsx",
         "forms/select/src/search.spec.tsx",
         "forms/select/src/selection-retry.spec.tsx",
-        "forms/autocomplete/src/autocomplete.composition.spec.tsx"
+        "forms/autocomplete/src/autocomplete.composition.spec.tsx",
+        "forms/autocomplete/src/autocomplete.virtual.spec.tsx"
       ]
     },
     {

@@ -5,6 +5,7 @@ import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import { useSelectionActions } from '../../select/src/selection-actions.js';
+import { VirtualOptions, type VirtualOptionsRef } from '../../select/src/virtual-options.js';
 import { useSelectionSource } from '../../select/src/search.js';
 import { editorProps, SelectionField, SelectionPopup } from '../../select/src/selection-field.js';
 import type { SdAutocompleteProps } from './autocomplete.types.js';
@@ -26,6 +27,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
   });
   const editable = !field.disabled && !field.readonly && !field.isViewed;
   const input = useRef<RefSelectProps>(null);
+  const list = useRef<VirtualOptionsRef>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const [open, setOpen] = useState(false);
@@ -46,7 +48,8 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
     ([key, item]) => ({
       item,
       value: typeof key + '-' + String(key),
-      label: props.renderItem ? props.renderItem(item) : itemDisplay(item),
+      label: itemDisplay(item),
+      selected: key === model,
       disabled: itemDisabled(item),
     }),
   );
@@ -145,6 +148,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
           event.stopPropagation();
           return;
         }
+        if (event.target instanceof HTMLInputElement && event.target.id === id) list.current?.keyDown(event);
         actions.onKeyDownCapture(event);
       }}
       closedError={actions.closedError}
@@ -166,11 +170,25 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         {...editorProps(props, field, id, loading)}
         data-autoid={props.autoId ? 'forms-autocomplete-' + props.autoId : undefined}
         ref={input}
-        options={options}
-        defaultActiveFirstOption
+        options={props.virtualScroll ? [] : options}
+        optionRender={({ data }) => (props.renderItem ? props.renderItem(data.item) : data.label)}
+        defaultActiveFirstOption={!props.virtualScroll}
         popupRender={(menu) => (
           <SelectionPopup label={props['aria-label'] || props.label || props.placeholder || field.name}>
-            {menu}
+            {props.virtualScroll && open && options.length > 0 ? (
+              <VirtualOptions
+                key={query}
+                ref={list}
+                inputId={id}
+                rows={options}
+                itemSize={props.itemSize}
+                renderItem={props.renderItem}
+                choose={onSelect}
+                close={close}
+              />
+            ) : (
+              menu
+            )}
             {actions.popup}
           </SelectionPopup>
         )}

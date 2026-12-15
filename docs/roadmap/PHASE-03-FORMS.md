@@ -96,3 +96,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [Retry from the keyboard](checkpoints/P03-READ-RETRY.md) covers both query and label failures, focus restoration and no extra edit or submission in P03-006 and P03-023. The two warehouse examples allow a one-shot search failure. Composite input, inline interaction and full virtual keyboard review remain open.
 
 [Autocomplete composition](checkpoints/P03-IME.md) covers the P03-006 draft, cancelled searches and exact event order. Observe completion in the city example and search debounce in the warehouse example. Continue virtual navigation and inline editing separately.
+
+[Virtual autocomplete](checkpoints/P03-AUTOCOMPLETE-VIRTUAL.md) adds the 10,000-product example, six visible rows, wrapping arrows, disabled rows and lazy item rendering. P03-006 remains partial for inline and template behavior. Continue P03-023.
