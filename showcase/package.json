@@ -1,0 +1,14 @@
+{
+  "name": "sdcorejs-react-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@sdcorejs/react": "0.1.0-alpha.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

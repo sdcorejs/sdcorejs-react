@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.tsbuildinfo
+.env*
+.vite/
+test-results/
+playwright-report/
+.sdcorejs/tmp/

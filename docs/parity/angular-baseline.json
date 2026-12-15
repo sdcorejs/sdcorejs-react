@@ -14675,17 +14675,23 @@
       "name": "sdIsEmpty",
       "angularPath": "utilities/data-state/src/data-state.ts",
       "task": "P05-024",
-      "reactPath": null,
+      "reactPath": "utilities/data-state",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "utilities/data-state/src/data-state.spec.ts"
+      ]
     },
     {
       "name": "sdSerializeDataValue",
       "angularPath": "utilities/data-state/src/data-state.ts",
       "task": "P05-024",
-      "reactPath": null,
+      "reactPath": "utilities/data-state",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "utilities/data-state/src/data-state.spec.ts"
+      ]
     },
     {
       "name": "sdSanitizeEditorHtml",

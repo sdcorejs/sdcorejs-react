@@ -1,0 +1,8 @@
+dist
+node_modules
+test-results
+playwright-report
+coverage
+*.md
+docs/parity/*.json
+package-lock.json

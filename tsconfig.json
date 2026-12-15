@@ -1,0 +1,11 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": [
+    "projects/sdcorejs-react/**/*.ts",
+    "projects/sdcorejs-react/**/*.tsx",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts",
+    "*.ts"
+  ],
+  "exclude": ["**/dist", "node_modules"]
+}
