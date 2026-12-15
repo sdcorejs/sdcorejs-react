@@ -546,3 +546,86 @@ test('inline text grows, shares values and restores focus after a keyboard clear
   await expect(other).toHaveCount(0);
   await inspect(page);
 });
+test('training form submits visible fields, excludes disabled site, and resets drafts', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto('/#booking');
+  const form = page.getByRole('form', { name: 'Lịch đào tạo' });
+  const save = form.getByRole('button', { name: 'Kiểm tra lịch' });
+  const result = form.getByTestId('schedule-value');
+  const title = form.getByRole('textbox', { name: /Tên lớp/ });
+  const lecturer = form.getByRole('combobox', { name: /Giảng viên/ });
+  const site = form.getByRole('combobox', { name: /Cơ sở/ });
+  await save.click();
+  await expect(result).toHaveCount(0);
+  for (const field of [title, lecturer, site]) await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await inspect(page);
+  await title.fill('  Kỹ năng bán hàng  ');
+  await lecturer.click();
+  await lecturer.fill('Mai');
+  await page.getByText('Lê Mai', { exact: true }).last().click();
+  await site.click();
+  await page.getByText('Đà Nẵng', { exact: true }).last().click();
+  const day = form.getByRole('textbox', { name: /Ngày học/ });
+  await day.fill('31022027');
+  await save.click();
+  await expect(result).toHaveCount(0);
+  await day.fill('20082027');
+  const start = form.getByRole('textbox', { name: /Giờ bắt đầu/ });
+  await start.fill('09:16');
+  await save.click();
+  await expect(result).toHaveCount(0);
+  await start.fill('09:15');
+  await save.click();
+  await expect(result).toBeVisible();
+  const shared = { title: 'Kỹ năng bán hàng', instructor: 0 };
+  expect(JSON.parse(await result.innerText())).toEqual({
+    ...shared,
+    site: 0,
+    venue: 0,
+    mode: 'once',
+    day: '2027/08/20',
+    start: '09:15',
+    reminder: false,
+    materials: false,
+  });
+  await form.getByRole('radio', { name: 'Trực tuyến' }).click();
+  await expect(site).toBeDisabled();
+  await expect(result).toHaveCount(0);
+  await form.getByRole('radio', { name: 'Nhiều buổi' }).click();
+  await expect(start).toHaveCount(0);
+  const from = form.getByRole('textbox', { name: /Khung giờ: Từ/ });
+  await from.fill('12:00');
+  await save.click();
+  await expect(result).toHaveCount(0);
+  await from.fill('08:30');
+  await form.getByRole('switch', { name: 'Nhắc lịch' }).click();
+  await form.getByRole('checkbox', { name: 'Đính kèm tài liệu' }).check();
+  const alarm = form.getByRole('textbox', { name: /Thời điểm nhắc/ });
+  await expect(alarm).toHaveValue('18/08/2027 08:00');
+  await alarm.fill('18/08/2027 07:30');
+  await save.click();
+  await expect(result).toBeVisible();
+  expect(JSON.parse(await result.innerText())).toEqual({
+    ...shared,
+    venue: 1,
+    mode: 'series',
+    days: { from: '2027/08/18', to: '2027/08/20' },
+    hours: { from: '08:30', to: '11:30' },
+    reminder: true,
+    materials: true,
+    notify: '2027-08-18T00:30:00.000Z',
+  });
+  await inspect(page);
+  await alarm.fill('31/02/2027 12:00');
+  await save.click();
+  await expect(result).toHaveCount(0);
+  await expect(alarm).toHaveAttribute('aria-invalid', 'true');
+  await form.getByRole('button', { name: 'Đặt lại' }).click();
+  await expect(title).toHaveValue('');
+  await expect(site).toBeEnabled();
+  await expect(alarm).toHaveCount(0);
+  await expect(form.getByRole('alert')).toHaveCount(0);
+  await expect(start).toHaveValue('09:00');
+  await expect(day).toHaveValue('18/08/2027');
+  await inspect(page);
+});

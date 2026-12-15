@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-INLINE.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-SCHEDULE.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -24,4 +24,4 @@ Work in phase order. Within phases first settle shared types, then behavior, ada
 
 See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdLabel and SdInlineText. Their parent controls retain separate statuses. The 31 verified symbols include both components, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
 
-Resume P03. Extend the multi-field example in P03-004 to use all available selection and calendar controls. Review calendar differences in P03-010 through P03-012 and close the remaining package reviews individually. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.
+Resume P03. The [training form](../architecture/training-form.md) covers currently available selection and calendar fields in P03-004. Continue with P03-028 tree select and P03-008 and P03-009 chips before closing that integration task. Review calendar differences in P03-010 through P03-012 and close the remaining package reviews individually. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.

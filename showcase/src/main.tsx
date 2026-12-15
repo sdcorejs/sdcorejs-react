@@ -156,6 +156,15 @@ const pages: Page[] = [
     example: lazy(() => import('./services')),
   },
   {
+    path: 'booking',
+    name: 'Lịch đào tạo',
+    group: 'Ứng dụng mẫu',
+    icon: FormOutlined,
+    description:
+      'Tạo lịch một buổi hoặc nhiều buổi, chọn giảng viên và xem dữ liệu của biểu mẫu. Ví dụ dùng dữ liệu cục bộ.',
+    example: lazy(() => import('./booking')),
+  },
+  {
     path: 'customers',
     name: 'Khách hàng',
     group: 'Ứng dụng mẫu',

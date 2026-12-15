@@ -19,6 +19,7 @@ npm run dev
 | `/#label`, `/#date`, `/#date-range`, `/#datetime`, `/#time`, `/#time-range` | Liên kết nhãn, nhập ngày giờ, đặt bước phút và kiểm tra khoảng giờ |
 | `/#table`, `/#tree` | Lọc, phân trang và chọn dữ liệu |
 | `/#modal`, `/#side-drawer`, `/#services` | Xác nhận đóng, hủy yêu cầu và lỗi mạng mô phỏng |
+| `/#booking` | Kiểm tra lịch học, chọn giảng viên, đổi chế độ và xem dữ liệu của biểu mẫu |
 | `/#customers`, `/#products` | Tạo, chỉnh sửa, xác nhận xóa và bỏ thay đổi trong bộ dữ liệu mẫu |
 | `/#angular`, `/#parity` | Chuyển đổi API và đối chiếu từng export |
 
@@ -27,7 +28,7 @@ Nhấn Ctrl hoặc Command + K để tìm trang. Mỗi ví dụ import từ gói
 ## Tài liệu
 
 - [Cài đặt gói và ví dụ biểu mẫu](README.npm.md) · [Cấu hình, theme và i18n](projects/sdcorejs-react/core/README.md)
-- [Các component và form control](docs/component-index.md) · [Dịch vụ](projects/sdcorejs-react/services/README.md) · [Hai ứng dụng mẫu](docs/architecture/business-examples.md)
+- [Các component và form control](docs/component-index.md) · [Dịch vụ](projects/sdcorejs-react/services/README.md) · [Quản lý khách hàng và sản phẩm](docs/architecture/business-examples.md) · [Lịch đào tạo](docs/architecture/training-form.md)
 - [Kiến trúc](docs/architecture/overview.md) · [Ánh xạ Angular sang React](docs/conventions/angular-react-mapping.md) · [Hướng dẫn đóng góp](CONTRIBUTING.md)
 - [Lộ trình](docs/roadmap/MASTER-PLAN.md) · [Đồng bộ Angular](docs/conventions/angular-sync-workflow.md) · [Khác biệt](docs/parity/known-differences.md)
 - [Khôi phục Cloud](docs/cloud-recovery.md) · [Hướng dẫn cho agent](AGENTS.md) · [Chuẩn bị phát hành](docs/release.md) · [Thay đổi](CHANGELOG.md)

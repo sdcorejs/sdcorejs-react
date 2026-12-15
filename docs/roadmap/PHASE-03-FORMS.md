@@ -74,3 +74,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 masks](checkpoints/P03-MASK.md) verifies the eleven public mask contracts in P03-015. The reference run exposed a mismatch in UTF-16 offsets with custom tokens. A separate regression test protects parent updates during composition. P03-003 still needs the inline editor integration.
 
 [P03 inline editor](checkpoints/P03-INLINE.md) closes P03-014 for the component and two public types. P03-003 now covers the mask, operator, inline integration and label, value and suffix templates. SdInput retains a separate P03-015 review. Next integrate the selection and date fields under P03-004.
+
+[P03 training schedule](checkpoints/P03-SCHEDULE.md) extends P03-004 with all currently implemented choice, date and time editors. The browser test compares complete objects for two schedules, checks disabled and unmounted fields and resets an invalid draft. Add tree select and the two remaining chip controls when available.
