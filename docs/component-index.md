@@ -36,6 +36,7 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/forms/textarea` | [SdTextarea](../projects/sdcorejs-react/forms/textarea/sd-textarea.md) |
 | `/forms/time` | [SdTime](../projects/sdcorejs-react/forms/time/sd-time.md) |
 | `/forms/time-range` | [SdTimeRange](../projects/sdcorejs-react/forms/time-range/sd-time-range.md) |
+| `/forms/tree-select` | [SdTreeSelect](../projects/sdcorejs-react/forms/tree-select/sd-tree-select.md) |
 | `/services/api` | [SdApiService](../projects/sdcorejs-react/services/api/sd-api.md) |
 | `/services/cache` | [SdCacheService](../projects/sdcorejs-react/services/cache/sd-cache.md) |
 | `/services/date-time` | [SdDateTimeService](../projects/sdcorejs-react/services/date-time/sd-date-time.md) |

@@ -1,0 +1,21 @@
+.sd-tree-select {
+  &__trigger:not(:disabled) {
+    cursor: pointer;
+  }
+  &__body {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  &__body .sd-tree {
+    overflow: auto;
+    max-height: min(44dvh, 380px);
+    min-height: 80px;
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+}

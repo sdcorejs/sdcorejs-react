@@ -12488,13 +12488,12 @@
       "name": "SdTreeSelect",
       "angularPath": "forms/tree-select/src/tree-select.component.ts",
       "task": "P03-028",
-      "reactPath": null,
+      "reactPath": "forms/tree-select",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -12524,22 +12523,35 @@
         "viewed",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "loadError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "React renderNode receives a typed item context. The dialog discards stale drafts and suppresses unchanged writes. Nested lazy and template parity remain open."
+      ],
+      "verification": [
+        "forms/tree-select/src/tree-select.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTreeSelectModel",
       "angularPath": "forms/tree-select/src/tree-select.component.ts",
       "task": "P03-028",
-      "reactPath": null,
+      "reactPath": "forms/tree-select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/tree-select/src/tree-select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React renderNode receives a typed item context. The dialog discards stale drafts and suppresses unchanged writes. Nested lazy and template parity remain open."
+      ]
     },
     {
       "name": "SdTreeSelectNodeTemplateDirective",
@@ -12547,31 +12559,47 @@
       "task": "P03-028",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular template injection is replaced by renderNode on SdTreeSelect."
+      ],
       "verification": []
     },
     {
       "name": "SdTreeSelectTemplateContext",
       "angularPath": "forms/tree-select/src/tree-select.component.ts",
       "task": "P03-028",
-      "reactPath": null,
+      "reactPath": "forms/tree-select",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/tree-select/src/tree-select.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React renderNode receives a typed item context. The dialog discards stale drafts and suppresses unchanged writes. Nested lazy and template parity remain open."
+      ]
     },
     {
       "name": "normalizeTreeSelectKeys",
       "angularPath": "forms/tree-select/src/tree-select.component.ts",
       "task": "P03-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/tree-select",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/tree-select/src/tree-select.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGlobalErrorHandler",

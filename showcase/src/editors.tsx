@@ -1,6 +1,8 @@
 import {
   SdAutocomplete,
   SdSelect,
+  SdTreeSelect,
+  type SdTreeSelectModel,
   SdInputColor,
   SdInputNumber,
   SdTextarea,
@@ -16,6 +18,7 @@ import {
   type SdTimeRangeModelValue,
   type SdSelectValue,
 } from '@sdcorejs/react';
+import { departments } from './departments';
 import { field } from './fields';
 const cities = [
   { id: 0, name: 'Đà Nẵng' },
@@ -78,6 +81,27 @@ export const editors = [
     'label="Ca làm việc" step={15}',
     (p) => <SdTimeRange {...p} label="Ca làm việc" step={15} />,
     'SdTimeRangeModelValue',
+  ),
+  field<SdTreeSelectModel<number>>(
+    'tree-select',
+    'SdTreeSelect',
+    'Chọn nhóm và các đơn vị con. Thử tìm kiếm, hủy thay đổi rồi mở lại để kiểm tra kết quả.',
+    [3],
+    `label="Đơn vị" modalTitle="Chọn đơn vị" multiple cascade="descendants"
+    valueField="code" displayField="name" items={${JSON.stringify(departments)}}`,
+    (p) => (
+      <SdTreeSelect
+        {...p}
+        label="Đơn vị"
+        modalTitle="Chọn đơn vị"
+        multiple
+        cascade="descendants"
+        valueField="code"
+        displayField="name"
+        items={departments}
+      />
+    ),
+    'SdTreeSelectModel<number>',
   ),
   field<SdSelectValue>(
     'select',

@@ -5,6 +5,8 @@ import {
   SdSegmented,
   SdButton,
   SdSelect,
+  SdTreeSelect,
+  type SdTreeSelectModel,
   SdAutocomplete,
   SdRadio,
   SdSwitch,
@@ -23,6 +25,7 @@ import {
   type SdRadioValue,
   type SdDatetimeModelValue,
 } from '@sdcorejs/react';
+import { departments } from './departments';
 import './booking.scss';
 
 const sites = [
@@ -47,6 +50,7 @@ const venues = [
 function Schedule() {
   const form = useSdForm();
   const [title, rename] = useState<string | null>(null);
+  const [teams, pickTeams] = useState<SdTreeSelectModel<number>>([3]);
   const [site, locate] = useState<SdSelectValue>(null);
   const [instructor, assign] = useState<string | number | null>(null);
   const [mode, choose] = useState('once');
@@ -127,6 +131,19 @@ function Schedule() {
             onSdChange={updated}
           />
         </div>
+        <SdTreeSelect
+          name="teams"
+          label="Nhóm tham dự"
+          form={form}
+          items={departments}
+          multiple
+          cascade="descendants"
+          valueField="code"
+          displayField="name"
+          model={teams}
+          onModelChange={pickTeams}
+          onSdChange={updated}
+        />
       </fieldset>
       <fieldset>
         <legend>Thời gian học</legend>

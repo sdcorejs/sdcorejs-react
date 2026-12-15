@@ -37,3 +37,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ## Inline editors
 
 [SdInlineText](../../projects/sdcorejs-react/forms/inline-text/sd-inline-text.md) accepts a React control snapshot in place of the Angular form subscription. It localizes its clear action, supports keyboard activation with focus restoration and ignores Enter while composing. A disabled owner locks the editor. Its native input is shared with SdInput, which keeps the suffix slot in inline mode. The inline clear action emits an empty string. The standard clear action and ref method keep null.
+
+## Tree selection
+
+[SdTreeSelect](../../projects/sdcorejs-react/forms/tree-select/sd-tree-select.md) uses a render function for node templates. The trigger uses combobox semantics with a dialog. A parent replacement of the key set dismisses obsolete pending changes. Identical selections stay silent. Disabled tree rows and unknown keys remain separate from filtered-out labels.

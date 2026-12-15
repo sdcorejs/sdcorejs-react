@@ -83,6 +83,15 @@ try {
  export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
  // @ts-expect-error Datetime only accepts defined wire encodings
  export const badTransform = <SdDatetime transform="milliseconds" />
+ import {SdTreeSelect, normalizeTreeSelectKeys, type SdTreeSelectModel, type SdTreeSelectTemplateContext} from '@sdcorejs/react/forms/tree-select'
+ type Team = {code:number, meta:{label:string}}
+ const groups: SdTreeSelectModel<number> = [0]
+ const renderTeam = (ctx:SdTreeSelectTemplateContext<Team>) => ctx.item.meta.label
+ export const TeamSelect = () => <SdTreeSelect<Team,number> multiple items={[{id:'a',label:'A',data:{code:0,meta:{label:'A'}}}]} model={groups} valueField="code" displayField="meta.label" renderNode={renderTeam} onModelChange={v=>normalizeTreeSelectKeys(v,true)}/>
+ // @ts-expect-error key type must match the model
+ export const badTeam = <SdTreeSelect<Team,number> model="not-a-number" />
+ // @ts-expect-error a missing nested path is not a field
+ export const badField = <SdTreeSelect<Team,number> displayField="meta.missing"/>
  import { SdDateRange, type SdDateRangeValue } from '@sdcorejs/react/forms/date-range'
  const period: SdDateRangeValue = {from:'2026/03/07',to:'2026/03/09'}
  export const Period = () => <SdDateRange model={period} onModelChange={v=>v.from?.trim()} />
@@ -184,6 +193,8 @@ try {
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
  assert.equal(root.SdInput,SdInput)
+ assert.deepEqual(root.normalizeTreeSelectKeys([0,1],false),[0])
+ assert.match(renderToString(h(root.SdTreeSelect,{viewed:true,items:[{id:'a',label:'HQ',data:{key:0,text:'HQ'}}],valueField:'key',displayField:'text',model:0})),/HQ/)
  assert.match(renderToString(h(root.SdInlineText,{value:'Coffee'})),/size="6"/)
  assert.equal(root.sdResolveInputMask('VN_PHONE'),root.SD_INPUT_MASKS.VN_PHONE)
  assert.equal(root.sdCreateInputMask('AA-##').parse('AB-12').raw,'AB12')

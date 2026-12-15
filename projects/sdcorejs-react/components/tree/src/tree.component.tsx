@@ -1,7 +1,7 @@
 import { useEffect, useImperativeHandle, useMemo, useState, type ReactNode } from 'react';
 import { Button, Radio, Tree } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
-import type { SdTreeNode, SdTreeProps } from './tree.types.js';
+import type { SdTreeNode, SdTreeProps, SdTreeOption } from './tree.types.js';
 import { projectTree, selectedIds, toggleSelection, visibleIds } from './tree-data.js';
 import { useTreeSource } from './use-tree-source.js';
 
@@ -17,28 +17,43 @@ interface TreeRow {
 
 /** A static or lazy tree with independent selection and expansion. */
 export function SdTree<T>(props: SdTreeProps<T>) {
-  const { option, expandedIds, ref } = props;
-  const { t, locale } = useSdI18n();
+  const { option } = props;
   const tree = option?.tree ?? props.tree ?? defaultTree;
+  const source = useTreeSource<T>(option?.items ?? props.items ?? empty, tree, props.onLoadError);
+  return <TreeView<T> {...props} tree={tree} source={source} />;
+}
+
+type TreeViewProps<T> = Omit<SdTreeProps<T>, 'items' | 'tree'> & {
+  source: ReturnType<typeof useTreeSource<T>>;
+  tree: SdTreeOption<T>;
+  matchesSelection?: (item: T) => boolean;
+  filterText?: string;
+};
+
+/** The select dialog owns its data so saved labels survive a dismissal. */
+export function TreeView<T>(props: TreeViewProps<T>) {
+  const { option, expandedIds, ref, tree, matchesSelection } = props;
+  const { data, load, reload } = props.source;
+  const { t, locale } = useSdI18n();
   const selector = option?.selector ?? props.selector;
   const checked = option?.selectedItems ?? props.selectedItems;
   const template = option?.itemTemplate ?? props.itemTemplate;
   const enabled = (option?.selectable ?? props.selectable ?? true) && !!selector?.visible;
   const autoId = option?.autoId ?? props.autoId;
-  const { data, load, reload } = useTreeSource<T>(
-    option?.items ?? props.items ?? empty,
-    tree,
-    props.onLoadError,
-  );
   const [changes, setChanges] = useState(new Map<string, boolean>());
-  const [text, setText] = useState('');
+  const [query, setText] = useState('');
+  const text = props.filterText ?? query;
   const [selection, setSelection] = useState(new Set<string>());
   const { roots, nodes } = useMemo(
     () => projectTree(data.items ?? [], tree, data.branches, changes, expandedIds),
     [data, tree, changes, expandedIds],
   );
   const all = Array.from(nodes.values());
-  const selected = checked ? selectedIds(all, checked) : selection;
+  const selected = matchesSelection
+    ? new Set(all.filter((node) => matchesSelection(node.data)).map((node) => node.id))
+    : checked
+      ? selectedIds(all, checked)
+      : selection;
   const selectedData = (ids: Set<string>) => all.filter((node) => ids.has(node.id)).map((node) => node.data);
   const values = selectedData(selected);
   const disabled = new Set(
@@ -64,7 +79,7 @@ export function SdTree<T>(props: SdTreeProps<T>) {
   function select(node?: SdTreeNode<T>) {
     if (node && (!enabled || disabled.has(node.id))) return;
     const next = node && selector ? toggleSelection(node, selected, selector, disabled) : new Set<string>();
-    if (!checked) setSelection(next);
+    if (!checked && !matchesSelection) setSelection(next);
     const selectedItems = selectedData(next);
     option?.onSelectedItemsChange?.(selectedItems);
     props.onSelectedItemsChange?.(selectedItems);
@@ -150,7 +165,22 @@ export function SdTree<T>(props: SdTreeProps<T>) {
               }}
             />
           )}
-          {title}
+          {template ? (
+            <span
+              onClick={(event) => {
+                // A button inside a custom title owns its action. The Ant tree also checks a row on title click.
+                if (
+                  event.target instanceof Element &&
+                  event.target.closest('button,a,input,select,textarea,[role="button"],[role="link"]')
+                )
+                  event.stopPropagation();
+              }}
+            >
+              {title}
+            </span>
+          ) : (
+            title
+          )}
           {count != null && Number.isFinite(count) && count >= 0 && (
             <span className="sd-tree__count"> {countFormat.format(Math.floor(count))}</span>
           )}

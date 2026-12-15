@@ -76,3 +76,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 inline editor](checkpoints/P03-INLINE.md) closes P03-014 for the component and two public types. P03-003 now covers the mask, operator, inline integration and label, value and suffix templates. SdInput retains a separate P03-015 review. Next integrate the selection and date fields under P03-004.
 
 [P03 training schedule](checkpoints/P03-SCHEDULE.md) extends P03-004 with all currently implemented choice, date and time editors. The browser test compares complete objects for two schedules, checks disabled and unmounted fields and resets an invalid draft. Add tree select and the two remaining chip controls when available.
+
+[P03 tree select](checkpoints/P03-TREE-SELECT.md) extends P03-004 with attendee groups. P03-028 now supports filtering, static and lazy sources, nested labels, disabled descendants, unknown keys and typed renderNode. The normalization helper has a verified baseline. The overall component remains partial.

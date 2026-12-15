@@ -7,7 +7,7 @@ Open `/#booking` in the showcase. This [local example](../../showcase/src/bookin
 1. Press **Kiểm tra lịch** with the three required fields empty. The form reveals the errors and leaves the preview empty.
 2. Enter a class name, type **Mai** in the instructor field, select **Lê Mai**, then select **Đà Nẵng**. Both choices have the numeric key zero. They remain present in the submitted object.
 3. Enter an invalid day or a start time between quarter hours. Correct both fields and submit again. The single-session payload contains `day` and `start`.
-4. Choose **Trực tuyến** and **Nhiều buổi**. The site stays visible and disabled. The range editors replace the single-session controls. Set a start time after the end time to see range validation.
+4. Choose **Trực tuyến** and **Nhiều buổi**. The site stays visible and disabled. Open **Nhóm tham dự**, select **Miền Nam** and apply. The teams array now contains 2 and 3. The range editors replace the single-session controls. Set a start time after the end time to see range validation.
 5. Enable **Nhắc lịch** and **Đính kèm tài liệu**. A reminder entered as 07:30 on 18 August 2027 in the Vietnam time zone becomes `2027-08-18T00:30:00.000Z`. Submit to inspect the payload. The site and single-session fields are absent.
 6. Try a malformed reminder and press **Đặt lại**. The new form has the original schedule, no pending text and no visible errors.
 

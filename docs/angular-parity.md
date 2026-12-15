@@ -106,7 +106,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdTimeline | `sd-timeline` | `components/timeline/src/timeline.component.ts` | — | unported | baseline | — | — |
 | SdTimeRange | `sd-time-range` | `forms/time-range/src/time-range.component.ts` | `forms/time-range` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/time-range/src/time-range-value.spec.ts` |
 | SdTree | `sd-tree` | `components/tree/src/tree.component.ts` | `components/tree` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/tree/src/tree.component.spec.tsx` |
-| SdTreeSelect | `sd-tree-select` | `forms/tree-select/src/tree-select.component.ts` | — | unported | baseline | — | — |
+| SdTreeSelect | `sd-tree-select` | `forms/tree-select/src/tree-select.component.ts` | `forms/tree-select` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Typed renderNode replaces template injection. Changed owner keys dismiss old drafts. Further lazy and template checks remain. | `forms/tree-select/src/tree-select.component.spec.tsx` |
 | SdUploadFile | `sd-upload-file` | `components/upload-file/src/upload-file.component.ts` | — | unported | baseline | — | — |
 | SdView | `sd-view` | `components/view/src/view.component.ts` | — | unported | baseline | — | — |
 | SdViewTabs | `sd-view-tabs` | `components/view-tabs/src/view-tabs.component.ts` | — | unported | baseline | — | — |

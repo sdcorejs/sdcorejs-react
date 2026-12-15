@@ -215,6 +215,10 @@
     "./forms/inline-text": {
       "types": "./dist/forms/inline-text/index.d.ts",
       "import": "./dist/forms/inline-text/index.js"
+    },
+    "./forms/tree-select": {
+      "types": "./dist/forms/tree-select/index.d.ts",
+      "import": "./dist/forms/tree-select/index.js"
     }
   },
   "peerDependencies": {

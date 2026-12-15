@@ -577,7 +577,7 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await start.fill('09:15');
   await save.click();
   await expect(result).toBeVisible();
-  const shared = { title: 'Kỹ năng bán hàng', instructor: 0 };
+  const shared = { title: 'Kỹ năng bán hàng', instructor: 0, teams: [3] };
   expect(JSON.parse(await result.innerText())).toEqual({
     ...shared,
     site: 0,
@@ -591,6 +591,11 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await form.getByRole('radio', { name: 'Trực tuyến' }).click();
   await expect(site).toBeDisabled();
   await expect(result).toHaveCount(0);
+  await form.getByRole('combobox', { name: 'Nhóm tham dự' }).press('Enter');
+  const treeDialog = page.getByRole('dialog');
+  await treeDialog.getByRole('checkbox', { name: 'Miền Nam' }).click();
+  await treeDialog.getByRole('button', { name: 'Áp dụng' }).click();
+  await expect(treeDialog).toHaveCount(0);
   await form.getByRole('radio', { name: 'Nhiều buổi' }).click();
   await expect(start).toHaveCount(0);
   const from = form.getByRole('textbox', { name: /Khung giờ: Từ/ });
@@ -607,6 +612,7 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await expect(result).toBeVisible();
   expect(JSON.parse(await result.innerText())).toEqual({
     ...shared,
+    teams: [2, 3],
     venue: 1,
     mode: 'series',
     days: { from: '2027/08/18', to: '2027/08/20' },
@@ -627,5 +633,38 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await expect(form.getByRole('alert')).toHaveCount(0);
   await expect(start).toHaveValue('09:00');
   await expect(day).toHaveValue('18/08/2027');
+  await inspect(page);
+});
+test('tree select preserves pending choices across filters and cancels without emitting', async ({
+  page,
+}) => {
+  await page.goto('/#tree-select');
+  const stage = page.locator('.stage');
+  const field = stage.getByRole('combobox', { name: 'Đơn vị' });
+  const dialog = page.getByRole('dialog', { name: 'Chọn đơn vị' });
+  const feedback = page.locator('.feedback');
+  await expect(field).toHaveValue('Vận hành');
+  await field.press('Space');
+  const sales = dialog.getByRole('checkbox', { name: 'Kinh doanh' });
+  const south = dialog.getByRole('checkbox', { name: 'Miền Nam' });
+  await sales.click();
+  await expect(south).toHaveAttribute('aria-checked', 'true');
+  const search = dialog.getByRole('textbox', { name: 'Tìm kiếm cây' });
+  await search.fill('trung');
+  await expect(south).toHaveCount(0);
+  await expect(dialog.getByRole('checkbox', { name: 'Miền Trung' })).toHaveAttribute('aria-checked', 'true');
+  await inspect(page);
+  await search.press('Escape');
+  await expect(field).toBeFocused();
+  await expect(feedback).toContainText('onModelChange × 0');
+  await field.press('Enter');
+  await expect(south).toHaveAttribute('aria-checked', 'false');
+  await sales.click();
+  await dialog.getByRole('button', { name: 'Áp dụng' }).click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('Kinh doanh, Miền Trung, Miền Nam, Vận hành');
+  await expect(feedback).toContainText('model = [0,1,2,3] · onModelChange × 1');
+  await stage.getByRole('button', { name: 'Xóa lựa chọn' }).click();
+  await expect(feedback).toContainText('model = [] · onModelChange × 2');
   await inspect(page);
 });
