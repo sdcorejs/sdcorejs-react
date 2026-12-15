@@ -140,6 +140,9 @@ test('sort, filter and select across pages, then cascade a tree branch', async (
   await expect(table.getByText('An Bình')).toHaveCount(0);
   await expect(table.getByText('Mai Chi')).toBeVisible();
   await inspect(page);
+  await table.getByRole('button', { name: 'Xóa nội dung tìm kiếm' }).click();
+  await expect(table.getByLabel('Lọc theo Khách hàng')).toHaveValue('');
+  await expect(table.getByText('An Bình')).toBeVisible();
   await page.goto('/#tree');
   const root = page.getByRole('checkbox', { name: 'Việt Nam' });
   await root.click();
@@ -427,7 +430,7 @@ test('date range applies two endpoints, announces calendar days and clears toget
   await start.press('Alt+ArrowDown');
   const dialog = page.getByRole('dialog');
   const fields = dialog.locator('input[type=date]');
-  await expect(dialog.getByRole('status')).toHaveText('3 ngày');
+  await expect(dialog.getByRole('status')).toHaveText('07/03 – 09/03/2026 · 3 ngày');
   await fields.last().fill('');
   await expect(dialog.getByRole('status')).toHaveText('Chọn ngày kết thúc');
   await fields.last().fill('2026-03-06');
@@ -435,7 +438,7 @@ test('date range applies two endpoints, announces calendar days and clears toget
   await expect(confirm).toBeDisabled();
   await expect(dialog.getByRole('alert')).toBeVisible();
   await fields.last().fill('2026-03-07');
-  await expect(dialog.getByRole('status')).toHaveText('1 ngày');
+  await expect(dialog.getByRole('status')).toHaveText('07/03 – 07/03/2026 · 1 ngày');
   await inspect(page);
   await confirm.click();
   await expect(start).toBeFocused();
@@ -670,6 +673,9 @@ test('tree select preserves pending choices across filters and cancels without e
   await expect(south).toHaveCount(0);
   await expect(dialog.getByRole('checkbox', { name: 'Miền Trung' })).toHaveAttribute('aria-checked', 'true');
   await inspect(page);
+  await dialog.getByRole('button', { name: 'Xóa nội dung tìm kiếm' }).click();
+  await expect(search).toHaveValue('');
+  await expect(south).toHaveAttribute('aria-checked', 'true');
   await search.press('Escape');
   await expect(field).toBeFocused();
   await expect(feedback).toContainText('onModelChange × 0');
@@ -720,7 +726,7 @@ test('calendar chips navigate months, commit in insertion order and keep protect
   await expect(cell('8')).toBeFocused();
   await expect(cell('8')).toHaveAttribute('aria-disabled', 'true');
   await page.keyboard.press('PageDown');
-  await expect(dialog.getByRole('table')).toHaveAccessibleName(/4.*2026/);
+  await expect(dialog.getByRole('table')).toHaveAccessibleName(/^Tháng 4.*2026/);
   await page.keyboard.press('PageUp');
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('Enter');
@@ -776,4 +782,23 @@ test('scan input keeps accepted identifiers, announces duplicate and rejected sc
   await expect(box).toBeFocused();
   await expect(mode).toHaveAttribute('aria-pressed', 'true');
   await inspect(page);
+});
+
+test('search field routes icon focus, keyboard clear and touch sizing', async ({ page, isMobile }) => {
+  await page.goto('/#search-field');
+  const frame = page.locator('.stage .sd-search-field');
+  const query = frame.getByRole('textbox', { name: 'Tìm khách hàng' });
+  await frame.locator('.sd-search-field__icon').click();
+  await expect(query).toBeFocused();
+  await query.fill(' HQ ');
+  const clear = frame.getByRole('button', { name: 'Xóa nội dung tìm kiếm' });
+  await expect(frame).toHaveCSS('height', isMobile ? '44px' : '40px');
+  await expect(clear).toHaveCSS('width', isMobile ? '40px' : '28px');
+  await query.press('Tab');
+  await expect(clear).toBeFocused();
+  await inspect(page);
+  await clear.press('Enter');
+  await expect(query).toHaveValue('');
+  await expect(page.locator('.feedback')).toContainText('model = "" · onModelChange × 2');
+  await expect(clear).toHaveCount(0);
 });

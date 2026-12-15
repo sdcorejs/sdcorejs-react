@@ -1,4 +1,5 @@
-import { Button, Input, type TableColumnType } from 'antd';
+import { Button, type TableColumnType } from 'antd';
+import { SdSearchField } from '../../../forms/search-field/index.js';
 import type { SdI18n } from '../../../core/index.js';
 import { fieldValue, sortRequest, type TableRow } from './table-data.js';
 import type { SdTableColumn, SdTableFilterRequest, SdTableOption } from './table.types.js';
@@ -76,7 +77,15 @@ export function tableColumns<T>(
                 <option value="false">{column.option?.displayOnFalse || 'False'}</option>
               </select>
             ) : (
-              <Input aria-label={filterLabel} value={filterValue} onChange={(e) => filter(e.target.value)} />
+              <SdSearchField
+                ariaLabel={filterLabel}
+                model={filterValue}
+                size="sm"
+                clearable
+                autoId={autoId ? autoId + '-filter-' + field : undefined}
+                onModelChange={filter}
+                onCleared={() => filter('')}
+              />
             ))}
         </div>
       ),

@@ -129,3 +129,43 @@ describe('SdSelect', () => {
     expect(change).not.toHaveBeenCalled();
   });
 });
+
+it('passes the typed item to the option and exposes the latest selected items in viewed mode', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  const common = {
+    label: 'City',
+    items,
+    valueField: 'id' as const,
+    displayField: 'info.name' as const,
+    onModelChange: change,
+  };
+  const { rerender } = render(
+    <SdSelect<City>
+      {...common}
+      model={null}
+      renderItem={(item) => (
+        <strong>
+          {item.info.name} · {item.id}
+        </strong>
+      )}
+    />,
+  );
+  await user.click(screen.getByRole('combobox', { name: 'City' }));
+  await user.click(await screen.findByText('Hà Nội · 0'));
+  expect(change).toHaveBeenCalledExactlyOnceWith(0);
+  rerender(
+    <SdSelect<City>
+      {...common}
+      viewed
+      model={0}
+      renderView={(value, text, selected) => (
+        <a href={'/city/' + String(value)}>
+          {text} · {selected[0]?.info.name}
+        </a>
+      )}
+    />,
+  );
+  expect(screen.getByRole('link', { name: 'Hà Nội · Hà Nội' })).toHaveAttribute('href', '/city/0');
+  expect(change).toHaveBeenCalledOnce();
+});

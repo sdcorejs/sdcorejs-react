@@ -20,3 +20,4 @@ export * from './tree-select/index.js';
 export * from './chip/index.js';
 export * from './chip-calendar/index.js';
 export * from './scan-input/index.js';
+export * from './search-field/index.js';

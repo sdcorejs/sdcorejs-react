@@ -10,7 +10,7 @@ import { useTreeSource } from '../../../components/tree/src/use-tree-source.js';
 import type { SdTreeOption } from '../../../components/tree/index.js';
 import { projectTree } from '../../../components/tree/src/tree-data.js';
 import { useSdFormControl } from '../../models/index.js';
-import { SdInput } from '../../input/index.js';
+import { SdSearchField } from '../../search-field/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
 import { FieldLabel } from '../../label/src/label.component.js';
 import type { SdTreeSelectProps, SdTreeSelectModel } from './tree-select.types.js';
@@ -239,13 +239,15 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
         }
       >
         <div id={id + '-picker'} className="sd-tree-select__body">
-          <SdInput
+          <SdSearchField
             model={query}
-            label={t('core.form.tree-select.search')}
+            ariaLabel={t('core.form.tree-select.search')}
+            placeholder={t('core.form.tree-select.search')}
             autoId={autoId ? autoId + '-search' : undefined}
-            size={size}
+            size={size === 'sm' ? 'sm' : 'md'}
             clearable
-            onModelChange={(v) => filter(v ?? '')}
+            onModelChange={filter}
+            onCleared={() => filter('')}
           />
           <TreeView<T>
             source={source}

@@ -322,3 +322,17 @@ it('passes the label and formatted value to separate static templates', () => {
   rerender(<SdInput label="Contact" model="new" renderLabel={() => null} />);
   expect(screen.getByRole('textbox', { name: 'Contact' })).toHaveValue('new');
 });
+
+it('updates the suffix independently of the model and preserves the input name', () => {
+  const change = vi.fn();
+  const { rerender } = render(
+    <SdInput label="Cost" model="0" suffix={<span>USD</span>} onModelChange={change} />,
+  );
+  expect(screen.getByText('USD')).toBeVisible();
+  const input = screen.getByRole('textbox', { name: 'Cost' });
+  rerender(<SdInput label="Cost" model="0" suffix={<span>VND</span>} onModelChange={change} />);
+  expect(screen.queryByText('USD')).toBeNull();
+  expect(screen.getByText('VND')).toBeVisible();
+  expect(input).toHaveValue('0');
+  expect(change).not.toHaveBeenCalled();
+});

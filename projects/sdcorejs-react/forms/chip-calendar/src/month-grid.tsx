@@ -40,6 +40,8 @@ export function MonthGrid({
   useLayoutEffect(() => {
     focused.current?.focus({ preventScroll: true });
   }, [active, focused]);
+  const period = monthTitle.format(active);
+  const heading = period.charAt(0).toLocaleUpperCase(locale) + period.slice(1);
   const first = offsetDay(active, 1 - active.getDate());
   const last = offsetDay(offsetMonth(first, 1), -1);
   const start = offsetDay(first, -mondayIndex(first));
@@ -82,7 +84,7 @@ export function MonthGrid({
         >
           <LeftOutlined aria-hidden="true" />
         </button>
-        <strong aria-live="polite">{monthTitle.format(active)}</strong>
+        <strong aria-live="polite">{heading}</strong>
         <button
           type="button"
           disabled={atMax}
@@ -92,7 +94,7 @@ export function MonthGrid({
           <RightOutlined aria-hidden="true" />
         </button>
       </div>
-      <table className="sd-month__days" aria-label={monthTitle.format(active)}>
+      <table className="sd-month__days" aria-label={heading}>
         <thead>
           <tr>
             {Array.from({ length: 7 }, (_, i) => (

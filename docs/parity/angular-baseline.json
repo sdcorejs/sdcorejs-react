@@ -10398,14 +10398,16 @@
       "task": "P03-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "This class extends MatCalendarHeader. React uses local month navigation for chip calendars, native controls for single dates and an inclusive summary for ranges. Month and year panels remain open in the corresponding editor tasks."
+      ],
       "verification": []
     },
     {
@@ -10414,14 +10416,16 @@
       "task": "P03-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular TemplateRef and its context guard belong to Angular. React passes an item directly to renderItem in selection controls."
+      ],
       "verification": []
     },
     {
@@ -10430,38 +10434,45 @@
       "task": "P03-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. SdInput accepts renderLabel."
+      ],
       "verification": []
     },
     {
       "name": "ɵSdSearchField",
       "angularPath": "forms/directives/src/search-field.component.ts",
       "task": "P03-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "forms/search-field",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "size",
         "clearable",
         "clearLabel",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "cleared"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "SdSearchField owns a controlled input and accepts an end node. Clear emits a request and leaves state to the owner."
+      ],
+      "verification": [
+        "forms/search-field/src/search-field.component.spec.tsx"
+      ],
+      "reactName": "SdSearchField"
     },
     {
       "name": "ɵSdSearchFieldInputDirective",
@@ -10469,23 +10480,32 @@
       "task": "P03-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The Angular input directive uses ngDoCheck and projected input events. SdSearchField owns a native input with controlled model and disabled state."
+      ],
       "verification": []
     },
     {
       "name": "ɵSdSearchFieldSize",
       "angularPath": "forms/directives/src/search-field.component.ts",
       "task": "P03-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/search-field",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "reactName": "SdSearchFieldSize",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "forms/search-field/src/search-field.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSuffixDefDirective",
@@ -10493,14 +10513,16 @@
       "task": "P03-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Content projection is Angular-specific. SdInput accepts a suffix node."
+      ],
       "verification": []
     },
     {
@@ -10509,14 +10531,16 @@
       "task": "P03-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular TemplateRef and its context guard belong to Angular. React renderView receives the model, display text and, for selections, selected items."
+      ],
       "verification": []
     },
     {

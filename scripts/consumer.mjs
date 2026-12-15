@@ -83,6 +83,11 @@ try {
  export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
  // @ts-expect-error Datetime only accepts defined wire encodings
  export const badTransform = <SdDatetime transform="milliseconds" />
+ import {SdSearchField, type SdSearchFieldSize} from '@sdcorejs/react/forms/search-field'
+ const searchSize:SdSearchFieldSize='xs'
+ export const Search=<SdSearchField model="HQ" ariaLabel="Find" size={searchSize} clearable onCleared={()=>undefined} onModelChange={next=>next.toLowerCase()}/>
+ // @ts-expect-error unsupported search height
+ export const invalidSearch=<SdSearchField model="HQ" ariaLabel="Find" size="lg"/>
  import {SdScanDecoderContext, SdScanInput, SD_SCAN_FORMATS, type SdScanValidator, type SdScanDecoder} from '@sdcorejs/react/forms/scan-input'
  const checkCode:SdScanValidator=async (code,ctx)=>({status:code && !ctx.signal.aborted?'accepted':'rejected',message:String(ctx.count)})
  const scanner:SdScanDecoder={isSupported:async()=>true, detect:async()=>[{rawValue:'A',format:'qr_code'}]}
@@ -211,6 +216,7 @@ try {
  assert.equal(sdIsEmpty([]),true)
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
+ assert.match(renderToString(h(root.SdSearchField,{model:'ABC',ariaLabel:'Find'})),/value="ABC"/)
  assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)

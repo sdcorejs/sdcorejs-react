@@ -92,12 +92,12 @@ it('includes both calendar days across daylight saving and handles same-day summ
     </SdCoreProvider>,
   );
   await user.click(screen.getByRole('button', { name: 'Mở lịch' }));
-  expect(await screen.findByRole('status')).toHaveTextContent('3 ngày');
+  expect(await screen.findByRole('status')).toHaveTextContent('07/03 – 09/03/2026 · 3 ngày');
   const dialog = screen.getByRole('dialog');
   const input = dialog.querySelector('input[type=date]');
   if (!input) throw Error('Missing date field');
   fireEvent.change(input, { target: { value: '2026-03-09' } });
-  expect(screen.getByRole('status')).toHaveTextContent('1 ngày');
+  expect(screen.getByRole('status')).toHaveTextContent('09/03 – 09/03/2026 · 1 ngày');
 });
 it('guards disabled clear and emits a single null pair when enabled', () => {
   const ref = createRef<SdDateRangeRef>();

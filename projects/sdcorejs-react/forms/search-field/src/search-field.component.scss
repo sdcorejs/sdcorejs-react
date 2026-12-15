@@ -1,0 +1,94 @@
+.sd-search-field {
+  --sd-search-icon: 20px;
+  --sd-search-clear: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  box-sizing: border-box;
+  height: var(--sd-control-height-md, 40px);
+  padding: 0 12px;
+  border: 1px solid var(--sd-border-strong, #74777f);
+  border-radius: 6px;
+  color: var(--sd-text-secondary, #44474f);
+  background: var(--sd-surface, #fff);
+  font-size: 14px;
+  line-height: 20px;
+  &[data-size='sm'] {
+    --sd-search-icon: 18px;
+    --sd-search-clear: 24px;
+    height: var(--sd-control-height-sm, 32px);
+    gap: 6px;
+    padding: 0 8px;
+  }
+  &[data-size='xs'] {
+    --sd-search-icon: 16px;
+    --sd-search-clear: 20px;
+    height: 28px;
+    gap: 6px;
+    padding: 0 4px 0 8px;
+    font-size: 13px;
+  }
+  &[data-disabled='true'] {
+    background: var(--sd-surface-muted, #e7e8ed);
+    border-color: var(--sd-border, #c4c6d0);
+  }
+  &:hover:not([data-disabled='true']) {
+    border-color: var(--sd-text, #1a1b1f);
+  }
+  &:focus-within {
+    outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    outline-offset: 1px;
+  }
+  &__icon {
+    font-size: var(--sd-search-icon);
+    flex: none;
+  }
+  input {
+    width: 100%;
+    min-width: 0;
+    color: var(--sd-text, #1a1b1f);
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    outline: 0;
+    border: 0;
+    &::placeholder,
+    &:disabled {
+      color: var(--sd-text-secondary, #44474f);
+      opacity: 1;
+    }
+  }
+  &__clear {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    flex: none;
+    color: inherit;
+    font-size: calc(var(--sd-search-icon) - 2px);
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    width: var(--sd-search-field-clear-size, var(--sd-search-clear));
+    height: var(--sd-search-field-clear-size, var(--sd-search-clear));
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    }
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+    &:disabled {
+      cursor: default;
+    }
+  }
+  @media (pointer: coarse) {
+    &[data-size] {
+      min-height: var(--sd-control-height-coarse, 44px);
+      font-size: 16px;
+      --sd-search-clear: 40px;
+    }
+  }
+}

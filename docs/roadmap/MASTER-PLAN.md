@@ -1,12 +1,12 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-SCAN.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-ADAPTERS.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
 | [01](PHASE-01-ENVIRONMENT.md) | Environment | Verified | 4 | 0 |
 | [02](PHASE-02-FOUNDATION.md) | Foundation | Verified | 9 | 0 |
-| [03](PHASE-03-FORMS.md) | Forms | In Progress | 6 | 22 |
+| [03](PHASE-03-FORMS.md) | Forms | In Progress | 7 | 21 |
 | [04](PHASE-04-COMPONENTS.md) | Components | In Progress | 1 | 26 |
 | [05](PHASE-05-SERVICES.md) | Services | In Progress | 3 | 25 |
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
@@ -22,6 +22,6 @@ Work in phase order. Within phases first settle shared types, then behavior, ada
 
 ## Current integration
 
-See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdLabel and SdInlineText. Their parent controls retain separate statuses. The 53 verified symbols include 17 scan model and decoder exports, both components, four calendar chip types, the tree key normalizer, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
+See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdLabel, SdInlineText and SdSearchField. Their parent controls retain separate statuses. The 55 verified symbols include 17 scan model and decoder exports, these three components, the search size type, four calendar chip types, the tree key normalizer, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
 
-Resume P03. The [training form](../architecture/training-form.md) completes the selection and calendar workflow in P03-004. Next address P03-013 directive equivalents. Keep P03-021 partial until the device and interaction review is complete. Review calendar differences in P03-010 through P03-012 and close the remaining package reviews individually. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.
+Resume P03. The [training form](../architecture/training-form.md) completes the selection and calendar workflow in P03-004. Next review P03-006 autocomplete and P03-023 select together because they share the selection source and asynchronous search state. Keep P03-021 partial until the device and interaction review is complete. Review calendar differences in P03-010 through P03-012 and close the remaining package reviews individually. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.

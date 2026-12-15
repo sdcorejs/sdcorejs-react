@@ -25,4 +25,4 @@ export function Period() {
 }
 ```
 
-Use the shared open button or Alt + ArrowDown to edit both endpoints. A same-day selection counts as one day. For example a March 7–9 selection in New York counts as three days even when one calendar day lasts only 23 hours. A host reset between endpoint edits cancels a pending business callback. Clear publishes one object with two null values. Try the interactive example at `/#date-range`.
+Use the shared open button or Alt + ArrowDown to edit both endpoints. A completed range shows the start day and month, the full end date and a localized count. A same-day selection counts as one day. For example a March 7–9 selection in New York counts as three days even when one calendar day lasts only 23 hours. A host reset between endpoint edits cancels a pending business callback. Clear publishes one object with two null values. Try the interactive example at `/#date-range`.

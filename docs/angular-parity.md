@@ -6,9 +6,9 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 
 | Component | Selector | Angular path | React path | Status | Angular ref | Accepted differences | Proof |
 |---|---|---|---|---|---|---|---|
-| ɵSdCalendarHeader | `sd-calendar-header` | `forms/directives/src/calendar-header.component.ts` | — | internal · review | baseline | — | — |
+| ɵSdCalendarHeader | `sd-calendar-header` | `forms/directives/src/calendar-header.component.ts` | — | Angular-only | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | MatCalendarHeader subclass. Native date inputs and React month controls own navigation. | [Calendar scope](parity/component-parity.md#form-template-and-picker-adapters) |
 | ɵSdOperatorChip | `sd-operator-chip` | `components/operator/src/operator-chip.component.ts` | — | internal · review | baseline | — | — |
-| ɵSdSearchField | `sd-search-field` | `forms/directives/src/search-field.component.ts` | — | internal · review | baseline | — | — |
+| ɵSdSearchField | `sd-search-field` | `forms/directives/src/search-field.component.ts` | `forms/search-field` | verified | verified `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React owns the native input and end slot. | [360 state comparisons](../projects/sdcorejs-react/forms/search-field/sd-search-field.md) |
 | ɵSdSelectionBar | `sd-selection-bar` | `components/quick-action/src/selection-bar/selection-bar.component.ts` | — | internal · review | baseline | — | — |
 | SdAiChat | `sd-ai-chat` | `components/ai-chat/src/ai-chat.component.ts` | — | unported | baseline | — | — |
 | SdAnchor | `sd-anchor` | `components/anchor/src/components/anchor/anchor.component.ts` | — | unported | baseline | — | — |

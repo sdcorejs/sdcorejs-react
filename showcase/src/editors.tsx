@@ -1,4 +1,5 @@
 import {
+  SdSearchField,
   SdScanInput,
   SdChipCalendar,
   type SdChipCalendarModel,
@@ -33,6 +34,23 @@ const cities = [
 const cityProps = `label="Thành phố" items={${JSON.stringify(cities)}}
     valueField="id" displayField="name"`;
 export const editors = [
+  field<string>(
+    'search-field',
+    'SdSearchField',
+    'Nhập từ khóa, nhấn Tab tới nút xóa hoặc nhấn Enter khi cần áp dụng bộ lọc trong ứng dụng của bạn. Ví dụ này ghi nhận từng thay đổi.',
+    '',
+    'ariaLabel="Tìm khách hàng" placeholder="Tìm khách hàng" clearable onCleared={()=>setModel("")}',
+    (p) => (
+      <SdSearchField
+        {...p}
+        ariaLabel="Tìm khách hàng"
+        placeholder="Tìm khách hàng"
+        clearable
+        onCleared={() => p.onModelChange('')}
+      />
+    ),
+    'string',
+  ),
   field<string | null>(
     'scan-input',
     'SdScanInput',

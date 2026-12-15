@@ -148,7 +148,11 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   const pickerError = issue(a, b);
   const count = a && b && !pickerError ? DateUtilities.calendarDayDifference(a, b) + 1 : 0;
   const summary = count
-    ? t(count === 1 ? 'core.form.date-range.summary-day' : 'core.form.date-range.summary-days', { count })
+    ? display(a, 'dd/MM') +
+      ' – ' +
+      display(b) +
+      ' · ' +
+      t(count === 1 ? 'core.form.date-range.summary-day' : 'core.form.date-range.summary-days', { count })
     : a && !b
       ? t('core.form.date-range.pick-end')
       : '';

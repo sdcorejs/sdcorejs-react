@@ -25,3 +25,18 @@ The two interactive components, their model aliases and date transformation poli
 ## Calendar conversion
 
 The [date-time service](../../projects/sdcorejs-react/services/date-time/sd-date-time.md) is verified against the pinned Angular service using the same utility build. The standalone constructor and React hook replace injection. Each host passed 987 direct comparisons and fixed-clock tests. The date editor has separate evidence and remains partial.
+
+## Form template and picker adapters
+
+P03-013 covers eight Angular exports at [81176b46](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/directives). The React package exposes one reusable search component and its size type. The five directive classes and the Material calendar header subclass remain Angular-specific. Each underlying user interaction belongs to the consuming component's own review.
+
+| Angular export | React implementation and evidence |
+| --- | --- |
+| ɵSdSearchField and ɵSdSearchFieldSize | [SdSearchField](../../projects/sdcorejs-react/forms/search-field/sd-search-field.md) and SdSearchFieldSize passed the state, event and type checks in the guide. The public adapter also drives the table and tree-select filters. |
+| ɵSdSearchFieldInputDirective | [Controlled input](../../projects/sdcorejs-react/forms/search-field/src/search-field.component.tsx) mirrors parent value and disabled changes on render. React owns focus through the native ref. |
+| SdItemDefDefDirective | Selection renderItem receives the typed item directly. The [selection tests](../../projects/sdcorejs-react/forms/select/src/select.component.spec.tsx) exercise custom content with a zero key. |
+| SdViewDefDirective | The same tests assert renderView receives the current model, label and selected items. A single item is available at index zero. [Input tests](../../projects/sdcorejs-react/forms/input/src/input.component.spec.tsx) cover raw and formatted values in a custom link. |
+| SdLabelDefDirective and SdSuffixDefDirective | The input tests cover renderLabel and an independently updated suffix node. Neither requires an injected TemplateRef. |
+| ɵSdCalendarHeader | [Month navigation](../../projects/sdcorejs-react/forms/chip-calendar/src/month-grid.tsx) owns the localized heading and bounded paging. [Range summary](../../projects/sdcorejs-react/forms/date-range/src/date-range.component.tsx) formats both dates and counts inclusive calendar days through time changes. Native single-date controls still use platform navigation. |
+
+Classifying the Material subclass as Angular-only leaves the month and year chooser differences open in P03-009 through P03-012. See [known differences](known-differences.md).

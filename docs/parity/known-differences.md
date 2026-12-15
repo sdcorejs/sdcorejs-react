@@ -53,3 +53,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ### Scan input
 
 [SdScanInput](../../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) uses a local input buffer and a controlled accepted code. SdScanDecoderContext and a per-field decoder prop replace Angular injection. The default adapter and model declarations have independent reference evidence. Real camera behavior and scanner timing remain unverified. The modal layout and result feedback differ from Material.
+
+### Form templates and filters
+
+The [form mapping](component-parity.md#form-template-and-picker-adapters) records the four template directives, projected input directive, calendar header and search contracts. React exposes SdSearchField with a controlled input and an end node. Its clear request leaves the query to the owner. The search field is a filter primitive with no registration. Registered editable form values use SdInput.
