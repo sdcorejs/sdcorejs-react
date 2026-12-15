@@ -3,11 +3,18 @@ const metadataCount = JSON.parse(readFileSync('docs/parity/angular-baseline.json
 import { test, expect, type Page } from '@playwright/test';
 import { AxeBuilder } from '@axe-core/playwright';
 async function inspect(page: Page) {
-  // Measure settled theme colors after Ant Design transitions. Ignore infinite loading indicators.
+  // Popup fades are CSS animations. Measure colors after finite motion, excluding looping indicators.
   await page.evaluate(async () => {
     await new Promise(requestAnimationFrame);
-    const transitions = document.getAnimations().filter((a) => a instanceof CSSTransition);
-    await Promise.allSettled(transitions.map((a) => a.finished));
+    const motion = document
+      .getAnimations()
+      .filter(
+        (animation) =>
+          animation.playState === 'running' &&
+          animation.playbackRate !== 0 &&
+          Number.isFinite(animation.effect?.getComputedTiming().endTime),
+      );
+    await Promise.allSettled(motion.map((animation) => animation.finished));
   });
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -133,8 +140,13 @@ test('remote selection keeps a resolved label after close without reporting a mo
   const editor = area.getByRole('combobox', { name: 'Kho xuất hàng' });
   await editor.click();
   await expect(page.getByRole('option', { name: 'Kho phía Bắc' })).toBeVisible();
+  const footer = page.getByRole('button', { name: 'Xem danh sách kho' });
+  await expect(footer).toBeVisible();
+  await inspect(page);
   await editor.press('Escape');
   await expect(editor).toHaveAttribute('aria-expanded', 'false');
+  await expect(footer).toBeHidden();
+  await expect(page.getByRole('listbox', { name: 'Kho xuất hàng' })).toBeHidden();
   const label = area.getByTitle('Kho phía Bắc', { exact: true });
   await expect(label).toBeVisible();
   await expect(label).toHaveText('Kho phía Bắc');
@@ -148,6 +160,7 @@ test('remote selection keeps a resolved label after close without reporting a mo
   await expect(editor).toHaveValue('Kho phía Nam');
   await expect(area.getByRole('status')).toHaveText('model = 1 · onSdChange × 1');
   await editor.press('Tab');
+  await expect(page.getByRole('listbox', { name: 'Kho xuất hàng' })).toBeHidden();
   await expect(editor).toHaveValue('Kho phía Nam');
   await inspect(page);
 });

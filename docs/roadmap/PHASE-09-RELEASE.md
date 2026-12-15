@@ -43,3 +43,5 @@ The [clock package check](checkpoints/P08-CLOCK.md) exercises the current React 
 [GitHub Actions run 49480624492](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49480624492) succeeded on the pushed commit `9cb1763f1c9d04d5c332bdb96231064afb9f0fe0`. Checkout, Node setup, npm ci, Playwright installation and the complete verification command passed on GitHub. This closes workflow preparation P09-004. The manual release inspection was never dispatched. P09-005 remains open.
 
 [P09 accessibility follow-up](checkpoints/P09-ACCESSIBILITY.md) records the current package and route measurements, fixes two inline link styles and a theme contrast defect, and adds regression coverage. P09-005 remains open.
+
+[Popup accessibility measurements](checkpoints/P09-POPUP-AUDIT.md) documents the selection regression from 8d89483 and the test repair. Continue P03-006 and P03-023. P09-005 remains open.

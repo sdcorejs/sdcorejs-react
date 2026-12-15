@@ -1,5 +1,21 @@
 # Core React alpha verification
 
+## Retry integration and color measurements · 2026-12-15
+
+The package in [8d89483](https://github.com/sdcorejs/sdcorejs-reactjs/commit/8d89483b64b72f7dfc34a4c43b1ef8e7a41f0b01) has 57 import paths including CSS. The subsequent [test correction](checkpoints/P09-POPUP-AUDIT.md) changes the timing of accessibility measurements and adds a check of the open list. The package code is unchanged.
+
+| Check | Result |
+| --- | --- |
+| Clean workspace | All 520 tracked files matched the Git tree at 8d89483. A clean installation passed 428 Vitest cases in 65 files. Coverage reached 92.08% lines, 89.30% statements, 89.88% functions and 82.78% branches. |
+| Package | Two tarballs from independent builds matched byte for byte. Each contains 350 files, 690,833 bytes compressed, 2,971,035 unpacked. CSS measures 51,659 bytes or 9,097 with gzip. SHA-256 of the archive is `c112f905ec3caf078959a96585f30af85d4cb4f44e71e768953fa74a77f7b200`. |
+| Consumers | Types, SSR and public imports passed with React 19.0.0 and 19.3.1, Ant Design 6.7.4 and Utils 1.3.2. Both npm audits reported zero known findings. A pure utility bundled to 216 bytes. |
+| Showcase | The index references 17 files totaling 2,006,998 bytes or 504,775 compressed individually with gzip level 6. This excludes further route chunks. There are 47 routes. All 94 initial desktop and mobile visits passed the WCAG 2.0 and 2.1 A and AA checks without page errors, failed local responses or horizontal overflow. |
+| Additional interaction checks | Twelve retry sequences using pointer, touch, Escape and Shift + Tab on select and autocomplete preserved the model and returned focus. See [selection tests](../../projects/sdcorejs-react/forms/select/src/selection-retry.spec.tsx) for query and value failures. |
+
+The [original run](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49499592600) reported contrast failures during the closing animation on both viewports. The clean browser run passed 65 of 66 cases, with the same failure on mobile. The popup had already reported its closed state while its opacity was still changing. The [browser suite](../../e2e/showcase.spec.ts) now checks the fully open popup, waits for its dismissal and measures settled colors with the original axe rules. Four repeated runs per viewport passed. Consult Verify React for the commit containing the test correction for the complete rerun.
+
+The library still has 58 verified symbol baselines. Full component parity and release readiness remain open.
+
 ## Selection integration · 2026-12-15
 
 All 516 tracked files in a separate installation matched [a970877](https://github.com/sdcorejs/sdcorejs-reactjs/commit/a97087737abf6363b73f11e420d6e9a3466d0410). Both the independent npm ci and npm run verify sequence and [GitHub verification](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49497876595) passed. No permission changes were needed for the optional watcher script. The later [retry change](checkpoints/P03-READ-RETRY.md) has separate evidence.
