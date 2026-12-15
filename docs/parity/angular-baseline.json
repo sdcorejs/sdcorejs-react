@@ -12118,49 +12118,54 @@
       "angularPath": "forms/select/src/select-footer-action.directive.ts",
       "task": "P03-023",
       "reactPath": "forms/select",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select-footer-action.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The optional React row parameter defaults to unknown. The default declarations are mutually assignable."
       ]
     },
     {
       "name": "SdSelectFooterActionDirective",
       "angularPath": "forms/select/src/select-footer-action.directive.ts",
       "task": "P03-023",
-      "reactPath": null,
+      "reactPath": "forms/select",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "when"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "React children consume an explicit context. A rejected predicate hides its own action and stale results are ignored. TemplateRef and Angular content queries are not used."
+      ],
+      "verification": [
+        "forms/select/src/select-footer-action.spec.tsx"
+      ],
+      "reactName": "SdSelectFooterAction"
     },
     {
       "name": "SdSelectFooterActionWhen",
       "angularPath": "forms/select/src/select-footer-action.directive.ts",
       "task": "P03-023",
       "reactPath": "forms/select",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select-footer-action.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The optional React row parameter defaults to unknown. The default declarations are mutually assignable."
       ]
     },
     {
@@ -12168,15 +12173,15 @@
       "angularPath": "forms/select/src/select-footer-action.directive.ts",
       "task": "P03-023",
       "reactPath": "forms/select",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select-footer-action.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The optional React row parameter defaults to unknown. The default declarations are mutually assignable."
       ]
     },
     {
@@ -12233,12 +12238,13 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Operator and selection are controlled separately. Typed label keys distinguish numbers from strings. Footer predicates and virtual keyboard behavior remain under review."
+        "The footer uses renderFooter and SdSelectFooterAction. Operator and selection are controlled separately. Virtual keyboard behavior and read-error navigation remain under review."
       ],
       "verification": [
         "forms/select/src/select.component.spec.tsx",
         "forms/select/src/select.operator.spec.tsx",
-        "forms/select/src/search.spec.tsx"
+        "forms/select/src/search.spec.tsx",
+        "forms/select/src/select-footer-action.spec.tsx"
       ]
     },
     {

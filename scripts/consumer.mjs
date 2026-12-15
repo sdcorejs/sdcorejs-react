@@ -107,7 +107,11 @@ try {
  export const StableTags = () => <SdChip model={tags} removable={v => v !== 0} onModelChange={v => v.map(String)}/>
  // @ts-expect-error chip lists exclude object values
  export const badChip = <SdChip model={[{id:1}]} />
- import {SdSelect} from '@sdcorejs/react/forms/select'
+ import {SdSelect,SdSelectFooterAction,type SdSelectFooterActionWhen} from '@sdcorejs/react/forms/select'
+ const visible:SdSelectFooterActionWhen<{code:number}>=async ctx=>ctx.filteredItems.some(row=>row.code===0)
+ export const More = <SdSelect items={[{code:0}]} valueField="code" renderFooter={ctx=><SdSelectFooterAction when={visible} context={ctx}>{state=>state.selectedItems[0]?.code}</SdSelectFooterAction>}/>
+ // @ts-expect-error footer predicates return boolean or Promise<boolean>
+ export const badAction = <SdSelectFooterAction context={{searchText:'x',filteredItems:[],selectedItems:[]}} when={async()=>1}>Invalid</SdSelectFooterAction>
  export const Region = <SdSelect items={[{code:0,text:'Local'}]} valueField="code" displayField="text" model={0} operators={['EQUAL','NULL']} operator="EQUAL" onOperatorChange={next=>next?.toLowerCase()}/>
  // @ts-expect-error operator names must come from the shared vocabulary
  export const badOperator = <SdSelect operator="NOT_A_CONDITION" />
@@ -225,6 +229,9 @@ try {
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
  assert.equal(root.SdInput,SdInput)
+ const footer={searchText:'query',filteredItems:[],selectedItems:[]}
+ assert.match(renderToString(h(root.SdSelectFooterAction,{context:footer,when:'empty'},'Add result')),/Add result/)
+ assert.equal(renderToString(h(root.SdSelectFooterAction,{context:footer,when:'has-result'},'Use result')),'')
  assert.match(renderToString(h(root.SdSelect,{items:[0,1],model:0,operators:['EQUAL','NULL'],operator:'NULL'})),/data-disabled="true"/)
  assert.deepEqual(root.normalizeTreeSelectKeys([0,1],false),[0])
  assert.match(renderToString(h(root.SdTreeSelect,{viewed:true,items:[{id:'a',label:'HQ',data:{key:0,text:'HQ'}}],valueField:'key',displayField:'text',model:0})),/HQ/)

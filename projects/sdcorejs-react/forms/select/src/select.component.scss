@@ -27,3 +27,18 @@
     text-overflow: ellipsis;
   }
 }
+
+.sd-selection__footer {
+  &:empty {
+    display: none;
+  }
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+}
+.sd-selection__action {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

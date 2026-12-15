@@ -83,8 +83,11 @@ export interface SdSelectFooterActionContext<T = unknown> {
   filteredItems: T[];
   selectedItems: T[];
 }
-export type SdSelectFooterActionWhenFn = (context: SdSelectFooterActionContext) => boolean | Promise<boolean>;
-export type SdSelectFooterActionWhen = 'always' | 'empty' | 'has-result' | SdSelectFooterActionWhenFn;
+export type SdSelectFooterActionWhenFn<T = unknown> = (
+  context: SdSelectFooterActionContext<T>,
+) => boolean | Promise<boolean>;
+export type SdSelectFooterActionWhen<T = unknown> =
+  'always' | 'empty' | 'has-result' | SdSelectFooterActionWhenFn<T>;
 
 export interface SdSelectProps<
   T extends object | string | number = Record<string, unknown>,

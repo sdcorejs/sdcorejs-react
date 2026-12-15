@@ -1,7 +1,9 @@
 import { useState } from 'react';
-import type { SdSearch } from '@sdcorejs/react/forms/select';
+import type { SdSearch, SdSelectFooterActionWhenFn } from '@sdcorejs/react/forms/select';
 import {
   SdSearchField,
+  SdButton,
+  SdSelectFooterAction,
   SdScanInput,
   SdChipCalendar,
   type SdChipCalendarModel,
@@ -44,9 +46,13 @@ const loadWarehouse: SdSearch<(typeof warehouses)[number]> = async ({ type, sear
   const query = searchText?.trim().toLocaleLowerCase('vi') ?? '';
   return warehouses.filter((row) => row.name.toLocaleLowerCase('vi').includes(query));
 };
+const canListWarehouses: SdSelectFooterActionWhenFn<(typeof warehouses)[number]> = async ({
+  filteredItems,
+}) => filteredItems.length > 0;
 function WarehouseLookup({ autocomplete = false }: { autocomplete?: boolean }) {
   const [zone, setZone] = useState<SdSelectValue>(0);
   const [warehouse, setWarehouse] = useState<string | number | null>(null);
+  const [summary, summarize] = useState('');
   const [edits, record] = useState(0);
   const common = {
     label: 'Kho xuất hàng',
@@ -67,12 +73,33 @@ function WarehouseLookup({ autocomplete = false }: { autocomplete?: boolean }) {
         {autocomplete ? (
           <SdAutocomplete {...common} model={warehouse} onModelChange={setWarehouse} />
         ) : (
-          <SdSelect {...common} model={zone} onModelChange={setZone} />
+          <SdSelect
+            {...common}
+            model={zone}
+            onModelChange={setZone}
+            renderFooter={(ctx) => (
+              <SdSelectFooterAction context={ctx} when={canListWarehouses}>
+                {({ filteredItems }) => (
+                  <SdButton
+                    title="Xem danh sách kho"
+                    size="sm"
+                    type="light"
+                    color="primary"
+                    onClick={() => summarize(filteredItems.map((item) => item.name).join(' · '))}
+                  />
+                )}
+              </SdSelectFooterAction>
+            )}
+          />
         )}
         <output>
           model = {JSON.stringify(autocomplete ? warehouse : zone)} · onSdChange × {edits}
         </output>
       </div>
+      {!autocomplete && (
+        <p>Nhấn Tab trong danh sách để tới nút “Xem danh sách kho”. Nhấn Escape để trở về ô chọn.</p>
+      )}
+      {summary && <p aria-live="polite">{summary}</p>}
       <p className="note">
         Ví dụ dùng dữ liệu cục bộ để mô phỏng yêu cầu bất đồng bộ. Tra cứu theo mã trả về danh sách rỗng. Chỉ
         tìm kiếm theo tên mới trả về bản ghi.

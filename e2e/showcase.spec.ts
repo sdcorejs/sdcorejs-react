@@ -152,6 +152,32 @@ test('remote selection keeps a resolved label after close without reporting a mo
   await inspect(page);
 });
 
+test('select footer activates with Tab and Enter, then Escape restores the field', async ({ page }) => {
+  await page.goto('/#select');
+  const area = page.getByRole('region', { name: 'Tra cứu kho' });
+  const editor = area.getByRole('combobox', { name: 'Kho xuất hàng' });
+  await editor.click();
+  await expect(page.getByRole('option', { name: 'Kho phía Nam' })).toBeVisible();
+  const action = page.getByRole('button', { name: 'Xem danh sách kho' });
+  await expect(action).toBeVisible();
+  await editor.press('Tab');
+  await expect(action).toBeFocused();
+  await expect(editor).toHaveAttribute('aria-expanded', 'true');
+  await action.press('Shift+Tab');
+  await expect(editor).toBeFocused();
+  await editor.press('Tab');
+  await expect(action).toBeFocused();
+  await action.press('Enter');
+  await expect(area).toContainText('Kho phía Bắc · Kho phía Nam');
+  await expect(area.getByRole('status')).toHaveText('model = 0 · onSdChange × 0');
+  await expect(action).toBeFocused();
+  await inspect(page);
+  await action.press('Escape');
+  await expect(editor).toBeFocused();
+  await expect(editor).toHaveAttribute('aria-expanded', 'false');
+  await expect(action).toBeHidden();
+});
+
 test('sort, filter and select across pages, then cascade a tree branch', async ({ page }) => {
   await page.goto('/#table');
   const table = page.locator('.sd-table');

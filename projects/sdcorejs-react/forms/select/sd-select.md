@@ -43,6 +43,27 @@ Selecting `NULL` or `NOT_NULL` reports the condition first. If the field has a v
 
 A condition that takes no data excludes the value from form submission and validation. Its trigger stays available in inline mode. An explicit disabled or readonly setting prevents changes to the condition. Parent writes do not emit a clear. See the [selection tests](src/select.operator.spec.tsx).
 
+## Footer actions
+
+`renderFooter` runs for the open list. Render one or more `SdSelectFooterAction` elements in the required order. The context contains the original `searchText`, current `filteredItems` including pinned selections and resolved `selectedItems`.
+
+```tsx
+import { SdSelect, SdSelectFooterAction } from '@sdcorejs/react/forms/select';
+
+export function CitySearch({ cities, add }: { cities: string[], add: (name: string) => void }) {
+  return <SdSelect label="City" items={cities} renderFooter={context =>
+    <SdSelectFooterAction context={context} when="empty">
+      {({ searchText }) =>
+        <button type="button" onClick={() => add(searchText)}>Add {searchText}</button>}
+    </SdSelectFooterAction>
+  } />;
+}
+```
+
+The default is `always`. Use `empty` for nonblank text without any displayed rows or `has-result` for one or more rows. A function may return a boolean or a promise of a boolean. Keep predicate references stable, replace changed rows immutably and re-create the predicate when its external dependencies change. Stale or rejected results cannot expose a hidden action. Server rendering can evaluate preset strings. Functions run after mount. Authorization must still be enforced by the application.
+
+When the panel is open, Tab moves to the first available button or link. Shift + Tab from that action focuses the field. Escape closes the panel and returns focus. Selecting an action alone does not edit the model. Try the warehouse example at `/#select` for an asynchronous predicate.
+
 ## Differences
 
-Angular signals become updated arrays. Ant owns the popup, typeahead and tags. A render callback receives footer context in place of projected Angular directives. Asynchronous footer visibility predicates and exact Material virtual keyboard behavior remain open. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.
+Angular signals become updated arrays. Ant owns the popup, typeahead and tags. A render callback receives footer context in place of projected Angular directives. Keyboard retry from the open popup and exact Material virtual keyboard behavior remain open. Boolean is a single-select value. Missing records retain their raw label and are omitted from the typed selected item list.

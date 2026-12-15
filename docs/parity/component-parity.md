@@ -40,3 +40,9 @@ P03-013 covers eight Angular exports at [81176b46](https://github.com/sdcorejs/s
 | ɵSdCalendarHeader | [Month navigation](../../projects/sdcorejs-react/forms/chip-calendar/src/month-grid.tsx) owns the localized heading and bounded paging. [Range summary](../../projects/sdcorejs-react/forms/date-range/src/date-range.component.tsx) formats both dates and counts inclusive calendar days through time changes. Native single-date controls still use platform navigation. |
 
 Classifying the Material subclass as Angular-only leaves the month and year chooser differences open in P03-009 through P03-012. See [known differences](known-differences.md).
+
+## Select footer
+
+At `81176b46ae4ce4642163adc8b62b9a67483c4be8`, the three types in Angular `forms/select/src/select-footer-action.directive.ts` match the default declarations for `SdSelectFooterActionContext`, `SdSelectFooterActionWhen` and `SdSelectFooterActionWhenFn` in [select.types.ts](../../projects/sdcorejs-react/forms/select/src/select.types.ts). React supplies a generic row parameter defaulting to unknown. The [comparison](../../scripts/parity/compare-select-footer.mjs) tests assignment in both directions and evaluates 108 combinations against the pinned preset method. [Browser coverage](../../e2e/showcase.spec.ts) includes focus transfer, Enter and Escape.
+
+The directive maps to [SdSelectFooterAction](../../projects/sdcorejs-react/forms/select/src/select-footer-action.tsx) with an explicit context and children. The mapping stays partial. React evaluates predicates independently, keeps rejected actions hidden and ignores obsolete results. The [interaction tests](../../projects/sdcorejs-react/forms/select/src/select-footer-action.spec.tsx) exercise these differences. See the [control guide](../../projects/sdcorejs-react/forms/select/sd-select.md#footer-actions).

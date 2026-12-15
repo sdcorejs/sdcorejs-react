@@ -90,3 +90,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [Select filter conditions](checkpoints/P03-SELECT-OPERATOR.md) adds operator selection to P03-023. All directly declared inputs and events have a React mapping. Keep the component partial pending remote label reconciliation, footer predicates and virtual keyboard review.
 
 [Selection reads](checkpoints/P03-SEARCH-READS.md) covers retained remote labels, failed reads, stale results, checksum changes and guarded retry in P03-006 and P03-023. The warehouse examples simulate asynchronous lookups in both controls. Full reviews remain open.
+
+[Selection footer](checkpoints/P03-SELECT-FOOTER.md) covers the P03-023 footer context and two predicate types at the pinned Angular revision. The React adapter supports ordered, conditional content and keyboard entry. Select and its directive mapping remain partial. Check keyboard retry and virtual lists separately.

@@ -34,6 +34,8 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   );
   const editable = !field.disabled && !field.readonly && !field.isViewed;
   const selector = useRef<RefSelectProps>(null);
+  const footer = useRef<HTMLDivElement>(null);
+  const enteringFooter = useRef(false);
   const [open, setOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   const session = useRef<{ initial: string; change?: SdSelectValue } | undefined>(undefined);
@@ -150,6 +152,11 @@ export function SdSelect<T extends object | string | number = Record<string, unk
         : [...current, ...scope.filter((key) => !selected.has(key))],
     );
   }
+  function firstAction() {
+    return footer.current?.querySelector<HTMLElement>(
+      'button:enabled:not([tabindex="-1"]), a[href]:not([tabindex="-1"]), [tabindex="0"]:not(:disabled)',
+    );
+  }
   function openPanel() {
     if (!editable) return;
     selector.current?.focus();
@@ -190,6 +197,27 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       source={source}
       clear={clear}
       raised={chip || open || !!searchText}
+      onKeyDownCapture={(event) => {
+        // Intercept Tab before the select treats it as a request to close its portal.
+        if (
+          !open ||
+          event.key !== 'Tab' ||
+          event.shiftKey ||
+          !(event.target instanceof Element) ||
+          event.target.id !== id
+        )
+          return;
+        const action = firstAction();
+        if (!action) return;
+        event.preventDefault();
+        event.stopPropagation();
+        enteringFooter.current = true;
+        try {
+          action.focus();
+        } finally {
+          enteringFooter.current = false;
+        }
+      }}
       prefix={
         chip && (
           <SdOperator
@@ -222,7 +250,11 @@ export function SdSelect<T extends object | string | number = Record<string, unk
           mode={multiple ? 'multiple' : undefined}
           value={multiple ? selectedKeys : (selectedKeys[0] ?? null)}
           open={editable && open}
-          onOpenChange={onOpenChange}
+          onOpenChange={(show) => {
+            const root = footer.current;
+            if (!show && (enteringFooter.current || root?.contains(root.ownerDocument.activeElement))) return;
+            onOpenChange(show);
+          }}
           loading={loading}
           placeholder={props.placeholder || (field.isInline && !chip ? props.label : undefined)}
           showSearch={
@@ -276,7 +308,33 @@ export function SdSelect<T extends object | string | number = Record<string, unk
                 </div>
               )}
               {menu}
-              {props.renderFooter?.({ searchText, filteredItems, selectedItems })}
+              {open && props.renderFooter && (
+                <div
+                  className="sd-selection__footer"
+                  ref={footer}
+                  onMouseDown={(event) => {
+                    // Keep the combobox focused through a mouse click on a footer command.
+                    if ((event.target as HTMLElement).closest('button')) event.preventDefault();
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Escape') {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      onOpenChange(false);
+                      selector.current?.focus();
+                    } else if (event.key === 'Tab' && event.shiftKey && event.target === firstAction()) {
+                      event.preventDefault();
+                      selector.current?.focus();
+                    }
+                  }}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget?.id !== id)
+                      onOpenChange(false);
+                  }}
+                >
+                  {props.renderFooter({ searchText, filteredItems, selectedItems })}
+                </div>
+              )}
             </SelectionPopup>
           )}
           onInputKeyDown={(event) => {
