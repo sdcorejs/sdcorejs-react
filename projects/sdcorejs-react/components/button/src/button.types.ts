@@ -1,0 +1,73 @@
+import type { ReactNode } from 'react';
+import type { Color, MaterialIconFontSet } from '@sdcorejs/utils/models';
+
+/** Visual style, independent of native form behavior. */
+export type SdButtonType = 'fill' | 'light' | 'outline' | 'text';
+/** Control heights default to 32, 40 and 48 pixels. */
+export type SdButtonSize = 'sm' | 'md' | 'lg';
+/** Native form behavior for buttons without menu actions. */
+export type SdButtonHtmlType = 'button' | 'submit' | 'reset';
+/** Shared semantic colors plus the button-specific black role. */
+export type SdButtonColor = Color | 'black';
+
+type Flag = boolean | string | null;
+interface ActionProps {
+  /** Stable automation key. The button prefixes its key, menu items use it verbatim. */
+  autoId?: string | null;
+  /** Defaults to secondary on a button and inherits the panel foreground on items. */
+  color?: SdButtonColor | null;
+  /** Localized hint and accessible name for icon-only triggers. */
+  tooltip?: string | null;
+  /** Decorative icon name or custom node before the label. */
+  prefixIcon?: ReactNode;
+  /** Decorative icon name or custom node after the label. */
+  suffixIcon?: ReactNode;
+  /** Optional font family for string icons. Material fonts must be loaded by the application. */
+  fontSet?: MaterialIconFontSet | 'lucide' | null;
+  /** Native disabled state. Bare JSX flags are true. */
+  disabled?: Flag;
+  /** Non-interactive label content. A button can also contain action definitions. */
+  children?: ReactNode;
+  /** Native activation event. Only regular button callbacks are throttled. */
+  onClick?: (event: MouseEvent) => void;
+}
+
+/** Props for a regular command, form button or action menu trigger. */
+export interface SdButtonProps extends ActionProps {
+  /** Defaults to light. */
+  type?: SdButtonType | null;
+  /** Defaults to sm. */
+  size?: SdButtonSize | null;
+  /** Defaults to button. A trigger with actions always uses button. */
+  htmlType?: SdButtonHtmlType | null;
+  /** Visible label with precedence over non-action children. */
+  title?: string | null;
+  /** CSS width, e.g. '12rem'. */
+  width?: string | null;
+  /** Fill the available width. */
+  block?: Flag;
+  /** Show a spinner and suppress activation without losing keyboard focus. */
+  loading?: Flag;
+  /** Open the action menu on mouse entry. Touch still requires activation. */
+  openOnHover?: Flag;
+  /** True displays a dot. A positive integer displays a count. */
+  indicator?: boolean | number | null;
+  /** Indicator palette. Defaults to error. */
+  indicatorColor?: Color | null;
+  /** Upper display threshold. Invalid limits revert to 99. */
+  indicatorMax?: number | null;
+  /** Optional accessible description while the indicator is visible. */
+  indicatorLabel?: string | null;
+}
+
+/** An action declared inside an SdButton. */
+export interface SdButtonItemProps extends ActionProps {
+  /** A boolean makes this a controlled checkbox item. Null or undefined declares a command. */
+  checked?: boolean | null;
+}
+
+/** Group separator inside an action menu. */
+export interface SdButtonItemDividerProps {
+  /** Optional non-interactive heading following the divider. */
+  title?: string | null;
+}

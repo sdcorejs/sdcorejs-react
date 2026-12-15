@@ -59,7 +59,15 @@
       "types": "./dist/i18n/locales/en/index.d.ts",
       "import": "./dist/i18n/locales/en/index.js"
     },
-    "./assets/css/sd-core.css": "./dist/assets/css/sd-core.css"
+    "./assets/css/sd-core.css": "./dist/assets/css/sd-core.css",
+    "./components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./components/button": {
+      "types": "./dist/components/button/index.d.ts",
+      "import": "./dist/components/button/index.js"
+    }
   },
   "peerDependencies": {
     "react": "^19.0.0",

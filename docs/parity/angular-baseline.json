@@ -1764,31 +1764,35 @@
       "name": "SdButtonItemDivider",
       "angularPath": "components/button/src/button-item-divider.component.ts",
       "task": "P04-009",
-      "reactPath": null,
+      "reactPath": "components/button",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "title"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ],
+      "verification": [
+        "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button.component.spec.tsx"
+      ]
     },
     {
       "name": "SdButtonItem",
       "angularPath": "components/button/src/button-item.component.ts",
       "task": "P04-009",
-      "reactPath": null,
+      "reactPath": "components/button",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "color",
         "prefixIcon",
         "suffixIcon",
@@ -1798,24 +1802,29 @@
         "tooltip",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "click"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ],
+      "verification": [
+        "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button.component.spec.tsx"
+      ]
     },
     {
       "name": "SdButton",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
-      "reactPath": null,
+      "reactPath": "components/button",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "type",
         "color",
@@ -1836,44 +1845,86 @@
         "indicatorMax",
         "indicatorLabel"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "click"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ],
+      "verification": [
+        "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button.component.spec.tsx"
+      ]
     },
     {
       "name": "SdButtonColor",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
-      "reactPath": null,
+      "reactPath": "components/button",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ]
     },
     {
       "name": "SdButtonHtmlType",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
-      "reactPath": null,
+      "reactPath": "components/button",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ]
     },
     {
       "name": "SdButtonSize",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
-      "reactPath": null,
+      "reactPath": "components/button",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ]
     },
     {
       "name": "SdButtonType",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
-      "reactPath": null,
+      "reactPath": "components/button",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ]
     },
     {
       "name": "ɵSdCalendarEdgeArea",

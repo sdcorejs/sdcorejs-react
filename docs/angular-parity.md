@@ -23,9 +23,9 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdBadgePicker | `sd-badge-picker` | `components/badge/src/badge-picker.component.ts` | — | unported | baseline | — | — |
 | SdBarcode | `sd-barcode` | `components/barcode/src/barcode.component.ts` | — | unported | baseline | — | — |
 | SdBreadcrumb | `sd-breadcrumb` | `components/breadcrumb/src/breadcrumb.component.ts` | — | unported | baseline | — | — |
-| SdButton | `sd-button` | `components/button/src/button.component.ts` | — | unported | baseline | — | — |
-| SdButtonItem | `sd-button-item` | `components/button/src/button-item.component.ts` | — | unported | baseline | — | — |
-| SdButtonItemDivider | `sd-button-item-divider` | `components/button/src/button-item-divider.component.ts` | — | unported | baseline | — | — |
+| SdButton | `sd-button` | `components/button/src/button.component.ts` | `components/button` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React children and icon nodes. Common icon names only. Native top-layer menu. | `components/button/src/button-actions.spec.tsx` |
+| SdButtonItem | `sd-button-item` | `components/button/src/button-item.component.ts` | `components/button` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React children and icon nodes. Common icon names only. Native top-layer menu. | `components/button/src/button-actions.spec.tsx` |
+| SdButtonItemDivider | `sd-button-item-divider` | `components/button/src/button-item-divider.component.ts` | `components/button` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | React children and icon nodes. Common icon names only. Native top-layer menu. | `components/button/src/button-actions.spec.tsx` |
 | SdCalendar | `sd-calendar` | `components/calendar/src/calendar.component.ts` | — | unported | baseline | — | — |
 | SdCard | `sd-card` | `components/card/src/card.component.ts` | — | unported | baseline | — | — |
 | SdCardGroup | `sd-card-group` | `components/card/src/card-group.component.ts` | — | unported | baseline | — | — |
