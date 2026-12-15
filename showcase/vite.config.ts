@@ -53,6 +53,24 @@ function metadata(): Metadata {
   };
 }
 export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            { name: 'reference', test: /virtual:sd-api/ },
+            { name: 'react', test: /node_modules\/(?:react|react-dom|scheduler)\// },
+            { name: 'icons', test: /node_modules\/@ant-design\/icons/ },
+            ...['vi', 'en', 'zh', 'ko', 'ja'].map((locale) => ({
+              name: 'messages-' + locale,
+              test: new RegExp('/dist/i18n/locales/' + locale + '/'),
+            })),
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     react(),
     {

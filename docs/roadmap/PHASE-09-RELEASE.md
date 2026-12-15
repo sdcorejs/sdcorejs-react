@@ -31,3 +31,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 ## Current alpha
 
 [P09 documentation](checkpoints/P09-DOCS.md) covers the development, installation, feature, migration, release and recovery guides for the implemented surface. Extend the feature index and compatibility notes with each additional port. Earlier product work and release approval remain open.
+
+[P09 showcase](checkpoints/P09-SHOWCASE.md) checks the current routed screens, search, dark theme, localization, code views and public API tables. Shared dependencies and locale data now have independently cacheable chunks. Synchronous provider catalogs are still eagerly fetched. P09-003 remains open for cross-version and memory review.
