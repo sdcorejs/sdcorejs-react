@@ -67,6 +67,18 @@
     "./components/button": {
       "types": "./dist/components/button/index.d.ts",
       "import": "./dist/components/button/index.js"
+    },
+    "./forms": {
+      "types": "./dist/forms/index.d.ts",
+      "import": "./dist/forms/index.js"
+    },
+    "./forms/models": {
+      "types": "./dist/forms/models/index.d.ts",
+      "import": "./dist/forms/models/index.js"
+    },
+    "./forms/input": {
+      "types": "./dist/forms/input/index.d.ts",
+      "import": "./dist/forms/input/index.js"
     }
   },
   "peerDependencies": {

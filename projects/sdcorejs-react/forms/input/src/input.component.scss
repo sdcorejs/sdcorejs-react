@@ -1,0 +1,121 @@
+.sd-input {
+  --sd-input-height: var(--sd-control-height-md, 40px);
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font: inherit;
+  color: var(--sd-text, inherit);
+  overflow-wrap: anywhere;
+
+  &[data-size='sm'] {
+    --sd-input-height: var(--sd-control-height-sm, 32px);
+  }
+  &[data-size='lg'] {
+    --sd-input-height: var(--sd-control-height-lg, 48px);
+  }
+  .sd-input__control {
+    min-height: var(--sd-input-height);
+  }
+  &__field {
+    position: relative;
+    min-width: 0;
+  }
+  &__label {
+    display: block;
+    color: var(--sd-text-secondary, #44474f);
+    line-height: 1.4;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  &__field[data-floating='true'] {
+    margin-top: 9px;
+    .sd-input__label {
+      position: absolute;
+      z-index: 1;
+      inset-inline-start: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding-inline: 3px;
+      max-width: calc(100% - 34px);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden;
+      cursor: text;
+    }
+    &:focus-within .sd-input__label,
+    &[data-raised='true'] .sd-input__label {
+      top: 0;
+      font-size: 12px;
+      background: var(--sd-surface, white);
+    }
+    &[data-raised='false']:not(:focus-within) .sd-input__editor::placeholder {
+      color: transparent;
+    }
+  }
+  &[data-inline='true'] {
+    display: inline-grid;
+    max-width: 100%;
+    .sd-input__control:focus-within {
+      box-shadow: var(--sd-control-ring, 0 0 0 2px #005cbb);
+    }
+  }
+  &__clear {
+    width: 26px;
+    height: 26px;
+    color: var(--sd-text-secondary, #44474f);
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    padding: 0;
+    cursor: pointer;
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    }
+  }
+  &__details {
+    display: flex;
+    gap: 8px;
+    color: var(--sd-text-secondary, #44474f);
+    line-height: 1.45;
+    font-size: 12px;
+    &:empty {
+      display: none;
+    }
+  }
+  &__counter {
+    margin-inline-start: auto;
+    white-space: nowrap;
+  }
+  &__counter[data-exceeded='true'],
+  &__error,
+  &__required {
+    color: var(--sd-error, #ba1a1a);
+  }
+  &__hidden,
+  &[data-inline='true'] .sd-input__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  @media (hover: hover) {
+    &:not(:hover, :focus-within) .sd-input__clear,
+    &:not(:hover, :focus-within) .sd-input__counter {
+      opacity: 0;
+    }
+  }
+  @media (pointer: coarse) {
+    .sd-input__control {
+      min-height: max(var(--sd-input-height), var(--sd-control-height-coarse, 44px));
+    }
+    .sd-input__editor {
+      font-size: 16px;
+    }
+    &__clear {
+      width: 32px;
+      height: 32px;
+    }
+  }
+}

@@ -1,0 +1,55 @@
+# SdInput
+
+## Angular mapping
+
+The reference is [Angular v19 forms/input](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/input). Its index exports the component and mask adapters. The behavior below comes from `input.component.ts`, the template and styles, `input-mask.ts`, their specs and `forms/models/src`.
+
+| Angular contract | React control | Behavior to check |
+| --- | --- | --- |
+| `valueModel` alias `model`, `sdChange` | Controlled `model?: string \| null`, `onModelChange`, `onSdChange` | Parent writes are silent. A changed raw value emits both callbacks in order. Backspace can emit `''`. |
+| `clearable`, `clear()`, `cleared` | Suffix button, ref, `onCleared` | Opt in with `clearable`. Only visible for nonempty editable optional values. Explicit clear emits `null`, `null`, then cleared. Empty clear is silent. |
+| `sdFocus`, `sdFocusForceBlur`, `sdBlur`, `keyupEnter` | `onSdFocus()`, `onSdFocusForceBlur()`, `onSdBlur(model)`, `onKeyupEnter(model)` | Providing the force-blur handler blurs on focus. Unmasked edits trim before blur and Enter. `blurOnEnter` defaults to false. |
+| `form`, `name`, `autoId` | Optional [form registry](../models/sd-form-control.md), native name and `data-autoid="forms-input-…"` | Registration follows the name and form. Passwords omit `data-value`. |
+| `required`, `minlength`, `maxlength`, `mask`, `pattern` | Synchronous SD validation, Ant error status | Required comes first. Positive length limits validate the raw value without truncating it. A mask can limit display length. A pattern accepts a utils preset or regex source. `patternErrorMessage` overrides the translated message. |
+| `inlineError`, `validator`, `hideInlineError` | Server message or custom validator, error below field or accessible tooltip | Errors appear after a blur or edit. Synchronous failures skip custom validation. Async results for obsolete models are ignored. |
+| `label`, `labelPlacement`, `floatLabel`, `helperText`, `placeholder` | Native label, stable hint and error IDs | Default floating label uses the label as fallback placeholder. Top placement keeps placeholder independent. Error replaces hint. |
+| `type`, `inputmode`, `autocomplete` | Native attributes on Ant Input | Defaults to text. Mask uses text and its own keyboard hint. Type alone adds no SD pattern. |
+| `size`, `appearance` | Ant small, middle or large and outlined or filled variants | Defaults to `md`, `outline`. |
+| `readonly`, `disabled`, `viewed` | Read-only editor, disabled editor, static text or borderless inline editor | Read-only remains focusable. Disabled excludes validation. Disabled inline becomes static. |
+| `sdSuffixDef`, `sdViewDef`, `hyperlink` | `suffix`, `renderView`, `hyperlink` | Static view formats the current value. Inline keeps the suffix. |
+
+## Usage
+
+```tsx
+import { useRef, useState } from 'react';
+import { SdInput, type SdInputRef, useSdForm } from '@sdcorejs/react';
+
+export function Contact() {
+  const form = useSdForm();
+  const phone = useRef<SdInputRef>(null);
+  const [value, setValue] = useState<string | null>(null);
+  return (
+    <form noValidate onReset={() => { setValue(null); form.reset(); }}>
+      <SdInput ref={phone} form={form} name="phone" label="Phone" labelPlacement="top"
+        mask="VN_PHONE" autocomplete="tel" helperText="Enter ten digits"
+        model={value} onModelChange={setValue} clearable />
+      <button type="button" onClick={() => form.markAllAsTouched()}>Check</button>
+      <button type="reset">Reset</button>
+    </form>
+  );
+}
+```
+
+Provide a label or an `aria-label` for icon-only layouts. To let Ant Form own the model, configure its item with `valuePropName="model"`, `trigger="onModelChange"` and an identity `getValueFromEvent`. Choose a single source of validation messages. For native form submission a masked editor contains display text. Read `form.value` for raw values.
+
+## Masks and refs
+
+Use `VN_PHONE`, `VN_ID`, `VN_TAX_CODE`, `BANK_ACCOUNT` or `BUSINESS_CODE`. Build a custom mask with `sdCreateInputMask('AA-####')`. Tokens `#`, `A`, `*` require a digit, ASCII letter or alphanumeric character respectively. Tokens `9`, `a`, `?` are optional. Other characters are display literals. A custom adapter supplies `format` and `parse` with raw value, display, status and selection offsets.
+
+The ref exposes `focus()` with a scoped 100 ms timer, `blur()`, `clear()`, `enterInlineEdit()`, `reValidate()`, `getCurrentLength()`, `isMaxlengthExceeded()` and the current `formControl` snapshot.
+
+## React differences and open scope
+
+The model remains a string for `type="number"`. Use `null` for clear and omit the initial value for pristine undefined. The caller updates the model and owns resets. React IDs replace random UUIDs for hydration. Labels and Ant variants use the current theme. The clear action is keyboard reachable and translated. A programmatic clear can empty a required editor. Disabled, read-only and static controls reject edits. Static passwords are concealed. Angular Material geometry, projected template references, the operator chip and full Angular FormGroup interoperability remain outside this implementation.
+
+See `src/input.component.spec.tsx` and `src/input-mask.spec.ts` for interaction and adapter coverage.

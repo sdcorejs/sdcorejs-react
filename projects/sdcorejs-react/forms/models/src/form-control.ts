@@ -1,0 +1,219 @@
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useSdI18n } from '../../../core/index.js';
+import { sdIsEmpty } from '../../../utilities/data-state/index.js';
+
+/** Edit by default, show a static value when true or keep the editor inline. */
+export type SdViewed = boolean | 'inline';
+export type SdViewedInput = SdViewed | '' | null | undefined;
+export type SdLabelPlacement = 'float' | 'top';
+
+/** Accept a bare attribute and preserve the special inline mode. */
+export function sdViewedTransform(value: SdViewedInput): SdViewed {
+  return value === 'inline' ? 'inline' : value === '' || value === true;
+}
+
+/** Field appearance inherited from the form when a control has no override. */
+export interface ISdFormConfiguration {
+  appearance?: 'outline' | 'fill';
+}
+
+/** Return an error message or an empty string for success. */
+export type SdCustomValidator<T = unknown> = (value: T | null) => string | Promise<string>;
+
+/** Snapshot from the latest committed render. Read invalid for submission and visibleErrorMessage for display. */
+export interface SdFormControl<T = unknown> {
+  readonly value: T | null | undefined;
+  readonly name: string;
+  readonly disabled: boolean;
+  readonly readonly: boolean;
+  readonly required: boolean;
+  readonly isInline: boolean;
+  readonly isViewed: boolean;
+  readonly touched: boolean;
+  readonly dirty: boolean;
+  readonly invalid: boolean;
+  readonly pending: boolean;
+  readonly errorMessage: string | undefined;
+  readonly visibleErrorMessage: string | undefined;
+  markAsTouched(): void;
+  markAsUntouched(): void;
+  markAsDirty(): void;
+  markAsPristine(): void;
+  /** Reset interaction state. The consumer owns the model. */
+  reset(): void;
+  /** Run the current custom validator again without emitting a model change. */
+  reValidate(): void;
+}
+
+type ReadField = () => SdFormControl;
+
+/** A registry of committed controls for use in submit, reset and validation handlers. */
+export interface SdForm extends ISdFormConfiguration {
+  readonly value: Readonly<Record<string, unknown>>;
+  readonly valid: boolean;
+  readonly invalid: boolean;
+  readonly pending: boolean;
+  get(name: string): SdFormControl | undefined;
+  markAllAsTouched(): void;
+  reset(): void;
+  /** Register a snapshot reader and return its cleanup function. */
+  register(name: string, read: ReadField): () => void;
+}
+
+function createForm(appearance: ISdFormConfiguration['appearance']): SdForm {
+  const registrations = new Map<string, ReadField[]>();
+  const get = (name: string) => registrations.get(name)?.at(-1)?.();
+  const fields = () => Array.from(registrations.keys(), get).filter((field) => field !== undefined);
+  return {
+    appearance,
+    get,
+    register(name, read) {
+      const group = registrations.get(name) ?? [];
+      group.push(read);
+      registrations.set(name, group);
+      return () => {
+        const index = group.indexOf(read);
+        if (index !== -1) group.splice(index, 1);
+        if (!group.length) registrations.delete(name);
+      };
+    },
+    get value() {
+      return Object.fromEntries(
+        fields()
+          .filter((field) => !field.disabled)
+          .map((field) => [field.name, field.value]),
+      );
+    },
+    get valid() {
+      return !this.invalid && !this.pending;
+    },
+    get invalid() {
+      return fields().some((field) => field.invalid);
+    },
+    get pending() {
+      return fields().some((field) => field.pending);
+    },
+    markAllAsTouched() {
+      for (const field of fields()) field.markAsTouched();
+    },
+    reset() {
+      for (const field of fields()) field.reset();
+    },
+  };
+}
+
+/** Own one registry per form. Read its current values inside event handlers. */
+export function useSdForm({ appearance }: ISdFormConfiguration = {}): SdForm {
+  return useMemo(() => createForm(appearance), [appearance]);
+}
+
+export interface SdFormControlOptions<T> {
+  model?: T | null;
+  form?: SdForm | null;
+  name?: string | null;
+  disabled?: boolean;
+  readonly?: boolean;
+  viewed?: SdViewedInput;
+  required?: boolean;
+  /** Control-specific emptiness such as an unselected radio group. */
+  empty?: boolean;
+  requiredMessage?: string;
+  /** Synchronous length, pattern or control-specific failure. */
+  validationError?: string;
+  inlineError?: string | null;
+  validator?: SdCustomValidator<T>;
+}
+
+interface Validation<T> {
+  validator: SdCustomValidator<T>;
+  value: T | null;
+  revision: number;
+}
+
+interface Resolution<T> {
+  job: Validation<T>;
+  message?: string;
+  failed?: boolean;
+}
+
+/** Coordinate registration and validation while leaving values and change events to the editor. */
+export function useSdFormControl<T>(options: SdFormControlOptions<T>): SdFormControl<T> {
+  const { t } = useSdI18n();
+  const generatedName = useId();
+  const { model, form, required = false, disabled = false, readonly = false } = options;
+  const name = options.name ?? generatedName;
+  const viewed = sdViewedTransform(options.viewed);
+  const [touched, setTouched] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [revision, setRevision] = useState(0);
+  const [resolution, setResolution] = useState<Resolution<T>>();
+  const missing = required && (options.empty ?? sdIsEmpty(model));
+  const syncError = disabled
+    ? undefined
+    : missing
+      ? options.requiredMessage || t('core.form.input.required')
+      : options.validationError || options.inlineError || undefined;
+  const validator = disabled || syncError ? undefined : options.validator;
+  const job = useMemo<Validation<T> | undefined>(() => {
+    if (!validator) return;
+    return { validator, value: model === 0 ? model : model || null, revision };
+  }, [validator, model, revision]);
+
+  useEffect(() => {
+    if (!job) return;
+    let active = true;
+    async function validate(current: Validation<T>) {
+      try {
+        const message = await current.validator(current.value);
+        if (active) setResolution({ job: current, message });
+      } catch {
+        if (active) setResolution({ job: current, failed: true });
+      }
+    }
+    void validate(job);
+    return () => {
+      active = false;
+    };
+  }, [job]);
+
+  const result = job && resolution?.job === job ? resolution : undefined;
+  const errorMessage =
+    syncError ||
+    (result?.failed
+      ? t('core.component.form-generic.validation.failed', { id: name })
+      : result?.message || undefined);
+  const control: SdFormControl<T> = {
+    value: model,
+    name,
+    disabled,
+    readonly,
+    required,
+    isInline: viewed === 'inline' && !disabled,
+    isViewed: viewed === true || (viewed === 'inline' && disabled),
+    touched,
+    dirty,
+    invalid: !!errorMessage,
+    pending: !!job && !result,
+    errorMessage,
+    visibleErrorMessage: touched || dirty ? errorMessage : undefined,
+    markAsTouched: () => setTouched(true),
+    markAsUntouched: () => setTouched(false),
+    markAsDirty: () => setDirty(true),
+    markAsPristine: () => setDirty(false),
+    reset() {
+      setTouched(false);
+      setDirty(false);
+    },
+    reValidate: () => setRevision((previous) => previous + 1),
+  };
+
+  // Registration identity must survive ordinary rerenders, including updates to a displaced field.
+  const committed = useRef(control);
+  useLayoutEffect(() => {
+    committed.current = control;
+  });
+  useLayoutEffect(() => {
+    if (name && form) return form.register(name, () => committed.current);
+  }, [form, name]);
+  return control;
+}

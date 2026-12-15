@@ -5,3 +5,9 @@ React callbacks, render functions, refs and context replace Angular outputs, tem
 ## Core configuration and localization
 
 The default locale is vi. The host owns language persistence. React uses synchronous overrides and loads all five catalogs eagerly. A standalone locale import only loads that locale. Provider scope uses a wrapper so portals mounted outside it need an explicit CSS scope. Changing the configuration object updates this subtree, including its time zone. See [provider evidence](../../projects/sdcorejs-react/core/README.md).
+
+## Button and input
+
+The button uses a native MouseEvent. Its string icon adapter maps common names. Supply a React node for custom icons. Menu definitions must be direct children or fragments. See [button](../../projects/sdcorejs-react/components/button/sd-button.md).
+
+The input accepts controlled strings with null for explicit clear and undefined for an unset model. React refs expose supported methods. Readonly and disabled also guard imperative clear. The registry manages interaction state, while the caller resets values. Operator chip support remains open in P03-003. See [input](../../projects/sdcorejs-react/forms/input/sd-input.md).

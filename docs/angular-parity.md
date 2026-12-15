@@ -51,7 +51,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdImportExcel | `sd-import-excel` | `components/import-excel/src/import-excel.component.ts` | — | unported | baseline | — | — |
 | SdInform | `sd-inform` | `components/inform/src/inform.component.ts` | — | unported | baseline | — | — |
 | SdInlineText | `sd-inline-text` | `forms/inline-text/src/inline-text.component.ts` | — | unported | baseline | — | — |
-| SdInput | `sd-input` | `forms/input/src/input.component.ts` | — | unported | baseline | — | — |
+| SdInput | `sd-input` | `forms/input/src/input.component.ts` | `forms/input` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | Controlled string model, React refs and render slots. No operator chip. | `forms/input/src/input-mask.spec.ts` |
 | SdInputColor | `sd-input-color` | `forms/input-color/src/input-color.component.ts` | — | unported | baseline | — | — |
 | SdInputNumber | `sd-input-number` | `forms/input-number/src/input-number.component.ts` | — | unported | baseline | — | — |
 | SdJobProgress | `sd-job-progress` | `components/job-progress/src/job-progress.component.ts` | — | unported | baseline | — | — |

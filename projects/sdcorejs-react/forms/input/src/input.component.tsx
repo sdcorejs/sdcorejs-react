@@ -1,0 +1,280 @@
+import { useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import { Input, Tooltip, type InputRef } from 'antd';
+import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import { useSdI18n } from '../../../core/index.js';
+import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
+import { useSdFormControl } from '../../models/index.js';
+import { sdResolveInputMask, type SdInputMaskAdapter, type SdInputMaskResult } from './input-mask.js';
+import { inputError, inputSizes, safeViewLink } from './input.adapter.js';
+import type { SdInputProps } from './input.model.js';
+
+/** Single-line controlled editor with silent parent updates and an explicit null clear action. */
+export function SdInput({ ref, ...props }: SdInputProps) {
+  const { t } = useSdI18n();
+  const {
+    model,
+    type = 'text',
+    label,
+    labelPlacement = 'float',
+    size = 'md',
+    maxlength,
+    minlength,
+    helperText,
+    hideInlineError,
+    autoId,
+    pattern,
+  } = props;
+  const generated = useId();
+  const id = props.id || 'I' + generated;
+  const input = useRef<InputRef>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const composing = useRef(false);
+  const [draft, setDraft] = useState<string>();
+  const mask = sdResolveInputMask(props.mask);
+  const [edit, setEdit] = useState<{ adapter: SdInputMaskAdapter; result: SdInputMaskResult }>();
+  // Parsing can reject a character even if formatting the accepted raw text would look valid.
+  // Retain the parse result through the controlled update, expiring it on any different model.
+  if (edit && (edit.adapter !== mask || edit.result.raw !== model)) setEdit(undefined);
+  const formatted = edit?.result ?? mask?.format(model);
+  const display = formatted?.display ?? model ?? '';
+  const maskStatus = formatted?.status ?? 'empty';
+  const field = useSdFormControl<string>({
+    ...props,
+    name: props.name ?? id,
+    validationError: inputError(props, maskStatus, t),
+  });
+  const { disabled, readonly, required, isViewed, isInline, visibleErrorMessage: error } = field;
+  const editable = !disabled && !readonly && !isViewed;
+  const empty = sdIsEmpty(model);
+  const length = model?.length ?? 0;
+  const exceeded = !!maxlength && maxlength > 0 && length > maxlength;
+  const viaEnter = useRef<{ value: typeof model } | undefined>(undefined);
+
+  function change(value: string | null) {
+    if (!editable || value === model) return;
+    field.markAsDirty();
+    props.onModelChange?.(value);
+    props.onSdChange?.(value);
+  }
+  function clear() {
+    if (!editable || empty) return;
+    setDraft(undefined);
+    composing.current = false;
+    change(null);
+    props.onCleared?.();
+  }
+  function readInput(target: HTMLInputElement) {
+    if (!editable) return;
+    if (!mask) return change(target.value);
+    if (composing.current) return setDraft(target.value);
+    const result = mask.parse(target.value, target.selectionStart, target.selectionEnd);
+    setEdit({ adapter: mask, result });
+    change(result.raw);
+    const editor = input.current?.input;
+    queueMicrotask(() => {
+      if (
+        editor &&
+        input.current?.input === editor &&
+        editor.type === 'text' &&
+        editor.value === result.display
+      ) {
+        editor.setSelectionRange(result.selectionStart, result.selectionEnd);
+      }
+    });
+  }
+  function trim() {
+    if (!editable || mask || !model) return model;
+    const value = model.trim();
+    change(value);
+    return value;
+  }
+  function blur() {
+    clearTimeout(timer.current);
+    input.current?.blur();
+  }
+
+  useImperativeHandle(ref, () => ({
+    formControl: field,
+    maskStatus,
+    clear,
+    blur,
+    reValidate: field.reValidate,
+    focus() {
+      clearTimeout(timer.current);
+      timer.current = setTimeout(() => input.current?.focus(), 100);
+    },
+    enterInlineEdit() {
+      if (isInline) input.current?.focus();
+    },
+    getCurrentLength: () => length,
+    isMaxlengthExceeded: () => exceeded,
+  }));
+
+  if (isViewed) {
+    const href = safeViewLink(props.hyperlink);
+    const text = type === 'password' && display ? '••••' : display || '--';
+    return (
+      <div className="sd-input sd-input--view">
+        {label && <span className="sd-input__label">{label}</span>}
+        {props.renderView ? (
+          props.renderView(model, display)
+        ) : href ? (
+          <a href={href}>{text}</a>
+        ) : (
+          <span>{text}</span>
+        )}
+      </div>
+    );
+  }
+
+  const floating = labelPlacement === 'float' && !isInline;
+  const placeholder = props.placeholder || (floating || isInline ? label : undefined) || '';
+  const appearance = props.appearance ?? props.form?.appearance ?? 'outline';
+  const showClear = editable && props.clearable && !required && !empty;
+  const clearText = t('core.form.select.clear');
+  const describedBy = error ? id + '-error' : helperText ? id + '-hint' : undefined;
+  return (
+    <div className="sd-input" data-size={size} data-inline={isInline}>
+      <div
+        className="sd-input__field"
+        data-floating={floating && !!label}
+        data-raised={!!display || !!draft || props.floatLabel === 'always' || !!props.placeholder}
+      >
+        {label && (
+          <label id={id + '-label'} className="sd-input__label" htmlFor={id}>
+            {label}
+            {required && (
+              <span aria-hidden="true" className="sd-input__required">
+                {' '}
+                *
+              </span>
+            )}
+          </label>
+        )}
+        <Input
+          ref={input}
+          id={id}
+          name={field.name}
+          aria-label={props['aria-label'] || (!label ? placeholder || field.name : undefined)}
+          aria-describedby={describedBy}
+          aria-invalid={error ? true : undefined}
+          aria-busy={field.pending || undefined}
+          classNames={{ input: 'sd-input__editor', root: 'sd-input__control' }}
+          value={draft ?? display}
+          placeholder={placeholder}
+          type={mask ? 'text' : type}
+          inputMode={mask?.inputMode ?? props.inputmode ?? undefined}
+          autoComplete={props.autocomplete || id}
+          autoCorrect="off"
+          step={1}
+          size={inputSizes[size]}
+          variant={isInline ? 'borderless' : appearance === 'fill' ? 'filled' : 'outlined'}
+          readOnly={readonly}
+          disabled={disabled}
+          required={required}
+          maxLength={mask?.maxDisplayLength}
+          status={error ? 'error' : undefined}
+          data-autoid={autoId ? 'forms-input-' + autoId : undefined}
+          data-disabled={String(disabled)}
+          data-required={String(required)}
+          data-empty={String(empty)}
+          data-invalid={String(!!error)}
+          data-value={type === 'password' ? undefined : sdSerializeDataValue(model)}
+          data-maxlength={maxlength == null ? undefined : String(maxlength)}
+          data-minlength={minlength == null ? undefined : String(minlength)}
+          data-pattern={pattern || undefined}
+          data-error-message={field.errorMessage}
+          onChange={(event) => readInput(event.currentTarget)}
+          onCompositionStart={() => {
+            if (mask && editable) composing.current = true;
+          }}
+          onCompositionEnd={(event) => {
+            if (!composing.current) return;
+            composing.current = false;
+            setDraft(undefined);
+            readInput(event.currentTarget);
+          }}
+          onFocus={() => {
+            if (disabled) return;
+            props.onSdFocus?.();
+            if (props.onSdFocusForceBlur) {
+              blur();
+              props.onSdFocusForceBlur();
+            }
+          }}
+          onBlur={() => {
+            field.markAsTouched();
+            const value = viaEnter.current ? viaEnter.current.value : trim();
+            props.onSdBlur?.(value);
+          }}
+          onKeyUp={(event) => {
+            if (disabled || event.key !== 'Enter' || event.nativeEvent.isComposing || composing.current)
+              return;
+            const value = trim();
+            props.onKeyupEnter?.(value);
+            if (props.blurOnEnter) {
+              // The nested blur runs before the parent has committed the trimmed value.
+              viaEnter.current = { value };
+              try {
+                blur();
+              } finally {
+                viaEnter.current = undefined;
+              }
+            }
+          }}
+          suffix={
+            <>
+              {showClear && (
+                <button
+                  type="button"
+                  className="sd-input__clear"
+                  aria-label={clearText}
+                  title={clearText}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    clear();
+                    input.current?.focus();
+                  }}
+                >
+                  <CloseOutlined aria-hidden="true" />
+                </button>
+              )}
+              {error && hideInlineError && (
+                <Tooltip title={error}>
+                  <span className="sd-input__error" aria-hidden="true">
+                    <ExclamationCircleOutlined />
+                  </span>
+                </Tooltip>
+              )}
+              {props.suffix}
+            </>
+          }
+        />
+      </div>
+      <div className="sd-input__details">
+        {error ? (
+          <span
+            role="alert"
+            className={hideInlineError ? 'sd-input__hidden' : 'sd-input__error'}
+            id={id + '-error'}
+          >
+            {error}
+          </span>
+        ) : (
+          helperText && <span id={id + '-hint'}>{helperText}</span>
+        )}
+        {!!maxlength && maxlength > 0 && !disabled && !hideInlineError && (
+          <span
+            className="sd-input__counter"
+            data-exceeded={exceeded}
+            title={exceeded ? t('core.form.input.exceeded') : undefined}
+          >
+            {length}/{maxlength}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}

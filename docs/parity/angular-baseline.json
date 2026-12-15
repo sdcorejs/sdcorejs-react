@@ -10206,109 +10206,205 @@
       "name": "SD_INPUT_MASKS",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdCreateInputMaskOptions",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInputMask",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInputMaskAdapter",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInputMaskInputMode",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInputMaskPreset",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInputMaskResult",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInputMaskStatus",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInputMaskToken",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "sdCreateInputMask",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "sdResolveInputMask",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ]
     },
     {
       "name": "SdInput",
       "angularPath": "forms/input/src/input.component.ts",
       "task": "P03-015",
-      "reactPath": null,
+      "reactPath": "forms/input",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "appearance",
         "floatLabel",
         "labelPlacement",
         "size",
-        "operators",
-        "operator",
         "form",
         "label",
         "helperText",
@@ -10333,9 +10429,11 @@
         "hyperlink",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "operatorChange",
+      "missingProperties": [
+        "operators",
+        "operator"
+      ],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdFocus",
@@ -10344,8 +10442,16 @@
         "cleared",
         "sdFocusForceBlur"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "operatorChange"
+      ],
+      "knownDifferences": [
+        "Controlled string model, React refs and render slots. No operator chip."
+      ],
+      "verification": [
+        "forms/input/src/input-mask.spec.ts",
+        "forms/input/src/input.component.spec.tsx"
+      ]
     },
     {
       "name": "SdLabel",
@@ -10414,9 +10520,17 @@
       "name": "SdCustomValidator",
       "angularPath": "forms/models/src/sd-custom-validator.model.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "SdInlineErrorValidator",
@@ -10478,17 +10592,33 @@
       "name": "SdFormControl",
       "angularPath": "forms/models/src/sd-form-control.model.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "ISdFormConfiguration",
       "angularPath": "forms/models/src/sd-form.configuration.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "SD_FORM_CONFIGURATION",
@@ -10502,9 +10632,17 @@
       "name": "SdLabelPlacement",
       "angularPath": "forms/models/src/sd-label-placement.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "ɵSdModelFacingControl",
@@ -10654,9 +10792,17 @@
       "name": "SdViewed",
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "SdViewedInlineApi",
@@ -10670,9 +10816,17 @@
       "name": "SdViewedInput",
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "sdViewedInline",
@@ -10686,9 +10840,17 @@
       "name": "sdViewedTransform",
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/models/src/form-control.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Controlled React registry replaces FormGroup. Parent owns reset values."
+      ]
     },
     {
       "name": "SdRadio",
