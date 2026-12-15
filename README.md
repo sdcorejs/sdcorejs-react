@@ -32,6 +32,8 @@ Nhấn Ctrl hoặc Command + K để tìm trang. Mỗi ví dụ import từ gói
 - [Lộ trình](docs/roadmap/MASTER-PLAN.md) · [Đồng bộ Angular](docs/conventions/angular-sync-workflow.md) · [Khác biệt](docs/parity/known-differences.md)
 - [Khôi phục Cloud](docs/cloud-recovery.md) · [Hướng dẫn cho agent](AGENTS.md) · [Chuẩn bị phát hành](docs/release.md) · [Thay đổi](CHANGELOG.md)
 
+Xem [báo cáo kiểm thử alpha](docs/roadmap/ALPHA-AUDIT.md) và [tiến độ từng giai đoạn](docs/roadmap/MASTER-PLAN.md).
+
 ## Kiểm tra
 
 Cài Chromium cho Playwright nếu máy chưa có Chromium. Có thể chỉ định đường dẫn thực thi qua biến môi trường CHROMIUM_PATH.

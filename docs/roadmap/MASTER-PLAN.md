@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-LABEL.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P09-AUDIT.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -12,10 +12,16 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
 | [07](PHASE-07-PATTERNS.md) | Patterns | In Progress | 2 | 40 |
 | [08](PHASE-08-SYNC.md) | Sync | Verified | 4 | 0 |
-| [09](PHASE-09-RELEASE.md) | Release | In Progress | 2 | 3 |
+| [09](PHASE-09-RELEASE.md) | Release | In Progress | 3 | 2 |
 
 Counts measure milestones and package reviews, not components. Package review includes every symbol mapped to that task, including a decision for internal or Angular-specific items. Phase scope can finish while broader per-symbol parity remains open. Continue P03-003 to P03-004 and outstanding forms. Independent P08 and P09 checks apply to the current surface only. Supporting parity tooling P08-002 was brought forward for integration checks.
 
 The [inventory](../parity/angular-inventory.json) records 118 entry points, 1462 distinct path/name pairs and 11 pattern documents. The [manifest](../parity/angular-baseline.json) alone owns implementation status. See [differences](../parity/known-differences.md). Never infer parity from a green build.
 
 Work in phase order. Within phases first settle shared types, then behavior, adapters and integrations. A blocked dependency allows independent work. Review each milestone, record real checks and remaining risks and verify the GitHub SHA. Resume WIP before starting another unit.
+
+## Current integration
+
+See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified component scope is currently SdLabel. The latest label decision does not change the status of its parent form controls. The 16 verified symbols include 15 utility and clock contracts.
+
+Resume P03. Check the remaining operator, inline, mask and template behavior against the canonical input and its tests. The next missing date family starts at P03-010. Review date-only and datetime semantics separately, then add P03-011 range support and extend the multi-field example in P03-004. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.

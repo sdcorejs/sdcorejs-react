@@ -35,3 +35,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P09 showcase](checkpoints/P09-SHOWCASE.md) checks the current routed screens, search, dark theme, localization, code views and public API tables. Shared dependencies and locale data now have independently cacheable chunks. Synchronous provider catalogs are still eagerly fetched. P09-003 remains open for cross-version and memory review.
 
 The [clock package check](checkpoints/P08-CLOCK.md) exercises the current React version and the minimum declared React version against the packed archive. Both accept the new time props and models, reject Date and numeric endpoint misuse and server-render both components. The full interaction suite runs on the locked version.
+
+[P09 current alpha audit](checkpoints/P09-AUDIT.md) completes the present P09-003 local review. See [measurements, scripts and limitations](ALPHA-AUDIT.md) for package size, installed compatibility, integration tests and resource lifetime. Repeat the audit whenever the scope changes. P09-004 tracks the hosted workflow separately.
