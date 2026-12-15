@@ -19,6 +19,7 @@ export function field<T>(
   jsx: string,
   render: (settings: Settings<T>) => ReactNode,
   initialType: string,
+  detail?: ReactNode,
 ) {
   function Example() {
     const [model, setModel] = useState<T>(() => initial);
@@ -67,6 +68,7 @@ export function Example() {
             {render({ model, onModelChange: change, disabled, name: path })}
           </div>
         </Playground>
+        {detail}
         <Reference name={name} path={'forms/' + path}>
           <p className="note">
             Trong Angular, <code>[(model)]</code> liên kết hai chiều. Với React, truyền giá trị qua{' '}

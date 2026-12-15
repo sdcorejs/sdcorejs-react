@@ -88,3 +88,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 template and search adapters](checkpoints/P03-ADAPTERS.md) closes P03-013. The [decision table](../parity/component-parity.md#form-template-and-picker-adapters) maps all eight exports. The controlled search field and size type are verified. Filter reuse now covers table columns and tree selection. Range and month headings use localized summaries. Outstanding picker and selection differences stay with their editor tasks.
 
 [Select filter conditions](checkpoints/P03-SELECT-OPERATOR.md) adds operator selection to P03-023. All directly declared inputs and events have a React mapping. Keep the component partial pending remote label reconciliation, footer predicates and virtual keyboard review.
+
+[Selection reads](checkpoints/P03-SEARCH-READS.md) covers retained remote labels, failed reads, stale results, checksum changes and guarded retry in P03-006 and P03-023. The warehouse examples simulate asynchronous lookups in both controls. Full reviews remain open.

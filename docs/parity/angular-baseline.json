@@ -10029,10 +10029,11 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The promise loader retains resolved labels. IME and keyboard retry behavior remain under review. The public promise contract excludes RxJS streams."
       ],
       "verification": [
-        "forms/autocomplete/src/autocomplete.component.spec.tsx"
+        "forms/autocomplete/src/autocomplete.component.spec.tsx",
+        "forms/select/src/search.spec.tsx"
       ]
     },
     {
@@ -11341,7 +11342,8 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select.component.spec.tsx",
+        "forms/select/src/search.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
@@ -11357,7 +11359,8 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select.component.spec.tsx",
+        "forms/select/src/search.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
@@ -12230,11 +12233,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React controls the operator and the model separately. Ant owns the popup and keyboard. Remote label reconciliation and footer predicates remain under review."
+        "Operator and selection are controlled separately. Typed label keys distinguish numbers from strings. Footer predicates and virtual keyboard behavior remain under review."
       ],
       "verification": [
         "forms/select/src/select.component.spec.tsx",
-        "forms/select/src/select.operator.spec.tsx"
+        "forms/select/src/select.operator.spec.tsx",
+        "forms/select/src/search.spec.tsx"
       ]
     },
     {
@@ -17030,7 +17034,8 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select.component.spec.tsx",
+        "forms/select/src/search.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",

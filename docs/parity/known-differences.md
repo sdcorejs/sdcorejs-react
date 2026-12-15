@@ -57,3 +57,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ### Form templates and filters
 
 The [form mapping](component-parity.md#form-template-and-picker-adapters) records the four template directives, projected input directive, calendar header and search contracts. React exposes SdSearchField with a controlled input and an end node. Its clear request leaves the query to the owner. The search field is a filter primitive with no registration. Registered editable form values use SdInput.
+
+## Selection reads
+
+[Select](../../projects/sdcorejs-react/forms/select/sd-select.md#remote-labels) and [autocomplete](../../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md) accept promise loaders. The Angular SdSearch type also declares a Promise. The Angular autocomplete tests additionally exercise RxJS streams. The React loader does not subscribe to those streams. React distinguishes numeric and string keys in a Map. Unresolved keys display their raw value. A missing record is omitted from typed selected items to avoid manufacturing a domain object. Opaque checksum tokens use identity. The cache holds successful pages and records until the context changes or the control is unmounted. Failed reads have independent retries. Use stable loaders and immutable rows.

@@ -1,68 +1,112 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Utilities } from '@sdcorejs/utils/fns';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
-import type { SdSearch, SdSearchReadState, SdSelectValue } from './select.types.js';
+import type { SdSearch, SdSearchReq, SdSearchReadState, SdSelectValue } from './select.types.js';
 
 type Channel = SdSearchReadState['channels']['VALUE'];
 type Key = string | number | boolean;
-type Request<T> = { loader: SdSearch<T>; key: string; cache: Map<string, T[]> };
+interface Cache<T> {
+  pages: Map<string, T[]>;
+  records: Map<Key, T>;
+  valueField?: string;
+}
+type Request<T> = { loader: SdSearch<T>; key: string; cache: Cache<T> };
 interface Result<T> {
   request: Request<T>;
   rows: T[];
   state: Channel;
+  retry?: () => Promise<void>;
 }
+
+// Supported checksums compare by content across renders. Opaque tokens keep identity semantics.
+function checksumOf(value: unknown) {
+  try {
+    return Utilities.canonicalStringify(value);
+  } catch {
+    return value;
+  }
+}
+
+function cachedRows<T>({ cache, key }: Request<T>, args: SdSearchReq<Key>) {
+  const page = cache.pages.get(key);
+  if (page || args.type !== 'VALUE' || args.value === undefined) return page;
+  const keys = Array.isArray(args.value) ? args.value : [args.value];
+  const rows: T[] = [];
+  for (const id of keys) {
+    const row = cache.records.get(id);
+    if (row === undefined) return undefined;
+    rows.push(row);
+  }
+  return rows;
+}
+
+// Only an accepted network response may refresh a label. Revisiting a cached page cannot roll it back.
+function remember<T>({ cache, key }: Request<T>, rows: T[]) {
+  cache.pages.set(key, rows);
+  if (!cache.valueField) return;
+  for (const row of rows) {
+    if (row == null) continue;
+    const id = Utilities.getNestedValue(row, cache.valueField);
+    if (isKey(id)) cache.records.set(id, row);
+  }
+}
+
+const idleRetry = () => Promise.resolve();
 
 function useChannel<T>(
   operation: Channel['operation'],
   loader: SdSearch<T> | undefined,
   key: string | undefined,
-  cache: Map<string, T[]>,
+  cache: Cache<T>,
 ) {
   const request = useMemo(
     () => (loader && key !== undefined ? { loader, key, cache } : undefined),
     [loader, key, cache],
   );
   const [result, setResult] = useState<Result<T>>();
-  const active = useRef<(() => Promise<void>) | undefined>(undefined);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!request) return;
     let current = true;
     let pending = false;
-    const run = async () => {
+    const run = async (retry = false) => {
       if (pending || !current) return;
       pending = true;
       try {
-        const rows = request.cache.get(request.key) ?? (await request.loader(JSON.parse(request.key)));
+        const args: SdSearchReq<Key> = JSON.parse(request.key);
+        const hit = retry ? undefined : cachedRows(request, args);
+        const rows = hit ?? (await request.loader(args)) ?? [];
         if (!current) return;
-        request.cache.set(request.key, rows);
+        if (!hit) remember(request, rows);
         setResult({ request, rows, state: { operation, status: rows.length ? 'ready' : 'empty' } });
       } catch (error) {
-        if (current) setResult({ request, rows: [], state: { operation, status: 'error', error } });
+        if (!current) return;
+        // Retry belongs only to this failure. A saved callback must not start a later read.
+        let used = false;
+        async function retryRead() {
+          if (used || !current) return;
+          used = true;
+          setResult(undefined);
+          await run(true);
+        }
+        setResult({ request, rows: [], state: { operation, status: 'error', error }, retry: retryRead });
       } finally {
         pending = false;
       }
     };
-    active.current = run;
     // Deferring even VALUE by a microtask prevents duplicate reads under Strict Mode.
-    const timer = operation === 'SEARCH' ? setTimeout(run, 500) : undefined;
-    if (operation === 'VALUE') void Promise.resolve().then(run);
+    const timer = operation === 'SEARCH' ? setTimeout(() => void run(), 500) : undefined;
+    if (operation === 'VALUE') void Promise.resolve().then(() => run());
     return () => {
       current = false;
       clearTimeout(timer);
-      active.current = undefined;
     };
   }, [request, operation]);
   const resolved = result?.request === request ? result : undefined;
   const state = useMemo<Channel>(
-    () => resolved?.state ?? { operation, status: request ? 'loading' : 'idle' },
+    () => Object.freeze<Channel>(resolved?.state ?? { operation, status: request ? 'loading' : 'idle' }),
     [resolved, operation, request],
   );
-  async function retry() {
-    if (state.status !== 'error') return;
-    setResult(undefined);
-    await active.current?.();
-  }
-  return { state, rows: resolved?.rows, retry };
+  return { state, rows: resolved?.rows, retry: resolved?.retry ?? idleRetry };
 }
 
 /** Resolve labels separately from text matches. A failed label lookup survives a successful search. */
@@ -81,26 +125,37 @@ export function useSelectionSource<T>(
 ) {
   const { items, valueField, displayField, disabledField, model, cacheChecksum } = props;
   const loader = typeof items === 'function' ? items : undefined;
+  const checksum = loader ? checksumOf(cacheChecksum) : undefined;
   const context = useMemo(
-    () => ({ loader, cacheChecksum, valueField, displayField, cache: new Map<string, T[]>() }),
-    [loader, cacheChecksum, valueField, displayField],
+    () => ({
+      loader,
+      checksum,
+      valueField,
+      displayField,
+      pages: new Map<string, T[]>(),
+      records: new Map<Key, T>(),
+    }),
+    [loader, checksum, valueField, displayField],
   );
   const value = useChannel(
     'VALUE',
     loader,
     valueField && !sdIsEmpty(model) ? JSON.stringify({ type: 'VALUE', value: model }) : undefined,
-    context.cache,
+    context,
   );
   const search = useChannel(
     'SEARCH',
     loader,
     open ? JSON.stringify({ type: 'SEARCH', searchText }) : undefined,
-    context.cache,
+    context,
   );
   const readState = useMemo<SdSearchReadState>(() => {
     const chosen =
       value.state.status === 'error' || search.state.status === 'idle' ? value.state : search.state;
-    return { ...chosen, channels: { VALUE: value.state, SEARCH: search.state } };
+    return Object.freeze({
+      ...chosen,
+      channels: Object.freeze({ VALUE: value.state, SEARCH: search.state }),
+    });
   }, [value.state, search.state]);
   const callback = useRef(props.onSdReadStateChange);
   useEffect(() => {
@@ -118,18 +173,19 @@ export function useSelectionSource<T>(
   const raw = typeof items === 'function' ? search.rows : items;
   const index = new Map<Key, T>();
   const rows = new Map<Key, T>();
-  for (const item of value.rows ?? []) {
-    const key = itemValue(item);
-    if (isKey(key)) index.set(key, item);
-  }
   for (const item of raw ?? []) {
     if (item == null) continue;
     const key = itemValue(item);
     if (!isKey(key) || rows.has(key)) continue;
-    rows.set(key, item);
-    index.set(key, item);
+    const current = context.records.get(key) ?? item;
+    rows.set(key, current);
+    index.set(key, current);
   }
   const keys: Key[] = model == null || model === '' ? [] : Array.isArray(model) ? model : [model];
+  for (const key of keys) {
+    const item = context.records.get(key);
+    if (item !== undefined) index.set(key, item);
+  }
   function resolve(keys: Key[]) {
     const selected: T[] = [];
     for (const key of keys) {

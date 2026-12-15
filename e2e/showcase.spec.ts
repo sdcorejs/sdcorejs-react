@@ -125,6 +125,33 @@ test('selection preserves zero, text and color editors expose their values', asy
   }
 });
 
+test('remote selection keeps a resolved label after close without reporting a model edit', async ({
+  page,
+}) => {
+  await page.goto('/#select');
+  const area = page.getByRole('region', { name: 'Tra cứu kho' });
+  const editor = area.getByRole('combobox', { name: 'Kho xuất hàng' });
+  await editor.click();
+  await expect(page.getByRole('option', { name: 'Kho phía Bắc' })).toBeVisible();
+  await editor.press('Escape');
+  await expect(editor).toHaveAttribute('aria-expanded', 'false');
+  const label = area.getByTitle('Kho phía Bắc', { exact: true });
+  await expect(label).toBeVisible();
+  await expect(label).toHaveText('Kho phía Bắc');
+  await expect(area.getByRole('status')).toHaveText('model = 0 · onSdChange × 0');
+  await inspect(page);
+  await page.goto('/#autocomplete');
+  await expect(page.getByRole('heading', { name: 'SdAutocomplete', exact: true })).toBeVisible();
+  await editor.click();
+  await editor.fill('Nam');
+  await page.getByRole('option', { name: 'Kho phía Nam' }).click();
+  await expect(editor).toHaveValue('Kho phía Nam');
+  await expect(area.getByRole('status')).toHaveText('model = 1 · onSdChange × 1');
+  await editor.press('Tab');
+  await expect(editor).toHaveValue('Kho phía Nam');
+  await inspect(page);
+});
+
 test('sort, filter and select across pages, then cascade a tree branch', async ({ page }) => {
   await page.goto('/#table');
   const table = page.locator('.sd-table');

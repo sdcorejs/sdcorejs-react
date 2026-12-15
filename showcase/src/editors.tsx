@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import type { SdSearch } from '@sdcorejs/react/forms/select';
 import {
   SdSearchField,
   SdScanInput,
@@ -33,6 +35,51 @@ const cities = [
 ];
 const cityProps = `label="Thành phố" items={${JSON.stringify(cities)}}
     valueField="id" displayField="name"`;
+const warehouses = [
+  { id: 0, name: 'Kho phía Bắc' },
+  { id: 1, name: 'Kho phía Nam' },
+];
+const loadWarehouse: SdSearch<(typeof warehouses)[number]> = async ({ type, searchText }) => {
+  if (type === 'VALUE') return [];
+  const query = searchText?.trim().toLocaleLowerCase('vi') ?? '';
+  return warehouses.filter((row) => row.name.toLocaleLowerCase('vi').includes(query));
+};
+function WarehouseLookup({ autocomplete = false }: { autocomplete?: boolean }) {
+  const [zone, setZone] = useState<SdSelectValue>(0);
+  const [warehouse, setWarehouse] = useState<string | number | null>(null);
+  const [edits, record] = useState(0);
+  const common = {
+    label: 'Kho xuất hàng',
+    valueField: 'id',
+    displayField: 'name',
+    items: loadWarehouse,
+    onSdChange: () => record((n) => n + 1),
+  } as const;
+  return (
+    <section aria-label="Tra cứu kho">
+      <h2>Giữ tên kho sau khi tìm kiếm</h2>
+      <p>
+        {autocomplete
+          ? 'Gõ “Nam” và chọn kho. Tên kho vẫn hiện sau khi đóng danh sách.'
+          : 'Mở danh sách, đợi tên kho xuất hiện rồi nhấn Escape. Mã 0 giữ nguyên và tên vừa tìm được vẫn hiển thị.'}
+      </p>
+      <div className="input-example">
+        {autocomplete ? (
+          <SdAutocomplete {...common} model={warehouse} onModelChange={setWarehouse} />
+        ) : (
+          <SdSelect {...common} model={zone} onModelChange={setZone} />
+        )}
+        <output>
+          model = {JSON.stringify(autocomplete ? warehouse : zone)} · onSdChange × {edits}
+        </output>
+      </div>
+      <p className="note">
+        Ví dụ dùng dữ liệu cục bộ để mô phỏng yêu cầu bất đồng bộ. Tra cứu theo mã trả về danh sách rỗng. Chỉ
+        tìm kiếm theo tên mới trả về bản ghi.
+      </p>
+    </section>
+  );
+}
 export const editors = [
   field<string>(
     'search-field',
@@ -184,6 +231,7 @@ export const editors = [
     cityProps,
     (p) => <SdSelect {...p} label="Thành phố" items={cities} valueField="id" displayField="name" />,
     'SdSelectValue',
+    <WarehouseLookup />,
   ),
   field<string | number | null>(
     'autocomplete',
@@ -193,6 +241,7 @@ export const editors = [
     cityProps,
     (p) => <SdAutocomplete {...p} label="Thành phố" items={cities} valueField="id" displayField="name" />,
     'string | number | null',
+    <WarehouseLookup autocomplete />,
   ),
   field<number | null>(
     'input-number',

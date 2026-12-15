@@ -27,6 +27,14 @@ function Cities() {
 
 Pass a stable loader for remote data. Replace it or change `cacheChecksum` to invalidate successful reads. A rejected read can be retried with `ref.current?.retryRead()`. The caller still owns the value on form reset.
 
+## Remote labels
+
+With a `valueField`, both successful reads can supply labels. A matching search response refreshes selected items even when the lookup by key is empty or failed. Closing the popup or replaying a cached page preserves the latest accepted records. Updating a label never emits a model edit. Reordered and repeated values follow the controlled model. Numeric 0 and string "0" identify separate records.
+
+The per-control cache holds pages and item references for the current loader, field paths and checksum. Changing one of those inputs starts a new scope. Supported checksum objects compare by canonical content through `@sdcorejs/utils`. Opaque tokens compare by identity. Supply immutable rows and a stable loader. Advance the checksum when changing the tenant or refreshing a dataset. The cache is unbounded within a scope.
+
+The two read channels expose frozen status snapshots. A failed VALUE takes precedence over SEARCH. Each error has its own retry. Calling a saved retry after success or source replacement has no effect. A new failure exposes a new retry. Loader promises may finish after invalidation. Late rows do not update the active control. See [read tests](src/search.spec.tsx) and the warehouse lookup at `/#select`.
+
 ## Filter conditions
 
 Pass a list of `operators`, the controlled `operator` and `onOperatorChange`. A single choice is synchronized once without a menu. Multiple choices show a trigger before the field. Alt + Down opens that menu. The [operator example](../../../../showcase/src/operator.tsx) uses a delivery zone with key zero.

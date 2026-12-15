@@ -25,3 +25,7 @@ function Airport() {
 ```
 
 Ant manages focus, popup and virtual rows. Search is internal until an option is chosen. Retry and add use accessible actions next to the field. Angular projection and exact Material key handling remain partial. Replace the loader or change `cacheChecksum` when the source changes.
+
+## Labels from asynchronous search
+
+Choosing an option retains its label across blur. With a `valueField`, a known record can satisfy a subsequent VALUE read locally. The [shared selection source](../select/sd-select.md#remote-labels) describes cache scope, checksum comparison, stale responses and retry. The [read tests](../select/src/search.spec.tsx) cover races in both controls. Try the warehouse at `/#autocomplete` to see a search result whose direct key lookup would be empty.
