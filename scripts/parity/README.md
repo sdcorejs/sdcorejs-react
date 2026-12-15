@@ -39,3 +39,14 @@ The script compares the non-import TypeScript syntax trees and then runs the pin
 Run `npm run build:lib` and `node scripts/parity/compare-mask.mjs` with the reviewed Angular checkout available. The [script](compare-mask.mjs) reads the pinned, import-free input-mask source directly from Git. It executes the Angular adapter and the built React adapter against the same corpus of partial entries, formatted pastes, middle edits, custom tokens, literal prefixes and UTF-16 selection positions. It checks five presets and eleven custom patterns. Review the source in full before updating the fixed revision. The check never executes code from an arbitrary checkout or user-supplied commit.
 
 Run `npm run test:consumer` to verify all eleven public mask exports with strict declarations, rejected types and SSR. Browser input and focus require the separate showcase checks.
+
+## Reproduce the multi-date comparisons
+
+Run `npm run build:lib`, then execute the [calendar comparison](compare-calendar.mjs) from the React root.
+
+```sh
+TZ=Asia/Ho_Chi_Minh node scripts/parity/compare-calendar.mjs
+TZ=America/Los_Angeles node scripts/parity/compare-calendar.mjs
+```
+
+The check compares four exported Angular type aliases against the emitted React declarations using the TypeScript printer. It reads two reviewed calendar and temporal helpers from the pinned Angular Git object. The comparison uses one date-time service implementation and tests rendered day keys under six provider settings for single values, mixed lists and reversed lists. This isolates normalization, deduplication and sorting. The existing date-time service review covers the zone conversion itself. Keep the Angular revision pinned until both sources and imports have been reviewed.

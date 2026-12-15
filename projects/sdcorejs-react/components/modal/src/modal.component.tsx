@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type RefObject } from 'react';
 import { Modal, Drawer } from 'antd';
 import type { Color } from '@sdcorejs/utils/models';
 import {
@@ -13,6 +13,8 @@ import { useSdTheme } from '../../../core/index.js';
 export type SdModalBeforeClose = () => boolean | Promise<boolean>;
 export type SdModalRef = OverlayRef;
 export interface SdModalProps extends OverlayProps {
+  /** Preferred element inside the dialog after Ant Design establishes its focus trap. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
   color?: Color | null;
   width?: string | null;
   height?: string | null;
@@ -45,7 +47,15 @@ export function SdModal({ ref, ...props }: SdModalProps) {
     keyboard: allowed,
     mask: { closable: allowed },
     forceRender: props.lazyLoadContent === false,
-    afterOpenChange,
+    afterOpenChange: (opened: boolean) => {
+      afterOpenChange(opened);
+      const target = props.initialFocusRef?.current;
+      if (!opened || !visible || !target) return;
+      const dialog = target.closest('[role="dialog"]');
+      const active = target.ownerDocument.activeElement;
+      // Respect a keyboard or pointer interaction during the opening animation.
+      if (dialog && (active === dialog || !dialog.contains(active))) target.focus({ preventScroll: true });
+    },
     focusable: { trap: true, focusTriggerAfterClose: true },
     rootClassName: 'sd-modal ' + names(modalClass),
   };

@@ -10073,13 +10073,12 @@
       "name": "SdChipCalendar",
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
-      "reactPath": null,
+      "reactPath": "forms/chip-calendar",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "appearance",
@@ -10109,45 +10108,74 @@
         "hyperlink",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Ant Design modal with a Monday-first calendar table, keyboard month and year navigation, static label and silent handling of unreadable dates."
+      ],
+      "verification": [
+        "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
+      ]
     },
     {
       "name": "SdChipCalendarDate",
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/chip-calendar",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdChipCalendarModel",
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/chip-calendar",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdChipCalendarRemovable",
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/chip-calendar",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdChipCalendarValue",
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/chip-calendar",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdChip",

@@ -8,6 +8,7 @@ Source [Angular v19 modal](https://github.com/sdcorejs/sdcorejs-angular/tree/811
 | beforeClose, sdCloseError | Resolve only one pending guard. Return false on refusal or rejection. Report the original rejection. Invalidate outstanding work on unmount, forced closure or a controlled visibility change. |
 | sdClosed, lazyLoadContent | Emit onSdClosed once after the close transition. Lazy children mount at first open. Keep children mounted between uses. |
 | enableBackdropClose, disableBackdropClose | The explicit positive flag wins. The backdrop and Escape are both disabled by default. Close control remains available unless hidden. |
+| initialFocusRef | Give a dialog control focus after opening. A user's focus move inside the dialog during the transition takes precedence. |
 | title, color, view, modalClass, width, height, autoId | Width maps sm, md and lg to 40, 60 and 80vw. Use a narrow-screen CSS override. Bottom sheet uses a bottom drawer. Footer and body use nodes. |
 
 ```tsx

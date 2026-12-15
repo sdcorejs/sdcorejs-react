@@ -7,6 +7,8 @@ import {
   SdSelect,
   SdTreeSelect,
   type SdTreeSelectModel,
+  SdChipCalendar,
+  type SdChipCalendarModel,
   SdChip,
   type SdChipValue,
   SdAutocomplete,
@@ -52,6 +54,7 @@ const venues = [
 function Schedule() {
   const form = useSdForm();
   const [title, rename] = useState<string | null>(null);
+  const [breaks, pickBreaks] = useState<SdChipCalendarModel>([]);
   const [topics, setTopics] = useState<SdChipValue[]>([]);
   const [teams, pickTeams] = useState<SdTreeSelectModel<number>>([3]);
   const [site, locate] = useState<SdSelectValue>(null);
@@ -180,7 +183,23 @@ function Schedule() {
                 name="days"
                 model={days}
                 required
-                onModelChange={pickDays}
+                onModelChange={(range) => {
+                  pickDays(range);
+                  pickBreaks([]);
+                }}
+                onSdChange={updated}
+              />
+              <SdChipCalendar
+                form={form}
+                label="Ngày nghỉ"
+                name="breaks"
+                model={breaks}
+                startAt={days?.from}
+                minDate={days?.from}
+                maxDate={days?.to}
+                disabled={!days?.from || !days?.to}
+                clearable
+                onModelChange={pickBreaks}
                 onSdChange={updated}
               />
               <SdTimeRange

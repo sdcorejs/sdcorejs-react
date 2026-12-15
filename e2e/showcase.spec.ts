@@ -607,6 +607,16 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await save.click();
   await expect(result).toHaveCount(0);
   await from.fill('08:30');
+  const breaks = form.getByRole('button', { name: 'Ngày nghỉ' });
+  await breaks.click();
+  const calendar = page.getByRole('dialog');
+  await expect(calendar.getByRole('table').getByText('17', { exact: true })).toHaveAttribute(
+    'aria-disabled',
+    'true',
+  );
+  await calendar.getByRole('table').getByText('19', { exact: true }).click();
+  await calendar.getByRole('button', { name: 'Xong' }).click();
+  await expect(breaks).toBeFocused();
   await form.getByRole('switch', { name: 'Nhắc lịch' }).click();
   await form.getByRole('checkbox', { name: 'Đính kèm tài liệu' }).check();
   const alarm = form.getByRole('textbox', { name: /Thời điểm nhắc/ });
@@ -620,6 +630,7 @@ test('training form submits visible fields, excludes disabled site, and resets d
     venue: 1,
     mode: 'series',
     days: { from: '2027/08/18', to: '2027/08/20' },
+    breaks: ['2027/08/19'],
     hours: { from: '08:30', to: '11:30' },
     reminder: true,
     materials: true,
@@ -694,5 +705,36 @@ test('chip expands, announces duplicates, restores keyboard focus and preserves 
   await expect(last).toHaveCount(0);
   await stage.getByRole('button', { name: 'Xoá tất cả' }).click();
   await expect(page.locator('.feedback')).toContainText('model = ["Nội bộ"] · onModelChange × 2');
+  await inspect(page);
+});
+
+test('calendar chips navigate months, commit in insertion order and keep protected days', async ({
+  page,
+}) => {
+  await page.goto('/#chip-calendar');
+  const stage = page.locator('.stage');
+  const trigger = stage.getByRole('button', { name: 'Ngày trực' });
+  await trigger.press('ArrowDown');
+  const dialog = page.getByRole('dialog');
+  const cell = (day: string) => dialog.getByRole('table').getByText(day, { exact: true });
+  await expect(cell('8')).toBeFocused();
+  await expect(cell('8')).toHaveAttribute('aria-disabled', 'true');
+  await page.keyboard.press('PageDown');
+  await expect(dialog.getByRole('table')).toHaveAccessibleName(/4.*2026/);
+  await page.keyboard.press('PageUp');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Enter');
+  await expect(cell('7')).toHaveAttribute('aria-pressed', 'true');
+  await cell('9').click();
+  await expect(cell('10')).toHaveAttribute('aria-disabled', 'true');
+  await expect(page.locator('.feedback')).toContainText(
+    '["2026/03/08","2026/03/07","2026/03/09"] · onModelChange × 2',
+  );
+  await inspect(page);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(stage.getByRole('group').first()).toHaveAccessibleName('07/03/2026');
+  await stage.getByRole('button', { name: 'Bỏ hết ngày' }).click();
+  await expect(page.locator('.feedback')).toContainText('["2026/03/08"] · onModelChange × 3');
   await inspect(page);
 });

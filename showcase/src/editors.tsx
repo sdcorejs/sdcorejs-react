@@ -1,4 +1,6 @@
 import {
+  SdChipCalendar,
+  type SdChipCalendarModel,
   SdChip,
   type SdChipValue,
   SdAutocomplete,
@@ -30,6 +32,24 @@ const cities = [
 const cityProps = `label="Thành phố" items={${JSON.stringify(cities)}}
     valueField="id" displayField="name"`;
 export const editors = [
+  field<SdChipCalendarModel>(
+    'chip-calendar',
+    'SdChipCalendar',
+    'Chọn tối đa ba ngày. Mỗi lần bấm sẽ cập nhật dữ liệu ngay. Ngày 8 tháng 3 được giữ cố định.',
+    ['2026/03/08'],
+    'label="Ngày trực" startAt="2026/03/08" maxCount={3} removable={day=>day!=="2026/03/08"} clearable',
+    (p) => (
+      <SdChipCalendar
+        {...p}
+        label="Ngày trực"
+        startAt="2026/03/08"
+        maxCount={3}
+        removable={(day) => day !== '2026/03/08'}
+        clearable
+      />
+    ),
+    'SdChipCalendarModel',
+  ),
   field<SdChipValue[]>(
     'chip',
     'SdChip',

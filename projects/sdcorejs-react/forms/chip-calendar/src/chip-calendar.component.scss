@@ -1,0 +1,88 @@
+.sd-chip-calendar__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-inline-start: auto;
+  max-width: 100%;
+  padding: 4px;
+  gap: 8px;
+  font: inherit;
+  min-height: var(--sd-chip-height);
+  background: transparent;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  &[aria-disabled='true'],
+  &:disabled {
+    cursor: default;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+  }
+}
+.sd-month {
+  display: grid;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+  &__header,
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  &__header {
+    justify-content: space-between;
+  }
+  &__footer {
+    justify-content: flex-end;
+  }
+  &__days {
+    table-layout: fixed;
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+  }
+  th {
+    font-weight: 500;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    padding-block: 4px;
+  }
+  td {
+    padding: 2px;
+  }
+  &__days button,
+  &__header button {
+    width: min(100%, 40px);
+    min-height: 36px;
+    border: 1px solid transparent;
+    font: inherit;
+    cursor: pointer;
+    background: transparent;
+    color: inherit;
+    border-radius: 6px;
+    &[aria-current='date'] {
+      border-color: currentColor;
+    }
+    &[aria-pressed='true'] {
+      background: var(--sd-primary, #005cbb);
+      color: var(--sd-primary-contrast, #fff);
+      font-weight: 600;
+    }
+    &[aria-disabled='true'],
+    &:disabled {
+      opacity: 0.56;
+      cursor: default;
+    }
+    &[aria-pressed='true'][aria-disabled='true'] {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    &:focus-visible,
+    &:hover:not([aria-disabled='true'], :disabled) {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+      outline-offset: 0;
+    }
+  }
+}

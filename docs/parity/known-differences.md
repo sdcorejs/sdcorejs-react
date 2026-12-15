@@ -45,3 +45,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 ### Editable chips
 
 [SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) handles keyboard interaction inside a native input and a group of focusable items. React uses a static label and a controlled array. Missing lists register as empty arrays and the display collapses exactly equal entries. Browser tests cover duplicate announcements, focus and conditional removal. Material focus timing and visual parity still need comparison.
+
+### Multiple calendar days
+
+[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a Monday-first month table inside SdModal. PageUp and PageDown support month navigation and Shift changes the year. The template, position and month and year selection panels differ from Material. Invalid entries are skipped silently. The four public value aliases and normalized day lists have direct reference checks. Complete overlay and interaction parity remains open.

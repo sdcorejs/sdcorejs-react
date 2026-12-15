@@ -80,3 +80,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 tree select](checkpoints/P03-TREE-SELECT.md) extends P03-004 with attendee groups. P03-028 now supports filtering, static and lazy sources, nested labels, disabled descendants, unknown keys and typed renderNode. The normalization helper has a verified baseline. The overall component remains partial.
 
 [P03 chips](checkpoints/P03-CHIP.md) adds editable training topics to P03-004. P03-008 covers paste, validation, locked entries, folding and keyboard interaction. The Angular comparison remains partial. Next add multi-date selection under P03-009.
+
+[P03 calendar chips](checkpoints/P03-CHIP-CALENDAR.md) closes P03-004. A series can now exclude individual days within its range. Desktop and mobile browser tests submit and compare both complete schedules. They also exercise validation, unregistration, disabled values and reset. P03-009 has four verified type aliases. The overall calendar port remains partial.

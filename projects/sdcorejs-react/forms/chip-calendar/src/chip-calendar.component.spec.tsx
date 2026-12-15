@@ -1,0 +1,210 @@
+import type {} from '@testing-library/jest-dom/vitest';
+import { ConfigProvider } from 'antd';
+import { createRef, useState } from 'react';
+import { act, render, renderHook, screen, within, fireEvent, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+import { SdCoreProvider } from '../../../core/index.js';
+import { SdDateTimeService } from '../../../services/date-time/index.js';
+import { useSdForm } from '../../models/index.js';
+import {
+  SdChipCalendar,
+  type SdChipCalendarModel,
+  type SdChipCalendarProps,
+  type SdChipCalendarRef,
+} from '../index.js';
+import { calendarDays, firstDay, offsetMonth, wireDays } from './chip-calendar.adapter.js';
+
+function Example({ model: initial, ...props }: SdChipCalendarProps) {
+  const [value, change] = useState<SdChipCalendarModel>(initial);
+  return (
+    <ConfigProvider theme={{ token: { motion: false } }}>
+      <SdChipCalendar
+        label="Sessions"
+        startAt="2026/03/08"
+        {...props}
+        model={value}
+        onModelChange={(v) => {
+          change(v);
+          props.onModelChange?.(v);
+        }}
+      />
+    </ConfigProvider>
+  );
+}
+const trigger = () => screen.getByRole('button', { name: 'Sessions' });
+const date = (day: number) => new Date(2026, 2, day);
+const cell = (day: number) => within(screen.getByRole('table')).getByText(String(day));
+it('normalizes mixed models once and sorts only the visible list', () => {
+  const send = vi.fn();
+  const ref = createRef<SdChipCalendarRef>();
+  const input = [date(11), date(7).getTime(), '2026/03/11', 'bad', date(7).toUTCString()];
+  render(<Example model={input} onModelChange={send} ref={ref} />);
+  expect(screen.getAllByRole('group').map((v) => v.getAttribute('aria-label'))).toEqual([
+    '07/03/2026',
+    '11/03/2026',
+  ]);
+  expect(send).not.toHaveBeenCalled();
+  act(() => ref.current?.onSelectDate(date(9)));
+  expect(send).toHaveBeenCalledExactlyOnceWith(['2026/03/11', '2026/03/07', '2026/03/09']);
+  expect(input).toHaveLength(5);
+  expect(ref.current?.formControl.dirty).toBe(true);
+});
+it('reads zoned instants and serializes each midnight once across DST', () => {
+  const dates = new SdDateTimeService('America/Los_Angeles');
+  const days = calendarDays(
+    ['2026-03-08T03:00:00.000Z', '2026/03/08', 'Mon, 09 Mar 2026 07:00:00 GMT', 0],
+    dates,
+  );
+  expect(days).toEqual(['2026/03/07', '2026/03/08', '2026/03/09', '1969/12/31']);
+  const values = wireDays(days, dates, 'ISOString');
+  expect(values.slice(0, 3)).toEqual([
+    '2026-03-07T08:00:00.000Z',
+    '2026-03-08T08:00:00.000Z',
+    '2026-03-09T07:00:00.000Z',
+  ]);
+  expect(calendarDays(values, dates)).toEqual(days);
+  expect(calendarDays(wireDays(days, dates, 'UTCString'), dates)).toEqual(days);
+});
+it('registers wire values, resolves count errors and preserves one event per toggle', async () => {
+  const { result } = renderHook(() => useSdForm());
+  const order: string[] = [];
+  const ref = createRef<SdChipCalendarRef>();
+  render(
+    <SdCoreProvider configuration={{ timeZone: 'Asia/Ho_Chi_Minh' }}>
+      <Example
+        required
+        clearable
+        minCount={2}
+        name="days"
+        form={result.current}
+        transform="UTCString"
+        ref={ref}
+        onModelChange={(v) => order.push('model ' + v.length)}
+        onSdChange={(v) => order.push('change ' + v.length)}
+      />
+    </SdCoreProvider>,
+  );
+  expect(result.current.valid).toBe(false);
+  act(() => result.current.markAllAsTouched());
+  expect(trigger()).toHaveAccessibleDescription('Vui lòng nhập thông tin');
+  act(() => ref.current?.onSelectDate(date(8)));
+  expect(trigger()).toHaveAccessibleDescription('Vui lòng nhập ít nhất 2 giá trị');
+  act(() => ref.current?.onSelectDate(date(9)));
+  expect(result.current.valid).toBe(true);
+  expect(result.current.value).toEqual({
+    days: ['Sat, 07 Mar 2026 17:00:00 GMT', 'Sun, 08 Mar 2026 17:00:00 GMT'],
+  });
+  expect(order).toEqual(['model 1', 'change 1', 'model 2', 'change 2']);
+  expect(screen.queryByRole('button', { name: 'Bỏ hết ngày' })).toBeNull();
+});
+it('enforces min, max, filter and locks while allowing removal against a changed filter', async () => {
+  const user = userEvent.setup();
+  const send = vi.fn();
+  render(
+    <Example
+      minDate="2026/03/05"
+      maxDate="2026/03/10"
+      model={['2026/03/07', '2026/03/08']}
+      maxCount={2}
+      dateFilter={(day) => day.getDate() !== 8}
+      removable={(key) => key !== '2026/03/07'}
+      onSdChange={send}
+    />,
+  );
+  await user.click(trigger());
+  expect(cell(8)).toHaveAttribute('aria-pressed', 'true');
+  expect(cell(8)).toHaveAttribute('aria-disabled', 'false');
+  expect(cell(9)).toHaveAttribute('aria-disabled', 'true');
+  await user.click(cell(9));
+  await user.click(cell(7));
+  expect(send).not.toHaveBeenCalled();
+  await user.click(cell(8));
+  expect(send).toHaveBeenCalledExactlyOnceWith(['2026/03/07']);
+  for (const day of [4, 7, 8, 11]) expect(cell(day)).toHaveAttribute('aria-disabled', 'true');
+  for (const day of [5, 9, 10]) expect(cell(day)).toHaveAttribute('aria-disabled', 'false');
+  await user.click(cell(10));
+  expect(send).toHaveBeenLastCalledWith(['2026/03/07', '2026/03/10']);
+  expect(cell(10)).toHaveFocus();
+  expect(screen.getByText(/Đã đủ 2 ngày/)).toBeVisible();
+});
+it('stays open across keyboard selection and clear, then returns focus on Escape', async () => {
+  const user = userEvent.setup();
+  const ref = createRef<SdChipCalendarRef>();
+  const send = vi.fn();
+  render(
+    <Example
+      ref={ref}
+      model={['2026/03/12']}
+      removable={(day) => day !== '2026/03/12'}
+      clearable
+      onSdChange={send}
+    />,
+  );
+  trigger().focus();
+  await user.keyboard('{ArrowDown}');
+  expect(ref.current?.isOpen).toBe(true);
+  await waitFor(() => expect(cell(8)).toHaveFocus());
+  await user.keyboard('{ArrowRight}{Enter}');
+  expect(cell(9)).toHaveAttribute('aria-pressed', 'true');
+  await user.keyboard('{ArrowDown}');
+  expect(cell(16)).toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'Xoá hết' }));
+  expect(cell(12)).toHaveAttribute('aria-pressed', 'true');
+  expect(send).toHaveBeenLastCalledWith(['2026/03/12']);
+  expect(send).toHaveBeenCalledTimes(2);
+  await user.keyboard('{Escape}');
+  await waitFor(() => expect(trigger()).toHaveFocus());
+  expect(ref.current?.isOpen).toBe(false);
+  expect(ref.current?.formControl.touched).toBe(true);
+});
+it('selects the nearest month, prefers later on ties and clamps month stepping', () => {
+  expect(firstDay(['2026/03/09', '2026/03/07'], date(8), null)).toEqual(date(9));
+  expect(firstDay([], date(8), date(6))).toEqual(date(6));
+  expect(firstDay([], date(8), null)).toEqual(date(8));
+  expect(offsetMonth(new Date(2024, 0, 31), 1)).toEqual(new Date(2024, 1, 29));
+  expect(offsetMonth(new Date(2024, 1, 29), 12)).toEqual(new Date(2025, 1, 28));
+});
+it('folds displayed days and protects locked calendar keys during chip deletion and clear', async () => {
+  const user = userEvent.setup();
+  const send = vi.fn();
+  const ref = createRef<SdChipCalendarRef>();
+  render(
+    <Example
+      ref={ref}
+      maxVisible={1}
+      model={[date(9), date(5)]}
+      clearable
+      removable={(key) => key !== '2026/03/09'}
+      onSdChange={send}
+    />,
+  );
+  await user.click(screen.getByRole('button', { name: 'Xem thêm 1 ngày' }));
+  await user.keyboard('{Backspace}{Delete}');
+  expect(screen.getByRole('status')).toHaveTextContent('Không bỏ được ngày này');
+  act(() => ref.current?.remove('2026/03/09'));
+  expect(send).not.toHaveBeenCalled();
+  await user.click(screen.getByRole('button', { name: 'Bỏ hết ngày' }));
+  expect(send).toHaveBeenCalledExactlyOnceWith(['2026/03/09']);
+  act(() => ref.current?.clear());
+  expect(send).toHaveBeenCalledOnce();
+});
+it('follows late model updates and closes the popup when disabled without reopening', () => {
+  const ref = createRef<SdChipCalendarRef>();
+  const props = { label: 'Sessions', ref, model: [date(7)], onModelChange: vi.fn() };
+  const { rerender } = render(<SdChipCalendar {...props} />);
+  fireEvent.click(trigger());
+  expect(ref.current?.isOpen).toBe(true);
+  rerender(<SdChipCalendar {...props} disabled />);
+  expect(trigger()).toBeDisabled();
+  expect(ref.current?.isOpen).toBe(false);
+  act(() => ref.current?.clear());
+  rerender(<SdChipCalendar {...props} readonly />);
+  fireEvent.click(trigger());
+  expect(ref.current?.isOpen).toBe(false);
+  rerender(
+    <SdChipCalendar {...props} viewed model={[date(9), date(7)]} displayFormat="MM-dd" hyperlink="/dates" />,
+  );
+  expect(screen.getByRole('link')).toHaveTextContent('03-07, 03-09');
+  expect(props.onModelChange).not.toHaveBeenCalled();
+});

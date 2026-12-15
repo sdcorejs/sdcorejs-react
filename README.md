@@ -15,6 +15,7 @@ npm run dev
 | --- | --- |
 | `/#start`, `/#configuration`, `/#theme`, `/#i18n` | Cài đặt, cấu hình, theme và bản dịch |
 | `/#button`, `/#input`, `/#inline-text`, `/#operator` | Playground, mã nguồn, API, sự kiện và phương thức |
+| `/#chip-calendar` | Chọn nhiều ngày, di chuyển theo tháng và giữ ngày cố định |
 | `/#chip` | Dán nhiều chủ đề, kiểm tra mục trùng và xóa có điều kiện |
 | `/#select`, `/#tree-select`, `/#autocomplete`, `/#input-number` | Tìm kiếm và cập nhật model |
 | `/#label`, `/#date`, `/#date-range`, `/#datetime`, `/#time`, `/#time-range` | Liên kết nhãn, nhập ngày giờ, đặt bước phút và kiểm tra khoảng giờ |

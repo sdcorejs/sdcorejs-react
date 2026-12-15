@@ -83,6 +83,12 @@ try {
  export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
  // @ts-expect-error Datetime only accepts defined wire encodings
  export const badTransform = <SdDatetime transform="milliseconds" />
+ import {SdChipCalendar, type SdChipCalendarModel, type SdChipCalendarRemovable} from '@sdcorejs/react/forms/chip-calendar'
+ const sessions:SdChipCalendarModel = [new Date(0), 0, '2026/03/07']
+ const canRemove: SdChipCalendarRemovable = day=>day!=='2026/03/07'
+ export const Schedule = <SdChipCalendar model={sessions} removable={canRemove} startAt="TODAY" onSdChange={v=>v.map(s=>s.toUpperCase())} />
+ // @ts-expect-error values are calendar dates, timestamps or date strings
+ export const badCalendar = <SdChipCalendar model={[true]}/>
  import {SdChip, type SdChipValue} from '@sdcorejs/react/forms/chip'
  const tags: SdChipValue[] = [0,'a']
  export const StableTags = () => <SdChip model={tags} removable={v => v !== 0} onModelChange={v => v.map(String)}/>
@@ -197,6 +203,7 @@ try {
  assert.equal(sdIsEmpty([]),true)
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
+ assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
  assert.equal(root.SdInput,SdInput)
  assert.deepEqual(root.normalizeTreeSelectKeys([0,1],false),[0])

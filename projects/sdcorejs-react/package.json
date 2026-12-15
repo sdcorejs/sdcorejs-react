@@ -223,6 +223,10 @@
     "./forms/chip": {
       "types": "./dist/forms/chip/index.d.ts",
       "import": "./dist/forms/chip/index.js"
+    },
+    "./forms/chip-calendar": {
+      "types": "./dist/forms/chip-calendar/index.d.ts",
+      "import": "./dist/forms/chip-calendar/index.js"
     }
   },
   "peerDependencies": {
