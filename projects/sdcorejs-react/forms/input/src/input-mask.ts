@@ -63,10 +63,11 @@ export function sdCreateInputMask(
     let invalid = false;
     let remaining = required;
     let cursor = 0;
-    let offset = 0;
     let selectionStart = 0;
     let selectionEnd = 0;
-    for (const character of source) {
+    // DOM caret offsets and Angular mask slots both count UTF-16 code units.
+    for (let offset = 0; offset < source.length; offset++) {
+      const character = source.charAt(offset);
       for (;;) {
         const unit = units[cursor];
         if (unit === undefined) {
@@ -99,7 +100,6 @@ export function sdCreateInputMask(
         }
         cursor++;
       }
-      offset += character.length;
     }
     const status = invalid ? 'invalid' : !raw ? 'empty' : remaining ? 'incomplete' : 'valid';
     return { raw, display, status, selectionStart, selectionEnd };
@@ -108,7 +108,7 @@ export function sdCreateInputMask(
     inputMode: options.inputMode ?? (slots.every((slot) => slot.pattern.test('0')) ? 'numeric' : 'text'),
     maxDisplayLength: pattern.length,
     format(raw) {
-      const value = raw ?? '';
+      const value = raw == null ? '' : String(raw);
       return convert(value, false, value.length, value.length);
     },
     parse(display, start, end) {

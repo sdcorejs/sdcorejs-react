@@ -59,3 +59,21 @@ When autocomplete is omitted or empty, the input uses the valid HTML hint `off`.
 ## Conditions
 
 Pass an ordered array of `operators`, a controlled `operator` and `onOperatorChange`. A single entry synchronizes once without a trigger. With multiple choices, Alt + Down opens the [condition menu](../../components/operator/sd-operator.md). A change to NULL or NOT_NULL clears an existing value after the operator callback, locks the editor and leaves focus on the trigger. Other choices preserve text. Clear only changes the text model.
+
+## Mask compatibility
+
+In the `/#input` playground, select a preset from the mask selector. The helper shows the raw value. Change a middle digit to check how the formatted selection follows the edit. Try a tax code with ten digits and then add the optional three-digit branch.
+
+```tsx
+import { sdCreateInputMask } from '@sdcorejs/react/forms/input';
+
+const registration = sdCreateInputMask('LL-####', {
+  tokens: { L: { pattern: /[a-z]/i, transform: c => c.toUpperCase() } }
+});
+const entry = registration.parse('ab-1234', 1, 5);
+// entry.raw is 'AB1234', entry.display is 'AB-1234' and selection spans offsets 1 through 5.
+```
+
+Mask slots and selection offsets count UTF-16 code units. A character outside the basic multilingual plane can occupy two slots. Use a custom adapter if a field counts grapheme clusters. A parent update or a different mask cancels a pending composition. Keep custom adapter identity stable during an edit.
+
+[Direct comparison](../../../../scripts/parity/README.md) at `81176b46ae4ce4642163adc8b62b9a67483c4be8` covers the five presets, the resolver, the factory and the associated public types. The React factory clones a caller's regular expression to protect its lastIndex. The resolver can be called without arguments. The component's controlled state and inline behavior are tracked separately.

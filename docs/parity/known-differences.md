@@ -27,3 +27,9 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 [SdDate](../../projects/sdcorejs-react/forms/date/sd-date.md) uses an Ant Design text field with a native date input inside a guarded modal. A filtered date cannot be confirmed. Native calendar cells can remain selectable until validation. The date-time hook follows the nearest provider and invalid standalone zones throw RangeError. Use a configured IANA zone for consistent conversion across hosts.
 
 [SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) presents two native date controls in a shared modal. It waits for confirmation and does not emit a change on picker cancellation. Operator selection, the floating label and Material calendar header behavior remain open.
+
+[SdDatetime](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md) uses a native datetime-local input inside the dialog. The device controls the picker language and layout. Inline mode currently displays a borderless editor.
+
+## Input masks
+
+[The mask factory](../../projects/sdcorejs-react/forms/input/sd-input.md) protects the caller's regular expression state by cloning the pattern. The resolver permits an omitted argument. Slot counts, selections and status follow the pinned Angular UTF-16 behavior. The comparison matrix checks returned values separately from React composition handling.

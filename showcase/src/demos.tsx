@@ -9,6 +9,7 @@ import {
   type SdButtonType,
   type SdButtonSize,
   type SdInputRef,
+  type SdInputMaskPreset,
 } from '@sdcorejs/react';
 import { Playground, Choice, Toggle, Reference, Snippet } from './ui';
 
@@ -152,7 +153,16 @@ export function ButtonDemo() {
   );
 }
 
+const presets = [
+  { name: 'VN_PHONE', label: 'Số điện thoại', sample: '0901234567' },
+  { name: 'VN_ID', label: 'Số căn cước', sample: '001234567890' },
+  { name: 'VN_TAX_CODE', label: 'Mã số thuế', sample: '0123456789123' },
+  { name: 'BANK_ACCOUNT', label: 'Số tài khoản', sample: '0123456789' },
+  { name: 'BUSINESS_CODE', label: 'Mã doanh nghiệp', sample: 'ABCD1234' },
+] as const satisfies ReadonlyArray<{ name: SdInputMaskPreset; label: string; sample: string }>;
+
 export function InputDemo() {
+  const [mask, chooseMask] = useState<SdInputMaskPreset>();
   const [value, set] = useState<string | null>('Nguyễn Minh An'),
     [event, log] = useState('');
   const [required, requireValue] = useState(false),
@@ -165,6 +175,7 @@ export function InputDemo() {
   const [seed, recreate] = useState(0);
   const ref = useRef<SdInputRef>(null);
   const reset = () => {
+    chooseMask(undefined);
     set('Nguyễn Minh An');
     log('');
     requireValue(false);
@@ -184,7 +195,12 @@ export function CustomerName() {
   return <SdInput
     label={${JSON.stringify(label)}} size="${size}"
     model={name} onModelChange={setName}
-    minlength={3} maxlength={50}${Object.entries({ required, disabled, readonly, clearable })
+    ${mask ? 'mask="' + mask + '"' : 'minlength={3} maxlength={50}'}${Object.entries({
+      required,
+      disabled,
+      readonly,
+      clearable,
+    })
       .filter(([, on]) => on)
       .map(([key]) => '\n    ' + key)
       .join('')}${error ? '\n    inlineError="Tên đã tồn tại"' : ''}
@@ -201,6 +217,27 @@ export function CustomerName() {
             <label className="option">
               label
               <input value={label} maxLength={48} onChange={(e) => rename(e.target.value)} />
+            </label>
+            <label className="option">
+              mask
+              <select
+                value={mask ?? ''}
+                onChange={(e) => {
+                  const preset = presets.find((item) => item.name === e.target.value);
+                  chooseMask(preset?.name);
+                  rename(preset?.label ?? 'Tên khách hàng');
+                  set(preset?.sample ?? 'Nguyễn Minh An');
+                  log('');
+                  recreate((key) => key + 1);
+                }}
+              >
+                <option value="">Không định dạng</option>
+                {presets.map((preset) => (
+                  <option key={preset.name} value={preset.name}>
+                    {preset.name}
+                  </option>
+                ))}
+              </select>
             </label>
             <Choice label="size" values={sizes} value={size} set={resize} />
             <div className="switches">
@@ -226,11 +263,12 @@ export function CustomerName() {
             key={seed}
             ref={ref}
             label={label || 'Tên khách hàng'}
-            placeholder="Nhập họ và tên"
-            helperText="Từ 3 đến 50 ký tự"
+            mask={mask}
+            placeholder={mask ? undefined : 'Nhập họ và tên'}
+            helperText={mask ? 'Model gốc · ' + (value ?? 'null') : 'Từ 3 đến 50 ký tự'}
             name="customer"
-            minlength={3}
-            maxlength={50}
+            minlength={mask ? undefined : 3}
+            maxlength={mask ? undefined : 50}
             model={value}
             onModelChange={set}
             onSdChange={(v) => log('onSdChange · ' + JSON.stringify(v))}
@@ -248,6 +286,10 @@ export function CustomerName() {
       </Playground>
       <Reference name="SdInput" path="forms/input">
         <h2>Kiểm tra dữ liệu</h2>
+        <p>
+          Chọn một mẫu trong mục <code>mask</code>. Dấu phân cách được thêm khi hiển thị. Dữ liệu lưu trong
+          model chỉ gồm ký tự được chấp nhận. Thử sửa giữa chuỗi rồi xem vị trí con trỏ.
+        </p>
         <p>
           Thử nhập một ký tự rồi rời ô. Lỗi xuất hiện sau khi người dùng chạm hoặc sửa. Xóa bằng nút sẽ trả về{' '}
           <code>null</code>. Trường bắt buộc, chỉ đọc hoặc bị khóa ẩn nút xóa. Khi ứng dụng gán lại model,

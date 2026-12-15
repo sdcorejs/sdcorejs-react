@@ -33,3 +33,9 @@ TZ=America/Los_Angeles node scripts/parity/compare-time.mjs
 ```
 
 The script compares the non-import TypeScript syntax trees and then runs the pinned reference against the built React exports. It redirects the adapter and range imports to the same reference time module. It exercises a full day, malformed values, Date round trips and endpoint combinations under five sets of constraints. It leaves both checkouts unchanged. An independent package consumer verifies the type declarations. Verify browser behavior separately.
+
+## Reproduce the mask comparisons
+
+Run `npm run build:lib` and `node scripts/parity/compare-mask.mjs` with the reviewed Angular checkout available. The [script](compare-mask.mjs) reads the pinned, import-free input-mask source directly from Git. It executes the Angular adapter and the built React adapter against the same corpus of partial entries, formatted pastes, middle edits, custom tokens, literal prefixes and UTF-16 selection positions. It checks five presets and eleven custom patterns. Review the source in full before updating the fixed revision. The check never executes code from an arbitrary checkout or user-supplied commit.
+
+Run `npm run test:consumer` to verify all eleven public mask exports with strict declarations, rejected types and SSR. Browser input and focus require the separate showcase checks.

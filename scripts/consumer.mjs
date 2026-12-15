@@ -48,7 +48,22 @@ try {
     'consumer.tsx',
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
- import { SdInput } from '@sdcorejs/react/forms/input'
+ import { SdInput, SD_INPUT_MASKS, sdResolveInputMask, sdCreateInputMask, type SdInputMask, type SdInputMaskPreset, type SdInputMaskAdapter, type SdInputMaskInputMode, type SdInputMaskStatus, type SdInputMaskToken, type SdCreateInputMaskOptions, type SdInputMaskResult } from '@sdcorejs/react/forms/input'
+ const preset: SdInputMaskPreset = 'VN_PHONE'
+ const token: SdInputMaskToken = { pattern:/[A-Z]/i, transform:c=>c.toUpperCase() }
+ const inputMode: SdInputMaskInputMode = 'text'
+ const options: SdCreateInputMaskOptions = {tokens:{L:token},inputMode}
+ const factory: SdInputMaskAdapter = sdCreateInputMask('LL-##',options)
+ const business: SdInputMask = factory
+ const result: SdInputMaskResult = (sdResolveInputMask(business) ?? SD_INPUT_MASKS[preset]).parse('AB-12', 1, null)
+ export const status: SdInputMaskStatus = result.status
+ export const Business = () => <SdInput mask={business} model={result.raw} />
+ // @ts-expect-error a pattern string is not a preset identifier
+ export const badMask = <SdInput mask="LL-##" />
+ // @ts-expect-error consumer must treat caret offsets as read-only
+ result.selectionEnd=3
+ // @ts-expect-error a mask cannot return an arbitrary status
+ export const badStatus: SdInputMaskStatus = 'ready'
  import { SdLabel, type SdLabelProps } from '@sdcorejs/react/forms/label'
  const labelProps = { for:'work', required:'', label:'Work', labelId:'tag', description:'Email', helperText:'Company account' } satisfies SdLabelProps
  export const Label = () => <><SdLabel {...labelProps} /><input id="work" required /></>
@@ -160,6 +175,9 @@ try {
  assert.equal(sdIsEmpty(0),false)
  assert.equal(root.SdButton,SdButton)
  assert.equal(root.SdInput,SdInput)
+ assert.equal(root.sdResolveInputMask('VN_PHONE'),root.SD_INPUT_MASKS.VN_PHONE)
+ assert.equal(root.sdCreateInputMask('AA-##').parse('AB-12').raw,'AB12')
+ assert.match(renderToString(h(SdInput,{mask:'VN_PHONE',model:'0901234567'})),/0901 234 567/)
  assert.equal(root.SdCoreProvider,SdCoreProvider)
  function Consumer(){ return h(SdButton,{title:useSdI18n().t('core.common.cancel')}) }
  const html=renderToString(h(root.SdCoreProvider,{configuration:{language:'en'}},h(Consumer),h(SdInput,{model:'Alpha',label:'Customer'})))

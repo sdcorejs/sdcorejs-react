@@ -242,3 +242,66 @@ it('uses a valid autocomplete fallback and preserves an explicit browser hint', 
   view.rerender(<SdInput label="Name" autocomplete="given-name" />);
   expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'given-name');
 });
+
+it('cancels a pending masked composition on a parent reset or a mask switch', () => {
+  const send = vi.fn();
+  const { rerender } = render(<SdInput model="0901" mask="VN_PHONE" onModelChange={send} />);
+  const input = screen.getByRole('textbox');
+  fireEvent.compositionStart(input);
+  fireEvent.change(input, { target: { value: '09012' } });
+  expect(input).toHaveValue('09012');
+  rerender(<SdInput model="0987654321" mask="VN_PHONE" onModelChange={send} />);
+  expect(input).toHaveValue('0987 654 321');
+  fireEvent.compositionEnd(input);
+  expect(send).not.toHaveBeenCalled();
+  fireEvent.compositionStart(input);
+  fireEvent.change(input, { target: { value: '0987x' } });
+  rerender(<SdInput model="0987654321" mask="VN_ID" onModelChange={send} />);
+  expect(input).toHaveValue('0987 6543 21');
+  fireEvent.compositionEnd(input);
+  expect(send).not.toHaveBeenCalled();
+});
+it('passes raw values through custom adapters, render slots and the readonly guard', () => {
+  const send = vi.fn();
+  const mask = {
+    format: (v: string | null | undefined) => ({
+      raw: v ?? '',
+      display: '[' + (v ?? '') + ']',
+      status: 'valid' as const,
+      selectionStart: 1,
+      selectionEnd: 1,
+    }),
+    parse: (v: string) => ({
+      raw: v.slice(1, -1),
+      display: v,
+      status: 'valid' as const,
+      selectionStart: 1,
+      selectionEnd: 1,
+    }),
+  };
+  const ref = createRef<SdInputRef>();
+  const { rerender } = render(
+    <SdInput label="Business" ref={ref} mask={mask} model="A" onModelChange={send} />,
+  );
+  const input = screen.getByRole('textbox');
+  expect(input).toHaveValue('[A]');
+  fireEvent.change(input, { target: { value: '[BB]' } });
+  expect(send).toHaveBeenCalledExactlyOnceWith('BB');
+  rerender(<SdInput ref={ref} model="BB" mask={mask} readonly onModelChange={send} />);
+  act(() => ref.current?.clear());
+  expect(send).toHaveBeenCalledTimes(1);
+  rerender(
+    <SdInput
+      ref={ref}
+      model="BB"
+      mask={mask}
+      viewed
+      renderView={(value, display) => (
+        <span>
+          {value} / {display}
+        </span>
+      )}
+    />,
+  );
+  expect(screen.getByText('BB / [BB]')).toBeVisible();
+});

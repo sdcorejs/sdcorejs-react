@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-DATETIME.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P03-MASK.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -22,6 +22,6 @@ Work in phase order. Within phases first settle shared types, then behavior, ada
 
 ## Current integration
 
-See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified component scope is currently SdLabel. The latest label decision does not change the status of its parent form controls. The 17 verified symbols include the label, date-time service and 15 utility and clock contracts.
+See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified component scope is currently SdLabel. The latest label decision does not change the status of its parent form controls. The 28 verified symbols include the label, date-time service, 11 mask exports and 15 utility and clock contracts.
 
-Resume P03. Check the remaining operator, inline, mask and template behavior against the canonical input and its tests. Review calendar differences in P03-010 through P03-012 and extend the multi-field example in P03-004. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.
+Resume P03. Implement P03-014 inline text and integrate the editor with SdInput. Recheck inline, operator and template interactions against the canonical input tests. Review calendar differences in P03-010 through P03-012 and extend the multi-field example in P03-004. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.

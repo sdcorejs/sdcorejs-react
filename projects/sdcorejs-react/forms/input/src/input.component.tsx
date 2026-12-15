@@ -48,8 +48,11 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   const input = useRef<InputRef>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const composing = useRef(false);
-  const [draft, setDraft] = useState<string>();
+  const [composition, setComposition] = useState<{
+    adapter: SdInputMaskAdapter;
+    model: typeof model;
+    draft?: string;
+  }>();
   const mask = sdResolveInputMask(props.mask);
   const [edit, setEdit] = useState<{ adapter: SdInputMaskAdapter; result: SdInputMaskResult }>();
   // Parsing can reject a character even if formatting the accepted raw text would look valid.
@@ -66,6 +69,10 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   });
   const { disabled, readonly, required, isViewed, isInline, visibleErrorMessage: error } = field;
   const editable = !disabled && !readonly && !isViewed;
+  // A parent write or a new mask owns the next value, even during an IME session.
+  if (composition && (!editable || composition.model !== model || composition.adapter !== mask))
+    setComposition(undefined);
+  const draft = composition?.draft;
   const empty = sdIsEmpty(model);
   const length = model?.length ?? 0;
   const exceeded = !!maxlength && maxlength > 0 && length > maxlength;
@@ -79,15 +86,14 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   }
   function clear() {
     if (!editable || empty) return;
-    setDraft(undefined);
-    composing.current = false;
+    setComposition(undefined);
     change(null);
     props.onCleared?.();
   }
-  function readInput(target: HTMLInputElement) {
+  function readInput(target: HTMLInputElement, finishing = false) {
     if (!editable) return;
     if (!mask) return change(target.value);
-    if (composing.current) return setDraft(target.value);
+    if (composition && !finishing) return setComposition({ ...composition, draft: target.value });
     const result = mask.parse(target.value, target.selectionStart, target.selectionEnd);
     setEdit({ adapter: mask, result });
     change(result.raw);
@@ -227,13 +233,12 @@ export function SdInput({ ref, ...props }: SdInputProps) {
           data-error-message={field.errorMessage}
           onChange={(event) => readInput(event.currentTarget)}
           onCompositionStart={() => {
-            if (mask && editable) composing.current = true;
+            if (mask && editable) setComposition({ adapter: mask, model });
           }}
           onCompositionEnd={(event) => {
-            if (!composing.current) return;
-            composing.current = false;
-            setDraft(undefined);
-            readInput(event.currentTarget);
+            if (!composition) return;
+            setComposition(undefined);
+            readInput(event.currentTarget, true);
           }}
           onFocus={() => {
             if (disabled) return;
@@ -249,8 +254,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
             props.onSdBlur?.(value);
           }}
           onKeyUp={(event) => {
-            if (disabled || event.key !== 'Enter' || event.nativeEvent.isComposing || composing.current)
-              return;
+            if (disabled || event.key !== 'Enter' || event.nativeEvent.isComposing || composition) return;
             const value = trim();
             props.onKeyupEnter?.(value);
             if (props.blurOnEnter) {

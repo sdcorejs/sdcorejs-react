@@ -36,3 +36,38 @@ describe('input mask adapters', () => {
     expect(() => sdCreateInputMask('...')).toThrow();
   });
 });
+
+it('counts UTF-16 code units like DOM selections in custom slots', () => {
+  const adapter = sdCreateInputMask('XX', { tokens: { X: { pattern: /./u } } });
+  expect(adapter.parse('👩', 1, 2)).toEqual({
+    raw: '👩',
+    display: '👩',
+    status: 'valid',
+    selectionStart: 1,
+    selectionEnd: 2,
+  });
+});
+it('tracks transformed characters, prefix literals and paste selections independently', () => {
+  const adapter = sdCreateInputMask('LL-####', {
+    tokens: { L: { pattern: /[a-z]/gi, transform: (c) => c.toUpperCase() } },
+  });
+  expect(adapter.parse('ab-1234', 1, 5)).toEqual({
+    raw: 'AB1234',
+    display: 'AB-1234',
+    selectionStart: 1,
+    selectionEnd: 5,
+    status: 'valid',
+  });
+  expect(SD_INPUT_MASKS.VN_PHONE.parse('0901 88 567', 7, 7)).toEqual({
+    raw: '090188567',
+    display: '0901 885 67',
+    selectionStart: 7,
+    selectionEnd: 7,
+    status: 'incomplete',
+  });
+  expect(sdCreateInputMask('+84 ####').parse('+84 1844', 4, 8)).toMatchObject({
+    selectionStart: 0,
+    selectionEnd: 8,
+    raw: '1844',
+  });
+});

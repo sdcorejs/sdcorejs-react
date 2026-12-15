@@ -10814,169 +10814,151 @@
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCreateInputMaskOptions",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputMask",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputMaskAdapter",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputMaskInputMode",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputMaskPreset",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputMaskResult",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputMaskStatus",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputMaskToken",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdCreateInputMask",
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
+        "React clones regular expressions to preserve the caller’s lastIndex."
       ]
     },
     {
@@ -10984,16 +10966,16 @@
       "angularPath": "forms/input/src/input-mask.ts",
       "task": "P03-015",
       "reactPath": "forms/input",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled string model, React refs and render slots. No operator chip."
+        "React also accepts an omitted argument."
       ]
     },
     {

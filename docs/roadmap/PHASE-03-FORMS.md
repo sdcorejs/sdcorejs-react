@@ -70,3 +70,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 calendar range](checkpoints/P03-RANGE.md) adds separate endpoints with one aggregate form registration, independent midnight conversion, inclusive calendar summaries, grouped events, cancellation on parent reset and shared selection. P03-011 remains partial for operators, floating labels and Angular close-event details.
 
 [P03 date and time](checkpoints/P03-DATETIME.md) implements P03-012 typed drafts, keyboard confirmation, time-zone aware output and native picker confirmation at minute and second precision. All declared Angular inputs and events have a React counterpart. The native panel, inline face and edge cases in the module contract keep the component partial.
+
+[P03 masks](checkpoints/P03-MASK.md) verifies the eleven public mask contracts in P03-015. The reference run exposed a mismatch in UTF-16 offsets with custom tokens. A separate regression test protects parent updates during composition. P03-003 still needs the inline editor integration.
