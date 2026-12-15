@@ -102,9 +102,9 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 | SdTable | `sd-table` | `components/table/src/table.component.ts` | `components/table` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/table/src/table-data.spec.ts` |
 | SdTabRouterOutletComponent | `sd-tab-router-outlet` | `components/tab-router/src/components/tab-router-outlet/tab-router-outlet.component.ts` | — | unported | baseline | — | — |
 | SdTextarea | `sd-textarea` | `forms/textarea/src/textarea.component.ts` | `forms/textarea` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/textarea/src/textarea.component.spec.tsx` |
-| SdTime | `sd-time` | `forms/time/src/time.component.ts` | — | unported | baseline | — | — |
+| SdTime | `sd-time` | `forms/time/src/time.component.ts` | `forms/time` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/time/src/time-picker.adapter.spec.ts` |
 | SdTimeline | `sd-timeline` | `components/timeline/src/timeline.component.ts` | — | unported | baseline | — | — |
-| SdTimeRange | `sd-time-range` | `forms/time-range/src/time-range.component.ts` | — | unported | baseline | — | — |
+| SdTimeRange | `sd-time-range` | `forms/time-range/src/time-range.component.ts` | `forms/time-range` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `forms/time-range/src/time-range-value.spec.ts` |
 | SdTree | `sd-tree` | `components/tree/src/tree.component.ts` | `components/tree` | partial | compared `81176b46ae4ce4642163adc8b62b9a67483c4be8` | See module contract. Full Angular behavior remains under review. | `components/tree/src/tree.component.spec.tsx` |
 | SdTreeSelect | `sd-tree-select` | `forms/tree-select/src/tree-select.component.ts` | — | unported | baseline | — | — |
 | SdUploadFile | `sd-upload-file` | `components/upload-file/src/upload-file.component.ts` | — | unported | baseline | — | — |

@@ -60,3 +60,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03 operator](checkpoints/P03-OPERATOR.md) connects P04-017 to SdInput. All directly declared SdInput bindings now have public counterparts. This static result alone does not verify transforms, behavior or styling. Continue number and selection adapters separately.
 
 [P03 temporal values](checkpoints/P03-TEMPORAL.md) establishes the time-only model, range constraints, local calendar-day behavior and timestamp serialization. Tests run independently in Asia/Ho_Chi_Minh and America/Los_Angeles. UI controls have separate evidence.
+
+[P03 time editors](checkpoints/P03-TIME.md) adds keyboard controls, local drafts, one aggregate registry entry per range, bounded picker confirmation, static views and two interactive examples. Keep the parity state partial pending an independent Angular interaction comparison.

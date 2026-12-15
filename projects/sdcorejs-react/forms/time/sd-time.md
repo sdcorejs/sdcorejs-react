@@ -10,3 +10,19 @@ Compared [Angular v19 forms/time](https://github.com/sdcorejs/sdcorejs-angular/t
 | time.component.html and styles | Named field and accessible picker action. Arrow keys step through valid minutes. Disabled, readonly and viewed policies are independent. |
 
 Use `sdValidateTime('08:17', { min: '08:02', step: 15 })` to test alignment. It returns null for a valid value. Model and picker behavior have separate verification.
+
+## Controlled example
+
+```tsx
+import { useState } from 'react';
+import { SdTime, type SdTimeModelValue } from '@sdcorejs/react/forms/time';
+
+export function Appointment() {
+  const [time, setTime] = useState<SdTimeModelValue>('08:00');
+  return <SdTime label="Appointment" model={time} onModelChange={setTime} min="08:00" max="17:00" step={15} clearable />;
+}
+```
+
+Use the clock button or Alt + ArrowDown. Escape discards the draft. Confirmation requires a valid minute value and restores focus. ArrowUp and ArrowDown increment and decrement by the step with inclusive clamping. A complete time outside the constraints still updates the text model and fails validation. Incomplete or malformed text stays local. A change to the external value discards that draft.
+
+The editor uses Ant Design Input, a visible label and an SdModal with the browser time input. Picker layout follows the device locale. The Angular Material floating-label animation and its spinner are absent. The floatLabel prop is accepted for migration. It has no visual effect. Use a ref for focus, open, clear and formControl. The showcase route is `/#time`.

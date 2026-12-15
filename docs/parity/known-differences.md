@@ -13,3 +13,7 @@ The button uses a native MouseEvent. Its string icon adapter maps common names. 
 The input accepts controlled strings with null for explicit clear and undefined for an unset model. React refs expose supported methods. Readonly and disabled also guard imperative clear. The registry manages interaction state, while the caller resets values. The [condition trigger](../../projects/sdcorejs-react/components/operator/sd-operator.md) respects explicit disabled and read-only states. See [input](../../projects/sdcorejs-react/forms/input/sd-input.md).
 
 The input uses autocomplete="off" for an unspecified hint. The generated ID fallback in Angular fails the HTML autocomplete-valid accessibility check.
+
+## Time-only editors
+
+[SdTime](../../projects/sdcorejs-react/forms/time/sd-time.md) and [SdTimeRange](../../projects/sdcorejs-react/forms/time-range/sd-time-range.md) keep wall-clock strings and local incomplete text. A native time field inside SdModal replaces the CDK spinner. Static labels remain visible and picker presentation depends on the device locale. Cross-browser picker interaction and an independent comparison of the full Angular event sequence remain open.

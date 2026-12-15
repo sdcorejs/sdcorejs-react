@@ -309,3 +309,38 @@ for (const product of [false, true]) {
     await expect(demo.getByText('Đã xóa Mẫu 02')).toBeVisible();
   });
 }
+test('time-only keyboard edits, picker cancellation, focus and range errors', async ({ page }) => {
+  await page.goto('/#time');
+  const stage = page.locator('.stage');
+  const box = stage.getByRole('textbox', { name: 'Giờ hẹn' });
+  await box.press('ArrowUp');
+  await expect(box).toHaveValue('08:15');
+  await box.press('Alt+ArrowDown');
+  const dialog = page.getByRole('dialog');
+  const picker = dialog.locator('input[type=time]');
+  await expect(picker).toHaveValue('08:15');
+  await picker.fill('08:19');
+  const confirm = dialog.getByRole('button', { name: 'Xác nhận' });
+  await expect(confirm).toBeDisabled();
+  await inspect(page);
+  await picker.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(box).toBeFocused();
+  await expect(box).toHaveValue('08:15');
+  await stage.getByRole('button', { name: /Mở bộ chọn giờ/ }).click();
+  await expect(picker).toHaveValue('08:15');
+  await picker.fill('09:30');
+  await confirm.click();
+  await expect(box).toHaveValue('09:30');
+  await expect(box).toBeFocused();
+  await inspect(page);
+  await page.goto('/#time-range');
+  const from = stage.getByRole('textbox', { name: 'Ca làm việc: Từ' });
+  await from.fill('18:00');
+  await expect(stage.getByRole('alert')).toContainText('không được sau');
+  await inspect(page);
+  await from.fill('7:30');
+  await expect(from).toHaveValue('07:30');
+  await expect(stage.getByRole('alert')).toHaveCount(0);
+  await inspect(page);
+});

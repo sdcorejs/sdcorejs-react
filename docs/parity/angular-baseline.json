@@ -12213,13 +12213,12 @@
       "name": "SdTimeRange",
       "angularPath": "forms/time-range/src/time-range.component.ts",
       "task": "P03-027",
-      "reactPath": null,
+      "reactPath": "forms/time-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -12242,23 +12241,38 @@
         "hyperlink",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdFocus",
         "sdBlur"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/time-range/src/time-range-value.spec.ts",
+        "forms/time-range/src/time-range.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTimeRangeModelValue",
       "angularPath": "forms/time-range/src/time-range.component.ts",
       "task": "P03-027",
-      "reactPath": null,
+      "reactPath": "forms/time-range",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time-range/src/time-range-value.spec.ts",
+        "forms/time-range/src/time-range.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdDateTimePickerAdapter",
@@ -12417,13 +12431,12 @@
       "name": "SdTime",
       "angularPath": "forms/time/src/time.component.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -12447,23 +12460,40 @@
         "hyperlink",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdFocus",
         "sdBlur"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ],
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts",
+        "forms/time/src/time.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTimeModelValue",
       "angularPath": "forms/time/src/time.component.ts",
       "task": "P03-026",
-      "reactPath": null,
+      "reactPath": "forms/time",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "forms/time/src/time-picker.adapter.spec.ts",
+        "forms/time/src/time-value.spec.ts",
+        "forms/time/src/time.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "See module contract. Full Angular behavior remains under review."
+      ]
     },
     {
       "name": "SdTreeSelect",

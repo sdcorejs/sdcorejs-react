@@ -1,0 +1,116 @@
+import { useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { useSdI18n } from '../../../core/index.js';
+import { useSdFormControl, type SdFormControl } from '../../models/index.js';
+import { safeViewLink } from '../../input/src/input.adapter.js';
+import { sdValidateTime, sdNormalizeTime } from './time-value.js';
+import { TimeEditor, minuteStep, type TimeProps, type EditorRef } from './time-editor.js';
+
+export type SdTimeModelValue = string | null | undefined;
+export interface SdTimeProps extends TimeProps<SdTimeModelValue> {
+  ref?: Ref<SdTimeRef>;
+  placeholder?: string;
+  ariaLabel?: string;
+  floatLabel?: 'auto' | 'always';
+}
+export interface SdTimeRef extends EditorRef {
+  readonly formControl: SdFormControl<SdTimeModelValue>;
+  clear(): void;
+}
+export function SdTime({ ref, ...props }: SdTimeProps) {
+  const { model, label, helperText, autoId, min, max } = props;
+  const { t } = useSdI18n();
+  const id = 'T' + useId();
+  const editor = useRef<EditorRef>(null);
+  const [draft, edit] = useState<{ base: SdTimeModelValue; text: string }>();
+  if (draft && draft.base !== model) edit(undefined);
+  const value = draft?.base === model && draft ? draft.text : (sdNormalizeTime(model) ?? model ?? '');
+  const step = minuteStep(props.step);
+  const code = sdValidateTime(value, { min, max, step });
+  const field = useSdFormControl<SdTimeModelValue>({
+    ...props,
+    name: props.name ?? id,
+    empty: !value.trim(),
+    requiredMessage: t('core.form.time.required'),
+    validationError: code
+      ? t(code === 'time' ? 'core.form.time.invalid' : `core.form.time.${code}`, {
+          min: min ?? '',
+          max: max ?? '',
+          step,
+        })
+      : undefined,
+  });
+  const editable = !field.disabled && !field.readonly && !field.isViewed;
+  const error = field.visibleErrorMessage;
+  function commit(text: string) {
+    if (!editable) return;
+    field.markAsDirty();
+    const next = sdNormalizeTime(text);
+    if (!next && text.trim()) {
+      edit({ base: model, text });
+      return;
+    }
+    edit(undefined);
+    if (next === (model ?? null)) return;
+    props.onModelChange?.(next);
+    props.onSdChange?.(next);
+  }
+  useImperativeHandle(ref, () => ({
+    formControl: field,
+    focus: () => editor.current?.focus(),
+    open: () => editor.current?.open(),
+    clear() {
+      if (!editable || (!value && model == null)) return;
+      field.markAsTouched();
+      commit('');
+    },
+  }));
+  const href = safeViewLink(props.hyperlink);
+  return (
+    <div className="sd-time">
+      {label && (
+        <label htmlFor={field.isViewed ? undefined : id}>
+          {label}
+          {field.required && <span aria-hidden="true"> *</span>}
+        </label>
+      )}
+      {field.isViewed ? (
+        href ? (
+          <a href={href}>{value || '--'}</a>
+        ) : (
+          <span>{value || '--'}</span>
+        )
+      ) : (
+        <TimeEditor
+          ref={editor}
+          {...props}
+          id={id}
+          name={field.name}
+          label={props.ariaLabel || label || props.placeholder || field.name}
+          autoId={autoId ? 'forms-time-' + autoId : undefined}
+          value={value}
+          step={step}
+          inline={field.isInline}
+          appearance={props.appearance ?? props.form?.appearance}
+          disabled={field.disabled}
+          readonly={field.readonly}
+          error={error}
+          description={error || helperText ? id + '-note' : undefined}
+          onInput={commit}
+          onBlur={() => {
+            field.markAsTouched();
+            props.onSdBlur?.(model);
+          }}
+        />
+      )}
+      {!field.isViewed && (error || helperText) && (
+        <span
+          id={id + '-note'}
+          role={error ? 'alert' : undefined}
+          className={error && props.hideInlineError ? 'sd-time__sr' : undefined}
+        >
+          {error || helperText}
+        </span>
+      )}
+    </div>
+  );
+}

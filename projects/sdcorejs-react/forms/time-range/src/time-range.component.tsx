@@ -1,0 +1,162 @@
+import { useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { useSdI18n } from '../../../core/index.js';
+import { useSdFormControl, type SdFormControl } from '../../models/index.js';
+import { safeViewLink } from '../../input/src/input.adapter.js';
+import { sdNormalizeTime } from '../../time/src/time-value.js';
+import { TimeEditor, minuteStep, type TimeProps, type EditorRef } from '../../time/src/time-editor.js';
+import { sdValidateTimeRange, type SdTimeRangeValue } from './time-range-value.js';
+
+export type SdTimeRangeModelValue = SdTimeRangeValue | null | undefined;
+export interface SdTimeRangeProps extends TimeProps<SdTimeRangeModelValue> {
+  ref?: Ref<SdTimeRangeRef>;
+  fromPlaceholder?: string;
+  toPlaceholder?: string;
+  allowOpenEnded?: boolean;
+}
+export interface SdTimeRangeRef {
+  readonly formControl: SdFormControl<SdTimeRangeModelValue>;
+  clear(): void;
+  focus(): void;
+}
+
+type Endpoint = 'from' | 'to';
+function useEndpoint(model: string | null | undefined) {
+  const [draft, edit] = useState<{ base: typeof model; text: string }>();
+  if (draft && draft.base !== model) edit(undefined);
+  return {
+    text: draft && draft.base === model ? draft.text : (sdNormalizeTime(model) ?? model ?? ''),
+    stage: (text?: string) => edit(text === undefined ? undefined : { base: model, text }),
+  };
+}
+
+export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
+  const { model, label, helperText, autoId, min, max, allowOpenEnded } = props;
+  const { t } = useSdI18n();
+  const id = 'R' + useId();
+  const editor = useRef<EditorRef>(null);
+  const from = useEndpoint(model?.from);
+  const to = useEndpoint(model?.to);
+  const ends = { from, to };
+  const step = minuteStep(props.step);
+  const code = sdValidateTimeRange({ from: from.text, to: to.text }, { min, max, step, allowOpenEnded });
+  const reason =
+    code &&
+    (
+      {
+        fromMin: 'min',
+        toMin: 'min',
+        fromMax: 'max',
+        toMax: 'max',
+        fromStep: 'step',
+        toStep: 'step',
+        fromTime: 'invalid',
+        toTime: 'invalid',
+        range: 'range',
+        incomplete: 'incomplete',
+        required: 'required',
+      } as const
+    )[code];
+  const field = useSdFormControl<SdTimeRangeModelValue>({
+    ...props,
+    name: props.name ?? id,
+    empty: !from.text.trim() || !to.text.trim(),
+    requiredMessage: t('core.form.time-range.required'),
+    validationError: reason
+      ? t(`core.form.time-range.${reason}`, {
+          min: min ?? '',
+          max: max ?? '',
+          step,
+        })
+      : undefined,
+  });
+  const editable = !field.disabled && !field.readonly && !field.isViewed;
+  const error = field.visibleErrorMessage;
+  function publish(next: SdTimeRangeValue) {
+    if (next.from === (model?.from ?? null) && next.to === (model?.to ?? null)) return;
+    props.onModelChange?.(next);
+    props.onSdChange?.(next);
+  }
+  function commit(side: Endpoint, text: string) {
+    if (!editable) return;
+    field.markAsDirty();
+    const value = sdNormalizeTime(text);
+    if (!value && text.trim()) {
+      ends[side].stage(text);
+      return;
+    }
+    ends[side].stage();
+    publish({ from: model?.from ?? null, to: model?.to ?? null, [side]: value });
+  }
+  useImperativeHandle(ref, () => ({
+    formControl: field,
+    focus: () => editor.current?.focus(),
+    clear() {
+      if (!editable || (!from.text && !to.text && !model?.from && !model?.to)) return;
+      field.markAsTouched();
+      field.markAsDirty();
+      from.stage();
+      to.stage();
+      publish({ from: null, to: null });
+    },
+  }));
+  const href = safeViewLink(props.hyperlink);
+  const summary = from.text || to.text ? (from.text || '…') + ' – ' + (to.text || '…') : '--';
+  const names = { from: t('core.form.time-range.from'), to: t('core.form.time-range.to') };
+  return (
+    <fieldset className="sd-time" aria-label={label || names.from + ' / ' + names.to}>
+      {label && (
+        <legend>
+          {label}
+          {field.required && <span aria-hidden="true"> *</span>}
+        </legend>
+      )}
+      {field.isViewed ? (
+        href ? (
+          <a href={href}>{summary}</a>
+        ) : (
+          <span>{summary}</span>
+        )
+      ) : (
+        <div className="sd-time__pair">
+          {(['from', 'to'] as const).map((side) => (
+            <div key={side}>
+              <label htmlFor={id + side}>{names[side]}</label>
+              <TimeEditor
+                {...props}
+                ref={side === 'from' ? editor : undefined}
+                id={id + side}
+                name={field.name + '-' + side}
+                label={label ? label + ': ' + names[side] : names[side]}
+                placeholder={side === 'from' ? props.fromPlaceholder : props.toPlaceholder}
+                autoId={autoId ? 'forms-time-' + autoId + '-' + side : undefined}
+                value={ends[side].text}
+                step={step}
+                inline={field.isInline}
+                appearance={props.appearance ?? props.form?.appearance}
+                clearable={props.clearable ?? true}
+                disabled={field.disabled}
+                readonly={field.readonly}
+                error={error}
+                description={error || helperText ? id + '-note' : undefined}
+                onInput={(text) => commit(side, text)}
+                onBlur={() => {
+                  field.markAsTouched();
+                  props.onSdBlur?.(model);
+                }}
+              />
+            </div>
+          ))}
+        </div>
+      )}
+      {!field.isViewed && (error || helperText) && (
+        <span
+          id={id + '-note'}
+          role={error ? 'alert' : undefined}
+          className={error && props.hideInlineError ? 'sd-time__sr' : undefined}
+        >
+          {error || helperText}
+        </span>
+      )}
+    </fieldset>
+  );
+}

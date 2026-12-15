@@ -4,6 +4,10 @@ import {
   SdInputColor,
   SdInputNumber,
   SdTextarea,
+  SdTime,
+  SdTimeRange,
+  type SdTimeModelValue,
+  type SdTimeRangeModelValue,
   type SdSelectValue,
 } from '@sdcorejs/react';
 import { field } from './fields';
@@ -15,6 +19,24 @@ const cities = [
 const cityProps = `label="Thành phố" items={${JSON.stringify(cities)}}
     valueField="id" displayField="name"`;
 export const editors = [
+  field<SdTimeModelValue>(
+    'time',
+    'SdTime',
+    'Nhập giờ theo định dạng HH:mm. Dùng phím ↑ hoặc ↓ để đổi 15 phút, Alt + ↓ để mở bộ chọn.',
+    '08:00',
+    'label="Giờ hẹn" step={15} clearable',
+    (p) => <SdTime {...p} label="Giờ hẹn" step={15} clearable />,
+    'SdTimeModelValue',
+  ),
+  field<SdTimeRangeModelValue>(
+    'time-range',
+    'SdTimeRange',
+    'Thử nhập giờ bắt đầu muộn hơn giờ kết thúc để kiểm tra ca làm việc.',
+    { from: '08:00', to: '17:00' },
+    'label="Ca làm việc" step={15}',
+    (p) => <SdTimeRange {...p} label="Ca làm việc" step={15} />,
+    'SdTimeRangeModelValue',
+  ),
   field<SdSelectValue>(
     'select',
     'SdSelect',
