@@ -213,6 +213,27 @@ function ImportedCodes() {
 }
 
 const importedSessions = ['2026/03/11', '2026/03/07', '2026/03/11'];
+function InlinePeriod() {
+  const [period, change] = useState<SdDateRangeModelValue>({ from: '2026/03/07', to: '2026/03/09' });
+  return (
+    <section aria-label="Kỳ đối soát">
+      <h2>Sửa kỳ đối soát ngay trong dòng</h2>
+      <p>Chọn ngày đầu rồi nhấn Esc nếu chưa có ngày cuối. Mở lại lịch để chọn tiếp.</p>
+      <div className="input-example">
+        <SdDateRange
+          label="Kỳ đối soát"
+          viewed="inline"
+          model={period}
+          onModelChange={change}
+          autoId="reconciliation"
+          renderLabel={(label) => <span>{label}</span>}
+          renderView={(_, text) => <strong>{text || 'Chưa đặt kỳ'}</strong>}
+        />
+      </div>
+    </section>
+  );
+}
+
 function InlineHandover() {
   const [day, setDay] = useState<SdDateModelValue>('2026/03/07');
   return (
@@ -628,6 +649,7 @@ export const editors = [
     'label="Kỳ báo cáo" clearable',
     (p) => <SdDateRange {...p} label="Kỳ báo cáo" clearable />,
     'SdDateRangeModelValue',
+    <InlinePeriod />,
   ),
   field<SdDatetimeModelValue>(
     'datetime',

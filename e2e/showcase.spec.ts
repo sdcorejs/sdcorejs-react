@@ -1012,6 +1012,36 @@ test('date range announces inclusive days and supports a pending start, keyboard
   await expect(feedback).toContainText('onModelChange × 3');
   await inspect(page);
 });
+test('date range inline keeps its pending start on Escape and restores focus after selection and clear', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/#date-range');
+  const area = page.getByRole('region', { name: 'Kỳ đối soát' });
+  const edit = area.getByRole('button', { name: 'Chỉnh sửa Kỳ đối soát' });
+  const cell = (n: string) => area.getByRole('table').getByText(n, { exact: true });
+  await expect(area.getByRole('textbox')).toHaveCount(0);
+  await expect(edit).toHaveAccessibleDescription('07/03/2026 → 09/03/2026');
+  await edit.press('Space');
+  await expect(cell('7')).toBeFocused();
+  if (isMobile) await cell('10').tap();
+  else await cell('10').click();
+  await expect(area.getByRole('status')).toHaveText('Chọn ngày kết thúc');
+  await inspect(page);
+  await page.keyboard.press('Escape');
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveAccessibleDescription('10/03/2026 →');
+  await edit.press('Enter');
+  await expect(cell('10')).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveAccessibleDescription('10/03/2026 → 11/03/2026');
+  await area.getByRole('button', { name: 'Xóa khoảng ngày' }).press('Enter');
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveAccessibleDescription('Chưa đặt kỳ');
+  await inspect(page);
+});
 test('datetime edits, second precision, dialog dismissal and confirmation', async ({ page }) => {
   await page.goto('/#datetime');
   const stage = page.locator('.stage');

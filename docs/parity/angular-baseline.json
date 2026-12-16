@@ -10273,11 +10273,10 @@
         "transform",
         "model",
         "operators",
-        "operator"
-      ],
-      "missingProperties": [
+        "operator",
         "floatLabel"
       ],
+      "missingProperties": [],
       "implementedEvents": [
         "modelChange",
         "sdChange",
@@ -10285,7 +10284,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The calendar publishes one pair per changed click. The condition menu stays accessible during no-data locks. Inline and floating labels remain under review."
+        "The calendar publishes one pair per changed click. The condition menu stays accessible during no-data locks. Two endpoint labels float independently. Inline and static templates follow controlled writes. Integrated verification pending."
       ],
       "verification": [
         "forms/date-range/src/date-range.component.spec.tsx",

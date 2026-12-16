@@ -10,7 +10,7 @@ Compared [Angular v19 forms/date-range](https://github.com/sdcorejs/sdcorejs-ang
 | Text input | Commit changed values on blur or Enter. Suppress the business callback when focus moves between endpoints. Clear and Enter notify immediately. |
 | Calendar selection | Use the shared anchored dialog and day, month and year navigation. Count days inclusively. Serialize each selected endpoint independently. |
 
-The React implementation uses visible, separately named endpoints. Inline display and the floating label are still under review.
+The regular React editor uses two visible, independently named inputs. For a compact display, see [inline and static display](#inline-and-static-display).
 
 ## Calendar selection
 
@@ -70,3 +70,29 @@ The model-facing registry starts at null. Like the Angular connector, it compare
 Open `/#operator` and try the reporting period. The menu uses the supplied order. With `autoId="period"` the group, inputs, operator and calendar use `forms-date-range-period` and its `-from`, `-to`, `-operator` and `-panel` suffixes. The ref exposes id1 and id2 for the text fields. The boolean options required, disabled, clearable and hideInlineError accept bare attributes and the strings true and false.
 
 A second TestBed comparison used the same pinned dependencies as the calendar selection probe. It measured the initial form and editor values, both display strings, autoId, data-empty and data-value across six provider zones, three serialization settings and eleven inputs. Empty objects and explicit pairs of nulls produced 34 mismatches out of 198 checks per host before implementing endpoint equality. After the fix all 396 matched on the two host zones. A separate parent-write sequence checked how the connector preserves the last representation through reset.
+
+## Inline and static display
+
+The [v19 view and inline template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date-range/src/date-range.component.html#L21-L48) keeps the value readable while the calendar is open.
+
+| Mode | Label and interaction |
+| --- | --- |
+| Regular | Keep the group legend and two localized, linked labels. Each endpoint label rises on focus or when filled. Use floatLabel="always" to raise both. |
+| Inline | Use the displayed range or its edit button to open the calendar. Space, Enter, Escape, the last selection and clear preserve keyboard access. The clear button is separate. The two hidden inputs retain the original names and visible day strings for native form submission. |
+| Static | Viewed, disabled inline and readonly inline values expose no editing actions. A partial value retains the arrow. |
+| Custom templates | Supply renderLabel for the legend or display caption and renderView for the displayed value. Keep a plain label for the accessible name. |
+| Validation | Both inputs reference the same message. hideInlineError keeps the description for assistive technology and shows an error icon. |
+
+```tsx
+<SdDateRange
+  viewed="inline"
+  name="period"
+  label="Reporting period"
+  model={period}
+  onModelChange={setPeriod}
+  renderLabel={label => <span>{label}</span>}
+  renderView={(_, text) => <strong>{text || 'Choose a period'}</strong>}
+/>
+```
+
+Try the inline example at `/#date-range`. The visible value describes the edit button. The two use sibling elements, so interactive children in renderView retain their own actions. The ref method enterInlineEdit opens this editor only in inline mode. The regular inputs use autocomplete off and a shared validation description. Parent writes and resets follow React state. The time at which the group loses focus comes from the browser focus target, without a delayed timer. The field emits no deferred updates after unmount.

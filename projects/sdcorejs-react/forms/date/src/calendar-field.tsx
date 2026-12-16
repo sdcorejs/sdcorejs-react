@@ -1,3 +1,4 @@
+import { InlineCalendar } from './inline-calendar.js';
 import type { RefObject, ReactNode } from 'react';
 import { CalendarOutlined, CloseOutlined } from '@ant-design/icons';
 import { Input, type InputRef } from 'antd';
@@ -114,7 +115,6 @@ export function CalendarField(params: CalendarFieldProps) {
   );
   if (inline) {
     const { trigger, panel, close } = params;
-    const display = id + '-view';
     return (
       <div
         className="sd-input sd-date"
@@ -126,31 +126,23 @@ export function CalendarField(params: CalendarFieldProps) {
       >
         <div className="sd-input__control sd-input__inline">
           {prefix}
-          <div className="sd-date__face">
-            {caption && <span className="sd-date__caption">{caption}</span>}
-            <div id={display} className="sd-date__view">
-              {view()}
-            </div>
-            <button
-              type="button"
-              ref={trigger}
-              disabled={disabled}
-              id={id}
-              className="sd-date__edit"
-              aria-label={t('core.component.form-builder.value-box.edit') + ' ' + name}
-              aria-describedby={hint ? display + ' ' + hint : display}
-              aria-invalid={!!error}
-              aria-haspopup="dialog"
-              aria-controls={panelId}
-              aria-expanded={!!panelId}
-              aria-busy={field.pending || undefined}
-              {...data}
-              onClick={panelId ? close : open}
-              onFocus={props.onSdFocus}
-            >
-              <CalendarOutlined aria-hidden="true" />
-            </button>
-          </div>
+          <InlineCalendar
+            id={id}
+            label={name}
+            caption={caption}
+            hint={hint}
+            ref={trigger}
+            disabled={disabled}
+            aria-invalid={!!error}
+            aria-controls={panelId}
+            aria-expanded={!!panelId}
+            aria-busy={field.pending || undefined}
+            {...data}
+            onClick={panelId ? close : open}
+            onFocus={props.onSdFocus}
+          >
+            {view()}
+          </InlineCalendar>
           {editable && props.clearable && !required && base && (
             <button
               type="button"

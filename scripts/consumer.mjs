@@ -151,6 +151,7 @@ try {
  // @ts-expect-error a missing nested path is not a field
  export const badField = <SdTreeSelect<Team,number> displayField="meta.missing"/>
  import { SdDateRange, type SdDateRangeValue, type SdDateRangeRef } from '@sdcorejs/react/forms/date-range'
+ export const InlinePeriod = () => <SdDateRange viewed="inline" model={{from:'2026/03/07'}} renderView={(value,text)=>value?.to ? text : 'Open range'} floatLabel="always" />
  const period: SdDateRangeValue = {from:'2026/03/07',to:'2026/03/09'}
  export const Period = () => <SdDateRange model={period} operators={['BETWEEN','NULL']} operator="BETWEEN" onOperatorChange={op=>op?.toLowerCase()} onModelChange={v=>v.from?.trim()} ref={(r:SdDateRangeRef|null)=>{r?.formControl.value?.to?.getFullYear();if (r?.isOpen) r.close(true)}} onSdChange={v=>v?.to?.trim()} />
  // @ts-expect-error Date range model endpoints must be strings or null
@@ -322,6 +323,10 @@ try {
  assert.match(lockedDay,/data-autoid="forms-date-dinner-operator"/)
  assert.match(lockedDay,/data-disabled="true"/)
  assert.match(renderToString(h(root.SdDatetime,{model:'2026/08/15 09:30:45',showSeconds:true})),/15[/]08[/]2026 09:30:45/)
+ const inlineRange=renderToString(h(root.SdDateRange,{model:{from:'2026/03/07'},viewed:'inline',name:'period'}))
+ assert.match(inlineRange,/name="period-from"/)
+ assert.match(inlineRange,/aria-haspopup="dialog"/)
+ assert.doesNotMatch(inlineRange,/type="text"/)
  assert.match(renderToString(h(root.SdDateRange,{model:{from:'2026/03/07',to:'2026/03/09'},viewed:true})),/07[/]03[/]2026 → 09[/]03[/]2026/)
  assert.equal(root.sdTimeToMinutes('00:15'),15)
  assert.equal(root.sdValidateTimeRange({from:'14:15',to:'12:15'}),'range')

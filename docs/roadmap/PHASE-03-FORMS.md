@@ -134,3 +134,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-RANGE-PANEL](checkpoints/P03-RANGE-PANEL.md) implements the P03-011 shared range calendar. Select a start, restart on an earlier day, then close immediately on a valid end. Reopening announces the inclusive day count.
 
 [P03-RANGE-FORM](checkpoints/P03-RANGE-FORM.md) adds range conditions, aggregate data and ref values for P03-011. The model-facing registry now preserves the shape of equivalent empty inputs and each explicit clear.
+
+[P03-RANGE-INLINE](checkpoints/P03-RANGE-INLINE.md) adds a readable inline range with a keyboard edit action, caption and view slots, floating endpoint labels, linked hidden validation and native form submission for P03-011.

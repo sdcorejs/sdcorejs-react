@@ -250,3 +250,82 @@ it('does not replay a pending edit after a parent reset while focus is inside th
   await user.click(screen.getByText('Exit'));
   expect(send).not.toHaveBeenCalled();
 });
+
+it('keeps readable inline dates, named form values and an edit action through a pending selection', async () => {
+  const user = userEvent.setup();
+  const ref = createRef<SdDateRangeRef>();
+  const send = vi.fn();
+  render(
+    <form aria-label="Search">
+      <Example
+        name="period"
+        label="Report"
+        viewed="inline"
+        ref={ref}
+        onSdChange={send}
+        renderLabel={(label) => <em>{label} dates</em>}
+        renderView={(_, text) => <strong>{text || 'Not set'}</strong>}
+      />
+    </form>,
+  );
+  const edit = () => screen.getByRole('button', { name: 'Chỉnh sửa Report' });
+  expect(screen.queryByRole('textbox')).toBeNull();
+  expect(screen.getByText('Report dates')).toBeVisible();
+  expect(edit()).toHaveAccessibleDescription('07/03/2026 → 09/03/2026');
+  const values = () => Object.fromEntries(new FormData(screen.getByRole<HTMLFormElement>('form')));
+  expect(values()).toEqual({ 'period-from': '07/03/2026', 'period-to': '09/03/2026' });
+  act(() => ref.current?.focus());
+  expect(edit()).toHaveFocus();
+  await user.keyboard('{Enter}');
+  await user.click(day(12));
+  expect(edit()).toHaveAccessibleDescription('12/03/2026 →');
+  await user.keyboard('{Escape}');
+  expect(edit()).toHaveFocus();
+  expect(send).toHaveBeenCalledExactlyOnceWith({ from: '2026/03/12', to: null });
+  await user.keyboard(' ');
+  await user.click(day(15));
+  expect(edit()).toHaveFocus();
+  expect(values()).toEqual({ 'period-from': '12/03/2026', 'period-to': '15/03/2026' });
+  await user.click(screen.getByRole('button', { name: 'Xóa khoảng ngày' }));
+  expect(edit()).toHaveAccessibleDescription('Not set');
+  expect(edit()).toHaveFocus();
+  expect(send).toHaveBeenCalledTimes(3);
+  expect(screen.queryByRole('button', { name: 'Xóa khoảng ngày' })).toBeNull();
+});
+it('keeps static templates and one-sided labels for viewed, disabled and readonly periods', () => {
+  const { rerender } = render(
+    <SdDateRange
+      viewed
+      label="Period"
+      model={{ to: '2026/03/08' }}
+      renderView={(_, text) => <b>{text}</b>}
+    />,
+  );
+  expect(screen.getByText('→ 08/03/2026').tagName).toBe('B');
+  rerender(
+    <SdDateRange disabled viewed="inline" label="Period" model={initial} renderLabel={() => 'Custom'} />,
+  );
+  expect(screen.getByText('Custom')).toBeVisible();
+  expect(screen.queryByRole('button')).toBeNull();
+  rerender(<SdDateRange readonly viewed="inline" label="Period" model={initial} />);
+  expect(screen.getByText('07/03/2026 → 09/03/2026')).toBeVisible();
+  expect(screen.queryByRole('button')).toBeNull();
+  expect(screen.queryByRole('textbox')).toBeNull();
+});
+it('raises empty endpoint labels on request and links a single hidden error to both controls', async () => {
+  const user = userEvent.setup();
+  const { rerender } = render(
+    <SdDateRange required hideInlineError label="Period" renderLabel={(label) => <b>{label} dates</b>} />,
+  );
+  const inputs = screen.getAllByRole('textbox');
+  expect(screen.getByText('Period dates')).toBeVisible();
+  expect(inputs[0]?.closest('[data-raised]')).toHaveAttribute('data-raised', 'false');
+  await user.click(inputs[0]!);
+  await user.tab();
+  const error = screen.getByRole('alert');
+  expect(error).toHaveClass('sd-input__hidden');
+  for (const field of inputs) expect(field).toHaveAccessibleDescription(error.textContent!);
+  rerender(<SdDateRange required label="Period" floatLabel="always" model={{ from: '2026/03/07' }} />);
+  for (const field of inputs) expect(field.closest('[data-raised]')).toHaveAttribute('data-raised', 'true');
+  expect(screen.queryByRole('button', { name: 'Xóa khoảng ngày' })).toBeNull();
+});
