@@ -11,7 +11,7 @@ Source [Angular v19 modal](https://github.com/sdcorejs/sdcorejs-angular/tree/811
 | sdClosed, lazyLoadContent | Emit onSdClosed once after the close transition. Lazy children mount at first open. Keep children mounted between uses. |
 | enableBackdropClose, disableBackdropClose | The explicit positive flag wins. The backdrop and Escape are both disabled by default. Close control remains available unless hidden. |
 | initialFocusRef | Give a dialog control focus after opening. A user's focus move inside the dialog during the transition takes precedence. |
-| title, color, view, modalClass, width, height, autoId | Width maps sm, md and lg to 40, 60 and 80vw. Use a narrow-screen CSS override. Bottom sheet uses a bottom drawer. Footer and body use nodes. |
+| title, color, view, modalClass, width, height, autoId | Width maps sx, sm, md and lg to 400, 520, 720 and 960px, or takes a CSS length. A dialog never exceeds the viewport. Angular uses 40, 60 and 80vw for sm, md and lg. Bottom sheet uses a bottom drawer. Footer and body use nodes. |
 
 ```tsx
 const modal = useRef<SdModalRef>(null)
@@ -21,6 +21,24 @@ return <>
     <CustomerForm />
   </SdModal>
 </>
+```
+
+Put the actions in `footer`. It stays in view while a long body scrolls and aligns its actions to the right. Wrap a secondary or destructive action in an element with the class `sd-overlay-footer__start` to move it to the other side:
+
+```tsx
+<SdModal
+  title="Edit customer"
+  width="sm"
+  footer={
+    <>
+      <span className="sd-overlay-footer__start">
+        <SdButton title="Delete" type="text" color="error" onClick={remove} />
+      </span>
+      <SdButton title="Cancel" type="outline" onClick={close} />
+      <SdButton title="Save" type="fill" color="primary" onClick={save} />
+    </>
+  }
+>
 ```
 
 History listeners cover hashchange and popstate. Applications with another router own navigation guards. Scope CSS variables inside the portal. Ant controls the focus trap, scroll lock and animations. No callback is fired from React teardown. The class input accepts a string, array or flag map. Supply a descriptive title.

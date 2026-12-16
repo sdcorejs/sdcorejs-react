@@ -1,0 +1,40 @@
+// Shared surface of calendars, time lists and pickers that open under a field.
+.sd-popup {
+  position: fixed;
+  inset: auto;
+  z-index: 1050;
+  margin: 0;
+  box-sizing: border-box;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 1px solid var(--sd-border, #e1e7ee);
+  border-radius: 10px;
+  background: var(--sd-surface, white);
+  color: var(--sd-text, inherit);
+  font-family: var(--sd-font-family, inherit);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: var(--sd-shadow-md, 0 8px 32px rgb(0 0 0 / 16%));
+  // The actions stay in view when a short screen makes the content scroll.
+  &__footer {
+    position: sticky;
+    bottom: -12px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -12px -12px;
+    padding: 10px 12px;
+    border-block-start: 1px solid var(--sd-border, #e1e7ee);
+    background: var(--sd-surface, white);
+  }
+  &__spacer {
+    flex: 1;
+    min-width: 0;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 13px;
+  }
+}

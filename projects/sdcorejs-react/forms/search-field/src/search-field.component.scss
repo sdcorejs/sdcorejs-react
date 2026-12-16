@@ -1,28 +1,28 @@
 .sd-search-field {
-  --sd-search-icon: 20px;
+  --sd-search-icon: 16px;
   --sd-search-clear: 28px;
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
   box-sizing: border-box;
-  height: var(--sd-control-height-md, 32px);
-  padding: 0 12px;
-  border: 1px solid var(--sd-border-strong, #74777f);
-  border-radius: 6px;
+  height: var(--sd-control-height-md, 36px);
+  padding: 0 10px;
+  border: 1px solid var(--sd-border-strong, #8592a6);
+  border-radius: var(--sd-control-radius, 8px);
   color: var(--sd-text-secondary, #44474f);
   background: var(--sd-surface, #fff);
   font-size: 14px;
   line-height: 20px;
   &[data-size='sm'] {
-    --sd-search-icon: 18px;
+    --sd-search-icon: 15px;
     --sd-search-clear: 22px;
-    height: var(--sd-control-height-sm, 24px);
+    height: var(--sd-control-height-sm, 28px);
     gap: 6px;
     padding: 0 8px;
   }
   &[data-size='xs'] {
-    --sd-search-icon: 16px;
+    --sd-search-icon: 14px;
     --sd-search-clear: 20px;
     height: 24px;
     gap: 6px;
@@ -34,14 +34,12 @@
     border-color: var(--sd-border, #c4c6d0);
   }
   &:hover:where(:not([data-disabled='true'])) {
-    border-color: var(--sd-primary, #1668dc);
+    border-color: var(--sd-control-border-hover, #475569);
   }
   &:has(> input:focus) {
-    border-color: var(--sd-focus-ring-color, #005cbb);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--sd-focus-ring-color, #005cbb) 15%, transparent);
-    @media (forced-colors: active) {
-      outline: 2px solid Highlight;
-    }
+    border-color: var(--sd-focus-ring-color, #1554d1);
+    outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
+    outline-offset: var(--sd-focus-ring-offset, 2px);
   }
   &__icon {
     font-size: var(--sd-search-icon);
@@ -70,7 +68,7 @@
     padding: 0;
     flex: none;
     color: inherit;
-    font-size: calc(var(--sd-search-icon) - 2px);
+    font-size: 12px;
     background: transparent;
     border: 0;
     border-radius: 4px;

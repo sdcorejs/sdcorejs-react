@@ -23,45 +23,70 @@
       }
     }
   }
-  &__bar input {
-    min-width: min(100%, 190px);
-    min-height: var(--sd-input-height);
-    flex: 1 1 180px;
-    text-overflow: ellipsis;
-    padding: 0 10px;
-    border-radius: 6px;
-    border: 1px solid var(--sd-border-strong, #74777f);
-    color: inherit;
+  // The code, the scanner mode and the camera belong to one field.
+  &__bar:not([data-camera-only='true']) {
+    container-type: inline-size;
+    flex-wrap: nowrap;
     box-sizing: border-box;
+    min-height: var(--sd-input-height);
+    padding-inline: 10px 4px;
+    border: 1px solid var(--sd-control-border, #8592a6);
+    border-radius: var(--sd-control-radius, 8px);
     background: var(--sd-surface, white);
+    &:hover {
+      border-color: var(--sd-control-border-hover, #475569);
+    }
+    &:has(input[aria-invalid='true']) {
+      border-color: var(--sd-error, #c4362b);
+    }
+    &:has(input:disabled) {
+      background: var(--sd-surface-muted, #ebeff4);
+      border-color: var(--sd-border, #e1e7ee);
+    }
+    &:has(input:focus) {
+      border-color: var(--sd-focus-ring-color, #1554d1);
+      outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: var(--sd-focus-ring-offset, 2px);
+    }
+  }
+  &__icon {
+    flex: none;
+    font-size: 16px;
+    color: var(--sd-text-secondary, #475569);
+  }
+  &__bar input {
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+    box-sizing: border-box;
+    text-overflow: ellipsis;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    color: inherit;
+    background: transparent;
     font:
       var(--sd-scan-font)/1.4 ui-monospace,
       monospace;
     &::placeholder {
       font:
-        14px/1.3 system-ui,
+        14px/1.4 var(--sd-font-family, system-ui),
         sans-serif;
-      color: var(--sd-text-secondary, #44474f);
+      color: var(--sd-text-secondary, #475569);
     }
-    &:disabled {
-      background: var(--sd-surface-muted, #e7e8ed);
-    }
-    &:enabled:hover,
-    &:focus {
-      border-color: var(--sd-focus-ring-color, #005cbb);
-    }
-    &[aria-invalid='true'] {
-      border-color: var(--sd-error, #ba1a1a);
-    }
-    &:focus {
-      outline: 0;
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--sd-focus-ring-color, #005cbb) 15%, transparent);
-      &[aria-invalid='true'] {
-        box-shadow: 0 0 0 2px color-mix(in srgb, var(--sd-error, #ba1a1a) 15%, transparent);
-      }
-      @media (forced-colors: active) {
-        outline: 2px solid Highlight;
-      }
+  }
+  &__mode[aria-pressed='true'] {
+    color: var(--sd-primary-dark, #1554d1);
+    background: var(--sd-primary-light, #e8f0fe);
+  }
+  &__bar &__camera-button {
+    flex: none;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  @container (max-width: 300px) {
+    &__camera-button > span:not(.ant-btn-icon) {
+      display: none;
     }
   }
   &__feedback {
@@ -119,17 +144,18 @@
     background: #161616;
     border-radius: 6px;
   }
-  @media (max-width: 480px) {
-    &__bar input {
-      flex-basis: 100%;
-      font-size: 16px;
-    }
-  }
   @media (pointer: coarse) {
-    &__bar input {
+    &__bar:not([data-camera-only='true']) {
       min-height: max(var(--sd-input-height), var(--sd-control-height-coarse, 44px));
     }
-    &__bar button,
+    &__bar input {
+      font-size: 16px;
+    }
+    &__bar:not([data-camera-only='true']) button {
+      min-height: 36px;
+      min-width: 36px;
+    }
+    &__bar[data-camera-only='true'] button,
     &__feedback button,
     &__camera button {
       min-height: 44px;

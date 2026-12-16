@@ -71,6 +71,8 @@ export interface SdInputProps
   pattern?: ValidationPatternType | string | null;
   patternErrorMessage?: string | null;
   hyperlink?: string | null;
+  /** Content before the value. A field condition stays first. */
+  prefix?: ReactNode;
   suffix?: ReactNode;
   /** Supply the static view label, corresponding to the Angular sdLabel template. */
   renderLabel?: (label: string | undefined) => ReactNode;

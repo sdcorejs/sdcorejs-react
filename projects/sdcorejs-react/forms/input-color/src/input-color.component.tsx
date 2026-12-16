@@ -61,7 +61,7 @@ export function SdInputColor({ ref, onModelChange, onSdChange, ...props }: SdInp
       pattern={SD_INPUT_COLOR_HEX_PATTERN}
       patternErrorMessage={t('core.validator.hex-color.error')}
       onModelChange={change}
-      suffix={
+      prefix={
         <>
           <button
             type="button"

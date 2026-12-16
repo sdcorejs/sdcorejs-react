@@ -5,9 +5,10 @@
   .c-radio-group-column {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 8px;
+    column-gap: 20px;
     label {
-      min-height: 32px;
+      min-height: 28px;
+      margin-inline-end: 0;
       align-items: center;
       @media (pointer: coarse) {
         min-height: var(--sd-control-height-coarse, 44px);

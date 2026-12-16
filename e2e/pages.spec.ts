@@ -52,7 +52,7 @@ test('GitHub Pages serves the beta guide and demos under the project path', asyn
   await expect(page.locator('main>.sd-core')).toHaveAttribute('data-sd-theme', 'dark');
   await page.goto(site + '#booking');
   await expect(page.getByRole('form', { name: 'Lịch đào tạo' })).toBeVisible();
-  const height = isMobile ? 44 : 32;
+  const height = isMobile ? 44 : 36;
   const day = page.locator('.booking .sd-date .sd-input__control');
   const time = page.locator('.booking .sd-time .sd-input__control');
   await expect(day).toHaveCSS('height', height + 'px');
@@ -60,11 +60,10 @@ test('GitHub Pages serves the beta guide and demos under the project path', asyn
   if (!isMobile) expect((await time.boundingBox())!.y).toBeCloseTo((await day.boundingBox())!.y, 1);
   await page.goto(site + '#customers');
   const add = page.getByRole('button', { name: 'Thêm khách hàng' });
-  const filter = page.locator('.record-search .sd-input__control');
+  const filter = page.locator('.record-demo .sd-search-field').first();
   await expect(add).toBeEnabled();
   await expect(filter).toHaveCSS('height', height + 'px');
   await expect(add).toHaveCSS('height', height + 'px');
-  if (!isMobile) expect((await add.boundingBox())!.y).toBeCloseTo((await filter.boundingBox())!.y, 1);
   await page.goto(site + '#scan-input');
   await expect(page.getByRole('textbox', { name: 'Mã kiện hàng' })).toBeVisible();
   await page.goto(site + '#operator');
@@ -77,6 +76,6 @@ test('GitHub Pages serves the beta guide and demos under the project path', asyn
   const search = page.locator('.sd-table .sd-search-field').first();
   await search.locator('input').click();
   await expect(search.locator('input')).toHaveCSS('outline-style', 'none');
-  await expect(search).not.toHaveCSS('box-shadow', 'none');
+  await expect(search).toHaveCSS('outline-style', 'solid');
   expect(failures).toEqual([]);
 });

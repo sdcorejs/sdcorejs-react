@@ -2,6 +2,7 @@ import { useId, useImperativeHandle } from 'react';
 import { ConfigProvider, Radio } from 'antd';
 import { EMPTY_STR } from '@sdcorejs/utils/constants';
 import { ValidationUtilities } from '@sdcorejs/utils/fns';
+import { solidColor } from '../../../assets/theme.js';
 import { useSdCore } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
@@ -25,9 +26,10 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
   const errorId = id + '-error';
   const automationId = autoId ? 'forms-radio-' + autoId : undefined;
   const {
-    theme: { tokens },
+    theme,
     i18n: { t },
   } = useSdCore();
+  const mark = solidColor(theme, color).background;
   const field = useSdFormControl<SdRadioValue>({
     ...props,
     name: props.name || id,
@@ -101,9 +103,7 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
           )}
         </div>
       )}
-      <ConfigProvider
-        theme={{ components: { Radio: { colorPrimary: tokens[color], colorPrimaryHover: tokens[color] } } }}
-      >
+      <ConfigProvider theme={{ components: { Radio: { colorPrimary: mark, colorPrimaryHover: mark } } }}>
         <Radio.Group
           id={id}
           name={id}

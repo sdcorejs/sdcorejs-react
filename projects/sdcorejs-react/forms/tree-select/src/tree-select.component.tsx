@@ -1,9 +1,9 @@
 import { useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Input, type InputRef } from 'antd';
-import { ApartmentOutlined, CloseOutlined } from '@ant-design/icons';
+import { CloseOutlined, DownOutlined } from '@ant-design/icons';
 import { Utilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
-import { SdModal } from '../../../components/modal/index.js';
+import { PopupPanel } from '../../../components/popup/src/popup-panel.js';
 import { SdButton } from '../../../components/button/index.js';
 import { TreeView } from '../../../components/tree/src/tree.component.js';
 import { useTreeSource } from '../../../components/tree/src/use-tree-source.js';
@@ -28,7 +28,7 @@ function useLoadedEntities<T>(data: ReturnType<typeof useTreeSource<T>>['data'],
   );
 }
 
-/** A keyed tree picker. Dialog changes remain local until the user applies the selection. */
+/** A keyed tree picker under its field. Changes remain local until the user applies the selection. */
 export function SdTreeSelect<T = unknown, TKey = string | number>({
   ref,
   ...props
@@ -49,6 +49,7 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
   const generated = useId();
   const id = props.id || 'TS' + generated;
   const input = useRef<InputRef>(null);
+  const search = useRef<HTMLInputElement>(null);
   const source = useTreeSource<T>(items, tree, props.onLoadError);
   const { data } = source;
   const loaded = useLoadedEntities(data, tree);
@@ -76,12 +77,12 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
     const value = props.displayField ? Utilities.getNestedValue(item, props.displayField) : item;
     return String(value ?? '');
   }
-  const text = keys
-    .map((key) => {
-      const index = loaded.findIndex((item) => compareWith(keyOf(item), key));
-      return index === -1 ? String(key) : displayEntity(loaded[index]!);
-    })
-    .join(', ');
+  const labels = keys.map((key) => {
+    const index = loaded.findIndex((item) => compareWith(keyOf(item), key));
+    return index === -1 ? String(key) : displayEntity(loaded[index]!);
+  });
+  const text = labels.join(', ');
+  const chips = multiple && labels.length > 0;
   function open() {
     if (!editable || draft) return;
     filter('');
@@ -107,6 +108,11 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
     commit([]);
   }
   const focus = () => input.current?.focus();
+  function dismiss(restore = false) {
+    cancel();
+    field.markAsTouched();
+    if (restore) focus();
+  }
   useImperativeHandle(ref, () => ({
     formControl: field,
     focus,
@@ -146,13 +152,33 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
           aria-haspopup="dialog"
           aria-expanded={!!draft}
           aria-controls={draft ? id + '-picker' : undefined}
+          data-open={!!draft}
           required={required}
           aria-required={required}
           aria-label={props.ariaLabel || (!label ? placeholder || field.name : undefined)}
           aria-invalid={!!error}
           aria-describedby={hint}
           placeholder={placeholder}
-          classNames={{ input: 'sd-input__editor sd-tree-select__trigger', root: 'sd-input__control' }}
+          classNames={{
+            input: 'sd-input__editor sd-tree-select__trigger',
+            root: chips ? 'sd-input__control sd-tree-select__control--chips' : 'sd-input__control',
+          }}
+          prefix={
+            chips && (
+              <span className="sd-tree-select__chips" aria-hidden="true" onClick={open}>
+                {labels.slice(0, 2).map((value, index) => (
+                  <span key={index} className="sd-tree-select__chip">
+                    {value}
+                  </span>
+                ))}
+                {labels.length > 2 && (
+                  <span className="sd-tree-select__chip sd-tree-select__chip--more">
+                    +{labels.length - 2}
+                  </span>
+                )}
+              </span>
+            )
+          }
           variant={isInline ? 'borderless' : appearance === 'fill' ? 'filled' : 'outlined'}
           status={error ? 'error' : undefined}
           data-tree-select-trigger=""
@@ -163,7 +189,9 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
           data-required={required}
           data-error-message={error}
           onClick={open}
-          onBlur={() => field.markAsTouched()}
+          onBlur={() => {
+            if (!draft) field.markAsTouched();
+          }}
           onKeyDown={(e) => {
             if (editable && (e.key === 'Enter' || e.key === ' ')) {
               e.preventDefault();
@@ -171,33 +199,34 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
             }
           }}
           suffix={
-            editable && clearable && !!keys.length && !required ? (
-              <button
-                type="button"
-                className="sd-input__clear"
-                aria-label={t('core.form.tree-select.clear')}
-                data-autoid={autoId ? autoId + '-clear' : undefined}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  clear();
-                  focus();
-                }}
-              >
-                <CloseOutlined aria-hidden="true" />
-              </button>
-            ) : (
+            <>
+              {editable && clearable && !!keys.length && !required && (
+                <button
+                  type="button"
+                  className="sd-input__clear"
+                  aria-label={t('core.form.tree-select.clear')}
+                  data-autoid={autoId ? autoId + '-clear' : undefined}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    clear();
+                    focus();
+                  }}
+                >
+                  <CloseOutlined aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 tabIndex={-1}
-                className="sd-input__picker"
+                className="sd-input__picker sd-tree-select__arrow"
                 disabled={!editable}
                 aria-label={title}
-                onClick={open}
+                onClick={() => (draft ? dismiss(true) : open())}
               >
-                <ApartmentOutlined aria-hidden="true" />
+                <DownOutlined aria-hidden="true" />
               </button>
-            )
+            </>
           }
         />
       </div>
@@ -212,64 +241,76 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
           </span>
         </div>
       )}
-      <SdModal
-        open={!!draft}
-        onOpenChange={(visible) => {
-          if (!visible) cancel();
-        }}
-        title={title}
-        autoId={autoId}
-        width="520px"
-        enableBackdropClose
-        onSdClosed={focus}
-        footer={
-          <div className="sd-tree-select__actions">
-            <SdButton title={t('core.form.tree-select.cancel')} onClick={cancel} />
+      {draft && (
+        <PopupPanel
+          id={id + '-picker'}
+          className="sd-tree-select__panel"
+          label={title}
+          autoId={autoId || undefined}
+          anchor=".sd-input__control"
+          matchWidth
+          focused={search}
+          close={dismiss}
+        >
+          <div className="sd-tree-select__body">
+            <SdSearchField
+              ref={search}
+              model={query}
+              ariaLabel={t('core.form.tree-select.search')}
+              placeholder={t('core.form.tree-select.search')}
+              autoId={autoId ? autoId + '-search' : undefined}
+              size="sm"
+              clearable
+              onModelChange={filter}
+              onCleared={() => filter('')}
+            />
+            <TreeView<T>
+              source={source}
+              tree={tree}
+              autoId={autoId}
+              selectionCounts={multiple}
+              filterText={query.trim()}
+              itemTemplate={props.renderNode}
+              selector={{
+                visible: true,
+                single: !multiple,
+                cascade: props.cascade ?? 'independent',
+                disabled: props.disabledNode,
+              }}
+              matchesSelection={(item) => active.some((key) => compareWith(keyOf(item), key))}
+              onSelectChange={(event) => {
+                const next = multiple
+                  ? mergeTreeKeys(active, loaded.map(keyOf), event.selectedItems.map(keyOf), compareWith)
+                  : event.selected
+                    ? [keyOf(event.item)]
+                    : [];
+                setDraft({ ...draft, keys: next });
+              }}
+            />
+          </div>
+          <div className="sd-popup__footer">
+            <output className="sd-popup__spacer">
+              {t('core.form.select.selectAllCount', { selected: active.length, total: loaded.length })}
+            </output>
             <SdButton
+              size="sm"
+              type="text"
+              title={t('core.form.tree-select.cancel')}
+              onClick={() => dismiss(true)}
+            />
+            <SdButton
+              size="sm"
               title={t('core.form.tree-select.apply')}
               color="primary"
               type="fill"
-              onClick={applySelection}
+              onClick={() => {
+                applySelection();
+                focus();
+              }}
             />
           </div>
-        }
-      >
-        <div id={id + '-picker'} className="sd-tree-select__body">
-          <SdSearchField
-            model={query}
-            ariaLabel={t('core.form.tree-select.search')}
-            placeholder={t('core.form.tree-select.search')}
-            autoId={autoId ? autoId + '-search' : undefined}
-            size={size === 'sm' ? 'sm' : 'md'}
-            clearable
-            onModelChange={filter}
-            onCleared={() => filter('')}
-          />
-          <TreeView<T>
-            source={source}
-            tree={tree}
-            autoId={autoId}
-            filterText={query.trim()}
-            itemTemplate={props.renderNode}
-            selector={{
-              visible: true,
-              single: !multiple,
-              cascade: props.cascade ?? 'independent',
-              disabled: props.disabledNode,
-            }}
-            matchesSelection={(item) => active.some((key) => compareWith(keyOf(item), key))}
-            onSelectChange={(event) => {
-              if (!draft) return;
-              const next = multiple
-                ? mergeTreeKeys(active, loaded.map(keyOf), event.selectedItems.map(keyOf), compareWith)
-                : event.selected
-                  ? [keyOf(event.item)]
-                  : [];
-              setDraft({ ...draft, keys: next });
-            }}
-          />
-        </div>
-      </SdModal>
+        </PopupPanel>
+      )}
     </div>
   );
 }

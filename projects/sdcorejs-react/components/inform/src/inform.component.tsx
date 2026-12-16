@@ -9,7 +9,6 @@ import {
 } from '@ant-design/icons';
 import type { Color, MaterialIconFontSet } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
-import { SdButton } from '../../button/index.js';
 
 export type SdInformType = 'default' | 'tip';
 /** Guidance banner. Children override all default copy and actions. */
@@ -127,13 +126,22 @@ export function SdInform(props: SdInformProps) {
                 {t(expanded ? 'core.component.inform.show-less' : 'core.component.inform.show-more')}
               </button>
             )}
-            {action ??
-              (actionLabel && (
-                <SdButton color="primary" title={actionLabel} onClick={(e) => props.onSdAction?.(e)} />
-              ))}
+            {action}
           </>
         )}
       </div>
+      {children == null && action == null && actionLabel && (
+        <button
+          className="sd-inform__action"
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            props.onSdAction?.(e.nativeEvent);
+          }}
+        >
+          {actionLabel}
+        </button>
+      )}
       {props.closable && (
         <button
           className="sd-inform__close"

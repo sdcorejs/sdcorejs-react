@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { MinusOutlined, PlusOutlined } from '@ant-design/icons';
+import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import { SdButton } from '../../../components/button/index.js';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
@@ -25,15 +25,7 @@ function TimeUnit({ unit, time, change }: UnitProps) {
   }
   return (
     <div className="sd-datetime-clock__unit">
-      <span aria-hidden="true">{t(`core.form.time-spinner.${unit}`)}</span>
       <div className="sd-datetime-clock__stepper">
-        <button
-          type="button"
-          aria-label={t(`core.form.time-spinner.decrease-${unit}`)}
-          onClick={() => move('ArrowDown')}
-        >
-          <MinusOutlined aria-hidden="true" />
-        </button>
         <input
           role="spinbutton"
           inputMode="numeric"
@@ -61,7 +53,14 @@ function TimeUnit({ unit, time, change }: UnitProps) {
           aria-label={t(`core.form.time-spinner.increase-${unit}`)}
           onClick={() => move('ArrowUp')}
         >
-          <PlusOutlined aria-hidden="true" />
+          <UpOutlined aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          aria-label={t(`core.form.time-spinner.decrease-${unit}`)}
+          onClick={() => move('ArrowDown')}
+        >
+          <DownOutlined aria-hidden="true" />
         </button>
       </div>
     </div>
@@ -114,6 +113,9 @@ export function DatetimePanel({
         select={(day) => change(withTime(day, time))}
       />
       <div role="group" aria-label={t('core.data-type.time')} className="sd-datetime-clock">
+        <span className="sd-datetime-clock__caption" aria-hidden="true">
+          {t('core.data-type.time')}
+        </span>
         {units.map((unit) => (
           <TimeUnit key={unit} unit={unit} time={time} change={change} />
         ))}
@@ -123,10 +125,11 @@ export function DatetimePanel({
           {error}
         </span>
       )}
-      <footer className="sd-month__footer">
+      <div className="sd-popup__footer">
         <SdButton
           size="sm"
           type="text"
+          color="primary"
           title={t('core.form.datetime.now')}
           onClick={() => {
             const now = precision(dates.now(), seconds);
@@ -134,6 +137,7 @@ export function DatetimePanel({
             setActive(sdLocalStartOfDay(now));
           }}
         />
+        <span className="sd-popup__spacer" />
         <SdButton
           size="sm"
           type="text"
@@ -151,7 +155,7 @@ export function DatetimePanel({
             if (!error) apply(time);
           }}
         />
-      </footer>
+      </div>
     </CalendarPanel>
   );
 }

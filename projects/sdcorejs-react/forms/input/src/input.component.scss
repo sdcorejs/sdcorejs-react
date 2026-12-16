@@ -1,5 +1,5 @@
 .sd-input {
-  --sd-input-height: var(--sd-control-height-md, 32px);
+  --sd-input-height: var(--sd-control-height-md, 36px);
   display: grid;
   min-width: 0;
   gap: 4px;
@@ -9,10 +9,10 @@
   overflow-wrap: anywhere;
 
   &[data-size='sm'] {
-    --sd-input-height: var(--sd-control-height-sm, 24px);
+    --sd-input-height: var(--sd-control-height-sm, 28px);
   }
   &[data-size='lg'] {
-    --sd-input-height: var(--sd-control-height-lg, 40px);
+    --sd-input-height: var(--sd-control-height-lg, 44px);
   }
   .sd-input__control {
     min-height: var(--sd-input-height);
@@ -23,11 +23,20 @@
     padding-block: 0;
     align-items: center;
   }
+  // One ring for the whole control. Ant's soft shadow is turned off in the theme.
+  .sd-input__control:focus-within:not(:has(button:focus-visible)) {
+    outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
+    outline-offset: var(--sd-focus-ring-offset, 2px);
+    box-shadow: none;
+  }
+  .sd-input__control:has([aria-invalid='true']):not(:focus-within) {
+    box-shadow: var(--sd-control-ring-error, none);
+  }
   // The focused prefix or clear button already draws its own keyboard outline.
   .sd-input__control:focus-within:has(button:focus-visible) {
     box-shadow: none;
     &:not(:has([aria-invalid='true'])) {
-      border-color: var(--sd-border-strong, #d9d9d9);
+      border-color: var(--sd-border-strong, #8592a6);
     }
   }
   &__inline {
@@ -42,17 +51,15 @@
   }
   &__label {
     display: block;
-    color: var(--sd-text-secondary, #44474f);
-    line-height: 1.4;
-    margin-bottom: 4px;
+    color: var(--sd-text, #14202e);
+    font-size: 13px;
+    line-height: 20px;
+    margin-bottom: 6px;
     font-weight: 500;
   }
   &[data-inline='true'] {
     display: inline-grid;
     max-width: 100%;
-    .sd-input__control:focus-within {
-      box-shadow: var(--sd-control-ring, 0 0 0 2px #005cbb);
-    }
   }
   &__picker,
   &__clear {
@@ -87,8 +94,8 @@
     display: flex;
     gap: 8px;
     color: var(--sd-text-secondary, #44474f);
-    line-height: 1.45;
-    font-size: 12px;
+    line-height: 18px;
+    font-size: 13px;
     &:empty {
       display: none;
     }

@@ -197,3 +197,20 @@ it('reports root and lazy failures, retries, resolves labels and keeps a missing
   expect(items).toHaveBeenCalledTimes(2);
   expect(loader).toHaveBeenCalledTimes(2);
 });
+it('opens under the field, counts pending choices and shows applied ones as chips', async () => {
+  const { container } = render(<Example multiple model={[0, 1, 2]} />);
+  const chips = () =>
+    Array.from(container.querySelectorAll('.sd-tree-select__chip'), (chip) => chip.textContent);
+  expect(chips()).toEqual(['North', 'River', '+1']);
+  fireEvent.click(field());
+  const panel = await screen.findByRole('dialog');
+  // It stays inside the field, so focus moving into it does not count as leaving.
+  expect(field().closest('.sd-tree-select, .sd-input')).toContainElement(panel);
+  await waitFor(() => expect(panel).toHaveTextContent('3/3'));
+  fireEvent.click(screen.getByRole('checkbox', { name: /River/ }));
+  await waitFor(() => expect(panel).toHaveTextContent('2/3'));
+  expect(chips()).toEqual(['North', 'River', '+1']);
+  fireEvent.click(screen.getByRole('button', { name: 'Áp dụng' }));
+  expect(chips()).toEqual(['North', 'Locked']);
+  expect(screen.queryByRole('dialog')).toBeNull();
+});

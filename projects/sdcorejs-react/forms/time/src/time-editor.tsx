@@ -3,11 +3,10 @@ import { Input, type InputRef } from 'antd';
 import { ClockCircleOutlined, CloseOutlined } from '@ant-design/icons';
 import type { Size } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
-import { SdModal, type SdModalRef } from '../../../components/modal/index.js';
-import { SdButton } from '../../../components/button/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
 import type { ISdFormConfiguration, SdCustomValidator, SdForm, SdViewedInput } from '../../models/index.js';
-import { sdTimeToMinutes, sdNormalizeTime, sdValidateTime } from './time-value.js';
+import { sdTimeToMinutes, sdNormalizeTime } from './time-value.js';
+import { TimePanel } from './time-panel.js';
 
 export interface TimeProps<M> extends ISdFormConfiguration {
   model?: M;
@@ -97,19 +96,16 @@ export function TimeEditor({
 }: EditorProps) {
   const { t } = useSdI18n();
   const input = useRef<InputRef>(null);
-  const panel = useRef<SdModalRef>(null);
-  const [draft, change] = useState('');
+  const [initial, setInitial] = useState<string>();
   const canEdit = !disabled && !readonly;
   const first = sdTimeToMinutes(min) ?? 0;
   const last = sdTimeToMinutes(max) ?? 1439;
   const picker = t('core.form.time.open-picker');
   function open() {
     if (!canEdit) return;
-    change(sdNormalizeTime(value) ?? format(first));
-    panel.current?.open();
+    setInitial(sdNormalizeTime(value) ?? format(first));
   }
   useImperativeHandle(ref, () => ({ focus: () => input.current?.focus(), open }));
-  const valid = !!draft && !sdValidateTime(draft, { min, max, step });
   return (
     <>
       <Input
@@ -170,45 +166,34 @@ export function TimeEditor({
               type="button"
               disabled={!canEdit}
               aria-haspopup="dialog"
-              onClick={open}
+              aria-expanded={initial !== undefined}
+              aria-controls={initial !== undefined ? id + '-panel' : undefined}
+              onClick={() => (initial === undefined ? open() : setInitial(undefined))}
             >
               <ClockCircleOutlined />
             </button>
           </>
         }
       />
-      {canEdit && (
-        <SdModal
-          ref={panel}
-          title={picker + ' · ' + label}
-          width="330px"
-          enableBackdropClose
-          onSdClosed={() => input.current?.focus()}
-        >
-          <div className="sd-time__picker">
-            <input
-              aria-label={label}
-              type="time"
-              value={draft}
-              min={sdNormalizeTime(min) ?? '00:00'}
-              max={sdNormalizeTime(max) ?? '23:59'}
-              step={step * 60}
-              onChange={(e) => change(e.target.value)}
-            />
-            <SdButton
-              type="fill"
-              color="primary"
-              title={t('core.form.time.confirm')}
-              disabled={!valid}
-              onClick={() => {
-                if (valid) {
-                  onInput(draft);
-                  panel.current?.forceClose();
-                }
-              }}
-            />
-          </div>
-        </SdModal>
+      {canEdit && initial !== undefined && (
+        <TimePanel
+          id={id + '-panel'}
+          autoId={autoId || undefined}
+          label={picker + ' · ' + label}
+          initial={initial}
+          min={min}
+          max={max}
+          step={step}
+          close={(restore) => {
+            setInitial(undefined);
+            if (restore) input.current?.focus();
+          }}
+          apply={(next) => {
+            setInitial(undefined);
+            onInput(next);
+            input.current?.focus();
+          }}
+        />
       )}
     </>
   );

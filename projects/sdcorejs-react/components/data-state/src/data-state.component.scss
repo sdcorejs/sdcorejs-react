@@ -12,13 +12,13 @@
   &__symbol {
     display: grid;
     place-items: center;
-    width: 56px;
-    height: 56px;
+    width: 44px;
+    height: 44px;
     margin-bottom: 12px;
     background: var(--sd-surface-muted);
     color: var(--sd-text-secondary);
-    font-size: 32px;
-    border-radius: var(--sd-icon-shape-radius, 8px);
+    font-size: 22px;
+    border-radius: var(--sd-icon-shape-radius, 12px);
     &[data-icon-shape='circle'] {
       border-radius: 50%;
     }
@@ -46,9 +46,12 @@
   &__title {
     font-weight: 600;
     font-size: 16px;
+    line-height: 24px;
   }
   &__message {
-    max-width: 440px;
+    max-width: 400px;
+    line-height: 22px;
+    text-wrap: pretty;
     color: var(--sd-text-secondary);
   }
   &__title:empty,
@@ -77,7 +80,8 @@
       width: 32px;
       height: 32px;
       grid-row: 1 / span 2;
-      font-size: 22px;
+      font-size: 18px;
+      border-radius: var(--sd-icon-shape-radius, 8px);
       margin: 0;
     }
     .sd-data-state__title {

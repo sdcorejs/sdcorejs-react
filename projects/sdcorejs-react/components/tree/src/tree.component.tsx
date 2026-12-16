@@ -28,6 +28,8 @@ type TreeViewProps<T> = Omit<SdTreeProps<T>, 'items' | 'tree'> & {
   tree: SdTreeOption<T>;
   matchesSelection?: (item: T) => boolean;
   filterText?: string;
+  /** Show how many loaded leaves of a branch are selected. An explicit count takes its place. */
+  selectionCounts?: boolean;
 };
 
 /** The select dialog owns its data so saved labels survive a dismissal. */
@@ -124,6 +126,10 @@ export function TreeView<T>(props: TreeViewProps<T>) {
     }
   }
   const countFormat = new Intl.NumberFormat(locale);
+  function leaves(node: SdTreeNode<T>): [chosen: number, total: number] {
+    if (!node.children.length) return [selected.has(node.id) ? 1 : 0, 1];
+    return node.children.map(leaves).reduce(([a, b], [chosen, total]) => [a + chosen, b + total], [0, 0]);
+  }
   function row(node: SdTreeNode<T>): TreeRow {
     const { id, treeItem, data: item, isExpanded, isLoading, hasChildren } = node;
     const branch = data.branches.get(id);
@@ -183,6 +189,14 @@ export function TreeView<T>(props: TreeViewProps<T>) {
           )}
           {count != null && Number.isFinite(count) && count >= 0 && (
             <span className="sd-tree__count"> {countFormat.format(Math.floor(count))}</span>
+          )}
+          {count == null && props.selectionCounts && node.children.length > 0 && (
+            <span className="sd-tree__count">
+              {' '}
+              {leaves(node)
+                .map((n) => countFormat.format(n))
+                .join('/')}
+            </span>
           )}
           {isLoading && <span role="status">{t('core.component.data-state.loading.title')}</span>}
           {branch && 'error' in branch && (

@@ -22,7 +22,7 @@ describe('SdButton', () => {
     );
     const button = screen.getByRole('button', { name: 'Lưu' });
     expect(button).toHaveAttribute('data-type', 'light');
-    expect(button).toHaveAttribute('data-size', 'sm');
+    expect(button).toHaveAttribute('data-size', 'md');
     expect(button).toHaveAttribute('data-color', 'secondary');
     expect(button).toHaveAttribute('type', 'button');
     expect(button).toHaveAttribute('data-autoid', 'components-button-save');

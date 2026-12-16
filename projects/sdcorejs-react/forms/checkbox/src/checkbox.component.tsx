@@ -1,14 +1,15 @@
 import { useId, useImperativeHandle } from 'react';
 import { Checkbox, ConfigProvider } from 'antd';
+import { solidColor } from '../../../assets/theme.js';
 import { useSdCore } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import type { SdCheckboxProps } from './checkbox.model.js';
 
 const dimensions = {
-  sm: { controlInteractiveSize: 14, borderRadiusSM: 3, gap: 2 },
-  md: { controlInteractiveSize: 18, borderRadiusSM: 4, gap: 4 },
-  lg: { controlInteractiveSize: 22, borderRadiusSM: 5, gap: 6 },
+  sm: { controlInteractiveSize: 14, borderRadiusSM: 4 },
+  md: { controlInteractiveSize: 16, borderRadiusSM: 4 },
+  lg: { controlInteractiveSize: 20, borderRadiusSM: 4 },
 };
 
 /** Toggle a controlled value. Inline errors become visible on touch. */
@@ -16,16 +17,16 @@ export function SdCheckbox({ ref, ...props }: SdCheckboxProps) {
   const { model, label, size = 'md' } = props;
   const color = props.color || 'primary';
   const {
-    theme: { tokens },
+    theme,
     i18n: { t },
   } = useSdCore();
+  const box = solidColor(theme, color);
   const id = 'I' + useId();
   const autoId = props.autoId ? 'forms-checkbox-' + props.autoId : undefined;
   const disabled = props.disabled != null && props.disabled !== false && props.disabled !== 'false';
   const field = useSdFormControl({ ...props, disabled, name: props.name || id });
   const error = field.touched ? field.errorMessage : undefined;
   useImperativeHandle(ref, () => ({ id, autoId, isViewed: field.isViewed, formControl: field }));
-  const { gap, ...box } = dimensions[size];
 
   return (
     <div className={`sd-checkbox sd-c-${color}`} data-size={size}>
@@ -42,10 +43,10 @@ export function SdCheckbox({ ref, ...props }: SdCheckboxProps) {
             theme={{
               components: {
                 Checkbox: {
-                  ...box,
-                  colorPrimary: tokens[color],
-                  colorPrimaryHover: tokens[color],
-                  colorWhite: tokens[`${color}Contrast`],
+                  ...dimensions[size],
+                  colorPrimary: box.background,
+                  colorPrimaryHover: box.background,
+                  colorWhite: box.color,
                 },
               },
             }}
@@ -56,7 +57,6 @@ export function SdCheckbox({ ref, ...props }: SdCheckboxProps) {
               checked={!!model}
               disabled={field.disabled}
               skipGroup
-              styles={{ label: { paddingInlineStart: gap } }}
               classNames={{
                 root: 'sd-checkbox__control',
                 icon: 'sd-checkbox__box',

@@ -3,7 +3,7 @@ import type { Color, MaterialIconFontSet } from '@sdcorejs/utils/models';
 
 /** Visual style, independent of native form behavior. */
 export type SdButtonType = 'fill' | 'light' | 'outline' | 'text';
-/** Control heights default to 32, 40 and 48 pixels. */
+/** Control heights default to 28, 36 and 44 pixels. */
 export type SdButtonSize = 'sm' | 'md' | 'lg';
 /** Native form behavior for buttons without menu actions. */
 export type SdButtonHtmlType = 'button' | 'submit' | 'reset';
@@ -36,7 +36,7 @@ interface ActionProps {
 export interface SdButtonProps extends ActionProps {
   /** Defaults to light. */
   type?: SdButtonType | null;
-  /** Defaults to sm. */
+  /** Defaults to md, the height of a medium editor. */
   size?: SdButtonSize | null;
   /** Defaults to button. A trigger with actions always uses button. */
   htmlType?: SdButtonHtmlType | null;

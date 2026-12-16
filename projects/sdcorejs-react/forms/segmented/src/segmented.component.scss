@@ -3,37 +3,46 @@
   max-width: 100%;
   min-width: 0;
   --sd-segmented-ring-offset: -2px;
-  --sd-segmented-item-height: calc(var(--sd-control-height-md, 32px) - 4px);
+  --sd-segmented-item-height: calc(var(--sd-control-height-md, 36px) - 6px);
   --sd-segmented-item-padding: 14px;
   &[data-size='sm'] {
-    --sd-segmented-item-height: calc(var(--sd-control-height-sm, 24px) - 4px);
+    --sd-segmented-item-height: calc(var(--sd-control-height-sm, 28px) - 6px);
     --sd-segmented-item-padding: 10px;
   }
   &[data-size='lg'] {
-    --sd-segmented-item-height: calc(var(--sd-control-height-lg, 40px) - 4px);
+    --sd-segmented-item-height: calc(var(--sd-control-height-lg, 44px) - 6px);
     --sd-segmented-item-padding: 18px;
   }
   @each $color in primary, secondary, info, success, warning, error {
     &[data-color='#{$color}'] {
-      --sd-segmented-accent: var(--sd-#{$color}, #005cbb);
-      --sd-segmented-contrast: var(--sd-#{$color}-contrast, white);
+      --sd-segmented-accent: var(--sd-#{$color}, #1554d1);
+      --sd-segmented-solid: var(--sd-#{$color}-solid, var(--sd-segmented-accent));
+      --sd-segmented-contrast: var(--sd-#{$color}-solid-contrast, var(--sd-#{$color}-contrast, white));
     }
   }
+  // The default choice uses ink, so the pill alone carries the selection.
+  &[data-color='primary'][data-type='light'] {
+    --sd-segmented-accent: var(--sd-text, #14202e);
+  }
   > .sd-label {
-    margin-block-end: 8px;
+    margin-block-end: 6px;
   }
   .sd-segmented {
     display: flex;
+    width: fit-content;
     box-sizing: border-box;
     max-width: 100%;
-    gap: 4px;
+    gap: 2px;
     overflow: auto;
-    padding: 1px 2px;
+    padding: 2px;
     border: 1px solid transparent;
     border-radius: var(--sd-control-radius, 8px);
-    background: var(--sd-surface-muted, #e7e8ed);
+    background: var(--sd-secondary-light, #ebeff4);
     &--vertical {
       flex-direction: column;
+    }
+    &.sd-segmented--stretch {
+      width: auto;
     }
     &.sd-segmented--stretch .sd-segmented__item {
       flex-grow: 1;
@@ -41,7 +50,7 @@
     &__state,
     &__error {
       margin: 4px 0 0;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--sd-text-secondary);
     }
     &__error {
@@ -52,8 +61,20 @@
     flex: 0 0 auto;
     height: var(--sd-segmented-item-height);
     padding: 0 var(--sd-segmented-item-padding);
-    border-radius: calc(var(--sd-control-radius, 8px) - 3px);
+    border-radius: calc(var(--sd-control-radius, 8px) - 2px);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--sd-text-secondary, #475569);
     gap: 6px;
+    // Reserve the selected weight so a choice never shifts its neighbors.
+    [data-text]::after {
+      content: attr(data-text);
+      display: block;
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: 600;
+    }
     &:focus-visible {
       outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, var(--sd-primary, #005cbb));
       outline-offset: var(--sd-segmented-ring-offset);
@@ -65,9 +86,10 @@
       opacity: 0.55;
     }
     &[aria-checked='true'] {
-      // Keep Ant's regular weight so selection never shifts the neighboring choices.
       color: var(--sd-segmented-accent);
+      font-weight: 600;
       background: var(--sd-surface, white);
+      box-shadow: 0 1px 2px rgb(20 32 46 / 16%);
       @media (forced-colors: active) {
         border-color: Highlight;
       }
@@ -78,7 +100,7 @@
   }
   &[data-type='fill'] .sd-segmented__item[aria-checked='true'] {
     color: var(--sd-segmented-contrast);
-    background: var(--sd-segmented-accent);
+    background: var(--sd-segmented-solid);
     // The inset primary ring would disappear against the selected fill.
     &:focus-visible {
       outline-color: currentColor;

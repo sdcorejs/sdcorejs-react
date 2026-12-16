@@ -7,53 +7,84 @@
   }
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 16px;
+  gap: 10px;
+  padding: 12px 14px;
   color: var(--sd-text);
   background: var(--tint);
-  border-radius: var(--sd-panel-radius);
+  border-radius: var(--sd-control-radius);
+  line-height: 20px;
   &__icon {
     display: grid;
     place-items: center;
     flex: none;
-    width: 36px;
-    height: 36px;
+    width: 20px;
+    height: 20px;
     color: var(--tone);
-    font-size: 20px;
-    background: var(--sd-surface);
-    border-radius: var(--sd-icon-shape-radius, 8px);
-  }
-  &__icon[data-icon-shape='circle'] {
-    border-radius: 50%;
-  }
-  &__icon[data-icon-shape='none'] {
-    background: transparent;
+    font-size: 16px;
   }
   &__content {
     flex: 1;
     min-width: 0;
     overflow-wrap: anywhere;
-    align-self: center;
+    strong {
+      font-weight: 600;
+    }
   }
   &__body {
-    margin-block: 2px 4px;
+    font-size: 13px;
+  }
+  // The action is a link on the tint, so it does not stack a second tinted surface.
+  &__action {
+    flex: none;
+    align-self: center;
   }
   &__close,
-  &__toggle {
+  &__toggle,
+  &__action {
     font: inherit;
     color: var(--tone);
     background: none;
     border: 0;
     cursor: pointer;
   }
+  &__toggle,
+  &__action {
+    padding: 2px 0;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    border-radius: 4px;
+  }
   &__toggle {
     display: block;
-    text-decoration: underline;
-    padding: 0;
   }
   &__close {
-    min-width: 28px;
-    min-height: 28px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 28px;
+    height: 28px;
+    margin-block: -4px;
+    margin-inline-end: -6px;
+    padding: 0;
+    font-size: 12px;
+    border-radius: 6px;
+  }
+  &__close,
+  &__toggle,
+  &__action {
+    &:hover {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 1px;
+    }
+    @media (pointer: coarse) {
+      min-width: 44px;
+      min-height: 44px;
+    }
   }
   &[data-type='tip'] {
     gap: 8px;
@@ -61,13 +92,10 @@
     font-size: 13px;
   }
   &[data-type='tip'] &__icon {
-    width: 16px;
-    height: 20px;
-    font-size: 16px;
-    background: transparent;
+    font-size: 15px;
   }
   @media (max-width: 600px) {
+    flex-wrap: wrap;
     padding: 12px;
-    gap: 8px;
   }
 }

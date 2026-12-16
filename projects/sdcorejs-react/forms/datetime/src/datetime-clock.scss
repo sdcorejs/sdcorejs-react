@@ -1,45 +1,76 @@
 .sd-datetime-clock {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 6px;
-  border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-  padding-block-start: 8px;
-  &__unit {
-    flex: 1;
-    min-width: 0;
-    text-align: center;
+  margin-inline: -12px;
+  padding: 10px 12px 2px;
+  border-block-start: 1px solid var(--sd-border, #e1e7ee);
+  &__caption {
     font-size: 13px;
-    line-height: 1.6;
+    font-weight: 500;
+    margin-inline-end: auto;
+  }
+  &__unit {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    &:not(:last-child)::after {
+      content: ':';
+      color: var(--sd-text-secondary, #475569);
+    }
   }
   &__stepper {
     display: grid;
-    align-items: stretch;
-    grid-template-columns: 1fr minmax(28px, 1.2fr) 1fr;
-    border: 1px solid var(--sd-text-secondary, #44474f);
-    border-radius: 6px;
+    grid-template: repeat(2, 1fr) / 30px 18px;
+    box-sizing: border-box;
+    height: 32px;
+    border: 1px solid var(--sd-border-strong, #8592a6);
+    border-radius: 8px;
+    &:focus-within:has(input:focus) {
+      border-color: var(--sd-focus-ring-color, #1554d1);
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: 1px;
+    }
     input,
     button {
       min-width: 0;
-      min-height: 36px;
       padding: 0;
       background: transparent;
       color: inherit;
       font: inherit;
       border: none;
-      border-radius: 5px;
+      border-radius: 4px;
       text-align: center;
-      &:focus-visible {
-        outline: 2px solid var(--sd-focus-ring-color, #005cbb);
-      }
     }
     input {
-      font-size: 16px;
-      font-weight: 600;
+      grid-row: 1 / -1;
+      outline: 0;
     }
     button {
+      display: grid;
+      place-items: center;
+      font-size: 8px;
+      color: var(--sd-text-secondary, #475569);
       cursor: pointer;
       &:hover {
-        background: color-mix(in srgb, currentColor 8%, transparent);
+        background: color-mix(in srgb, currentColor 12%, transparent);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+        outline-offset: -1px;
+      }
+    }
+  }
+  // A finger types the value. The small steps would be below the touch target.
+  @media (pointer: coarse) {
+    &__stepper {
+      grid-template: 1fr / 48px;
+      height: 44px;
+      button {
+        display: none;
+      }
+      input {
+        font-size: 16px;
       }
     }
   }

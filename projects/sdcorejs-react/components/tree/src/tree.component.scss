@@ -1,8 +1,23 @@
 .sd-tree {
   max-width: 100%;
   overflow: auto;
+  .ant-tree {
+    background: transparent;
+    .ant-tree-treenode {
+      align-items: center;
+      margin-block-end: 0;
+      padding-block-end: 2px;
+    }
+    .ant-tree-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  }
   .sd-tree__count {
-    margin-inline-start: 0.5rem;
+    margin-inline-start: 4px;
+    font-size: 13px;
+    color: var(--sd-text-secondary);
     font-variant-numeric: tabular-nums;
   }
 }

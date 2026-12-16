@@ -3,6 +3,49 @@
   padding-block: 4px;
   min-width: 0;
 }
+.sd-core.sd-overlay-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: transparent;
+}
+.sd-overlay-footer__start {
+  margin-inline-end: auto;
+}
+.sd-modal {
+  // The header and actions stay in place while a long form scrolls between them.
+  .ant-modal-container {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: hidden;
+  }
+  .ant-modal-header {
+    flex: none;
+    margin: 0;
+    padding: 18px 56px 8px 20px;
+  }
+  .ant-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 4px 20px 16px;
+  }
+  .ant-modal-footer {
+    flex: none;
+    margin: 0;
+    padding: 12px 20px;
+    border-block-start: 1px solid var(--ant-color-border-secondary, #e1e7ee);
+  }
+  .ant-modal-close {
+    inset-block-start: 14px;
+    inset-inline-end: 14px;
+  }
+}
 @media (max-width: 700px) {
   .sd-modal .ant-modal {
     width: calc(100vw - 24px) !important;

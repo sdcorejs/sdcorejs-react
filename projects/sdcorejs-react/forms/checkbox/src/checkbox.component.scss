@@ -1,5 +1,5 @@
 .sd-checkbox {
-  --sd-checkbox-height: var(--sd-control-height-md, 32px);
+  --sd-checkbox-height: var(--sd-control-height-md, 36px);
   overflow-wrap: anywhere;
   .sd-checkbox__control {
     align-items: center;
@@ -7,10 +7,10 @@
     min-width: 32px;
   }
   &[data-size='sm'] {
-    --sd-checkbox-height: var(--sd-control-height-sm, 24px);
+    --sd-checkbox-height: var(--sd-control-height-sm, 28px);
   }
   &[data-size='lg'] {
-    --sd-checkbox-height: var(--sd-control-height-lg, 40px);
+    --sd-checkbox-height: var(--sd-control-height-lg, 44px);
   }
   .sd-view-label {
     color: var(--sd-text-secondary);

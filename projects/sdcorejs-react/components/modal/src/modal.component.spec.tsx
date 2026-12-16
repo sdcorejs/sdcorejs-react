@@ -88,3 +88,20 @@ it('force close bypasses a refusing guard and cancels pending work on unmount', 
   expect(await pending).toBe(false);
   expect(guard).toHaveBeenCalledTimes(1);
 });
+it('uses fixed widths by size and keeps the actions in a themed footer', async () => {
+  const view = (width?: 'sm' | 'lg' | '480px') => (
+    <ConfigProvider theme={{ token: { motion: false } }}>
+      <SdModal open title="Edit" width={width} footer={<button>Save</button>}>
+        Body
+      </SdModal>
+    </ConfigProvider>
+  );
+  const { rerender } = render(view('sm'));
+  const width = () => document.querySelector<HTMLElement>('.ant-modal')!.style.getPropertyValue('width');
+  expect(width()).toContain('520px');
+  expect(screen.getByText('Save').closest('.sd-overlay-footer')).not.toBeNull();
+  rerender(view('lg'));
+  expect(width()).toContain('960px');
+  rerender(view('480px'));
+  expect(width()).toContain('480px');
+});

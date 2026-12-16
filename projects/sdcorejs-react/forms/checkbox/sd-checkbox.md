@@ -17,7 +17,7 @@ The source class and `checkbox-size.spec.ts` take precedence over the older Angu
 | Boundary | Expected React behavior |
 | --- | --- |
 | Disabled attribute | Bare JSX, an empty string and true disable the field. False, the string "false" and nullish inputs leave it enabled. Disabled inline mode uses the translated view. |
-| Sizes | Small, medium and large use 14, 18 and 22 px squares. Corner radii are 3, 4 and 5 px. Label gaps are 2, 4 and 6 px. Minimum target heights follow the Ant control scale of 24, 32 and 40 px. A coarse pointer has a 44 px minimum. |
+| Sizes | Small, medium and large use 14, 16 and 20 px squares with a 4 px corner radius and the Ant label gap of 8 px. Angular uses 14, 18 and 22 px. Minimum target heights follow the SD control scale of 28, 36 and 44 px. A coarse pointer has a 44 px minimum. |
 | Name or form changes | Unregister the previous name. Preserve dirty and touched state across a size, color or form change. Keep external writes silent. |
 | Ref | Read the generated `id`, prefixed `autoId`, `isViewed` and the current form snapshot. The interactive input exposes the three QA attributes for disabled state, emptiness and serialized value. |
 

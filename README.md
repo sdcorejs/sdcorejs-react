@@ -1,6 +1,6 @@
 # SDCoreJS React
 
-Core UI React using Ant Design. Thư viện `@sdcorejs/react` dùng React 19, TypeScript strict và Ant Design 6. Bố cục, API và hành vi đối chiếu với Core Angular v19. Giao diện dùng mặc định của Ant Design, với nhãn rời phía trên ô nhập. Xem [quy ước giao diện và kiểm thử](docs/conventions/react-controls.md). Bản thử nghiệm `0.1.0-beta.0` trên nhánh `codex/core-react-roadmap` chưa phát hành lên npm.
+Core UI React using Ant Design. Thư viện `@sdcorejs/react` dùng React 19, TypeScript strict và Ant Design 6. Bố cục, API và hành vi đối chiếu với Core Angular v19. Giao diện theo ngôn ngữ thiết kế riêng của SD trên nền Ant Design, với nhãn rời phía trên ô nhập. Xem [quy ước giao diện và kiểm thử](docs/conventions/react-controls.md). Bản thử nghiệm `0.1.0-beta.0` trên nhánh `codex/core-react-roadmap` chưa phát hành lên npm.
 
 [Showcase trên GitHub Pages](https://sdcorejs.github.io/sdcorejs-reactjs/) · [Cài đặt bản beta](README.npm.md) · [Phạm vi tương thích](docs/parity/known-differences.md)
 

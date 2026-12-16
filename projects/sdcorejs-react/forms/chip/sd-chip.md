@@ -60,7 +60,7 @@ The [v19 template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a1679
 | `sdValue` or `sdViewDef` in viewed mode | The existing `renderView` receives distinct chips. It takes precedence over `renderPreview`, then the default text and optional safe hyperlink. Custom content owns its links. |
 | `sdLabel` or `sdLabelDef` | `renderLabel(label)` replaces the linked or viewed caption. Return noninteractive text or inline markup. |
 | `mat-label` | A separate linked label stays above the field, including with a draft, focus or displayed values. Legacy float flags have no visual effect. |
-| `truncatedChips` | Measure overflow in the browser. Only clipped text gets a tooltip. The chip's accessible name always contains the complete text. |
+| `truncatedChips` | Measure overflow in the browser. Only clipped text gets a tooltip, placed in the provider root so the field cannot clip it. The chip's accessible name always contains the complete text. |
 
 ## Input attributes and sizing
 
@@ -69,7 +69,7 @@ The [v19 template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a1679
 | v19 boolean attributes on disabled, required, clearable, hideInlineError, addable and addOnBlur | Empty string and `"true"` enable the option. Null, false and `"false"` turn it off. Omitted addable and addOnBlur default to true. Other flags default to false. |
 | Nullable values | Missing size defaults to md. A null removal policy allows removal. A null limit uses its legacy fallback. |
 | A5 and A8 validation | Touched controls and refused drafts connect the error to the input. Hidden errors retain a visible error indicator and accessible text. |
-| [C1–C4 scale](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip/src/chip.visual.spec.ts) | React uses the Ant scale of 24, 32 and 40 px for sm, md and lg on one desktop line. Chip heights are 20, 24 and 28 px. Text sizes are 12, 13 and 14 px. Clear actions occupy 24 × 20, 28 × 28 and 32 × 32 px. Coarse pointers get larger targets. |
+| [C1–C4 scale](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip/src/chip.visual.spec.ts) | React uses the SD scale of 28, 36 and 44 px for sm, md and lg on one desktop line. Chip heights are 20, 24 and 28 px. Text sizes are 12, 13 and 14 px. Clear actions occupy 24 × 24, 28 × 28 and 32 × 32 px. Coarse pointers get larger targets. |
 
 ## Reference checks
 

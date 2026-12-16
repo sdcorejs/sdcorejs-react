@@ -10,6 +10,13 @@
     }
     button {
       flex: none;
+      position: relative;
+      // The 20 px track keeps a target of at least 24 px.
+      &::after {
+        content: '';
+        position: absolute;
+        inset: -4px;
+      }
     }
     button:disabled + label {
       color: var(--sd-text-secondary);
@@ -25,5 +32,9 @@
   &__error,
   &__row label span {
     color: var(--sd-error, #ba1a1a);
+  }
+  &__error {
+    font-size: 13px;
+    line-height: 18px;
   }
 }

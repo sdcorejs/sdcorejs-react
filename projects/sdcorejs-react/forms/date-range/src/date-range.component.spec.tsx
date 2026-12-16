@@ -330,3 +330,40 @@ it('raises empty endpoint labels on request and links a single hidden error to b
   for (const field of inputs) expect(field.closest('[data-raised],[data-floating]')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Xóa khoảng ngày' })).toBeNull();
 });
+it('offers common periods inside the allowed days and applies one with a single change', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 4, 20, 9) });
+  try {
+    render(
+      <SdCoreProvider configuration={{ language: 'en' }}>
+        <Example onModelChange={change} max="2026/05/25" />
+      </SdCoreProvider>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open calendar' }));
+    await user.click(screen.getByRole('button', { name: 'This quarter' }));
+    expect(change).toHaveBeenCalledExactlyOnceWith({ from: '2026/04/01', to: '2026/05/25' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Open calendar' }));
+    await user.click(screen.getByRole('button', { name: 'Last 7 days' }));
+    expect(change).toHaveBeenLastCalledWith({ from: '2026/05/14', to: '2026/05/20' });
+  } finally {
+    vi.useRealTimers();
+  }
+});
+it('focuses the first date from the visible caption', async () => {
+  const user = userEvent.setup();
+  render(<SdDateRange label="Period" />);
+  await user.click(screen.getByText('Period'));
+  expect(screen.getAllByRole('textbox')[0]).toHaveFocus();
+});
+it('hides periods that fall outside the limits', async () => {
+  const user = userEvent.setup();
+  render(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <Example max="2020/01/31" model={null} />
+    </SdCoreProvider>,
+  );
+  await user.click(screen.getByRole('button', { name: 'Open calendar' }));
+  expect(screen.queryByRole('button', { name: 'This month' })).toBeNull();
+});

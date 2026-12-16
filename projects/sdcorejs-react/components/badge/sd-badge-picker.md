@@ -14,4 +14,6 @@ import { SdBadgePicker } from '@sdcorejs/react/components/badge';
 <SdBadgePicker label="Style" required previewTitle="Ready" onSdChange={console.log} />
 ```
 
+The picker opens under its trigger with a live preview, style and color rows and a searchable icon grid. Cancel and Escape discard the draft. Done, an outside click and leaving by Tab commit it.
+
 React props replace imperative Angular form writes. A native trigger and radio buttons replace the internal Material directive. A separate label focuses the trigger. The placeholder stays visible while empty. The parent owns programmatic form writes.

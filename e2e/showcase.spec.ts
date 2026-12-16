@@ -225,9 +225,9 @@ test('checkbox sizes retain errors, values and touch targets', async ({ page, is
   await expect(input).toHaveAccessibleDescription('Vui lòng xác nhận thông tin.');
   await inspect(page);
   for (const [name, width, radius, gap, height] of [
-    ['Nhỏ', 14, 3, 2, 24],
-    ['Vừa', 18, 4, 4, 32],
-    ['Lớn', 22, 5, 6, 40],
+    ['Nhỏ', 14, 4, 8, 28],
+    ['Vừa', 16, 4, 8, 36],
+    ['Lớn', 20, 4, 8, 44],
   ] as const) {
     await area.getByRole('radio', { name, exact: true }).click();
     await expect(box).toHaveCSS('width', width + 'px');
@@ -241,7 +241,7 @@ test('checkbox sizes retain errors, values and touch targets', async ({ page, is
   if (isMobile) await label.tap();
   else await label.click();
   await expect(input).toBeChecked();
-  await expect(box).toHaveCSS('background-color', 'rgb(46, 125, 50)');
+  await expect(box).toHaveCSS('background-color', 'rgb(15, 107, 66)');
   await expect(area.getByRole('alert')).toHaveCount(0);
   await area.getByRole('radio', { name: 'Nhỏ' }).click();
   await expect(input).toHaveAttribute('data-value', 'true');
@@ -294,7 +294,21 @@ test('color editor keeps alpha in text and uses the picker only on request', asy
   await expect(native).toHaveValue('#1565c0');
   await expect(native).toHaveAttribute('aria-hidden', 'true');
   await expect(native).toHaveAttribute('tabindex', '-1');
-  expect((await swatch.boundingBox())?.width).toBeGreaterThanOrEqual(isMobile ? 40 : 32);
+  // The swatch is smaller than its target, so test the points at the edge of the target.
+  const reach = (isMobile ? 40 : 32) / 2 - 1;
+  expect(
+    await swatch.evaluate((el, reach) => {
+      el.scrollIntoView({ block: 'center' });
+      const { x, y, width, height } = el.getBoundingClientRect();
+      const [cx, cy] = [x + width / 2, y + height / 2];
+      return [
+        [cx - reach, cy],
+        [cx + reach, cy],
+        [cx, cy - reach],
+        [cx, cy + reach],
+      ].every(([px, py]) => document.elementFromPoint(px!, py!) === el);
+    }, reach),
+  ).toBe(true);
   // Keep the OS dialog closed and inspect the click delegated to its native input.
   await native.evaluate((el) =>
     el.addEventListener('click', (e) => {
@@ -990,14 +1004,29 @@ for (const product of [false, true]) {
     await expect(add).toBeDisabled();
     await expect(table.locator('.row-open')).toHaveCount(0);
     await demo.getByRole('switch', { name: 'Chỉ xem' }).uncheck();
-    await demo.getByRole('switch', { name: 'Đang hoạt động' }).check();
-    await expect(table.locator('.row-open')).toHaveCount(2);
-    await demo.getByRole('switch', { name: 'Đang hoạt động' }).uncheck();
-    await demo.getByRole('textbox').fill('xxx');
-    await demo.getByRole('button', { name: 'Bỏ bộ lọc' }).click();
+    const rows = table.locator('.row-open');
+    await expect(rows).not.toHaveCount(0);
+    const total = await rows.count();
+    await demo.getByRole('button', { name: 'Thêm điều kiện' }).click();
+    await page.getByRole('menuitem', { name: 'Trạng thái' }).click();
+    await dialog.getByRole('button', { name: 'Ngừng', exact: true }).click();
+    await expect(dialog).toHaveCount(0);
+    await expect(demo.getByRole('button', { name: 'Trạng thái Ngừng' })).toBeVisible();
+    await expect(rows).not.toHaveCount(total);
+    await inspect(page);
+    await demo.getByRole('button', { name: 'Xoá bộ lọc Trạng thái' }).click();
+    await expect(rows).toHaveCount(total);
+    const query = demo.getByRole('textbox', { name: 'Tìm theo tên hoặc mã' });
+    await query.fill('xxx');
+    await expect(rows).toHaveCount(0);
+    await inspect(page);
+    await demo.getByRole('button', { name: 'Xóa từ khóa tìm kiếm' }).click();
+    await expect(query).toBeFocused();
+    await expect(rows).toHaveCount(total);
     await demo.getByRole('button', { name: 'Giả lập lỗi' }).click();
-    await demo.getByRole('button', { name: 'Tải lại' }).click();
-    await expect(table).toBeVisible();
+    await expect(demo.getByRole('alert')).toBeVisible();
+    await demo.getByRole('button', { name: 'Thử lại' }).click();
+    await expect(rows).toHaveCount(total);
     await inspect(page);
     await add.click();
     await dialog.getByRole('button', { name: 'Tạo ' + entity }).click();
@@ -1035,19 +1064,24 @@ test('time-only keyboard edits, picker cancellation, focus and range errors', as
   await expect(box).toHaveValue('08:15');
   await box.press('Alt+ArrowDown');
   const dialog = page.getByRole('dialog');
-  const picker = dialog.locator('input[type=time]');
-  await expect(picker).toHaveValue('08:15');
-  await picker.fill('08:19');
+  const hours = dialog.getByRole('listbox', { name: 'Giờ' });
+  const minutes = dialog.getByRole('listbox', { name: 'Phút' });
+  await expect(hours).toBeFocused();
+  await expect(hours.getByRole('option', { selected: true })).toHaveText('08');
+  await expect(minutes.getByRole('option')).toHaveText(['00', '15', '30', '45']);
   const confirm = dialog.getByRole('button', { name: 'Xác nhận' });
-  await expect(confirm).toBeDisabled();
+  await hours.press('ArrowDown');
+  await expect(hours.getByRole('option', { selected: true })).toBeInViewport();
   await inspect(page);
-  await picker.press('Escape');
+  await hours.press('Escape');
   await expect(dialog).not.toBeVisible();
   await expect(box).toBeFocused();
   await expect(box).toHaveValue('08:15');
   await stage.getByRole('button', { name: /Mở bộ chọn giờ/ }).click();
-  await expect(picker).toHaveValue('08:15');
-  await picker.fill('09:30');
+  await expect(hours.getByRole('option', { selected: true })).toHaveText('08');
+  await hours.press('ArrowDown');
+  await hours.press('ArrowRight');
+  await minutes.press('ArrowDown');
   await confirm.click();
   await expect(box).toHaveValue('09:30');
   await expect(box).toBeFocused();
@@ -1661,9 +1695,9 @@ test('chip sizes follow the field scale and keep touch controls reachable', asyn
   await page.goto('/#chip');
   const samples = page.getByRole('region', { name: 'Kích thước thẻ' });
   for (const [size, height, chip, font, glyph, clear] of [
-    ['sm', 24, 20, 12, 12, 20],
-    ['md', 32, 24, 13, 14, 28],
-    ['lg', 40, 28, 14, 16, 32],
+    ['sm', 28, 20, 12, 10, 24],
+    ['md', 36, 24, 13, 11, 28],
+    ['lg', 44, 28, 14, 12, 32],
   ] as const) {
     const field = samples.locator('.sd-chip-field[data-size="' + size + '"]');
     const row = field.locator('.sd-chip-field__row');
@@ -1677,7 +1711,7 @@ test('chip sizes follow the field scale and keep touch controls reachable', asyn
     expect(await h(item)).toBe(isMobile ? 32 : chip);
     expect(await h(more)).toBe(await h(item));
     expect(await h(reset)).toBe(isMobile ? 32 : clear);
-    expect(await h(del)).toBe(isMobile ? 28 : glyph + 4);
+    expect(await h(del)).toBe(isMobile ? 28 : glyph + 7);
     await expect(item.locator('.sd-chip-field__text')).toHaveCSS('font-size', font + 'px');
     await expect(del.locator('svg')).toHaveCSS('font-size', glyph + 'px');
     await expect(input).toHaveAttribute('data-count', '3');
@@ -1965,7 +1999,7 @@ test('scan input keeps accepted identifiers, announces duplicate and rejected sc
   await box.press('Escape');
   await expect(box).toHaveValue('');
   await box.press('Tab');
-  const mode = stage.getByRole('button', { name: 'Máy quét · giữ focus' });
+  const mode = stage.getByRole('button', { name: 'Luôn sẵn sàng quét' });
   await expect(mode).toBeFocused();
   await mode.press('Space');
   await expect(box).toBeFocused();
@@ -1981,7 +2015,7 @@ test('search field routes icon focus, keyboard clear and touch sizing', async ({
   await expect(query).toBeFocused();
   await query.fill(' HQ ');
   const clear = frame.getByRole('button', { name: 'Xóa nội dung tìm kiếm' });
-  await expect(frame).toHaveCSS('height', isMobile ? '44px' : '32px');
+  await expect(frame).toHaveCSS('height', isMobile ? '44px' : '36px');
   await expect(clear).toHaveCSS('width', isMobile ? '40px' : '28px');
   await query.press('Tab');
   await expect(clear).toBeFocused();

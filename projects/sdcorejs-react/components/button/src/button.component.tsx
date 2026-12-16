@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Button, Tooltip } from 'antd';
 import { DownOutlined, LoadingOutlined } from '@ant-design/icons';
-import { useSdConfiguration } from '../../../core/index.js';
 import { ActionPanel, focusItem, splitChildren } from './button-actions.js';
 import { colors, flag, icon, indicatorText, sizes, variants } from './button-adapter.js';
 import type { SdButtonProps, SdButtonType } from './button.types.js';
@@ -17,10 +16,7 @@ export function SdButton(props: SdButtonProps) {
   const { autoId, title, tooltip, prefixIcon, suffixIcon, fontSet, indicatorLabel } = props;
   const type = props.type || 'light';
   const color = props.color || 'secondary';
-  const size = props.size || 'sm';
-  const { theme, tokens } = useSdConfiguration();
-  const darkSolid =
-    theme === 'dark' && type === 'fill' && color === 'primary' && !tokens.primary && !tokens.primaryContrast;
+  const size = props.size || 'md';
   const disabled = flag(props.disabled);
   const loading = flag(props.loading);
   const block = flag(props.block);
@@ -68,14 +64,14 @@ export function SdButton(props: SdButtonProps) {
       ref={trigger}
       id={hasActions ? triggerId : undefined}
       variant={variants[type]}
-      color={darkSolid ? 'blue' : colors[color]}
+      color={colors[color]}
       size={sizes[size]}
       autoInsertSpace={false}
       icon={!iconOnly && !loading ? prefix : undefined}
       disabled={disabled}
       block={block}
       htmlType={hasActions ? 'button' : props.htmlType || 'button'}
-      className={darkSolid ? 'sd-button__trigger sd-button__trigger--dark-solid' : 'sd-button__trigger'}
+      className="sd-button__trigger"
       data-autoid={autoId ? `components-button-${autoId}` : undefined}
       data-type={type}
       data-color={color}
@@ -150,7 +146,7 @@ export function SdButton(props: SdButtonProps) {
       {tooltip ? (
         <Tooltip
           title={tooltip}
-          placement={iconOnly && hasActions ? 'bottom' : 'top'}
+          placement={hasActions ? 'bottom' : 'top'}
           trigger={['hover', 'focus']}
           open={menu ? false : undefined}
         >

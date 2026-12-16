@@ -28,6 +28,12 @@
   }
 }
 
+// The same 16 px chevron weight as a button menu, readable against the field.
+.sd-input__control .ant-select-suffix,
+.sd-input__control .ant-select-arrow {
+  color: var(--sd-text-secondary, #475569);
+}
+
 .sd-selection__footer {
   &:empty {
     display: none;

@@ -17,4 +17,4 @@ Source [Angular v19 side-drawer](https://github.com/sdcorejs/sdcorejs-angular/tr
 </SdSideDrawer>
 ```
 
-Ant Design owns focus and body locking. Container clipping, nested scroll lock and teardown timing still require comparison. No ElementRef or Angular portal is exposed. Use a stable, accessible title. Drawer examples use a header save action and close through the close icon, Escape or the backdrop.
+Ant Design owns focus and body locking. Container clipping, nested scroll lock and teardown timing still require comparison. No ElementRef or Angular portal is exposed. Use a stable, accessible title. Put the actions in `footer`, which uses the same [layout as the modal](../modal/sd-modal.md) and stays at the bottom of the drawer.

@@ -1,14 +1,15 @@
 import { useId, useImperativeHandle } from 'react';
 import { ConfigProvider, Switch } from 'antd';
+import { solidColor } from '../../../assets/theme.js';
 import { useSdCore } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import type { SdSwitchProps } from './switch.model.js';
 
 const dimensions = {
-  sm: { trackHeight: 20, trackMinWidth: 36, handleSize: 16, trackPadding: 2 },
-  md: { trackHeight: 32, trackMinWidth: 52, handleSize: 24, trackPadding: 4 },
-  lg: { trackHeight: 36, trackMinWidth: 60, handleSize: 28, trackPadding: 4 },
+  sm: { trackHeight: 16, trackMinWidth: 28, handleSize: 12, trackPadding: 2 },
+  md: { trackHeight: 20, trackMinWidth: 36, handleSize: 16, trackPadding: 2 },
+  lg: { trackHeight: 24, trackMinWidth: 44, handleSize: 20, trackPadding: 2 },
 };
 
 /** Controlled on/off choice with optional required validation. */
@@ -18,9 +19,10 @@ export function SdSwitch({ ref, ...props }: SdSwitchProps) {
   const model = 'model' in props ? props.model : false;
   const id = 'I' + useId();
   const {
-    theme: { tokens },
+    theme,
     i18n: { t },
   } = useSdCore();
+  const track = solidColor(theme, color).background;
   const field = useSdFormControl<boolean>({ ...props, model, name: props.name || id });
   const error = props.hideInlineError ? undefined : field.visibleErrorMessage;
   useImperativeHandle(ref, () => ({
@@ -45,11 +47,8 @@ export function SdSwitch({ ref, ...props }: SdSwitchProps) {
                 components: {
                   Switch: {
                     ...dimensions[size],
-                    colorPrimary: tokens[color],
-                    colorPrimaryHover: tokens[color],
-                    handleBg: model ? tokens[`${color}Contrast`] : tokens.textSecondary,
-                    colorTextQuaternary: tokens.surfaceMuted,
-                    colorTextTertiary: tokens.border,
+                    colorPrimary: track,
+                    colorPrimaryHover: track,
                   },
                 },
               }}

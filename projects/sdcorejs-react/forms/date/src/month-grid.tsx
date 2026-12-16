@@ -35,10 +35,11 @@ export function MonthGrid({
   const [view, setView] = useState<CalendarView>('month');
   const days = view === 'month';
   const years = view === 'multi-year';
-  const { monthTitle, weekday, longDate, year, month } = useMemo(
+  const { monthTitle, weekday, weekdayName, longDate, year, month } = useMemo(
     () => ({
       monthTitle: new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
       weekday: new Intl.DateTimeFormat(locale, { weekday: 'short' }),
+      weekdayName: new Intl.DateTimeFormat(locale, { weekday: 'long' }),
       longDate: new Intl.DateTimeFormat(locale, { dateStyle: 'full' }),
       year: new Intl.DateTimeFormat(locale, { year: 'numeric' }),
       month: new Intl.DateTimeFormat(locale, { month: 'short' }),
@@ -162,11 +163,14 @@ export function MonthGrid({
         {days && (
           <thead>
             <tr>
-              {Array.from({ length: columns }, (_, i) => (
-                <th scope="col" key={i}>
-                  {weekday.format(offsetDay(first, i - leading))}
-                </th>
-              ))}
+              {Array.from({ length: columns }, (_, i) => {
+                const day = offsetDay(first, i - leading);
+                return (
+                  <th scope="col" key={i} abbr={weekdayName.format(day)}>
+                    {weekday.format(day).replace(/^Th(?:ứ)? /, 'T')}
+                  </th>
+                );
+              })}
             </tr>
           </thead>
         )}
