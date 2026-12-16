@@ -10354,7 +10354,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Native date input in SdModal. Filtered calendar days are rejected at confirmation. Operator timing and other browser engines remain under review."
+        "The native dialog shares the chip calendar grid. Inline views, operator behavior and cross-engine coverage remain under review."
       ],
       "verification": [
         "forms/date/src/date-input.util.spec.ts",

@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useMemo, useState, type RefObject, type Keyboar
 import { DownOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import { antLocales } from '../../../core/antd.js';
-import { dayKey, offsetDay, offsetMonth } from './chip-calendar.adapter.js';
+import { dayKey, offsetDay, offsetMonth } from './date-adapter.js';
 import { calendarPage, clampDate, jumpTo, keyboardDate, type CalendarView } from './calendar-period.js';
 
 interface MonthProps {
@@ -12,7 +12,7 @@ interface MonthProps {
   today: Date;
   dateClass: (day: Date) => string;
   allowed: (day: Date) => boolean;
-  available: (first: Date, after: Date) => boolean;
+  available?: (first: Date, after: Date) => boolean;
   select: (day: Date) => void;
   min: Date | null;
   max: Date | null;
@@ -73,11 +73,23 @@ export function MonthGrid({
       move(next);
     }
   }
+  // Stop at the first selectable day, unless the caller has a cheaper lookup (a full chip list).
+  function canChoose(start: Date, end: Date) {
+    if (available) return available(start, end);
+    for (
+      let day = min && start < min ? min : start;
+      day < end && (!max || day <= max);
+      day = offsetDay(day, 1)
+    ) {
+      if (allowed(day)) return true;
+    }
+    return false;
+  }
   function cell(i: number) {
     if (i < 0 || i >= count) return <td key={i} />;
     const date = jumpTo(active, page, i);
     const start = days ? date : offsetMonth(first, i * step);
-    const enabled = days ? allowed(date) : available(start, offsetMonth(start, step));
+    const enabled = days ? allowed(date) : canChoose(start, offsetMonth(start, step));
     const selected = days ? dateClass(date) : '';
     const current = i === index;
     return (
@@ -130,7 +142,7 @@ export function MonthGrid({
           </span>
           <DownOutlined aria-hidden="true" />
         </button>
-        <span hidden id={hint}>
+        <span className="sd-input__hidden" aria-live="polite" id={hint}>
           {action}
         </span>
         <button

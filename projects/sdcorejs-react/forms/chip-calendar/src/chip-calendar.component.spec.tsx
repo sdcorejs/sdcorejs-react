@@ -13,7 +13,8 @@ import {
   type SdChipCalendarProps,
   type SdChipCalendarRef,
 } from '../index.js';
-import { calendarDays, firstDay, offsetMonth, wireDays } from './chip-calendar.adapter.js';
+import { offsetMonth } from '../../date/src/date-adapter.js';
+import { calendarDays, firstDay, wireDays } from './chip-calendar.adapter.js';
 
 function Example({ model: initial, ...props }: SdChipCalendarProps) {
   const [value, change] = useState<SdChipCalendarModel>(initial);

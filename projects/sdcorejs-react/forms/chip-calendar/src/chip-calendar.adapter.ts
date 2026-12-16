@@ -1,11 +1,8 @@
 import type { SdDateTimeService } from '../../../services/date-time/index.js';
-import { asDay, display, serializeDay } from '../../date/src/date-adapter.js';
+import { asDay, dayKey, display, serializeDay } from '../../date/src/date-adapter.js';
 import { parseDateInput } from '../../date/src/date-input.util.js';
 import type { SdChipCalendarModel, SdChipCalendarProps } from './chip-calendar.types.js';
 
-export function dayKey(day: Date) {
-  return display(day, 'yyyy/MM/dd');
-}
 export function carrier(key: string) {
   // The key already represents wall time in the provider zone.
   return parseDateInput(key.slice(8) + '/' + key.slice(5, 7) + '/' + key.slice(0, 4));
@@ -40,18 +37,6 @@ export function firstDay(keys: string[], today: Date, startAt: Date | null) {
   }
   return result;
 }
-export function offsetDay(day: Date, offset: number) {
-  const result = new Date(day);
-  result.setDate(result.getDate() + offset);
-  return result;
-}
-export function offsetMonth(day: Date, offset: number) {
-  const result = new Date(day);
-  result.setMonth(result.getMonth() + offset + 1, 0);
-  result.setDate(Math.min(day.getDate(), result.getDate()));
-  return result;
-}
-
 /** Compile a day-only display pattern once per field locale. The key remains in provider wall time. */
 export function calendarFormat(pattern: string | null | undefined, locale: string) {
   const source = pattern || 'dd/MM/yyyy';

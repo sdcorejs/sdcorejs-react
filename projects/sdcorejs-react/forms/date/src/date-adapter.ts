@@ -36,3 +36,18 @@ export function serializeDay(
     ? sdSerializeTemporalValue(dates.fromWallClock(day), transform)
     : display(day, 'yyyy/MM/dd');
 }
+
+export function dayKey(day: Date) {
+  return display(day, 'yyyy/MM/dd');
+}
+export function offsetDay(day: Date, offset: number) {
+  const result = new Date(day);
+  result.setDate(result.getDate() + offset);
+  return result;
+}
+export function offsetMonth(day: Date, offset: number) {
+  const result = new Date(day);
+  result.setMonth(result.getMonth() + offset + 1, 0);
+  result.setDate(Math.min(day.getDate(), result.getDate()));
+  return result;
+}

@@ -15,7 +15,9 @@ import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime, type SdDateTimeService } from '../../../services/date-time/index.js';
 import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
 import { noData } from '../../../components/operator/src/operator-adapter.js';
-import type { SdModalRef } from '../../../components/modal/index.js';
+import { CalendarPanel } from './calendar-panel.js';
+import { MonthGrid } from './month-grid.js';
+import { clampDate } from './calendar-period.js';
 import {
   useSdFormControl,
   type SdFormControl,
@@ -66,6 +68,10 @@ export interface SdDateProps
 }
 export interface SdDateRef {
   readonly formControl: SdFormControl<SdDateModelValue>;
+  readonly isOpen: boolean;
+  readonly inputId: string;
+  readonly panelId: string;
+  close(returnFocus?: boolean): void;
   focus(): void;
   focusInputElement(): void;
   open(): void;
@@ -87,9 +93,10 @@ export function SdDate({ ref, ...props }: SdDateProps) {
   const generated = useId();
   const id = props.id || 'D' + generated;
   const input = useRef<InputRef>(null);
-  const modal = useRef<SdModalRef>(null);
+  const focused = useRef<HTMLButtonElement>(null);
+  const panelId = id + '-panel';
   const menu = useRef<SdOperatorRef>(null);
-  const [selected, select] = useState('');
+  const [active, setActive] = useState<Date | null>(null);
   const [draft, edit] = useState<Draft>();
   const single = operators?.length === 1 ? operators[0] : undefined;
   const chip = operators && operators.length > 1;
@@ -139,6 +146,7 @@ export function SdDate({ ref, ...props }: SdDateProps) {
   });
   const { isViewed, readonly, disabled } = field;
   const editable = !disabled && !readonly && !isViewed;
+  if (active && !editable) setActive(null);
   function commit(next: Date | null) {
     if (!editable) return;
     edit(undefined);
@@ -174,12 +182,24 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     commit(null);
   }
   function open() {
-    if (!editable) return;
-    select(display(day ?? dates.today(), 'yyyy-MM-dd'));
-    modal.current?.open();
+    if (!editable || active) return;
+    setActive(clampDate(day ?? dates.today(), min, max));
+  }
+  function close(returnFocus = false) {
+    if (!active) return;
+    setActive(null);
+    field.markAsTouched();
+    if (returnFocus) input.current?.focus();
+  }
+  function allowed(date: Date) {
+    return (!min || date >= min) && (!max || date <= max) && !blocked(date);
   }
   useImperativeHandle(ref, () => ({
-    formControl: field,
+    formControl: { ...field, value: day },
+    inputId: id,
+    panelId,
+    isOpen: !!active,
+    close,
     open,
     clear,
     blur: () => input.current?.blur(),
@@ -190,7 +210,35 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     },
   }));
 
-  const pickerDay = asDay(selected, dates);
+  const panel = active && (
+    <CalendarPanel
+      kind="date"
+      focused={focused}
+      id={panelId}
+      close={close}
+      autoId={props.autoId ? 'forms-date-' + props.autoId : undefined}
+      label={
+        t('core.form.date.open-picker') +
+        ' · ' +
+        (props['aria-label'] || props.label || props.placeholder || field.name)
+      }
+    >
+      <MonthGrid
+        active={clampDate(active, min, max)}
+        setActive={setActive}
+        focused={focused}
+        today={dates.today()}
+        min={min}
+        max={max}
+        allowed={allowed}
+        dateClass={(date) => (dateControlsEqual(date, day) ? 'sd-date-selected' : '')}
+        select={(date) => {
+          commit(date);
+          close(true);
+        }}
+      />
+    </CalendarPanel>
+  );
   return (
     <CalendarField
       kind="date"
@@ -198,17 +246,13 @@ export function SdDate({ ref, ...props }: SdDateProps) {
       field={field}
       id={id}
       input={input}
-      modal={modal}
+      panel={panel}
+      panelId={panelId}
+      close={() => close(true)}
+      day={day}
       base={base}
       text={text}
       placeholder="dd/MM/yyyy"
-      selected={selected}
-      select={select}
-      pickerValue={pickerDay}
-      pickerError={constraint(pickerDay)}
-      min={display(min, 'yyyy-MM-dd')}
-      max={display(max, 'yyyy-MM-dd')}
-      commit={commit}
       type={type}
       open={open}
       clear={clear}

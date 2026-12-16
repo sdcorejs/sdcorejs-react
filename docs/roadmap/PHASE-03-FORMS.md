@@ -122,3 +122,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-CALENDAR-PERIOD](checkpoints/P03-CALENDAR-PERIOD.md) adds the month and year panels and page keys for P03-009. All 3,000 keyboard destinations matched Angular Material in a local comparison across two host zones.
 
 [P03-CALENDAR-VERIFIED](checkpoints/P03-CALENDAR-VERIFIED.md) closes P03-009 at 4aa403a after the 559-file clean copy passed the full verification suite, 500 unit tests and 96 Chromium cases.
+
+[P03-DATE-PANEL](checkpoints/P03-DATE-PANEL.md) connects P03-010 to the same keyboard calendar as P03-009. It disables out-of-range and filtered days, supports Escape and returns focus after one selection. P03-011 and P03-012 retain separate confirmation flows.

@@ -1,6 +1,6 @@
 import type {} from '@testing-library/jest-dom/vitest';
 import { createRef, useState } from 'react';
-import { act, render, screen, fireEvent, renderHook } from '@testing-library/react';
+import { act, render, screen, fireEvent, renderHook, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
@@ -147,6 +147,146 @@ describe('SdDate', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     rerender(<SdDate {...props} model="2026/08/15" viewed hyperlink="/orders" />);
     expect(screen.getByRole('link')).toHaveTextContent('15/08/2026');
+    expect(change).not.toHaveBeenCalled();
+  });
+});
+
+describe('SdDate calendar', () => {
+  const picker = () => screen.getByRole('dialog');
+  const cell = (d: number) => within(screen.getByRole('table')).getByText(String(d));
+  const nav = (key: 'previous' | 'next' | 'period') =>
+    picker().querySelector<HTMLButtonElement>('[data-chip-calendar-' + key + ']')!;
+  it('DP-03 and DP-04 label the panel, enforce limits and commit a single permitted day', async () => {
+    const user = userEvent.setup();
+    const events: string[] = [];
+    const ref = createRef<SdDateRef>();
+    render(
+      <Example
+        ref={ref}
+        label="Booking"
+        model="2031/03/15"
+        min="2031/03/10"
+        max="2031/04/03"
+        dateFilter={(date) => date.getDate() !== 16}
+        autoId="book"
+        onModelChange={(v) => events.push('model ' + v)}
+        onSdChange={(v) => events.push('change ' + v)}
+      />,
+    );
+    const toggle = screen.getByRole('button', { name: 'Mở lịch' });
+    await user.click(toggle);
+    expect(picker()).toHaveAccessibleName(/Booking/);
+    expect(picker()).toHaveClass('sd-date-panel');
+    expect(picker()).toHaveAttribute('data-autoid', 'forms-date-book-panel');
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(box()).toHaveAttribute('aria-controls', picker().id);
+    expect(ref.current?.isOpen).toBe(true);
+    expect(nav('previous')).toBeDisabled();
+    expect(nav('next')).toBeEnabled();
+    expect(document.getElementById(nav('period').getAttribute('aria-describedby')!)).toHaveAttribute(
+      'aria-live',
+      'polite',
+    );
+    expect(cell(15)).toHaveFocus();
+    expect(cell(15)).toHaveAttribute('aria-pressed', 'true');
+    expect(cell(9)).toHaveAttribute('aria-disabled', 'true');
+    expect(cell(16)).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(cell(16));
+    expect(events).toEqual([]);
+    await user.click(nav('next'));
+    expect(nav('next')).toBeDisabled();
+    expect(cell(3)).toHaveFocus();
+    expect(cell(4)).toHaveAttribute('aria-disabled', 'true');
+    await user.click(nav('previous'));
+    await user.click(cell(17));
+    expect(box()).toHaveFocus();
+    expect(box()).toHaveValue('17/03/2031');
+    expect(events).toEqual(['model 2031/03/17', 'change 2031/03/17']);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(ref.current?.formControl.dirty).toBe(true);
+    expect(ref.current?.formControl.touched).toBe(true);
+  });
+
+  it('keeps a rejected draft through Escape, accepts the displayed day without an extra event and keeps outside focus', async () => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(
+      <>
+        <Example model="2024/02/29" onSdChange={change} />
+        <button>Continue</button>
+      </>,
+    );
+    await user.click(box());
+    edit('31022024');
+    await user.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    expect(cell(29)).toHaveFocus();
+    await user.keyboard('{PageDown}{Escape}');
+    expect(box()).toHaveFocus();
+    expect(box()).toHaveValue('31/02/2024');
+    expect(screen.getByRole('alert')).toBeVisible();
+    await user.keyboard('{Alt>}{ArrowDown}{/Alt}{Enter}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(box()).toHaveValue('29/02/2024');
+    expect(screen.queryByRole('alert')).toBeNull();
+    await user.keyboard('{Alt>}{ArrowDown}{/Alt}');
+    const next = screen.getByText('Continue');
+    await user.click(next);
+    expect(next).toHaveFocus();
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(change).not.toHaveBeenCalled();
+  });
+
+  it('uses the provider wall day for navigation and serializes a real selection once at zoned midnight', async () => {
+    const ref = createRef<SdDateRef>();
+    const { result } = renderHook(() => useSdForm());
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(
+      <SdCoreProvider configuration={{ language: 'en', timeZone: 'America/Los_Angeles' }}>
+        <Example
+          form={result.current}
+          ref={ref}
+          name="trip"
+          model="2026-03-09T01:00:00.000Z"
+          transform="ISOString"
+          onSdChange={change}
+        />
+      </SdCoreProvider>,
+    );
+    expect(ref.current?.formControl.value).toEqual(new Date(2026, 2, 8));
+    expect(box()).toHaveAttribute('data-value', new Date(2026, 2, 8).toISOString());
+    act(() => ref.current?.open());
+    expect(cell(8)).toHaveFocus();
+    await user.keyboard('{ArrowRight}{Enter}');
+    expect(change).toHaveBeenCalledExactlyOnceWith('2026-03-09T07:00:00.000Z');
+    expect(result.current.value.trip).toBe('2026-03-09T07:00:00.000Z');
+    expect(ref.current?.formControl.value).toEqual(new Date(2026, 2, 9));
+  });
+
+  it('rechecks filters and date bounds, dismisses on disable and drops listeners on unmount', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<SdDateRef>();
+    const change = vi.fn();
+    const p = { ref, model: '2026/03/12', onSdChange: change };
+    const { rerender, unmount } = render(<SdDate {...p} />);
+    act(() => ref.current?.open());
+    await user.click(nav('period'));
+    await user.click(cell(2026));
+    rerender(<SdDate {...p} dateFilter={(d) => d.getMonth() === 1} />);
+    const months = within(screen.getByRole('table')).getAllByRole('button');
+    expect(months.filter((m) => m.getAttribute('aria-disabled') === 'false')).toEqual([months[1]]);
+    await user.click(months[1]!);
+    rerender(<SdDate {...p} minDate="2026/03/14" />);
+    expect(cell(14)).toHaveFocus();
+    rerender(<SdDate {...p} disabled />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    rerender(<SdDate {...p} />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    act(() => ref.current?.focus());
+    expect(cell(12)).toHaveFocus();
+    unmount();
+    fireEvent.pointerDown(document.body);
     expect(change).not.toHaveBeenCalled();
   });
 });

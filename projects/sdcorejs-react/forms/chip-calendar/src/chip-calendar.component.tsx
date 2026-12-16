@@ -2,11 +2,11 @@ import { useId, useRef, useState, useImperativeHandle, useMemo } from 'react';
 import { CalendarOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
-import { CalendarPanel } from './calendar-panel.js';
+import { CalendarPanel } from '../../date/src/calendar-panel.js';
 import { SdButton } from '../../../components/button/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { useSdFormControl } from '../../models/index.js';
-import { boundary } from '../../date/src/date-adapter.js';
+import { boundary, dayKey, offsetDay } from '../../date/src/date-adapter.js';
 import {
   chipFlag,
   chipAutoId,
@@ -15,17 +15,9 @@ import {
   mayRemove,
   useChipLabels,
 } from '../../chip/src/chip-field.js';
-import { clampDate } from './calendar-period.js';
-import { MonthGrid } from './month-grid.js';
-import {
-  calendarDays,
-  calendarFormat,
-  carrier,
-  dayKey,
-  firstDay,
-  offsetDay,
-  wireDays,
-} from './chip-calendar.adapter.js';
+import { clampDate } from '../../date/src/calendar-period.js';
+import { MonthGrid } from '../../date/src/month-grid.js';
+import { calendarDays, calendarFormat, carrier, firstDay, wireDays } from './chip-calendar.adapter.js';
 import type { SdChipCalendarModel, SdChipCalendarProps } from './chip-calendar.types.js';
 
 /** Multiple calendar days. Each valid toggle commits immediately, including while the dialog is open. */
@@ -125,19 +117,13 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
     if (!chosen.has(key)) return '';
     return canRemove(key) ? 'sd-chip-calendar-selected' : 'sd-chip-calendar-selected sd-chip-calendar-locked';
   }
-  function available(first: Date, after: Date) {
+  function remaining(first: Date, after: Date) {
     const start = min && min > first ? min : first;
     if (start >= after || (end && start > end)) return false;
-    if (full) {
-      if (!hasRemovable) return false;
-      const from = dayKey(start);
-      const through = dayKey(end && end < after ? end : offsetDay(after, -1));
-      return days.some((key) => key >= from && key <= through && canRemove(key));
-    }
-    for (let date = start; date < after && (!end || date <= end); date = offsetDay(date, 1)) {
-      if (allowed(date)) return true;
-    }
-    return false;
+    if (!hasRemovable) return false;
+    const from = dayKey(start);
+    const through = dayKey(end && end < after ? end : offsetDay(after, -1));
+    return days.some((key) => key >= from && key <= through && canRemove(key));
   }
   function toggle(value: Date | null) {
     if (!editable || !value || !Number.isFinite(value.getTime())) return;
@@ -191,7 +177,7 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
         setActive={setActive}
         today={dates.today()}
         dateClass={dateClass}
-        available={available}
+        available={full ? remaining : undefined}
         min={min}
         max={end}
         allowed={allowed}

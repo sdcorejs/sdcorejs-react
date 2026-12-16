@@ -157,7 +157,7 @@ try {
  export const badPeriod = <SdDateRange model={{from:new Date()}} />
  import { SdDate, type SdDateModelValue } from '@sdcorejs/react/forms/date'
  const day: SdDateModelValue = '2026/08/15'
- export const DateOnly = () => <SdDate model={day} onModelChange={v=>v?.trim()} dateFilter={d=>d.getDay()!==0} transform="ISOString" />
+ export const DateOnly = () => <SdDate ref={r=>{if(r?.isOpen){r.panelId.toUpperCase();r.close(true)}}} model={day} onModelChange={v=>v?.trim()} dateFilter={d=>d.getDay()!==0} transform="ISOString" />
  // @ts-expect-error A date-only model cannot be boolean
  export const badDate = <SdDate model={false} />
  import { SdTime, type SdTimeModelValue, SdDateTimePickerAdapter, type SdTimePickerAdapter, type SdTimeConstraints, type SdTimeValidationError, type SdTimeParts, sdParseTime, sdNormalizeTime, sdTimeToMinutes, sdValidateTime } from '@sdcorejs/react/forms/time'
@@ -306,7 +306,11 @@ try {
  assert.match(label,/aria-hidden="true"/)
  assert.equal(renderToString(h(root.SdLabel,{label:null,helperText:'Info'})),'')
  assert.equal(new root.SdDateTimeService('UTC').toFormat(0,'yyyy/MM/dd'),'1970/01/01')
- assert.match(renderToString(h(root.SdDate,{model:'2026/08/15',label:'Delivery'})),/15[/]08[/]2026/)
+ const dateEditor=renderToString(h(root.SdDate,{model:'2026/08/15',label:'Delivery',autoId:'duty'}))
+ assert.match(dateEditor,/15[/]08[/]2026/)
+ assert.match(dateEditor,/data-autoid="forms-date-duty"/)
+ assert.match(dateEditor,/aria-expanded="false"/)
+ assert.doesNotMatch(dateEditor,/role="dialog"/)
  assert.match(renderToString(h(root.SdDatetime,{model:'2026/08/15 09:30:45',showSeconds:true})),/15[/]08[/]2026 09:30:45/)
  assert.match(renderToString(h(root.SdDateRange,{model:{from:'2026/03/07',to:'2026/03/09'},viewed:true})),/07[/]03[/]2026 → 09[/]03[/]2026/)
  assert.equal(root.sdTimeToMinutes('00:15'),15)

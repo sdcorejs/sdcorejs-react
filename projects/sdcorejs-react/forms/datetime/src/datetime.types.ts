@@ -3,7 +3,10 @@ import type { SdDateProps, SdDateRef, SdDateModelValue } from '../../date/index.
 
 /** Instants and local calendar values can both be supplied by the parent. */
 export type SdDatetimeModelValue = SdDateModelValue;
-export interface SdDatetimeRef extends SdDateRef {
+export interface SdDatetimeRef extends Pick<
+  SdDateRef,
+  'formControl' | 'focus' | 'focusInputElement' | 'open' | 'blur' | 'clear'
+> {
   /** Dismiss the picker without committing its selection. */
   close(): void;
 }

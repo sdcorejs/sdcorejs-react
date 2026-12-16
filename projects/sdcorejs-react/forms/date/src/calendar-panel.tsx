@@ -2,6 +2,7 @@ import { type KeyboardEvent, type ReactNode, type RefObject, useLayoutEffect, us
 
 interface CalendarPanelProps {
   id: string;
+  kind?: 'date' | 'chip-calendar';
   autoId?: string;
   label: string;
   focused: RefObject<HTMLButtonElement | null>;
@@ -33,11 +34,21 @@ function reveal(panel: HTMLElement, target: HTMLElement) {
 }
 
 /** Keep focus inside the field hierarchy so choosing days does not trigger blur validation. */
-export function CalendarPanel({ id, autoId, label, focused, close, children }: CalendarPanelProps) {
+export function CalendarPanel({
+  kind = 'chip-calendar',
+  id,
+  autoId,
+  label,
+  focused,
+  close,
+  children,
+}: CalendarPanelProps) {
   const panel = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const node = panel.current;
-    const row = node?.parentElement?.querySelector<HTMLElement>('.sd-chip-field__row');
+    const row = node?.parentElement?.querySelector<HTMLElement>(
+      kind === 'date' ? '.sd-input__control' : '.sd-chip-field__row',
+    );
     if (!node || !row) return;
     node.showPopover?.();
     const move = () => position(row, node);
@@ -56,7 +67,7 @@ export function CalendarPanel({ id, autoId, label, focused, close, children }: C
       doc.removeEventListener('scroll', move, true);
       node.hidePopover?.();
     };
-  }, [focused]);
+  }, [focused, kind]);
   useLayoutEffect(() => {
     const field = panel.current?.parentElement;
     if (!field) return;
@@ -92,7 +103,7 @@ export function CalendarPanel({ id, autoId, label, focused, close, children }: C
     <div
       id={id}
       ref={panel}
-      className="sd-month"
+      className={kind === 'date' ? 'sd-month sd-date-panel' : 'sd-month sd-chip-calendar-panel'}
       role="dialog"
       data-autoid={autoId ? autoId + '-panel' : undefined}
       aria-label={label}

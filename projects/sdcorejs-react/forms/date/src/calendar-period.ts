@@ -1,4 +1,4 @@
-import { offsetDay, offsetMonth } from './chip-calendar.adapter.js';
+import { offsetDay, offsetMonth } from './date-adapter.js';
 
 export type CalendarView = 'month' | 'year' | 'multi-year';
 const yearsPerPage = 24;

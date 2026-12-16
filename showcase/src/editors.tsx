@@ -582,7 +582,7 @@ export const editors = [
   field<SdDateModelValue>(
     'date',
     'SdDate',
-    'Nhập ngày theo dạng dd/MM/yyyy hoặc mở lịch. Ví dụ này chỉ cho đặt lịch trong năm 2026 và loại trừ ngày 13 hằng tháng.',
+    'Nhập ngày theo dạng dd/MM/yyyy hoặc nhấn Alt + ↓ để mở lịch. Chọn ngày để lưu ngay, nhấn Esc để quay lại. Chỉ đặt lịch trong năm 2026, trừ ngày 13 hằng tháng.',
     '2026/08/15',
     'label="Ngày hẹn" min="2026/01/01" max="2026/12/31" clearable dateFilter={day => day.getDate() !== 13}',
     (p) => (

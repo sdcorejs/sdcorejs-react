@@ -1,6 +1,6 @@
 # SdDate
 
-Source contract compared against [Angular v19 forms/date](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/date), its models/sd-calendar-day, typing and zone specs and [date-time service](../../services/date-time/sd-date-time.md). This is a date-only field. It does not represent a time of day.
+Source contract compared against [Angular v19 forms/date](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date), its models/sd-calendar-day, typing and zone specs and [date-time service](../../services/date-time/sd-date-time.md). This is a date-only field. It does not represent a time of day.
 
 | Source | React behavior |
 | --- | --- |
@@ -9,9 +9,9 @@ Source contract compared against [Angular v19 forms/date](https://github.com/sdc
 | date.typing-commit.spec | A partial entry leaves the previous model intact. Blur or Enter exposes an unfinished entry as a format error and commits an intentionally empty field to null. Invalid calendar days and filtered dates remain visible without changing the model. |
 | date.time-zone.spec and sd-calendar-day | An instant belongs to its calendar day in the configured zone. A zone-less date keeps its digits. In local mode without a transform the parent registry holds the picker Date. With a zone or transform the registry follows the public model. |
 | Constraints | min and max take precedence over minDate and maxDate. TODAY belongs to the configured zone. Bounds validate a typed day. dateFilter rejects a blocked day without changing the model. |
-| Calendar interaction | Alt + ArrowDown and the calendar button open an SdModal with a native date field. The browser provides its own calendar language. Confirmation validates the chosen day and returns focus. |
+| Calendar interaction | Alt + ArrowDown and the calendar button open an anchored dialog. A date outside the limits or refused by dateFilter cannot be selected. Select a day to save and return focus. Escape cancels navigation. |
 
-The native picker can expose a forbidden day in its browser calendar. Confirmation rejects the day and shows an error. Angular Material renders disabled cells and supports its own header. The React field adds a readonly option. Static linked values use the same URL policy as SdInput.
+The [shared grid](src/month-grid.tsx) follows the provider locale. The [keyboard guide](../chip-calendar/sd-chip-calendar.md#period-navigation) covers switching months and years, page keys and clamping at month boundaries. Week columns start on Monday. The React field adds a readonly option. Static links use the same URL policy as SdInput.
 
 ## Controlled example
 
@@ -28,4 +28,23 @@ export function DeliveryDay() {
 }
 ```
 
-Use transform="ISOString" or transform="UTCString" for a serialized start-of-day instant. For example midnight on 20 May 1960 in Asia/Ho_Chi_Minh corresponds to 16:00 UTC on the preceding day. The [configuration example](../../services/date-time/sd-date-time.md) explains historical zone offsets. The field emits onModelChange before onSdChange. A ref exposes formControl, focus, focusInputElement, open, blur and clear. The browser scenario at `/#date` tests rejected days, keyboard editing, focus restoration and clear. Angular picker layout, detailed operator timing and all browser engines remain under review.
+Use transform="ISOString" or transform="UTCString" for a serialized start-of-day instant. For example midnight on 20 May 1960 in Asia/Ho_Chi_Minh corresponds to 16:00 UTC on the preceding day. The [configuration example](../../services/date-time/sd-date-time.md) explains historical zone offsets. The field emits onModelChange before onSdChange. The ref exposes formControl, inputId, panelId, isOpen, focus, focusInputElement, open, close, blur and clear. Use close(true) to restore input focus and close() to leave focus alone. The browser scenario at `/#date` tests rejected days, keyboard editing, focus restoration and clear. Inline rendering, custom labels, operator timing and other engines remain under review.
+
+## Picker contract
+
+The [v19 DP-03 and DP-04 cases](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date/src/date.component.spec.ts#L119-L145) define the calendar interaction. These checks extend the typing contract above.
+
+| Case | Expected behavior |
+| --- | --- |
+| Open | Start on the committed day or the provider's today, clamped to the current bounds. Highlight the selected date. |
+| Navigation | Show the shared previous, period and next buttons and describe the period action. Disable out-of-range navigation. Choosing a year or month moves focus without changing the model. |
+| Filter | Keep unavailable days visible and marked disabled. Do not commit them. Continue to surface a blocked typed date as a validation error. |
+| Select | Commit an allowed day once, then close and restore focus. Selecting the same day clears a draft. |
+| Dismiss | Escape returns focus. Clicking another element leaves focus there. Keep a rejected draft available for correction. Dismiss silently if the parent disables the field. |
+| Zoned value | The input data-value and ref expose a native date carrying the visible digits. With a named zone or transform, the form registry still mirrors the public model. |
+
+## Migrating from the confirmation dialog
+
+Locate the text box by label and the dialog by role. The earlier native date input and confirm button are gone from the single-day picker. Use the calendar table to find a day. Check aria-disabled and aria-pressed for availability and selection. To assert a change, wait for the dialog to close and check the external model. No confirmation click is needed. Range and datetime still require explicit confirmation.
+
+For a transformed or zoned value use the model, change callback or registered form value for the original representation. The ref now exposes the editor Date and the corresponding data-value contains its ISO representation. Its local date digits are the day shown to the user. Serializing that carrier directly could use the wrong time zone. For example, choosing 9 March 2026 in America/Los_Angeles with ISOString emits `2026-03-09T07:00:00.000Z` after the daylight saving change.
