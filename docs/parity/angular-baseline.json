@@ -10364,10 +10364,10 @@
       "angularPath": "forms/datetime/src/datetime.component.ts",
       "task": "P03-012",
       "reactPath": "forms/datetime",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -10402,7 +10402,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React uses anchored navigation with explicit confirmation and separate time units. Parent replacement clears stale drafts. A missing local hour advances on confirmation. Integrated review pending."
+        "React uses anchored navigation with explicit confirmation, localized time units and a separate inline edit action. A missing host hour advances on confirmation. Parent replacement retires stale drafts."
       ],
       "verification": [
         "forms/datetime/src/datetime.component.spec.tsx"

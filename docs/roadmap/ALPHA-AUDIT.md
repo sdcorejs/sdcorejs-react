@@ -1,5 +1,21 @@
 # Core React alpha verification
 
+## Form controls · 2026-12-16
+
+The integration at [4bf19cb](https://github.com/sdcorejs/sdcorejs-reactjs/commit/4bf19cba6cab164a453bddb188d658e0f464d904) passed [Verify React](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49704975425). See the [forms review](PHASE-03-FORMS.md) and [differences](../parity/known-differences.md) for the scope of each verified contract.
+
+| Check | Result |
+| --- | --- |
+| Clean installation | All 589 tracked files matched the Git tree. npm ci and npm run verify passed, including 536 Vitest cases in 72 files and 110 Playwright cases across desktop and emulated mobile Chromium. |
+| Consumer | Types, imports and server rendering passed on React 19.0.0 and 19.3.1 with Ant Design 6.7.4 across 57 package entries including CSS. |
+| Showcase | Visited 47 routes at 1366 × 940 and 390 × 844 in both themes. All 188 initial views passed axe WCAG 2.0 and 2.1 A and AA checks with no uncaught page exceptions, local response errors or horizontal overflow. Physical keyboards, device-native pickers and other browser engines still need review. |
+
+### Upgrading the date fields
+
+- Update tests that find the calendar chip field by a single button. It now has a read-only combobox and a toggle or overflow count. The calendar supports common localized day formats. Check [format differences](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) before migrating custom patterns.
+- A valid day commits immediately in SdDate. In SdDateRange, Escape preserves a pending start. A changed selection emits one complete pair per action. The close callback can also run when the selection is unchanged.
+- SdDatetime holds edits until confirmation. A missing hour during the spring clock change advances with the local clock. To read the registered model, use the named form entry. The input ref exposes display text.
+
 ## Retry integration and color measurements · 2026-12-15
 
 The package in [8d89483](https://github.com/sdcorejs/sdcorejs-reactjs/commit/8d89483b64b72f7dfc34a4c43b1ef8e7a41f0b01) has 57 import paths including CSS. The subsequent [test correction](checkpoints/P09-POPUP-AUDIT.md) changes the timing of accessibility measurements and adds a check of the open list. The package code is unchanged.
@@ -74,7 +90,7 @@ The showcase index referenced 15 script, preload and style files totaling 1,828,
 - StrictMode tests cover the form registry, service scope, table, operator and overlay behavior. The [browser regression](../../e2e/cleanup.spec.ts) changes hash routes while a menu, time picker and tooltip are open. Four cycles per viewport leave no matching DOM overlays, no body scroll lock and no page exceptions. The next keyboard interaction succeeds without a page reload.
 - Search results are cached by the active loader and checksum. A long-lived, high-cardinality search can retain many entries. Changing the source or checksum releases the previous cache. Late results are discarded. User-supplied transports can continue background work if they ignore cancellation. No long-duration heap profile or physical assistive-device test was performed.
 
-## Outstanding work
+## Outstanding work at the initial alpha
 
 Of 105 Angular components, one standalone label is verified, 29 are partial and 75 remain planned. The other 15 verified symbols are utility and clock contracts. Verify every remaining API, event, dependency and behavior at its own SHA. Follow the [known differences](../parity/known-differences.md) and [synchronization process](../conventions/angular-sync-workflow.md). The product examples use local state. They establish no backend, authorization or production persistence guarantee.
 
