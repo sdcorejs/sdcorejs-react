@@ -26,7 +26,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdDate](../../projects/sdcorejs-react/forms/date/sd-date.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date/sd-date.md#picker-contract) and a separate inline trigger. Selecting a valid day commits it immediately. The editor keeps day digits, while the [form value](../../projects/sdcorejs-react/forms/date/sd-date.md#day-values-and-comparison-evidence) depends on the transform and provider zone. The [condition menu](../../projects/sdcorejs-react/forms/date/sd-date.md#filter-conditions) stays available while the editor is locked. The parent controls resets and the trigger takes focus on return from the panel.
 
-[SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) presents two native date controls in a shared modal. It waits for confirmation and does not emit a change on picker cancellation. Operator selection, the floating label and Material calendar header behavior remain open.
+[SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#calendar-selection). It sends one model pair per changed click. A new start immediately clears the old end. The closing event carries the current value even on Escape. Operator selection, inline display and the floating label remain open.
 
 [SdDatetime](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md) uses a native datetime-local input inside the dialog. The device controls the picker language and layout. Inline mode currently displays a borderless editor.
 

@@ -4,8 +4,9 @@ import { CalendarOutlined, CloseOutlined } from '@ant-design/icons';
 import { DateUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
-import { SdModal, type SdModalRef } from '../../../components/modal/index.js';
-import { SdButton } from '../../../components/button/index.js';
+import { CalendarPanel } from '../../date/src/calendar-panel.js';
+import { MonthGrid } from '../../date/src/month-grid.js';
+import { clampDate } from '../../date/src/calendar-period.js';
 import { type SdFormControl, useSdFormControl } from '../../models/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
 import type { SdDateProps } from '../../date/index.js';
@@ -47,6 +48,9 @@ export interface SdDateRangeProps extends Pick<
 }
 export interface SdDateRangeRef {
   readonly formControl: SdFormControl<SdDateRangeControlValue | SdDateRangeModelValue>;
+  readonly isOpen: boolean;
+  readonly panelId: string;
+  close(returnFocus?: boolean): void;
   focus(): void;
   open(): void;
   clear(): void;
@@ -62,10 +66,11 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   const { t } = useSdI18n();
   const id = 'DR' + useId();
   const first = useRef<InputRef>(null);
-  const modal = useRef<SdModalRef>(null);
+  const focused = useRef<HTMLButtonElement>(null);
+  const panelId = id + '-panel';
   const pending = useRef<SdDateRangeValue | null>(null);
   const [draft, edit] = useState<{ key: string; pair: Pair }>();
-  const [picker, pick] = useState<Pair>({ from: '', to: '' });
+  const [active, setActive] = useState<Date | null>(null);
   const from = asDay(model?.from, dates);
   const to = asDay(model?.to, dates);
   const base = { from: display(from), to: display(to) };
@@ -98,6 +103,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   });
   const { disabled, isInline, isViewed, readonly, required, visibleErrorMessage: error } = field;
   const editable = !disabled && !isViewed && !readonly;
+  if (active && !editable) setActive(null);
   // A host reset between endpoint focus changes supersedes the pending business event.
   const externalFrom = model?.from ?? null;
   const externalTo = model?.to ?? null;
@@ -135,25 +141,54 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
     if (!editable) return;
     field.markAsTouched();
     field.markAsDirty();
+    setActive(null);
     save(null, null, true);
   }
   function open() {
-    if (!editable) return;
-    pick({ from: display(start ?? from, 'yyyy-MM-dd'), to: display(end ?? to, 'yyyy-MM-dd') });
-    modal.current?.open();
+    if (!editable || active) return;
+    setActive(clampDate(start ?? end ?? dates.today(), min, max));
   }
-  useImperativeHandle(ref, () => ({ formControl: field, clear, open, focus: () => first.current?.focus() }));
-  const a = asDay(picker.from, dates);
-  const b = asDay(picker.to, dates);
-  const pickerError = issue(a, b);
-  const count = a && b && !pickerError ? DateUtilities.calendarDayDifference(a, b) + 1 : 0;
+  function close(returnFocus = false) {
+    if (!active) return;
+    setActive(null);
+    field.markAsTouched();
+    pending.current = null;
+    props.onSdChange?.(model);
+    if (returnFocus) first.current?.focus();
+  }
+  function select(day: Date) {
+    // A first day replaces both old endpoints in one controlled write.
+    if (!start || end || day < start) {
+      save(day, null, false);
+      return;
+    }
+    setActive(null);
+    field.markAsTouched();
+    save(start, day, true);
+    first.current?.focus();
+  }
+  function dateClass(day: Date) {
+    if (day.getTime() === start?.getTime()) return 'sd-date-range-start';
+    if (day.getTime() === end?.getTime()) return 'sd-date-range-end';
+    return start && end && start < day && day < end ? 'sd-date-range-in-range' : '';
+  }
+  useImperativeHandle(ref, () => ({
+    formControl: field,
+    clear,
+    open,
+    close,
+    isOpen: !!active,
+    panelId,
+    focus: () => first.current?.focus(),
+  }));
+  const count = start && end && !invalid ? DateUtilities.calendarDayDifference(start, end) + 1 : 0;
   const summary = count
-    ? display(a, 'dd/MM') +
+    ? display(start, 'dd/MM') +
       ' – ' +
-      display(b) +
+      display(end) +
       ' · ' +
       t(count === 1 ? 'core.form.date-range.summary-day' : 'core.form.date-range.summary-days', { count })
-    : a && !b
+    : start && !end
       ? t('core.form.date-range.pick-end')
       : '';
   const pickerTitle = t('core.form.date-range.open-picker');
@@ -166,151 +201,140 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
       </div>
     );
   return (
-    <>
-      <fieldset
-        className="sd-date-range"
-        aria-label={group}
-        onBlur={(e) => {
-          if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) leave();
-        }}
-      >
-        {label && (
-          <legend>
-            {label}
-            {required && <span aria-hidden="true"> *</span>}
-          </legend>
-        )}
-        <div className="sd-date-range__row">
-          {sides.map((side) => (
-            <div className="sd-date-range__field" key={side}>
-              <label htmlFor={id + side}>{labels[side]}</label>
-              <Input
-                ref={side === 'from' ? first : undefined}
-                value={text[side]}
-                id={id + side}
-                name={field.name + '-' + side}
-                inputMode="numeric"
-                autoComplete="off"
-                placeholder="dd/MM/yyyy"
-                aria-label={names[side]}
-                aria-describedby={described}
-                required={required}
-                disabled={disabled}
-                readOnly={readonly}
-                status={error ? 'error' : undefined}
-                aria-invalid={!!error}
-                data-autoid={autoId ? 'forms-date-range-' + autoId + '-' + side : undefined}
-                size={inputSizes[size]}
-                variant={
-                  isInline
-                    ? 'borderless'
-                    : (props.appearance ?? props.form?.appearance) === 'fill'
-                      ? 'filled'
-                      : 'outlined'
+    <fieldset
+      className="sd-date-range"
+      aria-label={group}
+      onBlur={(e) => {
+        if (!active && (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)))
+          leave();
+      }}
+    >
+      {label && (
+        <legend>
+          {label}
+          {required && <span aria-hidden="true"> *</span>}
+        </legend>
+      )}
+      <div className="sd-date-range__row">
+        {sides.map((side) => (
+          <div className="sd-date-range__field" key={side}>
+            <label htmlFor={id + side}>{labels[side]}</label>
+            <Input
+              ref={side === 'from' ? first : undefined}
+              value={text[side]}
+              id={id + side}
+              name={field.name + '-' + side}
+              inputMode="numeric"
+              autoComplete="off"
+              placeholder="dd/MM/yyyy"
+              aria-label={names[side]}
+              aria-describedby={described}
+              required={required}
+              disabled={disabled}
+              readOnly={readonly}
+              status={error ? 'error' : undefined}
+              aria-invalid={!!error}
+              data-autoid={autoId ? 'forms-date-range-' + autoId + '-' + side : undefined}
+              size={inputSizes[size]}
+              variant={
+                isInline
+                  ? 'borderless'
+                  : (props.appearance ?? props.form?.appearance) === 'fill'
+                    ? 'filled'
+                    : 'outlined'
+              }
+              onChange={(e) => {
+                if (!editable) return;
+                const el = e.target;
+                const insert = !(e.nativeEvent as InputEvent).inputType?.startsWith('delete');
+                const next = formatDateInput(el.value, insert);
+                const pos = getCaretPosition(el.value, el.selectionStart ?? el.value.length, next, insert);
+                field.markAsDirty();
+                edit({ key, pair: { ...text, [side]: next } });
+                queueMicrotask(() => {
+                  if (el.isConnected && el === el.ownerDocument.activeElement && el.value === next)
+                    el.setSelectionRange(pos, pos);
+                });
+              }}
+              onPointerDown={() => close()}
+              onBlur={() => settle(false)}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  settle(true);
                 }
-                onChange={(e) => {
-                  if (!editable) return;
-                  const el = e.target;
-                  const insert = !(e.nativeEvent as InputEvent).inputType?.startsWith('delete');
-                  const next = formatDateInput(el.value, insert);
-                  const pos = getCaretPosition(el.value, el.selectionStart ?? el.value.length, next, insert);
-                  field.markAsDirty();
-                  edit({ key, pair: { ...text, [side]: next } });
-                  queueMicrotask(() => {
-                    if (el.isConnected && el === el.ownerDocument.activeElement && el.value === next)
-                      el.setSelectionRange(pos, pos);
-                  });
-                }}
-                onBlur={() => settle(false)}
-                onKeyDown={(e) => {
-                  if (e.nativeEvent.isComposing) return;
-                  if (e.key === 'Enter') {
-                    e.preventDefault();
-                    settle(true);
-                  }
-                  if (e.key === 'ArrowDown' && e.altKey) {
-                    e.preventDefault();
-                    open();
-                  }
-                }}
-              />
-            </div>
-          ))}
-          <div className="sd-date-range__actions">
-            {editable && (props.clearable ?? true) && !required && !!(text.from || text.to || from || to) && (
-              <button
-                type="button"
-                className="sd-input__clear"
-                aria-label={t('core.form.date-range.clear')}
-                onMouseDown={(e) => e.preventDefault()}
-                onClick={() => {
-                  clear();
-                  first.current?.focus();
-                }}
-              >
-                <CloseOutlined aria-hidden="true" />
-              </button>
-            )}
-            <button
-              type="button"
-              className="sd-input__clear"
-              aria-label={pickerTitle}
-              aria-haspopup="dialog"
-              disabled={!editable}
-              onClick={open}
-            >
-              <CalendarOutlined aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-        {(error || helperText) && (
-          <span
-            id={described}
-            role={error ? 'alert' : undefined}
-            className={error && props.hideInlineError ? 'sd-date-range__hidden' : undefined}
-          >
-            {error || helperText}
-          </span>
-        )}
-      </fieldset>
-      {editable && (
-        <SdModal
-          ref={modal}
-          title={pickerTitle + ' · ' + group}
-          width="435px"
-          enableBackdropClose
-          onSdClosed={() => first.current?.focus()}
-        >
-          <div className="sd-date-range__native">
-            {sides.map((side) => (
-              <label key={side}>
-                {labels[side]}
-                <input
-                  type="date"
-                  min={display(min, 'yyyy-MM-dd')}
-                  max={display(max, 'yyyy-MM-dd')}
-                  value={picker[side]}
-                  onChange={(e) => pick({ ...picker, [side]: e.target.value })}
-                />
-              </label>
-            ))}
-            {pickerError ? <span role="alert">{pickerError}</span> : <output>{summary}</output>}
-            <SdButton
-              title={t('core.confirm.title')}
-              type="fill"
-              color="primary"
-              disabled={!a || !b || !!pickerError}
-              onClick={() => {
-                if (a && b && !pickerError) {
-                  field.markAsTouched();
-                  save(a, b, true);
-                  modal.current?.forceClose();
+                if (e.key === 'ArrowDown' && e.altKey) {
+                  e.preventDefault();
+                  open();
                 }
               }}
             />
           </div>
-        </SdModal>
+        ))}
+        <div className="sd-date-range__actions">
+          {editable && (props.clearable ?? true) && !required && !!(text.from || text.to || from || to) && (
+            <button
+              type="button"
+              className="sd-input__clear"
+              aria-label={t('core.form.date-range.clear')}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => {
+                clear();
+                first.current?.focus();
+              }}
+            >
+              <CloseOutlined aria-hidden="true" />
+            </button>
+          )}
+          <button
+            type="button"
+            className="sd-input__clear"
+            aria-label={pickerTitle}
+            aria-haspopup="dialog"
+            aria-expanded={!!active}
+            aria-controls={active ? panelId : undefined}
+            disabled={!editable}
+            onClick={() => (active ? close(true) : open())}
+          >
+            <CalendarOutlined aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      {(error || helperText) && (
+        <span
+          id={described}
+          role={error ? 'alert' : undefined}
+          className={error && props.hideInlineError ? 'sd-date-range__hidden' : undefined}
+        >
+          {error || helperText}
+        </span>
       )}
-    </>
+      {active && (
+        <CalendarPanel
+          kind="date-range"
+          id={panelId}
+          focused={focused}
+          close={close}
+          autoId={autoId ? 'forms-date-range-' + autoId : undefined}
+          label={pickerTitle + ' · ' + group}
+        >
+          <output aria-live="polite" aria-atomic="true" className="sd-month__summary">
+            {summary}
+          </output>
+          <MonthGrid
+            active={clampDate(active, min, max)}
+            setActive={setActive}
+            today={dates.today()}
+            min={min}
+            max={max}
+            focused={focused}
+            allowed={(day) => (!min || day >= min) && (!max || day <= max)}
+            dateClass={dateClass}
+            select={select}
+          />
+        </CalendarPanel>
+      )}
+    </fieldset>
   );
 }

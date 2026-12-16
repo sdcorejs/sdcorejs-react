@@ -1,6 +1,6 @@
 import type {} from '@testing-library/jest-dom/vitest';
 import { createRef, useState } from 'react';
-import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { it, expect, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
@@ -84,20 +84,118 @@ it('serializes each endpoint at its own midnight in the configured zone', () => 
   fireEvent.blur(start());
   expect(send).toHaveBeenCalledOnce();
 });
-it('includes both calendar days across daylight saving and handles same-day summaries', async () => {
+const openCalendar = () => screen.getByRole('button', { name: 'Mở lịch' });
+const day = (n: number) => within(screen.getByRole('table')).getByText(String(n));
+it('announces the pending end, restarts earlier and completes a bounded range on the second day', async () => {
   const user = userEvent.setup();
+  const change = vi.fn(),
+    send = vi.fn();
+  const { result } = renderHook(() => useSdForm());
   render(
-    <SdCoreProvider configuration={{ timeZone: 'America/New_York' }}>
-      <Example />
+    <Example
+      model={null}
+      form={result.current}
+      name="period"
+      min="2031/03/12"
+      max="2031/03/22"
+      onModelChange={change}
+      onSdChange={send}
+      autoId="booking"
+    />,
+  );
+  await user.click(openCalendar());
+  expect(screen.getByRole('dialog')).toHaveAttribute('data-autoid', 'forms-date-range-booking-panel');
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  expect(day(11)).toHaveAttribute('aria-disabled', 'true');
+  expect(day(23)).toHaveAttribute('aria-disabled', 'true');
+  await user.click(day(11));
+  expect(change).not.toHaveBeenCalled();
+  await user.click(day(16));
+  expect(screen.getByRole('status')).toHaveTextContent('Chọn ngày kết thúc');
+  await user.click(day(15));
+  expect(start()).toHaveValue('15/03/2031');
+  expect(end()).toHaveValue('');
+  expect(result.current.value).toEqual({ period: { from: new Date(2031, 2, 15), to: null } });
+  expect(send).not.toHaveBeenCalled();
+  await user.click(day(18));
+  const complete = { from: '2031/03/15', to: '2031/03/18' };
+  expect(change.mock.calls).toEqual([
+    [{ from: '2031/03/16', to: null }],
+    [{ from: complete.from, to: null }],
+    [complete],
+  ]);
+  expect(send).toHaveBeenCalledExactlyOnceWith(complete);
+  expect(start()).toHaveFocus();
+  expect(screen.queryByRole('dialog')).toBeNull();
+  await user.click(openCalendar());
+  expect(screen.getByRole('status')).toHaveTextContent('15/03 – 18/03/2031 · 4 ngày');
+  expect(day(15)).toHaveFocus();
+  expect(day(16)).toHaveClass('sd-date-range-in-range');
+  expect(day(18)).toHaveAttribute('aria-pressed', 'true');
+  expect(day(19)).toHaveAttribute('aria-pressed', 'false');
+});
+it('keeps a new start across Escape and reports unchanged closes without duplicating blur', async () => {
+  const user = userEvent.setup();
+  const send = vi.fn(),
+    change = vi.fn();
+  render(
+    <>
+      <Example onModelChange={change} onSdChange={send} />
+      <button>Outside</button>
+    </>,
+  );
+  await user.click(end());
+  await user.keyboard('{Alt>}{ArrowDown}{/Alt}');
+  await user.click(day(10));
+  const partial = { from: '2026/03/10', to: null };
+  expect(change).toHaveBeenCalledExactlyOnceWith(partial);
+  expect(send).not.toHaveBeenCalled();
+  await user.keyboard('{Escape}');
+  expect(start()).toHaveFocus();
+  expect(end()).toHaveValue('');
+  expect(send).toHaveBeenCalledExactlyOnceWith(partial);
+  await user.click(openCalendar());
+  await user.click(screen.getByText('Outside'));
+  expect(screen.getByText('Outside')).toHaveFocus();
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(send.mock.calls).toEqual([[partial], [partial]]);
+  expect(change).toHaveBeenCalledOnce();
+});
+it('includes both days across daylight saving, serializes each midnight and counts the same day once', async () => {
+  const user = userEvent.setup();
+  const send = vi.fn();
+  render(
+    <SdCoreProvider configuration={{ timeZone: 'America/New_York', language: 'en' }}>
+      <Example transform="ISOString" onSdChange={send} />
     </SdCoreProvider>,
   );
-  await user.click(screen.getByRole('button', { name: 'Mở lịch' }));
-  expect(await screen.findByRole('status')).toHaveTextContent('07/03 – 09/03/2026 · 3 ngày');
-  const dialog = screen.getByRole('dialog');
-  const input = dialog.querySelector('input[type=date]');
-  if (!input) throw Error('Missing date field');
-  fireEvent.change(input, { target: { value: '2026-03-09' } });
-  expect(screen.getByRole('status')).toHaveTextContent('09/03 – 09/03/2026 · 1 ngày');
+  const open = screen.getByRole('button', { name: 'Open calendar' });
+  await user.click(open);
+  expect(screen.getByRole('status')).toHaveTextContent('07/03 – 09/03/2026 · 3 days');
+  await user.click(day(8));
+  await user.click(day(9));
+  expect(send).toHaveBeenCalledExactlyOnceWith({
+    from: '2026-03-08T05:00:00.000Z',
+    to: '2026-03-09T04:00:00.000Z',
+  });
+  await user.click(open);
+  await user.click(day(9));
+  await user.keyboard('{Enter}');
+  await user.click(open);
+  expect(screen.getByRole('status')).toHaveTextContent('09/03 – 09/03/2026 · 1 day');
+});
+it('uses the latest controlled pair and silently releases the calendar on a host lock', async () => {
+  const user = userEvent.setup();
+  const send = vi.fn();
+  const { rerender } = render(<SdDateRange model={initial} onSdChange={send} />);
+  await user.click(openCalendar());
+  rerender(<SdDateRange model={null} onSdChange={send} />);
+  expect(day(7)).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  rerender(<SdDateRange readonly model={initial} onSdChange={send} />);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(openCalendar()).toBeDisabled();
+  expect(send).not.toHaveBeenCalled();
 });
 it('guards disabled clear and emits a single null pair when enabled', () => {
   const ref = createRef<SdDateRangeRef>();

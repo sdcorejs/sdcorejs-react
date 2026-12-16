@@ -938,34 +938,50 @@ test('date picker keeps the inline date readable and restores focus after touch,
   await inspect(page);
 });
 
-test('date range applies two endpoints, announces calendar days and clears together', async ({ page }) => {
+test('date range announces inclusive days and supports a pending start, keyboard, touch and clear', async ({
+  page,
+  isMobile,
+}) => {
   await page.goto('/#date-range');
   const stage = page.locator('.stage');
   const start = stage.getByRole('textbox', { name: 'Kỳ báo cáo: Từ' });
   const end = stage.getByRole('textbox', { name: 'Kỳ báo cáo: đến' });
+  const toggle = stage.getByRole('button', { name: 'Mở lịch' });
+  const dialog = page.getByRole('dialog');
+  const cell = (n: string) => dialog.getByRole('table').getByText(n, { exact: true });
+  const feedback = page.locator('.feedback');
   await expect(start).toHaveValue('07/03/2026');
   await expect(end).toHaveValue('09/03/2026');
   await start.press('Alt+ArrowDown');
-  const dialog = page.getByRole('dialog');
-  const fields = dialog.locator('input[type=date]');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await expect(dialog.getByRole('status')).toHaveText('07/03 – 09/03/2026 · 3 ngày');
-  await fields.last().fill('');
-  await expect(dialog.getByRole('status')).toHaveText('Chọn ngày kết thúc');
-  await fields.last().fill('2026-03-06');
-  const confirm = dialog.getByRole('button', { name: 'Xác nhận' });
-  await expect(confirm).toBeDisabled();
-  await expect(dialog.getByRole('alert')).toBeVisible();
-  await fields.last().fill('2026-03-07');
-  await expect(dialog.getByRole('status')).toHaveText('07/03 – 07/03/2026 · 1 ngày');
+  await expect(cell('7')).toBeFocused();
+  await expect(cell('8')).toHaveAttribute('aria-pressed', 'true');
   await inspect(page);
-  await confirm.click();
+  if (isMobile) await cell('7').tap();
+  else await page.keyboard.press('Enter');
+  await expect(end).toHaveValue('');
+  await expect(dialog.getByRole('status')).toHaveText('Chọn ngày kết thúc');
+  await expect(feedback).toContainText('onModelChange × 1');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(start).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(dialog.getByRole('status')).toHaveText('Chọn ngày kết thúc');
+  if (isMobile) await cell('7').tap();
+  else await page.keyboard.press('Space');
+  await expect(dialog).toHaveCount(0);
   await expect(start).toBeFocused();
   await expect(end).toHaveValue('07/03/2026');
-  await expect(page.locator('.feedback')).toContainText('onModelChange × 1');
+  await expect(feedback).toContainText('onModelChange × 2');
+  await toggle.click();
+  await expect(dialog.getByRole('status')).toHaveText('07/03 – 07/03/2026 · 1 ngày');
+  await page.keyboard.press('Escape');
   await stage.getByRole('button', { name: 'Xóa khoảng ngày' }).click();
   await expect(start).toHaveValue('');
   await expect(end).toHaveValue('');
-  await expect(page.locator('.feedback')).toContainText('onModelChange × 2');
+  await expect(feedback).toContainText('onModelChange × 3');
   await inspect(page);
 });
 test('datetime edits, second precision, dialog dismissal and confirmation', async ({ page }) => {

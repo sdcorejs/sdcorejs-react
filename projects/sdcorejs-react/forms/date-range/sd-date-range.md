@@ -1,6 +1,6 @@
 # SdDateRange
 
-Compared [Angular v19 forms/date-range](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/date-range), including date-range.component, its HTML and styles, specs for the aggregate form and time zones and the standalone value type. Date handling follows [SdDate](../date/sd-date.md) and [SdDateTimeService](../../services/date-time/sd-date-time.md).
+Compared [Angular v19 forms/date-range](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date-range), including date-range.component, its HTML and styles, specs for the aggregate form and time zones and the standalone value type. Date handling follows [SdDate](../date/sd-date.md) and [SdDateTimeService](../../services/date-time/sd-date-time.md).
 
 | Angular behavior | React mapping |
 | --- | --- |
@@ -8,9 +8,24 @@ Compared [Angular v19 forms/date-range](https://github.com/sdcorejs/sdcorejs-ang
 | Aggregate form control | Register once under name. Local untransformed endpoints are Date objects. An explicit zone or transform registers model strings. |
 | Filter, min, max and required | Both dates are mandatory if required. Respect TODAY, lower and upper bounds. Show an error for invalid calendar input or reverse order. |
 | Text input | Commit changed values on blur or Enter. Suppress the business callback when focus moves between endpoints. Clear and Enter notify immediately. |
-| Calendar selection | Show two native date fields in one SdModal. Count both endpoints in calendar days. Apply writes each transformed endpoint independently. |
+| Calendar selection | Use the shared anchored dialog and day, month and year navigation. Count days inclusively. Serialize each selected endpoint independently. |
 
-The React implementation uses visible, separately named endpoints and an explicit confirmation. The Angular shared calendar header, operator chip, floating material label and its close-event timing are not fully ported. The native picker follows the browser locale. Cancel discards pending picker edits.
+The React implementation uses visible, separately named endpoints. The operator chip, inline display and floating label are still under review.
+
+## Calendar selection
+
+The [Angular v19 DP-05 tests](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date-range/src/date-range.component.spec.ts#L118-L159) check the pick-end prompt, completion and inclusive summaries. The [event handlers](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date-range/src/date-range.component.ts#L591-L666) distinguish model changes from closing the picker.
+
+| User action | Model and focus |
+| --- | --- |
+| Open with the calendar button, Alt + ArrowDown or ref.open() | Focus the first endpoint, the second when only that is set, or today. Clamp navigation to min and max. |
+| Select a start in an empty or complete range | Publish the new start with a null end. Stay open and announce the end prompt. |
+| Choose a day before a pending start | Replace the start and keep waiting. |
+| Choose the same day or a later day | Publish both endpoints, close, notify onSdChange once and return focus. |
+| Escape or click outside | Keep the current value, including an incomplete range. Notify onSdChange even if the value did not change. Escape restores focus. Outside activation keeps its own target. |
+| Reopen | Show the selected days and localized inclusive count. Each day counts once across daylight saving changes. |
+
+Use a controlled parent and apply onModelChange on each selection. In the Angular Material probe, replacing an existing range could emit a momentary pair with the old end before clearing it. React sends a single pair per changed selection. This prevents subscribers from processing a stale end. The user-facing result and closing event are the same.
 
 ## Controlled example
 
@@ -26,3 +41,13 @@ export function Period() {
 ```
 
 Use the shared open button or Alt + ArrowDown to edit both endpoints. A completed range shows the start day and month, the full end date and a localized count. A same-day selection counts as one day. For example a March 7–9 selection in New York counts as three days even when one calendar day lasts only 23 hours. A host reset between endpoint edits cancels a pending business callback. Clear publishes one object with two null values. Try the interactive example at `/#date-range`.
+
+## Migrating from the confirmation dialog
+
+Replace queries for two native date controls and a confirmation button with the dialog, its calendar table and the desired day buttons. Check aria-disabled for blocked days, aria-pressed for selected days and the live status for the end prompt. The ref exposes isOpen, panelId and close(true) for closing and focusing the editor. Handle a null end in onModelChange. If an application needs only completed periods, check both endpoints in onSdChange.
+
+## Selection comparison
+
+The local reference probe used the pinned v19 component, strict date adapter, form connectors, Angular 19.2.21 TestBed and Material 19.2.19. It used the same Core date service and isolated the icon, label, translations, header, view and menu peers. For each of six provider zones, three serialization settings and three initial ranges it ran 12 steps including restart, early close, unchanged close, completion and a same-day range. It compared the open state, both visible inputs, the registered form value, the final model emission for each step and all closing events. The [component tests](src/date-range.component.spec.tsx) separately assert counts and timing of React callbacks.
+
+All 648 snapshots per host matched in Asia/Ho_Chi_Minh and America/Los_Angeles. In 72 steps per host the Angular input directives also emitted an intermediate model with the old end. This transient emission is intentionally omitted in React. The [browser tests](../../../../e2e/showcase.spec.ts) cover keyboard and touch navigation and check the actual prompt and inclusive status.

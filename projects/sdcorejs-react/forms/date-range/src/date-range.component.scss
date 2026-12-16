@@ -10,15 +10,13 @@
     padding: 0;
     margin-block-end: 6px;
   }
-  &__row,
-  &__native {
+  &__row {
     display: flex;
     align-items: end;
     flex-wrap: wrap;
     gap: 8px;
   }
-  &__field,
-  &__native label {
+  &__field {
     display: grid;
     gap: 4px;
     min-width: 0;
@@ -34,22 +32,17 @@
     min-height: 32px;
     gap: 2px;
   }
-  &__native input {
-    color: inherit;
-    background: var(--sd-surface);
-    font: inherit;
-    border: 1px solid var(--sd-text-secondary);
-    border-radius: 6px;
-    min-width: 0;
-    padding: 6px;
+  &-panel .sd-month__summary {
+    min-height: 1.5em;
+    text-align: center;
+    font-weight: 500;
   }
-  &__native output,
-  &__native [role='alert'] {
-    flex: 1 1 55%;
-    align-self: center;
+  &-panel .sd-month__days button.sd-date-range-in-range {
+    background: color-mix(in srgb, var(--sd-primary, #005cbb) 14%, var(--sd-surface, white));
+    color: var(--sd-text, inherit);
+    border-radius: 2px;
   }
-  [role='alert'],
-  &__native [role='alert'] {
+  [role='alert'] {
     color: var(--sd-error);
   }
   &__hidden {

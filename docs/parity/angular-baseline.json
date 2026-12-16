@@ -10286,7 +10286,7 @@
         "operatorChange"
       ],
       "knownDifferences": [
-        "Shared native picker uses confirmation and keeps cancellation silent. Operator and floatLabel remain open."
+        "The shared calendar publishes one controlled pair per changed click and emits the current value on close. Operator, inline and floatLabel review is pending."
       ],
       "verification": [
         "forms/date-range/src/date-range.component.spec.tsx"
@@ -10425,7 +10425,7 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "This class extends MatCalendarHeader. React uses local month navigation for chip calendars, native controls for single dates and an inclusive summary for ranges. Month and year panels remain open in the corresponding editor tasks."
+        "This class extends MatCalendarHeader. React shares month and year navigation across chips, single dates and ranges, including inclusive counts for ranges. Datetime still uses platform navigation."
       ],
       "verification": []
     },

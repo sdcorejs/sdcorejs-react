@@ -45,7 +45,7 @@ The [v19 DP-03 and DP-04 cases](https://github.com/sdcorejs/sdcorejs-angular/blo
 
 ## Migrating from the confirmation dialog
 
-Locate the text box by label and the dialog by role. The earlier native date input and confirm button are gone from the single-day picker. Use the calendar table to find a day. Check aria-disabled and aria-pressed for availability and selection. To assert a change, wait for the dialog to close and check the external model. No confirmation click is needed. Range and datetime still require explicit confirmation.
+Locate the text box by label and the dialog by role. The earlier native date input and confirm button are gone from the single-day picker. Use the calendar table to find a day. Check aria-disabled and aria-pressed for availability and selection. To assert a change, wait for the dialog to close and check the external model. No confirmation click is needed. The [range picker](../date-range/sd-date-range.md#calendar-selection) closes on the second day. Datetime still requires explicit confirmation.
 
 For a transformed or zoned value use the model, change callback or registered form value for the original representation. The ref now exposes the editor Date and the corresponding data-value contains its ISO representation. Its local date digits are the day shown to the user. Serializing that carrier directly could use the wrong time zone. For example, choosing 9 March 2026 in America/Los_Angeles with ISOString emits `2026-03-09T07:00:00.000Z` after the daylight saving change.
 

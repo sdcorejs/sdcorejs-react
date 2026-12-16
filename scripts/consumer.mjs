@@ -150,9 +150,9 @@ try {
  export const badTeam = <SdTreeSelect<Team,number> model="not-a-number" />
  // @ts-expect-error a missing nested path is not a field
  export const badField = <SdTreeSelect<Team,number> displayField="meta.missing"/>
- import { SdDateRange, type SdDateRangeValue } from '@sdcorejs/react/forms/date-range'
+ import { SdDateRange, type SdDateRangeValue, type SdDateRangeRef } from '@sdcorejs/react/forms/date-range'
  const period: SdDateRangeValue = {from:'2026/03/07',to:'2026/03/09'}
- export const Period = () => <SdDateRange model={period} onModelChange={v=>v.from?.trim()} />
+ export const Period = () => <SdDateRange model={period} onModelChange={v=>v.from?.trim()} ref={(r:SdDateRangeRef|null)=>{if (r?.isOpen) r.close(true)}} onSdChange={v=>v?.to?.trim()} />
  // @ts-expect-error Date range model endpoints must be strings or null
  export const badPeriod = <SdDateRange model={{from:new Date()}} />
  import { SdDate, type SdDateModelValue } from '@sdcorejs/react/forms/date'

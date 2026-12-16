@@ -2,7 +2,7 @@ import { type KeyboardEvent, type ReactNode, type RefObject, useLayoutEffect, us
 
 interface CalendarPanelProps {
   id: string;
-  kind?: 'date' | 'chip-calendar';
+  kind?: 'date' | 'date-range' | 'chip-calendar';
   autoId?: string;
   label: string;
   focused: RefObject<HTMLButtonElement | null>;
@@ -47,7 +47,11 @@ export function CalendarPanel({
   useLayoutEffect(() => {
     const node = panel.current;
     const row = node?.parentElement?.querySelector<HTMLElement>(
-      kind === 'date' ? '.sd-input__control' : '.sd-chip-field__row',
+      {
+        date: '.sd-input__control',
+        'date-range': '.sd-date-range__row',
+        'chip-calendar': '.sd-chip-field__row',
+      }[kind],
     );
     if (!node || !row) return;
     node.showPopover?.();
@@ -103,7 +107,7 @@ export function CalendarPanel({
     <div
       id={id}
       ref={panel}
-      className={kind === 'date' ? 'sd-month sd-date-panel' : 'sd-month sd-chip-calendar-panel'}
+      className={'sd-month sd-' + kind + '-panel'}
       role="dialog"
       data-autoid={autoId ? autoId + '-panel' : undefined}
       aria-label={label}

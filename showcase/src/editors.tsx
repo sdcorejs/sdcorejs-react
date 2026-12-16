@@ -623,7 +623,7 @@ export const editors = [
   field<SdDateRangeModelValue>(
     'date-range',
     'SdDateRange',
-    'Chọn khoảng ngày cho báo cáo. Tổng số ngày bao gồm ngày bắt đầu và ngày kết thúc.',
+    'Chọn ngày đầu rồi chọn ngày cuối để đóng lịch. Chọn một ngày sớm hơn để đổi ngày đầu. Mở lại lịch để xem tổng số ngày.',
     { from: '2026/03/07', to: '2026/03/09' },
     'label="Kỳ báo cáo" clearable',
     (p) => <SdDateRange {...p} label="Kỳ báo cáo" clearable />,
