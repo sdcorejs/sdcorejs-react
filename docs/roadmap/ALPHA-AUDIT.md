@@ -1,5 +1,19 @@
 # Core React alpha verification
 
+## Text input · 2026-12-16
+
+[ca63008](https://github.com/sdcorejs/sdcorejs-reactjs/commit/ca63008515eeab943c60c516f3e06def3d65cbb5) passed [Verify React](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49708196086). All 600 files in a separate installation matched the Git tree before npm ci and npm run verify. The results below apply to this commit.
+
+| Check | Result |
+| --- | --- |
+| Application and library | 549 Vitest tests in 73 files. 118 Playwright cases across desktop and emulated mobile Chromium. 47 routes in both themes at two sizes passed 188 checks for WCAG 2.0 and 2.1 A and AA axe violations, uncaught exceptions, failed local responses and horizontal overflow. |
+| Package | Two independent builds yielded identical archives with 360 files, 734,166 bytes compressed and 3,132,078 bytes unpacked. SHA-256 `96b30cc307307d6725f0941b09eb754e823b5ae43c5a5cb3121e713a31ca9242`. The stylesheet is 58,058 bytes and 10,126 bytes gzipped. |
+| Consumer | React 19.0.0 and 19.3.1 with Ant Design 6.7.4 passed type, import and SSR tests. All 57 export targets including CSS exist. npm audit --omit=dev returned zero known findings for production dependencies. |
+| Showcase | The index references 17 scripts, preloads and styles totaling 2,057,542 bytes or 517,753 when individually compressed with gzip level 6. This excludes later route chunks. |
+| Reference | All 450 initial states, 232 action sequences and 68,419 mask comparisons passed. See the [input guide](../../projects/sdcorejs-react/forms/input/sd-input.md#interaction-audit) for the isolated peers and state transitions covered. |
+
+When upgrading, check automation selectors for the prefixed input and condition IDs. A masked field can stay untouched after blur. Use form.markAllAsTouched() when displaying errors at submit. A change that only removes surrounding whitespace leaves a pristine value pristine. The ref reports actual focus after the browser moves it.
+
 ## Form controls · 2026-12-16
 
 The integration at [4bf19cb](https://github.com/sdcorejs/sdcorejs-reactjs/commit/4bf19cba6cab164a453bddb188d658e0f464d904) passed [Verify React](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49704975425). See the [forms review](PHASE-03-FORMS.md) and [differences](../parity/known-differences.md) for the scope of each verified contract.
