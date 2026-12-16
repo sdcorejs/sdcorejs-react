@@ -1,6 +1,7 @@
 import { lazy, Suspense, StrictMode, useEffect, useState, useRef, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 import { SdCoreProvider } from '@sdcorejs/react';
+import meta from 'virtual:sd-api';
 import {
   AppstoreOutlined,
   ArrowRightOutlined,
@@ -265,11 +266,13 @@ function Showcase() {
           >
             {menu ? <CloseOutlined /> : <MenuOutlined />}
           </button>
-          <a className="brand" href="#start">
-            <img src="/sdcorejs.png" width="44" height="44" alt="" />
-            SDCoreJS <span>React</span>
-          </a>
-          <span className="version">v0.1.0-alpha.0</span>
+          <div className="identity">
+            <a className="brand" href="#start">
+              <img src={import.meta.env.BASE_URL + 'sdcorejs.png'} width="44" height="44" alt="" />
+              SDCoreJS <span>React</span>
+            </a>
+            <span className="version">v{meta.version}</span>
+          </div>
           <div className="tools">
             <label className="locale">
               <GlobalOutlined />

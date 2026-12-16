@@ -81,6 +81,7 @@ body {
     gap: 14px;
     align-items: center;
   }
+  .identity,
   .brand,
   .tools,
   .locale,
@@ -655,8 +656,16 @@ body {
     .layout {
       padding: 0 5%;
     }
+    .identity {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
     .version {
-      display: none;
+      border: 0;
+      background: transparent;
+      line-height: 15px;
+      padding: 0 0 0 44px;
     }
   }
 }
@@ -670,6 +679,9 @@ body {
     .brand {
       font-size: 17px;
       gap: 4px;
+    }
+    .version {
+      padding-left: 30px;
     }
     .bar,
     .tools {

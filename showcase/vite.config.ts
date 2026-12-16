@@ -41,8 +41,12 @@ function metadata(): Metadata {
   const { inventorySha, items } = JSON.parse(
     readFileSync(new URL('../docs/parity/angular-baseline.json', import.meta.url), 'utf8'),
   ) as { inventorySha: string; items: Metadata['parity'] };
+  const { version } = JSON.parse(
+    readFileSync(new URL('../projects/sdcorejs-react/package.json', import.meta.url), 'utf8'),
+  ) as { version: string };
   return {
     api,
+    version,
     inventorySha,
     parity: items.map(({ name, implementationStatus, task, angularPath }) => ({
       name,
@@ -53,6 +57,8 @@ function metadata(): Metadata {
   };
 }
 export default defineConfig({
+  // A project Pages site has a repository prefix. Also support local previews at /.
+  base: './',
   build: {
     rolldownOptions: {
       output: {

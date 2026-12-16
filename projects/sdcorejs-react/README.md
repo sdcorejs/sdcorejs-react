@@ -1,6 +1,6 @@
 # @sdcorejs/react
 
-Thư viện React 19 và TypeScript cho ứng dụng nghiệp vụ dùng Ant Design 6. Bản `0.1.0-alpha.0` đang được phát triển. API có thể thay đổi. Dùng gói tarball từ nhánh `codex/core-react-roadmap` để đánh giá.
+Thư viện React 19 và TypeScript cho ứng dụng nghiệp vụ dùng Ant Design 6. Bản `0.1.0-beta.0` đang được phát triển. API có thể thay đổi. Dùng gói tarball từ nhánh `codex/core-react-roadmap` để đánh giá.
 
 ## Cài đặt
 
@@ -15,7 +15,7 @@ npm pack -w @sdcorejs/react
 Trong dự án React 19 đã có `react` và `react-dom`, thay đường dẫn bên dưới bằng vị trí tệp vừa tạo.
 
 ```sh
-npm install antd@^6.7.4 ./sdcorejs-react-0.1.0-alpha.0.tgz
+npm install antd@^6.7.4 ./sdcorejs-react-0.1.0-beta.0.tgz
 ```
 
 Gói ESM cung cấp khai báo TypeScript. Import CSS một lần ở đầu ứng dụng. Đặt provider tại vị trí có thể chứa phần tử div. Có thể import từ gói chính hoặc đường dẫn riêng của từng tính năng.

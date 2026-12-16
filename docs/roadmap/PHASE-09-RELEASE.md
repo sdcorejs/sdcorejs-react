@@ -28,7 +28,11 @@ An approved preflight does not publish a release.
 
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
 
-## Current alpha
+## Beta showcase
+
+The [0.1.0-beta.0 checkpoint](checkpoints/P09-SHOWCASE-BETA.md) covers the separately requested static site on GitHub Pages. The [deployment guide](../release.md#github-pages) describes the artifact and public checks. This is a preview of the implemented surface. P09-005 and npm publication remain open. Resume Forms from the [radio checkpoint](checkpoints/P03-RADIO-VERIFIED.md).
+
+## Alpha history
 
 [P09 documentation](checkpoints/P09-DOCS.md) covers the development, installation, feature, migration, release and recovery guides for the implemented surface. Extend the feature index and compatibility notes with each additional port. Earlier product work and release approval remain open.
 

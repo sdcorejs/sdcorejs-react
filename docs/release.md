@@ -1,6 +1,16 @@
-# Alpha verification and release preparation
+# Beta showcase and release preparation
 
-Current state is **unreleased**. Only the preparation steps below are automated. The workflows have read-only repository access and no publishing credentials. A successful run does not authorize a release.
+The `0.1.0-beta.0` showcase demonstrates the current API. The package remains **unpublished on npm**. The development and review workflows have read-only repository access. A successful run does not authorize a release.
+
+## GitHub Pages
+
+The project URL is [sdcorejs.github.io/sdcorejs-reactjs/](https://sdcorejs.github.io/sdcorejs-reactjs/). The site uses fragment routes such as [#start](https://sdcorejs.github.io/sdcorejs-reactjs/#start) and [#button](https://sdcorejs.github.io/sdcorejs-reactjs/#button). Vite emits relative URLs so assets stay under the repository path.
+
+1. Verify the source revision on `codex/core-react-roadmap`. Run `npm ci` and `npm run verify`. The [Pages tests](../e2e/pages.spec.ts) mount the production build at the project path on desktop and mobile.
+2. A separate, authorized deployment copies only `showcase/dist/` to the root of `gh-pages`. Keep the empty `.nojekyll` file, HTML, logo, JS and CSS. Exclude source maps, archives and configuration files. Record the source SHA in the deployment commit. Preserve prior deployments in branch history.
+3. In repository Settings → Pages, the publishing source for this method is **Deploy from a branch** with `gh-pages` and `/ (root)`. Confirm the deployed SHA in Pages, then load the project URL, the installation guide and an interactive demo. Verify the version and theme after reloading.
+
+Pushing development commits alone does not update Pages. To roll back with approval, verify the previous artifact and restore it with a new deployment commit.
 
 ## Development verification
 
@@ -11,7 +21,7 @@ Use Node.js 24, npm 11 and a clean checkout of the exact commit. Confirm Chromiu
 ```sh
 npm pack -w @sdcorejs/react --dry-run
 npm pack -w @sdcorejs/react
-tar -tzf sdcorejs-react-0.1.0-alpha.0.tgz
+tar -tzf sdcorejs-react-0.1.0-beta.0.tgz
 ```
 
 The tarball should contain package.json, README.md, LICENSE, ESM, source maps, declarations and the compiled stylesheet. Review all files before distributing. Keep README.npm.md identical to the package README.md. Check package behavior from an independent consumer. Never use the unpublished name as evidence of a registry release.
