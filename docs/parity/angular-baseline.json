@@ -10251,10 +10251,10 @@
       "angularPath": "forms/date-range/src/date-range.component.ts",
       "task": "P03-011",
       "reactPath": "forms/date-range",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -10284,7 +10284,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The calendar publishes one pair per changed click. The condition menu stays accessible during no-data locks. Two endpoint labels float independently. Inline and static templates follow controlled writes. Integrated verification pending."
+        "The calendar publishes one pair per changed click and keeps the pending start on Escape. React owns parent writes, focus and reset. Two labels float independently and the inline view opens the calendar directly."
       ],
       "verification": [
         "forms/date-range/src/date-range.component.spec.tsx",
@@ -10296,16 +10296,14 @@
       "angularPath": "forms/date-range/src/date-range.component.ts",
       "task": "P03-011",
       "reactPath": "forms/date-range",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/date-range/src/date-range.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdDate",

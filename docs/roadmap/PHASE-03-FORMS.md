@@ -136,3 +136,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-RANGE-FORM](checkpoints/P03-RANGE-FORM.md) adds range conditions, aggregate data and ref values for P03-011. The model-facing registry now preserves the shape of equivalent empty inputs and each explicit clear.
 
 [P03-RANGE-INLINE](checkpoints/P03-RANGE-INLINE.md) adds a readable inline range with a keyboard edit action, caption and view slots, floating endpoint labels, linked hidden validation and native form submission for P03-011.
+
+[P03-RANGE-VERIFIED](checkpoints/P03-RANGE-VERIFIED.md) closes P03-011 for SdDateRange and SdDateRangeValue at 4aa403a after the clean 580-file integration review.
