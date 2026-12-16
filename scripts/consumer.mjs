@@ -77,6 +77,13 @@ try {
  export const byCity:SelectSearch<CityRow>=cities
  export function readCity(data:SelectData<CityRow>):SdSelectionData<CityRow>{return data}
  import { SdAutocomplete, type SdAutocompleteRef } from '@sdcorejs/react/forms/autocomplete'
+ import { SdRadio, type SdRadioRef, type SdRadioValue } from '@sdcorejs/react/forms/radio'
+ type RadioRow={id:number|boolean;title:string}
+ export const flag:SdRadioValue=false
+ export const NotificationGroup = <SdRadio<RadioRow> model={flag} items={[{id:false,title:'Off'},{id:0,title:'Immediate'}]} display="column" valueField="id" displayField="title" disabled="false" required="" viewed="inline" onSdSelection={({item})=>item?.title.trim()}/>
+ export function fieldIdentity(r:SdRadioRef<RadioRow>){return [r.id,r.labelId,r.errorId,r.autoId,r.visibleError,r.isViewed,r.viewedText,r.normalizedItems.length]}
+ // @ts-expect-error a radio option requires a display field
+ export const BadRadio = <SdRadio items={[]} valueField="key"/>
  import { SdCheckbox, type SdCheckboxRef } from '@sdcorejs/react/forms/checkbox'
  export const confirm = <SdCheckbox disabled="" viewed="inline" color="success" size="lg" model={false}
    ref={(field: SdCheckboxRef | null) => { field?.id.trim(); field?.autoId?.trim(); field?.formControl.markAsTouched() }}/>
@@ -327,6 +334,11 @@ try {
  const imported=renderToString(h(root.SdChip,{model:[0,0,'A'],autoId:'codes',maxVisible:1}))
  assert.match(imported,/data-count="3"/)
  assert.match(imported,/data-autoid="forms-chip-codes-more"/)
+ const radio=await import('@sdcorejs/react/forms/radio')
+ assert.equal(root.SdRadio,radio.SdRadio)
+ const radioProps={label:'Frequency',valueField:'id',displayField:'title',items:[{id:0,title:'Now'},{id:false,title:'Off'}],model:false,viewed:'inline',autoId:'news'}
+ assert.match(renderToString(h(root.SdRadio,{...radioProps,disabled:'false',required:''})),/forms-radio-news/)
+ assert.match(renderToString(h(root.SdRadio,{...radioProps,disabled:''})),/sd-view-value">Off/)
  const models=await import('@sdcorejs/react/forms/models')
  const forms=await import('@sdcorejs/react/forms')
  assert.deepEqual(models.SD_TEMPORAL_VALUE_TRANSFORMS,['ISOString','UTCString'])

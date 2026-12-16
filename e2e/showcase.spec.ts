@@ -138,6 +138,49 @@ test('controlled checkbox, radio, switch and segmented keyboard selection', asyn
   }
 });
 
+test('radio accepts false and zero, labels required errors and restores inline selection', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/#radio');
+  const section = page.getByRole('region', { name: 'Lịch nhận tin' });
+  const group = section.getByRole('radiogroup', { name: 'Tần suất' });
+  const status = section.getByRole('status');
+  const first = section.getByRole('radio', { name: 'Ngay khi có tin' });
+  const off = section.getByRole('radio', { name: 'Tạm dừng' });
+  await expect(group).toHaveAttribute('data-autoid', 'forms-radio-frequency');
+  await expect(group).toHaveAttribute('aria-required', 'true');
+  await section.getByRole('button', { name: 'Kiểm tra', exact: true }).click();
+  const error = section.getByRole('alert');
+  await expect(error).toBeVisible();
+  await expect(group).toHaveAccessibleDescription(await error.innerText());
+  await inspect(page);
+  const label = section.getByText('Ngay khi có tin', { exact: true });
+  if (isMobile) await label.tap();
+  else await label.click();
+  await expect(first).toBeChecked();
+  await expect(error).toHaveCount(0);
+  await expect(status).toHaveText('Ngay khi có tin · model = 0 · onSdChange × 1');
+  await first.press('ArrowDown');
+  await expect(off).toBeChecked();
+  await expect(group).toHaveAttribute('data-value', 'false');
+  await expect(group).toHaveAttribute('data-empty', 'false');
+  await expect(status).toHaveText('Tạm dừng · model = false · onSdChange × 2');
+  const lock = section.getByRole('switch', { name: 'Khóa lựa chọn' });
+  await lock.check();
+  await expect(group).toHaveCount(0);
+  await expect(section.getByText('Tạm dừng', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Chế độ tối' }).click();
+  await inspect(page);
+  await lock.uncheck();
+  await expect(off).toBeChecked();
+  await section.getByRole('button', { name: 'Chọn lại' }).click();
+  await expect(off).not.toBeChecked();
+  await expect(group).toHaveAttribute('aria-invalid', 'false');
+  await expect(status).toHaveText('Chưa chọn · model = null · onSdChange × 0');
+  await inspect(page);
+});
+
 test('form snapshots distinguish silent submission errors from touched and reset states', async ({
   page,
 }) => {

@@ -179,6 +179,66 @@ function Confirmation() {
     </section>
   );
 }
+const notificationOptions = [
+  { key: 0, title: 'Ngay khi có tin' },
+  { key: false, title: 'Tạm dừng' },
+  { key: 'weekly', title: 'Tổng hợp mỗi tuần' },
+] as const;
+
+function NotificationSchedule() {
+  const form = useSdForm();
+  const [mode, change] = useState<SdRadioValue>(null);
+  const [disabled, lock] = useState(false);
+  const [selection, record] = useState('Chưa chọn');
+  const [changes, count] = useState(0);
+  return (
+    <section aria-label="Lịch nhận tin">
+      <h2>Lịch nhận tin</h2>
+      <p>
+        Nhấn Kiểm tra khi chưa chọn. Dùng phím mũi tên để chuyển lựa chọn. Cả <code>0</code> và{' '}
+        <code>false</code> đều là giá trị hợp lệ.
+      </p>
+      <div className="input-example">
+        <SdRadio
+          name="frequency"
+          autoId="frequency"
+          form={form}
+          viewed="inline"
+          label="Tần suất"
+          display="column"
+          items={notificationOptions}
+          valueField="key"
+          displayField="title"
+          required=""
+          disabled={disabled ? 'true' : 'false'}
+          model={mode}
+          onModelChange={change}
+          onSdChange={() => count((n) => n + 1)}
+          onSdSelection={({ item }) => record(item?.title ?? 'Chưa chọn')}
+        />
+        <SdButton title="Kiểm tra" type="outline" onClick={() => form.markAllAsTouched()} />
+        <Toggle label="Khóa lựa chọn" value={disabled} set={lock} />
+        <SdButton
+          title="Chọn lại"
+          onClick={() => {
+            form.reset();
+            change(null);
+            record('Chưa chọn');
+            count(0);
+            lock(false);
+          }}
+        />
+        <output>
+          {selection} · model = {JSON.stringify(mode)} · onSdChange × {changes}
+        </output>
+      </div>
+      <p>
+        Khi khóa, nhóm chuyển thành văn bản và biểu mẫu tạm bỏ qua trường này. Mở khóa để chỉnh sửa lựa chọn
+        cũ.
+      </p>
+    </section>
+  );
+}
 export const choices = [
   field<unknown>(
     'checkbox',
@@ -208,6 +268,7 @@ export const choices = [
     valueField="id" displayField="name" items={${JSON.stringify(channels)}}`,
     (p) => <SdRadio {...p} label="Kênh liên lạc" items={channels} valueField="id" displayField="name" />,
     'SdRadioValue',
+    <NotificationSchedule />,
   ),
   field<SdSegmentedModel>(
     'segmented',

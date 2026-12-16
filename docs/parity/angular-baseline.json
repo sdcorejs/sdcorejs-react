@@ -11781,10 +11781,10 @@
       "angularPath": "forms/radio/src/radio.component.ts",
       "task": "P03-020",
       "reactPath": "forms/radio",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -11811,10 +11811,11 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "React refreshes viewedText for every controlled value. A cached v19 read can keep the old label until the list changes. Group blur touches once on exit. React uses native navigation, a safe hyperlink fallback and a controlled snapshot."
       ],
       "verification": [
-        "forms/radio/src/radio.component.spec.tsx"
+        "forms/radio/src/radio.component.spec.tsx",
+        "forms/radio/src/radio.state.spec.tsx"
       ]
     },
     {

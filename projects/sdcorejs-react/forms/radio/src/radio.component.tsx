@@ -4,8 +4,9 @@ import { EMPTY_STR } from '@sdcorejs/utils/constants';
 import { ValidationUtilities } from '@sdcorejs/utils/fns';
 import { useSdCore } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl } from '../../models/index.js';
-import type { SdRadioProps, SdRadioValue } from './radio.model.js';
+import type { SdRadioProps, SdRadioRef, SdRadioValue } from './radio.model.js';
 
 function getField(item: object, key: string): unknown {
   return Reflect.get(item, key);
@@ -20,6 +21,9 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
   const { autoId, model, valueField, displayField, label, placeholder, hyperlink } = props;
   const color = props.color || 'primary';
   const id = 'I' + useId();
+  const labelId = id + '-label';
+  const errorId = id + '-error';
+  const automationId = autoId ? 'forms-radio-' + autoId : undefined;
   const {
     theme: { tokens },
     i18n: { t },
@@ -27,6 +31,8 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
   const field = useSdFormControl<SdRadioValue>({
     ...props,
     name: props.name || id,
+    disabled: fieldFlag(props.disabled),
+    required: fieldFlag(props.required),
     requiredMessage: t('core.form.radio.required'),
   });
   const items: readonly T[] = Array.isArray(props.items) ? props.items : [];
@@ -34,7 +40,15 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
     items.find((item) => item && getField(item, valueField)?.toString() === value?.toString());
   const match = findItem(model);
   const viewedText = match ? String(getField(match, displayField) ?? '') : '';
-  useImperativeHandle(ref, () => ({
+  const error = field.touched ? field.errorMessage : undefined;
+  const visibleError = error ? (field.required && sdIsEmpty(model) ? 'required' : 'inlineError') : undefined;
+  useImperativeHandle(ref, (): SdRadioRef<T> => ({
+    id,
+    labelId,
+    errorId,
+    autoId: automationId,
+    isViewed: field.isViewed,
+    visibleError,
     formControl: field,
     normalizedItems: items,
     viewedText,
@@ -65,9 +79,7 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
     );
   }
 
-  const error = field.touched ? field.errorMessage : undefined;
   const column = props.display === 'column';
-  const labelId = label ? id + '-label' : undefined;
   function change(value: unknown) {
     if (!isKey(value) || field.disabled || value === model) return;
     field.markAsDirty();
@@ -99,12 +111,12 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
           value={model ?? null}
           className={column ? 'c-radio-group-column' : 'c-radio-group-row'}
           orientation={column ? 'vertical' : 'horizontal'}
-          aria-labelledby={labelId}
+          aria-labelledby={label ? labelId : undefined}
           aria-label={!label ? placeholder || field.name : undefined}
           aria-required={field.required}
           aria-invalid={!!field.visibleErrorMessage}
-          aria-describedby={error ? id + '-error' : undefined}
-          data-autoid={autoId ? 'forms-radio-' + autoId : undefined}
+          aria-describedby={error ? errorId : undefined}
+          data-autoid={automationId}
           data-disabled={field.disabled}
           data-required={field.required}
           data-empty={sdIsEmpty(model)}
@@ -127,7 +139,7 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
       </ConfigProvider>
       {props.suffix}
       {error && (
-        <div id={id + '-error'} className="sd-radio__error" role="alert">
+        <div id={errorId} className="sd-radio__error" role="alert">
           {error}
         </div>
       )}

@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import type { Color } from '@sdcorejs/utils/models';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { SdFormControl, SdFormControlOptions } from '../../models/index.js';
 
 /** Exact primitive option key or an unselected model. */
@@ -13,6 +14,13 @@ export interface SdRadioSelection<T extends object = object> {
 
 /** Current field state and a silent validation refresh. */
 export interface SdRadioRef<T extends object = object> {
+  readonly id: string;
+  readonly labelId: string;
+  readonly errorId: string;
+  readonly autoId: string | undefined;
+  readonly isViewed: boolean;
+  /** Required takes priority. Errors are shown after leaving the group or marking it touched. */
+  readonly visibleError: 'required' | 'inlineError' | undefined;
   readonly formControl: SdFormControl<SdRadioValue>;
   readonly normalizedItems: readonly T[];
   readonly viewedText: string;
@@ -22,9 +30,11 @@ export interface SdRadioRef<T extends object = object> {
 /** Consumer-owned records. Supply the key and text field names even for an empty list. */
 export interface SdRadioProps<T extends object = object> extends Pick<
   SdFormControlOptions<SdRadioValue>,
-  'model' | 'form' | 'name' | 'required' | 'disabled' | 'viewed' | 'inlineError'
+  'model' | 'form' | 'name' | 'viewed' | 'inlineError'
 > {
   ref?: Ref<SdRadioRef<T>>;
+  required?: FieldFlag;
+  disabled?: FieldFlag;
   autoId?: string | null;
   label?: ReactNode;
   suffix?: ReactNode;

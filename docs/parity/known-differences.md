@@ -86,6 +86,10 @@ The [autocomplete contract](../../projects/sdcorejs-react/forms/autocomplete/sd-
 
 [SdCheckbox](../../projects/sdcorejs-react/forms/checkbox/sd-checkbox.md#reference-checks) derives QA attributes from current values, including silent parent writes. The Angular event snapshot can retain older attributes until the next control event. The React registration snapshot and stable id replace the Angular control and UUID. Data attributes are on the native input. Ant supplies the check mark and focus indicator. The label is the full hit area and retains the larger of its size and the coarse-pointer minimum.
 
+## Radio groups
+
+[SdRadio](../../projects/sdcorejs-react/forms/radio/sd-radio.md) reads [the selected label](../../projects/sdcorejs-react/forms/radio/sd-radio.md#selection-comparison) on each render. The v19 computed label may stay stale after a choice with a stable list. React refreshes it immediately. Native radios keep exact key types through the controlled model and callbacks. String lookup still resolves the first matching item. Leaving the group marks it touched. Unsupported links render as text.
+
 ## Shared form models
 
 The [React form helpers](../../projects/sdcorejs-react/forms/models/sd-form-control.md#shared-form-models) use values and typed callbacks. A snapshot describes one render or registry read. Read again for the new state after React commits. Repeated cleanup is safe, including duplicate owners that share the same reader. Use the field's raw invalid flag for submission and the snapshot for error visibility. A direct custom validator can reject. The hook converts rejections to a localized message. Selection keys retain the React boolean extension and both public type import paths.
