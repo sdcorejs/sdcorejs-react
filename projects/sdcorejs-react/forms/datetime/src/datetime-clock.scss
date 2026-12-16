@@ -1,0 +1,46 @@
+.sd-datetime-clock {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  padding-block-start: 8px;
+  &__unit {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  &__stepper {
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: 1fr minmax(28px, 1.2fr) 1fr;
+    border: 1px solid var(--sd-text-secondary, #44474f);
+    border-radius: 6px;
+    input,
+    button {
+      min-width: 0;
+      min-height: 36px;
+      padding: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      border: none;
+      border-radius: 5px;
+      text-align: center;
+      &:focus-visible {
+        outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+      }
+    }
+    input {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    button {
+      cursor: pointer;
+      &:hover {
+        background: color-mix(in srgb, currentColor 8%, transparent);
+      }
+    }
+  }
+}

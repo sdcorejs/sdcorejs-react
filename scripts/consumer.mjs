@@ -94,6 +94,7 @@ try {
  export const invalidLabel = <SdLabel model="hello" />
  import { SdDatetime, type SdDatetimeModelValue } from '@sdcorejs/react/forms/datetime'
  const instant: SdDatetimeModelValue = '2026/08/15 09:30:45'
+ export const CompactTime = () => <SdDatetime viewed="inline" renderLabel={label=>label} renderView={(_,text)=>text} ref={r=>{if(r?.isOpen)r.close()}}/>
  export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
  // @ts-expect-error Datetime only accepts defined wire encodings
  export const badTransform = <SdDatetime transform="milliseconds" />
@@ -322,6 +323,7 @@ try {
  const lockedDay=renderToString(h(root.SdDate,{label:'Dinner',viewed:'inline',operator:'NULL',operators:['EQUAL','NULL'],autoId:'dinner'}))
  assert.match(lockedDay,/data-autoid="forms-date-dinner-operator"/)
  assert.match(lockedDay,/data-disabled="true"/)
+ assert.match(renderToString(h(root.SdDatetime,{model:'2026/08/15 09:30:45',viewed:'inline'})),/aria-haspopup="dialog"/)
  assert.match(renderToString(h(root.SdDatetime,{model:'2026/08/15 09:30:45',showSeconds:true})),/15[/]08[/]2026 09:30:45/)
  const inlineRange=renderToString(h(root.SdDateRange,{model:{from:'2026/03/07'},viewed:'inline',name:'period'}))
  assert.match(inlineRange,/name="period-from"/)

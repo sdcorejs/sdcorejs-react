@@ -45,9 +45,12 @@ export function MonthGrid({
     }),
     [locale],
   );
+  // A freshly computed boundary can be the same day. Do not pull focus
+  // out of the clock when the user changes only the time.
+  const activeTime = active.getTime();
   useLayoutEffect(() => {
     focused.current?.focus({ preventScroll: true });
-  }, [active, focused, view]);
+  }, [activeTime, focused, view]);
 
   const page = calendarPage(active, view, min, max);
   const { first, after, leading, columns, count, index, months, step } = page;

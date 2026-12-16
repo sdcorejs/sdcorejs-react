@@ -31,19 +31,8 @@ export function boundary(value: SdDatetimeModelValue, dates: SdDateTimeService, 
 export function inputFormat(seconds: boolean) {
   return seconds ? 'dd/MM/yyyy HH:mm:ss' : 'dd/MM/yyyy HH:mm';
 }
-export function nativeText(value: Date | null, seconds: boolean) {
-  return display(value, seconds ? 'yyyy-MM-ddTHH:mm:ss' : 'yyyy-MM-ddTHH:mm');
-}
-export function fromNative(text: string) {
-  // HTML allows the browser to elide :00 even when step is one second.
-  return DateUtilities.parseFrom(
-    text.replace('T', ' '),
-    text.length === 16 ? 'yyyy-MM-dd HH:mm' : 'yyyy-MM-dd HH:mm:ss',
-  );
-}
-
 // Keep a distinction between a malformed edit and an impossible calendar date or clock time.
-// The ranges follow datetimeTextError in Angular v19 forms/datetime at 81176b46.
+// The ranges follow datetimeTextError in Angular v19 forms/datetime at 4aa403a1.
 const parts = /^([1-9]|[012]\d|3[01])\/(0?[1-9]|1[012])\/(\d{4}) ([012]?\d):([0-6]\d)(?::([0-6]\d))?$/;
 type Reading = { error: 'format' | 'calendar'; value: null } | { value: Date; error?: never };
 export function parseEdit(text: string): Reading {

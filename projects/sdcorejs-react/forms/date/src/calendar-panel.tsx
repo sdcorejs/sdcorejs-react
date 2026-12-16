@@ -2,7 +2,7 @@ import { type KeyboardEvent, type ReactNode, type RefObject, useLayoutEffect, us
 
 interface CalendarPanelProps {
   id: string;
-  kind?: 'date' | 'date-range' | 'chip-calendar';
+  kind?: 'date' | 'date-range' | 'datetime' | 'chip-calendar';
   autoId?: string;
   label: string;
   focused: RefObject<HTMLButtonElement | null>;
@@ -49,6 +49,7 @@ export function CalendarPanel({
     const row = node?.parentElement?.querySelector<HTMLElement>(
       {
         date: '.sd-input__control',
+        datetime: '.sd-input__control',
         'date-range': '.sd-date-range__row',
         'chip-calendar': '.sd-chip-field__row',
       }[kind],
@@ -93,7 +94,7 @@ export function CalendarPanel({
       close(true);
     } else if (e.key === 'Tab') {
       const controls = Array.from(
-        e.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'),
+        e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),input:not(:disabled)'),
       ).filter((button) => button.tabIndex >= 0);
       const first = controls[0],
         last = controls.at(-1);

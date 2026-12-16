@@ -1,23 +1,4 @@
 @use './calendar-panel';
-.sd-date__picker {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  input {
-    color: inherit;
-    background: var(--sd-surface);
-    padding: 8px;
-    font: inherit;
-    border: 1px solid var(--sd-text-secondary);
-    border-radius: 6px;
-    max-width: 100%;
-  }
-  [role='alert'] {
-    color: var(--sd-error);
-  }
-}
-
 .sd-date {
   &__face {
     position: relative;

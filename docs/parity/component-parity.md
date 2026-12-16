@@ -37,9 +37,9 @@ P03-013 covers eight Angular exports at [81176b46](https://github.com/sdcorejs/s
 | SdItemDefDefDirective | Selection renderItem receives the typed item directly. The [selection tests](../../projects/sdcorejs-react/forms/select/src/select.component.spec.tsx) exercise custom content with a zero key. |
 | SdViewDefDirective | The same tests assert renderView receives the current model, label and selected items. A single item is available at index zero. [Input tests](../../projects/sdcorejs-react/forms/input/src/input.component.spec.tsx) cover raw and formatted values in a custom link. |
 | SdLabelDefDirective and SdSuffixDefDirective | The input tests cover renderLabel and an independently updated suffix node. Neither requires an injected TemplateRef. |
-| ɵSdCalendarHeader | [Month navigation](../../projects/sdcorejs-react/forms/date/src/month-grid.tsx) owns the localized heading and bounded paging. [Range summary](../../projects/sdcorejs-react/forms/date-range/src/date-range.component.tsx) formats both dates and counts inclusive calendar days through time changes. SdDate, SdDateRange and SdChipCalendar share the anchored dialog and three navigation views. Datetime still uses platform navigation. |
+| ɵSdCalendarHeader | [Month navigation](../../projects/sdcorejs-react/forms/date/src/month-grid.tsx) owns the localized heading and bounded paging. [Range summary](../../projects/sdcorejs-react/forms/date-range/src/date-range.component.tsx) formats both dates and counts inclusive calendar days through time changes. SdDate, SdDateRange, SdChipCalendar and SdDatetime share the anchored dialog and three navigation views. [Datetime](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md#calendar-and-clock) adds a clock and a separate confirmation step. |
 
-Classifying the Material subclass as Angular-only leaves the datetime navigation review open in P03-012. See [known differences](known-differences.md).
+Only the Material subclass is Angular-specific. Each editor has its own selection and confirmation rules. See [known differences](known-differences.md).
 
 ## Select footer
 

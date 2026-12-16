@@ -28,7 +28,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#calendar-selection). It sends one pair per changed click. A new start clears the old end. Closing emits the current value even on Escape. [The condition menu](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#conditions-and-form-values) stays available during a no-data lock. The ref always exposes the editor dates. The group keeps a legend with two floating endpoint labels. The [inline trigger](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#inline-and-static-display) uses hidden named values for native form submission. The parent owns resets and group blur uses the browser focus target.
 
-[SdDatetime](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md) uses a native datetime-local input inside the dialog. The device controls the picker language and layout. Inline mode currently displays a borderless editor.
+[SdDatetime](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md) shares the [calendar](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md#calendar-and-clock) and adds hour, minute and optional second controls. Press Confirm to publish the draft. The clock uses localized minus and plus buttons. Inline editing uses an accessible edit button. Host writes, precision changes and provider zone changes retire stale drafts. React controls focus and resets.
 
 ## Input masks
 

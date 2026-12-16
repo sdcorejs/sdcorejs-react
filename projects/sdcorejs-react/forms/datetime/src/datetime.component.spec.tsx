@@ -1,6 +1,6 @@
 import type {} from '@testing-library/jest-dom/vitest';
 import { createRef, useState } from 'react';
-import { act, render, screen, fireEvent, renderHook } from '@testing-library/react';
+import { act, render, screen, fireEvent, renderHook, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
@@ -173,4 +173,193 @@ describe('SdDatetime', () => {
     expect(screen.getByRole('link')).toHaveTextContent('19/11/2026 10:30');
     expect(change).not.toHaveBeenCalled();
   });
+});
+
+const openButton = () => screen.getByRole('button', { name: 'Mở lịch' });
+const spin = (name: string) => screen.getByRole('spinbutton', { name });
+const confirm = () => screen.getByRole('button', { name: 'Xác nhận' });
+const cell = (n: number) => within(screen.getByRole('table')).getByText(String(n));
+
+describe('calendar and clock', () => {
+  it('keeps the draft day and time independent, wraps units without carry and applies once', async () => {
+    const user = userEvent.setup();
+    const events: unknown[] = [];
+    render(
+      <Example
+        showSeconds
+        autoId="meeting"
+        onModelChange={(v) => events.push(['model', v])}
+        onSdChange={(v) => events.push(['change', v])}
+      />,
+    );
+    await user.click(openButton());
+    expect(screen.getByRole('dialog')).toHaveAttribute('data-autoid', 'forms-datetime-meeting-panel');
+    expect(cell(19)).toHaveFocus();
+    await user.click(cell(20));
+    expect(spin('Giờ')).toHaveAttribute('aria-valuenow', '10');
+    await user.click(spin('Phút'));
+    await user.keyboard('{End}{ArrowUp}');
+    expect(spin('Phút')).toHaveAttribute('aria-valuenow', '0');
+    expect(spin('Giờ')).toHaveAttribute('aria-valuenow', '10');
+    await user.click(spin('Giờ'));
+    await user.keyboard('{Home}{ArrowDown}');
+    expect(spin('Giờ')).toHaveAttribute('aria-valuenow', '23');
+    fireEvent.change(spin('Giây'), { target: { value: '88' } });
+    expect(spin('Giây')).toHaveAttribute('aria-valuenow', '59');
+    await user.click(screen.getByRole('button', { name: 'Tăng giây' }));
+    expect(spin('Giây')).toHaveAttribute('aria-valuenow', '0');
+    expect(cell(20)).toHaveAttribute('aria-pressed', 'true');
+    expect(events).toEqual([]);
+    await user.click(confirm());
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(box()).toHaveFocus();
+    const value = '2026/11/20 23:00:00';
+    expect(events).toEqual([
+      ['model', value],
+      ['change', value],
+    ]);
+  });
+  it('rejects out-of-range times but keeps the boundary day selectable and allows corrections', async () => {
+    const user = userEvent.setup();
+    const send = vi.fn();
+    render(<Example min="2026/11/19 10:30" max="2026/11/20 10:29" onSdChange={send} />);
+    await user.click(openButton());
+    expect(screen.getAllByRole('spinbutton')).toHaveLength(2);
+    expect(cell(18)).toHaveAttribute('aria-disabled', 'true');
+    expect(cell(21)).toHaveAttribute('aria-disabled', 'true');
+    expect(confirm()).toBeEnabled();
+    await user.click(cell(20));
+    expect(confirm()).toBeDisabled();
+    await user.click(confirm());
+    expect(send).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Giảm phút' }));
+    expect(confirm()).toBeEnabled();
+    await user.click(confirm());
+    expect(send).toHaveBeenCalledExactlyOnceWith('2026/11/20 10:29:00');
+  });
+  it('discards spinner edits on cancel and Escape without discarding a rejected input', async () => {
+    const user = userEvent.setup();
+    const send = vi.fn();
+    render(<Example onSdChange={send} />);
+    edit('31/02/2026 13:30');
+    enter();
+    expect(screen.getByRole('alert')).toBeVisible();
+    await user.click(openButton());
+    await user.click(cell(20));
+    await user.click(screen.getByRole('button', { name: 'Hủy' }));
+    expect(box()).toHaveValue('31/02/2026 13:30');
+    await user.click(openButton());
+    expect(cell(19)).toHaveFocus();
+    await user.click(spin('Giờ'));
+    await user.keyboard('{ArrowUp}{Escape}');
+    expect(box()).toHaveFocus();
+    expect(send).not.toHaveBeenCalled();
+    await user.click(openButton());
+    await user.click(confirm());
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(box()).toHaveValue('19/11/2026 10:30');
+    expect(send).not.toHaveBeenCalled();
+  });
+  it('retires an obsolete draft on a parent write and prevents disabled ref actions', async () => {
+    const user = userEvent.setup();
+    const send = vi.fn(),
+      ref = createRef<SdDatetimeRef>();
+    const props = { ref, onSdChange: send, model: '2026/11/19 10:30' };
+    const { rerender } = render(<SdDatetime {...props} />);
+    await user.click(openButton());
+    await user.click(cell(20));
+    rerender(<SdDatetime {...props} model="2026/12/17 12:30" />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(box()).toHaveValue('17/12/2026 12:30');
+    act(() => ref.current?.open());
+    expect(cell(17)).toHaveFocus();
+    rerender(<SdDatetime {...props} disabled />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(send).not.toHaveBeenCalled();
+  });
+});
+it('opens from the inline action, keeps the label and display readable and restores focus after apply and clear', async () => {
+  const user = userEvent.setup(),
+    send = vi.fn();
+  render(
+    <Example
+      viewed="inline"
+      label="Appointment"
+      clearable
+      onSdChange={send}
+      renderLabel={(label) => <b>{label} time</b>}
+      renderView={(_, text) => <em>{text || 'Not scheduled'}</em>}
+    />,
+  );
+  const edit = () => screen.getByRole('button', { name: 'Chỉnh sửa Appointment' });
+  expect(screen.queryByRole('textbox')).toBeNull();
+  expect(screen.getByText('Appointment time')).toBeVisible();
+  expect(edit()).toHaveAccessibleDescription('19/11/2026 10:30');
+  await user.click(edit());
+  await user.click(cell(23));
+  await user.click(confirm());
+  expect(edit()).toHaveFocus();
+  expect(edit()).toHaveAccessibleDescription('23/11/2026 10:30');
+  expect(send).toHaveBeenCalledExactlyOnceWith('2026/11/23 10:30:00');
+  await user.click(screen.getByRole('button', { name: 'Xóa' }));
+  expect(edit()).toHaveFocus();
+  expect(edit()).toHaveAccessibleDescription('Not scheduled');
+  expect(send).toHaveBeenLastCalledWith(null);
+});
+it('applies a selected local day and clock once in the provider zone without changing the editor representation', async () => {
+  const user = userEvent.setup();
+  const { result } = renderHook(() => useSdForm());
+  const ref = createRef<SdDatetimeRef>(),
+    send = vi.fn();
+  render(
+    <SdCoreProvider configuration={{ timeZone: 'America/New_York' }}>
+      <Example
+        ref={ref}
+        form={result.current}
+        name="period"
+        model="2026-03-07T16:00:00.000Z"
+        transform="ISOString"
+        onSdChange={send}
+      />
+    </SdCoreProvider>,
+  );
+  expect(ref.current?.formControl.value).toBe('07/03/2026 11:00');
+  expect(box()).toHaveAttribute('data-value', '07/03/2026 11:00');
+  act(() => ref.current?.open());
+  expect(ref.current?.isOpen).toBe(true);
+  await user.click(cell(8));
+  await user.click(confirm());
+  expect(send).toHaveBeenCalledExactlyOnceWith('2026-03-08T15:00:00.000Z');
+  expect(result.current.value).toEqual({ period: '2026-03-08T15:00:00.000Z' });
+  expect(ref.current?.formControl.value).toBe('08/03/2026 11:00');
+  expect(ref.current?.isOpen).toBe(false);
+});
+
+it('registers a missing or unreadable zoned datetime as null unless a transform preserves the source', () => {
+  const { result } = renderHook(() => useSdForm());
+  const view = (model: SdDatetimeModelValue, transform?: 'ISOString') => (
+    <SdCoreProvider configuration={{ timeZone: 'Asia/Kathmandu' }}>
+      <SdDatetime name="when" form={result.current} model={model} transform={transform} />
+    </SdCoreProvider>
+  );
+  const { rerender } = render(view(undefined));
+  for (const value of [undefined, null, '', 'bad']) {
+    rerender(view(value));
+    expect(result.current.value).toStrictEqual({ when: null });
+    rerender(view(value, 'ISOString'));
+    expect(result.current.value).toStrictEqual({ when: value });
+  }
+  rerender(view(0));
+  expect(result.current.value).toEqual({ when: 0 });
+});
+it('keeps spinner focus even if a bound forced the calendar into a different month', async () => {
+  const user = userEvent.setup();
+  render(<Example min="2026/12/05 10:00" />);
+  await user.click(openButton());
+  expect(cell(5)).toHaveFocus();
+  await user.click(spin('Giờ'));
+  await user.keyboard('{ArrowUp}');
+  expect(spin('Giờ')).toHaveFocus();
+  await user.keyboard('{ArrowUp}');
+  expect(spin('Giờ')).toHaveAttribute('aria-valuenow', '12');
 });

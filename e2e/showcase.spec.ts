@@ -1059,16 +1059,27 @@ test('datetime edits, second precision, dialog dismissal and confirmation', asyn
   await expect(status).toContainText('onModelChange × 1');
   await field.press('Alt+ArrowDown');
   const dialog = page.getByRole('dialog');
-  const picker = dialog.locator('input[type=datetime-local]');
-  await expect(picker).toHaveValue('2027-02-01T09:05');
+  const clock = (name: string) => dialog.getByRole('spinbutton', { name });
+  const day = (n: string) => dialog.getByRole('table').getByText(n, { exact: true });
+  await expect(day('1')).toBeFocused();
+  await expect(clock('Giờ')).toHaveAttribute('aria-valuenow', '9');
+  await expect(clock('Phút')).toHaveValue('05');
+  await clock('Giây').press('ArrowDown');
+  await expect(clock('Giây')).toHaveAttribute('aria-valuenow', '59');
   await dialog.getByRole('button', { name: 'Bây giờ' }).click();
-  await expect(picker).not.toHaveValue('2027-02-01T09:05');
+  await expect(dialog.getByRole('button', { pressed: true })).toHaveAttribute('aria-current', 'date');
   await inspect(page);
-  await picker.press('Escape');
+  await clock('Giây').press('Escape');
   await expect(field).toBeFocused();
   await expect(field).toHaveValue('01/02/2027 09:05:00');
   await stage.getByRole('button', { name: 'Mở lịch' }).click();
-  await picker.fill('2028-02-29T11:22:33');
+  await expect(clock('Giây')).toHaveValue('00');
+  await day('1').press('Alt+PageDown');
+  await day('29').click();
+  await clock('Giờ').fill('11');
+  await clock('Phút').fill('22');
+  await clock('Giây').fill('33');
+  await expect(status).toContainText('onModelChange × 1');
   await dialog.getByRole('button', { name: 'Xác nhận' }).click();
   await expect(field).toBeFocused();
   await expect(field).toHaveValue('29/02/2028 11:22:33');
@@ -1076,6 +1087,39 @@ test('datetime edits, second precision, dialog dismissal and confirmation', asyn
   await stage.getByRole('button', { name: 'Xóa', exact: true }).click();
   await expect(field).toHaveValue('');
   await expect(status).toContainText('model = null');
+  await inspect(page);
+});
+test('datetime inline edits a clock from the keyboard, cancels a draft and keeps its trigger', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/#datetime');
+  const area = page.getByRole('region', { name: 'Lịch hẹn' });
+  const edit = area.getByRole('button', { name: 'Chỉnh sửa Giờ hẹn' });
+  const dialog = area.getByRole('dialog');
+  await expect(edit).toHaveAccessibleDescription('15/08/2026 09:30');
+  await edit.press('Space');
+  await expect(dialog.getByRole('spinbutton')).toHaveCount(2);
+  const minute = dialog.getByRole('spinbutton', { name: 'Phút' });
+  await minute.press('End');
+  await minute.press('ArrowUp');
+  await expect(minute).toHaveAttribute('aria-valuenow', '0');
+  await dialog.getByRole('button', { name: 'Hủy', exact: true }).click();
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveAccessibleDescription('15/08/2026 09:30');
+  if (isMobile) await edit.tap();
+  else await edit.press('Enter');
+  await expect(minute).toHaveValue('30');
+  await minute.press('ArrowDown');
+  await inspect(page);
+  const confirm = dialog.getByRole('button', { name: 'Xác nhận' });
+  await confirm.press('Tab');
+  await expect(dialog.locator('[data-chip-calendar-previous]')).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(confirm).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveAccessibleDescription('15/08/2026 09:29');
   await inspect(page);
 });
 test('input mask presets keep positions and raw values through middle edits', async ({ page }) => {

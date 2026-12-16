@@ -15,7 +15,7 @@ export function Appointment() {
 
 ## Entering a time
 
-The [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/datetime) and its typing and time-zone specifications define the following behavior.
+The [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/datetime) and its typing and time-zone specifications define the following behavior.
 
 | Action | Display and model |
 | --- | --- |
@@ -23,14 +23,38 @@ The [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/81176
 | Edit a single digit | The current draft stays visible. The previous model survives incomplete or invalid input. |
 | Press Enter or leave | A short entry such as `1/2/2027 9:05` becomes `01/02/2027 09:05`. An impossible day and an incomplete format have separate localized errors. An empty draft commits null. |
 | Change the model externally | A new display replaces the current draft silently. The clear action resets the draft and sends one null for an existing value. |
-| Open the calendar | Alt + ArrowDown or the calendar button opens an SdModal. Now updates the pending choice. Confirmation commits it. Escape dismisses it and restores input focus. |
+| Open the calendar | Alt + ArrowDown or the calendar button opens the anchored clock and calendar. Now updates the pending choice. Confirmation commits it. Escape dismisses it and restores input focus. |
 
 The field calls onModelChange before onSdChange. Its ref exposes formControl, focusInputElement, focus, blur, open, close and clear. The input and calendar share min and max limits. These override minDate and maxDate. TODAY denotes the current clock time at the selected precision. A typed value outside the limits has a validation error. The picker disables confirmation outside the limits.
 
 ## Time zones and registration
 
-The [provider time zone](../../services/date-time/sd-date-time.md) determines the displayed clock for an instant. A zone-less model keeps its local digits. To store an instant, set transform to ISOString or UTCString. With Asia/Ho_Chi_Minh and seconds enabled, entering `16/08/2026 00:20:30` emits `2026-08-15T17:20:30.000Z` for ISOString. The registered form value follows the model in a configured zone or with a transform. In local mode without a transform it follows the committed display text.
+The [provider time zone](../../services/date-time/sd-date-time.md) determines the displayed clock for an instant. A zone-less model keeps its local digits. To store an instant, set transform to ISOString or UTCString. With Asia/Ho_Chi_Minh and seconds enabled, entering `16/08/2026 00:20:30` emits `2026-08-15T17:20:30.000Z` for ISOString. The ref and data-value always reflect the committed display text. The named form entry follows the original model with a transform. With a named zone and no transform it preserves readable inputs, including timestamp zero, and normalizes missing or unreadable values to null. In local mode without a transform it follows the committed display text.
 
-## Compatibility
+## Calendar and clock
 
-The [date field](../date/sd-date.md) and this control share an Ant Design input, validation details and dialog. The dialog uses a native datetime-local input to support device keyboard and calendar preferences. Its layout and locale depend on the browser. Inline mode renders a borderless editor. Angular's Material panel and click-to-open inline face differ. Equivalence across browser engines, DST gaps and every interaction with a custom validator remains under review. Try the keyboard and dialog flow at `/#datetime`.
+The [component](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/datetime/src/datetime.component.ts#L505-L540) seeds the [panel](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/datetime/src/datetime-panel.component.html) from the model. The Angular package lock pins @sdcorejs/angular-material-datetime 1.0.4. The React implementation keeps this control local to the forms package.
+
+| Action | Result |
+| --- | --- |
+| Open | Focus the selected day or the closest day within bounds. Seed the clock from the committed value, or the configured clock for an empty model. |
+| Select a day | Keep the draft time. A boundary day stays selectable when some of its hours are valid. |
+| Edit the clock | Keep the draft day. Hours wrap at 24 and minutes and seconds at 60. ArrowUp and ArrowDown move one unit, Home and End go to its limits. A typed number is clamped. There is no carry to other units. |
+| Now | Replace only the draft with the current time in the configured zone. |
+| Confirm | Disable outside the exact limits. A valid choice clears a previous text error, applies precision, serializes once and closes. |
+| Cancel or Escape | Discard the draft and restore the edit action. Outside clicks keep their target. Reopening reads the latest model. |
+| Parent replacement | Discard the open draft when the source display, precision or configured zone changes. Disabling the field also closes it silently. |
+
+## Migrating from the native picker
+
+Find the dialog by its accessible name, a day button inside the table, and spinbuttons named by hour, minute and optionally second. The native datetime-local input is no longer present. The localized Now action updates the draft. Use the confirm button to apply it. The [date field](../date/sd-date.md) and datetime control share the calendar, input, focus handling and inline display. Try the keyboard and dialog flow at `/#datetime`.
+
+For a compact entry, use `viewed="inline"` with renderLabel and renderView. The edit button uses the plain label as its accessible name and the displayed time as its description. Use ref.enterInlineEdit() for inline mode or ref.open() for either editor. Inspect ref.isOpen, inputId and panelId for focus and integration tests. The clock uses localized plus and minus controls. The panel opens and restores focus without the Angular timer. The inline display remains visible while editing. Empty values seed from the provider clock. Timestamp zero is a real instant.
+
+## Reference checks
+
+The isolated comparison used v19 at 4aa403a, Angular 19.2.21 TestBed, Material 19.2.19 and the registry tarball of @sdcorejs/angular-material-datetime 1.0.4 verified against the v19 lockfile integrity. It did not add Angular dependencies to this package. For each host time zone it exercised the actual spinner with 2,016 input or keyboard operations and the picker with 225 date and time combinations on and around a leap day. All results matched the React clock helpers and bound checks.
+
+A separate probe compiled the pinned field, form connector, model-facing control and panel. It isolated the view, label, icon, button, header and translation peers and supplied the same independently checked date service on both sides. It checked initial display and ref values, registered form values, empty and invalid flags, data-value and the ordered events after a changed date and time. The reference used picker confirmation and React used a complete text edit for that comparison. The [component tests](src/datetime.component.spec.tsx) cover actual selection, cancellation, focus and invalid drafts.
+
+Six provider zones, three transform settings, two precisions and eleven model inputs produced 396 scenarios per host. Unreadable or missing zoned values produced 30 differences per host before the registration fix. All 792 matched in Asia/Ho_Chi_Minh and America/Los_Angeles after the fix. The [browser tests](../../../../e2e/showcase.spec.ts) include a leap day, both precision settings and inline keyboard return.

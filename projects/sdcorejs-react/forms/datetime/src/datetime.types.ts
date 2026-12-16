@@ -5,14 +5,15 @@ import type { SdDateProps, SdDateRef, SdDateModelValue } from '../../date/index.
 export type SdDatetimeModelValue = SdDateModelValue;
 export interface SdDatetimeRef extends Pick<
   SdDateRef,
-  'formControl' | 'focus' | 'focusInputElement' | 'open' | 'blur' | 'clear'
+  'formControl' | 'focus' | 'focusInputElement' | 'open' | 'blur' | 'clear' | 'isOpen' | 'panelId' | 'inputId'
 > {
   /** Dismiss the picker without committing its selection. */
   close(): void;
+  enterInlineEdit(): void;
 }
 export interface SdDatetimeProps extends Omit<
   SdDateProps,
-  'dateFilter' | 'renderLabel' | 'operators' | 'operator' | 'onOperatorChange' | 'ref'
+  'dateFilter' | 'operators' | 'operator' | 'onOperatorChange' | 'ref'
 > {
   ref?: Ref<SdDatetimeRef>;
   /** Include seconds in the editor, picker and committed wire value. Defaults to false. */

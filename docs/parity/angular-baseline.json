@@ -10402,7 +10402,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The native datetime-local panel follows the device locale. Inline mode uses a borderless input. See the datetime module guide for remaining checks."
+        "React uses an anchored calendar and independent time units with localized buttons. Confirmation applies the draft. The inline edit action and parent reset follow React. Attribute and integration review pending."
       ],
       "verification": [
         "forms/datetime/src/datetime.component.spec.tsx"
@@ -10422,7 +10422,7 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "This class extends MatCalendarHeader. React shares month and year navigation across chips, single dates and ranges, including inclusive counts for ranges. Datetime still uses platform navigation."
+        "This class extends MatCalendarHeader. React shares month and year navigation across chips, single dates, ranges and datetime. Ranges add inclusive counts. Datetime adds a clock and confirmation."
       ],
       "verification": []
     },

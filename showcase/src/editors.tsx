@@ -213,6 +213,30 @@ function ImportedCodes() {
 }
 
 const importedSessions = ['2026/03/11', '2026/03/07', '2026/03/11'];
+function InlineAppointment() {
+  const [when, book] = useState<SdDatetimeModelValue>('2026/08/15 09:30:00');
+  return (
+    <section aria-label="Lịch hẹn">
+      <h2>Sửa giờ hẹn ngay trong dòng</h2>
+      <p>
+        Chọn ngày và điều chỉnh giờ bằng phím ↑ hoặc ↓. Nhấn “Xác nhận” để lưu, hoặc “Hủy” để giữ lịch hẹn cũ.
+      </p>
+      <div className="input-example">
+        <SdDatetime
+          label="Giờ hẹn"
+          viewed="inline"
+          autoId="appointment"
+          clearable
+          model={when}
+          onModelChange={book}
+          renderLabel={(label) => <span>{label}</span>}
+          renderView={(_, text) => <strong>{text || 'Chưa hẹn'}</strong>}
+        />
+      </div>
+    </section>
+  );
+}
+
 function InlinePeriod() {
   const [period, change] = useState<SdDateRangeModelValue>({ from: '2026/03/07', to: '2026/03/09' });
   return (
@@ -659,6 +683,7 @@ export const editors = [
     'label="Ngày giờ" showSeconds clearable',
     (p) => <SdDatetime {...p} label="Ngày giờ" showSeconds clearable />,
     'SdDatetimeModelValue',
+    <InlineAppointment />,
   ),
   field<SdTimeModelValue>(
     'time',

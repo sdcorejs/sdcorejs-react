@@ -3,8 +3,6 @@ import type { RefObject, ReactNode } from 'react';
 import { CalendarOutlined, CloseOutlined } from '@ant-design/icons';
 import { Input, type InputRef } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
-import { SdModal, type SdModalRef } from '../../../components/modal/index.js';
-import { SdButton } from '../../../components/button/index.js';
 import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { FieldLabel } from '../../label/src/label.component.js';
 import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
@@ -24,31 +22,13 @@ type CalendarFieldProps = {
   clear: () => void;
   open: () => void;
   finish: () => void;
-} & (
-  | {
-      kind: 'date';
-      trigger: RefObject<HTMLButtonElement | null>;
-      day: Date | null;
-      panel: ReactNode;
-      panelId: string;
-      close: () => void;
-    }
-  | {
-      kind: 'datetime';
-      modal: RefObject<SdModalRef | null>;
-      step?: number;
-      min: string;
-      max: string;
-      selected: string;
-      pickerValue: Date | null;
-      pickerError?: string;
-      now?: () => void;
-      select: (value: string) => void;
-      commit: (value: Date) => void;
-    }
-);
+  trigger: RefObject<HTMLButtonElement | null>;
+  panel: ReactNode;
+  panelId: string;
+  close: () => void;
+} & ({ kind: 'date'; day: Date | null } | { kind: 'datetime' });
 
-/** Both calendars share an editable text field. Only the time editor needs a confirmation dialog. */
+/** The single-day and datetime fields share the input and inline edit action. */
 export function CalendarField(params: CalendarFieldProps) {
   const {
     options: props,
@@ -65,7 +45,7 @@ export function CalendarField(params: CalendarFieldProps) {
     open,
     finish,
   } = params;
-  const panelId = params.kind === 'date' && params.panel ? params.panelId : undefined;
+  const panelId = params.panel ? params.panelId : undefined;
   const { label, helperText, model, autoId, size = 'md' } = props;
   const { t } = useSdI18n();
   const { required, isInline, isViewed, readonly, disabled, visibleErrorMessage: error } = field;
@@ -77,12 +57,12 @@ export function CalendarField(params: CalendarFieldProps) {
     const rendered = props.renderView ? props.renderView(model, base) : base || '--';
     return link ? <a href={link}>{rendered}</a> : rendered;
   }
-  const inline = params.kind === 'date' && isInline;
+
   const caption =
-    props.renderLabel && (inline || isViewed || props.labelPlacement === 'top')
+    props.renderLabel && (isInline || isViewed || props.labelPlacement === 'top')
       ? props.renderLabel(label)
       : label;
-  if (isViewed || (inline && readonly)) {
+  if (isViewed || (isInline && readonly)) {
     return (
       <div className={'sd-input sd-' + kind}>
         {caption && <span className="sd-input__label">{caption}</span>}
@@ -98,7 +78,7 @@ export function CalendarField(params: CalendarFieldProps) {
     'data-disabled': disabled,
     'data-invalid': field.invalid,
     'data-empty': !base,
-    'data-value': sdSerializeDataValue(params.kind === 'date' ? params.day : field.value),
+    'data-value': sdSerializeDataValue(params.kind === 'date' ? params.day : base),
     'data-required': required,
     'data-error-message': params.kind === 'date' ? field.errorMessage : error,
   };
@@ -113,11 +93,11 @@ export function CalendarField(params: CalendarFieldProps) {
       </span>
     </div>
   );
-  if (inline) {
+  if (isInline) {
     const { trigger, panel, close } = params;
     return (
       <div
-        className="sd-input sd-date"
+        className={'sd-input sd-' + kind}
         data-size={size}
         data-inline="true"
         onBlur={(event) => {
@@ -190,13 +170,7 @@ export function CalendarField(params: CalendarFieldProps) {
           readOnly={readonly}
           size={inputSizes[size]}
           classNames={{ input: 'sd-input__editor', root: 'sd-input__control' }}
-          variant={
-            isInline
-              ? 'borderless'
-              : (props.appearance ?? props.form?.appearance) === 'fill'
-                ? 'filled'
-                : 'outlined'
-          }
+          variant={(props.appearance ?? props.form?.appearance) === 'fill' ? 'filled' : 'outlined'}
           placeholder={props.placeholder || placeholder}
           status={error ? 'error' : undefined}
           aria-label={props['aria-label'] || (!label ? name : undefined)}
@@ -250,9 +224,9 @@ export function CalendarField(params: CalendarFieldProps) {
                 className="sd-input__clear"
                 aria-label={pickerTitle}
                 aria-haspopup="dialog"
-                aria-expanded={params.kind === 'date' ? !!panelId : undefined}
+                aria-expanded={!!panelId}
                 aria-controls={panelId}
-                onClick={params.kind === 'date' && params.panel ? params.close : open}
+                onClick={params.panel ? params.close : open}
               >
                 <CalendarOutlined aria-hidden="true" />
               </button>
@@ -261,66 +235,7 @@ export function CalendarField(params: CalendarFieldProps) {
         />
       </div>
       {details}
-      {editable && (params.kind === 'date' ? params.panel : <TimeDialog {...params} name={name} />)}
+      {editable && params.panel}
     </div>
-  );
-}
-
-function TimeDialog({
-  modal,
-  input,
-  field,
-  step,
-  min,
-  max,
-  selected,
-  pickerValue,
-  pickerError,
-  now,
-  select,
-  commit,
-  name,
-}: Extract<CalendarFieldProps, { kind: 'datetime' }> & { name: string }) {
-  const { t } = useSdI18n();
-  return (
-    <SdModal
-      ref={modal}
-      title={t('core.form.datetime.open-picker') + ' · ' + name}
-      enableBackdropClose
-      width="360px"
-      onSdClosed={() => input.current?.focus()}
-    >
-      <div className="sd-date__picker">
-        <input
-          type="datetime-local"
-          step={step}
-          aria-label={name}
-          value={selected}
-          min={min}
-          max={max}
-          aria-invalid={!!pickerError}
-          onChange={(e) => select(e.target.value)}
-        />
-        {now && <SdButton title={t('core.form.datetime.now')} onClick={now} />}
-        <SdButton
-          title={t('core.form.datetime.confirm')}
-          type="fill"
-          color="primary"
-          disabled={!pickerValue || !!pickerError}
-          onClick={() => {
-            if (pickerValue && !pickerError) {
-              field.markAsTouched();
-              commit(pickerValue);
-              modal.current?.forceClose();
-            }
-          }}
-        />
-        {pickerError && (
-          <span className="sd-input__error" role="alert">
-            {pickerError}
-          </span>
-        )}
-      </div>
-    </SdModal>
   );
 }

@@ -138,3 +138,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-RANGE-INLINE](checkpoints/P03-RANGE-INLINE.md) adds a readable inline range with a keyboard edit action, caption and view slots, floating endpoint labels, linked hidden validation and native form submission for P03-011.
 
 [P03-RANGE-VERIFIED](checkpoints/P03-RANGE-VERIFIED.md) closes P03-011 for SdDateRange and SdDateRangeValue at 4aa403a after the clean 580-file integration review.
+
+[P03-DATETIME-PANEL](checkpoints/P03-DATETIME-PANEL.md) adds the P03-012 calendar and clock, independent spinner units, confirmation and cancellation, keyboard focus, inline display and correct zoned registration. The reference comparisons match 4,482 clock and calendar operations and 792 form scenarios.

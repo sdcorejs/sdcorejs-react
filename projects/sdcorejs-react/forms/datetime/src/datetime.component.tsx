@@ -2,19 +2,11 @@ import { useId, useImperativeHandle, useRef, useState } from 'react';
 import type { InputRef } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
-import type { SdModalRef } from '../../../components/modal/index.js';
+import { DatetimePanel } from './datetime-panel.js';
 import { useSdFormControl } from '../../models/index.js';
 import { CalendarField } from '../../date/src/calendar-field.js';
 import { display } from '../../date/src/date-adapter.js';
-import {
-  carrier,
-  boundary,
-  fromNative,
-  inputFormat,
-  nativeText,
-  parseEdit,
-  serialize,
-} from './datetime-adapter.js';
+import { carrier, boundary, inputFormat, parseEdit, serialize } from './datetime-adapter.js';
 import type { SdDatetimeModelValue, SdDatetimeProps } from './datetime.types.js';
 
 type Draft = { base: string; precision: boolean; text: string; error?: 'format' | 'calendar' };
@@ -27,8 +19,9 @@ export function SdDatetime({ ref, ...props }: SdDatetimeProps) {
   const dates = useSdDateTime();
   const { t, locale } = useSdI18n();
   const input = useRef<InputRef>(null);
-  const modal = useRef<SdModalRef>(null);
-  const [selected, select] = useState('');
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panelId = id + '-panel';
+  const [picker, setPicker] = useState<{ base: string; seconds: boolean; zone: string; initial: Date }>();
   const [draft, edit] = useState<Draft>();
   const value = carrier(model, dates);
   const format = inputFormat(showSeconds);
@@ -53,12 +46,17 @@ export function SdDatetime({ ref, ...props }: SdDatetimeProps) {
   const field = useSdFormControl<SdDatetimeModelValue>({
     ...props,
     name: props.name ?? id,
-    model: transform || dates.timeZone !== 'local' ? model : base || null,
+    model: transform || (value && dates.timeZone !== 'local') ? model : base || null,
     empty: !base && !text,
     requiredMessage: t('core.form.datetime.required'),
     validationError: issue,
   });
   const editable = !field.readonly && !field.disabled && !field.isViewed;
+  if (
+    picker &&
+    (!editable || picker.base !== base || picker.seconds !== showSeconds || picker.zone !== dates.timeZone)
+  )
+    setPicker(undefined);
   function commit(next: Date | null) {
     if (!editable) return;
     edit(undefined);
@@ -79,6 +77,7 @@ export function SdDatetime({ ref, ...props }: SdDatetimeProps) {
   function clear() {
     if (!editable) return;
     field.markAsTouched();
+    setPicker(undefined);
     commit(null);
   }
   function finish() {
@@ -90,24 +89,59 @@ export function SdDatetime({ ref, ...props }: SdDatetimeProps) {
     if (reading.value) commit(reading.value);
     else edit({ ...current, error: reading.error });
   }
+  function focusInputElement() {
+    if (trigger.current) trigger.current.focus();
+    else input.current?.focus();
+  }
   function open() {
-    if (!editable) return;
-    select(nativeText(value ?? dates.now(), showSeconds));
-    modal.current?.open();
+    if (!editable || picker) return;
+    setPicker({ base, seconds: showSeconds, zone: dates.timeZone, initial: value ?? dates.now() });
+  }
+  function close(restore = false) {
+    if (!picker) return;
+    setPicker(undefined);
+    field.markAsTouched();
+    if (restore) focusInputElement();
   }
   useImperativeHandle(ref, () => ({
-    formControl: field,
+    formControl: { ...field, value: base || null },
+    inputId: id,
+    panelId,
+    isOpen: !!picker,
     open,
     clear,
-    close: () => modal.current?.close(),
-    blur: () => input.current?.blur(),
-    focusInputElement: () => input.current?.focus(),
+    enterInlineEdit: () => {
+      if (field.isInline) open();
+    },
+    close: () => close(true),
+    blur: () => (trigger.current ?? input.current)?.blur(),
+    focusInputElement,
     focus() {
-      input.current?.focus();
+      focusInputElement();
       open();
     },
   }));
-  const pickerValue = fromNative(selected);
+  const panel = picker && (
+    <DatetimePanel
+      id={panelId}
+      autoId={props.autoId ? 'forms-datetime-' + props.autoId : undefined}
+      label={
+        t('core.form.datetime.open-picker') +
+        ' · ' +
+        (props['aria-label'] || props.label || props.placeholder || field.name)
+      }
+      initial={picker.initial}
+      min={min}
+      max={max}
+      seconds={showSeconds}
+      constraint={constraint}
+      close={close}
+      apply={(next) => {
+        commit(next);
+        close(true);
+      }}
+    />
+  );
   return (
     <CalendarField
       kind="datetime"
@@ -115,21 +149,17 @@ export function SdDatetime({ ref, ...props }: SdDatetimeProps) {
       field={field}
       id={id}
       input={input}
-      modal={modal}
+      panel={panel}
+      trigger={trigger}
+      panelId={panelId}
+      close={() => close(true)}
       base={base}
       text={text}
       placeholder={format}
-      selected={selected}
-      select={select}
-      pickerValue={pickerValue}
-      pickerError={constraint(pickerValue)}
-      min={nativeText(min, showSeconds)}
-      max={nativeText(max, showSeconds)}
-      step={showSeconds ? 1 : 60}
-      now={() => select(nativeText(dates.now(), showSeconds))}
-      commit={commit}
       type={type}
-      finish={finish}
+      finish={() => {
+        if (!picker) finish();
+      }}
       clear={clear}
       open={open}
     />
