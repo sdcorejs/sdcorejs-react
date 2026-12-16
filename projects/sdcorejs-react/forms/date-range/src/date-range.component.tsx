@@ -7,7 +7,13 @@ import { useSdDateTime } from '../../../services/date-time/index.js';
 import { CalendarPanel } from '../../date/src/calendar-panel.js';
 import { MonthGrid } from '../../date/src/month-grid.js';
 import { clampDate } from '../../date/src/calendar-period.js';
-import { type SdFormControl, useSdFormControl } from '../../models/index.js';
+import type { Operator } from '@sdcorejs/utils/models';
+import type { SdFormControl } from '../../models/index.js';
+import { useFormControlState } from '../../models/src/form-control.js';
+import { fieldFlag, type FieldFlag } from '../../models/src/field-flag.js';
+import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
+import { useFieldOperator, noData } from '../../../components/operator/src/operator-adapter.js';
+import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
 import type { SdDateProps } from '../../date/index.js';
 import { boundary, display, asDay, serializeDay } from '../../date/src/date-adapter.js';
@@ -30,24 +36,30 @@ export interface SdDateRangeProps extends Pick<
   | 'size'
   | 'label'
   | 'helperText'
-  | 'disabled'
+  | 'operators'
+  | 'operator'
+  | 'onOperatorChange'
   | 'readonly'
-  | 'required'
-  | 'clearable'
   | 'viewed'
-  | 'hideInlineError'
   | 'min'
   | 'max'
   | 'transform'
   | 'appearance'
 > {
   ref?: Ref<SdDateRangeRef>;
+  disabled?: FieldFlag;
+  required?: FieldFlag;
+  hideInlineError?: FieldFlag;
+  clearable?: FieldFlag;
   model?: SdDateRangeModelValue;
   onModelChange?: (next: SdDateRangeValue) => void;
   onSdChange?: (value: SdDateRangeModelValue) => void;
 }
 export interface SdDateRangeRef {
-  readonly formControl: SdFormControl<SdDateRangeControlValue | SdDateRangeModelValue>;
+  /** The input pair always uses local calendar carriers, even for transformed models. */
+  readonly formControl: SdFormControl<SdDateRangeControlValue>;
+  readonly id1: string;
+  readonly id2: string;
   readonly isOpen: boolean;
   readonly panelId: string;
   close(returnFocus?: boolean): void;
@@ -66,6 +78,10 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   const { t } = useSdI18n();
   const id = 'DR' + useId();
   const first = useRef<InputRef>(null);
+  const menu = useRef<SdOperatorRef>(null);
+  const { chip, locked } = useFieldOperator(props);
+  const inactive = fieldFlag(props.disabled);
+  const auto = autoId ? 'forms-date-range-' + autoId : undefined;
   const focused = useRef<HTMLButtonElement>(null);
   const panelId = id + '-panel';
   const pending = useRef<SdDateRangeValue | null>(null);
@@ -93,20 +109,31 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   }
   const malformed = !!((text.from && !start) || (text.to && !end));
   const invalid = malformed ? t('core.form.date.invalid-date') : issue(start, end);
-  const field = useSdFormControl<SdDateRangeControlValue | SdDateRangeModelValue>({
-    ...props,
-    name: props.name ?? id,
-    model: transform || dates.timeZone !== 'local' ? model : { from, to },
-    empty: !text.from || !text.to,
-    requiredMessage: t('core.form.date-range.required'),
-    validationError: invalid,
-  });
+  const editor = { from, to };
+  const externalFrom = model?.from ?? null;
+  const externalTo = model?.to ?? null;
+  // v19 starts at null. Equivalent empty writes preserve the last registered shape,
+  // including an explicit pair of nulls after the user clears a real range.
+  const [registered, register] = useState<SdDateRangeModelValue>(null);
+  if ((registered?.from ?? null) !== externalFrom || (registered?.to ?? null) !== externalTo) register(model);
+  const hasValue = !!(model?.from || model?.to);
+  const field = useFormControlState<SdDateRangeControlValue | SdDateRangeModelValue>(
+    {
+      ...props,
+      required: fieldFlag(props.required),
+      disabled: inactive,
+      name: props.name ?? id,
+      model: transform || dates.timeZone !== 'local' ? registered : editor,
+      empty: !text.from || !text.to,
+      requiredMessage: t('core.form.date-range.required'),
+      validationError: invalid,
+    },
+    locked,
+  );
   const { disabled, isInline, isViewed, readonly, required, visibleErrorMessage: error } = field;
   const editable = !disabled && !isViewed && !readonly;
   if (active && !editable) setActive(null);
   // A host reset between endpoint focus changes supersedes the pending business event.
-  const externalFrom = model?.from ?? null;
-  const externalTo = model?.to ?? null;
   useEffect(() => {
     const value = pending.current;
     if (value && (!editable || value.from !== externalFrom || value.to !== externalTo))
@@ -114,10 +141,9 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   }, [externalFrom, externalTo, editable]);
   const described = error || helperText ? id + '-hint' : undefined;
   function save(a: Date | null, b: Date | null, notify: boolean) {
-    if (!editable) return;
     const next = { from: serializeDay(a, dates, transform), to: serializeDay(b, dates, transform) };
     edit(undefined);
-    if (next.from !== (model?.from ?? null) || next.to !== (model?.to ?? null)) {
+    if (next.from !== externalFrom || next.to !== externalTo) {
       field.markAsDirty();
       pending.current = next;
       props.onModelChange?.(next);
@@ -144,6 +170,21 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
     setActive(null);
     save(null, null, true);
   }
+  function focus() {
+    first.current?.focus();
+  }
+  function chooseCondition(value: Operator) {
+    if (!noData(value)) {
+      queueMicrotask(focus);
+      return;
+    }
+    // A direct no-data choice can also clear a parent write made while locked.
+    setActive(null);
+    edit(undefined);
+    pending.current = null;
+    if (hasValue) save(null, null, true);
+    queueMicrotask(() => menu.current?.focus());
+  }
   function open() {
     if (!editable || active) return;
     setActive(clampDate(start ?? end ?? dates.today(), min, max));
@@ -154,9 +195,10 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
     field.markAsTouched();
     pending.current = null;
     props.onSdChange?.(model);
-    if (returnFocus) first.current?.focus();
+    if (returnFocus) focus();
   }
   function select(day: Date) {
+    if (!editable) return;
     // A first day replaces both old endpoints in one controlled write.
     if (!start || end || day < start) {
       save(day, null, false);
@@ -165,7 +207,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
     setActive(null);
     field.markAsTouched();
     save(start, day, true);
-    first.current?.focus();
+    focus();
   }
   function dateClass(day: Date) {
     if (day.getTime() === start?.getTime()) return 'sd-date-range-start';
@@ -173,13 +215,15 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
     return start && end && start < day && day < end ? 'sd-date-range-in-range' : '';
   }
   useImperativeHandle(ref, () => ({
-    formControl: field,
+    formControl: { ...field, value: editor },
+    id1: id + 'from',
+    id2: id + 'to',
     clear,
     open,
     close,
     isOpen: !!active,
     panelId,
-    focus: () => first.current?.focus(),
+    focus,
   }));
   const count = start && end && !invalid ? DateUtilities.calendarDayDifference(start, end) + 1 : 0;
   const summary = count
@@ -204,6 +248,13 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
     <fieldset
       className="sd-date-range"
       aria-label={group}
+      data-autoid={auto}
+      data-disabled={disabled}
+      data-required={required}
+      data-empty={!from || !to}
+      data-value={sdSerializeDataValue(editor)}
+      data-invalid={field.invalid}
+      data-error-message={field.errorMessage}
       onBlur={(e) => {
         if (!active && (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)))
           leave();
@@ -216,6 +267,20 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
         </legend>
       )}
       <div className="sd-date-range__row">
+        {chip && (
+          <SdOperator
+            ref={menu}
+            model={props.operator}
+            operators={props.operators}
+            disabled={inactive}
+            readonly={readonly}
+            size={size === 'sm' ? 'sm' : 'md'}
+            active={hasValue}
+            autoId={auto ? auto + '-operator' : undefined}
+            onModelChange={props.onOperatorChange}
+            onChosen={chooseCondition}
+          />
+        )}
         {sides.map((side) => (
           <div className="sd-date-range__field" key={side}>
             <label htmlFor={id + side}>{labels[side]}</label>
@@ -234,7 +299,8 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
               readOnly={readonly}
               status={error ? 'error' : undefined}
               aria-invalid={!!error}
-              data-autoid={autoId ? 'forms-date-range-' + autoId + '-' + side : undefined}
+              data-autoid={auto ? auto + '-' + side : undefined}
+              data-qclabel={label}
               size={inputSizes[size]}
               variant={
                 isInline
@@ -273,20 +339,23 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
           </div>
         ))}
         <div className="sd-date-range__actions">
-          {editable && (props.clearable ?? true) && !required && !!(text.from || text.to || from || to) && (
-            <button
-              type="button"
-              className="sd-input__clear"
-              aria-label={t('core.form.date-range.clear')}
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={() => {
-                clear();
-                first.current?.focus();
-              }}
-            >
-              <CloseOutlined aria-hidden="true" />
-            </button>
-          )}
+          {editable &&
+            fieldFlag(props.clearable, true) &&
+            !required &&
+            !!(text.from || text.to || from || to) && (
+              <button
+                type="button"
+                className="sd-input__clear"
+                aria-label={t('core.form.date-range.clear')}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => {
+                  clear();
+                  first.current?.focus();
+                }}
+              >
+                <CloseOutlined aria-hidden="true" />
+              </button>
+            )}
           <button
             type="button"
             className="sd-input__clear"
@@ -305,7 +374,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
         <span
           id={described}
           role={error ? 'alert' : undefined}
-          className={error && props.hideInlineError ? 'sd-date-range__hidden' : undefined}
+          className={error && fieldFlag(props.hideInlineError) ? 'sd-date-range__hidden' : undefined}
         >
           {error || helperText}
         </span>
@@ -316,7 +385,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
           id={panelId}
           focused={focused}
           close={close}
-          autoId={autoId ? 'forms-date-range-' + autoId : undefined}
+          autoId={auto}
           label={pickerTitle + ' · ' + group}
         >
           <output aria-live="polite" aria-atomic="true" className="sd-month__summary">

@@ -634,6 +634,34 @@ test('select conditions keep zero, lock an empty field and restore keyboard focu
   await inspect(page);
 });
 
+test('date range conditions clear both endpoints and keep the filter reachable', async ({ page }) => {
+  await page.goto('/#operator');
+  const area = page.getByRole('region', { name: 'Bộ lọc khoảng ngày' });
+  const menu = area.getByRole('button', { name: /Điều kiện/ });
+  const inputs = area.getByRole('textbox');
+  const group = area.getByRole('group', { name: 'Kỳ báo cáo' });
+  await expect(group).toHaveAttribute('data-autoid', 'forms-date-range-period');
+  await expect(group).toHaveAttribute('data-empty', 'false');
+  await menu.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Trống', exact: true }).press('Enter');
+  await expect(menu).toBeFocused();
+  await expect(inputs.first()).toBeDisabled();
+  await expect(inputs.last()).toBeDisabled();
+  await expect(group).toHaveAttribute('data-disabled', 'true');
+  await expect(area.getByRole('status')).toHaveText('NULL · model = {"from":null,"to":null}');
+  await inspect(page);
+  await menu.click();
+  await page.getByRole('menuitem', { name: 'Trong khoảng', exact: true }).click();
+  await expect(inputs.first()).toBeFocused();
+  await inputs.first().fill('07032026');
+  await page.keyboard.press('Tab');
+  await inputs.last().fill('09032026');
+  await inputs.last().press('Enter');
+  await expect(area.getByRole('status')).toHaveText(
+    'BETWEEN · model = {"from":"2026/03/07","to":"2026/03/09"}',
+  );
+  await inspect(page);
+});
 test('date conditions keep the menu usable when inline dates are locked and return to the calendar', async ({
   page,
 }) => {

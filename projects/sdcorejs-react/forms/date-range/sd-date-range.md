@@ -10,7 +10,7 @@ Compared [Angular v19 forms/date-range](https://github.com/sdcorejs/sdcorejs-ang
 | Text input | Commit changed values on blur or Enter. Suppress the business callback when focus moves between endpoints. Clear and Enter notify immediately. |
 | Calendar selection | Use the shared anchored dialog and day, month and year navigation. Count days inclusively. Serialize each selected endpoint independently. |
 
-The React implementation uses visible, separately named endpoints. The operator chip, inline display and floating label are still under review.
+The React implementation uses visible, separately named endpoints. Inline display and the floating label are still under review.
 
 ## Calendar selection
 
@@ -51,3 +51,22 @@ Replace queries for two native date controls and a confirmation button with the 
 The local reference probe used the pinned v19 component, strict date adapter, form connectors, Angular 19.2.21 TestBed and Material 19.2.19. It used the same Core date service and isolated the icon, label, translations, header, view and menu peers. For each of six provider zones, three serialization settings and three initial ranges it ran 12 steps including restart, early close, unchanged close, completion and a same-day range. It compared the open state, both visible inputs, the registered form value, the final model emission for each step and all closing events. The [component tests](src/date-range.component.spec.tsx) separately assert counts and timing of React callbacks.
 
 All 648 snapshots per host matched in Asia/Ho_Chi_Minh and America/Los_Angeles. In 72 steps per host the Angular input directives also emitted an intermediate model with the old end. This transient emission is intentionally omitted in React. The [browser tests](../../../../e2e/showcase.spec.ts) cover keyboard and touch navigation and check the actual prompt and inclusive status.
+
+## Conditions and form values
+
+The [condition and aggregate controls](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date-range/src/date-range.component.ts#L215-L248) keep the condition actionable when the range is locked.
+
+| Action | React contract |
+| --- | --- |
+| One entry in operators | Synchronize it once through onOperatorChange. Hide the menu and keep parent writes silent. |
+| Select a condition that takes a value | Preserve both dates and move focus to the first field. |
+| Select NULL or NOT_NULL | Notify the condition first. Clear any stored endpoints as a single pair. Disable the range, omit it from the form and return focus to the menu. |
+| Parent supplies a locked period | Keep the value. Only a user choice clears it. |
+| Read ref.formControl.value | Read local Date carriers or null for each endpoint, even with a transform. The group data-value is their JSON representation. |
+| Read form.value | Expect one key. Local untransformed dates use the editor pair. A named zone or a transform registers the source model. No initial model registers as null in these modes. |
+
+The model-facing registry starts at null. Like the Angular connector, it compares each endpoint after treating a missing endpoint as null. Initial `{}` and `{ from: null, to: null }` therefore leave the registry at null. Clearing a populated range publishes the null pair and this becomes the registered value. Supplying another equivalent empty value does not change its shape. The [tests](src/date-range.operator.spec.tsx) also cover parent replacements and a direct clear while locked.
+
+Open `/#operator` and try the reporting period. The menu uses the supplied order. With `autoId="period"` the group, inputs, operator and calendar use `forms-date-range-period` and its `-from`, `-to`, `-operator` and `-panel` suffixes. The ref exposes id1 and id2 for the text fields. The boolean options required, disabled, clearable and hideInlineError accept bare attributes and the strings true and false.
+
+A second TestBed comparison used the same pinned dependencies as the calendar selection probe. It measured the initial form and editor values, both display strings, autoId, data-empty and data-value across six provider zones, three serialization settings and eleven inputs. Empty objects and explicit pairs of nulls produced 34 mismatches out of 198 checks per host before implementing endpoint equality. After the fix all 396 matched on the two host zones. A separate parent-write sequence checked how the connector preserves the last representation through reset.

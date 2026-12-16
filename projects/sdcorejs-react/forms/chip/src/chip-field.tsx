@@ -1,3 +1,4 @@
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Tooltip } from 'antd';
 import { CloseOutlined, ExclamationCircleFilled, LockOutlined } from '@ant-design/icons';
@@ -8,10 +9,6 @@ import { safeViewLink } from '../../input/src/input.adapter.js';
 import type { ChipOptions, SdChipValue } from './chip.types.js';
 
 type ChipKind = 'chip' | 'chip-calendar';
-type ChipFlag = ChipOptions<never, never>['disabled'];
-export function chipFlag(value: ChipFlag, fallback = false) {
-  return value === undefined ? fallback : value != null && value !== false && value !== 'false';
-}
 export function chipAutoId(kind: ChipKind, suffix?: string | null) {
   return suffix ? 'forms-' + kind + '-' + suffix : undefined;
 }
@@ -187,8 +184,8 @@ export function ChipField<V extends SdChipValue, M>({
   const moreButton = useRef<HTMLButtonElement>(null);
   const autoId = chipAutoId(kind, options.autoId);
   const { label, removable, maxVisible } = options;
-  const hideInlineError = chipFlag(options.hideInlineError);
-  const clearable = chipFlag(options.clearable);
+  const hideInlineError = fieldFlag(options.hideInlineError);
+  const clearable = fieldFlag(options.clearable);
   const { required, disabled, readonly, isInline, isViewed } = field;
   const editable = !disabled && !readonly && !isViewed;
   const error = inputError || (field.touched ? field.errorMessage : undefined);

@@ -132,3 +132,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-DATE-VERIFIED](checkpoints/P03-DATE-VERIFIED.md) closes P03-010 at 4aa403a after the 569-file clean copy passed 514 unit tests and 102 browser cases.
 
 [P03-RANGE-PANEL](checkpoints/P03-RANGE-PANEL.md) implements the P03-011 shared range calendar. Select a start, restart on an earlier day, then close immediately on a valid end. Reopening announces the inclusive day count.
+
+[P03-RANGE-FORM](checkpoints/P03-RANGE-FORM.md) adds range conditions, aggregate data and ref values for P03-011. The model-facing registry now preserves the shape of equivalent empty inputs and each explicit clear.

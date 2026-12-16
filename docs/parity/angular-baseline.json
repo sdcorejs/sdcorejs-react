@@ -10271,25 +10271,25 @@
         "min",
         "max",
         "transform",
-        "model"
+        "model",
+        "operators",
+        "operator"
       ],
       "missingProperties": [
-        "operators",
-        "operator",
         "floatLabel"
       ],
       "implementedEvents": [
         "modelChange",
-        "sdChange"
-      ],
-      "missingEvents": [
+        "sdChange",
         "operatorChange"
       ],
+      "missingEvents": [],
       "knownDifferences": [
-        "The shared calendar publishes one controlled pair per changed click and emits the current value on close. Operator, inline and floatLabel review is pending."
+        "The calendar publishes one pair per changed click. The condition menu stays accessible during no-data locks. Inline and floating labels remain under review."
       ],
       "verification": [
-        "forms/date-range/src/date-range.component.spec.tsx"
+        "forms/date-range/src/date-range.component.spec.tsx",
+        "forms/date-range/src/date-range.operator.spec.tsx"
       ]
     },
     {

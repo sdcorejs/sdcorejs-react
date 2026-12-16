@@ -1,3 +1,4 @@
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { ReactNode, Ref } from 'react';
 import type { Size } from '@sdcorejs/utils/models';
 import type {
@@ -7,13 +8,12 @@ import type {
   SdLabelPlacement,
 } from '../../models/index.js';
 export type SdChipValue = string | number;
-type ChipFlag = boolean | '' | 'true' | 'false' | null;
 export interface ChipOptions<V, M> extends Omit<
   SdFormControlOptions<M>,
   'empty' | 'validationError' | 'requiredMessage' | 'required' | 'disabled'
 > {
-  disabled?: ChipFlag;
-  required?: ChipFlag;
+  disabled?: FieldFlag;
+  required?: FieldFlag;
   appearance?: ISdFormConfiguration['appearance'] | null;
   id?: string;
   autoId?: string | null;
@@ -24,14 +24,14 @@ export interface ChipOptions<V, M> extends Omit<
   placeholder?: string | null;
   size?: Size | null;
   removable?: boolean | ((item: V) => boolean) | null;
-  hideInlineError?: ChipFlag;
+  hideInlineError?: FieldFlag;
   minCount?: number | null;
   maxCount?: number | null;
   /** @deprecated Use minCount. */
   min?: number | null;
   /** @deprecated Use maxCount. */
   max?: number | null;
-  clearable?: ChipFlag;
+  clearable?: FieldFlag;
   maxVisible?: number | null;
   hyperlink?: string | null;
   /** Replaces the static label or the text inside a top label. */
@@ -43,8 +43,8 @@ export interface SdChipProps extends ChipOptions<SdChipValue, readonly SdChipVal
   ref?: Ref<SdChipRef>;
   /** Noninteractive content for the edit button. Receives all submitted rows, including repeats. */
   renderPreview?: (items: readonly SdChipValue[]) => ReactNode;
-  addable?: ChipFlag;
-  addOnBlur?: ChipFlag;
+  addable?: FieldFlag;
+  addOnBlur?: FieldFlag;
   separators?: readonly string[] | null;
   chipTransform?: ((raw: string) => SdChipValue | null) | null;
   chipValidator?: ((value: SdChipValue) => string | null) | null;

@@ -1,17 +1,18 @@
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useEffect, useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { isI18nKey } from '../../../i18n/index.js';
 import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
-import { chipAutoId, chipFlag, ChipField, mayRemove, useChipLabels, useChipEditor } from './chip-field.js';
+import { chipAutoId, ChipField, mayRemove, useChipLabels, useChipEditor } from './chip-field.js';
 import { appendChips, splitPaste, defaultSeparators } from './chip.adapter.js';
 import type { SdChipProps, SdChipValue } from './chip.types.js';
 
 /** Controlled list. Separator keys and batch paste produce a single immutable update. */
 export function SdChip({ ref, ...props }: SdChipProps) {
   const { model } = props;
-  const addable = chipFlag(props.addable, true);
-  const addOnBlur = chipFlag(props.addOnBlur, true);
+  const addable = fieldFlag(props.addable, true);
+  const addOnBlur = fieldFlag(props.addOnBlur, true);
   const separators = props.separators ?? defaultSeparators;
   const generated = useId();
   const id = props.id || 'C' + generated;
@@ -38,8 +39,8 @@ export function SdChip({ ref, ...props }: SdChipProps) {
   const field = useSdFormControl<readonly SdChipValue[]>({
     ...props,
     name: props.name || id,
-    disabled: chipFlag(props.disabled),
-    required: chipFlag(props.required),
+    disabled: fieldFlag(props.disabled),
+    required: fieldFlag(props.required),
     model: values,
     empty: !values.length,
     validationError,

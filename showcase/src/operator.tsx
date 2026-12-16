@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { SdOperator, SdInput, SdDate, SdSelect, type SdSelectValue } from '@sdcorejs/react';
+import {
+  SdOperator,
+  SdInput,
+  SdDate,
+  SdDateRange,
+  type SdDateRangeModelValue,
+  SdSelect,
+  type SdSelectValue,
+} from '@sdcorejs/react';
 import type { Operator } from '@sdcorejs/utils/models';
 import { Playground, Reference, Toggle } from './ui';
 const options: Operator[] = ['CONTAIN', 'START_WITH', 'EQUAL', 'NULL', 'NOT_NULL'];
@@ -10,6 +18,8 @@ export default function OperatorDemo() {
   const [regionOperator, setRegionOperator] = useState<Operator | undefined>('EQUAL');
   const [day, setDay] = useState<string | null>('2026/03/07');
   const [dateOperator, setDateOperator] = useState<Operator | undefined>('EQUAL');
+  const [period, setPeriod] = useState<SdDateRangeModelValue>({ from: '2026/03/07', to: '2026/03/09' });
+  const [periodOperator, setPeriodOperator] = useState<Operator | undefined>('BETWEEN');
   const [showCode, codes] = useState(false),
     [disabled, toggle] = useState(false);
   const code = `const operators = ${JSON.stringify(options)} as const;
@@ -37,6 +47,8 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           setRegionOperator('EQUAL');
           setDay('2026/03/07');
           setDateOperator('EQUAL');
+          setPeriod({ from: '2026/03/07', to: '2026/03/09' });
+          setPeriodOperator('BETWEEN');
         }}
         controls={
           <>
@@ -120,6 +132,27 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           />
           <output>
             {dateOperator} · model = {JSON.stringify(day)}
+          </output>
+        </div>
+      </section>
+      <section aria-label="Bộ lọc khoảng ngày">
+        <h2>Điều kiện cho kỳ báo cáo</h2>
+        <p>
+          Chọn “Trong khoảng” để nhập hai ngày. Chọn “Trống” để xóa cả hai và tìm báo cáo chưa xác định kỳ.
+        </p>
+        <div className="input-example">
+          <SdDateRange
+            label="Kỳ báo cáo"
+            autoId="period"
+            disabled={disabled}
+            operators={['BETWEEN', 'NULL', 'NOT_NULL']}
+            operator={periodOperator}
+            onOperatorChange={setPeriodOperator}
+            model={period}
+            onModelChange={setPeriod}
+          />
+          <output>
+            {periodOperator} · model = {JSON.stringify(period)}
           </output>
         </div>
       </section>
