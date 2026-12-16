@@ -11160,17 +11160,33 @@
       "name": "SdFormControlSnapshot",
       "angularPath": "forms/models/src/form-control-state.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Read on render or in a handler. Inputs are control values instead of Angular signals. Error visibility follows touched or dirty."
+      ],
+      "verification": [
+        "forms/models/src/models.spec.ts"
+      ]
     },
     {
       "name": "sdFormControlState",
       "angularPath": "forms/models/src/form-control-state.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Read on render or in a handler. Inputs are control values instead of Angular signals. Error visibility follows touched or dirty."
+      ],
+      "verification": [
+        "forms/models/src/models.spec.ts"
+      ]
     },
     {
       "name": "ɵSdCalendarDayZone",
@@ -11192,9 +11208,17 @@
       "name": "HandleSdCustomValidator",
       "angularPath": "forms/models/src/sd-custom-validator.model.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "A typed value reader replaces AbstractControl. Direct rejections propagate. The form hook handles failures and ignores stale results."
+      ],
+      "verification": [
+        "forms/models/src/models.spec.ts"
+      ]
     },
     {
       "name": "SdCustomValidator",
@@ -11204,21 +11228,30 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/models/src/form-control.spec.tsx"
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/models.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "A typed value reader replaces AbstractControl. Direct rejections propagate. The form hook handles failures and ignores stale results."
       ]
     },
     {
       "name": "SdInlineErrorValidator",
       "angularPath": "forms/models/src/sd-custom-validator.model.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "A typed value reader replaces AbstractControl. Direct rejections propagate. The form hook handles failures and ignores stale results."
+      ],
+      "verification": [
+        "forms/models/src/models.spec.ts"
+      ]
     },
     {
       "name": "ɵSdFormControlConnector",
@@ -11352,50 +11385,54 @@
       "name": "SdSearch",
       "angularPath": "forms/models/src/sd-search.model.ts",
       "task": "P03-019",
-      "reactPath": "forms/select",
+      "reactPath": "forms/models",
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
         "forms/select/src/select.component.spec.tsx",
-        "forms/select/src/search.spec.tsx"
+        "forms/select/src/search.spec.tsx",
+        "forms/models/src/models.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "React supports boolean keys and nullable selections. The forms/select import path re-exports the same declarations."
       ]
     },
     {
       "name": "SdSearchReq",
       "angularPath": "forms/models/src/sd-search.model.ts",
       "task": "P03-019",
-      "reactPath": "forms/select",
+      "reactPath": "forms/models",
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
         "forms/select/src/select.component.spec.tsx",
-        "forms/select/src/search.spec.tsx"
+        "forms/select/src/search.spec.tsx",
+        "forms/models/src/models.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "React supports boolean keys and nullable selections. The forms/select import path re-exports the same declarations."
       ]
     },
     {
       "name": "SdSelectionData",
       "angularPath": "forms/models/src/sd-selection-data.model.ts",
       "task": "P03-019",
-      "reactPath": "forms/select",
+      "reactPath": "forms/models",
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/select/src/select.component.spec.tsx"
+        "forms/select/src/select.component.spec.tsx",
+        "forms/models/src/models.spec.ts",
+        "forms/select/src/search.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "React supports boolean keys and nullable selections. The forms/select import path re-exports the same declarations."
       ]
     },
     {
@@ -11562,21 +11599,30 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/models/src/form-control.spec.tsx"
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/models.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ]
     },
     {
       "name": "SdViewedInlineApi",
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
+      ],
+      "verification": [
+        "forms/models/src/models.spec.ts"
+      ]
     },
     {
       "name": "SdViewedInput",
@@ -11586,21 +11632,30 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/models/src/form-control.spec.tsx"
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/models.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ]
     },
     {
       "name": "sdViewedInline",
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
-      "reactPath": null,
+      "reactPath": "forms/models",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
+      ],
+      "verification": [
+        "forms/models/src/models.spec.ts"
+      ]
     },
     {
       "name": "sdViewedTransform",
@@ -11610,12 +11665,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "forms/models/src/form-control.spec.tsx"
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/models.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ]
     },
     {

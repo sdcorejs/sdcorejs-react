@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { HandleSdCustomValidator, sdViewedInline } from './model-adapters.js';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
 
@@ -61,19 +62,22 @@ export interface SdForm extends ISdFormConfiguration {
 }
 
 function createForm(appearance: ISdFormConfiguration['appearance']): SdForm {
-  const registrations = new Map<string, ReadField[]>();
-  const get = (name: string) => registrations.get(name)?.at(-1)?.();
+  const registrations = new Map<string, { read: ReadField }[]>();
+  const get = (name: string) => registrations.get(name)?.at(-1)?.read();
   const fields = () => Array.from(registrations.keys(), get).filter((field) => field !== undefined);
   return {
     appearance,
     get,
     register(name, read) {
       const group = registrations.get(name) ?? [];
-      group.push(read);
+      // One identity per registration, even when two owners share a reader.
+      const registration = { read };
+      group.push(registration);
       registrations.set(name, group);
       return () => {
-        const index = group.indexOf(read);
-        if (index !== -1) group.splice(index, 1);
+        const index = group.indexOf(registration);
+        if (index === -1) return;
+        group.splice(index, 1);
         if (!group.length) registrations.delete(name);
       };
     },
@@ -125,8 +129,8 @@ export interface SdFormControlOptions<T> {
 }
 
 interface Validation<T> {
-  validator: SdCustomValidator<T>;
-  value: T | null;
+  validate: ReturnType<typeof HandleSdCustomValidator<T>>;
+  value: T | null | undefined;
   revision: number;
 }
 
@@ -148,7 +152,11 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
   const { model, form, required = false, readonly = false } = options;
   const disabled = !!options.disabled || locked;
   const name = options.name ?? generatedName;
-  const viewed = sdViewedTransform(options.viewed);
+  const { isInline, isViewed } = sdViewedInline(
+    sdViewedTransform(options.viewed),
+    undefined,
+    options.disabled,
+  );
   const [touched, setTouched] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [revision, setRevision] = useState(0);
@@ -162,7 +170,7 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
   const validator = disabled || syncError ? undefined : options.validator;
   const job = useMemo<Validation<T> | undefined>(() => {
     if (!validator) return;
-    return { validator, value: model === 0 ? model : model || null, revision };
+    return { validate: HandleSdCustomValidator(validator), value: model, revision };
   }, [validator, model, revision]);
 
   useEffect(() => {
@@ -170,8 +178,8 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
     let active = true;
     async function validate(current: Validation<T>) {
       try {
-        const message = await current.validator(current.value);
-        if (active) setResolution({ job: current, message });
+        const error = await current.validate(current);
+        if (active) setResolution({ job: current, message: error?.customValidator });
       } catch {
         if (active) setResolution({ job: current, failed: true });
       }
@@ -194,8 +202,8 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
     disabled,
     readonly,
     required,
-    isInline: viewed === 'inline' && !options.disabled,
-    isViewed: viewed === true || (viewed === 'inline' && !!options.disabled),
+    isInline,
+    isViewed,
     touched,
     dirty,
     invalid: !!errorMessage,

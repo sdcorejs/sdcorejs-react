@@ -48,6 +48,25 @@ try {
     'consumer.tsx',
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
+ import { sdViewedTransform, sdViewedInline, sdFormControlState, SdInlineErrorValidator, HandleSdCustomValidator, type SdViewedInlineApi, type SdFormControl, type SdFormControlSnapshot, type SdSearch, type SdSearchReq, type SdSelectionData, type ISdFormConfiguration, type SdLabelPlacement } from '@sdcorejs/react/forms/models'
+ import type { SdSearch as SelectSearch, SdSearchReq as SelectReq, SdSelectionData as SelectData } from '@sdcorejs/react/forms/select'
+ export const layout:ISdFormConfiguration={appearance:'fill'}
+ export const placement:SdLabelPlacement='top'
+ // @ts-expect-error use the SD appearance names
+ export const invalidLayout:ISdFormConfiguration={appearance:'outlined'}
+ // @ts-expect-error labels belong above or inside the field
+ export const invalidPlacement:SdLabelPlacement='left'
+ export const view:SdViewedInlineApi=sdViewedInline(sdViewedTransform('inline'),()=>{},false)
+ export function snapshot(field:SdFormControl<number>):SdFormControlSnapshot<number|null>{return sdFormControlState(field)}
+ export const rejected=SdInlineErrorValidator({value:0})
+ export const checkCity=HandleSdCustomValidator<number>(id=>id===null?'Missing':'')({value:0})
+ export const cityReq:SdSearchReq<number>={type:'VALUE',value:[0,1]}
+ export const offer:SelectReq<number>=cityReq
+ // @ts-expect-error number lookups require numeric keys
+ export const wrongCity:SdSearchReq<number>={type:'VALUE',value:'1'}
+ export const cities:SdSearch<CityRow>=async req=>req.type==='VALUE'?[{id:0,name:'Home'}]:[]
+ export const byCity:SelectSearch<CityRow>=cities
+ export function readCity(data:SelectData<CityRow>):SdSelectionData<CityRow>{return data}
  import { SdAutocomplete, type SdAutocompleteRef } from '@sdcorejs/react/forms/autocomplete'
  import { SdCheckbox, type SdCheckboxRef } from '@sdcorejs/react/forms/checkbox'
  export const confirm = <SdCheckbox disabled="" viewed="inline" color="success" size="lg" model={false}
@@ -299,6 +318,15 @@ try {
  const imported=renderToString(h(root.SdChip,{model:[0,0,'A'],autoId:'codes',maxVisible:1}))
  assert.match(imported,/data-count="3"/)
  assert.match(imported,/data-autoid="forms-chip-codes-more"/)
+ const models=await import('@sdcorejs/react/forms/models')
+ const forms=await import('@sdcorejs/react/forms')
+ for(const key of ['sdViewedInline','sdViewedTransform','sdFormControlState','HandleSdCustomValidator','SdInlineErrorValidator']){
+   assert.equal(typeof models[key],'function')
+   assert.equal(root[key],models[key])
+   assert.equal(forms[key],models[key])
+ }
+ assert.deepEqual(models.sdFormControlState(null),{value:undefined,disabled:false,touched:false,invalid:false})
+ assert.deepEqual(await models.HandleSdCustomValidator(v=>v===0?'Zero':'')({value:0}),{customValidator:'Zero'})
  assert.equal(root.SdInput,SdInput)
  assert.ok(renderToString(h(root.SdInputNumber,{viewed:true,label:'Cost',model:1234.5,format:'1.234.567,89',renderLabel:label=>h('strong',null,label)})).includes('<strong>Cost</strong><span>1.234,5</span>'))
  assert.match(renderToString(h(root.SdInputNumber,{model:0,operator:'NULL',operators:['EQUAL','NULL'],autoId:'cost'})),/forms-input-number-cost-operator/)

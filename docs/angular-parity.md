@@ -117,3 +117,7 @@ The baseline SHA identifies inspected source only. Replace the reference per row
 ## Service contracts
 
 The [service matrix](../projects/sdcorejs-react/services/README.md) compares API, loading, persistence, cache and storage with Angular v19 at `81176b46ae4ce4642163adc8b62b9a67483c4be8`. The [manifest](parity/angular-baseline.json) records public types and exact test paths. These are partial ports. Fetch, registered handlers and scoped React providers replace framework injection. The [showcase](../showcase/src/services.tsx) demonstrates cancellation and retries against fixtures.
+
+## Shared form models
+
+Compared Angular `forms/models/src` with React `forms/models` at `4aa403a16790db3d544f3b005d49a7f01788a25b`. See the [contract matrix](../projects/sdcorejs-react/forms/models/sd-form-control.md#shared-form-models) and [model checks](../projects/sdcorejs-react/forms/models/src/models.spec.ts). The shared control snapshot, viewing, validation and selection APIs are available. P03-019 remains partial pending the temporal and internal model review. This work does not advance any component baseline.

@@ -4,6 +4,8 @@ import {
   SdCheckbox,
   SdButton,
   useSdForm,
+  sdFormControlState,
+  type SdFormControlSnapshot,
   SdRadio,
   SdSegmented,
   SdSwitch,
@@ -101,6 +103,7 @@ const sizes = [
 function Confirmation() {
   const form = useSdForm();
   const [size, resize] = useState<'sm' | 'md' | 'lg'>('md');
+  const [snapshot, read] = useState<SdFormControlSnapshot<unknown>>();
   const [confirmed, setConfirmed] = useState(false);
   const [changes, count] = useState(0);
   return (
@@ -127,10 +130,27 @@ function Confirmation() {
           viewed="inline"
           model={confirmed}
           inlineError={confirmed ? null : 'Vui lòng xác nhận thông tin.'}
-          onModelChange={(next) => setConfirmed(Boolean(next))}
+          onModelChange={(next) => {
+            read(undefined);
+            setConfirmed(Boolean(next));
+          }}
           onSdChange={() => count((n) => n + 1)}
         />
-        <SdButton title="Kiểm tra" size="sm" type="outline" onClick={() => form.markAllAsTouched()} />
+        <SdButton
+          title="Kiểm tra"
+          size="sm"
+          type="outline"
+          onClick={() => {
+            read(undefined);
+            form.markAllAsTouched();
+          }}
+        />
+        <SdButton
+          title="Đọc trạng thái"
+          type="outline"
+          size="sm"
+          onClick={() => read(sdFormControlState(form.get('confirmed')))}
+        />
         <SdButton
           title="Đặt lại xác nhận"
           size="sm"
@@ -138,6 +158,7 @@ function Confirmation() {
           onClick={() => {
             form.reset();
             setConfirmed(false);
+            read(undefined);
             count(0);
           }}
         />
@@ -145,6 +166,16 @@ function Confirmation() {
           model = {String(confirmed)} · onSdChange × {changes}
         </output>
       </div>
+      {snapshot && (
+        <p>
+          Giá trị <code>{String(snapshot.value)}</code> · touched = {String(snapshot.touched)} · invalid ={' '}
+          {String(snapshot.invalid)}
+        </p>
+      )}
+      <p>
+        Nhấn Đọc trạng thái trước và sau khi kiểm tra. <code>sdFormControlState</code> chỉ báo lỗi khi người
+        dùng đã chạm hoặc sửa trường. Khi gửi, dùng <code>form.valid</code> để kiểm tra toàn bộ biểu mẫu.
+      </p>
     </section>
   );
 }

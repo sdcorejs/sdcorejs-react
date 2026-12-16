@@ -85,3 +85,7 @@ The [autocomplete contract](../../projects/sdcorejs-react/forms/autocomplete/sd-
 ## Checkbox
 
 [SdCheckbox](../../projects/sdcorejs-react/forms/checkbox/sd-checkbox.md#reference-checks) derives QA attributes from current values, including silent parent writes. The Angular event snapshot can retain older attributes until the next control event. The React registration snapshot and stable id replace the Angular control and UUID. Data attributes are on the native input. Ant supplies the check mark and focus indicator. The label is the full hit area and retains the larger of its size and the coarse-pointer minimum.
+
+## Shared form models
+
+The [React form helpers](../../projects/sdcorejs-react/forms/models/sd-form-control.md#shared-form-models) use values and typed callbacks. A snapshot describes one render or registry read. Read again for the new state after React commits. Repeated cleanup is safe, including duplicate owners that share the same reader. Use the field's raw invalid flag for submission and the snapshot for error visibility. A direct custom validator can reject. The hook converts rejections to a localized message. Selection keys retain the React boolean extension and both public type import paths.

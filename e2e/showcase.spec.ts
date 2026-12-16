@@ -138,6 +138,35 @@ test('controlled checkbox, radio, switch and segmented keyboard selection', asyn
   }
 });
 
+test('form snapshots distinguish silent submission errors from touched and reset states', async ({
+  page,
+}) => {
+  await page.clock.install();
+  await page.goto('/#checkbox');
+  const section = page.getByRole('region', { name: 'Xác nhận thông tin' });
+  const read = section.getByRole('button', { name: 'Đọc trạng thái' });
+  async function readState() {
+    // Each request represents a distinct user action outside SdButton's 300 ms throttle.
+    await page.clock.fastForward(301);
+    await read.click();
+  }
+  const state = section.locator('p').filter({ hasText: 'touched =' });
+  await readState();
+  await expect(state).toHaveText('Giá trị false · touched = false · invalid = false');
+  await section.getByRole('button', { name: 'Kiểm tra', exact: true }).click();
+  await expect(state).toHaveCount(0);
+  await readState();
+  await expect(state).toHaveText('Giá trị false · touched = true · invalid = true');
+  await section.locator('.sd-checkbox__text').click();
+  await expect(state).toHaveCount(0);
+  await readState();
+  await expect(state).toHaveText('Giá trị true · touched = true · invalid = false');
+  await inspect(page);
+  await section.getByRole('button', { name: 'Đặt lại xác nhận' }).click();
+  await readState();
+  await expect(state).toHaveText('Giá trị false · touched = false · invalid = false');
+});
+
 test('checkbox sizes retain errors, values and touch targets', async ({ page, isMobile }) => {
   await page.goto('/#checkbox');
   const area = page.getByRole('region', { name: 'Xác nhận thông tin' });

@@ -5,23 +5,12 @@ import type {
   SdFormControl,
   SdFormControlOptions,
   SdLabelPlacement,
+  SdSearch,
+  SdSelectionData,
 } from '../../models/index.js';
 
 export type SdSelectValue = string | number | boolean | (string | number)[] | null;
-export interface SdSelectionData<T = unknown> {
-  multiple?: boolean;
-  values: (string | number | boolean | null)[];
-  selectedItems: T[];
-  value?: string | number | boolean | null;
-  selectedItem?: T | null;
-}
-export interface SdSearchReq<TData extends string | number | boolean = string> {
-  type: 'SEARCH' | 'VALUE';
-  searchText?: string;
-  searchFields?: string[];
-  value?: TData | TData[];
-}
-export type SdSearch<T = unknown> = (request: SdSearchReq<string | number | boolean>) => Promise<T[]>;
+export type { SdSearch, SdSearchReq, SdSelectionData } from '../../models/index.js';
 type Channel = Readonly<
   { operation: 'VALUE' | 'SEARCH' } & (
     { status: 'loading' | 'idle' | 'ready' | 'empty' } | { status: 'error'; error: unknown }

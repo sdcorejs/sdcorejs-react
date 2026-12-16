@@ -17,3 +17,12 @@ export {
   sdParseTransformedTemporal,
   type SdTemporalValueTransform,
 } from './src/sd-temporal-transform.js';
+export type { SdSearch, SdSearchReq, SdSelectionData } from './src/selection.js';
+export {
+  HandleSdCustomValidator,
+  SdInlineErrorValidator,
+  sdFormControlState,
+  sdViewedInline,
+  type SdFormControlSnapshot,
+  type SdViewedInlineApi,
+} from './src/model-adapters.js';
