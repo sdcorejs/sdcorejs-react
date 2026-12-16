@@ -12,6 +12,21 @@ export function numberAdapter(
   const group = decimalSeparator === ',' ? NumberUtilities.toVN : NumberUtilities.toISO;
   const digits = Number.isFinite(precision) ? Math.max(0, Math.trunc(precision)) : 3;
   const ungroup = (text: string) => text.split(thousandsSeparator).join('');
+  const decimal = decimalSeparator === '.' ? '\\.' : ',';
+  const thousand = thousandsSeparator === '.' ? '\\.' : ',';
+  const sign = type === 'positive' ? '' : type === 'negative' ? '[-]' : '[-]?';
+  const integer = '([0-9]+|[0-9]{1,3}(' + thousand + '[0-9]{3})+)';
+  const fraction = digits ? '(' + decimal + '[0-9]{0,' + digits + '})?' : '';
+  const regexPattern = sign + integer + fraction + '$';
+  const matches = new RegExp('^' + regexPattern);
+  function permitsKey(input: HTMLInputElement, key: string) {
+    const { value, selectionStart, selectionEnd } = input;
+    const before = value.slice(0, selectionStart ?? value.length);
+    const after = value.slice(selectionEnd ?? value.length);
+    let candidate = before + key + after;
+    if (/^[0-9]$/.test(key) && matches.test(value)) candidate = ungroup(candidate);
+    return (candidate === '-' && type !== 'positive') || matches.test(candidate);
+  }
   function clipboard(text: string) {
     const clean = text.replace(/\s/g, '');
     for (const decimal of [decimalSeparator, thousandsSeparator]) {
@@ -45,6 +60,9 @@ export function numberAdapter(
   return {
     decimalSeparator,
     thousandsSeparator,
+    regexPattern,
+    acceptsDisplay: (value: string) => matches.test(value),
+    permitsKey,
     ungroup,
     clipboard,
     parse,

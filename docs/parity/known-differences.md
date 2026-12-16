@@ -40,7 +40,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdInputColor](../../projects/sdcorejs-react/forms/input-color/sd-input-color.md) uses a [localized picker action](../../projects/sdcorejs-react/forms/input-color/sd-input-color.md#user-actions) and translated errors. An explicit name registers the color. Empty and invalid swatches have a checkerboard background. Enter alpha in the text editor because the native picker returns six-digit RGB. React reports changed values only. Browser and OS picker presentation varies.
 
-[SdInputNumber](../../projects/sdcorejs-react/forms/input-number/sd-input-number.md) supports [numeric conditions](../../projects/sdcorejs-react/forms/input-number/sd-input-number.md#conditions) in both editor modes. React protects readonly owners, preserves the dirty flag on filter changes and marks explicit editor clears dirty. Parent updates stay silent. Numeric grouping, caret and composition behavior remain under review.
+[SdInputNumber](../../projects/sdcorejs-react/forms/input-number/sd-input-number.md) supports [numeric conditions](../../projects/sdcorejs-react/forms/input-number/sd-input-number.md#conditions) in both editor modes. React protects readonly owners, preserves the dirty flag on filter changes and marks explicit editor clears dirty. Numeric changes emit once. Parent updates stay silent and supersede unfinished [composition](../../projects/sdcorejs-react/forms/input-number/sd-input-number.md#keyboard-composition-and-refs). Native navigation and shortcuts stay available.
 
 ## Inline editors
 

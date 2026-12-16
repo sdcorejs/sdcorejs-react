@@ -2,7 +2,7 @@
 
 ## Source contract
 
-Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b`, `versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.ts`, its template, component spec and paste spec. Status is partial.
+Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b`, `versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.ts`, its template, component spec and paste spec. Verified for the contract and comparison scope below.
 
 | Angular behavior | React mapping | Check |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ function Amount() {
 }
 ```
 
-The model uses JavaScript number precision. The input suppresses repeated change notifications when only formatting changed. The full number parser, IME and caret review remains open.
+The model uses JavaScript number precision. The input suppresses repeated change notifications when only formatting changed. Use a supported grouping format and a nonnegative integer for precision. Paste truncates excess fractional digits without rounding. An ambiguous separator uses the configured format first.
 
 ## Conditions
 
@@ -61,3 +61,26 @@ Try the numeric example on `/#operator`. Press Alt + Down on the condition, choo
 At 4aa403a an Angular 19.2.21 TestBed mounted the v19 number field, material input and form connector. The menu, display pipe, inline peer, labels, icons, configuration and translations were isolated. The reference set the operator then invoked its choice handler. React selected the actual menu item. The matrix used eight transitions, eight starting values and both grouping formats. Examples included zero, null, undefined, signed decimals, a required field and a minimum bound.
 
 The initial 60 differences all came from marking a numeric control dirty during a condition change. All 128 cases now match for displayed and registered values, raw control flags and the observed event sequence. [Regression tests](src/input-number.operator.spec.tsx) also cover a previously edited number and inline menu access. Browser tests exercise the operator page with keyboard and pointer.
+
+## Keyboard, composition and refs
+
+The [numeric pattern](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.ts#L323-L346), [input handlers](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.ts#L523-L665) and [paste cases](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number-paste.spec.ts) define the comparison surface.
+
+| Operation | Expected behavior |
+| --- | --- |
+| Type or replace part of a number | Evaluate the proposed text against the configured sign, grouping and fractional limit before inserting a printable key. Automatic grouping may shift when a digit is added. Preserve native navigation, shortcuts and composition. |
+| Paste | Ungroup the prefix and suffix, normalize either grouping format, then truncate excess fractional digits. A rejected paste keeps the selection and value. |
+| Compose | Keep partial text local. Commit the final parse once. A change to the parent model, format, precision, sign or editability retires the draft. An obsolete composition end cannot overwrite a newer parent value. |
+| Enter and blur | Enter reports the current display text. Blur reports the numeric model. A trailing separator is removed without a duplicate numeric change. |
+| Validate | The QA invalid flag follows dirty or touched. The linked error and aria-invalid appear after touch. Disabled and condition-locked fields skip validation. |
+| Static view and ref | renderLabel and renderView customize the static label and value. The ref exposes id, autoId, isFocused, isInline, isViewed and regexPattern, in addition to focus, blur, inline editing, clear, reValidate, formControl and both separators. |
+
+Use `new RegExp('^' + ref.current.regexPattern)` to check a complete displayed value. For drafts, use the actual input. The sign alone can be an intermediate state. React reports focus after the browser moves it and avoids replaying a model change for a formatting-only edit.
+
+## Editing comparison
+
+At 4aa403a the isolated Angular 19.2.21 TestBed above exercised the numeric component alongside the built React package. Across 588 paste actions, displayed text, form and raw values, invalid and dirty flags, caret and callback sequences matched. The cases included whitespace, negatives, malformed separators, overflow, partial selections and precision 0, 2 and 3 for both grouping styles.
+
+A separate comparison passed 20 text samples and all selection ranges to the v19 keydown handler and the React key guard. For each combination of sign, format and precision it tried digits, plus, minus, two separators, e, x and a space. All 18 patterns and 136,782 printable key decisions matched. React keeps browser navigation and modifier shortcuts available. The [editing tests](src/input-number.editing.spec.tsx) cover cursor movement, parent replacement, live errors, templates and IME cancellation. A rejected composition restores the exact draft including trailing zeroes. A changed model or policy discards the old draft.
+
+Try `/#input-number` in the showcase. Select the entire budget and paste `1,234.567`. The input displays `1.234,56` and reports `1234.56` once. Enter blurs this example. The [Chromium checks](../../../../e2e/showcase.spec.ts) use keyboard input, a browser ClipboardEvent and simulated composition events. They do not exercise a physical IME or the OS clipboard. Focus via the ref uses a 100 ms delay. The isFocused getter reflects actual focus.

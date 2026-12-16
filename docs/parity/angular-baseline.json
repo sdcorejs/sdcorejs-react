@@ -10839,10 +10839,10 @@
       "angularPath": "forms/input-number/src/input-number.component.ts",
       "task": "P03-017",
       "reactPath": "forms/input-number",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -10887,11 +10887,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React protects readonly fields and keeps conditions accessible in inline mode. A filter change preserves the previous dirty state. Explicit editor clears mark a changed number dirty. Numeric editing remains under review."
+        "Keep the inline menu accessible and block readonly edits. Editor clears mark changed fields dirty. Filter changes retain the previous dirty state. React emits a single callback pair for a changed number and cancels stale compositions."
       ],
       "verification": [
         "forms/input-number/src/input-number.component.spec.tsx",
-        "forms/input-number/src/input-number.operator.spec.tsx"
+        "forms/input-number/src/input-number.operator.spec.tsx",
+        "forms/input-number/src/input-number.editing.spec.tsx"
       ]
     },
     {

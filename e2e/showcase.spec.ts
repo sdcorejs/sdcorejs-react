@@ -718,6 +718,52 @@ test('inline input conditions keep the menu reachable and restore keyboard editi
   await expect(page.locator('.feedback')).toContainText('EQUAL · model = "Huế"');
 });
 
+test('numeric editing keeps the selection, precision and model through paste, IME and Enter', async ({
+  page,
+}) => {
+  await page.goto('/#input-number');
+  const section = page.getByRole('region', { name: 'Nhập dự toán' });
+  const box = section.getByRole('textbox', { name: 'Dự toán' });
+  const result = section.getByRole('status');
+  await expect(box).toHaveValue('123.456');
+  await box.focus();
+  async function paste(text: string, start = 0, end?: number) {
+    await box.evaluate(
+      (el: HTMLInputElement, selection) => {
+        el.setSelectionRange(selection.start, selection.end ?? el.value.length);
+        const clipboardData = new DataTransfer();
+        clipboardData.setData('text/plain', selection.text);
+        el.dispatchEvent(new ClipboardEvent('paste', { bubbles: true, cancelable: true, clipboardData }));
+      },
+      { text, start, end },
+    );
+  }
+  await paste('99', 1, 3);
+  await expect(box).toHaveValue('199.456');
+  await expect(box).toHaveJSProperty('selectionStart', 3);
+  await paste('1,234.567');
+  await expect(box).toHaveValue('1.234,56');
+  await box.press('End');
+  await box.press('7');
+  await paste('1.2.3');
+  await expect(box).toHaveValue('1.234,56');
+  await expect(result).toHaveText('model = 1234.56 · onSdChange × 2');
+  await box.dispatchEvent('compositionstart', { data: '' });
+  await box.fill('1.234,56á');
+  await box.dispatchEvent('compositionend', { data: 'á' });
+  await expect(box).toHaveValue('1.234,56');
+  await box.press('Enter');
+  await expect(box).not.toBeFocused();
+  await expect(result).toHaveText('model = 1234.56 · onSdChange × 2');
+  await box.selectText();
+  await box.pressSequentially('12345,67');
+  await expect(box).toHaveValue('12.345,67');
+  await expect(result).toContainText('model = 12345.67');
+  await inspect(page);
+  await page.getByRole('button', { name: 'Chế độ tối' }).click();
+  await inspect(page);
+});
+
 test('number conditions retain zero, clear only on request and reopen the editor by keyboard', async ({
   page,
 }) => {

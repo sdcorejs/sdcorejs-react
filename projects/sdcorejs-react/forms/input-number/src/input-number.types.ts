@@ -8,6 +8,13 @@ import type {
   SdLabelPlacement,
 } from '../../models/index.js';
 export interface SdInputNumberRef {
+  readonly id: string;
+  readonly autoId: string | undefined;
+  readonly isFocused: boolean;
+  readonly isViewed: boolean;
+  readonly isInline: boolean;
+  /** Pattern for the whole formatted number when anchored at the start. */
+  readonly regexPattern: string;
   readonly formControl: SdFormControl<number>;
   readonly decimalSeparator: '.' | ',';
   readonly thousandsSeparator: '.' | ',';
@@ -48,6 +55,7 @@ export interface SdInputNumberProps
   max?: number | string | null;
   hyperlink?: string | null;
   suffix?: ReactNode;
+  renderLabel?: (label: string | undefined) => ReactNode;
   renderView?: (value: number | null | undefined, display: string) => ReactNode;
   onModelChange?: (value: number | null) => void;
   onSdChange?: (value: number | null) => void;

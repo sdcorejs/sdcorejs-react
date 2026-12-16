@@ -52,15 +52,32 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
   const input = useRef<InputRef>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
-  const composing = useRef(false);
   useEffect(() => {
-    if (!editable) {
-      composing.current = false;
-      clearTimeout(timer.current);
-    }
-  }, [editable]);
-  const [draft, setDraft] = useState<{ display: string; value: typeof model; format: typeof format }>();
-  if (draft && (!Object.is(draft.value, model) || draft.format !== format || !editable)) setDraft(undefined);
+    if (disabled || isViewed) clearTimeout(timer.current);
+  }, [disabled, isViewed]);
+  const { type, precision = 3 } = props;
+  const [draft, setDraft] = useState<{
+    display: string;
+    value: typeof model;
+    format: typeof format;
+    precision: number;
+    type: typeof type;
+    beforeComposition?: string;
+  }>();
+  if (
+    draft &&
+    (!editable ||
+      !Object.is(draft.value, model) ||
+      draft.format !== format ||
+      !Object.is(draft.precision, precision) ||
+      draft.type !== type)
+  )
+    setDraft(undefined);
+  const beforeComposition = draft?.beforeComposition;
+  const composing = beforeComposition !== undefined;
+  function keepDraft(text: string, value: typeof model, original?: string) {
+    setDraft({ display: text, value, format, precision, type, beforeComposition: original });
+  }
   const display = draft?.display ?? adapter.format(model);
   function emitValue(next: number | null, source: 'editor' | 'condition' = 'editor') {
     if (Object.is(model ?? null, next)) return;
@@ -71,8 +88,8 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
   }
   function read(text: string, end: number | null, paste = false) {
     if (!editable) return;
-    if (composing.current || (!paste && text === '-' && props.type !== 'positive')) {
-      setDraft({ value: model, display: text, format });
+    if (!paste && text === '-' && type !== 'positive') {
+      keepDraft(text, model);
       return;
     }
     if (!text) {
@@ -82,7 +99,7 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
     }
     const next = adapter.parse(text, paste);
     if (!next) return;
-    setDraft({ ...next, format });
+    keepDraft(next.display, next.value);
     emitValue(next.value);
     let left = adapter.ungroup(text.slice(0, end ?? text.length)).length;
     let caret = 0;
@@ -109,6 +126,14 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
     input.current?.blur();
   }
   useImperativeHandle(ref, () => ({
+    id,
+    autoId: automationId,
+    isViewed,
+    isInline,
+    get isFocused() {
+      return input.current?.input?.matches(':focus') ?? false;
+    },
+    regexPattern: adapter.regexPattern,
     formControl: field,
     decimalSeparator,
     thousandsSeparator,
@@ -127,7 +152,9 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
     const href = safeViewLink(props.hyperlink);
     return (
       <div className="sd-input sd-input--view">
-        {label && <span className="sd-input__label">{label}</span>}
+        {props.renderLabel
+          ? props.renderLabel(label)
+          : label && <span className="sd-input__label">{label}</span>}
         {props.renderView ? (
           props.renderView(model, display)
         ) : href ? (
@@ -209,22 +236,38 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
           data-required={String(required)}
           data-invalid={String(!!field.visibleErrorMessage)}
           data-error-message={field.errorMessage}
-          onChange={(event) => read(event.currentTarget.value, event.currentTarget.selectionStart)}
-          onCompositionStart={() => {
-            if (editable) composing.current = true;
+          onChange={({ currentTarget, nativeEvent }) => {
+            if (composing) keepDraft(currentTarget.value, model, beforeComposition);
+            // A parent replacement can retire the draft before the IME finishes.
+            else if (!('isComposing' in nativeEvent && nativeEvent.isComposing))
+              read(currentTarget.value, currentTarget.selectionStart);
           }}
-          onCompositionEnd={(event) => {
-            if (!composing.current) return;
-            composing.current = false;
-            setDraft(undefined);
-            read(event.currentTarget.value, event.currentTarget.selectionStart);
+          onCompositionStart={() => {
+            if (editable && !composing) keepDraft(display, model, display);
+          }}
+          onCompositionEnd={({ currentTarget, data }) => {
+            if (!composing) return;
+            // Keep trailing zeroes and an unfinished separator if the composed edit is rejected.
+            keepDraft(beforeComposition, model);
+            if (data && !adapter.acceptsDisplay(data)) return;
+            read(currentTarget.value, currentTarget.selectionStart);
           }}
           onKeyDown={(event) => {
-            if (event.key === thousandsSeparator && !event.ctrlKey && !event.metaKey) event.preventDefault();
+            if (
+              !editable ||
+              composing ||
+              event.nativeEvent.isComposing ||
+              event.ctrlKey ||
+              event.metaKey ||
+              event.altKey ||
+              event.key.length !== 1
+            )
+              return;
+            if (!adapter.permitsKey(event.currentTarget, event.key)) event.preventDefault();
           }}
           onPaste={(event) => {
             event.preventDefault();
-            if (!editable) return;
+            if (!editable || composing) return;
             const text = adapter.clipboard(event.clipboardData.getData('text'));
             if (!text) return;
             const { selectionStart, selectionEnd, value } = event.currentTarget;
@@ -246,8 +289,7 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
             props.onSdBlur?.(model ?? null);
           }}
           onKeyUp={(event) => {
-            if (event.key !== 'Enter' || disabled || composing.current || event.nativeEvent.isComposing)
-              return;
+            if (event.key !== 'Enter' || disabled || composing || event.nativeEvent.isComposing) return;
             props.onKeyupEnter?.(display);
             if (props.blurOnEnter) blur();
           }}

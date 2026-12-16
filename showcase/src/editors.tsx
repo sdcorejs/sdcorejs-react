@@ -62,6 +62,41 @@ function failingWarehouseLookup(): typeof loadWarehouse {
   };
 }
 
+function InlineBudget() {
+  const [amount, setAmount] = useState<number | null>(123456);
+  const [edits, count] = useState(0);
+  return (
+    <section aria-label="Nhập dự toán">
+      <h2>Dán số theo hai định dạng</h2>
+      <p>
+        Chọn toàn bộ số trong ô rồi dán <code>1,234.567</code> hoặc <code>1.234,567</code>. Cả hai cách đều
+        cho kết quả <code>1.234,56</code>. Ô chỉ giữ hai chữ số sau dấu phẩy và bỏ phần dư mà không làm tròn.
+      </p>
+      <div className="input-example">
+        <SdInputNumber
+          name="budget"
+          label="Dự toán"
+          format="1.234.567,89"
+          precision={2}
+          viewed="inline"
+          clearable
+          blurOnEnter
+          model={amount}
+          onModelChange={setAmount}
+          onSdChange={() => count((n) => n + 1)}
+        />
+        <output>
+          model = {JSON.stringify(amount)} · onSdChange × {edits}
+        </output>
+      </div>
+      <p>
+        Thử thay vài chữ số ở giữa rồi nhấn Enter. Dấu phân nhóm tự điều chỉnh và con trỏ ở ngay sau phần vừa
+        nhập.
+      </p>
+    </section>
+  );
+}
+
 function InlineAccent() {
   const [model, write] = useState<string | null>('#1565C080');
   const [edits, count] = useState(0);
@@ -795,6 +830,7 @@ export const editors = [
     'label="Đơn giá" precision={2} min={0}',
     (p) => <SdInputNumber {...p} label="Đơn giá" precision={2} min={0} />,
     'number | null',
+    <InlineBudget />,
   ),
   field<string | null>(
     'input-color',

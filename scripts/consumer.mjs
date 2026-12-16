@@ -65,6 +65,11 @@ try {
  import { SdInputNumber, type SdInputNumberRef } from '@sdcorejs/react/forms/input-number'
  export const AmountFilter = <SdInputNumber label="Amount" model={0} operator="EQUAL" operators={['EQUAL','GREATER_THAN','NULL']} onOperatorChange={op=>op?.toLowerCase()} onModelChange={v=>v?.toFixed()} required="" readonly="false" clearable="true" disabled={null} blurOnEnter="false" hideInlineError="false" />
  export function clearAmount(ref:SdInputNumberRef,e:Event){ref.clear(e)}
+ export function readAmount(ref:SdInputNumberRef,text:string){
+   const states:boolean[]=[ref.isFocused,ref.isViewed,ref.isInline]
+   return {id:ref.id.trim(),autoId:ref.autoId?.trim(),states,valid:new RegExp('^'+ref.regexPattern).test(text)}
+ }
+ export const AmountView = <SdInputNumber viewed label="Cost" model={0} renderLabel={label=><strong>{label}</strong>} renderView={(value,display)=><span>{value?.toFixed()}{display}</span>} />
  // @ts-expect-error use an SD operator value
  export const InvalidAmountFilter = <SdInputNumber operator="GT" />
  import { SdInputColor, type SdInputColorRef, SD_INPUT_COLOR_HEX_PATTERN } from '@sdcorejs/react/forms/input-color'
@@ -295,6 +300,7 @@ try {
  assert.match(imported,/data-count="3"/)
  assert.match(imported,/data-autoid="forms-chip-codes-more"/)
  assert.equal(root.SdInput,SdInput)
+ assert.ok(renderToString(h(root.SdInputNumber,{viewed:true,label:'Cost',model:1234.5,format:'1.234.567,89',renderLabel:label=>h('strong',null,label)})).includes('<strong>Cost</strong><span>1.234,5</span>'))
  assert.match(renderToString(h(root.SdInputNumber,{model:0,operator:'NULL',operators:['EQUAL','NULL'],autoId:'cost'})),/forms-input-number-cost-operator/)
  const colors = await import('@sdcorejs/react/forms/input-color')
  assert.equal(root.SdInputColor, colors.SdInputColor)
