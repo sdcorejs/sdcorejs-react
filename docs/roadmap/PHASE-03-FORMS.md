@@ -120,3 +120,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-CALENDAR-MODEL](checkpoints/P03-CALENDAR-MODEL.md) checks the two control values for P03-009 and compares the preview and static order against v19. All 180 registration and selection scenarios matched.
 
 [P03-CALENDAR-PERIOD](checkpoints/P03-CALENDAR-PERIOD.md) adds the month and year panels and page keys for P03-009. All 3,000 keyboard destinations matched Angular Material in a local comparison across two host zones.
+
+[P03-CALENDAR-VERIFIED](checkpoints/P03-CALENDAR-VERIFIED.md) closes P03-009 at 4aa403a after the 559-file clean copy passed the full verification suite, 500 unit tests and 96 Chromium cases.

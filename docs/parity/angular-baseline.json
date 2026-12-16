@@ -10089,10 +10089,10 @@
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
       "reactPath": "forms/chip-calendar",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -10130,10 +10130,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The anchored panel uses native controls, Monday-first weeks and Intl day formats. Invalid imports are silently skipped. Clean integration is pending."
+        "Native combobox and anchored dialog with a Monday-first week. Intl day patterns cover calendar dates. Invalid entries are skipped silently. React owns reset, focus timing and the extra Shift shortcut."
       ],
       "verification": [
-        "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
+        "forms/chip-calendar/src/chip-calendar.component.spec.tsx",
+        "forms/chip/src/chip.component.spec.tsx",
+        "forms/models/src/registration.spec.tsx"
       ]
     },
     {
