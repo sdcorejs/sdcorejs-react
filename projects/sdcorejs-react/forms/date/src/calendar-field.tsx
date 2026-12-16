@@ -26,6 +26,7 @@ type CalendarFieldProps = {
 } & (
   | {
       kind: 'date';
+      trigger: RefObject<HTMLButtonElement | null>;
       day: Date | null;
       panel: ReactNode;
       panelId: string;
@@ -71,18 +72,105 @@ export function CalendarField(params: CalendarFieldProps) {
   const hint = error ? id + '-error' : helperText ? id + '-hint' : undefined;
   const name = props['aria-label'] || label || props.placeholder || field.name;
   const link = safeViewLink(props.hyperlink);
-  if (isViewed) {
+  function view() {
     const rendered = props.renderView ? props.renderView(model, base) : base || '--';
+    return link ? <a href={link}>{rendered}</a> : rendered;
+  }
+  const inline = params.kind === 'date' && isInline;
+  const caption =
+    props.renderLabel && (inline || isViewed || props.labelPlacement === 'top')
+      ? props.renderLabel(label)
+      : label;
+  if (isViewed || (inline && !editable)) {
     return (
       <div className={'sd-input sd-' + kind}>
-        {label && <span className="sd-input__label">{label}</span>}
-        {link ? <a href={link}>{rendered}</a> : <span>{rendered}</span>}
+        {caption && <span className="sd-input__label">{caption}</span>}
+        {view()}
       </div>
     );
   }
-  const floating = props.labelPlacement !== 'top' && !isInline;
+  const floating = !!label && props.labelPlacement !== 'top' && !isInline;
   const pickerTitle = t(kind === 'date' ? 'core.form.date.open-picker' : 'core.form.datetime.open-picker');
   const auto = autoId ? 'forms-' + kind + '-' + autoId : undefined;
+  const data = {
+    'data-autoid': auto,
+    'data-disabled': disabled,
+    'data-invalid': field.invalid,
+    'data-empty': !base,
+    'data-value': sdSerializeDataValue(params.kind === 'date' ? params.day : field.value),
+    'data-required': required,
+    'data-error-message': params.kind === 'date' ? field.errorMessage : error,
+  };
+  const details = (error || helperText) && (
+    <div className="sd-input__details">
+      <span
+        role={error ? 'alert' : undefined}
+        className={error ? (props.hideInlineError ? 'sd-input__hidden' : 'sd-input__error') : undefined}
+        id={hint}
+      >
+        {error || helperText}
+      </span>
+    </div>
+  );
+  if (inline) {
+    const { trigger, panel, close } = params;
+    const display = id + '-view';
+    return (
+      <div
+        className="sd-input sd-date"
+        data-size={size}
+        data-inline="true"
+        onBlur={(event) => {
+          if (!panelId && !event.currentTarget.contains(event.relatedTarget)) field.markAsTouched();
+        }}
+      >
+        <div className="sd-input__control sd-input__inline">
+          {prefix}
+          <div className="sd-date__face">
+            {caption && <span className="sd-date__caption">{caption}</span>}
+            <div id={display} className="sd-date__view">
+              {view()}
+            </div>
+            <button
+              type="button"
+              ref={trigger}
+              id={id}
+              className="sd-date__edit"
+              aria-label={t('core.component.form-builder.value-box.edit') + ' ' + name}
+              aria-describedby={hint ? display + ' ' + hint : display}
+              aria-invalid={!!error}
+              aria-haspopup="dialog"
+              aria-controls={panelId}
+              aria-expanded={!!panelId}
+              aria-busy={field.pending || undefined}
+              {...data}
+              onClick={panelId ? close : open}
+              onFocus={props.onSdFocus}
+            >
+              <CalendarOutlined aria-hidden="true" />
+            </button>
+          </div>
+          {props.clearable && !required && base && (
+            <button
+              type="button"
+              className="sd-input__clear"
+              aria-label={t('core.form.select.clear')}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => {
+                clear();
+                trigger.current?.focus();
+              }}
+            >
+              <CloseOutlined aria-hidden="true" />
+            </button>
+          )}
+          <input type="hidden" name={field.name} value={base} />
+        </div>
+        {details}
+        {panel}
+      </div>
+    );
+  }
   return (
     <div className={'sd-input sd-' + kind} data-size={size} data-inline={isInline}>
       <div
@@ -90,7 +178,13 @@ export function CalendarField(params: CalendarFieldProps) {
         data-floating={floating && !!label}
         data-raised={!!text || !!props.placeholder || props.floatLabel === 'always' || !!prefix}
       >
-        {label && <FieldLabel label={label} id={id} required={required} top={!isInline && !floating} />}
+        {props.renderLabel && props.labelPlacement === 'top' ? (
+          <label htmlFor={id} className="sd-input__label">
+            {caption}
+          </label>
+        ) : (
+          label && <FieldLabel label={label} id={id} required={required} top={!isInline && !floating} />
+        )}
         <Input
           ref={input}
           id={id}
@@ -119,13 +213,7 @@ export function CalendarField(params: CalendarFieldProps) {
           aria-invalid={!!error}
           aria-describedby={hint}
           aria-busy={field.pending || undefined}
-          data-autoid={auto}
-          data-disabled={disabled}
-          data-invalid={field.invalid}
-          data-empty={!base}
-          data-value={sdSerializeDataValue(params.kind === 'date' ? params.day : field.value)}
-          data-required={required}
-          data-error-message={params.kind === 'date' ? field.errorMessage : error}
+          {...data}
           onFocus={props.onSdFocus}
           onBlur={finish}
           onChange={(event) =>
@@ -179,17 +267,7 @@ export function CalendarField(params: CalendarFieldProps) {
           }
         />
       </div>
-      {(error || helperText) && (
-        <div className="sd-input__details">
-          <span
-            role={error ? 'alert' : undefined}
-            className={error ? (props.hideInlineError ? 'sd-input__hidden' : 'sd-input__error') : undefined}
-            id={hint}
-          >
-            {error || helperText}
-          </span>
-        </div>
-      )}
+      {details}
       {editable && (params.kind === 'date' ? params.panel : <TimeDialog {...params} name={name} />)}
     </div>
   );

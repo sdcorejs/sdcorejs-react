@@ -824,7 +824,7 @@ test('date editing retains the committed value and rejects blocked days in the p
   await inspect(page);
 });
 
-test('date picker marks available periods, cancels without a write and respects updated bounds', async ({
+test('date picker marks available periods, cancels without a write and respects date bounds', async ({
   page,
   isMobile,
 }) => {
@@ -868,6 +868,46 @@ test('date picker marks available periods, cancels without a write and respects 
   await expect(page.getByRole('status')).toContainText('onModelChange × 1');
   await inspect(page);
 });
+test('date picker keeps the inline date readable and restores focus after touch, Escape and clear', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/#date');
+  const area = page.getByRole('region', { name: 'Lịch bàn giao' });
+  const edit = area.getByRole('button', { name: 'Chỉnh sửa Ngày bàn giao' });
+  const value = area.getByText('07/03/2026', { exact: true });
+  const panel = area.getByRole('dialog');
+  await expect(edit).toHaveAccessibleDescription('07/03/2026');
+  await expect(edit).toHaveAttribute('data-autoid', 'forms-date-handover');
+  await expect(area.getByRole('textbox')).toHaveCount(0);
+  await value.scrollIntoViewIfNeeded();
+  const bounds = await value.boundingBox();
+  expect(bounds).toBeTruthy();
+  const x = bounds!.x + bounds!.width / 2;
+  const y = bounds!.y + bounds!.height / 2;
+  if (isMobile) await page.touchscreen.tap(x, y);
+  else await page.mouse.click(x, y);
+  await expect(value).toBeVisible();
+  const cell = (day: string) => panel.getByRole('table').getByText(day, { exact: true });
+  await expect(cell('7')).toBeFocused();
+  await expect(edit).toHaveAttribute('aria-controls', (await panel.getAttribute('id'))!);
+  await inspect(page);
+  await page.keyboard.press('Escape');
+  await expect(edit).toBeFocused();
+  await edit.press('Enter');
+  if (isMobile) await cell('9').tap();
+  else await cell('9').click();
+  await expect(panel).toHaveCount(0);
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveAccessibleDescription('09/03/2026');
+  const clear = area.getByRole('button', { name: 'Xóa' });
+  await clear.press('Enter');
+  await expect(edit).toBeFocused();
+  await expect(edit).toHaveAccessibleDescription('Chưa hẹn');
+  await expect(clear).toHaveCount(0);
+  await inspect(page);
+});
+
 test('date range applies two endpoints, announces calendar days and clears together', async ({ page }) => {
   await page.goto('/#date-range');
   const stage = page.locator('.stage');

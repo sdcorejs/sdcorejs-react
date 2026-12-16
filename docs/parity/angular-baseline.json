@@ -10354,7 +10354,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The native dialog shares the chip calendar grid. Inline views, operator behavior and cross-engine coverage remain under review."
+        "Inline dates expose a separate calendar button and a hidden input for FormData. The dialog uses native controls and a Monday-first week. Condition changes and validation still need review."
       ],
       "verification": [
         "forms/date/src/date-input.util.spec.ts",

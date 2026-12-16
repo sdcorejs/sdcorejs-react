@@ -17,3 +17,54 @@
     color: var(--sd-error);
   }
 }
+
+.sd-date {
+  &__face {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  &__caption {
+    font-size: 0.875em;
+    color: var(--sd-text-secondary, #44474f);
+  }
+  &__view,
+  &__caption {
+    min-width: 0;
+    :is(a, button, input, select, textarea, [tabindex]) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+  &__edit {
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: transparent;
+    color: inherit;
+    padding: 4px;
+    border: 0;
+    min-width: 28px;
+    min-height: 28px;
+    cursor: pointer;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 4px;
+    }
+    &:hover::before {
+      background: color-mix(in srgb, currentColor 5%, transparent);
+    }
+    &:focus-visible::before {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+      outline-offset: 1px;
+    }
+    @media (pointer: coarse) {
+      min-height: 40px;
+      min-width: 40px;
+    }
+  }
+}

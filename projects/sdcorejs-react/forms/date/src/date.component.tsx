@@ -57,6 +57,8 @@ export interface SdDateProps
   floatLabel?: 'auto' | 'always';
   hideInlineError?: boolean;
   hyperlink?: string | null;
+  /** Replace the top, static or inline label. Keep a plain label for the calendar name. */
+  renderLabel?: (label: string | undefined) => ReactNode;
   renderView?: (value: SdDateModelValue, text: string) => ReactNode;
   'aria-label'?: string;
   operator?: Operator;
@@ -94,6 +96,7 @@ export function SdDate({ ref, ...props }: SdDateProps) {
   const id = props.id || 'D' + generated;
   const input = useRef<InputRef>(null);
   const focused = useRef<HTMLButtonElement>(null);
+  const inline = useRef<HTMLButtonElement>(null);
   const panelId = id + '-panel';
   const menu = useRef<SdOperatorRef>(null);
   const [active, setActive] = useState<Date | null>(null);
@@ -176,9 +179,14 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     if (!text) commit(null);
     else if (current) edit({ ...current, final: true });
   }
+  function focusInputElement() {
+    if (inline.current) inline.current.focus();
+    else input.current?.focus();
+  }
   function clear() {
     if (!editable) return;
     field.markAsTouched();
+    setActive(null);
     commit(null);
   }
   function open() {
@@ -189,7 +197,7 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     if (!active) return;
     setActive(null);
     field.markAsTouched();
-    if (returnFocus) input.current?.focus();
+    if (returnFocus) focusInputElement();
   }
   function allowed(date: Date) {
     return (!min || date >= min) && (!max || date <= max) && !blocked(date);
@@ -202,10 +210,10 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     close,
     open,
     clear,
-    blur: () => input.current?.blur(),
-    focusInputElement: () => input.current?.focus(),
+    blur: () => (inline.current ?? input.current)?.blur(),
+    focusInputElement,
     focus() {
-      input.current?.focus();
+      focusInputElement();
       open();
     },
   }));
@@ -242,6 +250,7 @@ export function SdDate({ ref, ...props }: SdDateProps) {
   return (
     <CalendarField
       kind="date"
+      trigger={inline}
       options={props}
       field={field}
       id={id}

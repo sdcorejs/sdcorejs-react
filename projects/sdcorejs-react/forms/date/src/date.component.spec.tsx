@@ -290,3 +290,99 @@ describe('SdDate calendar', () => {
     expect(change).not.toHaveBeenCalled();
   });
 });
+
+describe('Inline dates', () => {
+  it('keeps the text in place, returns to the trigger and clears through a separate action', async () => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    const ref = createRef<SdDateRef>();
+    render(
+      <form data-testid="booking">
+        <Example
+          label="Visit"
+          ref={ref}
+          model="2026/03/07"
+          viewed="inline"
+          name="visit"
+          clearable
+          autoId="visit"
+          onSdChange={change}
+          renderLabel={(label) => <b>{label} day</b>}
+          renderView={(_, text) => <strong>{text || 'Pick a date'}</strong>}
+        />
+      </form>,
+    );
+    const editAction = screen.getByRole('button', { name: 'Chỉnh sửa Visit' });
+    expect(screen.getByText('Visit day')).toBeVisible();
+    expect(editAction).toHaveAccessibleDescription('07/03/2026');
+    expect(editAction).toHaveAttribute('data-autoid', 'forms-date-visit');
+    expect(screen.queryByRole('textbox')).toBeNull();
+    const data = () => new FormData(screen.getByTestId('booking') as HTMLFormElement).get('visit');
+    expect(data()).toBe('07/03/2026');
+    await user.tab();
+    expect(editAction).toHaveFocus();
+    await user.keyboard(' ');
+    expect(screen.getByText('07/03/2026')).toBeVisible();
+    expect(editAction).toHaveAttribute('aria-expanded', 'true');
+    await user.keyboard('{ArrowRight}{Enter}');
+    expect(editAction).toHaveFocus();
+    expect(screen.getByText('08/03/2026')).toBeVisible();
+    expect(change).toHaveBeenCalledExactlyOnceWith('2026/03/08');
+    await user.keyboard('{Enter}{Escape}');
+    expect(editAction).toHaveFocus();
+    const clear = screen.getByRole('button', { name: 'Xóa' });
+    await user.click(clear);
+    expect(change.mock.calls).toEqual([['2026/03/08'], [null]]);
+    expect(editAction).toHaveFocus();
+    expect(clear).not.toBeInTheDocument();
+    expect(data()).toBe('');
+    expect(screen.getByText('Pick a date')).toBeVisible();
+    act(() => ref.current?.open());
+    expect(screen.getByRole('dialog')).toBeVisible();
+    act(() => ref.current?.close(true));
+    expect(editAction).toHaveFocus();
+  });
+
+  it('keeps links independent and guards required, disabled, readonly and static values', async () => {
+    const user = userEvent.setup();
+    const p = {
+      model: '2026/03/08',
+      label: 'Visit',
+      viewed: 'inline' as const,
+      clearable: true,
+      hyperlink: '#visit',
+      onSdChange: vi.fn(),
+    };
+    const { rerender } = render(<SdDate {...p} required />);
+    expect(screen.getAllByRole('button')).toHaveLength(1);
+    await user.click(screen.getByRole('link'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    await user.click(screen.getByRole('button'));
+    expect(screen.getByRole('dialog')).toBeVisible();
+    for (const guard of [{ disabled: true }, { readonly: true }, { viewed: true }]) {
+      rerender(<SdDate {...p} {...guard} />);
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(screen.queryByRole('button')).toBeNull();
+      expect(screen.getByRole('link')).toHaveTextContent('08/03/2026');
+    }
+    expect(p.onSdChange).not.toHaveBeenCalled();
+  });
+
+  it('connects a custom top label and describes inline errors without a second editor', async () => {
+    const user = userEvent.setup();
+    const p = { label: 'Visit', renderLabel: (label?: string) => <span>{label} date</span>, required: true };
+    const { rerender } = render(<SdDate {...p} labelPlacement="top" />);
+    expect(box()).toHaveAccessibleName('Visit date');
+    await user.click(screen.getByText('Visit date'));
+    expect(box()).toHaveFocus();
+    rerender(<SdDate {...p} viewed="inline" hideInlineError />);
+    const trigger = screen.getByRole('button', { name: 'Chỉnh sửa Visit' });
+    await user.click(trigger);
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveAttribute('aria-invalid', 'true');
+    expect(trigger).toHaveAccessibleDescription(/Vui lòng nhập thông tin/);
+    rerender(<SdDate {...p} viewed />);
+    expect(screen.getByText('Visit date')).toBeVisible();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+});

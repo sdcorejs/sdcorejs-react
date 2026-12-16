@@ -213,6 +213,28 @@ function ImportedCodes() {
 }
 
 const importedSessions = ['2026/03/11', '2026/03/07', '2026/03/11'];
+function InlineHandover() {
+  const [day, setDay] = useState<SdDateModelValue>('2026/03/07');
+  return (
+    <section aria-label="Lịch bàn giao">
+      <h2>Sửa ngày ngay trong dòng</h2>
+      <p>Nhấn vào ngày bàn giao để mở lịch. Nhấn Esc để giữ ngày cũ hoặc chọn ngày khác để lưu.</p>
+      <div className="input-example">
+        <SdDate
+          label="Ngày bàn giao"
+          viewed="inline"
+          model={day}
+          onModelChange={setDay}
+          autoId="handover"
+          clearable
+          renderLabel={(label) => <span>{label}</span>}
+          renderView={(_, text) => <strong>{text || 'Chưa hẹn'}</strong>}
+        />
+      </div>
+    </section>
+  );
+}
+
 function ImportedSessions() {
   const form = useSdForm();
   const [sessions, setSessions] = useState<SdChipCalendarModel>(importedSessions);
@@ -596,6 +618,7 @@ export const editors = [
       />
     ),
     'SdDateModelValue',
+    <InlineHandover />,
   ),
   field<SdDateRangeModelValue>(
     'date-range',

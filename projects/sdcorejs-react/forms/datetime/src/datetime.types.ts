@@ -12,7 +12,7 @@ export interface SdDatetimeRef extends Pick<
 }
 export interface SdDatetimeProps extends Omit<
   SdDateProps,
-  'dateFilter' | 'operators' | 'operator' | 'onOperatorChange' | 'ref'
+  'dateFilter' | 'renderLabel' | 'operators' | 'operator' | 'onOperatorChange' | 'ref'
 > {
   ref?: Ref<SdDatetimeRef>;
   /** Include seconds in the editor, picker and committed wire value. Defaults to false. */
