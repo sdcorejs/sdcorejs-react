@@ -108,3 +108,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [Checkbox review](checkpoints/P03-CHECKBOX.md) closes P03-007. All 1,440 synchronized checkbox snapshots matched. The React control now handles bare disabled attributes, keeps the large touch target and exposes its current identifier and view state. The example exercises validation and changing size. Continue P03-008.
 
 [Chip form values](checkpoints/P03-CHIP-STATE.md) covers P03-008 insertion, paste, duplicates, the folded trigger, retained source arrays and registered values. The focused comparison covers 10,080 operations. Review the custom view, floating labels and calendar trigger before closing their package reviews.
+
+[P03-CHIP-VIEW](checkpoints/P03-CHIP-VIEW.md) adds editable previews, floating and linked labels, static template precedence and a measured tooltip for P03-008.

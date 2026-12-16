@@ -28,7 +28,7 @@ Focusing the editor or a chip expands the list. Tab to the overflow button and p
 
 ## Compatibility
 
-Reviewed the [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip). React uses a native input and buttons with focus managed inside the field. It normalizes missing input to an empty array, drops exact duplicates from the displayed model and keeps a static label. Material-specific focus timing and floating-label behavior are still open. See the [tests](src/chip.component.spec.tsx), `/#chip` and the [training form](../../../../docs/architecture/training-form.md).
+Reviewed the [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip). React uses a native input and buttons with focus managed inside the field. An empty or missing list renders as an empty editor. Static text includes repeated entries and uses `--` for empty strings. The preview mounts the editor and focuses it in the same layout pass. Moving among chips keeps it open. Leaving the whole field restores the preview and keeps any refused draft for the next attempt. See the [tests](src/chip.component.spec.tsx), `/#chip` and the [training form](../../../../docs/architecture/training-form.md).
 
 ## Submitted values and displayed chips
 
@@ -49,3 +49,15 @@ For `autoId="topics"`, the editor uses `forms-chip-topics`. The overflow and cle
 An isolated harness transpiled the v19 `chips`, `full`, `onPaste`, `#commitText`, `#currentValues`, `#normalise` and `#refusal` implementations and their separator helpers. It supplied state readers, an empty translation catalog and event collectors. The harness compared seven initial lists, five limits, four separator sets, three transforms, two validators and twelve input operations against the React insertion adapter. All 7,350 processed inputs agreed on resulting lists, edit count, retained text, refusal and the original key to highlight. In 2,730 other cases both paths left single-value paste to the browser. This comparison excludes presentation, translations and focus timing.
 
 If both 0 and "0" are present, entering 0 highlights the first matching key for 1.4 seconds without changing either value. Repeated locked actions refresh the live message. The [interaction tests](src/chip.component.spec.tsx) check the timer, announcements and form registration. The [browser suite](../../../../e2e/showcase.spec.ts) exercises the imported class code example on `/#chip`. Five incoming rows produce three distinct chips. Clearing leaves both protected rows intact.
+
+## Labels and editing templates
+
+The [v19 template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip/src/chip.component.html) and its A7 keyboard tests define these behaviors.
+
+| Angular source | React contract |
+| --- | --- |
+| `sdViewDef` in edit mode | `renderPreview(items)` receives the full submitted list. Return named, noninteractive content for the native button. Click, Enter, Space or `ref.focus()` mounts and focuses the input. A disabled field prevents activation. |
+| `sdValue` or `sdViewDef` in viewed mode | The existing `renderView` receives distinct chips. It takes precedence over `renderPreview`, then the default text and optional safe hyperlink. Custom content owns its links. |
+| `sdLabel` or `sdLabelDef` | `renderLabel(label)` replaces a top or viewed label. Return noninteractive text or inline markup for the top label. Floating labels keep the original string. |
+| `mat-label` | The default label floats on focus, a nonempty draft or displayed values. Set `floatLabel="always"` to raise it even when empty. Set `labelPlacement="top"` for a separate linked label. |
+| `truncatedChips` | Measure overflow in the browser. Only clipped text gets a tooltip. The chip's accessible name always contains the complete text. |

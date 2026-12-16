@@ -119,6 +119,7 @@ try {
  import {SdChip, type SdChipValue} from '@sdcorejs/react/forms/chip'
  const tags: SdChipValue[] = [0,'a']
  export const Imported = <SdChip autoId="codes" model={[0,0,'A']} chipTransform={null} separators={null}/>
+ export const PreviewTags = <SdChip model={tags} renderPreview={rows => rows.join(', ')} renderLabel={label => label?.toUpperCase()} />
  export const StableTags = () => <SdChip model={tags} removable={v => v !== 0} onModelChange={v => v.map(String)}/>
  // @ts-expect-error chip lists exclude object values
  export const badChip = <SdChip model={[{id:1}]} />
@@ -255,6 +256,10 @@ try {
  assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
+ const preview=renderToString(h(root.SdChip,{model:[0,0,'A'],renderPreview:v=>'Edit '+v.length}))
+ assert.match(preview,/Edit 3/)
+ assert.doesNotMatch(preview,/<input/)
+ assert.match(renderToString(h(root.SdChip,{model:[0,0,'A'],viewed:true})),/0, 0, A/)
  const imported=renderToString(h(root.SdChip,{model:[0,0,'A'],autoId:'codes',maxVisible:1}))
  assert.match(imported,/data-count="3"/)
  assert.match(imported,/data-autoid="forms-chip-codes-more"/)

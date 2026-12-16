@@ -6,6 +6,32 @@
   &[data-size='lg'] {
     --sd-chip-height: 34px;
   }
+  &__preview {
+    color: inherit;
+    font: inherit;
+    min-width: 0;
+    min-height: var(--sd-input-height);
+    background: transparent;
+    text-align: start;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 6px;
+    &:enabled {
+      cursor: pointer;
+      &:hover {
+        background: color-mix(in srgb, currentColor 6%, transparent);
+      }
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+      outline-offset: 2px;
+    }
+  }
+  .sd-input__field[data-floating='true'][data-raised='false']:not(:focus-within)
+    .sd-chip-calendar__trigger
+    > span:first-child:not(:last-child) {
+    visibility: hidden;
+  }
   &__row,
   &__items,
   &__item,
@@ -74,6 +100,7 @@
     cursor: pointer;
   }
   &__text {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;

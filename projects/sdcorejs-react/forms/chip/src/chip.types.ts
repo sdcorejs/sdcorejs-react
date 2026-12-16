@@ -30,10 +30,15 @@ export interface ChipOptions<V, M>
   clearable?: boolean;
   maxVisible?: number | null;
   hyperlink?: string | null;
+  /** Replaces the static label or the text inside a top label. */
+  renderLabel?: (label: string | undefined) => ReactNode;
+  /** Static value template. Takes precedence over the preview and hyperlink. */
   renderView?: (items: readonly V[]) => ReactNode;
 }
 export interface SdChipProps extends ChipOptions<SdChipValue, readonly SdChipValue[]> {
   ref?: Ref<SdChipRef>;
+  /** Noninteractive content for the edit button. Receives all submitted rows, including repeats. */
+  renderPreview?: (items: readonly SdChipValue[]) => ReactNode;
   addable?: boolean;
   addOnBlur?: boolean;
   separators?: readonly string[] | null;

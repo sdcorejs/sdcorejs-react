@@ -3,7 +3,7 @@ import { useSdI18n } from '../../../core/index.js';
 import { isI18nKey } from '../../../i18n/index.js';
 import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
-import { ChipField, mayRemove, useChipLabels } from './chip-field.js';
+import { ChipField, mayRemove, useChipLabels, useChipEditor } from './chip-field.js';
 import { appendChips, splitPaste, defaultSeparators } from './chip.adapter.js';
 import type { SdChipProps, SdChipValue } from './chip.types.js';
 
@@ -13,7 +13,6 @@ export function SdChip({ ref, ...props }: SdChipProps) {
   const separators = props.separators ?? defaultSeparators;
   const generated = useId();
   const id = props.id || 'C' + generated;
-  const input = useRef<HTMLInputElement>(null);
   const { t } = useSdI18n();
   // Folding and deduplication affect only the UI. Keep every key supplied by the owner on edits.
   const values = useMemo(() => model ?? [], [model]);
@@ -44,9 +43,12 @@ export function SdChip({ ref, ...props }: SdChipProps) {
   });
   const { disabled, readonly, isViewed, required } = field;
   const editable = !disabled && !readonly && !isViewed;
-  function focus() {
-    input.current?.focus();
-  }
+  const {
+    editor: input,
+    focus,
+    preview,
+    leave,
+  } = useChipEditor<HTMLInputElement>(!!props.renderPreview, disabled || isViewed);
   function change(next: SdChipValue[]) {
     if (!editable) return;
     field.markAsDirty();
@@ -96,6 +98,7 @@ export function SdChip({ ref, ...props }: SdChipProps) {
   }
   useImperativeHandle(ref, () => ({ formControl: field, focus, add: (raw) => add([raw]), remove, clear }));
   function blur() {
+    leave();
     if (!editable || !addable || !text) return;
     if (!addOnBlur) reset();
     else if (!problem) add([text]);
@@ -108,6 +111,9 @@ export function SdChip({ ref, ...props }: SdChipProps) {
       kind="chip"
       options={props}
       values={chips}
+      displayValues={values}
+      preview={preview && props.renderPreview ? () => props.renderPreview?.(values) : undefined}
+      hasDraft={!!text}
       field={field}
       id={id}
       text={String}
@@ -124,7 +130,7 @@ export function SdChip({ ref, ...props }: SdChipProps) {
         <input
           id={id}
           ref={input}
-          className="sd-chip-field__editor"
+          className="sd-chip-field__editor sd-input__editor"
           autoComplete="off"
           name={field.name}
           value={text}

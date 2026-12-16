@@ -1141,6 +1141,37 @@ test('chip overflow keeps keyboard focus and edits preserve imported rows', asyn
   await inspect(page);
 });
 
+test('chip preview focuses the editor, shows overflow help and saves once on exit', async ({ page }) => {
+  await page.goto('/#chip');
+  const area = page.getByRole('region', { name: 'Biên tập chuyên đề' });
+  const preview = area.getByRole('button', { name: 'Chỉnh sửa 2 chuyên đề' });
+  await preview.press('Space');
+  const input = area.getByRole('textbox', { name: 'Chuyên đề' });
+  await expect(input).toBeFocused();
+  const label = area.locator('label');
+  await expect(label).toHaveText('Chuyên đề');
+  const row = area.locator('.sd-chip-field__row');
+  const labelTop = await label.evaluate((node) => node.getBoundingClientRect().top);
+  expect(labelTop).toBeLessThan(await row.evaluate((node) => node.getBoundingClientRect().top));
+  await input.press('ArrowLeft');
+  const long = area.getByRole('group', { name: /^Phân tích dữ liệu/ });
+  await expect(long).toBeFocused();
+  const tooltip = page.getByRole('tooltip');
+  await expect(tooltip).toHaveText(await long.innerText());
+  await inspect(page);
+  await page.keyboard.press('ArrowLeft');
+  await expect(area.getByRole('group', { name: 'Kỹ năng' })).toBeFocused();
+  await expect(tooltip).toHaveCount(0);
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowRight');
+  await expect(input).toBeFocused();
+  await input.fill('Thiết kế');
+  await input.press('Tab');
+  await expect(area.getByRole('button', { name: 'Chỉnh sửa 3 chuyên đề' })).toBeVisible();
+  await expect(area.getByText(/Kỹ năng, Phân tích/)).toHaveText(/doanh nghiệp, Thiết kế$/);
+  await inspect(page);
+});
+
 test('calendar chips navigate months, commit in insertion order and keep protected days', async ({
   page,
 }) => {

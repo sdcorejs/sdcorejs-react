@@ -281,3 +281,91 @@ it('highlights only the first matching original key and releases a numeric zero 
     vi.useRealTimers();
   }
 });
+
+it.each(['{Enter}', ' ', 'click'])(
+  'enters the preview with %s and commits only on leaving the field',
+  async (action) => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    const ref = createRef<SdChipRef>();
+    render(
+      <>
+        <Example
+          ref={ref}
+          onSdChange={change}
+          model={[0, 0, 'B']}
+          renderPreview={(v) => <b>Edit {v.length} rows</b>}
+        />
+        <button>Next</button>
+      </>,
+    );
+    expect(screen.queryByRole('textbox')).toBeNull();
+    const preview = screen.getByRole('button', { name: 'Edit 3 rows' });
+    await user.tab();
+    expect(preview).toHaveFocus();
+    if (action === 'click') await user.click(preview);
+    else await user.keyboard(action);
+    expect(box()).toHaveFocus();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByRole('group', { name: 'B' })).toHaveFocus();
+    expect(ref.current?.formControl.touched).toBe(false);
+    await user.keyboard('{ArrowRight}C');
+    await user.tab();
+    expect(screen.getByText('Next')).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Edit 4 rows' })).toBeVisible();
+    expect(change).toHaveBeenCalledExactlyOnceWith([0, 0, 'B', 'C']);
+    expect(ref.current?.formControl.touched).toBe(true);
+    act(() => ref.current?.focus());
+    expect(box()).toHaveFocus();
+    await user.click(screen.getByText('B'));
+    expect(box()).toHaveFocus();
+  },
+);
+
+it('keeps a refused draft through preview and disables the button during a parent lock', async () => {
+  const user = userEvent.setup();
+  const ref = createRef<SdChipRef>();
+  const props = { ref, label: 'Tags', renderPreview: () => 'Edit tags', chipValidator: () => 'Refused' };
+  const { rerender } = render(<SdChip {...props} />);
+  await user.click(screen.getByRole('button'));
+  await user.keyboard('A{Enter}');
+  await user.tab();
+  await user.click(screen.getByRole('button'));
+  expect(box()).toHaveValue('A');
+  expect(box()).toHaveAccessibleDescription('Refused');
+  rerender(<SdChip {...props} disabled />);
+  expect(screen.getByRole('button')).toBeDisabled();
+  act(() => ref.current?.focus());
+  expect(screen.queryByRole('textbox')).toBeNull();
+  rerender(<SdChip {...props} viewed="inline" disabled />);
+  expect(screen.queryByRole('button')).toBeNull();
+  expect(screen.getByText('Edit tags')).toBeVisible();
+});
+
+it('keeps labels linked and allows a viewed template to own its link', async () => {
+  const user = userEvent.setup();
+  const props = {
+    label: 'Tags',
+    model: ['A', 'A'],
+    renderLabel: (s: string | undefined) => <strong>Custom {s}</strong>,
+  };
+  const { rerender } = render(<SdChip {...props} labelPlacement="top" />);
+  await user.click(screen.getByText('Custom Tags'));
+  expect(box()).toHaveFocus();
+  expect(box()).toHaveAccessibleName('Custom Tags');
+  rerender(<SdChip {...props} />);
+  expect(box()).toHaveAccessibleName('Tags');
+  expect(screen.queryByText('Custom Tags')).toBeNull();
+  rerender(
+    <SdChip
+      {...props}
+      viewed
+      hyperlink="/ignored"
+      renderView={(v) => <a href="/view">{v.length} chip</a>}
+      renderPreview={() => 'Edit'}
+    />,
+  );
+  expect(screen.getByText('Custom Tags')).toBeVisible();
+  expect(screen.getByRole('link')).toHaveAttribute('href', '/view');
+  expect(screen.getByRole('link')).toHaveTextContent('1 chip');
+});

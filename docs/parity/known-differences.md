@@ -44,11 +44,11 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ### Editable chips
 
-[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) handles keyboard interaction inside a native input and a group of focusable items. React uses a static label and a controlled array. Missing lists register as empty arrays and the display collapses exactly equal entries. Submitted arrays retain the imported entries. The overflow button remains mounted on keyboard focus. The React form uses explicit markAllAsTouched on submission. A rejected draft is reported separately from validation of the original list. Material focus timing and visual parity still need comparison.
+[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) uses native activation and focus on mount for the editing preview. Tab within the field preserves the draft. The preview and default static text use original rows. The existing renderView callback receives distinct chips. A rejected draft is separate from validation of the submitted array. Attribute coercion and state visuals still need comparison.
 
 ### Multiple calendar days
 
-[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a Monday-first month table inside SdModal. PageUp and PageDown support month navigation and Shift changes the year. The template, position and month and year selection panels differ from Material. Invalid entries are skipped silently. The four public value aliases and normalized day lists have direct reference checks. Complete overlay and interaction parity remains open.
+[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a Monday-first month table inside SdModal. The label follows the shared floating and top label contract. Invalid entries are skipped silently. The four public value aliases and normalized day lists have direct reference checks. The trigger, month and year selection and overlay behavior need review.
 
 ### Scan input
 

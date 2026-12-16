@@ -211,6 +211,37 @@ function ImportedCodes() {
   );
 }
 
+function TopicPreview() {
+  const [topics, setTopics] = useState<SdChipValue[]>([
+    'Kỹ năng',
+    'Phân tích dữ liệu và lập báo cáo tài chính cho doanh nghiệp',
+  ]);
+  return (
+    <section aria-label="Biên tập chuyên đề">
+      <h2>Chỉnh sửa từ dòng tóm tắt</h2>
+      <p>
+        Nhấn Enter hoặc phím cách để mở danh sách. Dùng phím mũi tên trái từ ô trống để xem tên đầy đủ của
+        chuyên đề cuối. Nhấn Tab để lưu và trở lại dòng tóm tắt.
+      </p>
+      <div className="input-example">
+        <SdChip
+          label="Chuyên đề"
+          renderPreview={(rows) => <strong>Chỉnh sửa {rows.length} chuyên đề</strong>}
+          model={topics}
+          onModelChange={setTopics}
+        />
+        <SdChip
+          label="Chuyên đề"
+          labelPlacement="top"
+          renderLabel={(label) => <strong>{label} đã lưu</strong>}
+          model={topics}
+          viewed
+        />
+      </div>
+    </section>
+  );
+}
+
 function ProductLookup({ select = false }: { select?: boolean }) {
   const [items] = useState(() =>
     Array.from({ length: 10000 }, (_, id) => ({
@@ -413,7 +444,10 @@ export const editors = [
       <SdChip {...p} label="Chủ đề" maxVisible={2} maxCount={5} removable={(v) => v !== 'Nội bộ'} clearable />
     ),
     'SdChipValue[]',
-    <ImportedCodes />,
+    <>
+      <ImportedCodes />
+      <TopicPreview />
+    </>,
   ),
   field<SdDateModelValue>(
     'date',

@@ -10130,7 +10130,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Ant Design modal with a Monday-first calendar table, keyboard month and year navigation, static label and silent handling of unreadable dates."
+        "Ant Design modal with a Monday-first table and silent handling of unreadable dates. Trigger, month and year panels and keyboard behavior remain under review."
       ],
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
@@ -10237,7 +10237,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Display and submitted values are separate. Static labeling and native focus replace Material. The projected edit face and floating label remain under review."
+        "The controlled list retains repeated rows. The preview uses native button activation and focus on mount. The static renderView slot keeps distinct keys. Boolean attributes and state visuals remain under review."
       ],
       "verification": [
         "forms/chip/src/chip.component.spec.tsx"
