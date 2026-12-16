@@ -15,8 +15,27 @@ owner: sdcorejs-git
 | --- | --- |
 | Nhánh | `feat/react-visual-language`, tách từ `main` tại `36b47d9` |
 | Trạng thái | Code xong, kiểm tra tự động đều đạt, chưa merge vào `main` |
-| Chủ dự án đã duyệt | Bản thiết kế trên canvas. Chưa duyệt spec, plan, biên bản và giao diện đã dựng. |
+| Chủ dự án đã duyệt | [Bản thiết kế](#bản-thiết-kế). Chưa duyệt spec, plan, biên bản và giao diện đã dựng. |
 | Showcase trên GitHub Pages | Vẫn là giao diện cũ. Chưa triển khai lại. |
+
+## Bản thiết kế
+
+[Mở canvas thiết kế](https://claude.ai/artifact/Jry1yYNs2mWqjY2ueVjV3o). Link này chỉ mở được bằng tài khoản claude.ai của chủ dự án. Ảnh của cả 10 bảng có sẵn trong repo, nên agent không cần mở canvas.
+
+| Ảnh | Nội dung | Trang showcase để so sánh |
+| --- | --- | --- |
+| [customers-desktop-light](../../design/exports/png/visual-language/customers-desktop-light.png) | Khách hàng, bảng dữ liệu | `/#customers` |
+| [customers-desktop-dark](../../design/exports/png/visual-language/customers-desktop-dark.png) | Khách hàng, chế độ tối | `/#customers` |
+| [customers-phone](../../design/exports/png/visual-language/customers-phone.png) | Danh sách trên điện thoại | `/#customers` |
+| [booking-form-errors](../../design/exports/png/visual-language/booking-form-errors.png) | Lịch đào tạo, biểu mẫu có lỗi | `/#booking` |
+| [form-phone](../../design/exports/png/visual-language/form-phone.png) | Biểu mẫu trên điện thoại | `/#booking` |
+| [foundations](../../design/exports/png/visual-language/foundations.png) | Màu, chữ, chiều cao, bo góc, độ nổi, focus | Mọi trang |
+| [actions-and-status](../../design/exports/png/visual-language/actions-and-status.png) | Nút, trạng thái, thông báo, trước và sau | Trang của từng component |
+| [fields-and-choices](../../design/exports/png/visual-language/fields-and-choices.png) | Ô nhập và lựa chọn, trước và sau | Trang của từng component |
+| [pickers-modal-table](../../design/exports/png/visual-language/pickers-modal-table.png) | Bộ chọn, modal và bảng, trước và sau | Trang của từng component |
+| [component-review](../../design/exports/png/visual-language/component-review.png) | Kết quả review 37 component trên bản cũ | Không có |
+
+Đây là ảnh thiết kế, không phải ảnh chụp giao diện đã dựng. Các ô ghi “Hiện tại” là giao diện cũ, trước nhánh này. Khi ảnh và code khác nhau, xem [Cần quyết định](#cần-quyết-định) và [Chưa làm hoặc chưa kiểm tra](#chưa-làm-hoặc-chưa-kiểm-tra) trước khi sửa. Nguồn và mã băm của ảnh nằm ở [hồ sơ thiết kế](../../docs/design/visual-language.md).
 
 ## Lấy về máy bàn
 
@@ -74,4 +93,4 @@ npm run verify
 
 ## Giao cho agent
 
-Agent trên máy bàn không có lịch sử trò chuyện và bộ nhớ của phiên trước. Yêu cầu nó đọc `AGENTS.md`, tệp này và biên bản thực hiện trước khi sửa. Canvas thiết kế nằm trong tài khoản claude.ai của chủ dự án và không có bản sao trong repo.
+Agent trên máy bàn không có lịch sử trò chuyện và bộ nhớ của phiên trước. Yêu cầu nó đọc `AGENTS.md`, tệp này và biên bản thực hiện, rồi xem ảnh trong mục [Bản thiết kế](#bản-thiết-kế) trước khi sửa.
