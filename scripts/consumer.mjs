@@ -157,6 +157,7 @@ try {
  export const badPeriod = <SdDateRange model={{from:new Date()}} />
  import { SdDate, type SdDateModelValue } from '@sdcorejs/react/forms/date'
  const day: SdDateModelValue = '2026/08/15'
+ export const ConditionDay = <SdDate operator="EQUAL" operators={['EQUAL','NULL']} viewed="inline" model={day} onOperatorChange={op=>op?.toUpperCase()} />
  export const InlineDay = <SdDate label="Lunch" viewed="inline" model={day} renderLabel={v=>v?.toUpperCase()} renderView={(_,text)=><strong>{text}</strong>} />
  export const DateOnly = () => <SdDate ref={r=>{if(r?.isOpen){r.panelId.toUpperCase();r.close(true)}}} model={day} onModelChange={v=>v?.trim()} dateFilter={d=>d.getDay()!==0} transform="ISOString" />
  // @ts-expect-error A date-only model cannot be boolean
@@ -317,6 +318,9 @@ try {
  assert.match(inlineDay,/15[/]08[/]2026/)
  assert.match(inlineDay,/type="hidden"/)
  assert.doesNotMatch(inlineDay,/type="text"/)
+ const lockedDay=renderToString(h(root.SdDate,{label:'Dinner',viewed:'inline',operator:'NULL',operators:['EQUAL','NULL'],autoId:'dinner'}))
+ assert.match(lockedDay,/data-autoid="forms-date-dinner-operator"/)
+ assert.match(lockedDay,/data-disabled="true"/)
  assert.match(renderToString(h(root.SdDatetime,{model:'2026/08/15 09:30:45',showSeconds:true})),/15[/]08[/]2026 09:30:45/)
  assert.match(renderToString(h(root.SdDateRange,{model:{from:'2026/03/07',to:'2026/03/09'},viewed:true})),/07[/]03[/]2026 → 09[/]03[/]2026/)
  assert.equal(root.sdTimeToMinutes('00:15'),15)

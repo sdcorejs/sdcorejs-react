@@ -81,7 +81,7 @@ export function CalendarField(params: CalendarFieldProps) {
     props.renderLabel && (inline || isViewed || props.labelPlacement === 'top')
       ? props.renderLabel(label)
       : label;
-  if (isViewed || (inline && !editable)) {
+  if (isViewed || (inline && readonly)) {
     return (
       <div className={'sd-input sd-' + kind}>
         {caption && <span className="sd-input__label">{caption}</span>}
@@ -134,6 +134,7 @@ export function CalendarField(params: CalendarFieldProps) {
             <button
               type="button"
               ref={trigger}
+              disabled={disabled}
               id={id}
               className="sd-date__edit"
               aria-label={t('core.component.form-builder.value-box.edit') + ' ' + name}
@@ -150,7 +151,7 @@ export function CalendarField(params: CalendarFieldProps) {
               <CalendarOutlined aria-hidden="true" />
             </button>
           </div>
-          {props.clearable && !required && base && (
+          {editable && props.clearable && !required && base && (
             <button
               type="button"
               className="sd-input__clear"
@@ -164,7 +165,7 @@ export function CalendarField(params: CalendarFieldProps) {
               <CloseOutlined aria-hidden="true" />
             </button>
           )}
-          <input type="hidden" name={field.name} value={base} />
+          <input type="hidden" name={field.name} value={base} disabled={disabled} />
         </div>
         {details}
         {panel}

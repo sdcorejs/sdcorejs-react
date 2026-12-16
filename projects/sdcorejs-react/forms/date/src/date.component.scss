@@ -55,7 +55,11 @@
       inset: 0;
       border-radius: 4px;
     }
-    &:hover::before {
+    &:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    &:enabled:hover::before {
       background: color-mix(in srgb, currentColor 5%, transparent);
     }
     &:focus-visible::before {

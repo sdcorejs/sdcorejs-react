@@ -10354,11 +10354,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Inline dates expose a separate calendar button and a hidden input for FormData. The dialog uses native controls and a Monday-first week. Condition changes and validation still need review."
+        "Controlled writes, a Monday-first calendar and native inline trigger. Without a transform the field consistently registers null for an unreadable date. Clean integration remains pending."
       ],
       "verification": [
         "forms/date/src/date-input.util.spec.ts",
-        "forms/date/src/date.component.spec.tsx"
+        "forms/date/src/date.component.spec.tsx",
+        "forms/date/src/date.operator.spec.tsx"
       ]
     },
     {

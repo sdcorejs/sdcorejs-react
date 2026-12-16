@@ -7,7 +7,7 @@ Source contract compared against [Angular v19 forms/date](https://github.com/sdc
 | date.component and HTML | Display dd/MM/yyyy. Emit canonical yyyy/MM/dd or an explicitly requested transformed instant. A controlled update from the parent is silent. The editable view uses Ant Design Input and field labels. |
 | date-input.util | Format at most eight digits, preserve the caret through inserted separators and parse only complete existing days. Use the documented DateUtilities parser and a round-trip check. |
 | date.typing-commit.spec | A partial entry leaves the previous model intact. Blur or Enter exposes an unfinished entry as a format error and commits an intentionally empty field to null. Invalid calendar days and filtered dates remain visible without changing the model. |
-| date.time-zone.spec and sd-calendar-day | An instant belongs to its calendar day in the configured zone. A zone-less date keeps its digits. In local mode without a transform the parent registry holds the picker Date. With a zone or transform the registry follows the public model. |
+| date.time-zone.spec and sd-calendar-day | An instant belongs to its calendar day in the configured zone. A zone-less date keeps its digits. In local mode without a transform the parent registry holds the picker Date. With a zone, the registry retains valid source values. A transform preserves the model even if the editor cannot read it. |
 | Constraints | min and max take precedence over minDate and maxDate. TODAY belongs to the configured zone. Bounds validate a typed day. dateFilter rejects a blocked day without changing the model. |
 | Calendar interaction | Alt + ArrowDown and the calendar button open an anchored dialog. A date outside the limits or refused by dateFilter cannot be selected. Select a day to save and return focus. Escape cancels navigation. |
 
@@ -28,7 +28,7 @@ export function DeliveryDay() {
 }
 ```
 
-Use transform="ISOString" or transform="UTCString" for a serialized start-of-day instant. For example midnight on 20 May 1960 in Asia/Ho_Chi_Minh corresponds to 16:00 UTC on the preceding day. The [configuration example](../../services/date-time/sd-date-time.md) explains historical zone offsets. The field emits onModelChange before onSdChange. The ref exposes formControl, inputId, panelId, isOpen, focus, focusInputElement, open, close, blur and clear. Use close(true) to restore input focus and close() to leave focus alone. The browser scenario at `/#date` tests rejected days, keyboard editing, focus restoration and clear. Operator timing and other engines remain under review.
+Use transform="ISOString" or transform="UTCString" for a serialized start-of-day instant. For example midnight on 20 May 1960 in Asia/Ho_Chi_Minh corresponds to 16:00 UTC on the preceding day. The [configuration example](../../services/date-time/sd-date-time.md) explains historical zone offsets. The field emits onModelChange before onSdChange. The ref exposes formControl, inputId, panelId, isOpen, focus, focusInputElement, open, close, blur and clear. Use close(true) to restore input focus and close() to leave focus alone. The browser scenario at `/#date` tests rejected days, keyboard editing, focus restoration and clear. The [condition example](../../../../showcase/src/operator.tsx) covers a locked inline editor. Physical devices and engines other than Chromium remain outside the browser matrix.
 
 ## Picker contract
 
@@ -75,3 +75,28 @@ The [v19 inline cases](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a
 The inline trigger has the localized edit action and the plain label as its name. The displayed value and any error or hint supply its description. Give renderLabel a corresponding plain label. The custom label applies to top, static and inline content. A floating label still uses text. When supplying hyperlink, keep the rendered content noninteractive. The link and edit button are siblings. Required values have no clear action.
 
 The [handover example](../../../../showcase/src/editors.tsx) keeps a hidden input with the current display text for native FormData. The registered model still follows the zone and transform rules above. The visible button receives the QA attributes. The React editor opens the shared panel directly, so there is no additional textbox in the tab order.
+
+## Filter conditions
+
+The [date control](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/date/src/date.component.ts#L195-L227) and [operator chip](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/components/operator/src/operator-chip.component.ts) distinguish a parent write from a menu choice.
+
+| Action | Result |
+| --- | --- |
+| Supply one condition | Synchronize it once and hide the menu. Do not clear the parent model. |
+| Choose a value condition | Keep the day and focus its editor. |
+| Choose NULL or NOT_NULL | Clear a stored day once. Keep the menu usable and focused, disable editing and omit the date from the active form. |
+| Clear a date | Keep the selected condition. |
+
+The [condition tests](src/date.operator.spec.tsx) exercise timestamp zero, user choices, externally supplied dates and form exclusion. For an explicit change the condition callback runs before the model and date callbacks. The condition menu remains reachable while the date editor is locked. A parent can also disable the entire control. For `autoId="delivery"`, the condition host uses `forms-date-delivery-operator`. Open `/#operator` to try this with the inline handover date.
+
+## Day values and comparison evidence
+
+| Configuration | Ref and input | Value in useSdForm |
+| --- | --- | --- |
+| Local, no transform | Local calendar Date or null | The same Date or null |
+| Named zone, no transform | Local calendar Date or null | Original readable value, including timestamp zero. Missing and unparseable inputs register as null. |
+| ISOString or UTCString | Local calendar Date or null | Original model until the next accepted edit. This includes initial undefined, null and invalid inputs. |
+
+The local reference probe used Angular 19.2.21 TestBed and Material 19.2.19 with the pinned date component, strict date-fns adapter, actual form connector, model-facing control and date utilities. Icons, view, label, menu, header and translations were isolated. Both sides used the independently checked Core date service. It compared the initial editor and registered value, displayed text, empty and invalid state, serialized data and the ordered event pair after choosing the 18th of the active month.
+
+Across the local zone, UTC, Asia/Ho_Chi_Minh, Pacific/Kiritimati, America/Los_Angeles and Asia/Kathmandu, three transform settings and eleven initial inputs produced 198 scenarios in each host zone. They all matched on hosts set to Asia/Ho_Chi_Minh and America/Los_Angeles after fixing initial registration for absent or unreadable zoned dates. The input helpers also matched 13,398 date strings and 1,432 formatting, partial input and caret comparisons per host, including leap centuries, impossible dates, deletion and mixed text. The checked-in [regressions](src/date.component.spec.tsx) cover the original registration failures. These local comparisons are separate from the normal workspace test count.

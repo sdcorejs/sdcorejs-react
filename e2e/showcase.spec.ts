@@ -634,6 +634,36 @@ test('select conditions keep zero, lock an empty field and restore keyboard focu
   await inspect(page);
 });
 
+test('date conditions keep the menu usable when inline dates are locked and return to the calendar', async ({
+  page,
+}) => {
+  await page.goto('/#operator');
+  const area = page.getByRole('region', { name: 'Bộ lọc ngày' });
+  const menu = area.getByRole('button', { name: /Điều kiện/ });
+  const edit = area.getByRole('button', { name: 'Chỉnh sửa Ngày bàn giao' });
+  const clear = area.getByRole('button', { name: 'Xóa' });
+  await expect(area.locator('[data-autoid="forms-date-delivery-operator"]')).toBeVisible();
+  await menu.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Trống', exact: true }).press('Enter');
+  await expect(edit).toBeDisabled();
+  await expect(menu).toBeFocused();
+  await expect(area.getByRole('status')).toHaveText('NULL · model = null');
+  await expect(clear).toHaveCount(0);
+  await inspect(page);
+  await menu.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Bằng', exact: true }).press('Enter');
+  await expect(edit).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(area.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(edit).toBeFocused();
+  await expect(area.getByRole('status')).toHaveText(/^EQUAL · model = "\d{4}\/\d{2}\/\d{2}"$/);
+  await clear.press('Enter');
+  await expect(area.getByRole('status')).toHaveText('EQUAL · model = null');
+  await expect(edit).toBeFocused();
+  await inspect(page);
+});
+
 test('overlays retain focus on a veto and restore the invoker after close', async ({ page }) => {
   for (const path of ['modal', 'side-drawer']) {
     await page.goto('/#' + path);

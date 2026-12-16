@@ -126,3 +126,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-DATE-PANEL](checkpoints/P03-DATE-PANEL.md) connects P03-010 to the same keyboard calendar as P03-009. It disables out-of-range and filtered days, supports Escape and returns focus after one selection. P03-011 and P03-012 retain separate confirmation flows.
 
 [P03-DATE-INLINE](checkpoints/P03-DATE-INLINE.md) adds the inline edit button and custom label slot to P03-010. Display text stays visible during calendar navigation. Link activation, form submission, focus and clear are tested independently.
+
+[P03-DATE-FORM](checkpoints/P03-DATE-FORM.md) keeps condition controls usable on locked dates and aligns empty zoned registration in P03-010. A local Angular reference probe matched 396 form scenarios and 29,660 date and editing comparisons across two host zones.

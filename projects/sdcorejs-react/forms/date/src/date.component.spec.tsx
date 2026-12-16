@@ -386,3 +386,40 @@ describe('Inline dates', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 });
+
+it.each([undefined, '', 'bad'])(
+  'registers an unreadable zoned day as null and keeps the raw transform model (%s)',
+  (model) => {
+    const { result } = renderHook(() => useSdForm());
+    const send = vi.fn();
+    const ref = createRef<SdDateRef>();
+    const editor = (value: SdDateModelValue, transformed = false) => (
+      <SdCoreProvider configuration={{ timeZone: 'Asia/Ho_Chi_Minh' }}>
+        <SdDate
+          name="delivery"
+          form={result.current}
+          ref={ref}
+          model={value}
+          onSdChange={send}
+          transform={transformed ? 'ISOString' : undefined}
+          required
+        />
+      </SdCoreProvider>
+    );
+    const { rerender } = render(editor(model));
+    expect(result.current.value).toEqual({ delivery: null });
+    expect(result.current.invalid).toBe(true);
+    expect(ref.current?.formControl.value).toBeNull();
+    expect(box()).toHaveValue('');
+    rerender(editor(0));
+    expect(result.current.value.delivery).toBe(0);
+    expect(result.current.valid).toBe(true);
+    rerender(editor(model, true));
+    expect(result.current.value).toStrictEqual({ delivery: model });
+    expect(ref.current?.formControl.value).toBeNull();
+    rerender(editor('2026-03-10T17:00:00.000Z'));
+    expect(box()).toHaveValue('11/03/2026');
+    expect(result.current.value.delivery).toBe('2026-03-10T17:00:00.000Z');
+    expect(send).not.toHaveBeenCalled();
+  },
+);

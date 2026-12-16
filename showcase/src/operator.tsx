@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SdOperator, SdInput, SdSelect, type SdSelectValue } from '@sdcorejs/react';
+import { SdOperator, SdInput, SdDate, SdSelect, type SdSelectValue } from '@sdcorejs/react';
 import type { Operator } from '@sdcorejs/utils/models';
 import { Playground, Reference, Toggle } from './ui';
 const options: Operator[] = ['CONTAIN', 'START_WITH', 'EQUAL', 'NULL', 'NOT_NULL'];
@@ -8,6 +8,8 @@ export default function OperatorDemo() {
   const [op, change] = useState<Operator | undefined>('CONTAIN');
   const [region, setRegion] = useState<SdSelectValue>(0);
   const [regionOperator, setRegionOperator] = useState<Operator | undefined>('EQUAL');
+  const [day, setDay] = useState<string | null>('2026/03/07');
+  const [dateOperator, setDateOperator] = useState<Operator | undefined>('EQUAL');
   const [showCode, codes] = useState(false),
     [disabled, toggle] = useState(false);
   const code = `const operators = ${JSON.stringify(options)} as const;
@@ -33,6 +35,8 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           setValue('Hà Nội');
           setRegion(0);
           setRegionOperator('EQUAL');
+          setDay('2026/03/07');
+          setDateOperator('EQUAL');
         }}
         controls={
           <>
@@ -92,6 +96,30 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           />
           <output>
             {regionOperator} · model = {JSON.stringify(region)}
+          </output>
+        </div>
+      </section>
+      <section aria-label="Bộ lọc ngày">
+        <h2>Điều kiện cho ngày bàn giao</h2>
+        <p>
+          Chọn “Trống” để tìm đơn chưa có ngày bàn giao. Để chọn ngày cụ thể, chuyển về “Bằng” rồi nhấn Enter
+          để mở lịch.
+        </p>
+        <div className="input-example">
+          <SdDate
+            label="Ngày bàn giao"
+            autoId="delivery"
+            viewed="inline"
+            operators={['EQUAL', 'NOT_EQUAL', 'NULL', 'NOT_NULL']}
+            operator={dateOperator}
+            onOperatorChange={setDateOperator}
+            model={day}
+            onModelChange={setDay}
+            disabled={disabled}
+            clearable
+          />
+          <output>
+            {dateOperator} · model = {JSON.stringify(day)}
           </output>
         </div>
       </section>

@@ -1,25 +1,16 @@
-import {
-  useEffect,
-  useId,
-  useMemo,
-  useImperativeHandle,
-  useRef,
-  useState,
-  type Ref,
-  type ReactNode,
-} from 'react';
+import { useId, useMemo, useImperativeHandle, useRef, useState, type Ref, type ReactNode } from 'react';
+import { useFormControlState } from '../../models/src/form-control.js';
 import { CalendarField } from './calendar-field.js';
 import type { InputRef } from 'antd';
 import type { Operator, Size } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime, type SdDateTimeService } from '../../../services/date-time/index.js';
 import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
-import { noData } from '../../../components/operator/src/operator-adapter.js';
+import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
 import { CalendarPanel } from './calendar-panel.js';
 import { MonthGrid } from './month-grid.js';
 import { clampDate } from './calendar-period.js';
 import {
-  useSdFormControl,
   type SdFormControl,
   type SdFormControlOptions,
   type ISdFormConfiguration,
@@ -101,19 +92,7 @@ export function SdDate({ ref, ...props }: SdDateProps) {
   const menu = useRef<SdOperatorRef>(null);
   const [active, setActive] = useState<Date | null>(null);
   const [draft, edit] = useState<Draft>();
-  const single = operators?.length === 1 ? operators[0] : undefined;
-  const chip = operators && operators.length > 1;
-  const locked = !!operators?.length && noData(single ?? operator);
-  const sync = useRef<Operator | undefined>(undefined);
-  useEffect(() => {
-    if (!single || single === operator || !onOperatorChange) {
-      sync.current = undefined;
-      return;
-    }
-    if (sync.current === single) return;
-    sync.current = single;
-    onOperatorChange(single);
-  }, [single, operator, onOperatorChange]);
+  const { chip, locked } = useFieldOperator(props);
   const day = useModelDay(model, dates);
   const base = display(day);
   const min = boundary(props.min ?? props.minDate, dates);
@@ -138,15 +117,18 @@ export function SdDate({ ref, ...props }: SdDateProps) {
           ? t('core.form.date.invalid-format')
           : undefined
       : constraint(parsed);
-  const field = useSdFormControl<SdDateModelValue>({
-    ...props,
-    name: props.name ?? id,
-    disabled: props.disabled || locked,
-    model: transform || dates.timeZone !== 'local' ? model : day,
-    empty: !day && !text,
-    requiredMessage: t('core.form.date.required'),
-    validationError: issue,
-  });
+  const field = useFormControlState<SdDateModelValue>(
+    {
+      ...props,
+      name: props.name ?? id,
+      // With a zone, mirror valid source values. Only a transform preserves unreadable input.
+      model: transform || (day && dates.timeZone !== 'local') ? model : day,
+      empty: !day && !text,
+      requiredMessage: t('core.form.date.required'),
+      validationError: issue,
+    },
+    locked,
+  );
   const { isViewed, readonly, disabled } = field;
   const editable = !disabled && !readonly && !isViewed;
   if (active && !editable) setActive(null);
@@ -155,6 +137,9 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     edit(undefined);
     const wire = serializeDay(next, dates, transform);
     if (transform ? wire === (model ?? null) : dateControlsEqual(next, day)) return;
+    write(wire);
+  }
+  function write(wire: string | null) {
     field.markAsDirty();
     props.onModelChange?.(wire);
     props.onSdChange?.(wire);
@@ -188,6 +173,16 @@ export function SdDate({ ref, ...props }: SdDateProps) {
     field.markAsTouched();
     setActive(null);
     commit(null);
+  }
+  function chooseCondition(value: Operator) {
+    if (noData(value)) {
+      // An explicit menu choice still clears a day supplied while the editor was locked.
+      // A change to the operator prop alone must never emit a value.
+      edit(undefined);
+      setActive(null);
+      if (day) write(null);
+      queueMicrotask(() => menu.current?.focus());
+    } else queueMicrotask(focusInputElement);
   }
   function open() {
     if (!editable || active) return;
@@ -275,14 +270,10 @@ export function SdDate({ ref, ...props }: SdDateProps) {
             disabled={props.disabled}
             readonly={readonly}
             size={size === 'sm' ? 'sm' : 'md'}
-            active={!!day}
+            active={model != null && model !== ''}
+            autoId={props.autoId ? 'forms-date-' + props.autoId + '-operator' : undefined}
             onModelChange={onOperatorChange}
-            onChosen={(op) => {
-              if (noData(op)) {
-                clear();
-                queueMicrotask(() => menu.current?.focus());
-              } else queueMicrotask(() => input.current?.focus());
-            }}
+            onChosen={chooseCondition}
           />
         ) : undefined
       }
