@@ -44,7 +44,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ### Editable chips
 
-[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) uses native activation and focuses the mounted input. The preview and default static text use original rows. The existing renderView callback receives distinct chips. A refused draft stays separate from validation of the stored array. Attribute checks use the pinned Angular component and simple peers. The larger touch targets are intentional.
+[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) uses native activation and focuses the mounted input. The preview and default static text use original rows. The existing renderView callback receives distinct chips. A refused draft stays separate from validation of the stored array. Use form.markAllAsTouched on submission. React owns controlled writes and reset. TypeScript deprecation annotations replace console warnings about legacy limits. Touch targets are larger. See the [reference checks](../../projects/sdcorejs-react/forms/chip/sd-chip.md#reference-checks).
 
 ### Multiple calendar days
 

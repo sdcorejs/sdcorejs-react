@@ -10197,10 +10197,10 @@
       "angularPath": "forms/chip/src/chip.component.ts",
       "task": "P03-008",
       "reactPath": "forms/chip",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -10237,10 +10237,11 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Native focus, form snapshots and the existing distinct-key static renderer replace Angular template plumbing. Touch controls use larger targets. Clean integration is pending."
+        "Native activation and focus on mount replace Material timers. The preview gets original rows and the static renderView slot keeps distinct keys. Coarse pointer targets are larger. Legacy limits use type deprecation notices."
       ],
       "verification": [
-        "forms/chip/src/chip.component.spec.tsx"
+        "forms/chip/src/chip.component.spec.tsx",
+        "forms/models/src/registration.spec.tsx"
       ]
     },
     {
