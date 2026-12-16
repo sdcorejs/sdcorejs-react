@@ -35,6 +35,13 @@ function stream(deviceId = 'first') {
 function decoder(detect: SdScanDecoder['detect'] = async () => []): SdScanDecoder {
   return { isSupported: async () => true, detect };
 }
+function pendingSupport() {
+  let reply!: (supported: boolean) => void;
+  const promise = new Promise<boolean>((resolve) => {
+    reply = resolve;
+  });
+  return { promise, reply };
+}
 const hit: SdScanDetection = { rawValue: ' LOT-7 ', format: 'qr_code' };
 const camera = () => screen.findByRole('button', { name: 'Quét bằng camera' });
 
@@ -192,4 +199,119 @@ it('reads a continuous code once until the frame clears and stops when disabled'
   expect(send.mock.calls[1]?.[0]?.result.status).toBe('duplicate');
   rerender(<SdScanInput {...props} disabled />);
   expect(first.stop).toHaveBeenCalledOnce();
+});
+
+it('treats a failed capability check as unsupported even if the decoder throws a permission-shaped error', async () => {
+  const request = vi.fn(async () => stream().media);
+  hardware(request);
+  const report = vi.fn();
+  const support = vi
+    .fn<SdScanDecoder['isSupported']>()
+    .mockResolvedValueOnce(true)
+    .mockRejectedValue(new DOMException('Probe', 'NotAllowedError'));
+  render(<SdScanInput decoder={{ ...decoder(), isSupported: support }} onSdScanError={report} />);
+  fireEvent.click(await camera());
+  await waitFor(() => expect(report).toHaveBeenCalledExactlyOnceWith({ code: null, reason: 'unsupported' }));
+  expect(request).not.toHaveBeenCalled();
+  expect(screen.queryByRole('button', { name: 'Quét bằng camera' })).toBeNull();
+  expect(screen.getByRole('textbox')).toHaveFocus();
+});
+
+it('cancels overlapping starts before permission and restores focus even before the dialog opens', async () => {
+  const request = vi.fn(async () => stream().media);
+  hardware(request);
+  const ref = createRef<SdScanInputRef>();
+  const report = vi.fn();
+  const { promise, reply } = pendingSupport();
+  const support = vi.fn<SdScanDecoder['isSupported']>().mockResolvedValueOnce(true).mockReturnValue(promise);
+  render(<SdScanInput ref={ref} decoder={{ ...decoder(), isSupported: support }} onSdScanError={report} />);
+  const trigger = await camera();
+  trigger.focus();
+  fireEvent.click(trigger);
+  fireEvent.click(trigger);
+  expect(support).toHaveBeenCalledTimes(2);
+  await act(async () => {
+    ref.current?.closeCamera();
+    reply(true);
+  });
+  expect(request).not.toHaveBeenCalled();
+  expect(report).not.toHaveBeenCalled();
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('textbox')).toHaveFocus();
+});
+
+it('ignores the original background capability answer after a newer camera open failed', async () => {
+  const request = vi.fn(async () => stream().media);
+  hardware(request);
+  const { promise, reply } = pendingSupport();
+  const support = vi.fn<SdScanDecoder['isSupported']>().mockReturnValueOnce(promise).mockResolvedValue(false);
+  const ref = createRef<SdScanInputRef>();
+  const report = vi.fn();
+  render(
+    <SdScanInput
+      ref={ref}
+      camera="only"
+      decoder={{ ...decoder(), isSupported: support }}
+      onSdScanError={report}
+    />,
+  );
+  await act(async () => ref.current?.openCamera());
+  await act(async () => {
+    reply(true);
+  });
+  expect(report).toHaveBeenCalledExactlyOnceWith({ code: null, reason: 'unsupported' });
+  expect(screen.queryByRole('button', { name: 'Quét bằng camera' })).toBeNull();
+  expect(screen.getByRole('textbox')).toHaveFocus();
+  expect(request).not.toHaveBeenCalled();
+});
+
+it('does not start a device after disabling or replacing an in-flight decoder', async () => {
+  const request = vi.fn(async () => stream().media);
+  hardware(request);
+  const report = vi.fn();
+  const first = pendingSupport();
+  const second = pendingSupport();
+  const probe = vi
+    .fn<SdScanDecoder['isSupported']>()
+    .mockResolvedValueOnce(true)
+    .mockReturnValueOnce(first.promise)
+    .mockReturnValueOnce(second.promise);
+  const props = { decoder: { ...decoder(), isSupported: probe }, onSdScanError: report };
+  const { rerender } = render(<SdScanInput {...props} />);
+  fireEvent.click(await camera());
+  rerender(<SdScanInput {...props} disabled />);
+  await act(async () => {
+    first.reply(true);
+  });
+  rerender(<SdScanInput {...props} />);
+  fireEvent.click(await camera());
+  expect(probe).toHaveBeenCalledTimes(3);
+  rerender(<SdScanInput {...props} decoder={null} />);
+  await act(async () => {
+    second.reply(false);
+  });
+  expect(request).not.toHaveBeenCalled();
+  expect(report).not.toHaveBeenCalled();
+  expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+it('stops an active camera on Escape and returns focus to the camera-only trigger', async () => {
+  const first = stream();
+  hardware(async () => first.media);
+  const report = vi.fn();
+  render(
+    <ConfigProvider theme={{ token: { motion: false } }}>
+      <SdScanInput camera="only" decoder={decoder()} onSdScanError={report} />
+    </ConfigProvider>,
+  );
+  const trigger = await camera();
+  trigger.focus();
+  fireEvent.click(trigger);
+  const dialog = await screen.findByRole('dialog');
+  await screen.findByRole('button', { name: 'Nhập tay' });
+  fireEvent.keyDown(dialog, { key: 'Escape', code: 'Escape', keyCode: 27 });
+  await waitFor(() => expect(first.stop).toHaveBeenCalledOnce());
+  await waitFor(() => expect(trigger).toHaveFocus());
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(report).not.toHaveBeenCalled();
 });

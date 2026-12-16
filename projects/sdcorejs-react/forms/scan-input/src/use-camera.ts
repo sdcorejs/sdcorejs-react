@@ -38,6 +38,14 @@ function stopTracks(stream?: MediaStream) {
 function mediaDevices() {
   return typeof navigator === 'undefined' ? undefined : navigator.mediaDevices;
 }
+// Checking the decoder never requests media. Probe errors indicate missing support.
+async function supports(decoder: SdScanDecoder, formats: readonly SdScanFormat[]) {
+  try {
+    return await decoder.isSupported(formats);
+  } catch {
+    return false;
+  }
+}
 export function useCamera(props: CameraProps) {
   const { camera = 'auto', enabled } = props;
   const inherited = useContext(SdScanDecoderContext);
@@ -89,15 +97,12 @@ export function useCamera(props: CameraProps) {
   useEffect(() => {
     let alive = true;
     async function check() {
-      let ready = false;
-      if (camera !== 'off' && decoder && mediaDevices()?.getUserMedia) {
-        try {
-          ready = await decoder.isSupported(formats);
-        } catch {
-          ready = false;
-        }
-      }
-      if (alive) available(ready);
+      const ready =
+        camera !== 'off' && decoder && mediaDevices()?.getUserMedia
+          ? await supports(decoder, formats)
+          : false;
+      // An explicit open may have finished a more recent check in the meantime.
+      if (alive) available((known) => known ?? ready);
     }
     void check();
     return () => {
@@ -159,11 +164,12 @@ export function useCamera(props: CameraProps) {
     stop();
     const current: Session = {};
     session.current = current;
+    const usable = await supports(decoder, formats);
+    if (session.current !== current) return;
+    if (!usable) return fail();
+    available(true);
+    show(true);
     try {
-      const usable = await decoder.isSupported(formats);
-      if (session.current !== current) return;
-      if (!usable) return fail();
-      show(true);
       const stream = await media.getUserMedia({
         video: deviceId ? { deviceId: { exact: deviceId } } : { facingMode: 'environment' },
       });

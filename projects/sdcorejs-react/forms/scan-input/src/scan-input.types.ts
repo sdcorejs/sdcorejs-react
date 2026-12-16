@@ -56,7 +56,9 @@ export interface SdScanInputRef {
   readonly formControl: SdFormControl<string>;
   focus(): void;
   clear(): void;
+  /** Check decoder support, then request video. Concurrent open calls share one attempt. */
   openCamera(): Promise<void>;
+  /** Cancel pending access or stop active media, then restore focus to the field or camera trigger. */
   closeCamera(): void;
   reValidate(): void;
 }

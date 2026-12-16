@@ -8,6 +8,7 @@ import {
   UndoOutlined,
   SyncOutlined,
 } from '@ant-design/icons';
+import { Button } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { SdModal } from '../../../components/modal/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
@@ -196,7 +197,11 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
     focus,
     clear,
     openCamera: camera.open,
-    closeCamera: camera.close,
+    closeCamera() {
+      camera.close();
+      // While support is pending there is no modal to restore focus on close.
+      if (!camera.visible && enabled) focus();
+    },
     reValidate: field.reValidate,
   }));
   if (viewed)
@@ -220,6 +225,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
     : '';
   const polite = feedback?.state === 'accepted' || feedback?.state === 'validating';
   const active = feedback?.state ?? (focused ? 'ready' : 'idle');
+  const buttonSize = size === 'sm' ? 'small' : size === 'lg' ? 'large' : 'middle';
   const cameraTitle = t('core.component.scan-input.camera.open');
   return (
     <div className="sd-scan-input sd-input" data-busy={busy} data-size={size} data-invalid={!!error}>
@@ -232,6 +238,8 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
               name={field.name}
               ref={input}
               autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
               spellCheck={false}
               inputMode={props.virtualKeyboard === false ? 'none' : 'text'}
               data-autoid={auto}
@@ -281,8 +289,10 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
               }}
             />
             {size !== 'sm' && (
-              <button
-                type="button"
+              <Button
+                type={keep ? 'primary' : 'default'}
+                size={buttonSize}
+                icon={<BarcodeOutlined aria-hidden="true" />}
                 data-autoid={suffix('mode')}
                 aria-pressed={keep}
                 disabled={!enabled}
@@ -292,15 +302,15 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
                   if (!keep) focus();
                 }}
               >
-                <BarcodeOutlined aria-hidden="true" />
                 {t('core.component.scan-input.mode.scanner')}
-              </button>
+              </Button>
             )}
           </>
         )}
         {camera.button && (
-          <button
-            type="button"
+          <Button
+            size={buttonSize}
+            icon={<CameraOutlined aria-hidden="true" />}
             ref={cameraButton}
             id={camera.only ? id : undefined}
             aria-label={cameraTitle}
@@ -310,9 +320,8 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
             disabled={!enabled}
             onClick={() => void camera.open()}
           >
-            <CameraOutlined aria-hidden="true" />
             {camera.only && cameraTitle}
-          </button>
+          </Button>
         )}
       </div>
       {(error || helperText) && (
@@ -349,10 +358,15 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
               {announced}
             </span>
             {props.undoable && feedback.event && active !== 'rejected' && (
-              <button type="button" disabled={!enabled} data-autoid={suffix('undo')} onClick={undo}>
-                <UndoOutlined aria-hidden="true" />
+              <Button
+                size="small"
+                icon={<UndoOutlined aria-hidden="true" />}
+                disabled={!enabled}
+                data-autoid={suffix('undo')}
+                onClick={undo}
+              >
                 {t('core.component.scan-input.undo')}
-              </button>
+              </Button>
             )}
           </>
         ) : focused ? (
@@ -406,13 +420,13 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
           <div className="sd-scan-input__camera">
             <video ref={attach} aria-label={cameraTitle} autoPlay muted playsInline />
             {camera.canSwitch && (
-              <button type="button" onClick={camera.switchCamera} data-autoid={suffix('camera-switch')}>
+              <Button onClick={camera.switchCamera} data-autoid={suffix('camera-switch')}>
                 {t('core.component.scan-input.camera.switch')}
-              </button>
+              </Button>
             )}
-            <button type="button" onClick={camera.manual} data-autoid={suffix('camera-manual')}>
+            <Button onClick={camera.manual} data-autoid={suffix('camera-manual')}>
               {t('core.component.scan-input.camera.manual')}
-            </button>
+            </Button>
           </div>
         )}
       </SdModal>

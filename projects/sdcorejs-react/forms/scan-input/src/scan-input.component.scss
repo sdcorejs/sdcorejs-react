@@ -17,30 +17,12 @@
     align-items: center;
     min-width: 0;
     flex-wrap: wrap;
-    button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      background: var(--sd-surface, white);
-      color: inherit;
-      border: 1px solid var(--sd-border-strong, #74777f);
-      border-radius: 6px;
-      min-height: var(--sd-scan-height, 40px);
-      padding: 0 10px;
-      font: inherit;
-      cursor: pointer;
-      &:disabled {
-        opacity: 0.6;
-        cursor: default;
-      }
-      &[aria-pressed='true'] {
-        background: var(--sd-primary, #005cbb);
-        color: var(--sd-primary-contrast, #fff);
-      }
-      &:focus-visible {
-        outline: 2px solid var(--sd-focus-ring-color, #005cbb);
-        outline-offset: 2px;
+    // Use the same high-contrast keyboard indicator as SdButton in both palettes.
+    button:enabled:focus-visible {
+      outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #005cbb);
+      outline-offset: 2px;
+      @media (forced-colors: active) {
+        outline-color: Highlight;
       }
     }
   }
@@ -48,6 +30,7 @@
     min-width: min(100%, 190px);
     min-height: var(--sd-scan-height);
     flex: 1 1 180px;
+    text-overflow: ellipsis;
     padding: 0 10px;
     border-radius: 6px;
     border: 1px solid var(--sd-border-strong, #74777f);
@@ -66,26 +49,35 @@
     &:disabled {
       background: var(--sd-surface-muted, #e7e8ed);
     }
+    &:enabled:hover,
     &:focus {
-      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
-      outline-offset: 1px;
+      border-color: var(--sd-focus-ring-color, #005cbb);
     }
     &[aria-invalid='true'] {
       border-color: var(--sd-error, #ba1a1a);
+    }
+    &:focus {
+      outline: 0;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--sd-focus-ring-color, #005cbb) 15%, transparent);
+      &[aria-invalid='true'] {
+        box-shadow: 0 0 0 2px color-mix(in srgb, var(--sd-error, #ba1a1a) 15%, transparent);
+      }
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+      }
     }
   }
   &__feedback {
     flex-wrap: nowrap;
     min-height: var(--sd-scan-height);
     button {
-      min-height: 32px;
       flex: none;
     }
-    &[data-state='accepted'] .anticon {
+    &[data-state='accepted'] .sd-scan-input__message .anticon {
       color: var(--sd-success, #2e7d32);
     }
-    &[data-state='rejected'] .anticon,
-    &[data-state='error'] .anticon {
+    &[data-state='rejected'] .sd-scan-input__message .anticon,
+    &[data-state='error'] .sd-scan-input__message .anticon {
       color: var(--sd-error, #ba1a1a);
     }
   }
@@ -119,6 +111,10 @@
   th:first-child {
     width: 5em;
   }
+  &__camera {
+    // The scrollable modal body clips the first action's outer keyboard outline.
+    padding-inline: calc(var(--sd-focus-ring-width, 2px) + 2px);
+  }
   &__camera video {
     width: 100%;
     max-height: 52dvh;
@@ -133,6 +129,9 @@
     }
   }
   @media (pointer: coarse) {
+    &__bar input {
+      min-height: max(var(--sd-scan-height), var(--sd-control-height-coarse, 44px));
+    }
     &__bar button,
     &__feedback button,
     &__camera button {

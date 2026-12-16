@@ -60,7 +60,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ### Scan input
 
-[SdScanInput](../../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) uses a local input buffer and a controlled accepted code. SdScanDecoderContext and a per-field decoder prop replace Angular injection. The default adapter and model declarations have independent reference evidence. Real camera behavior and scanner timing remain unverified. The modal layout and result feedback differ from Material.
+[SdScanInput](../../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) uses a local input buffer and a controlled accepted code. SdScanDecoderContext and a per-field decoder prop replace Angular injection. The default adapter and model declarations have independent reference evidence. Real camera behavior and scanner timing remain unverified. React uses Ant actions and a responsive modal with a native scan buffer. Cancellation and focus recovery are covered by simulated devices and [keyboard checks](../../e2e/scan-input.spec.ts).
 
 ### Form templates and filters
 

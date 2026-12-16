@@ -168,3 +168,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-MODEL-VERIFIED](checkpoints/P03-MODEL-VERIFIED.md) closes P03-019 with 22 verified React model contracts and 17 decisions for Angular-only or private implementation details. All 39 model symbols have a disposition. See the [source and behavior matrix](../../projects/sdcorejs-react/forms/models/sd-form-control.md#model-review-scope).
 
 [P03-RADIO-VERIFIED](checkpoints/P03-RADIO-VERIFIED.md) closes P03-020 for SdRadio after checking the required and disabled transforms, group naming and error links, silent selection replacement, static text and selection events. The ref refreshes its text with the controlled value.
+
+[P03-SCAN-CAMERA](checkpoints/P03-SCAN-CAMERA.md) covers camera capability checks, cancellation before access, Escape, focus recovery, mobile text entry and the Ant actions for P03-021. Real hardware checks remain open. Continue with P03-022.
