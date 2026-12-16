@@ -24,7 +24,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ## Calendar dates and zones
 
-[SdDate](../../projects/sdcorejs-react/forms/date/sd-date.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date/sd-date.md#picker-contract) and a separate inline trigger. Selecting a valid day commits it immediately. The editor keeps day digits, while the [form value](../../projects/sdcorejs-react/forms/date/sd-date.md#day-values-and-comparison-evidence) depends on the transform and provider zone. The [condition menu](../../projects/sdcorejs-react/forms/date/sd-date.md#filter-conditions) stays available while the editor is locked.
+[SdDate](../../projects/sdcorejs-react/forms/date/sd-date.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date/sd-date.md#picker-contract) and a separate inline trigger. Selecting a valid day commits it immediately. The editor keeps day digits, while the [form value](../../projects/sdcorejs-react/forms/date/sd-date.md#day-values-and-comparison-evidence) depends on the transform and provider zone. The [condition menu](../../projects/sdcorejs-react/forms/date/sd-date.md#filter-conditions) stays available while the editor is locked. The parent controls resets and the trigger takes focus on return from the panel.
 
 [SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) presents two native date controls in a shared modal. It waits for confirmation and does not emit a change on picker cancellation. Operator selection, the floating label and Material calendar header behavior remain open.
 

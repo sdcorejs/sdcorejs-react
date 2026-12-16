@@ -128,3 +128,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-DATE-INLINE](checkpoints/P03-DATE-INLINE.md) adds the inline edit button and custom label slot to P03-010. Display text stays visible during calendar navigation. Link activation, form submission, focus and clear are tested independently.
 
 [P03-DATE-FORM](checkpoints/P03-DATE-FORM.md) keeps condition controls usable on locked dates and aligns empty zoned registration in P03-010. A local Angular reference probe matched 396 form scenarios and 29,660 date and editing comparisons across two host zones.
+
+[P03-DATE-VERIFIED](checkpoints/P03-DATE-VERIFIED.md) closes P03-010 at 4aa403a after the 569-file clean copy passed 514 unit tests and 102 browser cases.

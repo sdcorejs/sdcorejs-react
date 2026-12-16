@@ -10313,10 +10313,10 @@
       "angularPath": "forms/date/src/date.component.ts",
       "task": "P03-010",
       "reactPath": "forms/date",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "name",
@@ -10354,7 +10354,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Controlled writes, a Monday-first calendar and native inline trigger. Without a transform the field consistently registers null for an unreadable date. Clean integration remains pending."
+        "Controlled writes, a Monday-first calendar and separate inline trigger. Without a transform the field consistently registers null for an unreadable date. Parent reset and focus timing follow React."
       ],
       "verification": [
         "forms/date/src/date-input.util.spec.ts",
