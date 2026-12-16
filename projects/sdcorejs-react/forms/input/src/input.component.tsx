@@ -10,11 +10,12 @@ import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import { sdResolveInputMask, type SdInputMaskAdapter, type SdInputMaskResult } from './input-mask.js';
-import { inputError, inputSizes, safeViewLink } from './input.adapter.js';
+import { inputError, inputOptions, inputSizes, safeViewLink } from './input.adapter.js';
 import type { SdInputProps } from './input.model.js';
 
 /** Single-line controlled editor with silent parent updates and an explicit null clear action. */
-export function SdInput({ ref, ...props }: SdInputProps) {
+export function SdInput({ ref, ...options }: SdInputProps) {
+  const props = inputOptions(options);
   const { t } = useSdI18n();
   const {
     model,
@@ -34,6 +35,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   const { chip, locked } = useFieldOperator(props);
   const generated = useId();
   const id = props.id || 'I' + generated;
+  const automationId = autoId ? 'forms-input-' + autoId : undefined;
   const input = useRef<InputRef>(null);
   const inline = useRef<HTMLInputElement>(null);
   const element = () => inline.current ?? input.current?.input;
@@ -108,6 +110,8 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   }
 
   useImperativeHandle(ref, () => ({
+    id,
+    autoId: automationId,
     formControl: field,
     maskStatus,
     clear,
@@ -146,7 +150,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
   const floating = labelPlacement === 'float' && !isInline;
   const placeholder = props.placeholder || (!chip && (floating || isInline) ? label : undefined) || '';
   const appearance = props.appearance ?? props.form?.appearance ?? 'outline';
-  const showClear = editable && !!props.clearable && !required && !empty;
+  const showClear = editable && props.clearable && !required && !empty;
   const clearText = t('core.form.select.clear');
   const describedBy = error ? id + '-error' : helperText ? id + '-hint' : undefined;
   const bindings = {
@@ -167,7 +171,7 @@ export function SdInput({ ref, ...props }: SdInputProps) {
     disabled: disabled,
     required: required,
     maxLength: mask?.maxDisplayLength,
-    'data-autoid': isInline ? (autoId ?? undefined) : autoId ? 'forms-input-' + autoId : undefined,
+    'data-autoid': isInline ? (autoId ?? undefined) : automationId,
     'data-disabled': String(disabled),
     'data-required': String(required),
     'data-empty': String(empty),

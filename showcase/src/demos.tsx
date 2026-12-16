@@ -167,6 +167,7 @@ export function InputDemo() {
     [event, log] = useState('');
   const [required, requireValue] = useState(false),
     [clearable, allowClear] = useState(true),
+    [blurOnEnter, setBlurOnEnter] = useState(false),
     [readonly, lock] = useState(false),
     [disabled, disable] = useState(false),
     [error, fail] = useState(false);
@@ -180,6 +181,7 @@ export function InputDemo() {
     log('');
     requireValue(false);
     allowClear(true);
+    setBlurOnEnter(false);
     lock(false);
     disable(false);
     fail(false);
@@ -195,12 +197,14 @@ export function CustomerName() {
   return <SdInput
     label={${JSON.stringify(label)}} size="${size}"
     model={name} onModelChange={setName}
-    ${mask ? 'mask="' + mask + '"' : 'minlength={3} maxlength={50}'}${Object.entries({
-      required,
-      disabled,
-      readonly,
-      clearable,
-    })
+    ${mask ? 'mask="' + mask + '"' : 'minlength="03" maxlength="50"'} blurOnEnter="${blurOnEnter}"${Object.entries(
+      {
+        required,
+        disabled,
+        readonly,
+        clearable,
+      },
+    )
       .filter(([, on]) => on)
       .map(([key]) => '\n    ' + key)
       .join('')}${error ? '\n    inlineError="Tên đã tồn tại"' : ''}
@@ -243,6 +247,7 @@ export function CustomerName() {
             <div className="switches">
               <Toggle label="required" value={required} set={requireValue} />
               <Toggle label="clearable" value={clearable} set={allowClear} />
+              <Toggle label="blurOnEnter" value={blurOnEnter} set={setBlurOnEnter} />
               <Toggle label="readonly" value={readonly} set={lock} />
               <Toggle label="disabled" value={disabled} set={disable} />
               <Toggle label="inlineError" value={error} set={fail} />
@@ -267,8 +272,9 @@ export function CustomerName() {
             placeholder={mask ? undefined : 'Nhập họ và tên'}
             helperText={mask ? 'Model gốc · ' + (value ?? 'null') : 'Từ 3 đến 50 ký tự'}
             name="customer"
-            minlength={mask ? undefined : 3}
-            maxlength={mask ? undefined : 50}
+            minlength={mask ? undefined : '03'}
+            maxlength={mask ? undefined : '50'}
+            blurOnEnter={blurOnEnter ? 'true' : 'false'}
             model={value}
             onModelChange={set}
             onSdChange={(v) => log('onSdChange · ' + JSON.stringify(v))}
@@ -294,6 +300,10 @@ export function CustomerName() {
           Thử nhập một ký tự rồi rời ô. Lỗi xuất hiện sau khi người dùng chạm hoặc sửa. Xóa bằng nút sẽ trả về{' '}
           <code>null</code>. Trường bắt buộc, chỉ đọc hoặc bị khóa ẩn nút xóa. Khi ứng dụng gán lại model,
           component không phát sự kiện sửa.
+        </p>
+        <p>
+          Bật <code>blurOnEnter</code> để rời ô khi nhấn Enter. Trong JSX, chuỗi <code>"false"</code> tắt tùy
+          chọn. Giá trị <code>minlength="03"</code> yêu cầu ít nhất 3 ký tự khi ô có dữ liệu.
         </p>
         <Snippet
           code={

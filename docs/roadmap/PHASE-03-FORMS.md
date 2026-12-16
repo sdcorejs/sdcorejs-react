@@ -144,3 +144,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-DATETIME-CLOCK](checkpoints/P03-DATETIME-CLOCK.md) aligns P03-012 local clock confirmation through spring gaps, keeps impossible dates and out-of-range units invalid and shares boolean attributes and accessible hidden errors with P03-010. All 30,756 tested input strings matched the v19 helpers.
 
 [P03-DATETIME-VERIFIED](checkpoints/P03-DATETIME-VERIFIED.md) closes P03-012 for SdDatetime at 4aa403a after the clean 589-file integration review. P03-013 and P03-014 were already completed.
+
+[P03-INPUT-ATTRIBUTES](checkpoints/P03-INPUT-ATTRIBUTES.md) normalizes string flags, length limits, ref identity and color editor guards. P03-015 remains in progress.

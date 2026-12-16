@@ -6,12 +6,15 @@ import type {
   SdFormControlOptions,
   SdLabelPlacement,
 } from '../../models/index.js';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { SdInputMask, SdInputMaskInputMode, SdInputMaskStatus } from './input-mask.js';
 
 export type SdInputType = 'text' | 'number' | 'password' | 'email' | 'tel' | 'url';
 
 /** Imperative methods available through a React 19 ref. */
 export interface SdInputRef {
+  readonly id: string;
+  readonly autoId: string | undefined;
   readonly formControl: SdFormControl<string>;
   readonly maskStatus: SdInputMaskStatus;
   /** Focus the current editor after 100 ms. */
@@ -28,7 +31,10 @@ export interface SdInputRef {
 export interface SdInputProps
   extends
     ISdFormConfiguration,
-    Omit<SdFormControlOptions<string>, 'validationError' | 'empty' | 'requiredMessage'> {
+    Omit<
+      SdFormControlOptions<string>,
+      'validationError' | 'empty' | 'requiredMessage' | 'disabled' | 'readonly' | 'required'
+    > {
   /** Multiple values display a condition trigger before the editor. */
   operators?: readonly Operator[];
   operator?: Operator;
@@ -47,11 +53,16 @@ export interface SdInputProps
   inputmode?: SdInputMaskInputMode | null;
   autocomplete?: string | null;
   mask?: SdInputMask | null;
-  clearable?: boolean;
-  blurOnEnter?: boolean;
-  hideInlineError?: boolean;
-  minlength?: number;
-  maxlength?: number;
+  disabled?: FieldFlag;
+  readonly?: FieldFlag;
+  required?: FieldFlag;
+  clearable?: FieldFlag;
+  blurOnEnter?: FieldFlag;
+  hideInlineError?: FieldFlag;
+  /** Minimum raw length after numeric conversion. Omit or pass null to remove. */
+  minlength?: number | string | null;
+  /** Validate the raw length without truncating the input. */
+  maxlength?: number | string | null;
   pattern?: ValidationPatternType | string | null;
   patternErrorMessage?: string | null;
   hyperlink?: string | null;

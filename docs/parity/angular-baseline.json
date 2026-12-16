@@ -10830,7 +10830,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Native six-digit RGB picker. Picker and clear actions follow the same flags as the input. Other color behavior remains under review."
       ],
       "verification": [
         "forms/input-color/src/input-color.component.spec.tsx"
@@ -11121,7 +11121,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Controlled strings, React refs and render functions. Disabled and readonly guard the condition trigger. Inline input uses a native editor and accessible clear action."
+        "React uses controlled strings and accessible native labels, hides static passwords and defaults to autocomplete off. The condition lock in inline editing is under review."
       ],
       "verification": [
         "forms/input/src/input-mask.spec.ts",

@@ -2,7 +2,7 @@
 
 ## Source contract
 
-Compared with Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8`, `versions/v19/projects/sdcorejs-angular/forms/input-color/src/input-color.component.ts`, template and spec. Status is partial.
+Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b`, `versions/v19/projects/sdcorejs-angular/forms/input-color/src/input-color.component.ts`, template and spec. Status is partial.
 
 | Angular behavior | React mapping | Check |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Compared with Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8`, `versions/v19/
 | `SD_INPUT_COLOR_HEX_PATTERN` | Accept 3, 6 or 8 hexadecimal digits after # | Invalid swatch is transparent |
 | Native picker | Expand shorthand, strip alpha, fallback black for invalid or missing values | Preserve raw valid text on the swatch |
 | `clearable` false, required, readonly, disabled, viewed | Forward form registration and interaction, expose `openPicker` and `clear` | Inline remains editable unless disabled |
+| Boolean attributes inherited from SdInput | Bare or empty flags are true. The string `false`, null and omitted flags are false. | The text editor, picker button, native color input and clear method agree on editability |
 | Text, picker, clear | `onModelChange` before `onSdChange` | One notification pair per edit |
 
 ```tsx

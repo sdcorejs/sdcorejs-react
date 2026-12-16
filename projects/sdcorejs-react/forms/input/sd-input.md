@@ -2,7 +2,7 @@
 
 ## Angular mapping
 
-The reference is [Angular v19 forms/input](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/input). Its index exports the component and mask adapters. The behavior below comes from `input.component.ts`, the template and styles, `input-mask.ts`, their specs and `forms/models/src`.
+The reference is [Angular v19 forms/input](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input). Its index exports the component and mask adapters. The behavior below comes from `input.component.ts`, the template and styles, `input-mask.ts`, their specs and `forms/models/src`.
 
 | Angular contract | React control | Behavior to check |
 | --- | --- | --- |
@@ -17,6 +17,18 @@ The reference is [Angular v19 forms/input](https://github.com/sdcorejs/sdcorejs-
 | `size`, `appearance` | Ant small, middle or large and outlined or filled variants | Defaults to `md`, `outline`. |
 | `readonly`, `disabled`, `viewed` | Read-only editor, disabled editor, static text or borderless inline editor | Read-only remains focusable. Disabled excludes validation. Disabled inline becomes static. |
 | `sdSuffixDef`, `sdViewDef`, `hyperlink` | `suffix`, `renderView`, `hyperlink` | Static view formats the current value. Inline keeps the suffix. |
+
+## Attribute transforms
+
+The field declarations in [input.component.ts](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input/src/input.component.ts#L240-L260) apply transforms before rendering, registration and validation.
+
+| Angular input | React mapping | Observable result |
+| --- | --- | --- |
+| disabled, readonly, required, clearable, hideInlineError, blurOnEnter | Use booleans, empty strings, the strings `true` or `false`, or null | Bare attributes and empty strings enable. Omission, null, false and the literal string `false` disable. JSX types restrict strings to these forms. |
+| minlength, maxlength | A number, numeric string or null | Convert once with Number. Null or omission removes a limit. Empty string becomes zero. A nonnumeric string produces the diagnostic attribute `NaN` and sets no effective limit. |
+| id, autoId | Native editor ID and ref properties | React creates a stable default ID. The ref exposes the prefixed automation ID. Inline editing uses the original autoId on the native input. |
+
+For example, `<SdInput label="Code" minlength="03" maxlength="06" clearable="" readonly="false" />` accepts edits, validates between three and six code units and displays the numeric counter. Both the counter and validation use the unformatted value. See [tests](src/input.component.spec.tsx) for live changes.
 
 ## Usage
 
@@ -83,3 +95,9 @@ Mask slots and selection offsets count UTF-16 code units. A character outside th
 Set `viewed="inline"` to use the [native inline editor](../inline-text/sd-inline-text.md). The editor sizes to the current display. It preserves the suffix, mask selection, form registration and accessible label. In this mode the inline clear button empties the text to `''` before onCleared, as in Angular. The imperative clear() and the standard input clear button send `null`. A required field hides both clear buttons. Disabled inline fields render their static view.
 
 Use `renderLabel(label)` for the static label and `renderView(value, display)` for the static value. They correspond to the Angular label and value templates. In edit mode the original string label stays associated with the native control. The `suffix` prop supplies the edit or inline accessory.
+
+## Attribute audit
+
+At 4aa403a an isolated Angular 19.2.21 TestBed mounted the v19 field, material input, validators, mask code and form connector. Label, icon, view, condition menu, inline editor and translation peers were isolated. An enabled sibling kept the reference form group active while the input was disabled. The React side mounted the built component with useSdForm and the Vietnamese provider.
+
+The probe crossed ten model values including undefined, null, empty text, a surrogate pair, Vietnamese text with whitespace and numeric strings with 45 configurations. It compared the rendered value, raw and registered values, control validity, flags, type, placeholder, keyboard hint, automation values and ref lengths. Cases included the five mask presets, passwords, patterns, inactive limits, leading zeroes and both operator states. The 100 initial mismatches were resolved across all 450 comparisons. This audit covers initial state. [Interaction tests](src/input.component.spec.tsx) exercise flag changes, Enter, validation, clears and parent updates.

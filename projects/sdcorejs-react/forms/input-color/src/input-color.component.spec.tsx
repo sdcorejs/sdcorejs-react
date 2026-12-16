@@ -5,6 +5,30 @@ import { describe, it, expect, vi } from 'vitest';
 import { SdInputColor, type SdInputColorRef } from '../index.js';
 
 describe('SdInputColor', () => {
+  it('keeps swatch and native picker in sync with boolean attributes and required clear guards', () => {
+    const ref = createRef<SdInputColorRef>();
+    const change = vi.fn();
+    const props = { ref, model: '#abc', onModelChange: change };
+    const view = render(
+      <SdInputColor {...props} disabled="false" readonly="false" required="" clearable="" />,
+    );
+    const picker = view.container.querySelector('input[type=color]')!;
+    const swatch = screen.getByRole('button');
+    expect(swatch).toBeEnabled();
+    expect(picker).toBeEnabled();
+    expect(screen.getByRole('textbox')).toBeRequired();
+    ref.current?.clear();
+    expect(change).not.toHaveBeenCalled();
+    view.rerender(<SdInputColor {...props} readonly="" required="false" />);
+    expect(picker).toBeDisabled();
+    expect(swatch).toBeDisabled();
+    ref.current?.clear();
+    expect(change).not.toHaveBeenCalled();
+    view.rerender(<SdInputColor {...props} required="false" />);
+    fireEvent.change(screen.getByRole('textbox'), { target: { value: '' } });
+    expect(change).toHaveBeenCalledExactlyOnceWith(null);
+  });
+
   it.each([
     ['#ABC', '#AABBCC'],
     ['#123456AA', '#123456'],

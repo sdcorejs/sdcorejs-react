@@ -62,6 +62,7 @@ try {
    ref={(field: SdAutocompleteRef<CityRow>|null)=>{field?.selected?.id.toFixed()}} />
  // @ts-expect-error an autocomplete commits one key at a time
  export const multiLookup = <SdAutocomplete model={[0]} />
+ import { SdInputColor } from '@sdcorejs/react/forms/input-color'
  import { SdInput, SD_INPUT_MASKS, sdResolveInputMask, sdCreateInputMask, type SdInputMask, type SdInputMaskPreset, type SdInputMaskAdapter, type SdInputMaskInputMode, type SdInputMaskStatus, type SdInputMaskToken, type SdCreateInputMaskOptions, type SdInputMaskResult } from '@sdcorejs/react/forms/input'
  const preset: SdInputMaskPreset = 'VN_PHONE'
  const token: SdInputMaskToken = { pattern:/[A-Z]/i, transform:c=>c.toUpperCase() }
@@ -71,6 +72,10 @@ try {
  const business: SdInputMask = factory
  const result: SdInputMaskResult = (sdResolveInputMask(business) ?? SD_INPUT_MASKS[preset]).parse('AB-12', 1, null)
  export const status: SdInputMaskStatus = result.status
+ export const AttributeInput = <SdInput label="Name" disabled="false" required="" readonly={null} clearable="true" hideInlineError="false" blurOnEnter="" minlength="02" maxlength={null} ref={field=>{field?.id.toUpperCase();field?.autoId?.toLowerCase()}} />
+ export const ColorInput = <SdInputColor model="#abc" disabled="false" required="" readonly="false" clearable="" />
+ // @ts-expect-error an arbitrary string is not a supported flag
+ export const invalidFlag = <SdInput required="no" />
  export const Business = () => <SdInput mask={business} model={result.raw} />
  // @ts-expect-error a pattern string is not a preset identifier
  export const badMask = <SdInput mask="LL-##" />

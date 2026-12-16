@@ -72,6 +72,25 @@ test('input validation, clear, parent events and runtime language', async ({ pag
   await page.getByRole('button', { name: 'Chế độ tối' }).click();
   await inspect(page);
 });
+test('input attributes normalize lengths and allow Enter to keep or release focus', async ({ page }) => {
+  await page.goto('/#input');
+  const box = page.getByRole('textbox', { name: /Tên khách hàng/ });
+  await expect(box).toHaveAttribute('data-minlength', '3');
+  await expect(box).toHaveAttribute('data-maxlength', '50');
+  await box.fill('  An  ');
+  await box.press('Enter');
+  await expect(box).toBeFocused();
+  await expect(box).toHaveValue('An');
+  await expect(page.getByRole('alert')).toContainText('3');
+  await page.getByRole('switch', { name: 'blurOnEnter' }).check();
+  await box.fill('  Anh  ');
+  await box.press('Enter');
+  await expect(box).not.toBeFocused();
+  await expect(box).toHaveValue('Anh');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('status')).toHaveText('onSdBlur · "Anh"');
+});
+
 test('search, navigation and public prop tables', async ({ page, isMobile }) => {
   await page.goto('/#start');
   if (isMobile) await page.getByRole('button', { name: 'Danh mục' }).click();

@@ -1,6 +1,7 @@
 import { VALIDATION_PATTERNS } from '@sdcorejs/utils/constants';
 import type { SdI18n } from '../../../core/index.js';
 import { isI18nKey } from '../../../i18n/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import type { SdInputProps } from './input.model.js';
 import type { SdInputMaskStatus } from './input-mask.js';
 
@@ -12,8 +13,23 @@ const aliases = new Map([
 
 export const inputSizes = { sm: 'small', md: 'middle', lg: 'large' } as const;
 
+/** Apply the v19 attribute transforms before the same values reach the form, DOM and validators. */
+export function inputOptions(options: Omit<SdInputProps, 'ref'>) {
+  return {
+    ...options,
+    disabled: fieldFlag(options.disabled),
+    readonly: fieldFlag(options.readonly),
+    required: fieldFlag(options.required),
+    clearable: fieldFlag(options.clearable),
+    blurOnEnter: fieldFlag(options.blurOnEnter),
+    hideInlineError: fieldFlag(options.hideInlineError),
+    minlength: options.minlength == null ? undefined : Number(options.minlength),
+    maxlength: options.maxlength == null ? undefined : Number(options.maxlength),
+  };
+}
+
 export function inputError(
-  { model, minlength, maxlength, pattern, patternErrorMessage }: SdInputProps,
+  { model, minlength, maxlength, pattern, patternErrorMessage }: ReturnType<typeof inputOptions>,
   status: SdInputMaskStatus,
   t: SdI18n['t'],
 ): string | undefined {

@@ -21,6 +21,73 @@ function Editor({ model: initial, onModelChange, ...props }: SdInputProps) {
 }
 
 describe('SdInput', () => {
+  it('normalizes attribute flags on every render and preserves the editor identity', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<SdInputRef>();
+    const props = { ref, label: 'Code', model: 'A', autoId: 'code' };
+    const view = render(
+      <SdInput
+        {...props}
+        disabled="false"
+        readonly="false"
+        required="false"
+        clearable=""
+        blurOnEnter="false"
+      />,
+    );
+    const editor = screen.getByRole('textbox');
+    expect(editor).toBeEnabled();
+    expect(editor).not.toHaveAttribute('readonly');
+    expect(editor).not.toBeRequired();
+    expect(screen.getByRole('button', { name: 'Xóa' })).toBeVisible();
+    expect(ref.current?.id).toBe(editor.id);
+    expect(ref.current?.autoId).toBe('forms-input-code');
+    await user.click(editor);
+    await user.keyboard('{Enter}');
+    expect(editor).toHaveFocus();
+    view.rerender(<SdInput {...props} required="" clearable="true" blurOnEnter="" />);
+    expect(editor).toBeRequired();
+    expect(screen.queryByRole('button')).toBeNull();
+    await user.keyboard('{Enter}');
+    expect(editor).not.toHaveFocus();
+    view.rerender(<SdInput {...props} clearable="false" readonly="" />);
+    expect(editor).toHaveAttribute('readonly');
+    view.rerender(<SdInput {...props} disabled="" />);
+    expect(editor).toBeDisabled();
+    view.rerender(<SdInput {...props} disabled={null} readonly={null} clearable="false" autoId={null} />);
+    expect(editor).toBeEnabled();
+    expect(editor).not.toHaveAttribute('readonly');
+    expect(ref.current?.autoId).toBeUndefined();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('uses the same numeric limits for errors, automation, counters and refs', () => {
+    const ref = createRef<SdInputRef>();
+    const props = { ref, label: 'Code', minlength: '03', maxlength: '06' };
+    const view = render(<SdInput {...props} model="A" hideInlineError="false" />);
+    const editor = screen.getByRole('textbox');
+    fireEvent.blur(editor);
+    expect(editor).toHaveAttribute('data-minlength', '3');
+    expect(editor).toHaveAttribute('data-maxlength', '6');
+    expect(screen.getByText('1/6')).toBeVisible();
+    expect(screen.getByRole('alert')).not.toHaveClass('sd-input__hidden');
+    expect(screen.getByRole('alert')).toHaveTextContent(/\b3\b/);
+    view.rerender(<SdInput {...props} model="1234567" hideInlineError="" />);
+    expect(screen.queryByText('7/6')).toBeNull();
+    expect(screen.getByRole('alert')).toHaveClass('sd-input__hidden');
+    expect(screen.getByRole('alert')).toHaveTextContent(/\b6\b/);
+    expect(ref.current?.isMaxlengthExceeded()).toBe(true);
+    view.rerender(<SdInput {...props} model="1234567" minlength={null} maxlength="bad" />);
+    expect(editor).not.toHaveAttribute('data-minlength');
+    expect(editor).toHaveAttribute('data-maxlength', 'NaN');
+    expect(ref.current?.isMaxlengthExceeded()).toBe(false);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(screen.queryByText(/7\//)).toBeNull();
+    view.rerender(<SdInput {...props} model="1234567" minlength="" maxlength={null} />);
+    expect(editor).toHaveAttribute('data-minlength', '0');
+    expect(editor).not.toHaveAttribute('data-maxlength');
+  });
+
   it('follows parent values silently and never leaks password data to QA attributes', () => {
     expectTypeOf<SdInputProps['model']>().toEqualTypeOf<string | null | undefined>();
     expectTypeOf<NonNullable<SdInputProps['onModelChange']>>().toEqualTypeOf<

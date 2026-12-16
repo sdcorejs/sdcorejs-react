@@ -1,6 +1,7 @@
 import { useImperativeHandle, useRef } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { SdInput, type SdInputRef } from '../../input/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { sdViewedTransform } from '../../models/index.js';
 import type { SdInputColorProps } from './input-color.types.js';
 
@@ -10,10 +11,11 @@ const hex = new RegExp(SD_INPUT_COLOR_HEX_PATTERN);
 /** HEX editor with a native six-digit picker and alpha-aware swatch. */
 export function SdInputColor({ ref, onModelChange, onSdChange, ...props }: SdInputColorProps) {
   const { t } = useSdI18n();
-  const { model, disabled, readonly, required } = props;
+  const { model } = props;
   const editor = useRef<SdInputRef>(null);
   const picker = useRef<HTMLInputElement>(null);
-  const editable = !disabled && !readonly && sdViewedTransform(props.viewed) !== true;
+  const editable =
+    !fieldFlag(props.disabled) && !fieldFlag(props.readonly) && sdViewedTransform(props.viewed) !== true;
   const valid = model && hex.test(model);
   const swatchColor = valid ? model : 'transparent';
   const pickerSafeValue = valid
@@ -37,7 +39,7 @@ export function SdInputColor({ ref, onModelChange, onSdChange, ...props }: SdInp
     openPicker,
     clear(event) {
       event?.stopPropagation();
-      if (!required && model) change(null);
+      if (!fieldFlag(props.required) && model) change(null);
     },
   }));
   const pickerLabel = t('core.validator.hex-color.name');
