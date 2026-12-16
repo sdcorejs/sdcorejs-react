@@ -718,6 +718,39 @@ test('inline input conditions keep the menu reachable and restore keyboard editi
   await expect(page.locator('.feedback')).toContainText('EQUAL · model = "Huế"');
 });
 
+test('number conditions retain zero, clear only on request and reopen the editor by keyboard', async ({
+  page,
+}) => {
+  await page.goto('/#operator');
+  const section = page.getByRole('region', { name: 'Bộ lọc số tiền' });
+  const box = section.getByRole('textbox', { name: 'Số tiền' });
+  const menu = section.getByRole('button', { name: /Điều kiện/ });
+  await expect(box).toHaveValue('0');
+  await expect(section.locator('[data-autoid="forms-input-number-amount-operator"]')).toBeVisible();
+  await menu.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Lớn hơn', exact: true }).click();
+  await expect(box).toBeFocused();
+  await expect(section.getByRole('status')).toHaveText('GREATER_THAN · model = 0');
+  await menu.click();
+  await page.getByRole('menuitem', { name: 'Trống', exact: true }).click();
+  await expect(menu).toBeFocused();
+  await expect(box).toBeDisabled();
+  await expect(box).toHaveValue('');
+  await expect(section.getByRole('status')).toHaveText('NULL · model = null');
+  await inspect(page);
+  await menu.press('Enter');
+  await page.getByRole('menuitem', { name: 'Bằng', exact: true }).click();
+  await expect(box).toBeFocused();
+  await box.fill('500');
+  await expect(section.getByRole('status')).toHaveText('EQUAL · model = 500');
+  await section.getByRole('button', { name: 'Xóa', exact: true }).click();
+  await expect(box).toBeFocused();
+  await expect(section.getByRole('status')).toHaveText('EQUAL · model = null');
+  await page.getByRole('switch', { name: 'disabled', exact: true }).check();
+  await expect(menu).toBeDisabled();
+  await expect(box).toBeDisabled();
+});
+
 test('select conditions keep zero, lock an empty field and restore keyboard focus', async ({ page }) => {
   await page.goto('/#operator');
   const region = page.getByRole('region', { name: 'Bộ lọc vùng' });

@@ -156,3 +156,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-INPUT-VERIFIED](checkpoints/P03-INPUT-VERIFIED.md) closes P03-015 for SdInput and its eleven previously verified mask exports. P03-016 covers the color editor and HEX pattern.
 
 [P03-COLOR-VERIFIED](checkpoints/P03-COLOR-VERIFIED.md) closes P03-016 for SdInputColor and SD_INPUT_COLOR_HEX_PATTERN after checking swatches, empty states, clears, inline mode, form names and picker delegation.
+
+[P03-NUMBER-CONDITIONS](checkpoints/P03-NUMBER-CONDITIONS.md) implements the numeric operator properties and callback, preserving zero, inline access and form state. P03-017 remains under review.

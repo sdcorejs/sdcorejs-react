@@ -62,6 +62,11 @@ try {
    ref={(field: SdAutocompleteRef<CityRow>|null)=>{field?.selected?.id.toFixed()}} />
  // @ts-expect-error an autocomplete commits one key at a time
  export const multiLookup = <SdAutocomplete model={[0]} />
+ import { SdInputNumber, type SdInputNumberRef } from '@sdcorejs/react/forms/input-number'
+ export const AmountFilter = <SdInputNumber label="Amount" model={0} operator="EQUAL" operators={['EQUAL','GREATER_THAN','NULL']} onOperatorChange={op=>op?.toLowerCase()} onModelChange={v=>v?.toFixed()} required="" readonly="false" clearable="true" disabled={null} blurOnEnter="false" hideInlineError="false" />
+ export function clearAmount(ref:SdInputNumberRef,e:Event){ref.clear(e)}
+ // @ts-expect-error use an SD operator value
+ export const InvalidAmountFilter = <SdInputNumber operator="GT" />
  import { SdInputColor, type SdInputColorRef, SD_INPUT_COLOR_HEX_PATTERN } from '@sdcorejs/react/forms/input-color'
  import { SdInput, SD_INPUT_MASKS, sdResolveInputMask, sdCreateInputMask, type SdInputMask, type SdInputMaskPreset, type SdInputMaskAdapter, type SdInputMaskInputMode, type SdInputMaskStatus, type SdInputMaskToken, type SdCreateInputMaskOptions, type SdInputMaskResult } from '@sdcorejs/react/forms/input'
  const preset: SdInputMaskPreset = 'VN_PHONE'
@@ -290,6 +295,7 @@ try {
  assert.match(imported,/data-count="3"/)
  assert.match(imported,/data-autoid="forms-chip-codes-more"/)
  assert.equal(root.SdInput,SdInput)
+ assert.match(renderToString(h(root.SdInputNumber,{model:0,operator:'NULL',operators:['EQUAL','NULL'],autoId:'cost'})),/forms-input-number-cost-operator/)
  const colors = await import('@sdcorejs/react/forms/input-color')
  assert.equal(root.SdInputColor, colors.SdInputColor)
  assert.equal(root.SD_INPUT_COLOR_HEX_PATTERN, colors.SD_INPUT_COLOR_HEX_PATTERN)

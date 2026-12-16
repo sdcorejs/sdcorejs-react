@@ -84,3 +84,9 @@ export interface SdInputProps
   onSdBlur?: (model: string | null | undefined) => void;
   onKeyupEnter?: (model: string | null | undefined) => void;
 }
+
+/** Internal shared attribute inputs for the text and numeric editors. */
+export type InputFlags = Pick<
+  SdInputProps,
+  'disabled' | 'readonly' | 'required' | 'clearable' | 'blurOnEnter' | 'hideInlineError'
+>;

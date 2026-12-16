@@ -3,13 +3,19 @@ import { useId, useEffect, useRef, useState, useImperativeHandle } from 'react';
 import { Input, Tooltip, type InputRef } from 'antd';
 import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
 import { useSdCore } from '../../../core/index.js';
-import { useSdFormControl } from '../../models/index.js';
-import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
+import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
+import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
+import { useFormControlState } from '../../models/src/form-control.js';
+import { inputFlags, inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
 import { numberAdapter } from './number.adapter.js';
 import type { SdInputNumberProps } from './input-number.types.js';
 
 /** Number editor with localized grouping, sign constraints and paste-aware precision. */
-export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
+export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
+  const props = { ...options, ...inputFlags(options) };
+  const { chip, locked } = useFieldOperator(props);
+  const condition = useRef<SdOperatorRef>(null);
+  const automationId = props.autoId ? 'forms-input-number-' + props.autoId : undefined;
   const {
     configuration,
     i18n: { t },
@@ -30,25 +36,36 @@ export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
         : max !== undefined && model > max
           ? t('core.form.input-number.max', { max })
           : undefined;
-  const field = useSdFormControl<number>({
-    ...props,
-    name: props.name ?? id,
-    validationError,
-    requiredMessage: t('core.form.input-number.required'),
-  });
+  const field = useFormControlState<number>(
+    {
+      ...props,
+      name: props.name ?? id,
+      validationError,
+      requiredMessage: t('core.form.input-number.required'),
+    },
+    locked,
+  );
   const { isInline, isViewed, required, disabled, readonly } = field;
   const error = field.touched && field.errorMessage;
-  const editable = !readonly && !disabled && !isViewed;
+  const canChoose = !props.disabled && !readonly && !isViewed;
+  const editable = canChoose && !locked;
   const input = useRef<InputRef>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const composing = useRef(false);
+  useEffect(() => {
+    if (!editable) {
+      composing.current = false;
+      clearTimeout(timer.current);
+    }
+  }, [editable]);
   const [draft, setDraft] = useState<{ display: string; value: typeof model; format: typeof format }>();
   if (draft && (!Object.is(draft.value, model) || draft.format !== format || !editable)) setDraft(undefined);
   const display = draft?.display ?? adapter.format(model);
-  function change(next: number | null) {
-    if (!editable || Object.is(model ?? null, next)) return;
-    field.markAsDirty();
+  function emitValue(next: number | null, source: 'editor' | 'condition' = 'editor') {
+    if (Object.is(model ?? null, next)) return;
+    // A filter change clears the numeric value but preserves its previous dirty state in v19.
+    if (source === 'editor') field.markAsDirty();
     props.onModelChange?.(next);
     props.onSdChange?.(next);
   }
@@ -60,13 +77,13 @@ export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
     }
     if (!text) {
       setDraft(undefined);
-      change(null);
+      emitValue(null);
       return;
     }
     const next = adapter.parse(text, paste);
     if (!next) return;
     setDraft({ ...next, format });
-    change(next.value);
+    emitValue(next.value);
     let left = adapter.ungroup(text.slice(0, end ?? text.length)).length;
     let caret = 0;
     while (caret < next.display.length && left > 0) if (next.display[caret++] !== thousandsSeparator) left--;
@@ -75,11 +92,16 @@ export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
       if (node?.value === next.display) node.setSelectionRange(caret, caret);
     });
   }
-  function clear() {
-    if (!editable || required || model == null) return;
+  function clearValue(source: 'editor' | 'condition') {
     setDraft(undefined);
-    change(null);
+    if (model == null) return;
+    emitValue(null, source);
     props.onCleared?.();
+  }
+  function clear(event?: Pick<Event, 'stopPropagation'>) {
+    event?.stopPropagation();
+    if (!editable || model == null) return;
+    clearValue('editor');
     input.current?.focus();
   }
   function blur() {
@@ -122,7 +144,7 @@ export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
       <div
         className="sd-input__field"
         data-floating={!!label && floating}
-        data-raised={!!display || !!props.placeholder || props.floatLabel === 'always'}
+        data-raised={chip || !!display || !!props.placeholder || props.floatLabel === 'always'}
       >
         {label && (
           <FieldLabel
@@ -137,7 +159,29 @@ export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
           ref={input}
           name={field.name}
           value={display}
-          placeholder={props.placeholder || (floating || isInline ? label : undefined) || ''}
+          placeholder={props.placeholder || (!chip && (floating || isInline) ? label : undefined) || ''}
+          prefix={
+            chip ? (
+              <SdOperator
+                ref={condition}
+                model={props.operator}
+                operators={props.operators}
+                active={model != null}
+                size={size === 'sm' ? 'sm' : 'md'}
+                disabled={props.disabled}
+                readonly={readonly}
+                autoId={automationId ? automationId + '-operator' : undefined}
+                onModelChange={props.onOperatorChange}
+                onChosen={(value) => {
+                  if (!canChoose) return;
+                  if (noData(value)) {
+                    clearValue('condition');
+                    queueMicrotask(() => condition.current?.focus());
+                  } else queueMicrotask(() => input.current?.focus());
+                }}
+              />
+            ) : undefined
+          }
           size={inputSizes[size]}
           variant={
             isInline
@@ -158,7 +202,7 @@ export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
           aria-invalid={!!error || undefined}
           aria-busy={field.pending || undefined}
           aria-describedby={error ? id + '-error' : helperText ? id + '-hint' : undefined}
-          data-autoid={props.autoId ? 'forms-input-number-' + props.autoId : undefined}
+          data-autoid={automationId}
           data-empty={String(model == null)}
           data-value={model ?? ''}
           data-disabled={String(disabled)}
@@ -167,9 +211,10 @@ export function SdInputNumber({ ref, ...props }: SdInputNumberProps) {
           data-error-message={field.errorMessage}
           onChange={(event) => read(event.currentTarget.value, event.currentTarget.selectionStart)}
           onCompositionStart={() => {
-            composing.current = true;
+            if (editable) composing.current = true;
           }}
           onCompositionEnd={(event) => {
+            if (!composing.current) return;
             composing.current = false;
             setDraft(undefined);
             read(event.currentTarget.value, event.currentTarget.selectionStart);

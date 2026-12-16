@@ -10870,12 +10870,11 @@
         "floatLabel",
         "labelPlacement",
         "inputmode",
-        "model"
-      ],
-      "missingProperties": [
+        "model",
         "operators",
         "operator"
       ],
+      "missingProperties": [],
       "implementedEvents": [
         "modelChange",
         "sdChange",
@@ -10883,16 +10882,16 @@
         "sdBlur",
         "keyupEnter",
         "cleared",
-        "sdFocusForceBlur"
-      ],
-      "missingEvents": [
+        "sdFocusForceBlur",
         "operatorChange"
       ],
+      "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "React protects readonly fields and keeps conditions accessible in inline mode. A filter change preserves the previous dirty state. Explicit editor clears mark a changed number dirty. Numeric editing remains under review."
       ],
       "verification": [
-        "forms/input-number/src/input-number.component.spec.tsx"
+        "forms/input-number/src/input-number.component.spec.tsx",
+        "forms/input-number/src/input-number.operator.spec.tsx"
       ]
     },
     {

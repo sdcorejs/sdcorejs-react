@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   SdOperator,
   SdInput,
+  SdInputNumber,
   SdDate,
   SdDateRange,
   type SdDateRangeModelValue,
@@ -15,6 +16,8 @@ export default function OperatorDemo() {
   const [value, setValue] = useState<string | null>('Hà Nội');
   const [op, change] = useState<Operator | undefined>('CONTAIN');
   const [inline, setInline] = useState(false);
+  const [amount, setAmount] = useState<number | null>(0);
+  const [amountOperator, setAmountOperator] = useState<Operator | undefined>('EQUAL');
   const [region, setRegion] = useState<SdSelectValue>(0);
   const [regionOperator, setRegionOperator] = useState<Operator | undefined>('EQUAL');
   const [day, setDay] = useState<string | null>('2026/03/07');
@@ -45,6 +48,8 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           setInline(false);
           change('CONTAIN');
           setValue('Hà Nội');
+          setAmount(0);
+          setAmountOperator('EQUAL');
           setRegion(0);
           setRegionOperator('EQUAL');
           setDay('2026/03/07');
@@ -162,6 +167,29 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           />
           <output>
             {periodOperator} · model = {JSON.stringify(period)}
+          </output>
+        </div>
+      </section>
+      <section aria-label="Bộ lọc số tiền">
+        <h2>Điều kiện cho số tiền</h2>
+        <p>
+          Giá trị 0 vẫn là một số. Chọn “Lớn hơn” để giữ mốc 0 hoặc “Trống” để lọc các dòng chưa có số tiền.
+        </p>
+        <div className="input-example">
+          <SdInputNumber
+            label="Số tiền"
+            autoId="amount"
+            clearable
+            name="amount"
+            model={amount}
+            onModelChange={setAmount}
+            disabled={disabled}
+            operators={['EQUAL', 'GREATER_THAN', 'NULL', 'NOT_NULL']}
+            operator={amountOperator}
+            onOperatorChange={setAmountOperator}
+          />
+          <output>
+            {amountOperator} · model = {JSON.stringify(amount)}
           </output>
         </div>
       </section>

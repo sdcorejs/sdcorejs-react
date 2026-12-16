@@ -1,5 +1,6 @@
 import type { Ref, ReactNode, HTMLAttributes } from 'react';
-import type { Size } from '@sdcorejs/utils/models';
+import type { InputFlags } from '../../input/src/input.model.js';
+import type { Operator, Size } from '@sdcorejs/utils/models';
 import type {
   ISdFormConfiguration,
   SdFormControl,
@@ -12,14 +13,23 @@ export interface SdInputNumberRef {
   readonly thousandsSeparator: '.' | ',';
   focus(): void;
   blur(): void;
-  clear(): void;
+  clear(event?: Pick<Event, 'stopPropagation'>): void;
   reValidate(): void;
   enterInlineEdit(): void;
 }
 export interface SdInputNumberProps
   extends
     ISdFormConfiguration,
-    Omit<SdFormControlOptions<number>, 'validationError' | 'empty' | 'requiredMessage'> {
+    InputFlags,
+    Omit<
+      SdFormControlOptions<number>,
+      'validationError' | 'empty' | 'requiredMessage' | 'disabled' | 'readonly' | 'required'
+    > {
+  /** A single condition is implicit. Two or more choices show the condition menu. */
+  operators?: readonly Operator[];
+  operator?: Operator;
+  /** Fires before any model events from an explicit no-data choice. */
+  onOperatorChange?: (operator: Operator | undefined) => void;
   ref?: Ref<SdInputNumberRef>;
   id?: string;
   autoId?: string | null;
@@ -36,9 +46,6 @@ export interface SdInputNumberProps
   format?: '1,234,567.89' | '1.234.567,89';
   min?: number | string | null;
   max?: number | string | null;
-  clearable?: boolean;
-  hideInlineError?: boolean;
-  blurOnEnter?: boolean;
   hyperlink?: string | null;
   suffix?: ReactNode;
   renderView?: (value: number | null | undefined, display: string) => ReactNode;
