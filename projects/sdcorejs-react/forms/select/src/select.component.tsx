@@ -314,7 +314,6 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       open={open}
       openPanel={openPanel}
       query={searchText}
-      raised={chip || open || !!searchText}
       onKeyDownCapture={handleKeys}
       closedError={actions.closedError}
       prefix={

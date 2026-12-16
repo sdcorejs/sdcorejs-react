@@ -42,7 +42,9 @@ export interface SdInputNumberProps
   autoId?: string | null;
   'aria-label'?: string;
   label?: string;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always';
   helperText?: string;
   placeholder?: string;

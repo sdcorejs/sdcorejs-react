@@ -17,8 +17,6 @@
     gap: 8px;
   }
   &__field {
-    display: grid;
-    gap: 4px;
     min-width: 0;
     flex: 1 1 119px;
   }
@@ -29,8 +27,15 @@
   &__actions {
     display: flex;
     align-items: center;
-    min-height: 32px;
+    min-height: var(--sd-control-height-md, 40px);
+    margin-inline-start: auto;
     gap: 2px;
+  }
+  &[data-size='sm'] &__actions {
+    min-height: var(--sd-control-height-sm, 32px);
+  }
+  &[data-size='lg'] &__actions {
+    min-height: var(--sd-control-height-lg, 48px);
   }
   &-panel .sd-month__summary {
     min-height: 1.5em;

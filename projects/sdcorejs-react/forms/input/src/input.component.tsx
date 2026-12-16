@@ -21,7 +21,6 @@ export function SdInput({ ref, ...options }: SdInputProps) {
     model,
     type = 'text',
     label,
-    labelPlacement = 'float',
     size = 'md',
     maxlength,
     minlength,
@@ -179,8 +178,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
       }}
     />
   ) : undefined;
-  const floating = labelPlacement === 'float' && !isInline;
-  const placeholder = props.placeholder || (!chip && (floating || isInline) ? label : undefined) || '';
+  const placeholder = props.placeholder || (!chip && isInline ? label : undefined) || '';
   const appearance = props.appearance ?? props.form?.appearance ?? 'outline';
   const showClear = editable && props.clearable && !required && !empty;
   const clearText = t('core.form.select.clear');
@@ -249,19 +247,8 @@ export function SdInput({ ref, ...options }: SdInputProps) {
   };
   return (
     <div className="sd-input" data-size={size} data-inline={isInline}>
-      <div
-        className="sd-input__field"
-        data-floating={floating && !!label}
-        data-raised={chip || !!display || !!draft || props.floatLabel === 'always' || !!props.placeholder}
-      >
-        {label && (
-          <FieldLabel
-            id={id}
-            label={label}
-            required={required}
-            top={!isInline && props.labelPlacement === 'top'}
-          />
-        )}
+      <div className="sd-input__field">
+        {label && <FieldLabel id={id} label={label} required={required} />}
         {isInline ? (
           <span className="sd-input__inline">
             {conditionMenu}

@@ -48,8 +48,10 @@ describe('SdButton', () => {
         <SdButton type={type} prefixIcon="save" suffixIcon={<i>icon</i>} tooltip="Save" />,
       );
       const button = screen.getByRole('button', { name: 'Save' });
-      expect(button).toHaveAttribute('data-square', 'true');
+      expect(button).toHaveAttribute('data-square', 'false');
       expect(button.querySelectorAll('.sd-button__icon')).toHaveLength(2);
+      rerender(<SdButton type={type} prefixIcon="save" tooltip="Save" />);
+      expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('data-square', 'true');
       rerender(
         <SdButton
           type={type}

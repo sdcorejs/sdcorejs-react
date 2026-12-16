@@ -50,55 +50,45 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
-    height: var(--_height);
-    padding: 2px 16px;
-    font-size: var(--sd-font-size-16, 16px);
-    line-height: 1.25;
-    font-weight: 500;
-    white-space: nowrap;
-    color: var(--_ink);
-    background: transparent;
-    border: 1px solid transparent;
-    box-shadow: none;
-    &[data-size='sm'] {
-      padding-inline: 12px;
-      font-size: var(--sd-font-size-14, 14px);
-    }
     &[data-square='true'] {
       width: var(--_height);
       padding: 0;
     }
-    &[data-type='fill'] {
-      background: var(--_ink);
-      color: var(--_contrast);
-    }
-    &[data-type='light'] {
-      background: var(--_light);
-    }
-    &[data-type='outline'] {
-      color: var(--_outline);
-      border-color: var(
-        --sd-button-outline-border,
-        color-mix(in srgb, var(--sd-border-strong, #74777f) 86%, var(--sd-surface, #fdfbff))
-      );
-      &:focus-visible {
-        outline-color: var(--sd-button-outline-focus, var(--sd-focus-ring-color, var(--sd-primary, #005cbb)));
+    // Ant owns the default shape, spacing, typography and primary interaction states.
+    // SD supplies additional semantic colors outside Ant's primary palette.
+    &:not([data-color='primary']):enabled {
+      color: var(--_ink);
+      &[data-type='fill'] {
+        background: var(--_ink);
+        color: var(--_contrast);
+      }
+      &[data-type='light'] {
+        background: var(--_light);
+      }
+      &[data-type='outline'] {
+        color: var(--_outline);
+        border-color: var(--sd-button-outline-border, var(--_outline));
+      }
+      &:hover:not([aria-disabled='true']) {
+        &[data-type='fill'] {
+          background: color-mix(in srgb, var(--_ink) 92%, var(--_contrast));
+        }
+        &:not([data-type='fill']) {
+          background: color-mix(in srgb, var(--_ink) 12%, var(--sd-surface, white));
+        }
+      }
+      &:active:not([aria-disabled='true']) {
+        &[data-type='fill'] {
+          background: color-mix(in srgb, var(--_ink) 88%, black);
+        }
+        &:not([data-type='fill']) {
+          background: color-mix(in srgb, var(--_ink) 20%, var(--sd-surface, white));
+        }
       }
     }
     &:focus-visible {
       outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, var(--sd-primary, #005cbb));
       outline-offset: 2px;
-    }
-    &:hover:not([aria-disabled='true']) {
-      box-shadow: inset 0 0 0 var(--_height) color-mix(in srgb, currentColor 8%, transparent);
-      &[data-type='outline'] {
-        box-shadow: inset 0 0 0 var(--_height)
-          color-mix(
-            in srgb,
-            currentColor calc(var(--sd-button-outline-hover-opacity, 0.02) * 100%),
-            transparent
-          );
-      }
     }
     &[data-loading='true'] {
       cursor: wait;
@@ -108,16 +98,6 @@
     }
     &:disabled {
       pointer-events: none;
-      color: var(--sd-disabled-text, #74777f);
-      background: var(--sd-disabled-bg, #e7e8ed);
-      border-color: var(--sd-border, #c4c6d0);
-      &[data-type='outline'],
-      &[data-type='text'] {
-        background: transparent;
-      }
-      &[data-color='secondary'][data-type='text'][data-square='true'] .sd-button__icon {
-        opacity: 0.5;
-      }
     }
   }
 

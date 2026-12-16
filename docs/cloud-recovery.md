@@ -14,6 +14,10 @@ git branch -vv
 
 The expected origin is `https://github.com/sdcorejs/sdcorejs-reactjs.git`. Stop unrelated edits if the remote or branch is unexpected. A Cloud checkout can have a main-only refspec. The explicit fetch covers this case.
 
+## Repository name
+
+The intended GitHub name is `sdcorejs/sdcorejs-react`, paired with `sdcorejs/sdcorejs-angular`. Keep the package name `@sdcorejs/react`. Check `gh api repositories/1220483318 --jq .full_name` before changing the Git remote or public links. Preserve the existing Cloud mount required by the maintenance helper. After the rename, verify the new Pages project path and refresh the public links. The live check recognizes both names for this repository ID.
+
 ## Switch safely
 
 If already on the development branch, inspect local changes and compare both tips before integrating. If the local branch exists, switch to it when safe. If it does not, run `git switch --track origin/codex/core-react-roadmap`. On a clean branch that is only behind, use `git merge --ff-only origin/codex/core-react-roadmap`. Preserve and reconcile any divergent local commits.

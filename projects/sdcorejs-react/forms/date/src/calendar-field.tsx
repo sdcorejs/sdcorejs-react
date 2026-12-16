@@ -70,10 +70,7 @@ export function CalendarField(params: CalendarFieldProps) {
     return link ? <a href={link}>{rendered}</a> : rendered;
   }
 
-  const caption =
-    props.renderLabel && (isInline || isViewed || props.labelPlacement === 'top')
-      ? props.renderLabel(label)
-      : label;
+  const caption = props.renderLabel ? props.renderLabel(label) : label;
   if (isViewed || (isInline && readonly)) {
     return (
       <div className={'sd-input sd-' + kind}>
@@ -82,7 +79,6 @@ export function CalendarField(params: CalendarFieldProps) {
       </div>
     );
   }
-  const floating = !!label && props.labelPlacement !== 'top' && !isInline;
   const pickerTitle = t(kind === 'date' ? 'core.form.date.open-picker' : 'core.form.datetime.open-picker');
   const auto = autoId ? 'forms-' + kind + '-' + autoId : undefined;
   const data = {
@@ -164,17 +160,13 @@ export function CalendarField(params: CalendarFieldProps) {
   }
   return (
     <div className={'sd-input sd-' + kind} data-size={size} data-inline={isInline}>
-      <div
-        className="sd-input__field"
-        data-floating={floating && !!label}
-        data-raised={!!text || !!props.placeholder || props.floatLabel === 'always' || !!prefix}
-      >
-        {props.renderLabel && props.labelPlacement === 'top' ? (
+      <div className="sd-input__field">
+        {props.renderLabel ? (
           <label htmlFor={id} className="sd-input__label">
             {caption}
           </label>
         ) : (
-          label && <FieldLabel label={label} id={id} required={required} top={!isInline && !floating} />
+          label && <FieldLabel label={label} id={id} required={required} />
         )}
         <Input
           ref={input}

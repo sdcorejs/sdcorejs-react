@@ -223,9 +223,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
   const cameraTitle = t('core.component.scan-input.camera.open');
   return (
     <div className="sd-scan-input sd-input" data-busy={busy} data-size={size} data-invalid={!!error}>
-      {label && (
-        <FieldLabel label={label} id={id} required={field.required} top={props.labelPlacement === 'top'} />
-      )}
+      {label && <FieldLabel label={label} id={id} required={field.required} />}
       <div className="sd-scan-input__bar">
         {!camera.only && (
           <>

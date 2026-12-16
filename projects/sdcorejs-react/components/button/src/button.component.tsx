@@ -24,8 +24,9 @@ export function SdButton(props: SdButtonProps) {
   const { label, entries, hasActions } = splitChildren(props.children);
   const prefix = icon(prefixIcon, fontSet);
   const suffix = icon(suffixIcon, fontSet);
-  const square = !!(prefix || suffix) && !title && !label.length;
-  const name = hasActions ? title || tooltip || undefined : square ? tooltip || undefined : undefined;
+  const iconOnly = !!(prefix || suffix) && !title && !label.length;
+  const square = iconOnly && !(prefix && suffix);
+  const name = hasActions ? title || tooltip || undefined : iconOnly ? tooltip || undefined : undefined;
   const indicator = indicatorText(props.indicator, props.indicatorMax);
   const indicatorId = useId();
   const menuId = useId();
@@ -65,7 +66,6 @@ export function SdButton(props: SdButtonProps) {
       variant={variants[type]}
       color={colors[color]}
       size={sizes[size]}
-      shape="round"
       autoInsertSpace={false}
       disabled={disabled}
       block={block}
@@ -122,7 +122,7 @@ export function SdButton(props: SdButtonProps) {
         {loading ? <LoadingOutlined className="sd-button__spinner" aria-hidden="true" /> : prefix}
         {(title || label.length > 0) && <span className="sd-button__label">{title || label}</span>}
         {!loading && suffix}
-        {hasActions && !square && !suffix && (
+        {hasActions && !iconOnly && !suffix && (
           <DownOutlined className="sd-button__chevron" aria-hidden="true" />
         )}
       </span>
@@ -143,7 +143,12 @@ export function SdButton(props: SdButtonProps) {
       }}
     >
       {tooltip ? (
-        <Tooltip title={tooltip} placement="top" trigger={['hover', 'focus']} open={menu ? false : undefined}>
+        <Tooltip
+          title={tooltip}
+          placement={iconOnly && hasActions ? 'bottom' : 'top'}
+          trigger={['hover', 'focus']}
+          open={menu ? false : undefined}
+        >
           {button}
         </Tooltip>
       ) : (

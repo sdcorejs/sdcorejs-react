@@ -14,4 +14,4 @@ import { SdBadgePicker } from '@sdcorejs/react/components/badge';
 <SdBadgePicker label="Style" required previewTitle="Ready" onSdChange={console.log} />
 ```
 
-React props replace imperative Angular form writes. A native trigger and radio buttons replace the internal Material directive. Exact Material floating-label geometry and programmatic form writes remain outside this port.
+React props replace imperative Angular form writes. A native trigger and radio buttons replace the internal Material directive. A separate label focuses the trigger. The placeholder stays visible while empty. The parent owns programmatic form writes.

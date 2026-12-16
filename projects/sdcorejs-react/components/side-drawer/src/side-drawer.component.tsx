@@ -1,5 +1,6 @@
 import { Drawer } from 'antd';
 import {
+  drawerStyles,
   names,
   OverlayContent,
   useVisibility,
@@ -26,7 +27,8 @@ export function SdSideDrawer({ ref, ...props }: SdSideDrawerProps) {
       onClose={close}
       afterOpenChange={afterOpenChange}
       title={title || undefined}
-      closable={!hideClose}
+      closable={hideClose ? false : { placement: 'end' }}
+      styles={drawerStyles}
       keyboard={!disableBackdropClose}
       mask={{ closable: !disableBackdropClose }}
       getContainer={container ?? undefined}

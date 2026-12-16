@@ -2,7 +2,7 @@
 
 ## Objective and scope
 
-Reproduce presentation, navigation, layout and overlays. Follow the detailed scope in [the brief](MASTER-PROMPT.md), part 07. Use the symbol-to-task assignments in [the manifest](../parity/angular-baseline.json).
+Preserve Angular layout, API, navigation and overlay behavior. Use [Ant Design presentation and interaction states](../conventions/react-controls.md) for React. Follow the detailed scope in [the brief](MASTER-PROMPT.md), part 07. Use the symbol-to-task assignments in [the manifest](../parity/angular-baseline.json).
 
 ## Dependencies and Angular reference
 

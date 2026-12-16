@@ -26,7 +26,9 @@ export interface SdTextareaProps
   label?: string | null;
   helperText?: string | null;
   placeholder?: string | null;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always';
   size?: Size;
   rows?: number;

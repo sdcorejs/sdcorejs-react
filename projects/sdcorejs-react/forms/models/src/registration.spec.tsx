@@ -107,7 +107,7 @@ it('inherits the form appearance unless the field overrides it and keeps top lab
   const field = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Street' });
   const variant = () => field().closest('.sd-input__control');
   expect(variant()?.classList.contains('ant-input-filled')).toBe(true);
-  expect(field().placeholder).toBe('Street');
+  expect(field().placeholder).toBe('');
   view.rerender(<Demo fill override="outline" />);
   expect(variant()?.classList.contains('ant-input-outlined')).toBe(true);
   expect(field().placeholder).toBe('');

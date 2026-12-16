@@ -130,7 +130,6 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
       open={open}
       openPanel={openPanel}
       query={composition?.draft ?? query}
-      raised={open}
       onCompositionStartCapture={(event) => {
         if (!editable || !(event.target instanceof HTMLInputElement) || event.target.id !== id) return;
         setOpen(true);

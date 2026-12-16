@@ -19,7 +19,9 @@ export interface ChipOptions<V, M> extends Omit<
   autoId?: string | null;
   'aria-label'?: string;
   label?: string | null;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always' | null;
   placeholder?: string | null;
   size?: Size | null;

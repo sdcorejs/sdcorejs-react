@@ -1,5 +1,6 @@
-.sd-overlay-content {
-  padding: 4px;
+.sd-core.sd-overlay-content {
+  background-color: transparent;
+  padding-block: 4px;
   min-width: 0;
 }
 @media (max-width: 700px) {

@@ -12,7 +12,7 @@ The reference is [Angular v19 forms/input](https://github.com/sdcorejs/sdcorejs-
 | `form`, `name`, `autoId` | Optional [form registry](../models/sd-form-control.md), native name and `data-autoid="forms-input-…"` | Registration follows the name and form. Passwords omit `data-value`. |
 | `required`, `minlength`, `maxlength`, `mask`, `pattern` | Synchronous SD validation, Ant error status | Required comes first. Positive length limits validate the raw value without truncating it. A mask can limit display length. A pattern accepts a utils preset or regex source. `patternErrorMessage` overrides the translated message. |
 | `inlineError`, `validator`, `hideInlineError` | Server message or custom validator, error below field or accessible tooltip | Errors appear when the raw control is touched or dirty. Synchronous failures skip custom validation. Async results for obsolete models are ignored. |
-| `label`, `labelPlacement`, `floatLabel`, `helperText`, `placeholder` | Native label, stable hint and error IDs | Default floating label uses the label as fallback placeholder. Top placement keeps placeholder independent. Error replaces hint. |
+| `label`, `labelPlacement`, `floatLabel`, `helperText`, `placeholder` | Native label, stable hint and error IDs | The label stays above the editor. Only the explicit placeholder appears inside an ordinary field. Legacy placement and float flags have no visual effect. Error replaces hint. |
 | `type`, `inputmode`, `autocomplete` | Native attributes on Ant Input | Defaults to text. Mask uses text and its own keyboard hint. Type alone adds no SD pattern. |
 | `size`, `appearance` | Ant small, middle or large and outlined or filled variants | Defaults to `md`, `outline`. |
 | `readonly`, `disabled`, `viewed` | Read-only editor, disabled editor, static text or borderless inline editor | Read-only remains focusable. Disabled excludes validation. Disabled inline becomes static. |
@@ -42,7 +42,7 @@ export function Contact() {
   const [value, setValue] = useState<string | null>(null);
   return (
     <form noValidate onReset={() => { setValue(null); form.reset(); }}>
-      <SdInput ref={phone} form={form} name="phone" label="Phone" labelPlacement="top"
+      <SdInput ref={phone} form={form} name="phone" label="Phone"
         mask="VN_PHONE" autocomplete="tel" helperText="Enter ten digits"
         model={value} onModelChange={setValue} clearable />
       <button type="button" onClick={() => form.markAllAsTouched()}>Check</button>

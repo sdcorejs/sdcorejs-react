@@ -319,13 +319,14 @@ it('raises empty endpoint labels on request and links a single hidden error to b
   );
   const inputs = screen.getAllByRole('textbox');
   expect(screen.getByText('Period dates')).toBeVisible();
-  expect(inputs[0]?.closest('[data-raised]')).toHaveAttribute('data-raised', 'false');
+  for (const field of inputs)
+    expect(field.closest('.sd-input__field')?.querySelector('label')).toHaveAttribute('for', field.id);
   await user.click(inputs[0]!);
   await user.tab();
   const error = screen.getByRole('alert');
   expect(error).toHaveClass('sd-input__hidden');
   for (const field of inputs) expect(field).toHaveAccessibleDescription(error.textContent!);
   rerender(<SdDateRange required label="Period" floatLabel="always" model={{ from: '2026/03/07' }} />);
-  for (const field of inputs) expect(field.closest('[data-raised]')).toHaveAttribute('data-raised', 'true');
+  for (const field of inputs) expect(field.closest('[data-raised],[data-floating]')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Xóa khoảng ngày' })).toBeNull();
 });

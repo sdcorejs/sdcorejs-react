@@ -1,5 +1,7 @@
 # SdModal
 
+Use the Ant Design header with the close action at the trailing edge. The legacy `color` prop remains accepted and adds no title divider. The bottom sheet shares its close placement with the side drawer.
+
 Source [Angular v19 modal](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/components/modal). Compared source, template, styles, component spec and the pattern form rules. Status is partial.
 
 | Source | React contract and checks |

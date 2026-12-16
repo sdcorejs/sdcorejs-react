@@ -413,7 +413,6 @@ function TrainingDays() {
         <SdChipCalendar
           autoId="lessons"
           label="Ngày học"
-          labelPlacement="top"
           startAt="2026/03/08"
           maxVisible={1}
           minCount={2}
@@ -492,7 +491,6 @@ function TopicPreview() {
         />
         <SdChip
           label="Chuyên đề"
-          labelPlacement="top"
           renderLabel={(label) => <strong>{label} đã lưu</strong>}
           model={topics}
           viewed

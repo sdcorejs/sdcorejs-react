@@ -165,28 +165,16 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
       </div>
     );
   }
-  const floating = props.labelPlacement !== 'top' && !isInline;
   return (
     <div className="sd-input sd-input-number" data-inline={isInline} data-size={size}>
-      <div
-        className="sd-input__field"
-        data-floating={!!label && floating}
-        data-raised={chip || !!display || !!props.placeholder || props.floatLabel === 'always'}
-      >
-        {label && (
-          <FieldLabel
-            id={id}
-            label={label}
-            required={required}
-            top={!isInline && props.labelPlacement === 'top'}
-          />
-        )}
+      <div className="sd-input__field">
+        {label && <FieldLabel id={id} label={label} required={required} />}
         <Input
           id={id}
           ref={input}
           name={field.name}
           value={display}
-          placeholder={props.placeholder || (!chip && (floating || isInline) ? label : undefined) || ''}
+          placeholder={props.placeholder || (!chip && isInline ? label : undefined) || ''}
           prefix={
             chip ? (
               <SdOperator

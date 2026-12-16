@@ -2,6 +2,12 @@ import { useState, useRef, useLayoutEffect, useImperativeHandle, type ReactNode,
 import { useSdCore } from '../../../core/index.js';
 import { themeStyle } from '../../../assets/theme.js';
 
+export const drawerStyles = {
+  header: { borderBlockEnd: 0, paddingBlock: 12 },
+  body: { paddingBlockStart: 0 },
+  close: { width: 40, height: 40, marginInlineEnd: -8, flexShrink: 0 },
+};
+
 export interface OverlayRef {
   readonly isOpened: boolean;
   open(): void;

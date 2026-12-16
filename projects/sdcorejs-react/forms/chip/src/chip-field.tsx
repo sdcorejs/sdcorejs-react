@@ -132,7 +132,6 @@ interface FieldProps<V extends SdChipValue, M> {
   values: readonly V[];
   displayValues?: readonly V[];
   preview?: () => ReactNode;
-  hasDraft?: boolean;
   id: string;
   text: (v: V) => string;
   duplicate?: V;
@@ -165,7 +164,6 @@ export function ChipField<V extends SdChipValue, M>({
   values,
   displayValues = values,
   preview,
-  hasDraft,
   text,
   duplicate,
   inputError,
@@ -210,9 +208,6 @@ export function ChipField<V extends SdChipValue, M>({
       </div>
     );
   }
-  const top = options.labelPlacement === 'top';
-  const floating = !!label && !top && !isInline;
-  const raised = options.floatLabel === 'always' || !!values.length || !!hasDraft;
   const expanded = calendar?.open ?? within;
   const shown = expanded || maxVisible == null || maxVisible < 0 ? values : values.slice(0, maxVisible);
   const more = values.length - shown.length;
@@ -242,27 +237,25 @@ export function ChipField<V extends SdChipValue, M>({
         if (!preview) blur?.();
       }}
     >
-      {top &&
-        (options.renderLabel ? (
-          <label className="sd-input__label" htmlFor={preview ? undefined : id}>
-            {options.renderLabel(label ?? undefined)}
-          </label>
+      {options.renderLabel ? (
+        <label className="sd-input__label" htmlFor={preview ? undefined : id}>
+          {options.renderLabel(label ?? undefined)}
+        </label>
+      ) : (
+        label &&
+        (preview ? (
+          <span className="sd-input__label">{label}</span>
         ) : (
-          label &&
-          (preview ? (
-            <span className="sd-input__label">{label}</span>
-          ) : (
-            <FieldLabel label={label} required={required} id={id} top />
-          ))
-        ))}
+          <FieldLabel label={label} required={required} id={id} />
+        ))
+      )}
       {preview ? (
         <button type="button" className="sd-chip-field__preview" disabled={disabled} onClick={focus}>
           {preview()}
         </button>
       ) : (
         <>
-          <div className="sd-input__field" data-floating={floating} data-raised={raised}>
-            {!top && label && <FieldLabel label={label} required={required} id={id} top={false} />}
+          <div className="sd-input__field">
             <div
               className="sd-chip-field__row"
               data-open={calendar?.open}

@@ -26,7 +26,7 @@
       cursor: not-allowed;
     }
   }
-  &:focus-within {
+  &:has(.sd-inline-text__input:focus) {
     outline: 2px solid var(--sd-focus-ring-color, #005cbb);
     outline-offset: 2px;
   }

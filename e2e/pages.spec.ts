@@ -5,7 +5,9 @@ const { version } = JSON.parse(readFileSync('projects/sdcorejs-react/package.jso
   version: string;
 };
 const deployed = process.env.SDCOREJS_PAGES_LIVE === '1';
-const prefix = '/sdcorejs-reactjs/';
+// The repository rename changes the public project path. Keep both destinations fixed.
+const prefix =
+  process.env.GITHUB_REPOSITORY === 'sdcorejs/sdcorejs-react' ? '/sdcorejs-react/' : '/sdcorejs-reactjs/';
 const site = deployed ? 'https://sdcorejs.github.io' + prefix : prefix;
 
 test('GitHub Pages serves the beta guide and demos under the project path', async ({ page, request }) => {
@@ -46,5 +48,16 @@ test('GitHub Pages serves the beta guide and demos under the project path', asyn
   await expect(page.locator('main>.sd-core')).toHaveAttribute('data-sd-theme', 'dark');
   await page.goto(site + '#booking');
   await expect(page.getByRole('form', { name: 'Lịch đào tạo' })).toBeVisible();
+  await page.goto(site + '#operator');
+  const field = page.locator('.stage .sd-input__field');
+  await expect(field.locator('.sd-label--field label')).toHaveText('Địa chỉ');
+  await field.getByRole('textbox').click();
+  const label = (await field.locator('label').boundingBox())!;
+  expect(label.y + label.height).toBeLessThan((await field.locator('.sd-input__control').boundingBox())!.y);
+  await page.goto(site + '#table');
+  const search = page.locator('.sd-table .sd-search-field').first();
+  await search.locator('input').click();
+  await expect(search.locator('input')).toHaveCSS('outline-style', 'none');
+  await expect(search).not.toHaveCSS('box-shadow', 'none');
   expect(failures).toEqual([]);
 });

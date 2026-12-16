@@ -79,22 +79,10 @@ export function SdTextarea({ ref, ...props }: SdTextareaProps) {
         <span style={{ whiteSpace: 'pre-wrap' }}>{text || '--'}</span>
       </div>
     );
-  const floating = props.labelPlacement !== 'top' && !isInline;
   return (
     <div className="sd-input sd-textarea" data-size={size} data-inline={isInline}>
-      <div
-        className="sd-input__field"
-        data-floating={!!label && floating}
-        data-raised={!!text || !!props.placeholder || props.floatLabel === 'always'}
-      >
-        {label && (
-          <FieldLabel
-            id={id}
-            label={label}
-            required={required}
-            top={!isInline && props.labelPlacement === 'top'}
-          />
-        )}
+      <div className="sd-input__field">
+        {label && <FieldLabel id={id} label={label} required={required} />}
         <Input.TextArea
           ref={editor}
           id={id}
@@ -108,7 +96,7 @@ export function SdTextarea({ ref, ...props }: SdTextareaProps) {
           readOnly={readonly}
           autoComplete="off"
           spellCheck={false}
-          placeholder={props.placeholder || (floating || isInline ? label : undefined) || ''}
+          placeholder={props.placeholder || (isInline ? label : undefined) || ''}
           variant={
             isInline
               ? 'borderless'

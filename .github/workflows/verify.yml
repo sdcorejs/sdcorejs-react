@@ -30,7 +30,8 @@ jobs:
       - name: Check the deployed GitHub Pages showcase
         if: >-
           github.event_name == 'push' &&
-          github.repository == 'sdcorejs/sdcorejs-reactjs' &&
+          github.repository_id == '1220483318' &&
+          (github.repository == 'sdcorejs/sdcorejs-reactjs' || github.repository == 'sdcorejs/sdcorejs-react') &&
           contains(github.event.head_commit.message, '[check-pages]')
         env:
           SDCOREJS_PAGES_LIVE: '1'

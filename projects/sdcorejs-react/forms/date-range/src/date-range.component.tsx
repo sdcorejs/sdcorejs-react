@@ -1,3 +1,4 @@
+import { FieldLabel } from '../../label/src/label.component.js';
 import { useEffect, useId, useState, useRef, useImperativeHandle, type Ref, type ReactNode } from 'react';
 import { Input, type InputRef } from 'antd';
 import { CalendarOutlined, CloseOutlined, ExclamationCircleFilled } from '@ant-design/icons';
@@ -332,15 +333,8 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
               disabled={disabled}
             />
           ) : (
-            <div
-              className="sd-date-range__field sd-input__field"
-              key={side}
-              data-floating="true"
-              data-raised={!!text[side] || props.floatLabel === 'always'}
-            >
-              <label className="sd-input__label" htmlFor={id + side}>
-                {labels[side]}
-              </label>
+            <div className="sd-date-range__field sd-input__field" key={side}>
+              <FieldLabel id={id + side} label={labels[side]} required={false} />
               <Input
                 ref={side === 'from' ? first : undefined}
                 value={text[side]}

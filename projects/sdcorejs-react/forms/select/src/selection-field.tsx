@@ -19,10 +19,7 @@ export function editorProps<T, V>(
   return {
     id,
     'aria-label': props['aria-label'] || (!props.label ? props.placeholder || field.name : undefined),
-    'aria-labelledby':
-      !props['aria-label'] && props.label && !field.isInline && props.labelPlacement === 'top'
-        ? id + '-label'
-        : undefined,
+    'aria-labelledby': !props['aria-label'] && props.label && !field.isInline ? id + '-label' : undefined,
     'aria-required': field.required,
     'aria-readonly': field.readonly || undefined,
     'aria-describedby': error ? id + '-error' : props.helperText ? id + '-hint' : undefined,
@@ -62,7 +59,6 @@ export function SelectionField<T, V>({
   open,
   openPanel,
   query,
-  raised,
   closedError,
   onKeyDownCapture,
   onCompositionStartCapture,
@@ -82,7 +78,6 @@ export function SelectionField<T, V>({
   open: boolean;
   openPanel: () => void;
   query: string;
-  raised?: boolean;
   closedError?: ReactNode;
   onKeyDownCapture?: KeyboardEventHandler<HTMLDivElement>;
   onCompositionStartCapture?: CompositionEventHandler<HTMLDivElement>;
@@ -127,19 +122,8 @@ export function SelectionField<T, V>({
     );
   return (
     <div className="sd-input sd-selection" data-inline={isInline} data-size={props.size ?? 'md'}>
-      <div
-        className="sd-input__field"
-        data-floating={!!label && !isInline && props.labelPlacement !== 'top'}
-        data-raised={!!display || !!raised || !!props.placeholder || props.floatLabel === 'always'}
-      >
-        {label && (
-          <FieldLabel
-            id={id}
-            label={label}
-            required={required}
-            top={!isInline && props.labelPlacement === 'top'}
-          />
-        )}
+      <div className="sd-input__field">
+        {label && <FieldLabel id={id} label={label} required={required} />}
         <div
           className="sd-selection__row"
           onKeyDownCapture={onKeyDownCapture}

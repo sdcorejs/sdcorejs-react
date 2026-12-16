@@ -10,6 +10,7 @@ export interface SdTimeProps extends TimeProps<SdTimeModelValue> {
   ref?: Ref<SdTimeRef>;
   placeholder?: string;
   ariaLabel?: string;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always';
 }
 export interface SdTimeRef extends EditorRef {

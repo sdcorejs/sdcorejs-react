@@ -62,5 +62,10 @@ export function antTheme({ mode, tokens }: SdTheme): ThemeConfig {
     borderRadius: tokens.controlRadius,
     borderRadiusLG: tokens.panelRadius,
   };
-  return { algorithm: algorithms[mode], token };
+  return {
+    algorithm: algorithms[mode],
+    token,
+    // Ant tooltips use a dark spotlight in both themes, independent of the primary fill.
+    components: { Tooltip: { colorTextLightSolid: '#fff' } },
+  };
 }

@@ -90,7 +90,6 @@ function Schedule() {
         <div className="booking__grid">
           <SdInput
             form={form}
-            labelPlacement="top"
             label="Tên lớp"
             name="title"
             required
@@ -100,7 +99,6 @@ function Schedule() {
           />
           <SdAutocomplete
             form={form}
-            labelPlacement="top"
             label="Giảng viên"
             name="instructor"
             required
@@ -125,7 +123,6 @@ function Schedule() {
           <SdSelect
             form={form}
             label="Cơ sở"
-            labelPlacement="top"
             name="site"
             required
             disabled={online}

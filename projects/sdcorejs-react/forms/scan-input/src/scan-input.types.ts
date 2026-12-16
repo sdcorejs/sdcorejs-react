@@ -21,6 +21,7 @@ export interface SdScanInputProps extends Omit<
   id?: string;
   autoId?: string | null;
   label?: string | null;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
   placeholder?: string | null;
   helperText?: string | null;

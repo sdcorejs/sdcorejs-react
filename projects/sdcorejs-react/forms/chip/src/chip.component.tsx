@@ -128,7 +128,6 @@ export function SdChip({ ref, ...props }: SdChipProps) {
       values={chips}
       displayValues={values}
       preview={preview && props.renderPreview ? () => props.renderPreview?.(values) : undefined}
-      hasDraft={!!text}
       field={field}
       id={id}
       text={String}

@@ -63,9 +63,12 @@
     &[data-appearance='fill'] {
       background: color-mix(in srgb, currentColor 5%, transparent);
     }
-    &:focus-within {
-      outline: 2px solid var(--sd-focus-ring-color, #005cbb);
-      outline-offset: 1px;
+    &:has(.sd-chip-field__editor:focus) {
+      border-color: var(--sd-focus-ring-color, #005cbb);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--sd-focus-ring-color, #005cbb) 15%, transparent);
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+      }
     }
   }
   &[data-invalid='true'] &__row {

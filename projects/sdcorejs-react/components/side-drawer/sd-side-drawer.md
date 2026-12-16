@@ -1,5 +1,7 @@
 # SdSideDrawer
 
+The title and body share a leading edge. The close action follows the title at the trailing edge, including on phones.
+
 Source [Angular v19 side-drawer](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/components/side-drawer). Compared component, template, styles, focus, scroll lock specs and the drawer pattern. Status is partial.
 
 | Angular feature | React mapping |

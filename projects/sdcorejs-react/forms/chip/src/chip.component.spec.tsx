@@ -355,8 +355,8 @@ it('keeps labels linked and allows a viewed template to own its link', async () 
   expect(box()).toHaveFocus();
   expect(box()).toHaveAccessibleName('Custom Tags');
   rerender(<SdChip {...props} />);
-  expect(box()).toHaveAccessibleName('Tags');
-  expect(screen.queryByText('Custom Tags')).toBeNull();
+  expect(box()).toHaveAccessibleName('Custom Tags');
+  expect(screen.getByText('Custom Tags')).toBeVisible();
   rerender(
     <SdChip
       {...props}

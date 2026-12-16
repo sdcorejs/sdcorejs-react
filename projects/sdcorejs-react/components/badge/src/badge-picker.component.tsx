@@ -1,3 +1,4 @@
+import { SdLabel } from '../../../forms/label/index.js';
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { Popover } from 'antd';
 import { DownOutlined, StopOutlined } from '@ant-design/icons';
@@ -230,14 +231,8 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
       className="sd-badge-picker"
       data-size={size}
       data-appearance={props.appearance ?? props.form?.appearance ?? 'outline'}
-      data-placement={props.labelPlacement ?? 'float'}
     >
-      {props.label && (
-        <span>
-          {props.label}
-          {props.required ? ' *' : ''}
-        </span>
-      )}
+      <SdLabel for={id + '-trigger'} label={props.label} required={props.required} />
       <Popover
         content={<>{panel}</>}
         trigger="click"
@@ -251,6 +246,7 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
       >
         <button
           ref={trigger}
+          id={id + '-trigger'}
           type="button"
           role="combobox"
           aria-expanded={!!draft}
@@ -275,9 +271,9 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
               {preview}
               {size !== 'sm' && <span>{summary}</span>}
             </>
-          ) : !props.label || draft || props.floatLabel === 'always' ? (
+          ) : (
             placeholder
-          ) : null}
+          )}
           <DownOutlined aria-hidden="true" />
         </button>
       </Popover>

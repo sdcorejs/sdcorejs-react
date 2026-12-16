@@ -1,5 +1,7 @@
 # SdButton
 
+Use the default Ant Design shape, including for primary actions. A single icon can use a square target. A pair of icons or an operator with a chevron needs room for both glyphs and padding.
+
 Use `SdButton` for a command, a form action, or a menu of related commands. Supply a visible label, or a localized `tooltip` for an icon-only control. Keep labels free of interactive elements.
 
 ## Contract

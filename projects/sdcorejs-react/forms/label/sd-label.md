@@ -25,7 +25,7 @@ export function Contact() {
 }
 ```
 
-Provide a unique ID for each input. For a widget that cannot use a native label, set labelId on SdLabel and use the same string for aria-labelledby on the widget. Use the label prop and labelPlacement="top" on the built-in editors. Avoid adding a second label. The help button uses the provider language. Callers supply their own label, description and helper translations. Visit `/#label` to try the associations and the required toggle.
+Provide a unique ID for each input. For a widget that cannot use a native label, set labelId on SdLabel and use the same string for aria-labelledby on the widget. Use the label prop on built-in editors. Labels stay above the control by default, including when legacy placement flags are supplied. Avoid adding a second label. The help button uses the provider language. Callers supply their own label, description and helper translations. Visit `/#label` to try the associations and the required toggle.
 
 ## Comparison evidence
 

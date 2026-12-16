@@ -21,7 +21,7 @@ import { SdDate, type SdDateModelValue } from '@sdcorejs/react/forms/date';
 
 export function DeliveryDay() {
   const [day, setDay] = useState<SdDateModelValue>('2026/08/15');
-  return <SdDate name="delivery" label="Delivery day" labelPlacement="top"
+  return <SdDate name="delivery" label="Delivery day"
     clearable model={day} onModelChange={setDay}
     min="2026/01/01" maxDate="2026/12/31"
     dateFilter={date => date.getDay() !== 0} />;
@@ -72,7 +72,7 @@ The [v19 inline cases](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a
 />
 ```
 
-The inline trigger has the localized edit action and the plain label as its name. The displayed value and any error or hint supply its description. Give renderLabel a corresponding plain label. The custom label applies to top, static and inline content. A floating label still uses text. When supplying hyperlink, keep the rendered content noninteractive. The link and edit button are siblings. Required values have no clear action.
+The inline trigger has the localized edit action and the plain label as its name. The displayed value and any error or hint supply its description. Give renderLabel a corresponding plain label. The custom label applies to the separate label, static and inline content. When supplying hyperlink, keep the rendered content noninteractive. The link and edit button are siblings. Required values have no clear action.
 
 The [handover example](../../../../showcase/src/editors.tsx) keeps a hidden input with the current display text for native FormData. The registered model still follows the zone and transform rules above. The visible button receives the QA attributes. The React editor opens the shared panel directly, so there is no additional textbox in the tab order.
 

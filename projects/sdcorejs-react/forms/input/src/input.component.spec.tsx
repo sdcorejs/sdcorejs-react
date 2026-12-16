@@ -99,7 +99,7 @@ describe('SdInput', () => {
     const view = render(<SdInput {...attrs} />);
     const editor = screen.getByRole('textbox', { name: 'Name' });
     expect(editor).toHaveValue('');
-    expect(editor).toHaveAttribute('placeholder', 'Name');
+    expect(editor).toHaveAttribute('placeholder', '');
     expect(editor).toHaveAttribute('data-autoid', 'forms-input-buyer');
     view.rerender(<SdInput {...attrs} model="Le" />);
     expect(editor).toHaveValue('Le');

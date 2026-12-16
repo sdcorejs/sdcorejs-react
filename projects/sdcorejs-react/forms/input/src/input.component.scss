@@ -16,6 +16,11 @@
   .sd-input__control {
     min-height: var(--sd-input-height);
   }
+  // The focused prefix or clear button already draws its own keyboard outline.
+  .sd-input__control:has(button:focus-visible):not(:has([aria-invalid='true'])) {
+    border-color: var(--sd-border-strong, #74777f);
+    box-shadow: none;
+  }
   &__inline {
     display: inline-flex;
     align-items: center;
@@ -33,31 +38,6 @@
     margin-bottom: 4px;
     font-weight: 500;
   }
-  &__field[data-floating='true'] {
-    margin-top: 9px;
-    .sd-input__label {
-      position: absolute;
-      z-index: 1;
-      inset-inline-start: 9px;
-      top: 50%;
-      transform: translateY(-50%);
-      padding-inline: 3px;
-      max-width: calc(100% - 34px);
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      overflow: hidden;
-      cursor: text;
-    }
-    &:focus-within .sd-input__label,
-    &[data-raised='true'] .sd-input__label {
-      top: 0;
-      font-size: 12px;
-      background: var(--sd-surface, white);
-    }
-    &[data-raised='false']:not(:focus-within) .sd-input__editor::placeholder {
-      color: transparent;
-    }
-  }
   &[data-inline='true'] {
     display: inline-grid;
     max-width: 100%;
@@ -66,6 +46,10 @@
     }
   }
   &__clear {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
     width: 26px;
     height: 26px;
     color: var(--sd-text-secondary, #44474f);
@@ -74,8 +58,15 @@
     border-radius: 4px;
     padding: 0;
     cursor: pointer;
+    &:hover:enabled {
+      background: color-mix(in srgb, currentColor 8%, transparent);
+    }
+    &:active:enabled {
+      background: color-mix(in srgb, currentColor 15%, transparent);
+    }
     &:focus-visible {
       outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+      outline-offset: -2px;
     }
   }
   &__details {
@@ -98,6 +89,7 @@
     color: var(--sd-error, #ba1a1a);
   }
   &__hidden,
+  &[data-inline='true'] .sd-label--field,
   &[data-inline='true'] .sd-input__label {
     position: absolute;
     width: 1px;

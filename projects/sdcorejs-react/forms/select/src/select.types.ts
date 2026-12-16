@@ -28,7 +28,9 @@ export interface SelectionProps<T, V, K extends string>
   'aria-label'?: string;
   autoId?: string | null;
   label?: string;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always';
   helperText?: string;
   placeholder?: string;

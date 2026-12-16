@@ -2,6 +2,7 @@ import { useEffect, type RefObject } from 'react';
 import { Modal, Drawer } from 'antd';
 import type { Color } from '@sdcorejs/utils/models';
 import {
+  drawerStyles,
   names,
   OverlayContent,
   useVisibility,
@@ -9,7 +10,6 @@ import {
   type OverlayProps,
   type OverlayRef,
 } from './overlay.js';
-import { useSdTheme } from '../../../core/index.js';
 export type SdModalBeforeClose = () => boolean | Promise<boolean>;
 export type SdModalRef = OverlayRef;
 export interface SdModalProps extends OverlayProps {
@@ -27,7 +27,6 @@ export interface SdModalProps extends OverlayProps {
 /** Render a guarded modal or bottom sheet. The owner supplies a descriptive title. */
 export function SdModal({ ref, ...props }: SdModalProps) {
   const { visible, close, afterOpenChange } = useVisibility({ ref, ...props });
-  const { tokens } = useSdTheme();
   const { title, width = 'md', height, modalClass, view, footer, closeOnNavigation = true } = props;
   const allowed = props.enableBackdropClose ?? !(props.disableBackdropClose ?? true);
   useEffect(() => {
@@ -60,7 +59,6 @@ export function SdModal({ ref, ...props }: SdModalProps) {
     rootClassName: 'sd-modal ' + names(modalClass),
   };
   const content = <OverlayContent autoId={props.autoId}>{props.children}</OverlayContent>;
-  const header = { borderBlockEnd: '2px solid ' + tokens[props.color ?? 'primary'], paddingBlockEnd: 10 };
   if (view === 'bottom-sheet')
     return (
       <Drawer
@@ -68,7 +66,8 @@ export function SdModal({ ref, ...props }: SdModalProps) {
         onClose={close}
         placement="bottom"
         size={height && height !== 'auto' ? height : '70vh'}
-        styles={{ header }}
+        closable={props.hideClose ? false : { placement: 'end' }}
+        styles={drawerStyles}
       >
         {content}
       </Drawer>
@@ -80,7 +79,7 @@ export function SdModal({ ref, ...props }: SdModalProps) {
       onCancel={close}
       centered
       width={width ? (widths[width] ?? width) : '60vw'}
-      styles={{ header, body: { height: height || 'auto', maxHeight: '75dvh', overflow: 'auto' } }}
+      styles={{ body: { height: height || 'auto', maxHeight: '75dvh', overflow: 'auto' } }}
     >
       {content}
     </Modal>

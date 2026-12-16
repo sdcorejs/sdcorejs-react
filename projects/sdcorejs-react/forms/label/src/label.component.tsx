@@ -86,27 +86,6 @@ export function SdLabel({
 }
 
 /** Share the label row across native fields, including the inline visually hidden label. */
-export function FieldLabel({
-  id,
-  label,
-  required,
-  top,
-}: {
-  id: string;
-  label: string;
-  required: boolean;
-  top: boolean;
-}) {
-  if (top) return <SdLabel for={id} labelId={id + '-label'} label={label} required={required} />;
-  return (
-    <label id={id + '-label'} className="sd-input__label" htmlFor={id}>
-      {label}
-      {required && (
-        <span className="sd-input__required" aria-hidden="true">
-          {' '}
-          *
-        </span>
-      )}
-    </label>
-  );
+export function FieldLabel({ id, label, required }: { id: string; label: string; required: boolean }) {
+  return <SdLabel for={id} labelId={id + '-label'} label={label} required={required} />;
 }

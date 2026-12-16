@@ -132,12 +132,8 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
   const appearance = props.appearance ?? props.form?.appearance;
   return (
     <div className="sd-input sd-tree-select" data-size={size} data-inline={isInline}>
-      <div
-        className="sd-input__field"
-        data-floating={!isInline && !!label}
-        data-raised={!!text || !!placeholder}
-      >
-        {label && <FieldLabel label={label} id={id} required={required} top={false} />}
+      <div className="sd-input__field">
+        {label && <FieldLabel label={label} id={id} required={required} />}
         <Input
           id={id}
           name={field.name}

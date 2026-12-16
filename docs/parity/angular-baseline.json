@@ -10284,7 +10284,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The calendar publishes one pair per changed click and keeps the pending start on Escape. React owns parent writes, focus and reset. Two labels float independently and the inline view opens the calendar directly."
+        "The calendar publishes one pair per changed click and keeps the pending start on Escape. React owns parent writes, focus and reset. Two linked labels stay above the endpoints and the inline view opens the calendar directly."
       ],
       "verification": [
         "forms/date-range/src/date-range.component.spec.tsx",

@@ -2,16 +2,21 @@
   display: inline-flex;
   align-items: center;
   vertical-align: middle;
-  .sd-button__trigger[data-square='true'] {
-    width: auto;
+  flex: none;
+  .sd-button button.sd-button__trigger[data-type] {
     min-width: 24px;
-    padding-inline: 5px;
+    padding-inline: 6px;
     height: 28px;
-    border-radius: 5px;
+    &:focus-visible {
+      outline-offset: -1px;
+    }
   }
   &[data-size='xs'] .sd-button__trigger,
   &[data-size='sm'] .sd-button__trigger {
-    height: 24px;
+    max-height: 24px;
+  }
+  .sd-button .sd-button__content {
+    gap: 4px;
   }
   .anticon-down {
     font-size: 9px;

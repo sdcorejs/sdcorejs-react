@@ -50,7 +50,9 @@ export interface SdDateProps
   maxDate?: SdDateModelValue;
   dateFilter?: ((day: Date) => boolean) | null;
   transform?: SdTemporalValueTransform;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always';
   hideInlineError?: FieldFlag;
   hyperlink?: string | null;

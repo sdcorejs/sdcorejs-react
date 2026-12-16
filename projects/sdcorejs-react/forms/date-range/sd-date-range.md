@@ -77,7 +77,7 @@ The [v19 view and inline template](https://github.com/sdcorejs/sdcorejs-angular/
 
 | Mode | Label and interaction |
 | --- | --- |
-| Regular | Keep the group legend and two localized, linked labels. Each endpoint label rises on focus or when filled. Use floatLabel="always" to raise both. |
+| Regular | Keep the group legend and two localized, linked labels. Each label stays above its endpoint on focus and after edits. The legacy floatLabel prop has no visual effect. |
 | Inline | Use the displayed range or its edit button to open the calendar. Space, Enter, Escape, the last selection and clear preserve keyboard access. The clear button is separate. The two hidden inputs retain the original names and visible day strings for native form submission. |
 | Static | Viewed, disabled inline and readonly inline values expose no editing actions. A partial value retains the arrow. |
 | Custom templates | Supply renderLabel for the legend or display caption and renderView for the displayed value. Keep a plain label for the accessible name. |

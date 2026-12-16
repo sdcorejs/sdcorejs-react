@@ -58,8 +58,8 @@ The [v19 template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a1679
 | --- | --- |
 | `sdViewDef` in edit mode | `renderPreview(items)` receives the full submitted list. Return named, noninteractive content for the native button. Click, Enter, Space or `ref.focus()` mounts and focuses the input. A disabled field prevents activation. |
 | `sdValue` or `sdViewDef` in viewed mode | The existing `renderView` receives distinct chips. It takes precedence over `renderPreview`, then the default text and optional safe hyperlink. Custom content owns its links. |
-| `sdLabel` or `sdLabelDef` | `renderLabel(label)` replaces a top or viewed label. Return noninteractive text or inline markup for the top label. Floating labels keep the original string. |
-| `mat-label` | The default label floats on focus, a nonempty draft or displayed values. Set `floatLabel="always"` to raise it even when empty. Set `labelPlacement="top"` for a separate linked label. |
+| `sdLabel` or `sdLabelDef` | `renderLabel(label)` replaces the linked or viewed caption. Return noninteractive text or inline markup. |
+| `mat-label` | A separate linked label stays above the field, including with a draft, focus or displayed values. Legacy float flags have no visual effect. |
 | `truncatedChips` | Measure overflow in the browser. Only clipped text gets a tooltip. The chip's accessible name always contains the complete text. |
 
 ## Input attributes and sizing

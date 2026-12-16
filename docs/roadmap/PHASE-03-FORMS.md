@@ -1,5 +1,7 @@
 # Forms · P03
 
+Use the [React control conventions](../conventions/react-controls.md) and [interaction review](checkpoints/P03-REACT-CONTROLS.md) for subsequent ports.
+
 ## Objective and scope
 
 Deliver registered, accessible controls with one event per edit. Follow the detailed scope in [the brief](MASTER-PROMPT.md), part 07. Use the symbol-to-task assignments in [the manifest](../parity/angular-baseline.json).
@@ -67,7 +69,7 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 [P03 date field](checkpoints/P03-DATE.md) implements P03-010 controlled display and entry, draft and calendar validation, labels, calendar confirmation, time-zone conversion and transformed output. It remains partial pending the extended keyboard, filter and cross-control review. Continue with date ranges, date-time and input parity.
 
-[P03 calendar range](checkpoints/P03-RANGE.md) adds separate endpoints with one aggregate form registration, independent midnight conversion, inclusive calendar summaries, grouped events, cancellation on parent reset and shared selection. P03-011 remains partial for operators, floating labels and Angular close-event details.
+[P03 calendar range](checkpoints/P03-RANGE.md) adds separate endpoints with one aggregate form registration, independent midnight conversion, inclusive calendar summaries, grouped events, cancellation on parent reset and shared selection. P03-011 remains partial at that checkpoint for operators and Angular close-event details.
 
 [P03 date and time](checkpoints/P03-DATETIME.md) implements P03-012 typed drafts, keyboard confirmation, time-zone aware output and native picker confirmation at minute and second precision. All declared Angular inputs and events have a React counterpart. The native panel, inline face and edge cases in the module contract keep the component partial.
 
@@ -107,9 +109,9 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 [Checkbox review](checkpoints/P03-CHECKBOX.md) closes P03-007. All 1,440 synchronized checkbox snapshots matched. The React control now handles bare disabled attributes, keeps the large touch target and exposes its current identifier and view state. The example exercises validation and changing size. Continue P03-008.
 
-[Chip form values](checkpoints/P03-CHIP-STATE.md) covers P03-008 insertion, paste, duplicates, the folded trigger, retained source arrays and registered values. The focused comparison covers 10,080 operations. Review the custom view, floating labels and calendar trigger before closing their package reviews.
+[Chip form values](checkpoints/P03-CHIP-STATE.md) covers P03-008 insertion, paste, duplicates, the folded trigger, retained source arrays and registered values. The focused comparison covers 10,080 operations. Review the custom view, separate labels and calendar trigger before closing their package reviews.
 
-[P03-CHIP-VIEW](checkpoints/P03-CHIP-VIEW.md) adds editable previews, floating and linked labels, static template precedence and a measured tooltip for P03-008.
+[P03-CHIP-VIEW](checkpoints/P03-CHIP-VIEW.md) adds editable previews, linked labels, static template precedence and a measured tooltip for P03-008.
 
 [P03-CHIP-ATTRIBUTES](checkpoints/P03-CHIP-ATTRIBUTES.md) covers the P03-008 attribute transforms, error indicator, counter, sizes and ref. All 1,800 scoped editor snapshots matched. Confirm clean integration before promoting the component.
 
@@ -135,7 +137,7 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 [P03-RANGE-FORM](checkpoints/P03-RANGE-FORM.md) adds range conditions, aggregate data and ref values for P03-011. The model-facing registry now preserves the shape of equivalent empty inputs and each explicit clear.
 
-[P03-RANGE-INLINE](checkpoints/P03-RANGE-INLINE.md) adds a readable inline range with a keyboard edit action, caption and view slots, floating endpoint labels, linked hidden validation and native form submission for P03-011.
+[P03-RANGE-INLINE](checkpoints/P03-RANGE-INLINE.md) adds a readable inline range with a keyboard edit action, caption and view slots, linked endpoint labels, linked hidden validation and native form submission for P03-011.
 
 [P03-RANGE-VERIFIED](checkpoints/P03-RANGE-VERIFIED.md) closes P03-011 for SdDateRange and SdDateRangeValue at 4aa403a after the clean 580-file integration review.
 

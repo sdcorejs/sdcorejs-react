@@ -45,8 +45,8 @@ const dimensions = {
   controlHeightMd: 40,
   controlHeightLg: 48,
   controlHeightCoarse: 44,
-  controlRadius: 8,
-  panelRadius: 10,
+  controlRadius: 6,
+  panelRadius: 8,
 };
 
 /** Core default palettes and dimensions before consumer overrides. */

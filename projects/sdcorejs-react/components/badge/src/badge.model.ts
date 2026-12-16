@@ -78,7 +78,9 @@ export interface SdBadgePickerProps extends Partial<SdBadgePickerValue> {
   form?: SdForm;
   name?: string;
   size?: Size | null;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always' | null;
+  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
   appearance?: 'outline' | 'fill';
   label?: string | null;
