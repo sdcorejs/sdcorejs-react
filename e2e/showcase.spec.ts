@@ -629,6 +629,30 @@ test('operator keyboard choice locks the editor and returns focus after unlockin
   await expect(page.locator('.feedback')).toContainText('EQUAL · model = "ABC"');
 });
 
+test('inline input conditions keep the menu reachable and restore keyboard editing', async ({ page }) => {
+  await page.goto('/#operator');
+  await page.getByRole('switch', { name: 'Sửa trực tiếp', exact: true }).check();
+  const stage = page.locator('.stage');
+  const editor = stage.getByRole('textbox', { name: 'Địa chỉ' });
+  const trigger = stage.getByRole('button', { name: /Điều kiện/ });
+  await expect(editor).toHaveAttribute('data-autoid', 'forms-input-address');
+  await expect(stage.locator('[data-autoid="forms-input-address-operator"]')).toBeVisible();
+  await trigger.press('Alt+ArrowDown');
+  await page.getByRole('menuitem', { name: 'Trống', exact: true }).click();
+  await expect(trigger).toBeFocused();
+  await expect(editor).toBeDisabled();
+  await expect(editor).toHaveValue('');
+  await inspect(page);
+  await trigger.press('Enter');
+  await page.getByRole('menuitem', { name: 'Không trống', exact: true }).click();
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.getByRole('menuitem', { name: 'Bằng', exact: true }).click();
+  await expect(editor).toBeFocused();
+  await editor.fill('Huế');
+  await expect(page.locator('.feedback')).toContainText('EQUAL · model = "Huế"');
+});
+
 test('select conditions keep zero, lock an empty field and restore keyboard focus', async ({ page }) => {
   await page.goto('/#operator');
   const region = page.getByRole('region', { name: 'Bộ lọc vùng' });

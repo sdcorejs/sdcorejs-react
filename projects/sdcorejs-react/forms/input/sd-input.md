@@ -26,7 +26,7 @@ The field declarations in [input.component.ts](https://github.com/sdcorejs/sdcor
 | --- | --- | --- |
 | disabled, readonly, required, clearable, hideInlineError, blurOnEnter | Use booleans, empty strings, the strings `true` or `false`, or null | Bare attributes and empty strings enable. Omission, null, false and the literal string `false` disable. JSX types restrict strings to these forms. |
 | minlength, maxlength | A number, numeric string or null | Convert once with Number. Null or omission removes a limit. Empty string becomes zero. A nonnumeric string produces the diagnostic attribute `NaN` and sets no effective limit. |
-| id, autoId | Native editor ID and ref properties | React creates a stable default ID. The ref exposes the prefixed automation ID. Inline editing uses the original autoId on the native input. |
+| id, autoId | Native editor ID and ref properties | React creates a stable default ID. The ref exposes the prefixed automation ID. Both editor modes use that same prefixed value on the native input. |
 
 For example, `<SdInput label="Code" minlength="03" maxlength="06" clearable="" readonly="false" />` accepts edits, validates between three and six code units and displays the numeric counter. Both the counter and validation use the unformatted value. See [tests](src/input.component.spec.tsx) for live changes.
 
@@ -71,6 +71,17 @@ When autocomplete is omitted or empty, the input uses the valid HTML hint `off`.
 ## Conditions
 
 Pass an ordered array of `operators`, a controlled `operator` and `onOperatorChange`. A single entry synchronizes once without a trigger. With multiple choices, Alt + Down opens the [condition menu](../../components/operator/sd-operator.md). A change to NULL or NOT_NULL clears an existing value after the operator callback, locks the editor and leaves focus on the trigger. Other choices preserve text. Clear only changes the text model.
+
+The [v19 no-data handler](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input/src/input.component.ts#L182-L209) separates a field lock from the disabled prop. See the [input template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input/src/input.component.html#L28-L54) for inline rendering.
+
+| Action | Model and form | Focus and automation |
+| --- | --- | --- |
+| Parent replaces the model with a locked condition | Preserve the supplied text silently. Skip validation and registration in form.value. | The editor stays disabled. The condition stays available. |
+| Explicit NULL or NOT_NULL choice | Notify the changed operator first. If text exists, mark dirty, send null to both model callbacks and call onCleared once. An empty input stays silent. | Focus the condition. Its automation ID appends `-operator` to the prefixed field ID. |
+| Choose a text condition again | Re-enable validation and submission. Keep the model. | Restore focus to the active editor. |
+| Disabled or read-only owner | Block edits, including clear by ref. | Disabled inline becomes static. Read-only conditions are descriptive. |
+
+React keeps the condition trigger in inline mode so keyboard users can leave a locked state. The v19 inline branch projects the suffix and omits the condition chip. Both input modes now use `forms-input-<autoId>` and the condition uses `forms-input-<autoId>-operator`. Update tests that looked for an unprefixed inline or condition ID. Try the inline toggle on `/#operator`.
 
 ## Mask compatibility
 

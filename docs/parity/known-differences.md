@@ -36,7 +36,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ## Text and color fields
 
-[SdInput](../../projects/sdcorejs-react/forms/input/sd-input.md) uses [the common boolean attributes and numeric limits](../../projects/sdcorejs-react/forms/input/sd-input.md#attribute-transforms). Use a valid HTML keyboard hint. The default autocomplete token is off for accessibility. Static passwords are concealed. Controller refs use stable IDs. Inline condition locks still need review.
+[SdInput](../../projects/sdcorejs-react/forms/input/sd-input.md) uses [the common boolean attributes and numeric limits](../../projects/sdcorejs-react/forms/input/sd-input.md#attribute-transforms). The default autocomplete token is off. Static passwords are concealed. The [inline condition](../../projects/sdcorejs-react/forms/input/sd-input.md#conditions) stays available while locked. Both editor modes use a prefixed automation ID. React also protects read-only values against menu edits. Blur and normalization state remain under review.
 
 [SdInputColor](../../projects/sdcorejs-react/forms/input-color/sd-input-color.md) accepts the same boolean attributes as SdInput. The native picker emits six-digit RGB. Use the text editor for alpha. Verify platform picker behavior on target devices.
 

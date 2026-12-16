@@ -11121,13 +11121,14 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React uses controlled strings and accessible native labels, hides static passwords and defaults to autocomplete off. The condition lock in inline editing is under review."
+        "React keeps the condition available in inline mode and guards readonly fields. Blur and normalization state remain under review."
       ],
       "verification": [
         "forms/input/src/input-mask.spec.ts",
         "forms/input/src/input.component.spec.tsx",
         "components/operator/src/operator.component.spec.tsx",
-        "forms/inline-text/src/inline-text.component.spec.tsx"
+        "forms/inline-text/src/inline-text.component.spec.tsx",
+        "forms/input/src/input.operator.spec.tsx"
       ]
     },
     {

@@ -146,3 +146,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-DATETIME-VERIFIED](checkpoints/P03-DATETIME-VERIFIED.md) closes P03-012 for SdDatetime at 4aa403a after the clean 589-file integration review. P03-013 and P03-014 were already completed.
 
 [P03-INPUT-ATTRIBUTES](checkpoints/P03-INPUT-ATTRIBUTES.md) normalizes string flags, length limits, ref identity and color editor guards. P03-015 remains in progress.
+
+[P03-INPUT-CONDITIONS](checkpoints/P03-INPUT-CONDITIONS.md) keeps the SdInput condition menu reachable during inline editing and makes explicit condition choices clear a parent value exactly once.

@@ -14,6 +14,7 @@ const options: Operator[] = ['CONTAIN', 'START_WITH', 'EQUAL', 'NULL', 'NOT_NULL
 export default function OperatorDemo() {
   const [value, setValue] = useState<string | null>('Hà Nội');
   const [op, change] = useState<Operator | undefined>('CONTAIN');
+  const [inline, setInline] = useState(false);
   const [region, setRegion] = useState<SdSelectValue>(0);
   const [regionOperator, setRegionOperator] = useState<Operator | undefined>('EQUAL');
   const [day, setDay] = useState<string | null>('2026/03/07');
@@ -26,7 +27,7 @@ export default function OperatorDemo() {
 const [operator, setOperator] = useState<Operator | undefined>('CONTAIN');
 const [value, setValue] = useState<string | null>('Hà Nội');
 
-<SdInput label="Địa chỉ" operators={operators}
+<SdInput label="Địa chỉ" autoId="address" operators={operators}${inline ? ' viewed="inline"' : ''}
   operator={operator} onOperatorChange={setOperator}
   disabled={${disabled}} model={value} onModelChange={setValue} />`;
   return (
@@ -41,6 +42,7 @@ const [value, setValue] = useState<string | null>('Hà Nội');
         onReset={() => {
           codes(false);
           toggle(false);
+          setInline(false);
           change('CONTAIN');
           setValue('Hà Nội');
           setRegion(0);
@@ -52,6 +54,7 @@ const [value, setValue] = useState<string | null>('Hà Nội');
         }}
         controls={
           <>
+            <Toggle label="Sửa trực tiếp" value={inline} set={setInline} />
             <Toggle label="disabled" value={disabled} set={toggle} />
             <Toggle label="showCode" value={showCode} set={codes} />
           </>
@@ -60,6 +63,8 @@ const [value, setValue] = useState<string | null>('Hà Nội');
         <div className="input-example">
           <SdInput
             label="Địa chỉ"
+            autoId="address"
+            viewed={inline ? 'inline' : false}
             operators={options}
             operator={op}
             onOperatorChange={change}
@@ -70,6 +75,10 @@ const [value, setValue] = useState<string | null>('Hà Nội');
           />
         </div>
       </Playground>
+      <p>
+        Bật “Sửa trực tiếp” và chọn “Trống” để xóa địa chỉ. Khi ô bị khóa, nút điều kiện vẫn dùng được. Chọn
+        “Bằng” để tiếp tục nhập.
+      </p>
       <h2>Điều kiện độc lập</h2>
       <div className="example">
         <SdOperator

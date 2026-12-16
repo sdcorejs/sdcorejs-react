@@ -8,7 +8,7 @@ import { SdOperator, type SdOperatorRef } from '../../../components/operator/ind
 import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
-import { useSdFormControl } from '../../models/index.js';
+import { useFormControlState } from '../../models/src/form-control.js';
 import { sdResolveInputMask, type SdInputMaskAdapter, type SdInputMaskResult } from './input-mask.js';
 import { inputError, inputOptions, inputSizes, safeViewLink } from './input.adapter.js';
 import type { SdInputProps } from './input.model.js';
@@ -54,14 +54,17 @@ export function SdInput({ ref, ...options }: SdInputProps) {
   const formatted = edit?.result ?? mask?.format(model);
   const display = formatted?.display ?? model ?? '';
   const maskStatus = formatted?.status ?? 'empty';
-  const field = useSdFormControl<string>({
-    ...props,
-    disabled: props.disabled || locked,
-    name: props.name ?? id,
-    validationError: inputError(props, maskStatus, t),
-  });
+  const field = useFormControlState<string>(
+    {
+      ...props,
+      name: props.name ?? id,
+      validationError: inputError(props, maskStatus, t),
+    },
+    locked,
+  );
   const { disabled, readonly, required, isViewed, isInline, visibleErrorMessage: error } = field;
-  const editable = !disabled && !readonly && !isViewed;
+  const canChoose = !props.disabled && !readonly && !isViewed;
+  const editable = canChoose && !locked;
   // A parent write or a new mask owns the next value, even during an IME session.
   if (composition && (!editable || composition.model !== model || composition.adapter !== mask))
     setComposition(undefined);
@@ -71,26 +74,27 @@ export function SdInput({ ref, ...options }: SdInputProps) {
   const exceeded = !!maxlength && maxlength > 0 && length > maxlength;
   const viaEnter = useRef<{ value: typeof model } | undefined>(undefined);
 
-  function change(value: string | null) {
-    if (!editable || value === model) return;
+  function emitValue(value: string | null) {
+    if (value === model) return;
     field.markAsDirty();
     props.onModelChange?.(value);
     props.onSdChange?.(value);
   }
-  function clearValue(next: string | null) {
-    if (!editable || empty) return;
+  function clearValue(next: string | null, source: 'editor' | 'condition' = 'editor') {
+    // A parent may supply text while locked. Only an explicit choice can clear it then.
+    if (empty || !(source === 'condition' ? canChoose : editable)) return;
     setComposition(undefined);
-    change(next);
+    emitValue(next);
     props.onCleared?.();
   }
   const clear = () => clearValue(null);
   function readInput(target: HTMLInputElement, finishing = false) {
     if (!editable) return;
-    if (!mask) return change(target.value);
+    if (!mask) return emitValue(target.value);
     if (composition && !finishing) return setComposition({ ...composition, draft: target.value });
     const result = mask.parse(target.value, target.selectionStart, target.selectionEnd);
     setEdit({ adapter: mask, result });
-    change(result.raw);
+    emitValue(result.raw);
     const editor = element();
     queueMicrotask(() => {
       if (editor && element() === editor && editor.type === 'text' && editor.value === result.display) {
@@ -101,7 +105,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
   function trim() {
     if (!editable || mask || !model) return model;
     const value = model.trim();
-    change(value);
+    emitValue(value);
     return value;
   }
   function blur() {
@@ -147,6 +151,27 @@ export function SdInput({ ref, ...options }: SdInputProps) {
     );
   }
 
+  const conditionMenu = chip ? (
+    <SdOperator
+      ref={condition}
+      model={operator}
+      operators={choices}
+      disabled={props.disabled}
+      readonly={readonly}
+      size={size === 'sm' ? 'sm' : 'md'}
+      active={!empty}
+      autoId={automationId ? automationId + '-operator' : undefined}
+      onModelChange={onOperatorChange}
+      onChosen={(value) => {
+        if (noData(value)) {
+          clearValue(null, 'condition');
+          queueMicrotask(() => condition.current?.focus());
+          return;
+        }
+        queueMicrotask(() => element()?.focus());
+      }}
+    />
+  ) : undefined;
   const floating = labelPlacement === 'float' && !isInline;
   const placeholder = props.placeholder || (!chip && (floating || isInline) ? label : undefined) || '';
   const appearance = props.appearance ?? props.form?.appearance ?? 'outline';
@@ -171,7 +196,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
     disabled: disabled,
     required: required,
     maxLength: mask?.maxDisplayLength,
-    'data-autoid': isInline ? (autoId ?? undefined) : automationId,
+    'data-autoid': automationId,
     'data-disabled': String(disabled),
     'data-required': String(required),
     'data-empty': String(empty),
@@ -235,6 +260,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
         )}
         {isInline ? (
           <span className="sd-input__inline">
+            {conditionMenu}
             <InlineEditor
               editor={{ ...bindings, ref: inline }}
               state={field.invalid ? 'error' : 'auto'}
@@ -248,29 +274,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
           </span>
         ) : (
           <Input
-            prefix={
-              chip ? (
-                <SdOperator
-                  ref={condition}
-                  model={operator}
-                  operators={choices}
-                  disabled={props.disabled}
-                  readonly={readonly}
-                  size={size === 'sm' ? 'sm' : 'md'}
-                  active={!empty}
-                  autoId={autoId ? autoId + '-operator' : undefined}
-                  onModelChange={onOperatorChange}
-                  onChosen={(value) => {
-                    if (noData(value)) {
-                      clear();
-                      queueMicrotask(() => condition.current?.focus());
-                      return;
-                    }
-                    queueMicrotask(() => element()?.focus());
-                  }}
-                />
-              ) : undefined
-            }
+            prefix={conditionMenu}
             ref={input}
             {...bindings}
             classNames={{ input: 'sd-input__editor', root: 'sd-input__control' }}
