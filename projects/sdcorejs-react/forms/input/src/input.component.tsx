@@ -74,9 +74,9 @@ export function SdInput({ ref, ...options }: SdInputProps) {
   const exceeded = !!maxlength && maxlength > 0 && length > maxlength;
   const viaEnter = useRef<{ value: typeof model } | undefined>(undefined);
 
-  function emitValue(value: string | null) {
+  function emitValue(value: string | null, source: 'edit' | 'trim' = 'edit') {
     if (value === model) return;
-    field.markAsDirty();
+    if (source === 'edit') field.markAsDirty();
     props.onModelChange?.(value);
     props.onSdChange?.(value);
   }
@@ -102,10 +102,11 @@ export function SdInput({ ref, ...options }: SdInputProps) {
       }
     });
   }
-  function trim() {
-    if (!editable || mask || !model) return model;
-    const value = model.trim();
-    emitValue(value);
+  function trim(source: 'enter' | 'blur') {
+    const value = editable && !mask && model ? model.trim() : model;
+    // Any callback in the Enter sequence can move focus before the controlled update commits.
+    if (source === 'enter') viaEnter.current = { value };
+    if (value !== undefined) emitValue(value, 'trim');
     return value;
   }
   function blur() {
@@ -224,22 +225,19 @@ export function SdInput({ ref, ...options }: SdInputProps) {
       }
     },
     onBlur: () => {
-      field.markAsTouched();
-      const value = viaEnter.current ? viaEnter.current.value : trim();
+      // With a mask the display editor receives blur, while the registered raw control keeps its flags.
+      if (!mask) field.markAsTouched();
+      const value = viaEnter.current ? viaEnter.current.value : trim('blur');
       props.onSdBlur?.(value);
     },
     onKeyUp: (event: KeyboardEvent<HTMLInputElement>) => {
       if (disabled || event.key !== 'Enter' || event.nativeEvent.isComposing || composition) return;
-      const value = trim();
-      props.onKeyupEnter?.(value);
-      if (props.blurOnEnter) {
-        // The nested blur runs before the parent has committed the trimmed value.
-        viaEnter.current = { value };
-        try {
-          blur();
-        } finally {
-          viaEnter.current = undefined;
-        }
+      try {
+        const value = trim('enter');
+        props.onKeyupEnter?.(value);
+        if (props.blurOnEnter) blur();
+      } finally {
+        viaEnter.current = undefined;
       }
     },
   };

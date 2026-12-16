@@ -148,3 +148,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-INPUT-ATTRIBUTES](checkpoints/P03-INPUT-ATTRIBUTES.md) normalizes string flags, length limits, ref identity and color editor guards. P03-015 remains in progress.
 
 [P03-INPUT-CONDITIONS](checkpoints/P03-INPUT-CONDITIONS.md) keeps the SdInput condition menu reachable during inline editing and makes explicit condition choices clear a parent value exactly once.
+
+[P03-INPUT-EVENTS](checkpoints/P03-INPUT-EVENTS.md) matches the raw touched and dirty flags, coalesces nested Enter and blur notifications and preserves all 232 reference action outcomes.

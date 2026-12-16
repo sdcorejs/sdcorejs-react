@@ -1,11 +1,11 @@
 import type {} from '@testing-library/jest-dom/vitest';
 import { StrictMode, createRef, useState } from 'react';
-import { act, render, screen } from '@testing-library/react';
+import { act, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import type { Operator } from '@sdcorejs/utils/models';
 import { SdInput, type SdInputRef } from '../index.js';
-import { useSdForm, type SdForm } from '../../models/index.js';
+import { useSdForm } from '../../models/index.js';
 
 const choices = ['EQUAL', 'NULL', 'NOT_NULL'] as const;
 const trigger = () => screen.getByRole('button', { name: /Điều kiện/ });
@@ -15,12 +15,11 @@ it.each([false, 'inline'] as const)(
   async (viewed) => {
     const user = userEvent.setup();
     const ref = createRef<SdInputRef>();
-    let form: SdForm | undefined;
+    const form = renderHook(() => useSdForm()).result.current;
     const log: unknown[] = [];
     function Field({ initial }: { initial?: string }) {
       const [operator, set] = useState<Operator | undefined>('NULL');
       const [cleared, clear] = useState(false);
-      form = useSdForm();
       return (
         <SdInput
           ref={ref}
@@ -61,8 +60,8 @@ it.each([false, 'inline'] as const)(
     const box = screen.getByRole('textbox', { name: 'Address' });
     expect(box).toBeDisabled();
     expect(box).toHaveValue('0');
-    expect(form?.value).toEqual({});
-    expect(form?.valid).toBe(true);
+    expect(form.value).toEqual({});
+    expect(form.valid).toBe(true);
     expect(ref.current?.formControl.dirty).toBe(false);
     expect(ref.current?.formControl.isInline).toBe(viewed === 'inline');
     await user.click(trigger());
@@ -73,7 +72,7 @@ it.each([false, 'inline'] as const)(
     expect(trigger().closest('[data-autoid="forms-input-address-operator"]')).not.toBeNull();
     expect(box).toHaveValue('');
     expect(box).toBeDisabled();
-    expect(form?.get('address')?.dirty).toBe(true);
+    expect(form.get('address')?.dirty).toBe(true);
     await user.click(trigger());
     await user.click(screen.getByText('Trống'));
     expect(trigger()).toHaveFocus();
@@ -82,8 +81,8 @@ it.each([false, 'inline'] as const)(
     expect(log.slice(4)).toEqual(['NULL', 'EQUAL']);
     expect(box).toHaveFocus();
     expect(box).toBeEnabled();
-    expect(form?.value).toEqual({ address: null });
-    expect(form?.invalid).toBe(true);
+    expect(form.value).toEqual({ address: null });
+    expect(form.invalid).toBe(true);
   },
 );
 

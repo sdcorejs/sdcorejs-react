@@ -11,7 +11,7 @@ The reference is [Angular v19 forms/input](https://github.com/sdcorejs/sdcorejs-
 | `sdFocus`, `sdFocusForceBlur`, `sdBlur`, `keyupEnter` | `onSdFocus()`, `onSdFocusForceBlur()`, `onSdBlur(model)`, `onKeyupEnter(model)` | Providing the force-blur handler blurs on focus. Unmasked edits trim before blur and Enter. `blurOnEnter` defaults to false. |
 | `form`, `name`, `autoId` | Optional [form registry](../models/sd-form-control.md), native name and `data-autoid="forms-input-…"` | Registration follows the name and form. Passwords omit `data-value`. |
 | `required`, `minlength`, `maxlength`, `mask`, `pattern` | Synchronous SD validation, Ant error status | Required comes first. Positive length limits validate the raw value without truncating it. A mask can limit display length. A pattern accepts a utils preset or regex source. `patternErrorMessage` overrides the translated message. |
-| `inlineError`, `validator`, `hideInlineError` | Server message or custom validator, error below field or accessible tooltip | Errors appear after a blur or edit. Synchronous failures skip custom validation. Async results for obsolete models are ignored. |
+| `inlineError`, `validator`, `hideInlineError` | Server message or custom validator, error below field or accessible tooltip | Errors appear when the raw control is touched or dirty. Synchronous failures skip custom validation. Async results for obsolete models are ignored. |
 | `label`, `labelPlacement`, `floatLabel`, `helperText`, `placeholder` | Native label, stable hint and error IDs | Default floating label uses the label as fallback placeholder. Top placement keeps placeholder independent. Error replaces hint. |
 | `type`, `inputmode`, `autocomplete` | Native attributes on Ant Input | Defaults to text. Mask uses text and its own keyboard hint. Type alone adds no SD pattern. |
 | `size`, `appearance` | Ant small, middle or large and outlined or filled variants | Defaults to `md`, `outline`. |
@@ -68,6 +68,18 @@ See `src/input.component.spec.tsx` and `src/input-mask.spec.ts` for interaction 
 
 When autocomplete is omitted or empty, the input uses the valid HTML hint `off`. The v19 fallback uses a generated ID. That value is not an HTML autocomplete token and triggers axe's autocomplete-valid rule.
 
+## Raw and displayed values
+
+The [v19 active control](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input/src/input.component.ts#L341-L343) binds a mask to a separate display control. The ref and registered field report the raw control. The [keyboard and blur handlers](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input/src/input.component.ts#L590-L620) normalize unmasked text.
+
+| Interaction | Raw form state | Events |
+| --- | --- | --- |
+| Leave an unmasked editor or press Enter | Trim whitespace without changing the existing dirty flag. Blur marks touched. | A changed value sends the two model notifications before Enter or blur. A synchronous blur from the Enter handler sees the same normalized value once. |
+| Leave a masked editor | Only the display control was blurred. Preserve the raw touched flag. Changing the raw value sets dirty, which can reveal errors. | onSdBlur receives the raw model. |
+| Validate on submit | Call form.markAllAsTouched() to reveal errors even on untouched masked fields. | No model event. |
+
+An untouched masked field can therefore be invalid without showing a message on blur. Test form.valid on submission. Use the form reset method to clear interaction flags and update the controlled model separately.
+
 ## Conditions
 
 Pass an ordered array of `operators`, a controlled `operator` and `onOperatorChange`. A single entry synchronizes once without a trigger. With multiple choices, Alt + Down opens the [condition menu](../../components/operator/sd-operator.md). A change to NULL or NOT_NULL clears an existing value after the operator callback, locks the editor and leaves focus on the trigger. Other choices preserve text. Clear only changes the text model.
@@ -112,3 +124,9 @@ Use `renderLabel(label)` for the static label and `renderView(value, display)` f
 At 4aa403a an isolated Angular 19.2.21 TestBed mounted the v19 field, material input, validators, mask code and form connector. Label, icon, view, condition menu, inline editor and translation peers were isolated. An enabled sibling kept the reference form group active while the input was disabled. The React side mounted the built component with useSdForm and the Vietnamese provider.
 
 The probe crossed ten model values including undefined, null, empty text, a surrogate pair, Vietnamese text with whitespace and numeric strings with 45 configurations. It compared the rendered value, raw and registered values, control validity, flags, type, placeholder, keyboard hint, automation values and ref lengths. Cases included the five mask presets, passwords, patterns, inactive limits, leading zeroes and both operator states. The 100 initial mismatches were resolved across all 450 comparisons. This audit covers initial state. [Interaction tests](src/input.component.spec.tsx) exercise flag changes, Enter, validation, clears and parent updates.
+
+## Interaction audit
+
+The same isolated field and built React package ran 232 action sequences. Each side was sampled independently to avoid one editor blurring the other. Eight model values were combined with eight configurations for each of three actions, clear, Enter followed by blur, and edit followed by blur. Another 40 cases covered five condition transitions. The Angular probe invoked the field handler after setting the operator. React exercised the menu. The [browser tests](../../../../e2e/showcase.spec.ts) exercise the real React interactions on both viewports.
+
+Before the state fix, five whitespace-only normalizations marked a pristine control dirty and 48 masked blurs marked the raw model touched. All 232 sequences now agree on displayed, raw and registered values, dirty, touched, disabled, invalid and the observed model, change, cleared, operator, Enter and blur events. Separate [React regressions](src/input.component.spec.tsx) cover a focus change inside the Enter callback, programmatic validation and masked inline editing. The [mask comparison script](../../../../scripts/parity/compare-mask.mjs) also passed 68,419 comparisons. Its pinned mask source is unchanged at 4aa403a.

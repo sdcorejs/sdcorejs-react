@@ -1165,6 +1165,25 @@ test('datetime inline edits a clock from the keyboard, cancels a draft and keeps
   await expect(edit).toHaveAccessibleDescription('15/08/2026 09:29');
   await inspect(page);
 });
+test('masked blur preserves the pristine raw control and an actual edit reveals its error', async ({
+  page,
+}) => {
+  await page.goto('/#input');
+  await page.getByRole('combobox', { name: 'mask', exact: true }).selectOption('VN_PHONE');
+  await page.getByRole('switch', { name: 'inlineError' }).check();
+  const box = page.getByRole('textbox', { name: 'Số điện thoại' });
+  await box.focus();
+  await box.blur();
+  await expect(page.getByRole('status')).toHaveText('onSdBlur · "0901234567"');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await box.fill('0901234568');
+  await expect(page.getByRole('alert')).toHaveText('Tên đã tồn tại');
+  await box.blur();
+  await expect(page.getByRole('status')).toHaveText('onSdBlur · "0901234568"');
+  await expect(page.getByRole('alert')).toHaveText('Tên đã tồn tại');
+  await inspect(page);
+});
+
 test('input mask presets keep positions and raw values through middle edits', async ({ page }) => {
   await page.goto('/#input');
   const mask = page.getByRole('combobox', { name: 'mask', exact: true });

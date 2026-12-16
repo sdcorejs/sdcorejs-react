@@ -5,7 +5,7 @@
 | v19 source under `forms/models/src` | React equivalent | Rule |
 | --- | --- | --- |
 | `sd-form-control-connector.ts` | `useSdForm()`, `useSdFormControl()` | Register by name on commit. Rebinding and unmount release the same control. The last mounted duplicate owns the name until it unregisters. |
-| `sd-form-control.model.ts`, `form-control-state.ts` | `SdFormControl<T>` snapshot | Blur sets touched. An edit sets dirty. Error visibility requires either flag. |
+| `sd-form-control.model.ts`, `form-control-state.ts` | `SdFormControl<T>` snapshot | Blur sets touched on the active control. A [masked input](../input/sd-input.md#raw-and-displayed-values) separates display blur from the raw model. An edit sets dirty. Error visibility requires either flag. |
 | `sd-viewed.ts` | `SdViewed`, `sdViewedTransform`, `isInline`, `isViewed` | Default edit. Disabled inline becomes static. |
 | `sd-custom-validator.model.ts` | `SdCustomValidator<T>` | Return a string or promise. An empty string means success. Falsy values except numeric zero become null for the validator. |
 | `sd-form.configuration.ts` | `ISdFormConfiguration` | Supply the appearance via the form or override it on an input. |

@@ -294,10 +294,12 @@ export function CustomerName() {
         <h2>Kiểm tra dữ liệu</h2>
         <p>
           Chọn một mẫu trong mục <code>mask</code>. Dấu phân cách được thêm khi hiển thị. Dữ liệu lưu trong
-          model chỉ gồm ký tự được chấp nhận. Thử sửa giữa chuỗi rồi xem vị trí con trỏ.
+          model chỉ gồm ký tự được chấp nhận. Thử sửa giữa chuỗi rồi xem vị trí con trỏ. Với ô có mẫu, chỉ rời
+          ô chưa làm hiện lỗi của giá trị gốc. Khi gửi biểu mẫu, dùng <code>form.markAllAsTouched()</code> để
+          hiển thị các lỗi còn ẩn.
         </p>
         <p>
-          Thử nhập một ký tự rồi rời ô. Lỗi xuất hiện sau khi người dùng chạm hoặc sửa. Xóa bằng nút sẽ trả về{' '}
+          Khi không dùng mẫu, thử nhập một ký tự rồi rời ô để xem lỗi. Xóa bằng nút sẽ trả về{' '}
           <code>null</code>. Trường bắt buộc, chỉ đọc hoặc bị khóa ẩn nút xóa. Khi ứng dụng gán lại model,
           component không phát sự kiện sửa.
         </p>

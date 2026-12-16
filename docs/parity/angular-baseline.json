@@ -11121,7 +11121,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React keeps the condition available in inline mode and guards readonly fields. Blur and normalization state remain under review."
+        "Controlled string model, safe static passwords, autocomplete off and one event per edit. React keeps the inline condition reachable and protects readonly fields. Blur on a masked editor preserves the raw touched state."
       ],
       "verification": [
         "forms/input/src/input-mask.spec.ts",

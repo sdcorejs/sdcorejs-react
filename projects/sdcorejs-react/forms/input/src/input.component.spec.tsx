@@ -1,9 +1,10 @@
 import '@testing-library/jest-dom/vitest';
 import { createRef, useState } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, expectTypeOf, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
+import { useSdForm } from '../../models/index.js';
 import { SdInput, type SdInputProps, type SdInputRef } from '../index.js';
 
 function Editor({ model: initial, onModelChange, ...props }: SdInputProps) {
@@ -183,6 +184,99 @@ describe('SdInput', () => {
       vi.useRealTimers();
     }
   });
+
+  it.each(['blur', 'Enter'])(
+    'keeps a parent value pristine when only %s normalizes whitespace',
+    async (action) => {
+      const user = userEvent.setup();
+      const ref = createRef<SdInputRef>();
+      const change = vi.fn();
+      render(<Editor ref={ref} model="  An  " label="Name" onSdChange={change} />);
+      const box = screen.getByRole('textbox');
+      await user.click(box);
+      if (action === 'Enter') await user.keyboard('{Enter}');
+      await user.tab();
+      expect(change).toHaveBeenCalledExactlyOnceWith('An');
+      expect(ref.current?.formControl).toMatchObject({ value: 'An', dirty: false, touched: true });
+      await user.type(box, '  B ');
+      await user.tab();
+      expect(ref.current?.formControl).toMatchObject({ value: 'An  B', dirty: true, touched: true });
+    },
+  );
+
+  it('emits a normalized model once when the Enter callback itself moves focus', async () => {
+    const user = userEvent.setup();
+    const ref = createRef<SdInputRef>();
+    const log: unknown[] = [];
+    render(
+      <Editor
+        ref={ref}
+        model="  An  "
+        label="Name"
+        blurOnEnter="false"
+        onModelChange={(v) => log.push(['model', v])}
+        onSdChange={(v) => log.push(['change', v])}
+        onKeyupEnter={(v) => {
+          log.push(['enter', v]);
+          ref.current?.blur();
+        }}
+        onSdBlur={(v) => log.push(['blur', v])}
+      />,
+    );
+    await user.click(screen.getByRole('textbox'));
+    await user.keyboard('{Enter}');
+    expect(log).toEqual([
+      ['model', 'An'],
+      ['change', 'An'],
+      ['enter', 'An'],
+      ['blur', 'An'],
+    ]);
+    expect(ref.current?.formControl.touched).toBe(true);
+  });
+
+  it.each([false, 'inline'] as const)(
+    'preserves raw touch state through a masked display blur, viewed=%s',
+    async (viewed) => {
+      const form = renderHook(() => useSdForm()).result.current;
+      const blur = vi.fn();
+      const user = userEvent.setup();
+      render(
+        <Editor
+          model={null}
+          mask="VN_PHONE"
+          label="Phone"
+          form={form}
+          name="phone"
+          required
+          viewed={viewed}
+          onSdBlur={blur}
+        />,
+      );
+      const box = screen.getByRole('textbox');
+      await user.click(box);
+      await user.tab();
+      expect(blur).toHaveBeenCalledExactlyOnceWith(null);
+      expect(form.get('phone')).toMatchObject({ touched: false, dirty: false, invalid: true });
+      expect(screen.queryByRole('alert')).toBeNull();
+      act(() => form.markAllAsTouched());
+      expect(screen.getByRole('alert')).toHaveTextContent('Vui lòng nhập thông tin');
+      await user.click(box);
+      await user.tab();
+      expect(form.get('phone')?.touched).toBe(true);
+      act(() => form.reset());
+      await user.type(box, '09081');
+      await user.tab();
+      expect(form.get('phone')).toMatchObject({
+        value: '09081',
+        dirty: true,
+        touched: false,
+        invalid: true,
+      });
+      expect(box).toHaveValue('0908 1');
+      expect(blur).toHaveBeenLastCalledWith('09081');
+      expect(screen.getByRole('alert')).toBeVisible();
+    },
+  );
 
   it('exposes errors only after interaction and links the visible or hidden message', async () => {
     const user = userEvent.setup();
