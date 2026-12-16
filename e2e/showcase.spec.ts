@@ -1008,7 +1008,7 @@ test('training form submits visible fields, excludes disabled site, and resets d
   await save.click();
   await expect(result).toHaveCount(0);
   await from.fill('08:30');
-  const breaks = form.getByRole('button', { name: 'Ngày nghỉ' });
+  const breaks = form.getByRole('combobox', { name: 'Ngày nghỉ' });
   await breaks.click();
   const calendar = page.getByRole('dialog');
   await expect(calendar.getByRole('table').getByText('17', { exact: true })).toHaveAttribute(
@@ -1207,12 +1207,81 @@ test('chip preview focuses the editor, shows overflow help and saves once on exi
   await inspect(page);
 });
 
+test('calendar trigger keeps keyboard focus in the anchored panel and validates on exit', async ({
+  page,
+}) => {
+  await page.goto('/#chip-calendar');
+  const area = page.getByRole('region', { name: 'Lịch học theo nhóm' });
+  const input = area.getByRole('combobox', { name: 'Ngày học' });
+  const autoId = 'forms-chip-calendar-lessons';
+  const more = area.getByRole('button', { name: 'Xem thêm 2 ngày' });
+  const open = area.getByRole('button', { name: 'Mở lịch' });
+  await expect(input).toHaveAttribute('data-autoid', autoId);
+  await expect(input).toHaveAttribute('data-value', '["2026/03/11","2026/03/07","2026/03/08"]');
+  await input.focus();
+  await expect(more).toBeVisible();
+  await expect(more).toHaveAttribute('data-autoid', autoId + '-more');
+  await more.press('Enter');
+  const panel = area.getByRole('dialog', { name: 'Ngày học' });
+  await expect(panel).toHaveAttribute('data-autoid', autoId + '-panel');
+  await expect(open).toHaveAttribute('aria-expanded', 'true');
+  await expect(input).toHaveAttribute('aria-controls', (await panel.getAttribute('id'))!);
+  await expect(area.getByRole('group')).toHaveCount(3);
+  const selected = panel.getByRole('table').getByText('8', { exact: true });
+  await expect(selected).toBeFocused();
+  const done = panel.getByRole('button', { name: 'Xong' });
+  const first = panel.getByRole('button').first();
+  await done.focus();
+  await page.keyboard.press('Tab');
+  await expect(first).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(done).toBeFocused();
+  await expect
+    .poll(() =>
+      panel.evaluate((node) => {
+        const rect = node.getBoundingClientRect();
+        const row = node.parentElement!.querySelector('.sd-chip-field__row')!.getBoundingClientRect();
+        return (
+          rect.left >= 7 &&
+          rect.right <= innerWidth - 7 &&
+          rect.top >= 7 &&
+          rect.bottom <= innerHeight - 7 &&
+          (Math.abs(rect.top - row.bottom - 6) < 2 || Math.abs(row.top - rect.bottom - 6) < 2)
+        );
+      }),
+    )
+    .toBe(true);
+  const clear = panel.getByRole('button', { name: 'Xoá hết' });
+  await clear.click();
+  await expect(selected).toBeFocused();
+  await expect(clear).toBeDisabled();
+  await expect(input).toHaveAttribute('aria-invalid', 'false');
+  await expect(area.getByRole('status', { name: 'Các buổi học' })).toHaveText(
+    '["2026/03/07"] · onSdChange × 1',
+  );
+  await inspect(page);
+  await done.click();
+  await expect(input).toBeFocused();
+  await expect(input).toHaveAccessibleDescription('Vui lòng nhập ít nhất 2 giá trị');
+  await open.click();
+  await expect(selected).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(input).toHaveAttribute('data-count', '2');
+  await page.keyboard.press('Escape');
+  await expect(input).toBeFocused();
+  await expect(input).not.toHaveAttribute('aria-describedby');
+  await expect(area.getByRole('status', { name: 'Các buổi học' })).toHaveText(
+    '["2026/03/07","2026/03/08"] · onSdChange × 2',
+  );
+  await inspect(page);
+});
+
 test('calendar chips navigate months, commit in insertion order and keep protected days', async ({
   page,
 }) => {
   await page.goto('/#chip-calendar');
   const stage = page.locator('.stage');
-  const trigger = stage.getByRole('button', { name: 'Ngày trực' });
+  const trigger = stage.getByRole('combobox', { name: 'Ngày trực' });
   await trigger.press('ArrowDown');
   const dialog = page.getByRole('dialog');
   const cell = (day: string) => dialog.getByRole('table').getByText(day, { exact: true });
@@ -1232,7 +1301,7 @@ test('calendar chips navigate months, commit in insertion order and keep protect
   await inspect(page);
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
-  await expect(stage.getByRole('group').first()).toHaveAccessibleName('07/03/2026');
+  await expect(stage.getByRole('group').first()).toHaveAccessibleName('7 tháng 3, 2026');
   await stage.getByRole('button', { name: 'Bỏ hết ngày' }).click();
   await expect(page.locator('.feedback')).toContainText('["2026/03/08"] · onModelChange × 3');
   await inspect(page);

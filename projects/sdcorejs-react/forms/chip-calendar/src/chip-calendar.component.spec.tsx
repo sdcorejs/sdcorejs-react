@@ -32,7 +32,7 @@ function Example({ model: initial, ...props }: SdChipCalendarProps) {
     </ConfigProvider>
   );
 }
-const trigger = () => screen.getByRole('button', { name: 'Sessions' });
+const trigger = () => screen.getByRole('combobox', { name: 'Sessions' });
 const date = (day: number) => new Date(2026, 2, day);
 const cell = (day: number) => within(screen.getByRole('table')).getByText(String(day));
 it('normalizes mixed models once and sorts only the visible list', () => {
@@ -41,8 +41,8 @@ it('normalizes mixed models once and sorts only the visible list', () => {
   const input = [date(11), date(7).getTime(), '2026/03/11', 'bad', date(7).toUTCString()];
   render(<Example model={input} onModelChange={send} ref={ref} />);
   expect(screen.getAllByRole('group').map((v) => v.getAttribute('aria-label'))).toEqual([
-    '07/03/2026',
-    '11/03/2026',
+    '7 tháng 3, 2026',
+    '11 tháng 3, 2026',
   ]);
   expect(send).not.toHaveBeenCalled();
   act(() => ref.current?.onSelectDate(date(9)));
@@ -175,17 +175,21 @@ it('folds displayed days and protects locked calendar keys during chip deletion 
       maxVisible={1}
       model={[date(9), date(5)]}
       clearable
-      removable={(key) => key !== '2026/03/09'}
+      removable={(key) => key !== '2026/03/05'}
       onSdChange={send}
     />,
   );
   await user.click(screen.getByRole('button', { name: 'Xem thêm 1 ngày' }));
+  expect(screen.getByRole('dialog')).toBeVisible();
+  expect(screen.getAllByRole('group')).toHaveLength(2);
+  await user.keyboard('{Escape}');
+  expect(screen.getAllByRole('group')).toHaveLength(1);
   await user.keyboard('{Backspace}{Delete}');
   expect(screen.getByRole('status')).toHaveTextContent('Không bỏ được ngày này');
-  act(() => ref.current?.remove('2026/03/09'));
+  act(() => ref.current?.remove('2026/03/05'));
   expect(send).not.toHaveBeenCalled();
   await user.click(screen.getByRole('button', { name: 'Bỏ hết ngày' }));
-  expect(send).toHaveBeenCalledExactlyOnceWith(['2026/03/09']);
+  expect(send).toHaveBeenCalledExactlyOnceWith(['2026/03/05']);
   act(() => ref.current?.clear());
   expect(send).toHaveBeenCalledOnce();
 });
@@ -207,4 +211,99 @@ it('follows late model updates and closes the popup when disabled without reopen
   );
   expect(screen.getByRole('link')).toHaveTextContent('03-07, 03-09');
   expect(props.onModelChange).not.toHaveBeenCalled();
+});
+
+it('publishes normalized QA data, dialog relationships and full date names independently of the visible format', async () => {
+  const user = userEvent.setup();
+  const id = 'forms-chip-calendar-duty';
+  const ref = createRef<SdChipCalendarRef>();
+  render(
+    <SdCoreProvider configuration={{ language: 'en', timeZone: 'UTC' }}>
+      <Example
+        autoId="duty"
+        ref={ref}
+        model={['2026/03/11', 'bad', '2026/03/07', '2026/03/11']}
+        transform="ISOString"
+        displayFormat="MM-dd"
+        clearable
+        maxVisible={1}
+      />
+    </SdCoreProvider>,
+  );
+  const input = trigger();
+  expect(input).toHaveAttribute('readonly');
+  expect(input).toHaveAttribute('data-autoid', id);
+  expect(input).toHaveAttribute('data-value', '["2026/03/11","2026/03/07"]');
+  expect(input).toHaveAttribute('data-count', '2');
+  expect(input).toHaveAttribute('data-disabled', 'false');
+  expect(input).toHaveAttribute('data-empty', 'false');
+  expect(input).toHaveAttribute('data-required', 'false');
+  expect(screen.getByRole('group', { name: 'March 7, 2026' })).toHaveTextContent('03-07');
+  expect(screen.getByRole('button', { name: /March 7, 2026/ })).toBeVisible();
+  const action = screen.getByRole('button', { name: 'Open calendar' });
+  expect(action).toHaveAttribute('data-autoid', id + '-open');
+  await user.click(action);
+  const panel = screen.getByRole('dialog', { name: 'Sessions' });
+  expect(panel).toHaveAttribute('data-autoid', id + '-panel');
+  expect(input).toHaveAttribute('aria-controls', panel.id);
+  expect(action).toHaveAttribute('aria-controls', panel.id);
+  expect(ref.current?.days).toEqual(['2026/03/11', '2026/03/07']);
+  expect(ref.current?.hiddenCount).toBe(0);
+  await user.click(action);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(input).not.toHaveAttribute('aria-controls');
+  expect(action).toHaveAttribute('aria-expanded', 'false');
+  expect(ref.current?.hiddenCount).toBe(1);
+});
+it('keeps the dialog inside the focus boundary until Done, including a dirty incomplete list', async () => {
+  const user = userEvent.setup();
+  const ref = createRef<SdChipCalendarRef>();
+  render(<Example name="dates" ref={ref} required="" minCount={2} hideInlineError clearable autoId="duty" />);
+  const input = trigger();
+  expect(input).toHaveAttribute('placeholder', 'Chọn ngày');
+  expect(input).toHaveAttribute('data-required', 'true');
+  await user.click(input);
+  expect(ref.current?.formControl.touched).toBe(false);
+  expect(cell(8)).toHaveFocus();
+  await user.keyboard('{Enter}');
+  expect(ref.current?.formControl.dirty).toBe(true);
+  expect(ref.current?.formControl.touched).toBe(false);
+  expect(screen.queryByRole('alert')).toBeNull();
+  const done = screen.getByRole('button', { name: 'Xong' });
+  expect(done).toHaveAttribute('data-autoid', 'components-button-forms-chip-calendar-duty-done');
+  expect(screen.getByRole('button', { name: 'Xoá hết' })).toHaveAttribute(
+    'data-autoid',
+    'components-button-forms-chip-calendar-duty-clear-all',
+  );
+  await user.click(done);
+  expect(input).toHaveFocus();
+  expect(input).toHaveAccessibleDescription('Vui lòng nhập ít nhất 2 giá trị');
+  expect(screen.getByTitle('Vui lòng nhập ít nhất 2 giá trị')).toBeVisible();
+});
+it('restores a custom preview on exit and never steals outside focus', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  render(
+    <>
+      <Example
+        model={['2026/03/11', '2026/03/07']}
+        renderPreview={(days) => <b>Edit {days[0]}</b>}
+        onSdChange={change}
+      />
+      <button>Elsewhere</button>
+    </>,
+  );
+  const preview = screen.getByRole('button', { name: 'Edit 2026/03/11' });
+  await user.tab();
+  expect(preview).toHaveFocus();
+  await user.keyboard(' ');
+  expect(trigger()).toHaveFocus();
+  await user.keyboard('{Alt>}{ArrowDown}{/Alt}');
+  expect(cell(8)).toHaveFocus();
+  const external = screen.getByText('Elsewhere');
+  await user.click(external);
+  expect(external).toHaveFocus();
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(screen.getByRole('button', { name: 'Edit 2026/03/11' })).toBeVisible();
+  expect(change).not.toHaveBeenCalled();
 });

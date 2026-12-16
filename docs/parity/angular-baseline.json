@@ -10130,7 +10130,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Ant Design dialog with a Monday-first table. The popup trigger, selection panels, event model and keyboard behavior remain under review."
+        "Native combobox and anchored dialog with Ant Design actions. Invalid values are skipped silently. Review registration, formatting and month and year panels."
       ],
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"

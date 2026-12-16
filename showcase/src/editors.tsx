@@ -211,6 +211,48 @@ function ImportedCodes() {
   );
 }
 
+function TrainingDays() {
+  const [days, setDays] = useState<SdChipCalendarModel>(['2026/03/11', '2026/03/07', '2026/03/08']);
+  const [edits, count] = useState(0);
+  return (
+    <section aria-label="Lịch học theo nhóm">
+      <h2>Chọn ngày từ danh sách thu gọn</h2>
+      <p>
+        Lớp học cần ít nhất hai buổi. Mở lịch bằng nút +2 hoặc phím mũi tên xuống. Ngày 7 được giữ cố định.
+        Nhấn Xong để kiểm tra số buổi đã chọn.
+      </p>
+      <div className="input-example">
+        <SdChipCalendar
+          autoId="lessons"
+          label="Ngày học"
+          labelPlacement="top"
+          startAt="2026/03/08"
+          maxVisible={1}
+          minCount={2}
+          clearable
+          hideInlineError
+          model={days}
+          removable={(key) => key !== '2026/03/07'}
+          onModelChange={setDays}
+          onSdChange={() => count((n) => n + 1)}
+        />
+        <output aria-label="Các buổi học">
+          {JSON.stringify(days)} · onSdChange × {edits}
+        </output>
+        <SdButton
+          type="outline"
+          size="sm"
+          title="Khôi phục buổi học"
+          onClick={() => {
+            setDays(['2026/03/11', '2026/03/07', '2026/03/08']);
+            count(0);
+          }}
+        />
+      </div>
+    </section>
+  );
+}
+
 function ChipSizes() {
   return (
     <section aria-label="Kích thước thẻ">
@@ -463,6 +505,7 @@ export const editors = [
       />
     ),
     'SdChipCalendarModel',
+    <TrainingDays />,
   ),
   field<SdChipValue[]>(
     'chip',

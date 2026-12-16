@@ -113,6 +113,7 @@ try {
  import {SdChipCalendar, type SdChipCalendarModel, type SdChipCalendarRemovable} from '@sdcorejs/react/forms/chip-calendar'
  const sessions:SdChipCalendarModel = [new Date(0), 0, '2026/03/07']
  const canRemove: SdChipCalendarRemovable = day=>day!=='2026/03/07'
+ export const DayPreview = <SdChipCalendar autoId="days" renderPreview={days=>days.join(', ')} ref={r=>{r?.sortedDays.map(String);r?.close(true)}}/>
  export const Schedule = <SdChipCalendar model={sessions} removable={canRemove} startAt="TODAY" onSdChange={v=>v.map(s=>s.toUpperCase())} />
  // @ts-expect-error values are calendar dates, timestamps or date strings
  export const badCalendar = <SdChipCalendar model={[true]}/>
@@ -258,6 +259,11 @@ try {
  assert.match(renderToString(h(root.SdSearchField,{model:'ABC',ariaLabel:'Find'})),/value="ABC"/)
  assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
+ const calendarField=renderToString(h(root.SdChipCalendar,{model:['2026/03/07','2026/03/11'],autoId:'days',maxVisible:1}))
+ assert.match(calendarField,/data-autoid="forms-chip-calendar-days"/)
+ assert.match(calendarField,/data-autoid="forms-chip-calendar-days-more"/)
+ assert.match(calendarField,/data-autoid="forms-chip-calendar-days-open"/)
+ assert.doesNotMatch(calendarField,/role="dialog"/)
  assert.match(renderToString(h(root.SdChip,{viewed:true,model:[0,'Topic']})),/0, Topic/)
  const preview=renderToString(h(root.SdChip,{model:[0,0,'A'],renderPreview:v=>'Edit '+v.length}))
  assert.match(preview,/Edit 3/)

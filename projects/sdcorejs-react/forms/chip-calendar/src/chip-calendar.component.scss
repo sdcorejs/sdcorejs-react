@@ -1,26 +1,53 @@
-.sd-chip-calendar__trigger {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-inline-start: auto;
-  max-width: 100%;
-  padding: 4px;
-  gap: 8px;
-  font: inherit;
-  min-height: var(--sd-chip-height);
-  background: transparent;
-  color: inherit;
-  border: 0;
+.sd-chip-calendar__trigger:not(:disabled, [aria-disabled='true']),
+.sd-chip-field__row[data-open] {
   cursor: pointer;
-  &[aria-disabled='true'],
-  &:disabled {
-    cursor: default;
+}
+.sd-chip-field .sd-chip-calendar__open {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--sd-chip-clear);
+  height: var(--sd-chip-clear);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: var(--sd-chip-clear-icon);
+  color: inherit;
+  cursor: pointer;
+  border-radius: 4px;
+  &[aria-expanded='true'] {
+    color: var(--sd-primary, #005cbb);
   }
   &:focus-visible {
     outline: 2px solid var(--sd-focus-ring-color, #005cbb);
   }
+  @media (pointer: coarse) {
+    width: 32px;
+    height: 32px;
+  }
 }
 .sd-month {
+  position: fixed;
+  inset: auto;
+  z-index: 1050;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(356px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--sd-surface, white);
+  color: var(--sd-text, inherit);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 16%);
+  &__summary {
+    font-size: 14px;
+  }
+  &__summary [aria-live] {
+    font-size: 13px;
+    font-weight: 500;
+  }
   display: grid;
   gap: 10px;
   font-variant-numeric: tabular-nums;

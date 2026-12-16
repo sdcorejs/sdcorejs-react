@@ -114,3 +114,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-CHIP-ATTRIBUTES](checkpoints/P03-CHIP-ATTRIBUTES.md) covers the P03-008 attribute transforms, error indicator, counter, sizes and ref. All 1,800 scoped editor snapshots matched. Confirm clean integration before promoting the component.
 
 [P03-CHIP-VERIFIED](checkpoints/P03-CHIP-VERIFIED.md) closes P03-008 at 4aa403a after the 549-file clean copy passed 489 unit checks and 88 Chromium cases.
+
+[P03-CALENDAR-FIELD](checkpoints/P03-CALENDAR-FIELD.md) implements the P03-009 readonly combobox, overflow action, anchored panel, keyboard loop, QA hooks, full localized names and validation on exit.

@@ -120,6 +120,13 @@ interface FieldProps<V extends SdChipValue, M> {
     autoId: string | undefined,
   ) => ReactNode;
   message?: ReactNode;
+  calendar?: {
+    open: boolean;
+    show: () => void;
+    name: (v: V) => string;
+    toggle: ReactNode;
+    panel: ReactNode;
+  };
 }
 export function ChipField<V extends SdChipValue, M>({
   kind,
@@ -140,6 +147,7 @@ export function ChipField<V extends SdChipValue, M>({
   locked,
   children,
   message,
+  calendar,
 }: FieldProps<V, M>) {
   const { t } = useSdI18n();
   const [within, setWithin] = useState(false);
@@ -176,14 +184,16 @@ export function ChipField<V extends SdChipValue, M>({
   const top = options.labelPlacement === 'top';
   const floating = !!label && !top && !isInline;
   const raised = options.floatLabel === 'always' || !!values.length || !!hasDraft;
-  const shown = within || maxVisible == null || maxVisible < 0 ? values : values.slice(0, maxVisible);
+  const expanded = calendar?.open ?? within;
+  const shown = expanded || maxVisible == null || maxVisible < 0 ? values : values.slice(0, maxVisible);
   const more = values.length - shown.length;
   const lockedLabel = t(`core.form.${kind}.locked`);
-  const allowClear = editable && clearable && !required;
+  const canClear = editable && clearable && !required && values.some((v) => mayRemove(v, removable));
+  const allowClear = calendar ? canClear : editable && clearable && !required;
   const errorId = error ? id + '-error' : undefined;
   const clearLabel = t(`core.form.${kind}.clear`);
   const last = () => {
-    const target = document.getElementById(id + '-chip-' + (values.length - 1));
+    const target = document.getElementById(id + '-chip-' + (shown.length - 1));
     target?.focus();
   };
   return (
@@ -197,7 +207,7 @@ export function ChipField<V extends SdChipValue, M>({
         if (!preview && !moreButton.current?.contains(event.target)) setWithin(true);
       }}
       onBlur={(e) => {
-        if (e.currentTarget.contains(e.relatedTarget)) return;
+        if (e.currentTarget.contains(e.relatedTarget) || calendar?.open) return;
         setWithin(false);
         field.markAsTouched();
         if (!preview) blur?.();
@@ -226,21 +236,34 @@ export function ChipField<V extends SdChipValue, M>({
             {!top && label && <FieldLabel label={label} required={required} id={id} top={false} />}
             <div
               className="sd-chip-field__row"
+              data-open={calendar?.open}
+              onClick={
+                calendar && editable
+                  ? (event) => {
+                      if (
+                        event.target instanceof Element &&
+                        !event.target.closest('button, .sd-chip-field__item')
+                      )
+                        calendar.show();
+                    }
+                  : undefined
+              }
               data-appearance={options.appearance ?? options.form?.appearance ?? 'outline'}
             >
               <div className="sd-chip-field__items">
                 {shown.map((v, i) => {
                   const allowed = mayRemove(v, removable);
                   const title = text(v);
+                  const accessible = calendar?.name(v) ?? title;
                   const removeLabel =
                     kind === 'chip'
                       ? t('core.form.chip.remove', { value: title })
-                      : t('core.form.chip-calendar.remove', { date: title });
+                      : t('core.form.chip-calendar.remove', { date: accessible });
                   return (
                     <span
                       key={typeof v + '-' + v}
                       role="group"
-                      aria-label={allowed ? title : title + ', ' + lockedLabel}
+                      aria-label={allowed ? accessible : accessible + ', ' + lockedLabel}
                       id={id + '-chip-' + i}
                       className="sd-chip-field__item"
                       data-locked={!allowed}
@@ -297,7 +320,7 @@ export function ChipField<V extends SdChipValue, M>({
                     disabled={disabled}
                     aria-label={t(`core.form.${kind}.more`, { count: more })}
                     onMouseDown={(e) => e.preventDefault()}
-                    onClick={focus}
+                    onClick={calendar?.show ?? focus}
                   >
                     +{more}
                   </button>
@@ -316,13 +339,14 @@ export function ChipField<V extends SdChipValue, M>({
                   aria-label={clearLabel}
                   data-autoid={autoId ? autoId + '-clear' : undefined}
                   title={clearLabel}
-                  disabled={!values.some((v) => mayRemove(v, removable))}
+                  disabled={!canClear}
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={clear}
                 >
                   <CloseOutlined aria-hidden="true" />
                 </button>
               )}
+              {calendar?.toggle}
             </div>
           </div>
           <div className="sd-input__details">
@@ -335,7 +359,7 @@ export function ChipField<V extends SdChipValue, M>({
                 {error}
               </span>
             )}
-            {max > 0 && (
+            {!calendar && max > 0 && (
               <span className="sd-input__counter" data-full={values.length >= max}>
                 {values.length}/{max}
               </span>
@@ -343,6 +367,7 @@ export function ChipField<V extends SdChipValue, M>({
           </div>
         </>
       )}
+      {calendar?.panel}
       <span className="sd-input__hidden" role="status">
         {message}
       </span>

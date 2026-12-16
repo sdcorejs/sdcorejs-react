@@ -1,12 +1,20 @@
 import { useId, useRef, useState, useImperativeHandle, useMemo } from 'react';
 import { CalendarOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
-import { SdModal } from '../../../components/modal/index.js';
+import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
+import { CalendarPanel } from './calendar-panel.js';
 import { SdButton } from '../../../components/button/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import { boundary, display } from '../../date/src/date-adapter.js';
-import { chipFlag, ChipField, mayRemove, useChipLabels } from '../../chip/src/chip-field.js';
+import {
+  chipFlag,
+  chipAutoId,
+  ChipField,
+  useChipEditor,
+  mayRemove,
+  useChipLabels,
+} from '../../chip/src/chip-field.js';
 import { MonthGrid } from './month-grid.js';
 import { calendarDays, carrier, dayKey, firstDay, wireDays } from './chip-calendar.adapter.js';
 import type { SdChipCalendarModel, SdChipCalendarProps } from './chip-calendar.types.js';
@@ -17,12 +25,17 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
   const clearable = chipFlag(props.clearable);
   const required = chipFlag(props.required);
   const disabled = chipFlag(props.disabled);
-  const { t } = useSdI18n();
+  const { t, locale } = useSdI18n();
   const dates = useSdDateTime();
   const generated = useId();
   const id = props.id || 'CC' + generated;
   const focused = useRef<HTMLButtonElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const panelId = id + '-panel';
+  const autoId = chipAutoId('chip-calendar', props.autoId);
+  const fullDate = useMemo(
+    () => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }),
+    [locale],
+  );
   const days = useMemo(() => calendarDays(model, dates), [model, dates]);
   const sorted = useMemo(() => [...days].sort(), [days]);
   const chosen = useMemo(() => new Set(days), [days]);
@@ -47,7 +60,14 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
   const end = boundary(props.maxDate, dates);
   const format = (key: string) => display(carrier(key), displayFormat || 'dd/MM/yyyy');
   const canRemove = (key: string) => mayRemove(key, removable);
-  const focus = () => trigger.current?.focus();
+  const {
+    editor: trigger,
+    preview,
+    focus,
+    leave,
+  } = useChipEditor<HTMLInputElement>(!!props.renderPreview, field.disabled || field.isViewed);
+  const limit = props.maxVisible;
+  const hiddenCount = active || limit == null || limit < 0 ? 0 : Math.max(0, days.length - Math.trunc(limit));
   function locked() {
     announce(t('core.form.chip-calendar.locked'));
   }
@@ -56,10 +76,12 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
     const start = firstDay(days, dates.today(), boundary(props.startAt, dates));
     setActive(min && start < min ? min : end && start > end ? end : start);
   }
-  function close() {
+  function close(returnFocus = false) {
     if (!active) return;
     setActive(null);
     field.markAsTouched();
+    if (returnFocus) focus();
+    else leave();
   }
   function update(next: string[]) {
     const value = wireDays(next, dates, transform);
@@ -98,6 +120,14 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
   useImperativeHandle(ref, () => ({
     formControl: field,
     isOpen: !!active,
+    inputId: id,
+    panelId,
+    autoId,
+    isViewed: field.isViewed,
+    days,
+    sortedDays: sorted,
+    hiddenCount,
+    full,
     focus,
     open,
     close,
@@ -106,105 +136,133 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
     onSelectDate: toggle,
   }));
   const placeholder = props.placeholder || t('core.form.chip-calendar.placeholder');
-  const title = props.label || props['aria-label'] || placeholder;
+  const title = props.label || props['aria-label'] || t('core.form.chip-calendar.dialog-label');
   const count = t('core.form.chip-calendar.selected-count', { count: days.length });
-  return (
-    <>
-      <ChipField
-        kind="chip-calendar"
-        options={props}
-        field={field}
-        id={id}
-        values={sorted}
-        text={format}
-        focus={focus}
-        remove={remove}
-        clear={clear}
-        locked={locked}
-        message={message}
-      >
-        {(_folded, errorId, last) => (
-          <button
-            type="button"
-            ref={trigger}
-            id={id}
-            className="sd-chip-calendar__trigger"
-            data-autoid={props.autoId}
-            aria-label={props['aria-label'] || (!props.label ? title : undefined)}
-            aria-haspopup="dialog"
-            aria-expanded={!!active}
-            aria-invalid={!!errorId}
-            aria-describedby={errorId}
-            disabled={field.disabled}
-            aria-disabled={field.readonly}
-            onKeyDown={(e) => {
-              if (!editable) return;
-              if (['Enter', ' ', 'ArrowDown'].includes(e.key)) {
-                e.preventDefault();
-                open();
-              } else if (days.length && ['ArrowLeft', 'Backspace'].includes(e.key)) {
-                e.preventDefault();
-                last();
-              }
-            }}
-            onClick={open}
-          >
-            {!days.length && <span>{placeholder}</span>}
-            <CalendarOutlined aria-hidden="true" />
-          </button>
+  const relationship = {
+    'aria-haspopup': 'dialog',
+    'aria-expanded': !!active,
+    'aria-controls': active ? panelId : undefined,
+  } as const;
+  const panel = active && (
+    <CalendarPanel id={panelId} label={title} autoId={autoId} close={close} focused={focused}>
+      <div className="sd-month__summary">
+        {count} ·{' '}
+        {max > 0 ? t('core.form.chip-calendar.max-count', { max }) : t('core.form.chip-calendar.no-limit')}
+        <div aria-live="polite">{full && t('core.form.chip-calendar.full', { max })}</div>
+      </div>
+      <MonthGrid
+        focused={focused}
+        active={active}
+        setActive={setActive}
+        today={dates.today()}
+        chosen={chosen}
+        min={min}
+        max={end}
+        allowed={allowed}
+        select={toggle}
+      />
+      <div className="sd-month__footer">
+        {clearable && (
+          <span data-chip-calendar-clear-all="">
+            <SdButton
+              title={t('core.form.chip-calendar.clear-all')}
+              type="text"
+              size="sm"
+              color="primary"
+              autoId={autoId ? autoId + '-clear-all' : undefined}
+              disabled={!days.some(canRemove)}
+              onClick={() => {
+                clear();
+                focused.current?.focus();
+              }}
+            />
+          </span>
         )}
-      </ChipField>
-      {editable && (
-        <SdModal
-          open={!!active}
-          onOpenChange={(v) => {
-            if (!v) close();
+        <span data-chip-calendar-done="">
+          <SdButton
+            title={t('core.form.chip-calendar.done')}
+            color="primary"
+            size="sm"
+            type="fill"
+            autoId={autoId ? autoId + '-done' : undefined}
+            onClick={() => close(true)}
+          />
+        </span>
+      </div>
+    </CalendarPanel>
+  );
+  const toggleButton = editable && (
+    <button
+      type="button"
+      className="sd-chip-calendar__open"
+      data-chip-calendar-open=""
+      data-autoid={autoId ? autoId + '-open' : undefined}
+      aria-label={t('core.form.date.open-picker')}
+      {...relationship}
+      onClick={() => (active ? close(true) : open())}
+    >
+      <CalendarOutlined aria-hidden="true" />
+    </button>
+  );
+  return (
+    <ChipField
+      kind="chip-calendar"
+      options={props}
+      field={field}
+      id={id}
+      values={sorted}
+      text={format}
+      focus={focus}
+      blur={leave}
+      remove={remove}
+      clear={clear}
+      locked={locked}
+      message={message}
+      preview={!active && preview && props.renderPreview ? () => props.renderPreview?.(days) : undefined}
+      calendar={{
+        open: !!active,
+        show: open,
+        name: (key) => fullDate.format(carrier(key) ?? undefined),
+        toggle: toggleButton,
+        panel,
+      }}
+    >
+      {(folded, errorId, last) => (
+        <input
+          ref={trigger}
+          id={id}
+          className="sd-chip-field__editor sd-input__editor sd-chip-calendar__trigger"
+          readOnly
+          role="combobox"
+          autoComplete="off"
+          disabled={field.disabled}
+          placeholder={days.length ? undefined : placeholder}
+          aria-label={props['aria-label'] || (!props.label ? title : undefined)}
+          aria-invalid={!!errorId}
+          aria-describedby={errorId}
+          aria-required={field.required}
+          aria-disabled={field.readonly || undefined}
+          data-autoid={autoId}
+          data-disabled={field.disabled}
+          data-required={field.required}
+          data-empty={!days.length}
+          data-count={days.length}
+          data-folded={folded || !!days.length}
+          data-value={sdSerializeDataValue(model == null ? null : days)}
+          data-error-message={field.errorMessage}
+          {...relationship}
+          onKeyDown={(e) => {
+            if (!editable) return;
+            if (['Enter', ' ', 'ArrowDown'].includes(e.key)) {
+              e.preventDefault();
+              open();
+            } else if (days.length && ['ArrowLeft', 'Backspace'].includes(e.key)) {
+              e.preventDefault();
+              last();
+            }
           }}
-          onSdClosed={focus}
-          title={t('core.form.chip-calendar.dialog-label') + ' · ' + title}
-          enableBackdropClose
-          initialFocusRef={focused}
-          width="400px"
-        >
-          {active && (
-            <div className="sd-month">
-              <div role="status">
-                {count} ·{' '}
-                {max > 0
-                  ? t('core.form.chip-calendar.max-count', { max })
-                  : t('core.form.chip-calendar.no-limit')}
-                {full && <div>{t('core.form.chip-calendar.full', { max })}</div>}
-              </div>
-              <MonthGrid
-                focused={focused}
-                active={active}
-                setActive={setActive}
-                today={dates.today()}
-                chosen={chosen}
-                min={min}
-                max={end}
-                allowed={allowed}
-                select={toggle}
-              />
-              <div className="sd-month__footer">
-                {clearable && (
-                  <SdButton
-                    title={t('core.form.chip-calendar.clear-all')}
-                    disabled={!days.some(canRemove)}
-                    onClick={clear}
-                  />
-                )}
-                <SdButton
-                  title={t('core.form.chip-calendar.done')}
-                  color="primary"
-                  type="fill"
-                  onClick={close}
-                />
-              </div>
-            </div>
-          )}
-        </SdModal>
+        />
       )}
-    </>
+    </ChipField>
   );
 }

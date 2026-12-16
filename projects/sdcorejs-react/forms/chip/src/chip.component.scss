@@ -41,10 +41,8 @@
       outline-offset: 2px;
     }
   }
-  .sd-input__field[data-floating='true'][data-raised='false']:not(:focus-within)
-    .sd-chip-calendar__trigger
-    > span:first-child:not(:last-child) {
-    visibility: hidden;
+  &__row[data-open='true'] .sd-input__clear {
+    opacity: 1;
   }
   &__row,
   &__items,
