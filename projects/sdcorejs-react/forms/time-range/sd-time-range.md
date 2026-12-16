@@ -1,6 +1,6 @@
 # SdTimeRange
 
-Compared [Angular v19 forms/time-range](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/time-range). The MIT value contract is shared with [time](../time/sd-time.md).
+Compared [Angular v19 forms/time-range](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/time-range). The MIT value contract is shared with [time](../time/sd-time.md). The legend names the group. Each endpoint has a separate linked label and shares the same editor and picker metrics as a single time.
 
 | Source | React contract |
 | --- | --- |

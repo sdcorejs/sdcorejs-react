@@ -19,7 +19,7 @@ export function FindTeam() {
 - The caller owns search timing and the query. onModelChange receives the untrimmed string. Pass onKeyDown to handle shortcuts. The native input ref supports focus and selection. The field does not register with a form.
 - The clear button appears for a nonempty query when clearable is enabled. Whitespace counts. Clicking emits onCleared. The value stays unchanged until the owner provides a replacement. The button uses clearLabel or the localized clear action. With autoId set to teams, its data-autoid is teams-clear.
 - The icon and padding move focus to the input. The optional end node and clear button handle their own interactions. The tab order follows the input, clear button when present and interactive end content. The disabled prop applies to the input and clear button. The caller controls any actions inside end.
-- Medium, small and extra-small heights default to 40, 32 and 28 CSS pixels. On coarse pointers the field has a minimum height of 44 pixels. The clear button uses a 40-pixel hit area there. A local --sd-search-field-clear-size override takes precedence.
+- Medium, small and extra-small heights default to 32, 24 and 24 CSS pixels. Extra-small uses tighter padding and a smaller icon. On coarse pointers the field has a minimum height of 44 pixels. The clear button uses a 40-pixel hit area there. A local --sd-search-field-clear-size override takes precedence.
 
 ## Angular comparison
 

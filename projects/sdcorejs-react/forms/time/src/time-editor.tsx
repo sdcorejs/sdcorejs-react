@@ -125,7 +125,7 @@ export function TimeEditor({
         autoComplete="off"
         size={inputSizes[size ?? 'md']}
         variant={inline ? 'borderless' : appearance === 'fill' ? 'filled' : 'outlined'}
-        className="sd-time__editor"
+        classNames={{ root: 'sd-time__editor sd-input__control', input: 'sd-input__editor' }}
         data-autoid={autoId || undefined}
         data-value={value}
         data-empty={!value}
@@ -154,7 +154,7 @@ export function TimeEditor({
             {canEdit && clearable && !required && value !== '' && (
               <button
                 type="button"
-                className="sd-time__action"
+                className="sd-input__clear"
                 aria-label={t('core.form.time.clear')}
                 onClick={() => {
                   onInput('');
@@ -165,7 +165,7 @@ export function TimeEditor({
               </button>
             )}
             <button
-              className="sd-time__action"
+              className="sd-input__picker"
               aria-label={picker + ' · ' + label}
               type="button"
               disabled={!canEdit}

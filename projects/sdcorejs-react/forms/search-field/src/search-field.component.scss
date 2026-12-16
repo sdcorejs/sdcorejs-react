@@ -6,7 +6,7 @@
   gap: 8px;
   min-width: 0;
   box-sizing: border-box;
-  height: var(--sd-control-height-md, 40px);
+  height: var(--sd-control-height-md, 32px);
   padding: 0 12px;
   border: 1px solid var(--sd-border-strong, #74777f);
   border-radius: 6px;
@@ -16,15 +16,15 @@
   line-height: 20px;
   &[data-size='sm'] {
     --sd-search-icon: 18px;
-    --sd-search-clear: 24px;
-    height: var(--sd-control-height-sm, 32px);
+    --sd-search-clear: 22px;
+    height: var(--sd-control-height-sm, 24px);
     gap: 6px;
     padding: 0 8px;
   }
   &[data-size='xs'] {
     --sd-search-icon: 16px;
     --sd-search-clear: 20px;
-    height: 28px;
+    height: 24px;
     gap: 6px;
     padding: 0 4px 0 8px;
     font-size: 13px;
@@ -34,7 +34,7 @@
     border-color: var(--sd-border, #c4c6d0);
   }
   &:hover:where(:not([data-disabled='true'])) {
-    border-color: var(--sd-text, #1a1b1f);
+    border-color: var(--sd-primary, #1668dc);
   }
   &:has(> input:focus) {
     border-color: var(--sd-focus-ring-color, #005cbb);

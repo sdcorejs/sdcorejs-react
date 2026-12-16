@@ -190,7 +190,7 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
               <button
                 type="button"
                 tabIndex={-1}
-                className="sd-input__clear"
+                className="sd-input__picker"
                 disabled={!editable}
                 aria-label={title}
                 onClick={open}

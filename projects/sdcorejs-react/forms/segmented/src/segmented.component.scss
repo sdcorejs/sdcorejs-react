@@ -2,15 +2,15 @@
   display: inline-block;
   max-width: 100%;
   min-width: 0;
-  --sd-segmented-ring-offset: 1px;
-  --sd-segmented-item-height: calc(var(--sd-control-height-md, 40px) - 8px);
+  --sd-segmented-ring-offset: -2px;
+  --sd-segmented-item-height: calc(var(--sd-control-height-md, 32px) - 4px);
   --sd-segmented-item-padding: 14px;
   &[data-size='sm'] {
-    --sd-segmented-item-height: calc(var(--sd-control-height-sm, 32px) - 8px);
+    --sd-segmented-item-height: calc(var(--sd-control-height-sm, 24px) - 4px);
     --sd-segmented-item-padding: 10px;
   }
   &[data-size='lg'] {
-    --sd-segmented-item-height: calc(var(--sd-control-height-lg, 48px) - 8px);
+    --sd-segmented-item-height: calc(var(--sd-control-height-lg, 40px) - 4px);
     --sd-segmented-item-padding: 18px;
   }
   @each $color in primary, secondary, info, success, warning, error {
@@ -19,13 +19,16 @@
       --sd-segmented-contrast: var(--sd-#{$color}-contrast, white);
     }
   }
+  > .sd-label {
+    margin-block-end: 8px;
+  }
   .sd-segmented {
     display: flex;
     box-sizing: border-box;
     max-width: 100%;
     gap: 4px;
     overflow: auto;
-    padding: 3px 4px;
+    padding: 1px 2px;
     border: 1px solid transparent;
     border-radius: var(--sd-control-radius, 8px);
     background: var(--sd-surface-muted, #e7e8ed);
@@ -35,16 +38,12 @@
     &.sd-segmented--stretch .sd-segmented__item {
       flex-grow: 1;
     }
-    &__label {
-      margin-bottom: 4px;
-    }
     &__state,
     &__error {
       margin: 4px 0 0;
       font-size: 12px;
       color: var(--sd-text-secondary);
     }
-    &__label span,
     &__error {
       color: var(--sd-error, #ba1a1a);
     }
@@ -66,7 +65,7 @@
       opacity: 0.55;
     }
     &[aria-checked='true'] {
-      font-weight: 600;
+      // Keep Ant's regular weight so selection never shifts the neighboring choices.
       color: var(--sd-segmented-accent);
       background: var(--sd-surface, white);
       @media (forced-colors: active) {
@@ -74,12 +73,17 @@
       }
     }
     @media (pointer: coarse) {
-      min-height: calc(var(--sd-control-height-coarse, 44px) - 8px);
+      min-height: calc(var(--sd-control-height-coarse, 44px) - 4px);
     }
   }
   &[data-type='fill'] .sd-segmented__item[aria-checked='true'] {
     color: var(--sd-segmented-contrast);
     background: var(--sd-segmented-accent);
+    // The inset primary ring would disappear against the selected fill.
+    &:focus-visible {
+      outline-color: currentColor;
+      outline-offset: -3px;
+    }
   }
   &[data-type='outline'] .sd-segmented {
     border-color: var(--sd-border, #c4c6d0);

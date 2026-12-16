@@ -12,8 +12,16 @@
   .record-actions {
     justify-content: space-between;
   }
-  .sd-input {
-    flex: 1 0 210px;
+  .record-search {
+    align-items: flex-end;
+    .sd-input {
+      flex: 1 1 210px;
+    }
+    @media (max-width: 480px) {
+      .sd-button {
+        width: 100%;
+      }
+    }
   }
   .row-open {
     text-align: start;

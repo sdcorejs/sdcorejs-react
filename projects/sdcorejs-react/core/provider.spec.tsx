@@ -38,7 +38,23 @@ describe('SdCoreProvider', () => {
         </SdCoreProvider>
       </>,
     );
-    expect(screen.getAllByText('vi|local|1,234,567.89|light|#005cbb|Hủy')).toHaveLength(2);
+    expect(screen.getAllByText('vi|local|1,234,567.89|light|#1668dc|Hủy')).toHaveLength(2);
+  });
+
+  it.each(['light', 'dark'] as const)('uses Ant control metrics and surfaces in %s', (mode) => {
+    const ant = theme.getDesignToken({
+      algorithm: mode === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm,
+    });
+    expect(SD_THEME_TOKENS[mode]).toMatchObject({
+      fontFamily: ant.fontFamily,
+      fontSize: ant.fontSize,
+      controlHeightSm: ant.controlHeightSM,
+      controlHeightMd: ant.controlHeight,
+      controlHeightLg: ant.controlHeightLG,
+      controlRadius: ant.borderRadius,
+      surface: ant.colorBgContainer,
+      borderStrong: ant.colorBorder,
+    });
   });
 
   it('inherits settings without leaking nested overrides or modifying caller objects', () => {
@@ -79,7 +95,7 @@ describe('SdCoreProvider', () => {
         <Settings id="second" />
       </SdCoreProvider>,
     );
-    expect(screen.getByText('#005cbb|40|14')).toBeDefined();
+    expect(screen.getByText('#1668dc|32|14')).toBeDefined();
     first.rerender(
       <SdCoreProvider
         configuration={{
@@ -99,15 +115,15 @@ describe('SdCoreProvider', () => {
     expect(root.dataset.sdTheme).toBe('dark');
     expect(root.style.getPropertyValue('--sd-primary')).toBe('#55ffaa');
     expect(root.style.getPropertyValue('--sd-control-height-md')).toBe('46px');
-    expect(root.style.getPropertyValue('--sd-surface')).toBe('#121316');
-    expect(screen.getByTestId('second').textContent).toBe('ko|local|1,234,567.89|light|#005cbb|취소');
+    expect(root.style.getPropertyValue('--sd-surface')).toBe('#141414');
+    expect(screen.getByTestId('second').textContent).toBe('ko|local|1,234,567.89|light|#1668dc|취소');
     first.rerender(
       <SdCoreProvider>
         <Settings />
         <AntProbe />
       </SdCoreProvider>,
     );
-    expect(screen.getByText('#005cbb|40|14')).toBeDefined();
+    expect(screen.getByText('#1668dc|32|14')).toBeDefined();
     expect(root.dataset.sdTheme).toBe('light');
   });
 

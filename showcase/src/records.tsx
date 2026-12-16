@@ -108,8 +108,9 @@ function Entry({
               {state === 'leave' ? 'Bạn có thay đổi chưa lưu.' : 'Xóa bản ghi này khỏi dữ liệu mẫu?'}
             </p>
             <div className="record-actions">
-              <SdButton title="Tiếp tục sửa" type="outline" onClick={() => confirm('editing')} />
+              <SdButton size="md" title="Tiếp tục sửa" type="outline" onClick={() => confirm('editing')} />
               <SdButton
+                size="md"
                 title={state === 'leave' ? 'Bỏ thay đổi' : 'Xác nhận xóa'}
                 color="error"
                 type="fill"
@@ -124,6 +125,7 @@ function Entry({
           <div className="record-actions">
             {!creating && (
               <SdButton
+                size="md"
                 title="Xóa bản ghi"
                 type="text"
                 color="error"
@@ -132,9 +134,16 @@ function Entry({
               />
             )}
             {!product && (
-              <SdButton title="Hủy" type="outline" disabled={busy} onClick={() => ref.current?.close()} />
+              <SdButton
+                size="md"
+                title="Hủy"
+                type="outline"
+                disabled={busy}
+                onClick={() => ref.current?.close()}
+              />
             )}
             <SdButton
+              size="md"
               title={creating ? 'Tạo ' + entity : 'Lưu thay đổi'}
               color="primary"
               type="fill"
@@ -263,7 +272,7 @@ function Records({ product }: { product: boolean }) {
   const visible = selected.filter((item) => rows.includes(item));
   return (
     <div className="record-demo">
-      <div className="record-actions">
+      <div className="record-actions record-search">
         <SdInput
           label="Tìm theo tên hoặc nhóm"
           model={query}
@@ -275,6 +284,7 @@ function Records({ product }: { product: boolean }) {
         />
         <SdButton
           title={'Thêm ' + entity}
+          size="md"
           type="fill"
           color="primary"
           prefixIcon="add"

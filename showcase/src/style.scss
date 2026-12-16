@@ -39,7 +39,7 @@ body {
   --active: #eaf2ff;
   --accent: #095acd;
   --grid: #dce4ef;
-  --demo-primary: #005cbb;
+  --demo-primary: var(--sd-primary, #1668dc);
   --demo-secondary: #5c6270;
   --demo-info: #006a6a;
   --demo-success: #2e7d32;

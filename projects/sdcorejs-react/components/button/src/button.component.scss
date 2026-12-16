@@ -14,12 +14,15 @@
     cursor: wait;
   }
 
-  @each $size, $height, $glyph, $dot, $count, $inset in (sm, 32px, 16px, 8px, 16px, 4px),
-    (md, 40px, 20px, 8px, 18px, 5px), (lg, 48px, 24px, 10px, 20px, 6px)
+  @each $size, $height, $dot, $count, $inset in (sm, 24px, 8px, 16px, 4px), (md, 32px, 8px, 18px, 5px),
+    (lg, 40px, 10px, 20px, 6px)
   {
     &[data-size='#{$size}'] {
       --_height: var(--sd-control-height-#{$size}, #{$height});
-      --_glyph: var(--sd-button-icon-size, #{$glyph});
+      --_glyph: var(--sd-button-icon-size, 1em);
+      @media (pointer: coarse) {
+        --_height: max(var(--sd-control-height-#{$size}, #{$height}), var(--sd-control-height-coarse, 44px));
+      }
       --_dot: #{$dot};
       --_count: #{$count};
       --_inset: #{$inset};
@@ -50,11 +53,19 @@
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    @media (pointer: coarse) {
+      min-height: var(--_height);
+      min-width: min(100%, var(--_height));
+    }
     &[data-square='true'] {
       width: var(--_height);
       padding: 0;
     }
-    // Ant owns the default shape, spacing, typography and primary interaction states.
+    // The default dark preset lightens on press, dropping white text to 3.54:1.
+    // Keep the deeper Ant pressed blue for the default solid action only.
+    &.sd-button__trigger--dark-solid:enabled:active {
+      background-color: #094bb5;
+    }
     // SD supplies additional semantic colors outside Ant's primary palette.
     &:not([data-color='primary']):enabled {
       color: var(--_ink);
@@ -108,9 +119,6 @@
     gap: 8px;
     pointer-events: none;
   }
-  &[data-size='sm'] .sd-button__content {
-    gap: 6px;
-  }
   &__label {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -122,7 +130,7 @@
     flex: none;
   }
   &__spinner {
-    font-size: 18px;
+    font-size: 1em;
   }
   &__chevron {
     font-size: 0.8em;

@@ -225,9 +225,9 @@ test('checkbox sizes retain errors, values and touch targets', async ({ page, is
   await expect(input).toHaveAccessibleDescription('Vui lòng xác nhận thông tin.');
   await inspect(page);
   for (const [name, width, radius, gap, height] of [
-    ['Nhỏ', 14, 3, 2, 32],
-    ['Vừa', 18, 4, 4, 40],
-    ['Lớn', 22, 5, 6, 48],
+    ['Nhỏ', 14, 3, 2, 24],
+    ['Vừa', 18, 4, 4, 32],
+    ['Lớn', 22, 5, 6, 40],
   ] as const) {
     await area.getByRole('radio', { name, exact: true }).click();
     await expect(box).toHaveCSS('width', width + 'px');
@@ -1661,9 +1661,9 @@ test('chip sizes follow the field scale and keep touch controls reachable', asyn
   await page.goto('/#chip');
   const samples = page.getByRole('region', { name: 'Kích thước thẻ' });
   for (const [size, height, chip, font, glyph, clear] of [
-    ['sm', 32, 20, 12, 12, 24],
-    ['md', 40, 24, 13, 14, 28],
-    ['lg', 48, 28, 14, 16, 32],
+    ['sm', 24, 20, 12, 12, 20],
+    ['md', 32, 24, 13, 14, 28],
+    ['lg', 40, 28, 14, 16, 32],
   ] as const) {
     const field = samples.locator('.sd-chip-field[data-size="' + size + '"]');
     const row = field.locator('.sd-chip-field__row');
@@ -1981,7 +1981,7 @@ test('search field routes icon focus, keyboard clear and touch sizing', async ({
   await expect(query).toBeFocused();
   await query.fill(' HQ ');
   const clear = frame.getByRole('button', { name: 'Xóa nội dung tìm kiếm' });
-  await expect(frame).toHaveCSS('height', isMobile ? '44px' : '40px');
+  await expect(frame).toHaveCSS('height', isMobile ? '44px' : '32px');
   await expect(clear).toHaveCSS('width', isMobile ? '40px' : '28px');
   await query.press('Tab');
   await expect(clear).toBeFocused();

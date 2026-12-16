@@ -232,7 +232,7 @@ export function CalendarField(params: CalendarFieldProps) {
               <button
                 type="button"
                 disabled={!editable}
-                className="sd-input__clear"
+                className="sd-input__picker"
                 aria-label={pickerTitle}
                 aria-haspopup="dialog"
                 aria-expanded={!!panelId}

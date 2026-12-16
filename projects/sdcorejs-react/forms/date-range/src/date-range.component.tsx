@@ -286,9 +286,14 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
       }}
     >
       {!isInline && caption && (
-        <legend>
+        <legend className="sd-field-legend">
           {caption}
-          {required && <span aria-hidden="true"> *</span>}
+          {required && (
+            <span className="sd-label__required" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
         </legend>
       )}
       <div className="sd-date-range__row">
@@ -333,7 +338,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
               disabled={disabled}
             />
           ) : (
-            <div className="sd-date-range__field sd-input__field" key={side}>
+            <div className="sd-date-range__field sd-input sd-input__field" data-size={size} key={side}>
               <FieldLabel id={id + side} label={labels[side]} required={false} />
               <Input
                 ref={side === 'from' ? first : undefined}
@@ -353,7 +358,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
                 data-autoid={auto ? auto + '-' + side : undefined}
                 data-qclabel={label}
                 size={inputSizes[size]}
-                className="sd-input__editor"
+                classNames={{ root: 'sd-input__control', input: 'sd-input__editor' }}
                 variant={(props.appearance ?? props.form?.appearance) === 'fill' ? 'filled' : 'outlined'}
                 onChange={(e) => {
                   if (!editable) return;

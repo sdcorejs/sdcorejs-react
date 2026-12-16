@@ -1,17 +1,10 @@
 .sd-time {
   display: grid;
   min-width: 0;
-  gap: 5px;
+  gap: 4px;
   color: var(--sd-text);
-  label,
-  legend {
-    font-weight: 500;
-  }
   [role='alert'] {
     color: var(--sd-error);
-  }
-  &__editor {
-    min-height: var(--sd-control-height-md, 40px);
   }
   &__picker {
     display: flex;
@@ -27,39 +20,10 @@
       font: inherit;
     }
   }
-  &__action {
-    color: inherit;
-    background: none;
-    border: 0;
-    padding: 4px;
-    min-width: 24px;
-    min-height: 24px;
-    cursor: pointer;
-    &:disabled {
-      cursor: default;
-      opacity: 0.55;
-    }
-    &:focus-visible {
-      outline: 2px solid var(--sd-primary);
-      outline-offset: 1px;
-    }
-  }
   &__pair {
     display: grid;
     gap: 10px;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
-  }
-  &__pair > div {
-    min-width: 0;
-    display: grid;
-    gap: 5px;
-  }
-  &__sr {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 fieldset.sd-time {

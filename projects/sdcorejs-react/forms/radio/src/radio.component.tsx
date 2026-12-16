@@ -91,10 +91,10 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
   return (
     <div className={hostClass}>
       {label && (
-        <div id={labelId}>
+        <div className="sd-field-legend" id={labelId}>
           {label}
           {field.required && (
-            <span className="sd-radio__required" aria-hidden="true">
+            <span className="sd-label__required" aria-hidden="true">
               {' '}
               *
             </span>

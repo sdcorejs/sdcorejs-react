@@ -77,7 +77,7 @@ function resolveCore(parent: SdCore, input: ISdCoreConfiguration = {}): SdCore {
 export function SdCoreProvider({ configuration, children }: SdCoreProviderProps) {
   const parent = useSdCore();
   const core = useMemo(() => resolveCore(parent, configuration), [parent, configuration]);
-  const theme = useMemo(() => antTheme(core.theme), [core.theme]);
+  const theme = useMemo(() => antTheme(core.theme, core.configuration.tokens), [core]);
   return (
     <CoreContext.Provider value={core}>
       <ConfigProvider locale={antLocales[core.i18n.language]} theme={theme}>

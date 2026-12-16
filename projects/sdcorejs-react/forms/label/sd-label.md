@@ -9,7 +9,7 @@ Compared with [Angular v19 forms/label](https://github.com/sdcorejs/sdcorejs-ang
 | for and labelId | Use a native label with htmlFor when for is set. Otherwise expose a text span with labelId for aria-labelledby. Normalize empty IDs to absent. Both linked branches hide the nested star from the accessible name. |
 | Legacy markup | With neither ID, render the optional star beside the label and helper. |
 | MatTooltip below / info | Use a localized keyboard-focusable information button with an Ant Design bottom tooltip. Escape dismisses help. |
-| assets/scss/core/form.scss and label-placement.spec.ts | Top labels are separate, with no duplicate floating prompt. Helpers on built-in editors remain described-by hints and validation errors take their place. |
+| assets/scss/core/form.scss and label-placement.spec.ts | Labels sit above the control with an 8 px gap. They use the same font, weight and text color inside forms and in standalone examples. Helpers on built-in editors remain described-by hints and validation errors take their place. |
 
 ## Usage
 

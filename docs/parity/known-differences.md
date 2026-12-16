@@ -8,6 +8,8 @@ The default locale is vi. The host owns language persistence. React uses synchro
 
 ## Button and input
 
+Follow the [React sizing and contrast rules](../conventions/react-controls.md#sizing-and-contrast) for form controls, action bars and pickers. Angular v19 supplies the layout, public API and interaction behavior. Ant Design supplies the control sizes and typography. Existing consumers can set controlHeightSm, controlHeightMd and controlHeightLg to 32, 40 and 48 respectively through configuration.tokens to retain the former scale.
+
 The button uses a native MouseEvent. Its string icon adapter maps common names. Supply a React node for custom icons. Menu definitions must be direct children or fragments. See [button](../../projects/sdcorejs-react/components/button/sd-button.md).
 
 The input accepts controlled strings with null for explicit clear and undefined for an unset model. React refs expose supported methods. Readonly and disabled also guard imperative clear. The registry manages interaction state, while the caller resets values. The [condition trigger](../../projects/sdcorejs-react/components/operator/sd-operator.md) respects explicit disabled and read-only states. See [input](../../projects/sdcorejs-react/forms/input/sd-input.md).

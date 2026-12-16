@@ -10,7 +10,11 @@ const prefix =
   process.env.GITHUB_REPOSITORY === 'sdcorejs/sdcorejs-react' ? '/sdcorejs-react/' : '/sdcorejs-reactjs/';
 const site = deployed ? 'https://sdcorejs.github.io' + prefix : prefix;
 
-test('GitHub Pages serves the beta guide and demos under the project path', async ({ page, request }) => {
+test('GitHub Pages serves the beta guide and demos under the project path', async ({
+  page,
+  request,
+  isMobile,
+}) => {
   const failures: string[] = [];
   page.on('pageerror', (error) => failures.push(error.message));
   page.on('response', (response) => {
@@ -48,6 +52,21 @@ test('GitHub Pages serves the beta guide and demos under the project path', asyn
   await expect(page.locator('main>.sd-core')).toHaveAttribute('data-sd-theme', 'dark');
   await page.goto(site + '#booking');
   await expect(page.getByRole('form', { name: 'Lịch đào tạo' })).toBeVisible();
+  const height = isMobile ? 44 : 32;
+  const day = page.locator('.booking .sd-date .sd-input__control');
+  const time = page.locator('.booking .sd-time .sd-input__control');
+  await expect(day).toHaveCSS('height', height + 'px');
+  await expect(time).toHaveCSS('height', height + 'px');
+  if (!isMobile) expect((await time.boundingBox())!.y).toBeCloseTo((await day.boundingBox())!.y, 1);
+  await page.goto(site + '#customers');
+  const add = page.getByRole('button', { name: 'Thêm khách hàng' });
+  const filter = page.locator('.record-search .sd-input__control');
+  await expect(add).toBeEnabled();
+  await expect(filter).toHaveCSS('height', height + 'px');
+  await expect(add).toHaveCSS('height', height + 'px');
+  if (!isMobile) expect((await add.boundingBox())!.y).toBeCloseTo((await filter.boundingBox())!.y, 1);
+  await page.goto(site + '#scan-input');
+  await expect(page.getByRole('textbox', { name: 'Mã kiện hàng' })).toBeVisible();
   await page.goto(site + '#operator');
   const field = page.locator('.stage .sd-input__field');
   await expect(field.locator('.sd-label--field label')).toHaveText('Địa chỉ');

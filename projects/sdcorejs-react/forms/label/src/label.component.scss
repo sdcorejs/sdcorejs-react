@@ -1,14 +1,22 @@
-.sd-label {
+.sd-label,
+.sd-field-legend {
   color: var(--sd-text, inherit);
+  font-family: var(--sd-font-family, inherit);
+  font-size: var(--sd-font-size, 14px);
+  line-height: calc(22 / 14);
+  font-weight: var(--sd-font-weight-regular, 400);
+}
+.sd-field-legend {
+  padding: 0;
+  margin-block-end: 8px;
+}
+.sd-label {
   overflow-wrap: anywhere;
   &__row {
     position: relative;
     display: flex;
     gap: 4px;
     align-items: center;
-    font-size: var(--sd-font-size-14, 14px);
-    line-height: 1.45;
-    font-weight: 500;
   }
   &__text {
     display: inline;
@@ -43,5 +51,9 @@
   }
 }
 .sd-input__field > .sd-label {
+  margin-block-end: 8px;
+}
+.sd-input:not(.sd-input__field) > .sd-label--field {
+  // The outer grid already contributes a 4px row gap.
   margin-block-end: 4px;
 }

@@ -272,8 +272,8 @@ function Schedule() {
         )}
       </fieldset>
       <div className="booking__actions">
-        <SdButton title="Kiểm tra lịch" htmlType="submit" color="primary" type="fill" />
-        <SdButton title="Đặt lại" htmlType="reset" />
+        <SdButton size="md" title="Kiểm tra lịch" htmlType="submit" color="primary" type="fill" />
+        <SdButton size="md" title="Đặt lại" htmlType="reset" />
       </div>
       <div role="status" className="booking__status">
         {result?.message}

@@ -1,25 +1,34 @@
 .sd-input {
-  --sd-input-height: var(--sd-control-height-md, 40px);
+  --sd-input-height: var(--sd-control-height-md, 32px);
   display: grid;
   min-width: 0;
   gap: 4px;
-  font: inherit;
+  font-family: var(--sd-font-family, inherit);
+  font-size: var(--sd-font-size, 14px);
   color: var(--sd-text, inherit);
   overflow-wrap: anywhere;
 
   &[data-size='sm'] {
-    --sd-input-height: var(--sd-control-height-sm, 32px);
+    --sd-input-height: var(--sd-control-height-sm, 24px);
   }
   &[data-size='lg'] {
-    --sd-input-height: var(--sd-control-height-lg, 48px);
+    --sd-input-height: var(--sd-control-height-lg, 40px);
   }
   .sd-input__control {
     min-height: var(--sd-input-height);
   }
+  // Allow the suffix hit target to use the affix wrapper's vertical padding.
+  // The minimum height and the text line still grow with size and user zoom.
+  .sd-input__control:has(> input.sd-input__editor) {
+    padding-block: 0;
+    align-items: center;
+  }
   // The focused prefix or clear button already draws its own keyboard outline.
-  .sd-input__control:has(button:focus-visible):not(:has([aria-invalid='true'])) {
-    border-color: var(--sd-border-strong, #74777f);
+  .sd-input__control:focus-within:has(button:focus-visible) {
     box-shadow: none;
+    &:not(:has([aria-invalid='true'])) {
+      border-color: var(--sd-border-strong, #d9d9d9);
+    }
   }
   &__inline {
     display: inline-flex;
@@ -45,19 +54,24 @@
       box-shadow: var(--sd-control-ring, 0 0 0 2px #005cbb);
     }
   }
+  &__picker,
   &__clear {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
     width: 26px;
-    height: 26px;
+    height: min(26px, calc(var(--sd-input-height) - 2px));
     color: var(--sd-text-secondary, #44474f);
     background: transparent;
     border: 0;
     border-radius: 4px;
     padding: 0;
     cursor: pointer;
+    &:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
     &:hover:enabled {
       background: color-mix(in srgb, currentColor 8%, transparent);
     }
@@ -111,6 +125,7 @@
     .sd-input__editor {
       font-size: 16px;
     }
+    &__picker,
     &__clear {
       width: 32px;
       height: 32px;

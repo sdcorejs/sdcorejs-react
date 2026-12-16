@@ -1,13 +1,10 @@
 .sd-scan-input {
-  --sd-scan-height: 40px;
   --sd-scan-font: 14px;
   &[data-size='sm'] {
-    --sd-scan-height: 32px;
     --sd-scan-font: 13px;
   }
   &[data-size='lg'] {
-    --sd-scan-height: 48px;
-    --sd-scan-font: 20px;
+    --sd-scan-font: 16px;
   }
   &__bar,
   &__feedback,
@@ -28,7 +25,7 @@
   }
   &__bar input {
     min-width: min(100%, 190px);
-    min-height: var(--sd-scan-height);
+    min-height: var(--sd-input-height);
     flex: 1 1 180px;
     text-overflow: ellipsis;
     padding: 0 10px;
@@ -69,7 +66,7 @@
   }
   &__feedback {
     flex-wrap: nowrap;
-    min-height: var(--sd-scan-height);
+    min-height: var(--sd-input-height);
     button {
       flex: none;
     }
@@ -130,7 +127,7 @@
   }
   @media (pointer: coarse) {
     &__bar input {
-      min-height: max(var(--sd-scan-height), var(--sd-control-height-coarse, 44px));
+      min-height: max(var(--sd-input-height), var(--sd-control-height-coarse, 44px));
     }
     &__bar button,
     &__feedback button,

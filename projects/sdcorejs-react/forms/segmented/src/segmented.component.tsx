@@ -8,6 +8,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { Button } from 'antd';
+import { SdLabel } from '../../label/index.js';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import { invalidItems, revealChoice, selectedValues } from './segmented.adapter.js';
@@ -138,12 +139,7 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
   const configError = invalid && !loading;
   return (
     <div className="sd-segmented-host" data-type={type} data-color={color} data-size={size}>
-      {label && (
-        <div className="sd-segmented__label" id={id + '-label'}>
-          {label}
-          {field.required && <span aria-hidden="true"> *</span>}
-        </div>
-      )}
+      {label && <SdLabel labelId={id + '-label'} label={label} required={field.required} />}
       <div
         className={`sd-segmented${vertical ? ' sd-segmented--vertical' : ''}${props.option?.stretch ? ' sd-segmented--stretch' : ''}`}
         role={multiple ? 'group' : 'radiogroup'}
@@ -184,7 +180,11 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
               data-segmented-index={String(index)}
               data-autoid={prefix ? prefix + '-item-' + index : undefined}
               onFocus={() => setFocused(item.value)}
-              onClick={() => choose(item)}
+              onClick={(event) => {
+                // A selected renderItem can grow at the edge of the visible track.
+                if (!blocked) pending.current = event.currentTarget;
+                choose(item);
+              }}
               onKeyDown={(event) => navigate(event, item)}
             >
               {renderItem ? (

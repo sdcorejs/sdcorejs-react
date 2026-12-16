@@ -7,7 +7,7 @@ Compared [Angular v19 forms/time](https://github.com/sdcorejs/sdcorejs-angular/t
 | time-value | Parse H:mm and HH:mm, normalize valid input to HH:mm, enforce inclusive boundaries and align minute steps to min or midnight. |
 | time-picker.adapter | Only the adapter uses a fixed local date. No date escapes into a field value. |
 | time.component | Controlled editing keeps invalid text separate from the last valid model. Empty input commits null. Emit onModelChange before onSdChange. |
-| time.component.html and styles | Named field and accessible picker action. Arrow keys step through valid minutes. Disabled, readonly and viewed policies are independent. |
+| time.component.html and styles | The separate linked label, required mark, size and picker target match the date editor. Arrow keys step through valid minutes. Disabled, readonly and viewed policies are independent. |
 
 Use `sdValidateTime('08:17', { min: '08:02', step: 15 })` to test alignment. It returns null for a valid value. Model and picker behavior have separate verification.
 

@@ -5,11 +5,6 @@
   padding: 0;
   min-width: 0;
   gap: 6px;
-  legend {
-    font-weight: 500;
-    padding: 0;
-    margin-block-end: 6px;
-  }
   &__row {
     display: flex;
     align-items: end;
@@ -19,23 +14,20 @@
   &__field {
     min-width: 0;
     flex: 1 1 119px;
-  }
-  &__field label {
-    font-size: 13px;
-    color: var(--sd-text-secondary);
+    gap: 0;
   }
   &__actions {
     display: flex;
     align-items: center;
-    min-height: var(--sd-control-height-md, 40px);
+    min-height: var(--sd-control-height-md, 32px);
     margin-inline-start: auto;
     gap: 2px;
   }
   &[data-size='sm'] &__actions {
-    min-height: var(--sd-control-height-sm, 32px);
+    min-height: var(--sd-control-height-sm, 24px);
   }
   &[data-size='lg'] &__actions {
-    min-height: var(--sd-control-height-lg, 48px);
+    min-height: var(--sd-control-height-lg, 40px);
   }
   &-panel .sd-month__summary {
     min-height: 1.5em;
@@ -62,6 +54,9 @@
     display: none;
   }
   @media (pointer: coarse) {
+    &[data-size] &__actions {
+      min-height: var(--sd-control-height-coarse, 44px);
+    }
     &__actions .sd-input__clear {
       min-height: 40px;
       min-width: 40px;

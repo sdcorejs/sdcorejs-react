@@ -56,10 +56,14 @@
   &__row {
     box-sizing: border-box;
     min-height: var(--sd-input-height);
-    padding: 3px 8px;
-    border: 1px solid var(--sd-text-secondary, #44474f);
+    padding: 1px 8px;
+    border: 1px solid var(--sd-border-strong, #d9d9d9);
+    background: var(--sd-surface, white);
     color: inherit;
-    border-radius: 6px;
+    border-radius: var(--sd-control-radius, 6px);
+    &:hover {
+      border-color: var(--sd-primary);
+    }
     &[data-appearance='fill'] {
       background: color-mix(in srgb, currentColor 5%, transparent);
     }
@@ -135,7 +139,7 @@
   .sd-input__clear {
     flex: none;
     width: var(--sd-chip-clear);
-    height: var(--sd-chip-clear);
+    height: min(var(--sd-chip-clear), calc(var(--sd-input-height) - 4px));
     font-size: var(--sd-chip-clear-icon);
     line-height: 1;
     &:disabled {

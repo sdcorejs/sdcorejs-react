@@ -1,6 +1,6 @@
 # Forms · P03
 
-Use the [React control conventions](../conventions/react-controls.md) and [interaction review](checkpoints/P03-REACT-CONTROLS.md) for subsequent ports.
+Use the [React control conventions](../conventions/react-controls.md), [interaction review](checkpoints/P03-REACT-CONTROLS.md) and [field alignment checks](checkpoints/P03-ANT-FIELDS.md) for subsequent ports.
 
 ## Objective and scope
 

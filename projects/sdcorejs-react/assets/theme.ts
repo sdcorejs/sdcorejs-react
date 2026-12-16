@@ -1,6 +1,7 @@
+import { theme } from 'antd';
 import type { CSSProperties } from 'react';
 
-/** Default Angular palette modes. The hosting app controls the active mode. */
+/** Light and dark Ant Design modes. The hosting app controls the active mode. */
 export type SdThemeMode = 'light' | 'dark';
 
 /** CSS colors and font family, with all numeric dimensions in pixels. */
@@ -38,22 +39,26 @@ export interface SdTheme {
   readonly tokens: SdThemeTokens;
 }
 
+// Keep the CSS-only controls in step with the installed Ant Design version.
+const light = theme.getDesignToken();
+const dark = theme.getDesignToken({ algorithm: theme.darkAlgorithm });
 const dimensions = {
-  fontFamily: 'Roboto, "Helvetica Neue", sans-serif',
-  fontSize: 14,
-  controlHeightSm: 32,
-  controlHeightMd: 40,
-  controlHeightLg: 48,
+  fontFamily: light.fontFamily,
+  fontSize: light.fontSize,
+  controlHeightSm: light.controlHeightSM,
+  controlHeightMd: light.controlHeight,
+  controlHeightLg: light.controlHeightLG,
   controlHeightCoarse: 44,
-  controlRadius: 6,
-  panelRadius: 8,
+  controlRadius: light.borderRadius,
+  panelRadius: light.borderRadiusLG,
 };
 
 /** Core default palettes and dimensions before consumer overrides. */
 export const SD_THEME_TOKENS: Readonly<Record<SdThemeMode, SdThemeTokens>> = Object.freeze({
   light: Object.freeze({
     ...dimensions,
-    primary: '#005cbb',
+    // Ant's deeper blue keeps small white button text above 4.5:1.
+    primary: dark.colorPrimary,
     primaryContrast: '#ffffff',
     secondary: '#5c6270',
     secondaryContrast: '#ffffff',
@@ -65,17 +70,18 @@ export const SD_THEME_TOKENS: Readonly<Record<SdThemeMode, SdThemeTokens>> = Obj
     warningContrast: '#ffffff',
     error: '#ba1a1a',
     errorContrast: '#ffffff',
-    text: '#1a1b1f',
-    textSecondary: '#44474f',
-    surface: '#fdfbff',
-    surfaceMuted: '#e7e8ed',
-    border: '#c4c6d0',
-    borderStrong: '#74777f',
+    // Opaque equivalents of Ant text on the default surface for color-mix and contrast checks.
+    text: '#1f1f1f',
+    textSecondary: '#595959',
+    surface: light.colorBgContainer,
+    surfaceMuted: light.colorBgLayout,
+    border: light.colorBorderSecondary,
+    borderStrong: light.colorBorder,
   }),
   dark: Object.freeze({
     ...dimensions,
-    primary: '#abc7ff',
-    primaryContrast: '#002f65',
+    primary: '#69b1ff',
+    primaryContrast: '#001d66',
     secondary: '#c1c6d7',
     secondaryContrast: '#2b303d',
     info: '#4cdada',
@@ -86,12 +92,12 @@ export const SD_THEME_TOKENS: Readonly<Record<SdThemeMode, SdThemeTokens>> = Obj
     warningContrast: '#472a00',
     error: '#ffb4ab',
     errorContrast: '#690005',
-    text: '#e3e2e6',
-    textSecondary: '#c4c6d0',
-    surface: '#121316',
-    surfaceMuted: '#2e3035',
-    border: '#44474f',
-    borderStrong: '#8e9099',
+    text: '#dcdcdc',
+    textSecondary: '#adadad',
+    surface: dark.colorBgContainer,
+    surfaceMuted: dark.colorFillSecondary,
+    border: dark.colorBorderSecondary,
+    borderStrong: dark.colorBorder,
   }),
 });
 

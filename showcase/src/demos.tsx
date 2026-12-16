@@ -107,21 +107,29 @@ export function ButtonDemo() {
         <h2>Kiểu nút</h2>
         <div className="example">
           <SdButton
+            size="md"
             type="fill"
             color="primary"
             prefixIcon={<PlusOutlined />}
             title="Tạo mới"
             onClick={() => variant('fill')}
           />
-          <SdButton type="light" color="primary" title="Chỉnh sửa" onClick={() => variant('light')} />
           <SdButton
+            size="md"
+            type="light"
+            color="primary"
+            title="Chỉnh sửa"
+            onClick={() => variant('light')}
+          />
+          <SdButton
+            size="md"
             type="outline"
             color="primary"
             prefixIcon={<DownloadOutlined />}
             title="Tải về"
             onClick={() => variant('outline')}
           />
-          <SdButton type="text" color="primary" title="Chi tiết" onClick={() => variant('text')} />
+          <SdButton size="md" type="text" color="primary" title="Chi tiết" onClick={() => variant('text')} />
         </div>
         <p>Chọn một nút để áp dụng kiểu tương ứng vào bản xem trước.</p>
       </section>

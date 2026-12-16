@@ -1,6 +1,7 @@
 import { useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdFormControl, type SdFormControl } from '../../models/index.js';
+import { FieldLabel } from '../../label/src/label.component.js';
 import { safeViewLink } from '../../input/src/input.adapter.js';
 import { sdNormalizeTime } from '../../time/src/time-value.js';
 import { TimeEditor, minuteStep, type TimeProps, type EditorRef } from '../../time/src/time-editor.js';
@@ -105,9 +106,14 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
   return (
     <fieldset className="sd-time" aria-label={label || names.from + ' / ' + names.to}>
       {label && (
-        <legend>
+        <legend className="sd-field-legend">
           {label}
-          {field.required && <span aria-hidden="true"> *</span>}
+          {field.required && (
+            <span className="sd-label__required" aria-hidden="true">
+              {' '}
+              *
+            </span>
+          )}
         </legend>
       )}
       {field.isViewed ? (
@@ -119,8 +125,8 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
       ) : (
         <div className="sd-time__pair">
           {(['from', 'to'] as const).map((side) => (
-            <div key={side}>
-              <label htmlFor={id + side}>{names[side]}</label>
+            <div key={side} className="sd-input" data-size={props.size ?? 'md'} data-inline={field.isInline}>
+              <FieldLabel id={id + side} label={names[side]} required={false} />
               <TimeEditor
                 {...props}
                 ref={side === 'from' ? editor : undefined}
@@ -152,7 +158,7 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
         <span
           id={id + '-note'}
           role={error ? 'alert' : undefined}
-          className={error && props.hideInlineError ? 'sd-time__sr' : undefined}
+          className={error && props.hideInlineError ? 'sd-input__hidden' : 'sd-input__details'}
         >
           {error || helperText}
         </span>

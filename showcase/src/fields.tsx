@@ -239,6 +239,33 @@ function NotificationSchedule() {
     </section>
   );
 }
+const months = Array.from({ length: 12 }, (_, index) => ({
+  value: index + 1,
+  label: `Tháng ${index + 1}`,
+  disabled: index === 1,
+}));
+
+function ReportingMonths() {
+  const [selected, choose] = useState<SdSegmentedModel<number>>([1]);
+  return (
+    <section aria-label="Chọn nhiều tháng">
+      <h2>Chọn nhiều tháng</h2>
+      <p>Dùng phím mũi tên để di chuyển và phím cách để chọn hoặc bỏ chọn. Tháng 2 đã khóa.</p>
+      <div className="input-example">
+        <SdSegmented<number>
+          label="Tháng báo cáo"
+          items={months}
+          type="fill"
+          option={{ multiple: true }}
+          model={selected}
+          onModelChange={choose}
+        />
+        <output>model = {JSON.stringify(selected)}</output>
+      </div>
+    </section>
+  );
+}
+
 export const choices = [
   field<unknown>(
     'checkbox',
@@ -279,5 +306,6 @@ export const choices = [
     items={${JSON.stringify(views)}}`,
     (p) => <SdSegmented {...p} label="Khoảng thời gian" items={views} />,
     'SdSegmentedModel',
+    <ReportingMonths />,
   ),
 ];

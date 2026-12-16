@@ -5,7 +5,7 @@ import ko from 'antd/locale/ko_KR.js';
 import vi from 'antd/locale/vi_VN.js';
 import zh from 'antd/locale/zh_CN.js';
 import type { Language } from '@sdcorejs/utils/models';
-import type { SdTheme } from '../assets/theme.js';
+import type { SdTheme, SdThemeTokens } from '../assets/theme.js';
 
 // The public locale subpaths expose a CommonJS wrapper in native Node ESM.
 function unwrap(locale: typeof en | { default: typeof en }): typeof en {
@@ -39,7 +39,8 @@ const algorithms = {
   dark: withCorePalette(theme.darkAlgorithm),
 };
 
-export function antTheme({ mode, tokens }: SdTheme): ThemeConfig {
+export function antTheme({ mode, tokens }: SdTheme, overrides: Partial<SdThemeTokens>): ThemeConfig {
+  const defaultBlue = !overrides.primary && !overrides.primaryContrast;
   const token: ThemeConfig['token'] = {
     colorPrimary: tokens.primary,
     colorTextLightSolid: tokens.primaryContrast,
@@ -49,7 +50,6 @@ export function antTheme({ mode, tokens }: SdTheme): ThemeConfig {
     colorInfo: tokens.info,
     colorText: tokens.text,
     colorTextSecondary: tokens.textSecondary,
-    colorBgBase: tokens.surface,
     colorBgContainer: tokens.surface,
     colorBgLayout: tokens.surfaceMuted,
     colorBorder: tokens.borderStrong,
@@ -65,7 +65,17 @@ export function antTheme({ mode, tokens }: SdTheme): ThemeConfig {
   return {
     algorithm: algorithms[mode],
     token,
-    // Ant tooltips use a dark spotlight in both themes, independent of the primary fill.
-    components: { Tooltip: { colorTextLightSolid: '#fff' } },
+    components: {
+      // Keep primary text readable on dark filled buttons. Only solid commands
+      // use Ant's blue preset there, with white text on the deeper shade.
+      Button: {
+        primaryColor: tokens.primaryContrast,
+        colorTextLightSolid: mode === 'dark' && defaultBlue ? '#fff' : tokens.primaryContrast,
+        // Preserve Ant's derived colors unless a default interaction needs higher contrast.
+        ...(defaultBlue && mode === 'light' && { colorPrimaryHover: '#176fe8' }),
+        ...(defaultBlue && mode === 'dark' && { colorPrimaryActive: '#4096ff' }),
+      },
+      Tooltip: { colorTextLightSolid: '#fff' },
+    },
   };
 }

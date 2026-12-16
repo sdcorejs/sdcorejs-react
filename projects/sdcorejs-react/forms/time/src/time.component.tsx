@@ -1,6 +1,7 @@
 import { useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdFormControl, type SdFormControl } from '../../models/index.js';
+import { FieldLabel } from '../../label/src/label.component.js';
 import { safeViewLink } from '../../input/src/input.adapter.js';
 import { sdValidateTime, sdNormalizeTime } from './time-value.js';
 import { TimeEditor, minuteStep, type TimeProps, type EditorRef } from './time-editor.js';
@@ -67,13 +68,13 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
   }));
   const href = safeViewLink(props.hyperlink);
   return (
-    <div className="sd-time">
-      {label && (
-        <label htmlFor={field.isViewed ? undefined : id}>
-          {label}
-          {field.required && <span aria-hidden="true"> *</span>}
-        </label>
-      )}
+    <div className="sd-time sd-input" data-size={props.size ?? 'md'} data-inline={field.isInline}>
+      {label &&
+        (field.isViewed ? (
+          <span className="sd-input__label">{label}</span>
+        ) : (
+          <FieldLabel id={id} label={label} required={field.required} />
+        ))}
       {field.isViewed ? (
         href ? (
           <a href={href}>{value || '--'}</a>
@@ -107,7 +108,7 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
         <span
           id={id + '-note'}
           role={error ? 'alert' : undefined}
-          className={error && props.hideInlineError ? 'sd-time__sr' : undefined}
+          className={error && props.hideInlineError ? 'sd-input__hidden' : 'sd-input__details'}
         >
           {error || helperText}
         </span>
