@@ -259,6 +259,8 @@ try {
  assert.match(renderToString(h(root.SdSearchField,{model:'ABC',ariaLabel:'Find'})),/value="ABC"/)
  assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
+ const labels=renderToString(h(root.SdCoreProvider,{configuration:{language:'en'}},h(root.SdChipCalendar,{viewed:true,displayFormat:"EEE, d MMM yyyy",model:['2026/03/07']})))
+ assert.match(labels,/Sat, 7 Mar 2026/)
  const calendarField=renderToString(h(root.SdChipCalendar,{model:['2026/03/07','2026/03/11'],autoId:'days',maxVisible:1}))
  assert.match(calendarField,/data-autoid="forms-chip-calendar-days"/)
  assert.match(calendarField,/data-autoid="forms-chip-calendar-days-more"/)

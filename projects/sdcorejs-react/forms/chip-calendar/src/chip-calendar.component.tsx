@@ -6,7 +6,7 @@ import { CalendarPanel } from './calendar-panel.js';
 import { SdButton } from '../../../components/button/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { useSdFormControl } from '../../models/index.js';
-import { boundary, display } from '../../date/src/date-adapter.js';
+import { boundary } from '../../date/src/date-adapter.js';
 import {
   chipFlag,
   chipAutoId,
@@ -16,7 +16,14 @@ import {
   useChipLabels,
 } from '../../chip/src/chip-field.js';
 import { MonthGrid } from './month-grid.js';
-import { calendarDays, carrier, dayKey, firstDay, wireDays } from './chip-calendar.adapter.js';
+import {
+  calendarDays,
+  calendarFormat,
+  carrier,
+  dayKey,
+  firstDay,
+  wireDays,
+} from './chip-calendar.adapter.js';
 import type { SdChipCalendarModel, SdChipCalendarProps } from './chip-calendar.types.js';
 
 /** Multiple calendar days. Each valid toggle commits immediately, including while the dialog is open. */
@@ -39,14 +46,16 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
   const days = useMemo(() => calendarDays(model, dates), [model, dates]);
   const sorted = useMemo(() => [...days].sort(), [days]);
   const chosen = useMemo(() => new Set(days), [days]);
-  const serialized = useMemo(() => wireDays(days, dates, transform), [days, dates, transform]);
+  // Angular's editor keeps day keys. A transformed form mirrors the public model until a user edit.
+  const normalized = model == null ? null : days;
+  const format = useMemo(() => calendarFormat(displayFormat, locale), [displayFormat, locale]);
   const { max, full, requiredMessage, validationError } = useChipLabels('chip-calendar', days.length, props);
   const field = useSdFormControl<SdChipCalendarModel>({
     ...props,
     name: props.name || id,
     disabled,
     required,
-    model: serialized,
+    model: transform ? model : normalized,
     empty: days.length === 0,
     requiredMessage,
     validationError,
@@ -58,7 +67,6 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
   if (active && !editable) setActive(null);
   const min = boundary(props.minDate, dates);
   const end = boundary(props.maxDate, dates);
-  const format = (key: string) => display(carrier(key), displayFormat || 'dd/MM/yyyy');
   const canRemove = (key: string) => mayRemove(key, removable);
   const {
     editor: trigger,
@@ -118,7 +126,7 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
     else update([...days, key]);
   }
   useImperativeHandle(ref, () => ({
-    formControl: field,
+    formControl: { ...field, value: normalized },
     isOpen: !!active,
     inputId: id,
     panelId,
@@ -248,7 +256,7 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
           data-empty={!days.length}
           data-count={days.length}
           data-folded={folded || !!days.length}
-          data-value={sdSerializeDataValue(model == null ? null : days)}
+          data-value={sdSerializeDataValue(normalized)}
           data-error-message={field.errorMessage}
           {...relationship}
           onKeyDown={(e) => {

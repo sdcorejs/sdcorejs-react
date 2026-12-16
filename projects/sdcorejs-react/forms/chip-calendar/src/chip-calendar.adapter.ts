@@ -51,3 +51,53 @@ export function offsetMonth(day: Date, offset: number) {
   result.setDate(Math.min(day.getDate(), result.getDate()));
   return result;
 }
+
+/** Compile a day-only display pattern once per field locale. The key remains in provider wall time. */
+export function calendarFormat(pattern: string | null | undefined, locale: string) {
+  const source = pattern || 'dd/MM/yyyy';
+  const style = (['short', 'medium', 'long', 'full'] as const).find((name) => name + 'Date' === source);
+  if (style) {
+    const date = new Intl.DateTimeFormat(locale, { dateStyle: style });
+    return (key: string) => {
+      const day = carrier(key);
+      return day ? date.format(day) : '';
+    };
+  }
+  const tokens = source.match(/''|'(?:[^']|'')*'|y+|M{1,5}|L{1,5}|dd?|E{1,6}|c{1,6}|HH|mm|ss|./gu) ?? [];
+  const renderers = tokens.map((token): ((day: Date) => string) => {
+    const length = token.length;
+    switch (token[0]) {
+      case "'":
+        return () => (token === "''" ? "'" : token.slice(1, -1).replaceAll("''", "'"));
+      case 'y':
+        return (day) =>
+          String(day.getFullYear())
+            .padStart(length, '0')
+            .slice(length === 2 ? -2 : 0);
+      case 'd':
+        return (day) => String(day.getDate()).padStart(length, '0');
+      case 'M':
+      case 'L': {
+        if (length <= 2) return (day) => String(day.getMonth() + 1).padStart(length, '0');
+        const month = new Intl.DateTimeFormat(locale, {
+          month: length === 5 ? 'narrow' : length === 4 ? 'long' : 'short',
+        });
+        return (day) => month.format(day);
+      }
+      case 'c':
+      case 'E': {
+        if (token === 'c') return (day) => String(day.getDay());
+        const weekday = new Intl.DateTimeFormat(locale, {
+          weekday: length === 5 ? 'narrow' : length === 4 ? 'long' : 'short',
+        });
+        return (day) => weekday.format(day);
+      }
+      default:
+        return (day) => (token === 'HH' || token === 'mm' || token === 'ss' ? display(day, token) : token);
+    }
+  });
+  return (key: string) => {
+    const day = carrier(key);
+    return day ? renderers.map((render) => render(day)).join('') : '';
+  };
+}

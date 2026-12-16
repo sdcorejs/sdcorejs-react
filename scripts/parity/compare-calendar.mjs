@@ -13,7 +13,7 @@ import { SdDateTimeService } from '../../projects/sdcorejs-react/dist/services/d
 
 const root = resolve(import.meta.dirname, '../..');
 const repo = resolve(process.env.SDCOREJS_ANGULAR ?? resolve(root, '../sdcorejs-angular'));
-const sha = '81176b46ae4ce4642163adc8b62b9a67483c4be8';
+const sha = '4aa403a16790db3d544f3b005d49a7f01788a25b';
 assert.equal(revision(repo, sha), sha);
 const read = (file) => git(repo, 'show', sha + ':' + canonical + '/forms/' + file + '.ts');
 function types(source) {
@@ -82,29 +82,30 @@ const zones = [
 for (const timeZone of zones) {
   const service = new SdDateTimeService(timeZone);
   const models = [...samples.map((value) => [value]), samples, [...samples].reverse()];
-  const observed = [];
-  const expected = models.map((model) =>
-    [...new Set(model.map((v) => normalize(v, service)).filter(Boolean))].sort(),
-  );
-  renderToStaticMarkup(
-    createElement(
-      SdCoreProvider,
-      { configuration: { timeZone } },
-      models.map((model, index) =>
-        createElement(SdChipCalendar, {
-          key: index,
-          model,
-          viewed: true,
-          renderView: (days) => {
-            observed.push(days);
-            return null;
-          },
-        }),
+  const days = models.map((model) => [...new Set(model.map((v) => normalize(v, service)).filter(Boolean))]);
+  for (const slot of ['renderView', 'renderPreview']) {
+    const expected = slot === 'renderPreview' ? days : days.map((list) => [...list].sort());
+    const observed = [];
+    renderToStaticMarkup(
+      createElement(
+        SdCoreProvider,
+        { configuration: { timeZone } },
+        models.map((model, index) =>
+          createElement(SdChipCalendar, {
+            key: index,
+            model,
+            viewed: true,
+            [slot]: (keys) => {
+              observed.push(keys);
+              return null;
+            },
+          }),
+        ),
       ),
-    ),
-  );
-  assert.deepEqual(observed, expected, 'calendar normalization in ' + timeZone);
-  comparisons += models.length;
+    );
+    assert.deepEqual(observed, expected, slot + ' normalization in ' + timeZone);
+    comparisons += models.length;
+  }
 }
 console.log(
   JSON.stringify({

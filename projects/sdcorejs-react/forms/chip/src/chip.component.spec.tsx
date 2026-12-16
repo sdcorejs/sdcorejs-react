@@ -460,3 +460,27 @@ it('updates names after locale changes and unregisters the original key on renam
   ui.unmount();
   expect(form.value).toEqual({});
 });
+
+it.each(['pointerUp', 'pointerCancel'] as const)(
+  'keeps a custom editor in place until %s outside',
+  async (end) => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(
+      <>
+        <Example onSdChange={change} renderPreview={() => 'Edit tags'} />
+        <button>Read form</button>
+      </>,
+    );
+    await user.click(screen.getByText('Edit tags'));
+    await user.keyboard('Tag');
+    const next = screen.getByText('Read form');
+    fireEvent.pointerDown(next);
+    act(() => next.focus());
+    expect(change).toHaveBeenCalledExactlyOnceWith(['Tag']);
+    expect(box()).toBeVisible();
+    fireEvent[end](next);
+    expect(screen.getByText('Edit tags')).toBeVisible();
+    expect(next).toHaveFocus();
+  },
+);

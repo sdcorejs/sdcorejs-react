@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { SdSearch, SdSelectFooterActionWhenFn } from '@sdcorejs/react/forms/select';
 import {
   useSdForm,
+  SdCoreProvider,
   SdSearchField,
   SdButton,
   SdSelectFooterAction,
@@ -211,6 +212,58 @@ function ImportedCodes() {
   );
 }
 
+const importedSessions = ['2026/03/11', '2026/03/07', '2026/03/11'];
+function ImportedSessions() {
+  const form = useSdForm();
+  const [sessions, setSessions] = useState<SdChipCalendarModel>(importedSessions);
+  const [result, read] = useState('');
+  return (
+    <section aria-label="Lịch nhập từ tệp">
+      <h2>Đọc dữ liệu trước và sau khi sửa</h2>
+      <p>
+        Ba dòng trong tệp có hai ngày khác nhau. Bấm Đọc dữ liệu để xem giá trị gốc. Sau khi thêm hoặc bỏ một
+        ngày, biểu mẫu sẽ lưu giờ bắt đầu ngày tại Việt Nam dưới dạng ISO.
+      </p>
+      <div className="input-example">
+        <SdCoreProvider configuration={{ timeZone: 'Asia/Ho_Chi_Minh' }}>
+          <SdChipCalendar
+            label="Ngày tập huấn"
+            autoId="import"
+            name="sessions"
+            form={form}
+            model={sessions}
+            onModelChange={(next) => {
+              setSessions(next);
+              read('');
+            }}
+            transform="ISOString"
+            displayFormat="EEE, d MMM yyyy"
+            startAt="2026/03/08"
+            renderPreview={(items) => <strong>Chỉnh sửa {items.length} ngày tập huấn</strong>}
+          />
+        </SdCoreProvider>
+        <div className="actions">
+          <SdButton
+            title="Đọc dữ liệu"
+            type="outline"
+            size="sm"
+            onClick={() => read(JSON.stringify(form.value.sessions))}
+          />
+          <SdButton
+            title="Nhập lại"
+            type="light"
+            size="sm"
+            onClick={() => {
+              setSessions(importedSessions);
+              read('');
+            }}
+          />
+        </div>
+        <output aria-label="Dữ liệu tập huấn">{result}</output>
+      </div>
+    </section>
+  );
+}
 function TrainingDays() {
   const [days, setDays] = useState<SdChipCalendarModel>(['2026/03/11', '2026/03/07', '2026/03/08']);
   const [edits, count] = useState(0);
@@ -505,7 +558,10 @@ export const editors = [
       />
     ),
     'SdChipCalendarModel',
-    <TrainingDays />,
+    <>
+      <TrainingDays />
+      <ImportedSessions />
+    </>,
   ),
   field<SdChipValue[]>(
     'chip',

@@ -49,7 +49,7 @@ TZ=Asia/Ho_Chi_Minh node scripts/parity/compare-calendar.mjs
 TZ=America/Los_Angeles node scripts/parity/compare-calendar.mjs
 ```
 
-The check compares four exported Angular type aliases against the emitted React declarations using the TypeScript printer. It reads two reviewed calendar and temporal helpers from the pinned Angular Git object. The comparison uses one date-time service implementation and tests rendered day keys under six provider settings for single values, mixed lists and reversed lists. This isolates normalization, deduplication and sorting. The existing date-time service review covers the zone conversion itself. Keep the Angular revision pinned until both sources and imports have been reviewed.
+The check compares four exported Angular type aliases against the emitted React declarations using the TypeScript printer. It reads two reviewed calendar and temporal helpers from the pinned Angular Git object. The comparison uses one date-time service implementation and tests rendered day keys under six provider settings for single values, mixed lists and reversed lists. Both slots are checked. The preview gets unique normalized keys in original order, the static view gets a chronologically sorted copy. The existing date-time service review covers the zone conversion itself. Keep the Angular revision pinned until both sources and imports have been reviewed.
 
 ## Reproduce the scan comparisons
 

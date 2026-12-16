@@ -10130,7 +10130,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Native combobox and anchored dialog with Ant Design actions. Invalid values are skipped silently. Review registration, formatting and month and year panels."
+        "The native dialog uses Intl day formatting and silently skips invalid entries. Month and year selection and keyboard paging remain open."
       ],
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"

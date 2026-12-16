@@ -116,3 +116,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-CHIP-VERIFIED](checkpoints/P03-CHIP-VERIFIED.md) closes P03-008 at 4aa403a after the 549-file clean copy passed 489 unit checks and 88 Chromium cases.
 
 [P03-CALENDAR-FIELD](checkpoints/P03-CALENDAR-FIELD.md) implements the P03-009 readonly combobox, overflow action, anchored panel, keyboard loop, QA hooks, full localized names and validation on exit.
+
+[P03-CALENDAR-MODEL](checkpoints/P03-CALENDAR-MODEL.md) checks the two control values for P03-009 and compares the preview and static order against v19. All 180 registration and selection scenarios matched.

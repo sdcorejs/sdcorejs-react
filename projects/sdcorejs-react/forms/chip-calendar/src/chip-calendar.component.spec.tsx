@@ -307,3 +307,73 @@ it('restores a custom preview on exit and never steals outside focus', async () 
   expect(screen.getByRole('button', { name: 'Edit 2026/03/11' })).toBeVisible();
   expect(change).not.toHaveBeenCalled();
 });
+
+it('separates transformed parent imports, normalized keys, user payloads and absence', () => {
+  const ref = createRef<SdChipCalendarRef>();
+  const form = renderHook(() => useSdForm()).result.current;
+  const send = vi.fn();
+  const imported: SdChipCalendarModel = [new Date('2026-03-08T02:00:00Z'), '2026/03/08', 0, 'bad'];
+  const props = { ref, form, name: 'dates', label: 'Sessions', required: true, onSdChange: send };
+  function field(model: SdChipCalendarModel, transform?: 'ISOString' | 'UTCString', disabled = false) {
+    return (
+      <SdCoreProvider configuration={{ timeZone: 'UTC' }}>
+        <SdChipCalendar {...props} model={model} transform={transform} disabled={disabled} />
+      </SdCoreProvider>
+    );
+  }
+  const { rerender, unmount } = render(field(undefined));
+  expect(ref.current?.formControl.value).toBeNull();
+  expect(form.value).toStrictEqual({ dates: null });
+  expect(trigger()).toHaveAttribute('data-value', '');
+  rerender(field(undefined, 'ISOString'));
+  expect(form.value).toStrictEqual({ dates: undefined });
+  rerender(field(null, 'UTCString'));
+  expect(form.value).toStrictEqual({ dates: null });
+  rerender(field([]));
+  expect(form.value).toStrictEqual({ dates: [] });
+  expect(trigger()).toHaveAttribute('data-value', '[]');
+  rerender(field(imported, 'ISOString'));
+  expect(ref.current?.formControl.value).toEqual(['2026/03/08', '1970/01/01']);
+  expect(form.value.dates).toBe(imported);
+  expect(form.valid).toBe(true);
+  expect(ref.current?.formControl.dirty).toBe(false);
+  expect(send).not.toHaveBeenCalled();
+  act(() => ref.current?.onSelectDate(date(9)));
+  expect(send).toHaveBeenCalledExactlyOnceWith([
+    '2026-03-08T00:00:00.000Z',
+    '1970-01-01T00:00:00.000Z',
+    '2026-03-09T00:00:00.000Z',
+  ]);
+  expect(form.value.dates).toBe(imported);
+  rerender(field(imported));
+  expect(form.value.dates).toEqual(['2026/03/08', '1970/01/01']);
+  rerender(field(['bad'], 'ISOString'));
+  expect(form.invalid).toBe(true);
+  expect(form.value.dates).toEqual(['bad']);
+  rerender(field(imported, 'UTCString', true));
+  expect(form.value).toEqual({});
+  expect(send).toHaveBeenCalledTimes(1);
+  unmount();
+  expect(form.value).toEqual({});
+});
+it('formats readable days for display without modifying day keys or the accessible date', () => {
+  const { rerender } = render(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <SdChipCalendar label="Session" model={['2026/03/07']} displayFormat="EEE, d MMM yyyy" />
+    </SdCoreProvider>,
+  );
+  expect(screen.getByRole('group', { name: 'March 7, 2026' })).toHaveTextContent('Sat, 7 Mar 2026');
+  expect(screen.getByRole('combobox')).toHaveAttribute('data-value', '["2026/03/07"]');
+  rerender(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <SdChipCalendar viewed model={['2026/03/07']} displayFormat="EEEE 'on' M/d/yy" />
+    </SdCoreProvider>,
+  );
+  expect(screen.getByText('Saturday on 3/7/26')).toBeVisible();
+  rerender(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <SdChipCalendar viewed model={['2026/03/07']} displayFormat="longDate" />
+    </SdCoreProvider>,
+  );
+  expect(screen.getByText('March 7, 2026')).toBeVisible();
+});

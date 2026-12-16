@@ -45,19 +45,51 @@ export function mayRemove<V>(value: V, removable?: boolean | ((item: V) => boole
 export function useChipEditor<T extends HTMLElement>(custom: boolean, blocked: boolean) {
   const editor = useRef<T>(null);
   const [editing, setEditing] = useState(false);
+  const pointer = useRef<'idle' | 'pressed' | 'leaving'>('idle');
   if (editing && (blocked || !custom)) setEditing(false);
   useLayoutEffect(() => {
-    if (editing) editor.current?.focus();
+    const node = editor.current;
+    if (!editing || !node) return;
+    node.focus();
+    // A shorter preview can move the next button between press and release.
+    // Commit on blur as usual, but wait until release before swapping the editor out.
+    const doc = node.ownerDocument;
+    const press = () => {
+      if (pointer.current === 'idle') pointer.current = 'pressed';
+    };
+    const release = () => {
+      if (pointer.current === 'leaving') setEditing(false);
+      pointer.current = 'idle';
+    };
+    // A touch tap can dispatch compatibility mouse events and focus *after* pointerup.
+    doc.addEventListener('mousedown', press, true);
+    doc.addEventListener('mouseup', release, true);
+    doc.addEventListener('pointerdown', press, true);
+    doc.addEventListener('pointerup', release, true);
+    doc.addEventListener('pointercancel', release, true);
+    doc.defaultView?.addEventListener('blur', release);
+    return () => {
+      pointer.current = 'idle';
+      doc.removeEventListener('mousedown', press, true);
+      doc.removeEventListener('mouseup', release, true);
+      doc.removeEventListener('pointerdown', press, true);
+      doc.removeEventListener('pointerup', release, true);
+      doc.removeEventListener('pointercancel', release, true);
+      doc.defaultView?.removeEventListener('blur', release);
+    };
   }, [editing]);
   return {
     editor,
     preview: custom && !editing,
     focus() {
       if (blocked) return;
-      if (editor.current) editor.current.focus();
-      else if (custom) setEditing(true);
+      if (custom) setEditing(true);
+      editor.current?.focus();
     },
-    leave: () => setEditing(false),
+    leave() {
+      if (pointer.current === 'idle') setEditing(false);
+      else pointer.current = 'leaving';
+    },
   };
 }
 

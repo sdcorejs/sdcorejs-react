@@ -48,7 +48,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ### Multiple calendar days
 
-[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a readonly combobox and a separate calendar action. Its dialog stays within the field focus boundary and uses the browser popover layer where available. The native role supports expanded and controls attributes. Full date names follow the active locale. Empty and transformed model registration, date formats and period navigation need review.
+[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a readonly combobox, separate toggle and anchored panel. With a transform, the form keeps the original list until a user edit is accepted. The editor always uses normalized day keys or null. See the [comparison](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#formatting-and-comparison-evidence). Intl day formats, silent invalid entries and month and year navigation are documented separately.
 
 ### Scan input
 

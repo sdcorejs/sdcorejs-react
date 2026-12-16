@@ -1276,6 +1276,40 @@ test('calendar trigger keeps keyboard focus in the anchored panel and validates 
   await inspect(page);
 });
 
+test('calendar day imports keep source rows until a zoned edit and serialize Vietnamese midnight', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto('/#chip-calendar');
+  const area = page.getByRole('region', { name: 'Lịch nhập từ tệp' });
+  const read = area.getByRole('button', { name: 'Đọc dữ liệu' });
+  const output = area.getByRole('status', { name: 'Dữ liệu tập huấn' });
+  await read.click();
+  await expect(output).toHaveText('["2026/03/11","2026/03/07","2026/03/11"]');
+  const preview = area.getByRole('button', { name: 'Chỉnh sửa 2 ngày tập huấn' });
+  await preview.press('Enter');
+  const input = area.getByRole('combobox', { name: 'Ngày tập huấn' });
+  await expect(input).toBeFocused();
+  await expect(input).toHaveAttribute('data-value', '["2026/03/11","2026/03/07"]');
+  await expect(area.getByRole('group').first()).toHaveAccessibleName('7 tháng 3, 2026');
+  await input.press('Alt+ArrowDown');
+  const cell = area.getByRole('table').getByText('8', { exact: true });
+  await expect(cell).toBeFocused();
+  await inspect(page);
+  await cell.press('Enter');
+  await page.keyboard.press('Escape');
+  await expect(input).toBeFocused();
+  if (isMobile) await read.tap();
+  else await read.click();
+  await expect(output).toHaveText(
+    '["2026-03-10T17:00:00.000Z","2026-03-06T17:00:00.000Z","2026-03-07T17:00:00.000Z"]',
+  );
+  await expect(area.getByRole('button', { name: 'Chỉnh sửa 3 ngày tập huấn' })).toBeVisible();
+  await area.getByRole('button', { name: 'Nhập lại' }).click();
+  await expect(preview).toBeVisible();
+  await inspect(page);
+});
+
 test('calendar chips navigate months, commit in insertion order and keep protected days', async ({
   page,
 }) => {
