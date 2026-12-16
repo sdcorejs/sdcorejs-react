@@ -11121,7 +11121,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Controlled string model, safe static passwords, autocomplete off and one event per edit. React keeps the inline condition reachable and protects readonly fields. Blur on a masked editor preserves the raw touched state."
+        "Controlled string model, safe static passwords, autocomplete off and one event per edit. React keeps the inline condition reachable, reports actual browser focus and protects readonly fields. Blur on a masked editor preserves raw touch state."
       ],
       "verification": [
         "forms/input/src/input-mask.spec.ts",

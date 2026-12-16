@@ -11,7 +11,7 @@ import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/i
 import { useFormControlState } from '../../models/src/form-control.js';
 import { sdResolveInputMask, type SdInputMaskAdapter, type SdInputMaskResult } from './input-mask.js';
 import { inputError, inputOptions, inputSizes, safeViewLink } from './input.adapter.js';
-import type { SdInputProps } from './input.model.js';
+import type { SdInputProps, SdInputRef } from './input.model.js';
 
 /** Single-line controlled editor with silent parent updates and an explicit null clear action. */
 export function SdInput({ ref, ...options }: SdInputProps) {
@@ -87,7 +87,10 @@ export function SdInput({ ref, ...options }: SdInputProps) {
     emitValue(next);
     props.onCleared?.();
   }
-  const clear = () => clearValue(null);
+  const clear: SdInputRef['clear'] = (event) => {
+    event?.stopPropagation();
+    clearValue(null);
+  };
   function readInput(target: HTMLInputElement, finishing = false) {
     if (!editable) return;
     if (!mask) return emitValue(target.value);
@@ -119,6 +122,9 @@ export function SdInput({ ref, ...options }: SdInputProps) {
     autoId: automationId,
     formControl: field,
     maskStatus,
+    get isFocused() {
+      return element()?.matches(':focus') ?? false;
+    },
     clear,
     blur,
     reValidate: field.reValidate,
@@ -289,8 +295,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
                     title={clearText}
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={(event) => {
-                      event.stopPropagation();
-                      clear();
+                      clear(event);
                       element()?.focus();
                     }}
                   >

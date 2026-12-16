@@ -72,7 +72,7 @@ try {
  const business: SdInputMask = factory
  const result: SdInputMaskResult = (sdResolveInputMask(business) ?? SD_INPUT_MASKS[preset]).parse('AB-12', 1, null)
  export const status: SdInputMaskStatus = result.status
- export const AttributeInput = <SdInput label="Name" disabled="false" required="" readonly={null} clearable="true" hideInlineError="false" blurOnEnter="" minlength="02" maxlength={null} ref={field=>{field?.id.toUpperCase();field?.autoId?.toLowerCase()}} />
+ export const AttributeInput = <SdInput label="Name" disabled="false" required="" readonly={null} clearable="true" hideInlineError="false" blurOnEnter="" minlength="02" maxlength={null} ref={field=>{field?.id.toUpperCase();field?.autoId?.toLowerCase();if(field?.isFocused) field.clear(new Event("click"))}} />
  export const ColorInput = <SdInputColor model="#abc" disabled="false" required="" readonly="false" clearable="" />
  // @ts-expect-error an arbitrary string is not a supported flag
  export const invalidFlag = <SdInput required="no" />

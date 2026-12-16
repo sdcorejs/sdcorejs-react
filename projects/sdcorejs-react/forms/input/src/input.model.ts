@@ -17,10 +17,13 @@ export interface SdInputRef {
   readonly autoId: string | undefined;
   readonly formControl: SdFormControl<string>;
   readonly maskStatus: SdInputMaskStatus;
+  /** Live browser focus, including the inline editor. */
+  readonly isFocused: boolean;
   /** Focus the current editor after 100 ms. */
   focus(): void;
   blur(): void;
-  clear(): void;
+  /** Stop event propagation even when the field is already empty. */
+  clear(event?: Pick<Event, 'stopPropagation'>): void;
   reValidate(): void;
   getCurrentLength(): number;
   isMaxlengthExceeded(): boolean;

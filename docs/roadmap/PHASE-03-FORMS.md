@@ -150,3 +150,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-INPUT-CONDITIONS](checkpoints/P03-INPUT-CONDITIONS.md) keeps the SdInput condition menu reachable during inline editing and makes explicit condition choices clear a parent value exactly once.
 
 [P03-INPUT-EVENTS](checkpoints/P03-INPUT-EVENTS.md) matches the raw touched and dirty flags, coalesces nested Enter and blur notifications and preserves all 232 reference action outcomes.
+
+[P03-INPUT-REF](checkpoints/P03-INPUT-REF.md) completes the public focus and clear controls. A custom clear can stop click propagation even if the field is already empty.

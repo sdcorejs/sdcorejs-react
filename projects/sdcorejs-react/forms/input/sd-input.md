@@ -58,7 +58,12 @@ Provide a label or an `aria-label` for icon-only layouts. To let Ant Form own th
 
 Use `VN_PHONE`, `VN_ID`, `VN_TAX_CODE`, `BANK_ACCOUNT` or `BUSINESS_CODE`. Build a custom mask with `sdCreateInputMask('AA-####')`. Tokens `#`, `A`, `*` require a digit, ASCII letter or alphanumeric character respectively. Tokens `9`, `a`, `?` are optional. Other characters are display literals. A custom adapter supplies `format` and `parse` with raw value, display, status and selection offsets.
 
-The ref exposes `focus()` with a scoped 100 ms timer, `blur()`, `clear()`, `enterInlineEdit()`, `reValidate()`, `getCurrentLength()`, `isMaxlengthExceeded()` and the current `formControl` snapshot.
+The ref exposes `focus()` with a scoped 100 ms timer, `isFocused`, `blur()`, `clear(event?)`, `enterInlineEdit()`, `reValidate()`, `getCurrentLength()`, `isMaxlengthExceeded()` and the current `formControl` snapshot.
+
+| Reference | React ref | Behavior |
+| --- | --- | --- |
+| [focus and blur](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input/src/input.component.ts#L599-L645) | `isFocused` | Read live native focus in regular and inline modes. During the 100 ms focus delay Angular sets an intent flag immediately. React reports focus once the browser moves it. Blur cancels a pending request. |
+| [clear](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input/src/input.component.ts#L563-L588) | `clear(event?)` | Stop propagation even on a no-op. Accept either a DOM event or a React event. A nonempty editable field sends a single null followed by the change and clear notifications. |
 
 ## React differences and open scope
 

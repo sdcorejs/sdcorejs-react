@@ -91,6 +91,21 @@ test('input attributes normalize lengths and allow Enter to keep or release focu
   await expect(page.getByRole('status')).toHaveText('onSdBlur · "Anh"');
 });
 
+test('input ref transfers focus to the editor and clears once from a custom action', async ({ page }) => {
+  await page.goto('/#input');
+  const box = page.getByRole('textbox', { name: /Tên khách hàng/ });
+  await page.getByRole('button', { name: 'focus()', exact: true }).click();
+  await expect(box).toBeFocused();
+  const clear = page.getByRole('button', { name: 'clear()', exact: true });
+  await clear.click();
+  await expect(box).toHaveValue('');
+  await expect(page.getByRole('status')).toHaveText('onCleared · null');
+  await expect(clear).toBeFocused();
+  await clear.click();
+  await expect(box).toHaveValue('');
+  await expect(clear).toBeFocused();
+});
+
 test('search, navigation and public prop tables', async ({ page, isMobile }) => {
   await page.goto('/#start');
   if (isMobile) await page.getByRole('button', { name: 'Danh mục' }).click();

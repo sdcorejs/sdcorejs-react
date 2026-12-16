@@ -256,7 +256,7 @@ export function CustomerName() {
               <button onClick={() => ref.current?.focus()} disabled={disabled}>
                 focus()
               </button>
-              <button onClick={() => ref.current?.clear()} disabled={disabled || readonly}>
+              <button onClick={(event) => ref.current?.clear(event)} disabled={disabled || readonly}>
                 clear()
               </button>
             </div>
@@ -305,7 +305,9 @@ export function CustomerName() {
         </p>
         <p>
           Bật <code>blurOnEnter</code> để rời ô khi nhấn Enter. Trong JSX, chuỗi <code>"false"</code> tắt tùy
-          chọn. Giá trị <code>minlength="03"</code> yêu cầu ít nhất 3 ký tự khi ô có dữ liệu.
+          chọn. Giá trị <code>minlength="03"</code> yêu cầu ít nhất 3 ký tự khi ô có dữ liệu. Đọc{' '}
+          <code>ref.current?.isFocused</code> để biết con trỏ đang ở trong ô. Khi dùng nút xóa riêng, truyền
+          sự kiện vào <code>clear(event)</code> để ngăn sự kiện nhấp lan tới phần tử cha.
         </p>
         <Snippet
           code={

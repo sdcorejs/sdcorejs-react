@@ -146,6 +146,37 @@ describe('SdInput', () => {
     ]);
   });
 
+  it.each([false, 'inline'] as const)(
+    'reports live focus and stops a custom clear event, viewed=%s',
+    async (viewed) => {
+      const ref = createRef<SdInputRef>();
+      const parent = vi.fn(),
+        change = vi.fn();
+      const user = userEvent.setup();
+      render(
+        <div onClick={parent}>
+          <Editor ref={ref} label="Code" viewed={viewed} model="XY" onSdChange={change} />
+          <button type="button" onClick={(e) => ref.current?.clear(e)}>
+            Clear code
+          </button>
+        </div>,
+      );
+      const input = screen.getByRole('textbox');
+      const read = ref.current;
+      expect(read?.isFocused).toBe(false);
+      await user.tab();
+      expect(input).toHaveFocus();
+      expect(read?.isFocused).toBe(true);
+      const clear = screen.getByRole('button', { name: 'Clear code' });
+      await user.click(clear);
+      expect(read?.isFocused).toBe(false);
+      expect(input).toHaveValue('');
+      await user.click(clear);
+      expect(change).toHaveBeenCalledExactlyOnceWith(null);
+      expect(parent).not.toHaveBeenCalled();
+    },
+  );
+
   it('trims once before Enter and blur and cancels deferred focus on unmount', () => {
     vi.useFakeTimers();
     try {
