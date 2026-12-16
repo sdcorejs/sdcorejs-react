@@ -1,6 +1,7 @@
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { InlineCalendar } from './inline-calendar.js';
 import type { RefObject, ReactNode } from 'react';
-import { CalendarOutlined, CloseOutlined } from '@ant-design/icons';
+import { CalendarOutlined, CloseOutlined, ExclamationCircleFilled } from '@ant-design/icons';
 import { Input, type InputRef } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
@@ -8,6 +9,17 @@ import { FieldLabel } from '../../label/src/label.component.js';
 import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
 import type { SdFormControl } from '../../models/index.js';
 import type { SdDateProps } from './date.component.js';
+
+export function calendarFlags(
+  options: Pick<SdDateProps, 'disabled' | 'required' | 'hideInlineError' | 'clearable'>,
+) {
+  return {
+    disabled: fieldFlag(options.disabled),
+    required: fieldFlag(options.required),
+    clearable: fieldFlag(options.clearable),
+    hideInlineError: fieldFlag(options.hideInlineError),
+  };
+}
 
 type CalendarFieldProps = {
   options: Omit<SdDateProps, 'ref'>;
@@ -80,8 +92,13 @@ export function CalendarField(params: CalendarFieldProps) {
     'data-empty': !base,
     'data-value': sdSerializeDataValue(params.kind === 'date' ? params.day : base),
     'data-required': required,
-    'data-error-message': params.kind === 'date' ? field.errorMessage : error,
+    'data-error-message': field.errorMessage,
   };
+  const indicator = error && props.hideInlineError && (
+    <span className="sd-input__error" aria-hidden="true" title={error}>
+      <ExclamationCircleFilled />
+    </span>
+  );
   const details = (error || helperText) && (
     <div className="sd-input__details">
       <span
@@ -123,6 +140,7 @@ export function CalendarField(params: CalendarFieldProps) {
           >
             {view()}
           </InlineCalendar>
+          {indicator}
           {editable && props.clearable && !required && base && (
             <button
               type="button"
@@ -204,6 +222,7 @@ export function CalendarField(params: CalendarFieldProps) {
           prefix={prefix}
           suffix={
             <>
+              {indicator}
               {editable && props.clearable && !required && (!!base || !!text) && (
                 <button
                   type="button"

@@ -1,4 +1,4 @@
-import { DateUtilities } from '@sdcorejs/utils/fns';
+import { parseDateInput } from '../../date/src/date-input.util.js';
 import type { SdDateTimeService } from '../../../services/date-time/index.js';
 import {
   sdParseTransformedTemporal,
@@ -39,13 +39,12 @@ export function parseEdit(text: string): Reading {
   const match = parts.exec(text);
   if (!match) return { error: 'format', value: null };
   const [, day, month, year, hour, minute, second = '00'] = match;
-  const normalized =
-    [day?.padStart(2, '0'), month?.padStart(2, '0'), year].join('/') +
-    ' ' +
-    [hour?.padStart(2, '0'), minute, second].join(':');
-  const parsed = DateUtilities.parseFrom(normalized, inputFormat(true));
-  if (!parsed || year === '0000' || display(parsed, inputFormat(true)) !== normalized)
+  const parsed = parseDateInput([day?.padStart(2, '0'), month?.padStart(2, '0'), year].join('/'));
+  if (!parsed || Number(hour) > 23 || Number(minute) > 59 || Number(second) > 59)
     return { error: 'calendar', value: null };
+  // Validate the civil date and numeric units first. Only the local clock may
+  // advance through a missing spring hour, matching the v19 date-fns adapter.
+  parsed.setHours(Number(hour), Number(minute), Number(second), 0);
   return { value: parsed };
 }
 

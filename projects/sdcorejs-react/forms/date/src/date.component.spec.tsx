@@ -423,3 +423,17 @@ it.each([undefined, '', 'bad'])(
     expect(send).not.toHaveBeenCalled();
   },
 );
+
+it('normalizes bare attributes consistently with the other calendars', () => {
+  const { rerender } = render(<SdDate required="" disabled="false" hideInlineError="" label="Day" />);
+  const input = screen.getByRole('textbox');
+  expect(input).toBeEnabled();
+  expect(input).toHaveAttribute('data-required', 'true');
+  fireEvent.blur(input);
+  expect(screen.getByRole('alert')).toHaveClass('sd-input__hidden');
+  expect(screen.getByTitle(screen.getByRole('alert').textContent!)).toHaveAttribute('aria-hidden', 'true');
+  rerender(<SdDate clearable="false" required="false" model="2026/03/08" label="Day" />);
+  expect(screen.queryByRole('button', { name: 'Xóa' })).toBeNull();
+  rerender(<SdDate disabled="" label="Day" />);
+  expect(input).toBeDisabled();
+});

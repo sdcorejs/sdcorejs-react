@@ -10402,7 +10402,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React uses an anchored calendar and independent time units with localized buttons. Confirmation applies the draft. The inline edit action and parent reset follow React. Attribute and integration review pending."
+        "React uses anchored navigation with explicit confirmation and separate time units. Parent replacement clears stale drafts. A missing local hour advances on confirmation. Integrated review pending."
       ],
       "verification": [
         "forms/datetime/src/datetime.component.spec.tsx"

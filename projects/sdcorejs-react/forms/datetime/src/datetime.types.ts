@@ -1,3 +1,4 @@
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { Ref } from 'react';
 import type { SdDateProps, SdDateRef, SdDateModelValue } from '../../date/index.js';
 
@@ -17,5 +18,5 @@ export interface SdDatetimeProps extends Omit<
 > {
   ref?: Ref<SdDatetimeRef>;
   /** Include seconds in the editor, picker and committed wire value. Defaults to false. */
-  showSeconds?: boolean;
+  showSeconds?: FieldFlag;
 }

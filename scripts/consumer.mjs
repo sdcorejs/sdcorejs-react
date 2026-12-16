@@ -94,7 +94,7 @@ try {
  export const invalidLabel = <SdLabel model="hello" />
  import { SdDatetime, type SdDatetimeModelValue } from '@sdcorejs/react/forms/datetime'
  const instant: SdDatetimeModelValue = '2026/08/15 09:30:45'
- export const CompactTime = () => <SdDatetime viewed="inline" renderLabel={label=>label} renderView={(_,text)=>text} ref={r=>{if(r?.isOpen)r.close()}}/>
+ export const CompactTime = () => <SdDatetime viewed="inline" disabled="false" showSeconds="" renderLabel={label=>label} renderView={(_,text)=>text} ref={r=>{if(r?.isOpen)r.close()}}/>
  export const DateAndTime = () => <SdDatetime model={instant} showSeconds transform="UTCString" onModelChange={v=>v?.trim()} />
  // @ts-expect-error Datetime only accepts defined wire encodings
  export const badTransform = <SdDatetime transform="milliseconds" />

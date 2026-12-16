@@ -1,6 +1,7 @@
 import { useId, useMemo, useImperativeHandle, useRef, useState, type Ref, type ReactNode } from 'react';
 import { useFormControlState } from '../../models/src/form-control.js';
-import { CalendarField } from './calendar-field.js';
+import type { FieldFlag } from '../../models/src/field-flag.js';
+import { calendarFlags, CalendarField } from './calendar-field.js';
 import type { InputRef } from 'antd';
 import type { Operator, Size } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
@@ -29,7 +30,10 @@ import { asDay, boundary, display, serializeDay, type SdDateModelValue } from '.
 export interface SdDateProps
   extends
     ISdFormConfiguration,
-    Omit<SdFormControlOptions<SdDateModelValue>, 'empty' | 'requiredMessage' | 'validationError'> {
+    Omit<
+      SdFormControlOptions<SdDateModelValue>,
+      'empty' | 'requiredMessage' | 'validationError' | 'disabled' | 'required'
+    > {
   ref?: Ref<SdDateRef>;
   id?: string;
   autoId?: string | null;
@@ -37,7 +41,9 @@ export interface SdDateProps
   size?: Size;
   helperText?: string;
   placeholder?: string;
-  clearable?: boolean;
+  disabled?: FieldFlag;
+  required?: FieldFlag;
+  clearable?: FieldFlag;
   min?: SdDateModelValue;
   minDate?: SdDateModelValue;
   max?: SdDateModelValue;
@@ -46,7 +52,7 @@ export interface SdDateProps
   transform?: SdTemporalValueTransform;
   labelPlacement?: SdLabelPlacement;
   floatLabel?: 'auto' | 'always';
-  hideInlineError?: boolean;
+  hideInlineError?: FieldFlag;
   hyperlink?: string | null;
   /** Replace the top, static or inline label. Keep a plain label for the calendar name. */
   renderLabel?: (label: string | undefined) => ReactNode;
@@ -79,7 +85,8 @@ function useModelDay(value: SdDateModelValue, dates: SdDateTimeService) {
 }
 
 /** A calendar day editor. Partial edits never replace the last committed model. */
-export function SdDate({ ref, ...props }: SdDateProps) {
+export function SdDate({ ref, ...options }: SdDateProps) {
+  const props = { ...options, ...calendarFlags(options) };
   const { model, transform, operator, operators, onOperatorChange, dateFilter, size = 'md' } = props;
   const { t, locale } = useSdI18n();
   const dates = useSdDateTime();

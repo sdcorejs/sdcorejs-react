@@ -363,3 +363,51 @@ it('keeps spinner focus even if a bound forced the calendar into a different mon
   await user.keyboard('{ArrowUp}');
   expect(spin('Giờ')).toHaveAttribute('aria-valuenow', '12');
 });
+
+it('matches local clock normalization on confirmation and still rejects calendar and digit overflow', () => {
+  const send = vi.fn();
+  render(<Example showSeconds model={null} onSdChange={send} />);
+  const local = new Date(2026, 2, 8, 2, 15, 47);
+  const hour = String(local.getHours()).padStart(2, '0');
+  edit('8/3/2026 2:15:47');
+  enter();
+  expect(send).toHaveBeenCalledExactlyOnceWith('2026/03/08 ' + hour + ':15:47');
+  expect(box()).toHaveValue('08/03/2026 ' + hour + ':15:47');
+  for (const invalid of [
+    '31/02/2026 02:15:47',
+    '08/03/2026 24:00:00',
+    '08/03/2026 03:60:00',
+    '08/03/2026 02:00:60',
+  ]) {
+    edit(invalid);
+    enter();
+    expect(screen.getByRole('alert')).toHaveTextContent('Ngày giờ không hợp lệ');
+  }
+  expect(send).toHaveBeenCalledOnce();
+});
+it('accepts boolean attributes, changes precision silently and exposes the shared validation description', () => {
+  const send = vi.fn();
+  const { rerender } = render(
+    <SdDatetime
+      showSeconds=""
+      disabled="false"
+      clearable="false"
+      model="2026/08/15 09:30:45"
+      onSdChange={send}
+    />,
+  );
+  expect(box()).toBeEnabled();
+  expect(box()).toHaveValue('15/08/2026 09:30:45');
+  expect(screen.queryByRole('button', { name: 'Xóa' })).toBeNull();
+  rerender(<SdDatetime required="" showSeconds="false" hideInlineError="" model={null} onSdChange={send} />);
+  expect(box()).toHaveAttribute('data-error-message', 'Vui lòng nhập thông tin');
+  expect(box()).toHaveAttribute('aria-invalid', 'false');
+  fireEvent.blur(box());
+  expect(box()).toHaveAccessibleDescription('Vui lòng nhập thông tin');
+  expect(screen.getByTitle('Vui lòng nhập thông tin')).toHaveAttribute('aria-hidden', 'true');
+  expect(screen.getByRole('alert')).toHaveClass('sd-input__hidden');
+  rerender(<SdDatetime disabled="" showSeconds="false" model="2026/08/15 09:30:45" onSdChange={send} />);
+  expect(box()).toBeDisabled();
+  expect(box()).toHaveValue('15/08/2026 09:30');
+  expect(send).not.toHaveBeenCalled();
+});

@@ -4,7 +4,8 @@ import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { DatetimePanel } from './datetime-panel.js';
 import { useSdFormControl } from '../../models/index.js';
-import { CalendarField } from '../../date/src/calendar-field.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
+import { calendarFlags, CalendarField } from '../../date/src/calendar-field.js';
 import { display } from '../../date/src/date-adapter.js';
 import { carrier, boundary, inputFormat, parseEdit, serialize } from './datetime-adapter.js';
 import type { SdDatetimeModelValue, SdDatetimeProps } from './datetime.types.js';
@@ -12,8 +13,10 @@ import type { SdDatetimeModelValue, SdDatetimeProps } from './datetime.types.js'
 type Draft = { base: string; precision: boolean; text: string; error?: 'format' | 'calendar' };
 
 /** Controlled date and time editor. A complete display can commit immediately, shorthand waits for confirmation. */
-export function SdDatetime({ ref, ...props }: SdDatetimeProps) {
-  const { model, transform, showSeconds = false } = props;
+export function SdDatetime({ ref, ...options }: SdDatetimeProps) {
+  const props = { ...options, ...calendarFlags(options) };
+  const { model, transform } = props;
+  const showSeconds = fieldFlag(options.showSeconds);
   const generated = useId();
   const id = props.id || 'DT' + generated;
   const dates = useSdDateTime();

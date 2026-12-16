@@ -1737,3 +1737,23 @@ test('guide links stay distinguishable and custom theme colors keep readable tex
     await expect(page.locator('main pre').first()).toContainText(value);
   }
 });
+
+test.describe('datetime in the Los Angeles spring transition', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+  test('datetime normalizes the missing hour only after confirming and rejects February 31', async ({
+    page,
+  }) => {
+    await page.goto('/#datetime');
+    const stage = page.locator('.stage');
+    const field = stage.getByRole('textbox', { name: 'Ngày giờ' });
+    await field.fill('8/3/2026 2:15:47');
+    await expect(page.locator('.feedback')).toContainText('2026/08/15 09:30:45');
+    await field.press('Enter');
+    await expect(field).toHaveValue('08/03/2026 03:15:47');
+    await expect(page.locator('.feedback')).toContainText('2026/03/08 03:15:47');
+    await field.fill('31/02/2026 02:15:47');
+    await field.press('Enter');
+    await expect(stage.getByRole('alert')).toHaveText('Ngày giờ không hợp lệ');
+    await expect(page.locator('.feedback')).toContainText('onModelChange × 1');
+  });
+});
