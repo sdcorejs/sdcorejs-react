@@ -43,7 +43,7 @@ export function sdSerializeTemporalValue(
   value: Date | null | undefined,
   transform: SdTemporalValueTransform | null | undefined,
 ): string | null {
-  if (!transform || !isValidDate(value)) return null;
+  if (!sdIsTemporalValueTransform(transform) || !isValidDate(value)) return null;
   return SD_TEMPORAL_TRANSFORM_STRATEGIES[transform](value);
 }
 

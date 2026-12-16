@@ -162,3 +162,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-NUMBER-VERIFIED](checkpoints/P03-NUMBER-VERIFIED.md) closes P03-017 after checking localized numeric entry, caret placement, clipboard, IME, disabled and locked fields, keyboard, public ref and template behavior.
 
 [P03-MODEL-STATE](checkpoints/P03-MODEL-STATE.md) adds the shared snapshot, viewing and validation helpers and re-exports search and selection types through forms/models. Cleanup now releases only its own registration. P03-019 remains open for temporal comparisons and the Angular-only review.
+
+[P03-MODEL-VERIFIED](checkpoints/P03-MODEL-VERIFIED.md) closes P03-019 with 22 verified React model contracts and 17 decisions for Angular-only or private implementation details. All 39 model symbols have a disposition. See the [source and behavior matrix](../../projects/sdcorejs-react/forms/models/sd-form-control.md#model-review-scope).

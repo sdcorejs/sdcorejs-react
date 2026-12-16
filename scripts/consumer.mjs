@@ -48,6 +48,15 @@ try {
     'consumer.tsx',
     `import { SdCoreProvider, type ISdCoreConfiguration, useSdI18n } from '@sdcorejs/react'
  import { SdButton } from '@sdcorejs/react/components/button'
+ import { SD_TEMPORAL_VALUE_TRANSFORMS, sdLocalStartOfDay, sdIsTemporalValueTransform, sdSerializeTemporalValue, sdParseTransformedTemporal, type SdTemporalValueTransform } from '@sdcorejs/react/forms/models'
+ export function writeDay(day:string,format:unknown):string|null{
+   const parsed=sdParseTransformedTemporal(day)
+   if(!parsed||!sdIsTemporalValueTransform(format))return null
+   const choices:readonly SdTemporalValueTransform[]=SD_TEMPORAL_VALUE_TRANSFORMS
+   return choices.includes(format)?sdSerializeTemporalValue(sdLocalStartOfDay(parsed),format):null
+ }
+ // @ts-expect-error day-only text is not a serialization strategy
+ export const invalidStrategy:SdTemporalValueTransform='yyyy/MM/dd'
  import { sdViewedTransform, sdViewedInline, sdFormControlState, SdInlineErrorValidator, HandleSdCustomValidator, type SdViewedInlineApi, type SdFormControl, type SdFormControlSnapshot, type SdSearch, type SdSearchReq, type SdSelectionData, type ISdFormConfiguration, type SdLabelPlacement } from '@sdcorejs/react/forms/models'
  import type { SdSearch as SelectSearch, SdSearchReq as SelectReq, SdSelectionData as SelectData } from '@sdcorejs/react/forms/select'
  export const layout:ISdFormConfiguration={appearance:'fill'}
@@ -320,6 +329,17 @@ try {
  assert.match(imported,/data-autoid="forms-chip-codes-more"/)
  const models=await import('@sdcorejs/react/forms/models')
  const forms=await import('@sdcorejs/react/forms')
+ assert.deepEqual(models.SD_TEMPORAL_VALUE_TRANSFORMS,['ISOString','UTCString'])
+ const wire='2026-03-08T09:30:55.987Z'
+ for(const key of ['sdSerializeTemporalValue','sdParseTransformedTemporal','sdIsTemporalValueTransform','sdLocalStartOfDay']){
+   assert.equal(typeof models[key],'function')
+   assert.equal(root[key],models[key])
+   assert.equal(forms[key],models[key])
+ }
+ assert.equal(models.sdSerializeTemporalValue(models.sdParseTransformedTemporal(wire),'ISOString'),wire)
+ assert.equal(models.sdSerializeTemporalValue(new Date(wire),'unsupported'),null)
+ assert.equal(models.sdSerializeTemporalValue(new Date(wire),'constructor'),null)
+ assert.equal('ɵsdParseTransformedInstant' in models,false)
  for(const key of ['sdViewedInline','sdViewedTransform','sdFormControlState','HandleSdCustomValidator','SdInlineErrorValidator']){
    assert.equal(typeof models[key],'function')
    assert.equal(root[key],models[key])

@@ -39,7 +39,7 @@ This adapter covers the React lifecycle for controlled fields. Angular signals, 
 
 ## Temporal value transforms
 
-The date-only and instant helpers are adapted from Angular v19 [sd-temporal-transform](https://github.com/sdcorejs/sdcorejs-angular/blob/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/models/src/sd-temporal-transform.ts). ISOString and UTCString select committed output serialization. Unusable dates return null. Date-only ISO text is parsed in local calendar time. Offset-bearing timestamps represent instants. React checks for an own property when validating a strategy so inherited object method names cannot be used as transforms. Keep ɵ parsing details private.
+The date-only and instant helpers are adapted from Angular v19 [sd-temporal-transform](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/models/src/sd-temporal-transform.ts). ISOString and UTCString select committed output serialization. Unusable dates return null. Date-only ISO text is parsed in local calendar time. Offset-bearing timestamps represent instants. React checks for an own property when validating a strategy so inherited object method names cannot be used as transforms. Keep ɵ parsing details private.
 
 ## Shared form models
 
@@ -73,3 +73,39 @@ On `/#checkbox`, use **Đọc trạng thái** before and after **Kiểm tra**. P
 The v19 model functions were loaded in a separate Angular 19.2.21 TestBed and compared with the built React entry. All 239 state reads matched using a real Angular FormControl and its event stream. The checks varied 14 values, disabled, invalid, dirty and touched, and detached the control between values. All 84 sync and async validator cases matched on callback input and returned errors. The 18 view cases checked six input values with enabled, disabled and omitted disabled flags, including the opener call count.
 
 [Model tests](src/models.spec.ts) also cover duplicate cleanup, old validator results and static typing. [Registry tests](src/registration.spec.tsx) exercise submit, reset and StrictMode. The packaged consumer checks that all three runtime entry points resolve the same functions. Search requests keep the React union of string, number and boolean keys so existing callbacks can resolve typed values.
+
+## Temporal and registration checks
+
+The [v19 temporal source](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/models/src/sd-temporal-transform.ts) and the [connector tests](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/models/src/sd-form-control-connector.spec.ts) define the observable cases.
+
+| Area | Expected result |
+| --- | --- |
+| ISOString and UTCString | Serialize valid dates with native methods. UTCString has second precision. Return null when the date or strategy cannot be used. Guard untyped strategy names with the same own-key check as sdIsTemporalValueTransform. |
+| Local calendar day | Parse a date-only wire value as a local date. Compute local start of day from calendar parts without mutating the caller's Date. |
+| Transformed instant | Explicit offsets, Z and UTC carry an instant. Keep an unzoned clock out of the internal instant path so a configured zone can interpret it once. |
+| Parent replacement | Rebind to the new form and name. Restore displaced entries, preserve control interaction flags and ignore late cleanup. Disabled entries stay registered and excluded. Readonly and static controls participate. |
+| Validator priority | Keep required and inline messages distinct. A failing synchronous rule suppresses asynchronous work, which restarts when applicable. |
+
+## Model review scope
+
+P03-019 covers 39 tracked names at `4aa403a16790db3d544f3b005d49a7f01788a25b`. The verified React contracts include 22 symbols across control state, forms, validation, placement, selection, viewing and temporal conversion. [Registration](src/registration.spec.tsx), [validation](src/form-control.spec.tsx), [state](src/models.spec.ts) and [temporal tests](src/sd-temporal-transform.spec.ts) pin the observable behavior. The [manifest](../../../../docs/parity/angular-baseline.json) records the decision for each symbol.
+
+In React, `SdFormControl<T>` describes the current field value and its interaction methods. Obtain one through `useSdFormControl`, a field ref or a registered form. Use a controlled model for programmatic writes. The Angular class constructor, mutable FormGroup calls, notification subjects, Angular event options and injection lifecycle have no public React equivalents. Duplicate names restore the prior owner on cleanup. Each release targets one registration.
+
+The 17 entries below carry the Angular-only status. The internal entries have a leading ɵ in the Angular source. React keeps corresponding implementation details private.
+
+| Angular source | Symbols | React decision |
+| --- | ---: | --- |
+| sd-form.configuration.ts | 1 | SD_FORM_CONFIGURATION is a DI token. Pass appearance to useSdForm or the field. |
+| sd-strict-date-adapter.ts | 2 | The Material subclass and provider stay with Material. React uses the [input parser](../date/src/date-input.util.ts) and the date-time service for the configured calendar day. |
+| sd-form-control-connector.ts | 6 | The Angular parent, FormGroup coercion, connector options, state, object and factory use Angular controls. The [registry](src/form-control.ts) handles name changes, registration ownership and teardown. |
+| sd-model-facing-control.ts | 3 | Options, synchronization object and factory are internal. Temporal editors expose their display state through a ref and register the committed representation separately. |
+| sd-timer-scope.ts | 2 | The scheduler contract and factory rely on DestroyRef. React components own their delayed work and clean it up when unmounted. |
+| sd-calendar-day.ts | 2 | The zone shape and day normalizer are implementation details shared through the [date adapter](../date/src/date-adapter.ts) by dates and calendar chips. |
+| sd-temporal-transform.ts | 1 | The instant-only parser stays private. A clock without an explicit offset is interpreted by the configured service. |
+
+### Temporal evidence
+
+Compared the v19 functions against the public React build and the private instant helper in four host zones. UTC, America/Los_Angeles, Asia/Ho_Chi_Minh and Pacific/Kiritimati each passed 20,555 comparisons. They covered the two declared strategies, local starts of day, ISO, UTC, offsets, malformed text, clock changes and dates from 1970 to 2038. Each zone also passed 21 focused tests.
+
+React only dispatches a declared strategy. Calling the serializer with an unsupported name returns null even for untyped JavaScript. This deliberately extends the own-key guard to serialization. An ISO string with only a date uses local midnight. The low-level wire parser keeps the native Date normalization of the reference, including overflow in some numeric fields. Use the editor's strict calendar input checks for typed dates. The serialized UTC form drops milliseconds.

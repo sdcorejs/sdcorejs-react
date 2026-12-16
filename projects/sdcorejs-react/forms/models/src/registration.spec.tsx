@@ -87,3 +87,34 @@ it('submits a single consistent registry and resets touch and controlled values 
   expect(screen.queryByRole('alert')).toBeNull();
   expect(screen.getByRole('checkbox')).not.toBeChecked();
 });
+
+it('inherits the form appearance unless the field overrides it and keeps top labels independent', () => {
+  function Demo({ fill, override }: { fill: boolean; override?: 'fill' | 'outline' }) {
+    const form = useSdForm({ appearance: fill ? 'fill' : undefined });
+    return (
+      <SdInput
+        label="Street"
+        name="street"
+        form={form}
+        appearance={override}
+        labelPlacement={override ? 'top' : undefined}
+        helperText="House and street"
+        model=""
+      />
+    );
+  }
+  const view = render(<Demo fill />);
+  const field = () => screen.getByRole<HTMLInputElement>('textbox', { name: 'Street' });
+  const variant = () => field().closest('.sd-input__control');
+  expect(variant()?.classList.contains('ant-input-filled')).toBe(true);
+  expect(field().placeholder).toBe('Street');
+  view.rerender(<Demo fill override="outline" />);
+  expect(variant()?.classList.contains('ant-input-outlined')).toBe(true);
+  expect(field().placeholder).toBe('');
+  expect(field().labels?.[0]?.htmlFor).toBe(field().id);
+  expect(field().getAttribute('aria-describedby')).toBe(screen.getByText('House and street').id);
+  view.rerender(<Demo fill={false} override="fill" />);
+  expect(variant()?.classList.contains('ant-input-filled')).toBe(true);
+  view.rerender(<Demo fill={false} />);
+  expect(variant()?.classList.contains('ant-input-outlined')).toBe(true);
+});

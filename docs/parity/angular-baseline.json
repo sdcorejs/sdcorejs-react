@@ -11161,10 +11161,10 @@
       "angularPath": "forms/models/src/form-control-state.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Read on render or in a handler. Inputs are control values instead of Angular signals. Error visibility follows touched or dirty."
       ],
@@ -11177,10 +11177,10 @@
       "angularPath": "forms/models/src/form-control-state.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Read on render or in a handler. Inputs are control values instead of Angular signals. Error visibility follows touched or dirty."
       ],
@@ -11194,7 +11194,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Internal calendar day input. React uses date/src/date-adapter and the configured date-time service for both dates and calendar chips."
+      ],
+      "verification": []
     },
     {
       "name": "ɵsdNormalizeCalendarDay",
@@ -11202,17 +11208,23 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Internal calendar day input. React uses date/src/date-adapter and the configured date-time service for both dates and calendar chips."
+      ],
+      "verification": []
     },
     {
       "name": "HandleSdCustomValidator",
       "angularPath": "forms/models/src/sd-custom-validator.model.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "A typed value reader replaces AbstractControl. Direct rejections propagate. The form hook handles failures and ignores stale results."
       ],
@@ -11225,14 +11237,14 @@
       "angularPath": "forms/models/src/sd-custom-validator.model.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/models/src/form-control.spec.tsx",
         "forms/models/src/models.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "A typed value reader replaces AbstractControl. Direct rejections propagate. The form hook handles failures and ignores stale results."
       ]
@@ -11242,10 +11254,10 @@
       "angularPath": "forms/models/src/sd-custom-validator.model.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "A typed value reader replaces AbstractControl. Direct rejections propagate. The form hook handles failures and ignores stale results."
       ],
@@ -11259,7 +11271,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular effects and form-group ownership are internal. React registers committed field readers and restores displaced registrations without exposing Angular control wrappers."
+      ],
+      "verification": []
     },
     {
       "name": "ɵSdFormControlConnectorOptions",
@@ -11267,7 +11285,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular effects and form-group ownership are internal. React registers committed field readers and restores displaced registrations without exposing Angular control wrappers."
+      ],
+      "verification": []
     },
     {
       "name": "ɵSdFormControlConnectorState",
@@ -11275,7 +11299,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular effects and form-group ownership are internal. React registers committed field readers and restores displaced registrations without exposing Angular control wrappers."
+      ],
+      "verification": []
     },
     {
       "name": "ɵSdFormControlParent",
@@ -11283,7 +11313,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular effects and form-group ownership are internal. React registers committed field readers and restores displaced registrations without exposing Angular control wrappers."
+      ],
+      "verification": []
     },
     {
       "name": "ɵsdCoerceFormGroup",
@@ -11291,7 +11327,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular effects and form-group ownership are internal. React registers committed field readers and restores displaced registrations without exposing Angular control wrappers."
+      ],
+      "verification": []
     },
     {
       "name": "ɵsdFormControlConnector",
@@ -11299,22 +11341,30 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular effects and form-group ownership are internal. React registers committed field readers and restores displaced registrations without exposing Angular control wrappers."
+      ],
+      "verification": []
     },
     {
       "name": "SdFormControl",
       "angularPath": "forms/models/src/sd-form-control.model.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx"
+        "forms/models/src/form-control.spec.tsx",
+        "forms/models/src/registration.spec.tsx",
+        "forms/models/src/models.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "A typed snapshot with interaction methods replaces the FormControl subclass and RxJS events. The parent owns writes and reset values. React effects handle cleanup."
       ]
     },
     {
@@ -11322,15 +11372,17 @@
       "angularPath": "forms/models/src/sd-form.configuration.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx"
+        "forms/models/src/registration.spec.tsx",
+        "forms/input/src/input.component.spec.tsx",
+        "forms/label/src/label.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "Pass the appearance through useSdForm or a field override instead of Angular dependency injection."
       ]
     },
     {
@@ -11339,23 +11391,29 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular injection token. Pass appearance to useSdForm or override it on the field."
+      ],
+      "verification": []
     },
     {
       "name": "SdLabelPlacement",
       "angularPath": "forms/models/src/sd-label-placement.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx"
+        "forms/models/src/registration.spec.tsx",
+        "forms/input/src/input.component.spec.tsx",
+        "forms/label/src/label.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "ɵSdModelFacingControl",
@@ -11363,7 +11421,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Internal synchronization of Angular controls and signals. Controlled React fields separate the raw and submitted representations through registry readers and change handlers."
+      ],
+      "verification": []
     },
     {
       "name": "ɵSdModelFacingControlOptions",
@@ -11371,7 +11435,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Internal synchronization of Angular controls and signals. Controlled React fields separate the raw and submitted representations through registry readers and change handlers."
+      ],
+      "verification": []
     },
     {
       "name": "ɵsdModelFacingControl",
@@ -11379,22 +11449,28 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Internal synchronization of Angular controls and signals. Controlled React fields separate the raw and submitted representations through registry readers and change handlers."
+      ],
+      "verification": []
     },
     {
       "name": "SdSearch",
       "angularPath": "forms/models/src/sd-search.model.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/select/src/select.component.spec.tsx",
         "forms/select/src/search.spec.tsx",
         "forms/models/src/models.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "React supports boolean keys and nullable selections. The forms/select import path re-exports the same declarations."
       ]
@@ -11404,15 +11480,15 @@
       "angularPath": "forms/models/src/sd-search.model.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/select/src/select.component.spec.tsx",
         "forms/select/src/search.spec.tsx",
         "forms/models/src/models.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "React supports boolean keys and nullable selections. The forms/select import path re-exports the same declarations."
       ]
@@ -11422,15 +11498,15 @@
       "angularPath": "forms/models/src/sd-selection-data.model.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/select/src/select.component.spec.tsx",
         "forms/models/src/models.spec.ts",
         "forms/select/src/search.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "React supports boolean keys and nullable selections. The forms/select import path re-exports the same declarations."
       ]
@@ -11441,14 +11517,16 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Material DateAdapter extension and provider. The React editors enforce strict complete input and use the configured calendar service directly."
+      ],
       "verification": []
     },
     {
@@ -11457,24 +11535,30 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Material DateAdapter extension and provider. The React editors enforce strict complete input and use the configured calendar service directly."
+      ],
+      "verification": []
     },
     {
       "name": "SD_TEMPORAL_VALUE_TRANSFORMS",
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx",
-        "forms/models/src/registration.spec.tsx",
-        "forms/models/src/sd-temporal-transform.spec.ts"
+        "forms/models/src/sd-temporal-transform.spec.ts",
+        "forms/date/src/date.component.spec.tsx",
+        "forms/datetime/src/datetime.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "React accepts only declared own strategy keys. Unsupported runtime strategies return null before dispatch."
       ]
     },
     {
@@ -11482,17 +11566,17 @@
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx",
-        "forms/models/src/registration.spec.tsx",
-        "forms/models/src/sd-temporal-transform.spec.ts"
+        "forms/models/src/sd-temporal-transform.spec.ts",
+        "forms/date/src/date.component.spec.tsx",
+        "forms/datetime/src/datetime.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "React accepts only declared own strategy keys. Unsupported runtime strategies return null before dispatch."
       ]
     },
     {
@@ -11500,17 +11584,17 @@
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx",
-        "forms/models/src/registration.spec.tsx",
-        "forms/models/src/sd-temporal-transform.spec.ts"
+        "forms/models/src/sd-temporal-transform.spec.ts",
+        "forms/date/src/date.component.spec.tsx",
+        "forms/datetime/src/datetime.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "React accepts only declared own strategy keys. Unsupported runtime strategies return null before dispatch."
       ]
     },
     {
@@ -11518,17 +11602,17 @@
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx",
-        "forms/models/src/registration.spec.tsx",
-        "forms/models/src/sd-temporal-transform.spec.ts"
+        "forms/models/src/sd-temporal-transform.spec.ts",
+        "forms/date/src/date.component.spec.tsx",
+        "forms/datetime/src/datetime.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "React accepts only declared own strategy keys. Unsupported runtime strategies return null before dispatch."
       ]
     },
     {
@@ -11536,17 +11620,17 @@
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx",
-        "forms/models/src/registration.spec.tsx",
-        "forms/models/src/sd-temporal-transform.spec.ts"
+        "forms/models/src/sd-temporal-transform.spec.ts",
+        "forms/date/src/date.component.spec.tsx",
+        "forms/datetime/src/datetime.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "React accepts only declared own strategy keys. Unsupported runtime strategies return null before dispatch."
       ]
     },
     {
@@ -11554,17 +11638,17 @@
       "angularPath": "forms/models/src/sd-temporal-transform.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
-        "forms/models/src/form-control.spec.tsx",
-        "forms/models/src/registration.spec.tsx",
-        "forms/models/src/sd-temporal-transform.spec.ts"
+        "forms/models/src/sd-temporal-transform.spec.ts",
+        "forms/date/src/date.component.spec.tsx",
+        "forms/datetime/src/datetime.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Controlled React registry replaces FormGroup. Parent owns reset values."
+        "React accepts only declared own strategy keys. Unsupported runtime strategies return null before dispatch."
       ]
     },
     {
@@ -11573,7 +11657,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Internal instant-only parsing stays private in React. Offset-free clocks are resolved in the configured zone."
+      ],
+      "verification": []
     },
     {
       "name": "ɵSdTimerScope",
@@ -11581,7 +11671,13 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular injection-context scheduling. React editors cancel timers through effect cleanup and guard pending callbacks on unmount."
+      ],
+      "verification": []
     },
     {
       "name": "ɵsdTimerScope",
@@ -11589,21 +11685,27 @@
       "task": "P03-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular injection-context scheduling. React editors cancel timers through effect cleanup and guard pending callbacks on unmount."
+      ],
+      "verification": []
     },
     {
       "name": "SdViewed",
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/models/src/form-control.spec.tsx",
         "forms/models/src/models.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ]
@@ -11613,10 +11715,10 @@
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ],
@@ -11629,14 +11731,14 @@
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/models/src/form-control.spec.tsx",
         "forms/models/src/models.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ]
@@ -11646,10 +11748,10 @@
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ],
@@ -11662,14 +11764,14 @@
       "angularPath": "forms/models/src/sd-viewed.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/models/src/form-control.spec.tsx",
         "forms/models/src/models.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Flags and the optional opener are computed for the current render. Disabled inline fields are static."
       ]

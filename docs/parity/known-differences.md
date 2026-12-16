@@ -89,3 +89,5 @@ The [autocomplete contract](../../projects/sdcorejs-react/forms/autocomplete/sd-
 ## Shared form models
 
 The [React form helpers](../../projects/sdcorejs-react/forms/models/sd-form-control.md#shared-form-models) use values and typed callbacks. A snapshot describes one render or registry read. Read again for the new state after React commits. Repeated cleanup is safe, including duplicate owners that share the same reader. Use the field's raw invalid flag for submission and the snapshot for error visibility. A direct custom validator can reject. The hook converts rejections to a localized message. Selection keys retain the React boolean extension and both public type import paths.
+
+`SdFormControl` is a type with interaction methods. The parent owns values. The Angular constructor, RxJS subjects and Material providers do not ship in React. [Temporal transforms](../../projects/sdcorejs-react/forms/models/sd-form-control.md#temporal-and-registration-checks) only accept declared strategy keys. JavaScript callers receive null for unknown names, including inherited methods. Native Date parsing retains the reference behavior for calendar overflow.

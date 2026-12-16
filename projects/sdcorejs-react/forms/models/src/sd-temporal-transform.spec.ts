@@ -6,6 +6,7 @@ import {
   sdLocalStartOfDay,
   sdParseTransformedTemporal,
   sdSerializeTemporalValue,
+  ɵsdParseTransformedInstant,
 } from './sd-temporal-transform.js';
 
 describe('sdSerializeTemporalValue', () => {
@@ -107,4 +108,45 @@ describe('sdParseTransformedTemporal', () => {
 it('rejects inherited property names as serialization strategies', () => {
   expect(sdIsTemporalValueTransform('constructor')).toBe(false);
   expect(sdIsTemporalValueTransform('toString')).toBe(false);
+});
+
+it.each(['constructor', 'toString', 'UTC', 'unknown', '__proto__'])(
+  'refuses the undeclared transform %s at the serialization boundary',
+  (transform) => {
+    expect(sdIsTemporalValueTransform(transform)).toBe(false);
+    // @ts-expect-error An untyped JS client may supply a raw configuration value.
+    expect(sdSerializeTemporalValue(new Date(2026, 2, 8), transform)).toBeNull();
+  },
+);
+
+it('keeps date-only and offset-free inputs on the wall clock path', () => {
+  for (const text of ['2026-03-08', '2026-03-08T09:30:00', '2026-03-08 09:30']) {
+    expect(ɵsdParseTransformedInstant(text)).toBeNull();
+    const parsed = sdParseTransformedTemporal(text);
+    expect(parsed?.getDate()).toBe(8);
+    expect(parsed?.getHours()).toBe(text.length === 10 ? 0 : 9);
+  }
+});
+
+it('normalizes explicit offsets and keeps the repeated fall-back hour distinct', () => {
+  for (const text of [
+    'Sun, 01 Nov 2026 08:30:00 GMT',
+    '2026-11-01T01:30:00-07:00',
+    ' 2026-11-01 01:30:00-0700 ',
+    '2026-11-01T08:30:00Z',
+  ]) {
+    expect(ɵsdParseTransformedInstant(text)?.toISOString()).toBe('2026-11-01T08:30:00.000Z');
+  }
+  expect(ɵsdParseTransformedInstant('2026-11-01T01:30:00-0800')?.toISOString()).toBe(
+    '2026-11-01T09:30:00.000Z',
+  );
+});
+
+it('keeps the original Date untouched and only drops subseconds in UTCString output', () => {
+  const date = new Date('2026-03-08T09:30:55.987Z');
+  const original = date.getTime();
+  expect(sdLocalStartOfDay(date).getMilliseconds()).toBe(0);
+  expect(sdSerializeTemporalValue(date, 'ISOString')).toBe('2026-03-08T09:30:55.987Z');
+  expect(sdSerializeTemporalValue(date, 'UTCString')).toBe('Sun, 08 Mar 2026 09:30:55 GMT');
+  expect(date.getTime()).toBe(original);
 });

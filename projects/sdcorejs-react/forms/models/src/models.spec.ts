@@ -166,3 +166,47 @@ describe('form models', () => {
     expectTypeOf(sdFormControlState(result.current)).toEqualTypeOf<SdFormControlSnapshot<number | null>>();
   });
 });
+
+it('rebinds the parent and name without leaking state or losing an edited field', () => {
+  const left = renderHook(() => useSdForm()).result.current;
+  const right = renderHook(() => useSdForm()).result.current;
+  const owner = renderHook(() => useSdFormControl({ form: left, name: 'key', model: 'original' }));
+  const field = renderHook(
+    ({ form, name, disabled, readonly, viewed }) =>
+      useSdFormControl({
+        form,
+        name,
+        model: 0,
+        disabled,
+        readonly,
+        viewed,
+        inlineError: 'Review',
+      }),
+    { initialProps: { form: left, name: 'key', disabled: false, readonly: false, viewed: false } },
+  );
+  expect(left.value).toEqual({ key: 0 });
+  act(() => {
+    field.result.current.markAsDirty();
+    field.result.current.markAsTouched();
+  });
+  field.rerender({ form: right, name: 'key', disabled: false, readonly: true, viewed: true });
+  expect(left.get('key')).toBe(owner.result.current);
+  expect(right.get('key')).toMatchObject({
+    value: 0,
+    touched: true,
+    dirty: true,
+    readonly: true,
+    isViewed: true,
+    disabled: false,
+  });
+  expect(right.invalid).toBe(true);
+  expect(right.value).toEqual({ key: 0 });
+  field.rerender({ form: right, name: 'cost', disabled: true, readonly: true, viewed: false });
+  expect(right.get('key')).toBeUndefined();
+  expect(right.get('cost')?.disabled).toBe(true);
+  expect(right.value).toEqual({});
+  expect(right.valid).toBe(true);
+  field.unmount();
+  expect(right.get('cost')).toBeUndefined();
+  expect(left.value).toEqual({ key: 'original' });
+});
