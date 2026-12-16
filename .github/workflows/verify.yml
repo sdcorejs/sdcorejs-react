@@ -27,3 +27,11 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+      - name: Check the deployed GitHub Pages showcase
+        if: >-
+          github.event_name == 'push' &&
+          github.repository == 'sdcorejs/sdcorejs-reactjs' &&
+          contains(github.event.head_commit.message, '[check-pages]')
+        env:
+          SDCOREJS_PAGES_LIVE: '1'
+        run: npm run test:e2e -- e2e/pages.spec.ts
