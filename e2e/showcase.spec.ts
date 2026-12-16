@@ -1310,6 +1310,83 @@ test('calendar day imports keep source rows until a zoned edit and serialize Vie
   await inspect(page);
 });
 
+test('calendar panel changes years and months before a single leap-day edit', async ({ page, isMobile }) => {
+  await page.goto('/#chip-calendar');
+  const input = page.locator('.stage').getByRole('combobox', { name: 'Ngày trực' });
+  await input.press('Enter');
+  const panel = page.getByRole('dialog', { name: 'Ngày trực' });
+  const table = panel.getByRole('table');
+  const period = panel.locator('[data-chip-calendar-period]');
+  await expect(period).toHaveAccessibleName(/^Tháng 3.*2026/);
+  await expect(period).toHaveAccessibleDescription('Chọn năm');
+  if (isMobile) await period.tap();
+  else await period.click();
+  await expect(table).toHaveAccessibleName('2016 – 2039');
+  await expect(table.getByRole('button')).toHaveCount(24);
+  await expect(table.getByText('2026')).toBeFocused();
+  await panel.locator('[data-chip-calendar-next]').click();
+  await expect(table.getByText('2050')).toBeFocused();
+  await panel.locator('[data-chip-calendar-previous]').click();
+  await expect(table.getByText('2026')).toBeFocused();
+  await inspect(page);
+  await table.getByText('2024').click();
+  await expect(table.getByRole('button')).toHaveCount(12);
+  await expect(table.getByRole('button').nth(2)).toBeFocused();
+  await expect(period).toHaveAccessibleDescription('Chọn ngày');
+  await inspect(page);
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('Enter');
+  await expect(table).toHaveAccessibleName(/^Tháng 2.*2024/);
+  await page.keyboard.press('End');
+  const leap = table.getByText('29', { exact: true });
+  await expect(leap).toBeFocused();
+  await expect(input).toHaveAttribute('data-value', '["2026/03/08"]');
+  await page.keyboard.press('Space');
+  await expect(leap).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.feedback')).toContainText('["2026/03/08","2024/02/29"] · onModelChange × 1');
+  await page.keyboard.press('Escape');
+  await expect(input).toBeFocused();
+});
+
+test('calendar panel scrolls internally to keep keyboard focus visible on short screens', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 410 });
+  await page.goto('/#chip-calendar');
+  const input = page.locator('.stage').getByRole('combobox', { name: 'Ngày trực' });
+  await input.evaluate((node) => node.scrollIntoView({ block: 'center' }));
+  await input.press('Enter');
+  const panel = page.getByRole('dialog', { name: 'Ngày trực' });
+  const table = panel.getByRole('table');
+  const visible = async () => {
+    await expect
+      .poll(() =>
+        table.evaluate((node) => {
+          const dialog = node.closest('[role="dialog"]')!.getBoundingClientRect();
+          const cell = document.activeElement?.getBoundingClientRect();
+          return (
+            node.contains(document.activeElement) &&
+            cell &&
+            cell.top >= dialog.top &&
+            cell.bottom <= dialog.bottom
+          );
+        }),
+      )
+      .toBe(true);
+  };
+  await page.keyboard.press('End');
+  await visible();
+  await page.keyboard.press('Home');
+  await visible();
+  await panel.locator('[data-chip-calendar-period]').click();
+  await page.keyboard.press('End');
+  await visible();
+  await page.keyboard.press('Home');
+  await visible();
+  await page.keyboard.press('Escape');
+  await expect(input).toBeFocused();
+});
+
 test('calendar chips navigate months, commit in insertion order and keep protected days', async ({
   page,
 }) => {

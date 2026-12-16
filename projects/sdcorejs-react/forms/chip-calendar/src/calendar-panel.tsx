@@ -24,6 +24,14 @@ function position(row: HTMLElement, panel: HTMLElement) {
   panel.style.top = Math.max(8, Math.min(top, clientHeight - height - 8)) + 'px';
 }
 
+// Prevent scrolling ancestors of a top-layer panel when paging on a short screen.
+function reveal(panel: HTMLElement, target: HTMLElement) {
+  const frame = panel.getBoundingClientRect();
+  const cell = target.getBoundingClientRect();
+  if (cell.top < frame.top + 4) panel.scrollTop += cell.top - frame.top - 4;
+  else if (cell.bottom > frame.bottom - 4) panel.scrollTop += cell.bottom - frame.bottom + 4;
+}
+
 /** Keep focus inside the field hierarchy so choosing days does not trigger blur validation. */
 export function CalendarPanel({ id, autoId, label, focused, close, children }: CalendarPanelProps) {
   const panel = useRef<HTMLDivElement>(null);
@@ -35,6 +43,7 @@ export function CalendarPanel({ id, autoId, label, focused, close, children }: C
     const move = () => position(row, node);
     move();
     focused.current?.focus({ preventScroll: true });
+    if (focused.current) reveal(node, focused.current);
     const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(move);
     observer?.observe(row);
     observer?.observe(node);
@@ -91,6 +100,7 @@ export function CalendarPanel({ id, autoId, label, focused, close, children }: C
         typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype ? 'manual' : undefined
       }
       onKeyDown={navigate}
+      onFocus={(event) => reveal(event.currentTarget, event.target)}
     >
       {children}
     </div>

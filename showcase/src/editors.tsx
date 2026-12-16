@@ -544,7 +544,7 @@ export const editors = [
   field<SdChipCalendarModel>(
     'chip-calendar',
     'SdChipCalendar',
-    'Chọn tối đa ba ngày. Mỗi lần bấm sẽ cập nhật dữ liệu ngay. Ngày 8 tháng 3 được giữ cố định.',
+    'Bấm vào tiêu đề tháng để chọn năm và tháng. Chọn tối đa ba ngày trực. Ngày 8 tháng 3 năm 2026 được giữ cố định.',
     ['2026/03/08'],
     'label="Ngày trực" startAt="2026/03/08" maxCount={3} removable={day=>day!=="2026/03/08"} clearable',
     (p) => (

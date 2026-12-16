@@ -118,3 +118,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [P03-CALENDAR-FIELD](checkpoints/P03-CALENDAR-FIELD.md) implements the P03-009 readonly combobox, overflow action, anchored panel, keyboard loop, QA hooks, full localized names and validation on exit.
 
 [P03-CALENDAR-MODEL](checkpoints/P03-CALENDAR-MODEL.md) checks the two control values for P03-009 and compares the preview and static order against v19. All 180 registration and selection scenarios matched.
+
+[P03-CALENDAR-PERIOD](checkpoints/P03-CALENDAR-PERIOD.md) adds the month and year panels and page keys for P03-009. All 3,000 keyboard destinations matched Angular Material in a local comparison across two host zones.

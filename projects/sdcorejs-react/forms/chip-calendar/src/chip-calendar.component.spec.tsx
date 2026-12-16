@@ -377,3 +377,138 @@ it('formats readable days for display without modifying day keys or the accessib
   );
   expect(screen.getByText('March 7, 2026')).toBeVisible();
 });
+
+function nav(action: 'period' | 'previous' | 'next') {
+  const button = screen
+    .getByRole('dialog')
+    .querySelector<HTMLButtonElement>('[data-chip-calendar-' + action + ']');
+  expect(button).toBeInstanceOf(HTMLButtonElement);
+  return button!;
+}
+
+it('drills into a leap month without writing until a day is activated', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  const ref = createRef<SdChipCalendarRef>();
+  render(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <Example startAt="2026/03/31" onModelChange={change} ref={ref} />
+    </SdCoreProvider>,
+  );
+  await user.click(trigger());
+  await user.click(nav('next'));
+  expect(cell(30)).toHaveFocus();
+  await user.click(nav('previous'));
+  await user.click(nav('period'));
+  expect(screen.getByRole('table')).toHaveAccessibleName('2016 – 2039');
+  expect(cell(2026)).toHaveFocus();
+  await user.click(cell(2024));
+  expect(screen.getByRole('button', { name: 'March 2024' })).toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'February 2024' }));
+  expect(cell(29)).toHaveFocus();
+  expect(change).not.toHaveBeenCalled();
+  expect(ref.current?.formControl.dirty).toBe(false);
+  await user.keyboard('{Enter}');
+  expect(change).toHaveBeenCalledExactlyOnceWith(['2024/02/29']);
+  expect(cell(29)).toHaveAttribute('aria-pressed', 'true');
+  expect(cell(29)).toHaveClass('sd-chip-calendar-selected');
+  await user.keyboard('{Escape}');
+  expect(trigger()).toHaveFocus();
+});
+
+it('aligns year pages from max, disables empty periods and clamps when bounds change', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  const props = {
+    startAt: '2026/03/08',
+    minDate: '2021/01/02',
+    maxDate: '2030/06/30',
+    onModelChange: change,
+    dateFilter: (day: Date) => day.getFullYear() === 2027 && day.getMonth() === 5,
+  };
+  const { rerender } = render(<Example {...props} />);
+  await user.click(trigger());
+  await user.click(nav('period'));
+  expect(screen.getByRole('table')).toHaveAccessibleName('2007 – 2030');
+  expect(nav('previous')).toBeDisabled();
+  expect(nav('next')).toBeDisabled();
+  expect(cell(2026)).toHaveAttribute('aria-disabled', 'true');
+  await user.keyboard('{Enter}');
+  expect(cell(2026)).toHaveFocus();
+  await user.keyboard('{ArrowRight}{Enter}');
+  const months = within(screen.getByRole('table')).getAllByRole('button');
+  expect(months.map((month) => month.getAttribute('aria-disabled') === 'false')).toEqual(
+    Array.from({ length: 12 }, (_, n) => n === 5),
+  );
+  await user.click(months[5]!);
+  expect(cell(8)).toHaveFocus();
+  rerender(<Example {...props} minDate="2027/06/21" maxDate="2027/06/29" />);
+  expect(cell(21)).toHaveFocus();
+  await user.keyboard('{End}');
+  expect(cell(29)).toHaveFocus();
+  await user.keyboard('{Home}');
+  expect(cell(21)).toHaveFocus();
+  expect(change).not.toHaveBeenCalled();
+});
+
+it('supports page, row and edge keys in all three panels', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  render(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <Example onModelChange={change} />
+    </SdCoreProvider>,
+  );
+  await user.click(trigger());
+  await user.keyboard('{Home}');
+  expect(cell(1)).toHaveFocus();
+  await user.keyboard('{End}{PageUp}');
+  expect(cell(28)).toHaveFocus();
+  await user.keyboard('{Alt>}{PageUp}{/Alt}');
+  expect(screen.getByRole('table')).toHaveAccessibleName('February 2025');
+  await user.click(nav('period'));
+  await user.keyboard('{Home}');
+  expect(cell(2016)).toHaveFocus();
+  await user.keyboard('{End}{PageDown}{ArrowUp}');
+  expect(cell(2059)).toHaveFocus();
+  await user.keyboard('{Alt>}{PageUp}{/Alt}');
+  expect(cell(1819)).toHaveFocus();
+  await user.keyboard('{Enter}{End}{ArrowUp}{PageDown}');
+  expect(screen.getByRole('button', { name: 'August 1820' })).toHaveFocus();
+  await user.keyboard('{Home}{ArrowDown}{Alt>}{PageDown}{/Alt}');
+  expect(screen.getByRole('button', { name: 'May 1830' })).toHaveFocus();
+  await user.click(nav('period'));
+  expect(screen.getByRole('table')).toHaveAccessibleName('May 1830');
+  expect(change).not.toHaveBeenCalled();
+});
+
+it('keeps only periods with removable days enabled once the count is full', async () => {
+  const user = userEvent.setup();
+  const ref = createRef<SdChipCalendarRef>();
+  render(
+    <Example
+      ref={ref}
+      maxVisible={1}
+      model={['2026/05/20', '2025/03/31']}
+      removable={(day) => day !== '2025/03/31'}
+      maxCount={2}
+      dateFilter={() => false}
+    />,
+  );
+  expect(ref.current?.visibleDays).toEqual(['2025/03/31']);
+  expect(ref.current?.isRemovable('2025/03/31')).toBe(false);
+  expect(ref.current?.dateClass(new Date(2025, 2, 31))).toBe(
+    'sd-chip-calendar-selected sd-chip-calendar-locked',
+  );
+  await user.click(trigger());
+  expect(ref.current?.visibleDays).toEqual(['2025/03/31', '2026/05/20']);
+  await user.click(nav('period'));
+  expect(cell(2025)).toHaveAttribute('aria-disabled', 'true');
+  expect(cell(2026)).toHaveAttribute('aria-disabled', 'false');
+  await user.click(cell(2026));
+  const months = within(screen.getByRole('table')).getAllByRole('button');
+  expect(months.filter((m) => m.getAttribute('aria-disabled') === 'false')).toEqual([months[4]]);
+  await user.click(months[4]!);
+  await user.click(cell(20));
+  expect(ref.current?.days).toEqual(['2025/03/31']);
+});

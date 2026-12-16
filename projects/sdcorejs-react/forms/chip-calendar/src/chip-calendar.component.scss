@@ -60,6 +60,20 @@
   }
   &__header {
     justify-content: space-between;
+    flex-wrap: nowrap;
+    button[data-chip-calendar-period] {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex: 1;
+      width: auto;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      .anticon {
+        font-size: 12px;
+      }
+    }
   }
   &__footer {
     justify-content: flex-end;
@@ -68,6 +82,12 @@
     table-layout: fixed;
     width: 100%;
     border-collapse: collapse;
+    &:not([data-view='month']) button {
+      width: 100%;
+      min-height: 40px;
+      padding-inline: 2px;
+      overflow-wrap: anywhere;
+    }
     text-align: center;
   }
   th {

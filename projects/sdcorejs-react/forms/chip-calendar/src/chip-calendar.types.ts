@@ -29,7 +29,11 @@ export interface SdChipCalendarRef {
   readonly isViewed: boolean;
   readonly days: readonly string[];
   readonly sortedDays: readonly string[];
+  readonly visibleDays: readonly string[];
   readonly hiddenCount: number;
+  readonly hasRemovable: boolean;
+  isRemovable(day: string): boolean;
+  dateClass(cellDate: Date): string;
   readonly full: boolean;
   focus(): void;
   open(): void;

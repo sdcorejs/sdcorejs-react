@@ -113,7 +113,7 @@ try {
  import {SdChipCalendar, type SdChipCalendarModel, type SdChipCalendarRemovable} from '@sdcorejs/react/forms/chip-calendar'
  const sessions:SdChipCalendarModel = [new Date(0), 0, '2026/03/07']
  const canRemove: SdChipCalendarRemovable = day=>day!=='2026/03/07'
- export const DayPreview = <SdChipCalendar autoId="days" renderPreview={days=>days.join(', ')} ref={r=>{r?.sortedDays.map(String);r?.close(true)}}/>
+ export const DayPreview = <SdChipCalendar autoId="days" renderPreview={days=>days.join(', ')} ref={r=>{r?.sortedDays.map(String);r?.visibleDays.filter(r.isRemovable); r?.dateClass(new Date()); r?.close(true)}}/>
  export const Schedule = <SdChipCalendar model={sessions} removable={canRemove} startAt="TODAY" onSdChange={v=>v.map(s=>s.toUpperCase())} />
  // @ts-expect-error values are calendar dates, timestamps or date strings
  export const badCalendar = <SdChipCalendar model={[true]}/>

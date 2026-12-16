@@ -10130,7 +10130,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The native dialog uses Intl day formatting and silently skips invalid entries. Month and year selection and keyboard paging remain open."
+        "The anchored panel uses native controls, Monday-first weeks and Intl day formats. Invalid imports are silently skipped. Clean integration is pending."
       ],
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"

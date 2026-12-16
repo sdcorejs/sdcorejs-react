@@ -15,6 +15,7 @@ import {
   mayRemove,
   useChipLabels,
 } from '../../chip/src/chip-field.js';
+import { clampDate } from './calendar-period.js';
 import { MonthGrid } from './month-grid.js';
 import {
   calendarDays,
@@ -22,6 +23,7 @@ import {
   carrier,
   dayKey,
   firstDay,
+  offsetDay,
   wireDays,
 } from './chip-calendar.adapter.js';
 import type { SdChipCalendarModel, SdChipCalendarProps } from './chip-calendar.types.js';
@@ -75,14 +77,16 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
     leave,
   } = useChipEditor<HTMLInputElement>(!!props.renderPreview, field.disabled || field.isViewed);
   const limit = props.maxVisible;
-  const hiddenCount = active || limit == null || limit < 0 ? 0 : Math.max(0, days.length - Math.trunc(limit));
+  const visibleDays = active || limit == null || limit < 0 ? sorted : sorted.slice(0, limit);
+  const hiddenCount = sorted.length - visibleDays.length;
+  const hasRemovable = useMemo(() => days.some((key) => mayRemove(key, removable)), [days, removable]);
   function locked() {
     announce(t('core.form.chip-calendar.locked'));
   }
   function open() {
     if (!editable || active) return;
     const start = firstDay(days, dates.today(), boundary(props.startAt, dates));
-    setActive(min && start < min ? min : end && start > end ? end : start);
+    setActive(clampDate(start, min, end));
   }
   function close(returnFocus = false) {
     if (!active) return;
@@ -116,6 +120,25 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
     if (chosen.has(key)) return canRemove(key);
     return !full && (!props.dateFilter || props.dateFilter(new Date(date)));
   }
+  function dateClass(date: Date) {
+    const key = dayKey(date);
+    if (!chosen.has(key)) return '';
+    return canRemove(key) ? 'sd-chip-calendar-selected' : 'sd-chip-calendar-selected sd-chip-calendar-locked';
+  }
+  function available(first: Date, after: Date) {
+    const start = min && min > first ? min : first;
+    if (start >= after || (end && start > end)) return false;
+    if (full) {
+      if (!hasRemovable) return false;
+      const from = dayKey(start);
+      const through = dayKey(end && end < after ? end : offsetDay(after, -1));
+      return days.some((key) => key >= from && key <= through && canRemove(key));
+    }
+    for (let date = start; date < after && (!end || date <= end); date = offsetDay(date, 1)) {
+      if (allowed(date)) return true;
+    }
+    return false;
+  }
   function toggle(value: Date | null) {
     if (!editable || !value || !Number.isFinite(value.getTime())) return;
     const date = new Date(value);
@@ -134,7 +157,11 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
     isViewed: field.isViewed,
     days,
     sortedDays: sorted,
+    visibleDays,
     hiddenCount,
+    hasRemovable,
+    isRemovable: canRemove,
+    dateClass,
     full,
     focus,
     open,
@@ -160,10 +187,11 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
       </div>
       <MonthGrid
         focused={focused}
-        active={active}
+        active={clampDate(active, min, end)}
         setActive={setActive}
         today={dates.today()}
-        chosen={chosen}
+        dateClass={dateClass}
+        available={available}
         min={min}
         max={end}
         allowed={allowed}
@@ -178,7 +206,7 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
               size="sm"
               color="primary"
               autoId={autoId ? autoId + '-clear-all' : undefined}
-              disabled={!days.some(canRemove)}
+              disabled={!hasRemovable}
               onClick={() => {
                 clear();
                 focused.current?.focus();

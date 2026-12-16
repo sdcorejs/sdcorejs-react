@@ -1,140 +1,163 @@
-import { useLayoutEffect, useMemo, type RefObject, type KeyboardEvent } from 'react';
-import { LeftOutlined, RightOutlined } from '@ant-design/icons';
+import { useId, useLayoutEffect, useMemo, useState, type RefObject, type KeyboardEvent } from 'react';
+import { DownOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
+import { antLocales } from '../../../core/antd.js';
 import { dayKey, offsetDay, offsetMonth } from './chip-calendar.adapter.js';
+import { calendarPage, clampDate, jumpTo, keyboardDate, type CalendarView } from './calendar-period.js';
 
 interface MonthProps {
   focused: RefObject<HTMLButtonElement | null>;
   active: Date;
   setActive: (day: Date) => void;
   today: Date;
-  chosen: ReadonlySet<string>;
+  dateClass: (day: Date) => string;
   allowed: (day: Date) => boolean;
+  available: (first: Date, after: Date) => boolean;
   select: (day: Date) => void;
   min: Date | null;
   max: Date | null;
 }
-const mondayIndex = (date: Date) => (date.getDay() + 6) % 7;
 
 export function MonthGrid({
   focused,
   active,
   setActive,
   today,
-  chosen,
+  dateClass,
   allowed,
+  available,
   select,
   min,
   max,
 }: MonthProps) {
-  const { locale } = useSdI18n();
-  const [monthTitle, weekday, longDate] = useMemo(
-    () =>
-      [
-        new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
-        new Intl.DateTimeFormat(locale, { weekday: 'short' }),
-        new Intl.DateTimeFormat(locale, { dateStyle: 'full' }),
-      ] as const,
+  const { locale, language, t } = useSdI18n();
+  const hint = useId();
+  const [view, setView] = useState<CalendarView>('month');
+  const days = view === 'month';
+  const years = view === 'multi-year';
+  const { monthTitle, weekday, longDate, year, month } = useMemo(
+    () => ({
+      monthTitle: new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }),
+      weekday: new Intl.DateTimeFormat(locale, { weekday: 'short' }),
+      longDate: new Intl.DateTimeFormat(locale, { dateStyle: 'full' }),
+      year: new Intl.DateTimeFormat(locale, { year: 'numeric' }),
+      month: new Intl.DateTimeFormat(locale, { month: 'short' }),
+    }),
     [locale],
   );
   useLayoutEffect(() => {
     focused.current?.focus({ preventScroll: true });
-  }, [active, focused]);
-  const period = monthTitle.format(active);
-  const heading = period.charAt(0).toLocaleUpperCase(locale) + period.slice(1);
-  const first = offsetDay(active, 1 - active.getDate());
-  const last = offsetDay(offsetMonth(first, 1), -1);
-  const start = offsetDay(first, -mondayIndex(first));
-  const weeks = Math.ceil((mondayIndex(first) + last.getDate()) / 7);
-  const previous = offsetMonth(active, -1),
-    next = offsetMonth(active, 1);
-  const atMin = !!min && first <= min;
-  const atMax = !!max && last >= max;
-  function move(day: Date) {
-    if (min && day < min) setActive(min);
-    else if (max && day > max) setActive(max);
-    else setActive(day);
+  }, [active, focused, view]);
+
+  const page = calendarPage(active, view, min, max);
+  const { first, after, leading, columns, count, index, months, step } = page;
+  const rows = Math.ceil((leading + count) / columns);
+  function title(start: Date) {
+    if (years) return year.format(start) + ' – ' + year.format(offsetMonth(start, months - 12));
+    if (!days) return year.format(start);
+    const text = monthTitle.format(start);
+    return text.charAt(0).toLocaleUpperCase(locale) + text.slice(1);
   }
-  function navigate(e: KeyboardEvent<HTMLButtonElement>, date: Date) {
-    const offsets: Record<string, number> = {
-      ArrowLeft: -1,
-      ArrowRight: 1,
-      ArrowUp: -7,
-      ArrowDown: 7,
-      Home: -mondayIndex(date),
-      End: 6 - mondayIndex(date),
-    };
-    const delta = offsets[e.key];
-    if (e.key === 'PageUp' || e.key === 'PageDown') {
-      e.preventDefault();
-      move(offsetMonth(date, (e.key === 'PageUp' ? -1 : 1) * (e.shiftKey ? 12 : 1)));
-    } else if (typeof delta === 'number') {
-      e.preventDefault();
-      move(offsetDay(date, delta));
+  const heading = title(first);
+  const action = days
+    ? antLocales[language].DatePicker?.lang.yearSelect
+    : t('core.form.chip-calendar.dialog-label');
+
+  function move(day: Date) {
+    setActive(clampDate(day, min, max));
+  }
+  function navigate(event: KeyboardEvent<HTMLButtonElement>) {
+    const next = keyboardDate(active, page, event.key, event.altKey || (days && event.shiftKey));
+    if (next) {
+      event.preventDefault();
+      move(next);
     }
+  }
+  function cell(i: number) {
+    if (i < 0 || i >= count) return <td key={i} />;
+    const date = jumpTo(active, page, i);
+    const start = days ? date : offsetMonth(first, i * step);
+    const enabled = days ? allowed(date) : available(start, offsetMonth(start, step));
+    const selected = days ? dateClass(date) : '';
+    const current = i === index;
+    return (
+      <td key={i}>
+        <button
+          type="button"
+          className={selected || undefined}
+          aria-label={days ? longDate.format(date) : years ? year.format(date) : monthTitle.format(date)}
+          aria-pressed={days ? !!selected : undefined}
+          aria-current={days && dayKey(date) === dayKey(today) ? 'date' : undefined}
+          aria-disabled={!enabled}
+          tabIndex={current ? 0 : -1}
+          ref={current ? focused : undefined}
+          onKeyDown={navigate}
+          onClick={() => {
+            if (!enabled) {
+              focused.current?.focus({ preventScroll: true });
+              return;
+            }
+            move(date);
+            if (days) select(date);
+            else setView(years ? 'year' : 'month');
+          }}
+        >
+          {days ? date.getDate() : years ? year.format(date) : month.format(date)}
+        </button>
+      </td>
+    );
   }
   return (
     <>
       <div className="sd-month__header">
         <button
           type="button"
-          disabled={atMin}
-          aria-label={monthTitle.format(previous)}
-          onClick={() => move(previous)}
+          data-chip-calendar-previous=""
+          disabled={!!min && first <= min}
+          aria-label={title(offsetMonth(first, -months))}
+          onClick={() => move(offsetMonth(active, -months))}
         >
           <LeftOutlined aria-hidden="true" />
         </button>
-        <strong aria-live="polite">{heading}</strong>
         <button
           type="button"
-          disabled={atMax}
-          aria-label={monthTitle.format(next)}
-          onClick={() => move(next)}
+          data-chip-calendar-period=""
+          aria-describedby={hint}
+          onClick={() => setView(days ? 'multi-year' : 'month')}
+        >
+          <span aria-live="polite" aria-atomic="true">
+            {heading}
+          </span>
+          <DownOutlined aria-hidden="true" />
+        </button>
+        <span hidden id={hint}>
+          {action}
+        </span>
+        <button
+          type="button"
+          data-chip-calendar-next=""
+          disabled={!!max && max < after}
+          aria-label={title(after)}
+          onClick={() => move(offsetMonth(active, months))}
         >
           <RightOutlined aria-hidden="true" />
         </button>
       </div>
-      <table className="sd-month__days" aria-label={heading}>
-        <thead>
-          <tr>
-            {Array.from({ length: 7 }, (_, i) => (
-              <th scope="col" key={i}>
-                {weekday.format(offsetDay(start, i))}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {Array.from({ length: weeks }, (_, week) => (
-            <tr key={week}>
-              {Array.from({ length: 7 }, (_, i) => {
-                const date = offsetDay(start, week * 7 + i);
-                if (date.getMonth() !== active.getMonth()) return <td key={i} />;
-                const key = dayKey(date);
-                const current = date.getDate() === active.getDate();
-                const enabled = allowed(date);
-                return (
-                  <td key={i}>
-                    <button
-                      type="button"
-                      aria-label={longDate.format(date)}
-                      aria-pressed={chosen.has(key)}
-                      aria-current={key === dayKey(today) ? 'date' : undefined}
-                      aria-disabled={!enabled}
-                      tabIndex={current ? 0 : -1}
-                      ref={current ? focused : undefined}
-                      onKeyDown={(e) => navigate(e, date)}
-                      onClick={() => {
-                        setActive(date);
-                        if (enabled) select(date);
-                      }}
-                    >
-                      {date.getDate()}
-                    </button>
-                  </td>
-                );
-              })}
+      <table className="sd-month__days" data-view={view} aria-label={heading}>
+        {days && (
+          <thead>
+            <tr>
+              {Array.from({ length: columns }, (_, i) => (
+                <th scope="col" key={i}>
+                  {weekday.format(offsetDay(first, i - leading))}
+                </th>
+              ))}
             </tr>
+          </thead>
+        )}
+        <tbody>
+          {Array.from({ length: rows }, (_, row) => (
+            <tr key={row}>{Array.from({ length: columns }, (_, i) => cell(row * columns + i - leading))}</tr>
           ))}
         </tbody>
       </table>
