@@ -10786,26 +10786,24 @@
       "angularPath": "forms/input-color/src/input-color.component.ts",
       "task": "P03-016",
       "reactPath": "forms/input-color",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "forms/input-color/src/input-color.component.spec.tsx"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInputColor",
       "angularPath": "forms/input-color/src/input-color.component.ts",
       "task": "P03-016",
       "reactPath": "forms/input-color",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "label",
         "helperText",
@@ -10830,7 +10828,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Native six-digit RGB picker. Picker and clear actions follow the same flags as the input. Other color behavior remains under review."
+        "React localizes swatch actions and error text. The controlled input sends one pair per changed value. Native selection emits six RGB digits. Use the text field for alpha."
       ],
       "verification": [
         "forms/input-color/src/input-color.component.spec.tsx"

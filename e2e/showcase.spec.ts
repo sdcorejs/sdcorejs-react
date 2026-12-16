@@ -212,6 +212,56 @@ test('selection preserves zero, text and color editors expose their values', asy
   }
 });
 
+test('color editor keeps alpha in text and uses the picker only on request', async ({ page, isMobile }) => {
+  await page.goto('/#input-color');
+  const section = page.getByRole('region', { name: 'Màu nhãn' });
+  const box = section.getByRole('textbox', { name: 'Màu nhãn' });
+  const swatch = section.getByRole('button', { name: 'Chọn Màu nhãn' });
+  const native = section.locator('input[type=color]');
+  await expect(box).toHaveValue('#1565C080');
+  await expect(native).toHaveValue('#1565c0');
+  await expect(native).toHaveAttribute('aria-hidden', 'true');
+  await expect(native).toHaveAttribute('tabindex', '-1');
+  expect((await swatch.boundingBox())?.width).toBeGreaterThanOrEqual(isMobile ? 40 : 32);
+  // Keep the OS dialog closed and inspect the click delegated to its native input.
+  await native.evaluate((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      el.setAttribute('data-opens', String(Number(el.getAttribute('data-opens')) + 1));
+    }),
+  );
+  await swatch.press('Enter');
+  await expect(native).toHaveAttribute('data-opens', '1');
+  await native.evaluate((el) => {
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+    if (!setter) throw new Error('Missing native color setter');
+    setter.call(el, '#123456');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(box).toHaveValue('#123456');
+  await expect(section.getByRole('status')).toHaveText('model = "#123456" · onSdChange × 1');
+  await box.fill('#fff');
+  await expect(native).toHaveValue('#ffffff');
+  await box.fill('#11223300');
+  await expect(swatch).toHaveCSS('background-image', 'none');
+  await box.fill('#abcd');
+  await expect(section.getByRole('alert')).toHaveText('Mã màu HEX không hợp lệ');
+  await expect(swatch).toHaveCSS('background-image', /gradient/);
+  await expect(native).toHaveValue('#000000');
+  await section.getByRole('button', { name: 'Xóa', exact: true }).click();
+  await expect(box).toHaveValue('');
+  await expect(section.getByRole('status')).toContainText('model = null');
+  await expect(section.getByRole('alert')).toHaveCount(0);
+  await expect(native).toHaveAttribute('data-opens', '1');
+  await page.getByRole('switch', { name: 'disabled' }).check();
+  await expect(page.locator('.stage').getByRole('button', { name: 'Chọn Màu chủ đạo' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Chế độ tối' }).click();
+  await page.getByLabel('Ngôn ngữ ví dụ').selectOption('en');
+  await expect(section.getByRole('button', { name: 'Choose Màu nhãn' })).toBeVisible();
+  await inspect(page);
+});
+
 test('autocomplete waits for IME confirmation before filtering and committing a zero key', async ({
   page,
 }) => {

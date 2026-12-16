@@ -62,6 +62,39 @@ function failingWarehouseLookup(): typeof loadWarehouse {
   };
 }
 
+function InlineAccent() {
+  const [model, write] = useState<string | null>('#1565C080');
+  const [edits, count] = useState(0);
+  return (
+    <section aria-label="Màu nhãn">
+      <h2>Màu có độ trong suốt</h2>
+      <p>
+        Nhập <code>#1565C080</code> để giữ độ trong suốt. Hai ký tự cuối biểu thị độ đục. Chọn màu từ bảng màu
+        sẽ thay giá trị bằng mã RGB sáu chữ số.
+      </p>
+      <div className="input-example">
+        <SdInputColor
+          name="accent"
+          label="Màu nhãn"
+          autoId="accent"
+          viewed="inline"
+          clearable
+          model={model}
+          onModelChange={write}
+          onSdChange={() => count((n) => n + 1)}
+        />
+        <output>
+          model = {JSON.stringify(model)} · onSdChange × {edits}
+        </output>
+      </div>
+      <p>
+        Ô kẻ caro cho biết giá trị trống hoặc sai định dạng. Thử <code>#fff</code> rồi nhập{' '}
+        <code>#11223300</code> để so sánh với màu trong suốt hoàn toàn.
+      </p>
+    </section>
+  );
+}
+
 function InlineDelivery({ autocomplete = false }: { autocomplete?: boolean }) {
   const [model, setModel] = useState<SdSelectValue>(1);
   const [address, setAddress] = useState<string | number | null>(1);
@@ -768,9 +801,10 @@ export const editors = [
     'SdInputColor',
     'Nhập mã HEX hoặc dùng bảng màu của trình duyệt.',
     '#1677ff',
-    'label="Màu chủ đạo"',
-    (p) => <SdInputColor {...p} label="Màu chủ đạo" />,
+    'label="Màu chủ đạo" clearable',
+    (p) => <SdInputColor {...p} label="Màu chủ đạo" clearable />,
     'string | null',
+    <InlineAccent />,
   ),
   field<string>(
     'textarea',

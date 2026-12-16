@@ -1,14 +1,37 @@
-.sd-input-color__swatch {
-  width: 26px;
-  height: 26px;
+.sd-input .sd-input-color__swatch {
+  width: var(--sd-input-color-swatch-size, 32px);
+  height: var(--sd-input-color-swatch-size, 32px);
+  flex-shrink: 0;
   padding: 0;
-  border: 1px solid var(--sd-border-strong, #79747e);
+  border: 1px solid var(--sd-input-color-swatch-border, var(--sd-border-strong, #79747e));
   border-radius: 5px;
   cursor: pointer;
+  background-color: transparent;
+
+  &--empty {
+    background-color: var(--sd-input-color-bg, var(--sd-surface, #fff));
+    background-image: var(
+      --sd-input-color-swatch-checker,
+      conic-gradient(
+        from 90deg,
+        var(--sd-input-color-checker, #9996) 25%,
+        transparent 0 50%,
+        var(--sd-input-color-checker, #9996) 0 75%,
+        transparent 0
+      )
+    );
+    background-size: 8px 8px;
+  }
   &:disabled {
-    cursor: default;
+    cursor: not-allowed;
+    opacity: 0.5;
   }
   &:focus-visible {
     outline: 2px solid var(--sd-focus-ring-color, #005cbb);
+    outline-offset: 2px;
+  }
+  @media (pointer: coarse) {
+    min-width: 40px;
+    min-height: 40px;
   }
 }

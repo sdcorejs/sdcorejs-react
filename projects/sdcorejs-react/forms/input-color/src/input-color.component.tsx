@@ -34,6 +34,13 @@ export function SdInputColor({ ref, onModelChange, onSdChange, ...props }: SdInp
     if (editable) picker.current?.click();
   }
   useImperativeHandle(ref, () => ({
+    hexPattern: SD_INPUT_COLOR_HEX_PATTERN,
+    get isViewed() {
+      return editor.current?.formControl.isViewed ?? false;
+    },
+    get isInline() {
+      return editor.current?.formControl.isInline ?? false;
+    },
     swatchColor,
     pickerSafeValue,
     openPicker,
@@ -42,11 +49,14 @@ export function SdInputColor({ ref, onModelChange, onSdChange, ...props }: SdInp
       if (!fieldFlag(props.required) && model) change(null);
     },
   }));
-  const pickerLabel = t('core.validator.hex-color.name');
+  const pickerLabel = t('core.module.layout.context.choose-title', {
+    label: props.label || props['aria-label'] || t('core.validator.hex-color.name'),
+  });
   return (
     <SdInput
       {...props}
       ref={editor}
+      name={props.name ?? ''}
       placeholder={props.placeholder ?? '#RRGGBB'}
       pattern={SD_INPUT_COLOR_HEX_PATTERN}
       patternErrorMessage={t('core.validator.hex-color.error')}
@@ -55,11 +65,13 @@ export function SdInputColor({ ref, onModelChange, onSdChange, ...props }: SdInp
         <>
           <button
             type="button"
-            className="sd-input-color__swatch"
+            className={
+              valid ? 'sd-input-color__swatch' : 'sd-input-color__swatch sd-input-color__swatch--empty'
+            }
             title={pickerLabel}
             aria-label={pickerLabel}
             disabled={!editable}
-            style={{ backgroundColor: swatchColor }}
+            style={{ backgroundColor: valid ? model : undefined }}
             onClick={openPicker}
           />
           <input

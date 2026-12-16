@@ -62,7 +62,7 @@ try {
    ref={(field: SdAutocompleteRef<CityRow>|null)=>{field?.selected?.id.toFixed()}} />
  // @ts-expect-error an autocomplete commits one key at a time
  export const multiLookup = <SdAutocomplete model={[0]} />
- import { SdInputColor } from '@sdcorejs/react/forms/input-color'
+ import { SdInputColor, type SdInputColorRef, SD_INPUT_COLOR_HEX_PATTERN } from '@sdcorejs/react/forms/input-color'
  import { SdInput, SD_INPUT_MASKS, sdResolveInputMask, sdCreateInputMask, type SdInputMask, type SdInputMaskPreset, type SdInputMaskAdapter, type SdInputMaskInputMode, type SdInputMaskStatus, type SdInputMaskToken, type SdCreateInputMaskOptions, type SdInputMaskResult } from '@sdcorejs/react/forms/input'
  const preset: SdInputMaskPreset = 'VN_PHONE'
  const token: SdInputMaskToken = { pattern:/[A-Z]/i, transform:c=>c.toUpperCase() }
@@ -73,6 +73,12 @@ try {
  const result: SdInputMaskResult = (sdResolveInputMask(business) ?? SD_INPUT_MASKS[preset]).parse('AB-12', 1, null)
  export const status: SdInputMaskStatus = result.status
  export const AttributeInput = <SdInput label="Name" disabled="false" required="" readonly={null} clearable="true" hideInlineError="false" blurOnEnter="" minlength="02" maxlength={null} ref={field=>{field?.id.toUpperCase();field?.autoId?.toLowerCase();if(field?.isFocused) field.clear(new Event("click"))}} />
+ export const hexPattern: '^#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$' = SD_INPUT_COLOR_HEX_PATTERN
+ export function clearAccent(ref:SdInputColorRef,event:Event) {
+    if(ref.isInline && !ref.isViewed && ref.hexPattern === hexPattern) ref.clear(event)
+ }
+ // @ts-expect-error numeric colors are outside the HEX text model
+ export const InvalidColor = <SdInputColor model={123} />
  export const ColorInput = <SdInputColor model="#abc" disabled="false" required="" readonly="false" clearable="" />
  // @ts-expect-error an arbitrary string is not a supported flag
  export const invalidFlag = <SdInput required="no" />
@@ -284,6 +290,10 @@ try {
  assert.match(imported,/data-count="3"/)
  assert.match(imported,/data-autoid="forms-chip-codes-more"/)
  assert.equal(root.SdInput,SdInput)
+ const colors = await import('@sdcorejs/react/forms/input-color')
+ assert.equal(root.SdInputColor, colors.SdInputColor)
+ assert.equal(root.SD_INPUT_COLOR_HEX_PATTERN, colors.SD_INPUT_COLOR_HEX_PATTERN)
+ assert.match(renderToString(h(colors.SdInputColor,{viewed:'inline',label:'Accent',model:'#AbC'})),/type="color"/)
  const inventory={items:[{id:0,text:'North'},{id:1,text:'South'}],valueField:'id',displayField:'text',virtualScroll:true}
  assert.match(renderToString(h(root.SdSelect,{...inventory,multiple:true,model:[1,0]})),/South, North/)
  assert.match(renderToString(h(root.SdAutocomplete,{...inventory,model:0})),/North/)

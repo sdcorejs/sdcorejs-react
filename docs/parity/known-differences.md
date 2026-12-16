@@ -38,7 +38,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdInput](../../projects/sdcorejs-react/forms/input/sd-input.md) uses [common boolean attributes and numeric limits](../../projects/sdcorejs-react/forms/input/sd-input.md#attribute-transforms). The default autocomplete token is off. Use a standard HTML input mode. Static passwords are concealed. The [inline condition](../../projects/sdcorejs-react/forms/input/sd-input.md#conditions) stays available while locked. Both editor modes use a prefixed automation ID. The ref reports actual browser focus. Disabled and read-only owners prevent edits. A [masked display blur](../../projects/sdcorejs-react/forms/input/sd-input.md#raw-and-displayed-values) preserves the raw control state. The owner commits values and resets the model.
 
-[SdInputColor](../../projects/sdcorejs-react/forms/input-color/sd-input-color.md) accepts the same boolean attributes as SdInput. The native picker emits six-digit RGB. Use the text editor for alpha. Verify platform picker behavior on target devices.
+[SdInputColor](../../projects/sdcorejs-react/forms/input-color/sd-input-color.md) uses a [localized picker action](../../projects/sdcorejs-react/forms/input-color/sd-input-color.md#user-actions) and translated errors. An explicit name registers the color. Empty and invalid swatches have a checkerboard background. Enter alpha in the text editor because the native picker returns six-digit RGB. React reports changed values only. Browser and OS picker presentation varies.
 
 ## Inline editors
 
