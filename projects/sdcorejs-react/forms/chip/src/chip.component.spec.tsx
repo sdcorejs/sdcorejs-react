@@ -3,6 +3,7 @@ import { createRef, useState } from 'react';
 import { act, fireEvent, render, screen, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { it, vi, expect } from 'vitest';
+import { SdCoreProvider } from '../../../core/index.js';
 import { useSdForm } from '../../models/index.js';
 import { SdChip, type SdChipProps, type SdChipRef } from '../index.js';
 
@@ -368,4 +369,94 @@ it('keeps labels linked and allows a viewed template to own its link', async () 
   expect(screen.getByText('Custom Tags')).toBeVisible();
   expect(screen.getByRole('link')).toHaveAttribute('href', '/view');
   expect(screen.getByRole('link')).toHaveTextContent('1 chip');
+});
+
+it('applies attribute flags before form registration and inline fallback', async () => {
+  const form = renderHook(() => useSdForm()).result.current;
+  const user = userEvent.setup();
+  const props = { form, name: 'tags', label: 'Tags', model: [0], viewed: 'inline' as const };
+  const { rerender } = render(<SdChip {...props} disabled="" />);
+  expect(screen.queryByRole('textbox')).toBeNull();
+  expect(form.value).toEqual({});
+  rerender(<SdChip {...props} disabled="false" required="false" addable="false" clearable="" size={null} />);
+  expect(box()).toBeEnabled();
+  expect(box()).toHaveAttribute('readonly');
+  expect(box()).toHaveAttribute('data-required', 'false');
+  expect(box()).not.toHaveAttribute('placeholder');
+  expect(form.value).toEqual({ tags: [0] });
+  expect(screen.getByRole('button', { name: 'Xoá tất cả' })).toBeEnabled();
+  const emit = vi.fn();
+  rerender(
+    <SdChip {...props} required={null} addable="" addOnBlur="false" clearable="false" onSdChange={emit} />,
+  );
+  expect(screen.queryByRole('button', { name: 'Xoá tất cả' })).toBeNull();
+  await user.type(box(), 'draft');
+  await user.tab();
+  expect(box()).toHaveValue('');
+  expect(emit).not.toHaveBeenCalled();
+});
+
+it('uses one validation gate for a hidden alert, its icon and the visible error', () => {
+  const props = { label: 'Tags', model: [], required: '' as const };
+  const { rerender } = render(<SdChip {...props} hideInlineError="" />);
+  const text = 'Vui lòng nhập thông tin';
+  expect(box()).toHaveAttribute('aria-invalid', 'false');
+  expect(screen.queryByTitle(text)).toBeNull();
+  fireEvent.blur(box());
+  expect(screen.getByTitle(text)).toBeInTheDocument();
+  expect(box()).toHaveAccessibleDescription(text);
+  expect(screen.getByRole('alert')).toHaveClass('sd-input__hidden');
+  rerender(<SdChip {...props} hideInlineError="false" />);
+  expect(screen.queryByTitle(text)).toBeNull();
+  expect(screen.getByRole('alert')).toHaveClass('sd-input__error');
+  rerender(<SdChip {...props} model={[0]} minCount={null} maxCount={null} max={1} removable={null} />);
+  expect(screen.queryByRole('alert')).toBeNull();
+  expect(screen.getByText('1/1')).toHaveAttribute('data-full', 'true');
+  expect(screen.getByRole('button', { name: 'Xoá 0' })).toBeEnabled();
+});
+
+it('exposes stable identifiers and distinct chips across parent writes and view changes', () => {
+  const ref = createRef<SdChipRef>();
+  const { rerender } = render(<SdChip ref={ref} model={[0, 0, '', 'B']} autoId="classes" />);
+  const id = box().id;
+  expect(ref.current?.inputId).toBe(id);
+  expect(ref.current?.autoId).toBe('forms-chip-classes');
+  expect(ref.current?.chips).toEqual([0, 'B']);
+  rerender(<SdChip ref={ref} model={null} viewed />);
+  expect(ref.current?.chips).toEqual([]);
+  expect(ref.current?.isViewed).toBe(true);
+  expect(ref.current?.autoId).toBeUndefined();
+  expect(ref.current?.inputId).toBe(id);
+});
+
+it('updates names after locale changes and unregisters the original key on rename and unmount', () => {
+  const form = renderHook(() => useSdForm()).result.current;
+  const userEdit = vi.fn();
+  const ui = render(<></>);
+  for (const [language, remove, locked] of [
+    ['vi', 'Xoá B', 'Không xoá được'],
+    ['en', 'Remove B', 'Cannot be removed'],
+    ['ja', 'B を削除', '削除できません'],
+    ['ko', 'B 제거', '제거할 수 없습니다'],
+    ['zh', '移除 B', '无法移除'],
+  ] as const) {
+    ui.rerender(
+      <SdCoreProvider configuration={{ language }}>
+        <SdChip
+          name={language}
+          form={form}
+          label="Tags"
+          model={[0, 'B']}
+          removable={(v) => v !== 0}
+          onSdChange={userEdit}
+        />
+      </SdCoreProvider>,
+    );
+    expect(screen.getByRole('group', { name: '0, ' + locked })).toBeVisible();
+    expect(screen.getByRole('button', { name: remove })).toBeEnabled();
+    expect(form.value).toEqual({ [language]: [0, 'B'] });
+  }
+  expect(userEdit).not.toHaveBeenCalled();
+  ui.unmount();
+  expect(form.value).toEqual({});
 });

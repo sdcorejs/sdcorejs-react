@@ -6,14 +6,17 @@ import { SdButton } from '../../../components/button/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { useSdFormControl } from '../../models/index.js';
 import { boundary, display } from '../../date/src/date-adapter.js';
-import { ChipField, mayRemove, useChipLabels } from '../../chip/src/chip-field.js';
+import { chipFlag, ChipField, mayRemove, useChipLabels } from '../../chip/src/chip-field.js';
 import { MonthGrid } from './month-grid.js';
 import { calendarDays, carrier, dayKey, firstDay, wireDays } from './chip-calendar.adapter.js';
 import type { SdChipCalendarModel, SdChipCalendarProps } from './chip-calendar.types.js';
 
 /** Multiple calendar days. Each valid toggle commits immediately, including while the dialog is open. */
 export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
-  const { model, transform, removable, displayFormat, clearable } = props;
+  const { model, transform, removable, displayFormat } = props;
+  const clearable = chipFlag(props.clearable);
+  const required = chipFlag(props.required);
+  const disabled = chipFlag(props.disabled);
   const { t } = useSdI18n();
   const dates = useSdDateTime();
   const generated = useId();
@@ -27,7 +30,9 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
   const { max, full, requiredMessage, validationError } = useChipLabels('chip-calendar', days.length, props);
   const field = useSdFormControl<SdChipCalendarModel>({
     ...props,
-    name: props.name ?? id,
+    name: props.name || id,
+    disabled,
+    required,
     model: serialized,
     empty: days.length === 0,
     requiredMessage,

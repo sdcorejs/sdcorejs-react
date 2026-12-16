@@ -8,12 +8,12 @@ export type SdChipCalendarDate = Date | string | number | null | undefined;
 export type SdChipCalendarRemovable = boolean | ((day: string) => boolean);
 export interface SdChipCalendarProps extends ChipOptions<string, SdChipCalendarModel> {
   ref?: Ref<SdChipCalendarRef>;
-  removable?: SdChipCalendarRemovable;
+  removable?: SdChipCalendarRemovable | null;
   minDate?: SdChipCalendarDate;
   maxDate?: SdChipCalendarDate;
   startAt?: SdChipCalendarDate;
   dateFilter?: ((date: Date) => boolean) | null;
-  displayFormat?: string;
+  displayFormat?: string | null;
   transform?: SdTemporalValueTransform;
   onModelChange?: (next: string[]) => void;
   onSdChange?: (next: string[]) => void;

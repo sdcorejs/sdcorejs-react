@@ -61,3 +61,20 @@ The [v19 template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a1679
 | `sdLabel` or `sdLabelDef` | `renderLabel(label)` replaces a top or viewed label. Return noninteractive text or inline markup for the top label. Floating labels keep the original string. |
 | `mat-label` | The default label floats on focus, a nonempty draft or displayed values. Set `floatLabel="always"` to raise it even when empty. Set `labelPlacement="top"` for a separate linked label. |
 | `truncatedChips` | Measure overflow in the browser. Only clipped text gets a tooltip. The chip's accessible name always contains the complete text. |
+
+## Input attributes and sizing
+
+| Reference | Contract |
+| --- | --- |
+| v19 boolean attributes on disabled, required, clearable, hideInlineError, addable and addOnBlur | Empty string and `"true"` enable the option. Null, false and `"false"` turn it off. Omitted addable and addOnBlur default to true. Other flags default to false. |
+| Nullable values | Missing size defaults to md. A null removal policy allows removal. A null limit uses its legacy fallback. |
+| A5 and A8 validation | Touched controls and refused drafts connect the error to the input. Hidden errors retain a visible error indicator and accessible text. |
+| [C1–C4 scale](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip/src/chip.visual.spec.ts) | Desktop sm, md and lg fields are 32, 40 and 48 px high on one line. Chip heights are 20, 24 and 28 px. Text sizes are 12, 13 and 14 px. Clear targets are 24, 28 and 32 px. Coarse pointers get larger targets. |
+
+## Reference checks
+
+An isolated Angular 19.2.21 TestBed loaded the pinned component, template, control connector, validation, data helpers and timers. It used simple peers for the icon, label, view and content directives, Vietnamese messages and disabled animation. The probe allowed nullable template inputs for Material's placeholder binding. It issued a touch and untouch before reading the Angular QA attributes. Static branches were checked for the absence of the editor. Equivalent React snapshots came from the built package.
+
+All 1,800 combinations matched on the presence of the editor, disabled and readonly state, placeholder, visible chip text, overflow count, clear action identifier, size and input data attributes. The matrix crossed three view modes, six disabled values, five lists, four required values and five addable values. Size, folding and clearability varied across those cases. The separate Angular lifecycle probe verified registration, guarded removal, three ordered model and change pairs, parent reset, validation, rename and disposal. This exercise compares specific observable values. It does not compile or certify the upstream package.
+
+The React ref exposes `inputId`, `autoId`, `isViewed`, `chips` and `formControl` alongside the editor methods. Access these snapshots through `ref.current` after a render. Call `form.markAllAsTouched()` when submitting. Angular component template handlers, Material controls and their timers are internal to that renderer. React uses the native input, form API and current layout instead. The legacy limit props carry TypeScript deprecation notices. Coarse pointer sizing is deliberate. The [browser cases](../../../../e2e/showcase.spec.ts) measure the default theme with desktop and touch viewports. The [unit cases](src/chip.component.spec.tsx) also check live language changes for all five supplied locales.

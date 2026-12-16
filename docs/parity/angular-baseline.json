@@ -10130,7 +10130,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Ant Design modal with a Monday-first table and silent handling of unreadable dates. Trigger, month and year panels and keyboard behavior remain under review."
+        "Ant Design dialog with a Monday-first table. The popup trigger, selection panels, event model and keyboard behavior remain under review."
       ],
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
@@ -10237,7 +10237,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "The controlled list retains repeated rows. The preview uses native button activation and focus on mount. The static renderView slot keeps distinct keys. Boolean attributes and state visuals remain under review."
+        "Native focus, form snapshots and the existing distinct-key static renderer replace Angular template plumbing. Touch controls use larger targets. Clean integration is pending."
       ],
       "verification": [
         "forms/chip/src/chip.component.spec.tsx"

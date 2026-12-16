@@ -110,3 +110,5 @@ Open work is the task list minus completed scope in [execution records](../../.s
 [Chip form values](checkpoints/P03-CHIP-STATE.md) covers P03-008 insertion, paste, duplicates, the folded trigger, retained source arrays and registered values. The focused comparison covers 10,080 operations. Review the custom view, floating labels and calendar trigger before closing their package reviews.
 
 [P03-CHIP-VIEW](checkpoints/P03-CHIP-VIEW.md) adds editable previews, floating and linked labels, static template precedence and a measured tooltip for P03-008.
+
+[P03-CHIP-ATTRIBUTES](checkpoints/P03-CHIP-ATTRIBUTES.md) covers the P03-008 attribute transforms, error indicator, counter, sizes and ref. All 1,800 scoped editor snapshots matched. Confirm clean integration before promoting the component.

@@ -44,11 +44,11 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ### Editable chips
 
-[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) uses native activation and focus on mount for the editing preview. Tab within the field preserves the draft. The preview and default static text use original rows. The existing renderView callback receives distinct chips. A rejected draft is separate from validation of the submitted array. Attribute coercion and state visuals still need comparison.
+[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) uses native activation and focuses the mounted input. The preview and default static text use original rows. The existing renderView callback receives distinct chips. A refused draft stays separate from validation of the stored array. Attribute checks use the pinned Angular component and simple peers. The larger touch targets are intentional.
 
 ### Multiple calendar days
 
-[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a Monday-first month table inside SdModal. The label follows the shared floating and top label contract. Invalid entries are skipped silently. The four public value aliases and normalized day lists have direct reference checks. The trigger, month and year selection and overlay behavior need review.
+[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a Monday-first month table inside SdModal and the shared chip attributes and sizing. Invalid entries are skipped silently. The four public value aliases and normalized day lists have direct reference checks. The trigger, month and year selection and overlay behavior need review.
 
 ### Scan input
 

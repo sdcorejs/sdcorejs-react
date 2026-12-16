@@ -1141,6 +1141,41 @@ test('chip overflow keeps keyboard focus and edits preserve imported rows', asyn
   await inspect(page);
 });
 
+test('chip sizes follow the field scale and keep touch controls reachable', async ({ page, isMobile }) => {
+  await page.goto('/#chip');
+  const samples = page.getByRole('region', { name: 'Kích thước thẻ' });
+  for (const [size, height, chip, font, glyph, clear] of [
+    ['sm', 32, 20, 12, 12, 24],
+    ['md', 40, 24, 13, 14, 28],
+    ['lg', 48, 28, 14, 16, 32],
+  ] as const) {
+    const field = samples.locator('.sd-chip-field[data-size="' + size + '"]');
+    const row = field.locator('.sd-chip-field__row');
+    const input = field.getByRole('textbox');
+    const more = field.getByRole('button', { name: 'Xem thêm 1' });
+    const item = field.getByRole('group', { name: 'B' });
+    const del = item.getByRole('button');
+    const reset = field.getByRole('button', { name: 'Xoá tất cả' });
+    const h = async (target: typeof row) => target.evaluate((node) => node.getBoundingClientRect().height);
+    expect(await h(row)).toBe(isMobile ? Math.max(height, 44) : height);
+    expect(await h(item)).toBe(isMobile ? 32 : chip);
+    expect(await h(more)).toBe(await h(item));
+    expect(await h(reset)).toBe(isMobile ? 32 : clear);
+    expect(await h(del)).toBe(isMobile ? 28 : glyph + 4);
+    await expect(item.locator('.sd-chip-field__text')).toHaveCSS('font-size', font + 'px');
+    await expect(del.locator('svg')).toHaveCSS('font-size', glyph + 'px');
+    await expect(input).toHaveAttribute('data-count', '3');
+    await more.click();
+    await expect(input).toBeFocused();
+    await expect(field.getByRole('group')).toHaveCount(3);
+    await reset.click();
+    await expect(reset).toBeHidden();
+    await expect(input).toHaveAttribute('data-count', '1');
+    await expect(field.getByText('1/3')).toBeVisible();
+  }
+  await inspect(page);
+});
+
 test('chip preview focuses the editor, shows overflow help and saves once on exit', async ({ page }) => {
   await page.goto('/#chip');
   const area = page.getByRole('region', { name: 'Biên tập chuyên đề' });

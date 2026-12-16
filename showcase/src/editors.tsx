@@ -211,6 +211,36 @@ function ImportedCodes() {
   );
 }
 
+function ChipSizes() {
+  return (
+    <section aria-label="Kích thước thẻ">
+      <h2>Kích thước và giới hạn</h2>
+      <p>Xóa từng thẻ để thấy bộ đếm thay đổi. Thẻ A được bảo vệ. Nút xóa hết sẽ ẩn khi chỉ còn thẻ này.</p>
+      <div className="input-example">
+        {(['sm', 'md', 'lg'] as const).map((size) => (
+          <SizedChips key={size} size={size} />
+        ))}
+      </div>
+    </section>
+  );
+}
+function SizedChips({ size }: { size: 'sm' | 'md' | 'lg' }) {
+  const [list, change] = useState<SdChipValue[]>(['A', 'B', 'C']);
+  return (
+    <SdChip
+      size={size}
+      label={'Thẻ ' + size}
+      autoId={'size-' + size}
+      model={list}
+      onModelChange={change}
+      clearable=""
+      maxCount={3}
+      maxVisible={2}
+      removable={(v) => v !== 'A'}
+    />
+  );
+}
+
 function TopicPreview() {
   const [topics, setTopics] = useState<SdChipValue[]>([
     'Kỹ năng',
@@ -447,6 +477,7 @@ export const editors = [
     <>
       <ImportedCodes />
       <TopicPreview />
+      <ChipSizes />
     </>,
   ),
   field<SdDateModelValue>(

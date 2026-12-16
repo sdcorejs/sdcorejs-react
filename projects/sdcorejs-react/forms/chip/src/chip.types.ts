@@ -7,27 +7,31 @@ import type {
   SdLabelPlacement,
 } from '../../models/index.js';
 export type SdChipValue = string | number;
-export interface ChipOptions<V, M>
-  extends
-    ISdFormConfiguration,
-    Omit<SdFormControlOptions<M>, 'empty' | 'validationError' | 'requiredMessage'> {
+type ChipFlag = boolean | '' | 'true' | 'false' | null;
+export interface ChipOptions<V, M> extends Omit<
+  SdFormControlOptions<M>,
+  'empty' | 'validationError' | 'requiredMessage' | 'required' | 'disabled'
+> {
+  disabled?: ChipFlag;
+  required?: ChipFlag;
+  appearance?: ISdFormConfiguration['appearance'] | null;
   id?: string;
   autoId?: string | null;
   'aria-label'?: string;
-  label?: string;
+  label?: string | null;
   labelPlacement?: SdLabelPlacement;
-  floatLabel?: 'auto' | 'always';
-  placeholder?: string;
-  size?: Size;
-  removable?: boolean | ((item: V) => boolean);
-  hideInlineError?: boolean;
-  minCount?: number;
-  maxCount?: number;
-  /** Legacy fallback for minCount. */
-  min?: number;
-  /** Legacy fallback for maxCount. */
-  max?: number;
-  clearable?: boolean;
+  floatLabel?: 'auto' | 'always' | null;
+  placeholder?: string | null;
+  size?: Size | null;
+  removable?: boolean | ((item: V) => boolean) | null;
+  hideInlineError?: ChipFlag;
+  minCount?: number | null;
+  maxCount?: number | null;
+  /** @deprecated Use minCount. */
+  min?: number | null;
+  /** @deprecated Use maxCount. */
+  max?: number | null;
+  clearable?: ChipFlag;
   maxVisible?: number | null;
   hyperlink?: string | null;
   /** Replaces the static label or the text inside a top label. */
@@ -39,8 +43,8 @@ export interface SdChipProps extends ChipOptions<SdChipValue, readonly SdChipVal
   ref?: Ref<SdChipRef>;
   /** Noninteractive content for the edit button. Receives all submitted rows, including repeats. */
   renderPreview?: (items: readonly SdChipValue[]) => ReactNode;
-  addable?: boolean;
-  addOnBlur?: boolean;
+  addable?: ChipFlag;
+  addOnBlur?: ChipFlag;
   separators?: readonly string[] | null;
   chipTransform?: ((raw: string) => SdChipValue | null) | null;
   chipValidator?: ((value: SdChipValue) => string | null) | null;
@@ -48,6 +52,11 @@ export interface SdChipProps extends ChipOptions<SdChipValue, readonly SdChipVal
   onSdChange?: (next: SdChipValue[]) => void;
 }
 export interface SdChipRef {
+  readonly inputId: string;
+  readonly autoId: string | undefined;
+  readonly isViewed: boolean;
+  /** Distinct nonempty values shown before folding. */
+  readonly chips: readonly SdChipValue[];
   readonly formControl: SdFormControl<readonly SdChipValue[]>;
   focus(): void;
   add(text: string): void;

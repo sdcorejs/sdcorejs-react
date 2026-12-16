@@ -1,10 +1,24 @@
 .sd-chip-field {
-  --sd-chip-height: 28px;
+  --sd-chip-height: 24px;
+  --sd-chip-font: 13px;
+  --sd-chip-icon: 14px;
+  --sd-chip-pad: 8px;
+  --sd-chip-clear: 28px;
+  --sd-chip-clear-icon: 18px;
   &[data-size='sm'] {
-    --sd-chip-height: 24px;
+    --sd-chip-height: 20px;
+    --sd-chip-font: 12px;
+    --sd-chip-icon: 12px;
+    --sd-chip-clear: 24px;
+    --sd-chip-clear-icon: 16px;
   }
   &[data-size='lg'] {
-    --sd-chip-height: 34px;
+    --sd-chip-height: 28px;
+    --sd-chip-font: 14px;
+    --sd-chip-icon: 16px;
+    --sd-chip-pad: 10px;
+    --sd-chip-clear: 32px;
+    --sd-chip-clear-icon: 20px;
   }
   &__preview {
     color: inherit;
@@ -42,8 +56,9 @@
     min-width: 0;
   }
   &__row {
+    box-sizing: border-box;
     min-height: var(--sd-input-height);
-    padding: 4px 8px;
+    padding: 3px 8px;
     border: 1px solid var(--sd-text-secondary, #44474f);
     color: inherit;
     border-radius: 6px;
@@ -76,10 +91,15 @@
     max-width: 100%;
     box-sizing: border-box;
     font: inherit;
-    font-size: 14px;
     &:focus-visible {
       outline: 2px solid var(--sd-focus-ring-color, #005cbb);
     }
+  }
+  &__items &__item,
+  &__items &__more {
+    font-size: var(--sd-chip-font);
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
   }
   &__item[data-locked='true'] {
     background: color-mix(in srgb, currentColor 9%, transparent);
@@ -87,14 +107,43 @@
   &__item[data-duplicate='true'] {
     outline: 2px solid var(--sd-primary, #005cbb);
   }
-  &__item button {
+  &__item {
+    padding-inline: calc(var(--sd-chip-pad) - 1px) 3px;
+    gap: 2px;
+    &:has(> :only-child) {
+      padding-inline-end: calc(var(--sd-chip-pad) - 1px);
+    }
+  }
+  &__item button,
+  &__item > span[title] {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
     border: 0;
     padding: 0;
     background: transparent;
     color: inherit;
-    min-width: 22px;
-    min-height: 22px;
+    border-radius: 50%;
+    font-size: var(--sd-chip-icon);
+    width: calc(var(--sd-chip-icon) + 4px);
+    height: calc(var(--sd-chip-icon) + 4px);
+  }
+  &__item button {
     cursor: pointer;
+  }
+  .sd-input__clear {
+    flex: none;
+    width: var(--sd-chip-clear);
+    height: var(--sd-chip-clear);
+    font-size: var(--sd-chip-clear-icon);
+    line-height: 1;
+    &:disabled {
+      visibility: hidden;
+    }
+  }
+  .sd-input__counter[data-full='true'] {
+    color: var(--sd-warning-dark, #804800);
+    font-weight: 600;
   }
   &__more {
     cursor: pointer;
@@ -106,7 +155,7 @@
     white-space: nowrap;
     max-width: 240px;
   }
-  &__editor {
+  &__items &__editor {
     flex: 1 1 80px;
     min-width: min(80px, 100%);
     max-width: 100%;
@@ -116,6 +165,7 @@
     border: 0;
     padding: 0;
     font: inherit;
+    line-height: 1.25;
     &:focus {
       outline: none;
     }
@@ -129,12 +179,24 @@
     }
   }
   @media (pointer: coarse) {
-    &__editor {
+    &__items &__editor {
       font-size: 16px;
     }
-    &__item button {
+    &__row {
+      min-height: max(var(--sd-input-height), var(--sd-control-height-coarse, 44px));
+    }
+    &__item,
+    &__more {
+      min-height: 32px;
+    }
+    &__item button,
+    &__item > span[title] {
       min-width: 28px;
       min-height: 28px;
+    }
+    .sd-input__clear {
+      width: 32px;
+      height: 32px;
     }
   }
 }

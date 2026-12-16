@@ -119,6 +119,9 @@ try {
  import {SdChip, type SdChipValue} from '@sdcorejs/react/forms/chip'
  const tags: SdChipValue[] = [0,'a']
  export const Imported = <SdChip autoId="codes" model={[0,0,'A']} chipTransform={null} separators={null}/>
+ export const NullableTags = <SdChip model={null} size={null} disabled="false" addable="" minCount={null} maxCount={null} clearable="" label={null} removable={null} required="false" ref={r=>{r?.chips.map(String);r?.inputId.toString()}}/>
+ // @ts-expect-error property values must be valid boolean attributes
+ export const InvalidFlag = <SdChip required="no"/>
  export const PreviewTags = <SdChip model={tags} renderPreview={rows => rows.join(', ')} renderLabel={label => label?.toUpperCase()} />
  export const StableTags = () => <SdChip model={tags} removable={v => v !== 0} onModelChange={v => v.map(String)}/>
  // @ts-expect-error chip lists exclude object values

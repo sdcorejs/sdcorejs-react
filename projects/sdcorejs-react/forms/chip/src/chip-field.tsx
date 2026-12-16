@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Tooltip } from 'antd';
-import { CloseOutlined, LockOutlined } from '@ant-design/icons';
+import { CloseOutlined, ExclamationCircleFilled, LockOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import type { SdFormControl } from '../../models/index.js';
 import { FieldLabel } from '../../label/src/label.component.js';
@@ -8,10 +8,18 @@ import { safeViewLink } from '../../input/src/input.adapter.js';
 import type { ChipOptions, SdChipValue } from './chip.types.js';
 
 type ChipKind = 'chip' | 'chip-calendar';
+type ChipFlag = ChipOptions<never, never>['disabled'];
+export function chipFlag(value: ChipFlag, fallback = false) {
+  return value === undefined ? fallback : value != null && value !== false && value !== 'false';
+}
+export function chipAutoId(kind: ChipKind, suffix?: string | null) {
+  return suffix ? 'forms-' + kind + '-' + suffix : undefined;
+}
+
 export function useChipLabels(
   kind: ChipKind,
   count: number,
-  props: { minCount?: number; maxCount?: number; min?: number; max?: number },
+  props: Pick<ChipOptions<never, never>, 'minCount' | 'maxCount' | 'min' | 'max'>,
 ) {
   const { t } = useSdI18n();
   const min = props.minCount ?? props.min ?? 0;
@@ -29,7 +37,7 @@ export function useChipLabels(
     requiredMessage: t(`core.form.${kind}.required`),
   };
 }
-export function mayRemove<V>(value: V, removable?: boolean | ((item: V) => boolean)) {
+export function mayRemove<V>(value: V, removable?: boolean | ((item: V) => boolean) | null) {
   return typeof removable === 'function' ? removable(value) : removable !== false;
 }
 
@@ -137,8 +145,10 @@ export function ChipField<V extends SdChipValue, M>({
   const [within, setWithin] = useState(false);
   const [focusedChip, setFocusedChip] = useState<V>();
   const moreButton = useRef<HTMLButtonElement>(null);
-  const autoId = options.autoId ? 'forms-' + kind + '-' + options.autoId : undefined;
-  const { label, size = 'md', removable, maxVisible, clearable, hideInlineError } = options;
+  const autoId = chipAutoId(kind, options.autoId);
+  const { label, removable, maxVisible } = options;
+  const hideInlineError = chipFlag(options.hideInlineError);
+  const clearable = chipFlag(options.clearable);
   const { required, disabled, readonly, isInline, isViewed } = field;
   const editable = !disabled && !readonly && !isViewed;
   const error = inputError || (field.touched ? field.errorMessage : undefined);
@@ -149,7 +159,7 @@ export function ChipField<V extends SdChipValue, M>({
     return (
       <div className="sd-input">
         {options.renderLabel
-          ? options.renderLabel(label)
+          ? options.renderLabel(label ?? undefined)
           : label && <span className="sd-input__label">{label}</span>}
         {options.renderView ? (
           options.renderView(values)
@@ -179,7 +189,7 @@ export function ChipField<V extends SdChipValue, M>({
   return (
     <div
       className="sd-input sd-chip-field"
-      data-size={size}
+      data-size={options.size ?? 'md'}
       data-inline={isInline}
       data-invalid={!!error}
       onFocus={(event) => {
@@ -196,7 +206,7 @@ export function ChipField<V extends SdChipValue, M>({
       {top &&
         (options.renderLabel ? (
           <label className="sd-input__label" htmlFor={preview ? undefined : id}>
-            {options.renderLabel(label)}
+            {options.renderLabel(label ?? undefined)}
           </label>
         ) : (
           label &&
@@ -294,6 +304,11 @@ export function ChipField<V extends SdChipValue, M>({
                 )}
                 {children(!!more, errorId, last, autoId)}
               </div>
+              {hideInlineError && error && (
+                <span className="sd-input__error" aria-hidden="true" title={error}>
+                  <ExclamationCircleFilled />
+                </span>
+              )}
               {allowClear && (
                 <button
                   type="button"
@@ -321,7 +336,7 @@ export function ChipField<V extends SdChipValue, M>({
               </span>
             )}
             {max > 0 && (
-              <span className="sd-input__counter">
+              <span className="sd-input__counter" data-full={values.length >= max}>
                 {values.length}/{max}
               </span>
             )}
