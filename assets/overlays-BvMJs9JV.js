@@ -1,0 +1,10 @@
+import{n as e}from"./rolldown-runtime-Dl_DZoUm.js";import{i as t,t as n}from"./react-YQh7oD7z.js";import{t as r}from"./button-Cxvuc8wN-B3YMrKWn.js";import{a as i,n as a,r as o,x as s}from"./index-_dKVUdMf.js";import{t as c}from"./side-drawer-CanusFE8-Cpd1KFJc.js";import{t as l}from"./input-sI2pQA7k-LLZ8pvru.js";var u=e(t(),1),d=n();function f({drawer:e}){let t=e?c:s,n=e?`SdSideDrawer`:`SdModal`,f=(0,u.useRef)(null),[p,m]=(0,u.useState)(!1),[h,g]=(0,u.useState)(null),[_,v]=(0,u.useState)(0),[y,b]=(0,u.useState)(!1),x=`const [open, setOpen] = useState(false);
+const [warned, warn] = useState(false);
+<${n} open={open} onOpenChange={setOpen}
+  title="Ghi chú" disableBackdropClose={false}
+  beforeClose={() => {
+    if (${p} && !warned) { warn(true); return false; }
+    return true;
+  }}>
+  <SdInput label="Nội dung" />
+</${n}>`;return(0,d.jsxs)(d.Fragment,{children:[(0,d.jsxs)(a,{code:x,onReset:()=>{m(!1),v(0),g(null)},feedback:_>0?`onSdClosed × `+_:``,controls:(0,d.jsx)(i,{label:`Chặn lần đóng đầu`,value:p,set:m}),children:[(0,d.jsx)(r,{type:`fill`,color:`primary`,title:`Mở ghi chú`,onClick:()=>{b(!1),v(0),f.current?.open()}}),(0,d.jsxs)(t,{ref:f,title:`Ghi chú`,disableBackdropClose:!1,onSdClosed:()=>v(e=>e+1),beforeClose:()=>p&&!y?(b(!0),!1):!0,children:[(0,d.jsx)(l,{label:`Nội dung`,model:h,onModelChange:g}),y&&(0,d.jsx)(`p`,{role:`alert`,children:`Đã giữ lại thay đổi. Đóng thêm lần nữa để thoát.`})]})]}),(0,d.jsx)(o,{name:n,path:`components/`+(e?`side-drawer`:`modal`),children:(0,d.jsxs)(`p`,{className:`note`,children:[`Dùng ref để mở, yêu cầu đóng hoặc bỏ qua bước xác nhận sau khi lưu. Hàm `,(0,d.jsx)(`code`,{children:`beforeClose`}),` có thể trả về Promise. Các yêu cầu đồng thời dùng chung một kết quả.`]})})]})}function p(){return(0,d.jsx)(f,{drawer:!1})}function m(){return(0,d.jsx)(f,{drawer:!0})}export{m as DrawerDemo,p as ModalDemo};
