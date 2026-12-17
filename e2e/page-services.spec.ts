@@ -79,7 +79,12 @@ test('choices and dates work inside a question', async ({ page }) => {
   await button(page, 'Chọn từ danh sách').click();
   dialog = page.getByRole('dialog').first();
   await dialog.getByRole('combobox').click();
-  await page.getByRole('option', { name: 'Sai giá' }).click();
+  const option = page.getByRole('option', { name: 'Sai giá' });
+  // A retried click scrolls the page behind the dialog, which moves the list. Wait until it is open.
+  await expect(page.locator('.ant-select-dropdown', { has: option })).not.toHaveClass(
+    /slide-up-(appear|enter)/,
+  );
+  await option.click();
   await settled(page, '.sd-confirm');
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations).toEqual([]);
