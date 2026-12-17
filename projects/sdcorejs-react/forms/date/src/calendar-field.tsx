@@ -84,7 +84,7 @@ export function CalendarField(params: CalendarFieldProps) {
   const data = {
     'data-autoid': auto,
     'data-disabled': disabled,
-    'data-invalid': field.invalid,
+    'data-invalid': !!error,
     'data-empty': !base,
     'data-value': sdSerializeDataValue(params.kind === 'date' ? params.day : base),
     'data-required': required,
