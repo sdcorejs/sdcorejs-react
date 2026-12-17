@@ -7,6 +7,15 @@ const open = async (page: Page, route: string, mode: 'light' | 'dark' = 'light')
   const dark = page.getByRole('button', { name: 'Chế độ tối' });
   if (mode === 'dark' && (await dark.count())) await dark.click();
   await expect(page.locator('[data-sd-theme]').first()).toHaveAttribute('data-sd-theme', mode);
+  // The colors fade to the new theme. A contrast check in between would measure neither theme.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation instanceof CSSTransition)
+        .map(({ finished }) => finished.catch(() => null)),
+    ),
+  );
   await expect(page.locator('.stage-inner')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 };
@@ -19,11 +28,28 @@ const press = async (page: Page, name: string) => {
 const bubble = (page: Page, text: string) =>
   page.locator('.ant-tooltip:not(.ant-tooltip-hidden)').filter({ hasText: text });
 
-/** Move the pointer without scrolling. An opening bubble ignores the pointer, so hover() would scroll the page. */
+/** A bubble first waits far outside the page, then grows at its place. Wait until it rests on the screen. */
+const settled = async (target: Locator) => {
+  let last = '';
+  await expect
+    .poll(async () => {
+      const state = await target.evaluate((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect();
+        const still = node
+          .getAnimations({ subtree: true })
+          .every(({ playState }) => playState === 'finished');
+        const shown = x >= 0 && y >= 0 && x + width <= innerWidth && y + height <= innerHeight;
+        return still && shown ? [x, y, width, height].join() : '';
+      });
+      const same = state !== '' && state === last;
+      last = state;
+      return same;
+    })
+    .toBe(true);
+};
+/** Move the pointer without scrolling. hover() scrolls the page to reach a bubble that is still opening. */
 const pointAt = async (page: Page, target: Locator) => {
-  await target.evaluate((node) =>
-    Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished.catch(() => null))),
-  );
+  await settled(target);
   const box = (await target.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
 };
@@ -57,9 +83,7 @@ test('a tooltip opens by keyboard, describes its button and closes with Escape',
     await button.focus();
     await expect(bubble(page, 'Nguyễn Hà')).toBeVisible();
     await expect(button).toHaveAccessibleDescription(/DH-1042/);
-    await bubble(page, 'Nguyễn Hà').evaluate((node) =>
-      Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished.catch(() => null))),
-    );
+    await settled(bubble(page, 'Nguyễn Hà'));
     const box = (await bubble(page, 'Nguyễn Hà').boundingBox())!;
     expect(box.y).toBeGreaterThan((await button.boundingBox())!.y);
     const { violations } = await new AxeBuilder({ page }).include('.ant-tooltip').analyze();
