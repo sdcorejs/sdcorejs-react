@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const open = async (page: Page, route: string, mode: 'light' | 'dark' = 'light') => {
@@ -18,6 +18,15 @@ const press = async (page: Page, name: string) => {
 };
 const bubble = (page: Page, text: string) =>
   page.locator('.ant-tooltip:not(.ant-tooltip-hidden)').filter({ hasText: text });
+
+/** Move the pointer without scrolling. An opening bubble ignores the pointer, so hover() would scroll the page. */
+const pointAt = async (page: Page, target: Locator) => {
+  await target.evaluate((node) =>
+    Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished.catch(() => null))),
+  );
+  const box = (await target.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+};
 
 test('every helper page is accessible in light and dark', async ({ page }) => {
   test.slow();
@@ -70,11 +79,10 @@ test('the pointer can reach a tooltip, and a disabled button explains itself', a
   await stage(page).getByRole('button', { name: 'Gửi kho' }).hover();
   const text = bubble(page, 'gửi kho đóng gói');
   await expect(text).toBeVisible();
-  await text.hover();
+  await pointAt(page, text);
   await page.waitForTimeout(500);
   await expect(text).toBeVisible();
-  const disabled = (await stage(page).getByRole('button', { name: 'In vận đơn' }).boundingBox())!;
-  await page.mouse.move(disabled.x + disabled.width / 2, disabled.y + disabled.height / 2);
+  await pointAt(page, stage(page).getByRole('button', { name: 'In vận đơn' }));
   await expect(bubble(page, 'Đơn chưa có địa chỉ giao')).toBeVisible();
   await expect(text).toHaveCount(0);
   await page.mouse.move(5, 5);
