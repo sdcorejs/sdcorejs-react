@@ -17,7 +17,7 @@ Only the selected body is mounted. Set `preserveContent` to keep visited bodies 
 
 ## Closing a tab
 
-`closable` adds a close button, and Delete does the same on the focused tab. `beforeClose` can return false to keep the tab. The group does not remove a tab. Remove it from your list in `onTabClosed`. When the closed tab had the focus, the focus moves to the tab that is left.
+`closable` adds a close button, and Delete does the same on the focused tab. `beforeClose` can return false to keep the tab. The group does not remove a tab. Remove it from your list in `onTabClosed`. The selected tab stays selected when one before it goes, and `onSelectedIndexChange` reports its new place. When the closed tab had the focus, the focus moves to the tab that is left.
 
 ## Links
 
@@ -43,4 +43,4 @@ Source [Angular v19 tab](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa40
 
 ## Status
 
-Partial. The public contract was compared with the source above, and the [component tests](src/tab.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. It has not been run side by side with the Angular component. Firefox, Safari, phones and screen readers have not been tested.
+Partial. The Material animation, ripple and height settings are missing. The [component tests](src/tab.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). Firefox, Safari, phones and screen readers have not been tested.

@@ -34,7 +34,7 @@ A value that cannot be parsed is refused. So is an address with a user name, bec
 const html = sdSanitizeEditorHtml(value);
 ```
 
-It removes scripts, event handlers, frames, form controls and unsafe URLs, and keeps formatting, tables, images and inline styles. Clean input is returned unchanged. On the server the whole text is escaped. Use [sdSafeHtml](../../pipes/sd-pipes.md#html-from-data) to show HTML, because it also removes styles and ids.
+It removes scripts, event handlers, frames, form controls and unsafe URLs, and keeps formatting, tables, images and inline styles. Clean input is returned unchanged. On the server the whole text is escaped. Use [sdSafeHtml](../../pipes/sd-pipes.md#html-from-data) to show HTML, because it also removes styles, ids and `data-*`. It keeps the text of form controls.
 
 Check HTML on the server as well. A browser check does not protect other clients.
 
@@ -65,4 +65,4 @@ Source [Angular v19 utilities/extensions](https://github.com/sdcorejs/sdcorejs-a
 
 ## Status
 
-Partial. The contract was compared with the source above. The tests cover [text](src/text-search.spec.ts), [URLs](src/url-safety.spec.ts), [HTML](src/html-sanitizer.spec.ts) and [SdUtilities](src/utilities.spec.ts). It has not been run side by side with Angular.
+Partial. `getClientPublicIp` is missing. The tests cover [text](src/text-search.spec.ts), [URLs](src/url-safety.spec.ts), [HTML](src/html-sanitizer.spec.ts) and [SdUtilities](src/utilities.spec.ts). The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). The file picker and the downloads of SdUtilities were not compared.

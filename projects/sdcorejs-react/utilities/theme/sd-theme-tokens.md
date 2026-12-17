@@ -29,4 +29,4 @@ Source [Angular v19 utilities/theme](https://github.com/sdcorejs/sdcorejs-angula
 
 ## Status
 
-Partial. A [test](src/theme-tokens.spec.tsx) keeps the list equal to the stylesheet and the provider. It has not been run side by side with Angular.
+Partial. The color ramps are missing. A [test](src/theme-tokens.spec.tsx) keeps the list equal to the stylesheet and the provider. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). The list has every other color token of Angular.

@@ -30,7 +30,7 @@ export interface SdApiRetryOption {
 
 export interface SdApiOption {
   cacheOption?: SdCacheOption;
-  /** Per-attempt timeout in milliseconds, including body parsing. Defaults to 60000. */
+  /** Per-attempt timeout in milliseconds, including body parsing. Defaults to 60000. Zero means no limit. */
   timeout?: number;
   /** Aborting one caller leaves other owners of a shared request active. */
   signal?: AbortSignal;
@@ -122,7 +122,10 @@ export class SdApiError<TBody = unknown> extends Error {
   }
 }
 
-/** Non-successful HTTP response or transport failure (status zero). */
+/**
+ * Non-successful HTTP response or transport failure (status zero). A successful status means that the
+ * answer was not JSON. `body` then holds its text.
+ */
 export class SdApiHttpError extends Error {
   override readonly name = 'SdApiHttpError';
   constructor(

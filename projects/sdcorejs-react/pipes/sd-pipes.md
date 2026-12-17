@@ -30,7 +30,7 @@ The date and number functions work without a provider, for example while creatin
 <p dangerouslySetInnerHTML={sdSafeHtml(order.note)} />
 ```
 
-Scripts, event handlers, frames, form controls, styles, ids and unsafe URLs are removed. `trusted` skips this. Use it only for markup written in the application, never for text a user or another system can change. On the server the whole text is escaped, so render this HTML in the browser only.
+Scripts, event handlers, frames, styles, ids, `data-*` and unsafe URLs are removed. A form control is removed and its text stays. `trusted` skips this. Use it only for markup written in the application, never for text a user or another system can change. On the server the whole text is escaped, so render this HTML in the browser only.
 
 ## Age of a date
 
@@ -54,4 +54,4 @@ Source [Angular v19 pipes](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [tests](src/pipes.spec.tsx) cover zones, formats, HTML, timers and server rendering. It has not been run side by side with Angular.
+Verified at `4aa403a1`. The [tests](src/pipes.spec.tsx) cover zones, formats, HTML, timers and server rendering. The [same steps](../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../docs/parity/known-differences.md#found-side-by-side).

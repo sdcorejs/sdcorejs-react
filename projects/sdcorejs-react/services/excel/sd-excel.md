@@ -29,7 +29,7 @@ Import this service from its own path. It is not part of `@sdcorejs/react` or `@
 
 The first row has the fields, the second the titles. A third row has the descriptions when one column has a `description`. `sheets` adds lists such as the accepted codes of a column.
 
-`numFmt` formats numbers and `Date` values. Text stays text, also when it looks like a date. Excel has no time zone and shows the UTC time of a `Date`, so create calendar dates with `Date.UTC`.
+`numFmt` formats numbers and `Date` values. Without it a date uses the short date format of Excel. Text stays text, also when it looks like a date. Excel has no time zone and shows the UTC time of a `Date`, so create calendar dates with `Date.UTC`.
 
 Text that starts with `=`, `+`, `-`, `@`, a tab or a line break gets a quote in front. Otherwise a spreadsheet could run a formula that came from your data. A phone number such as `+84…` gets it too.
 
@@ -70,4 +70,4 @@ Source [Angular v19 services/excel](https://github.com/sdcorejs/sdcorejs-angular
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [tests](src/excel.service.spec.tsx) read the written files back. It has not been run side by side with Angular, and the files have not been opened in Microsoft Excel.
+Verified at `4aa403a1`. The [tests](src/excel.service.spec.tsx) read the written files back. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). The files have not been opened in Microsoft Excel.

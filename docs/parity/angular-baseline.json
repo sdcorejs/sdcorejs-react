@@ -476,36 +476,37 @@
       "angularPath": "components/anchor/src/components/anchor-item/anchor-item.component.ts",
       "task": "P04-004",
       "reactPath": "components/anchor",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "title",
-        "icon"
-      ],
-      "missingProperties": [
+        "icon",
         "key"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "key is itemKey, because React reserves key.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "key is itemKey, because React reserves key."
       ],
       "verification": [
         "components/anchor/src/anchor.component.spec.tsx"
-      ]
+      ],
+      "reactProperties": {
+        "key": "itemKey"
+      }
     },
     {
       "name": "SdAnchor",
       "angularPath": "components/anchor/src/components/anchor/anchor.component.ts",
       "task": "P04-004",
       "reactPath": "components/anchor",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "autoId",
         "sidebarWidth",
@@ -521,7 +522,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Sections register themselves. Each click jumps at once, without the 200 ms delay.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A click marks the clicked section. Angular can mark the one above it, also in the address."
       ],
       "verification": [
         "components/anchor/src/anchor.component.spec.tsx"
@@ -1791,7 +1792,7 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "items",
         "maxItems",
@@ -1805,7 +1806,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "The owner navigates. Command arrays in url and items from route data are not available.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Items from the route data of the Angular router are not available.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
@@ -1818,10 +1820,11 @@
       "reactPath": "components/breadcrumb",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "url takes text only. The command arrays of the Angular router are not available. icon takes a node.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
@@ -1845,10 +1848,11 @@
       "reactPath": "components/breadcrumb",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The function gets no route, and an RxJS observable is not accepted. A promise is.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
@@ -1859,13 +1863,11 @@
       "angularPath": "components/breadcrumb/src/breadcrumb.component.ts",
       "task": "P04-008",
       "reactPath": "components/breadcrumb",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
       ]
@@ -5335,10 +5337,10 @@
       "angularPath": "components/job-progress/src/job-progress.component.ts",
       "task": "P04-014",
       "reactPath": "components/job-progress",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "taskId",
         "state",
@@ -5355,7 +5357,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Reads the task service of the nearest provider.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The percentage is rounded."
       ],
       "verification": [
         "components/job-progress/src/job-progress.component.spec.tsx"
@@ -5366,13 +5368,11 @@
       "angularPath": "components/job-progress/src/job-progress.component.ts",
       "task": "P04-014",
       "reactPath": "components/job-progress",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/job-progress/src/job-progress.component.spec.tsx"
       ]
@@ -7324,10 +7324,10 @@
       "angularPath": "components/quick-action/src/quick-action.component.ts",
       "task": "P04-018",
       "reactPath": "components/quick-action",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "opened",
         "contained"
@@ -7336,8 +7336,7 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "message and action replace the two slots.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "message and action replace the two slots."
       ],
       "verification": [
         "components/quick-action/src/quick-action.component.spec.tsx"
@@ -7663,10 +7662,10 @@
       "angularPath": "components/section/src/section-item/section-item.component.ts",
       "task": "P04-019",
       "reactPath": "components/section",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "label",
         "labelWidth"
@@ -7676,7 +7675,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "itemLeft replaces the label slot.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The padding is 8 pixels larger."
       ],
       "verification": [
         "components/section/src/section.component.spec.tsx"
@@ -7725,8 +7724,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Slots are properties. The section registry comes with the page pattern.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Slots are properties. The section registry comes with the page pattern."
       ],
       "verification": [
         "components/section/src/section.component.spec.tsx"
@@ -7737,13 +7735,11 @@
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
       "reactPath": "components/section",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/section/src/section.component.spec.tsx"
       ]
@@ -7753,13 +7749,11 @@
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
       "reactPath": "components/section",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/section/src/section.component.spec.tsx"
       ]
@@ -7833,10 +7827,10 @@
       "angularPath": "components/splitter/src/splitter-panel/splitter-panel.component.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "panelId",
         "size",
@@ -7853,8 +7847,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Exported as SdSplitterPanel.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Exported as SdSplitterPanel."
       ],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
@@ -7870,7 +7863,7 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "orientation",
         "disabled",
@@ -7889,7 +7882,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "Exported as SdSplitter. Spread an option object as properties.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A layout that did not change is not reported again. After a panel snaps shut the reported size is the one it opens with.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
@@ -7913,13 +7907,11 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
         "components/splitter/src/splitter-layout.spec.ts"
@@ -7930,13 +7922,11 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
         "components/splitter/src/splitter-layout.spec.ts"
@@ -7947,13 +7937,11 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
         "components/splitter/src/splitter-layout.spec.ts"
@@ -7964,13 +7952,11 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
         "components/splitter/src/splitter-layout.spec.ts"
@@ -7981,10 +7967,10 @@
       "angularPath": "components/stepper/src/step.component.ts",
       "task": "P04-022",
       "reactPath": "components/stepper",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "label",
         "icon",
@@ -8001,7 +7987,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "stepControl takes an object with invalid and pending.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "errorMessage is shown. The Angular input has no effect."
       ],
       "verification": [
         "components/stepper/src/stepper.component.spec.tsx"
@@ -8012,13 +7998,11 @@
       "angularPath": "components/stepper/src/step.component.ts",
       "task": "P04-022",
       "reactPath": "components/stepper",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/stepper/src/stepper.component.spec.tsx"
       ]
@@ -8031,7 +8015,7 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "selectedIndex",
         "linear",
@@ -8052,7 +8036,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "Material animation and ripple settings are not available. reset keeps the form values.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A step that linear refuses does not change selectedIndex.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/stepper/src/stepper.component.spec.tsx"
@@ -8146,13 +8131,11 @@
       "angularPath": "components/tab/src/tab-group.component.ts",
       "task": "P04-023",
       "reactPath": "components/tab",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/tab/src/tab.component.spec.tsx"
       ]
@@ -8165,7 +8148,7 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "preserveContent",
         "selectedIndex",
@@ -8193,7 +8176,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "Material animation, ripple and height settings are not available. The owner removes a closed tab.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A link to a disabled tab opens the first tab. The arrow keys skip a disabled tab. Only the selected content is mounted unless preserveContent is set.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/tab/src/tab.component.spec.tsx"
@@ -8215,10 +8199,10 @@
       "angularPath": "components/tab/src/tab.component.ts",
       "task": "P04-023",
       "reactPath": "components/tab",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "label",
         "icon",
@@ -8236,8 +8220,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Delete closes a closable tab.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Delete closes a closable tab."
       ],
       "verification": [
         "components/tab/src/tab.component.spec.tsx"
@@ -8248,13 +8231,11 @@
       "angularPath": "components/tab/src/tab.component.ts",
       "task": "P04-023",
       "reactPath": "components/tab",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/tab/src/tab.component.spec.tsx"
       ]
@@ -9926,30 +9907,33 @@
       "angularPath": "components/view/src/view.component.ts",
       "task": "P04-025",
       "reactPath": "components/view",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "label",
         "value",
         "display",
         "hyperlink",
-        "selectedItems"
-      ],
-      "missingProperties": [
+        "selectedItems",
         "labelTemplate",
         "valueTemplate"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "renderLabel and renderValue replace the templates.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "An unsafe address is shown as text."
       ],
       "verification": [
         "components/view/src/view.component.spec.tsx"
-      ]
+      ],
+      "reactProperties": {
+        "labelTemplate": "renderLabel",
+        "valueTemplate": "renderValue"
+      }
     },
     {
       "name": "SdModalResizable",
@@ -9959,7 +9943,7 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "width",
         "title",
@@ -9981,7 +9965,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Deprecated alias of SdWindow with its own automation and translation keys.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/window/src/window.component.spec.tsx"
@@ -9995,7 +9979,7 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "width",
         "title",
@@ -10017,7 +10001,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "editable is not available. Angular never reads it. An unmount does not report sdClosed.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "components/window/src/window.component.spec.tsx"
@@ -10028,13 +10012,11 @@
       "angularPath": "components/window/src/window.component.ts",
       "task": "P04-027",
       "reactPath": "components/window",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/window/src/window.component.spec.tsx"
       ]
@@ -10110,17 +10092,16 @@
       "angularPath": "directives/src/sd-desktop.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "SdDesktop is a component around the content, because React has no attribute directives.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "SdDesktop is a component around the content, because React has no attribute directives."
       ],
       "verification": [
         "directives/src/directives.spec.tsx"
@@ -10132,10 +10113,10 @@
       "angularPath": "directives/src/sd-hover-copy.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "sdHoverCopy",
         "sdHoverCopyDisabled"
@@ -10145,8 +10126,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "SdHoverCopy is a component around the content, because React has no attribute directives. The copied text is the text property.",
-        "The button stays visible on a touch screen. The copied message appears only when the browser accepted the copy.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The button stays visible on a touch screen. The copied message appears only when the browser accepted the copy."
       ],
       "verification": [
         "directives/src/directives.spec.tsx"
@@ -10162,10 +10142,10 @@
       "angularPath": "directives/src/sd-href.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "sdHref"
       ],
@@ -10175,7 +10155,7 @@
       "knownDifferences": [
         "SdHref is a component around the content, because React has no attribute directives. The address is the url property.",
         "An internal address goes to onNavigate, because the library has no router. Ctrl, Cmd, Shift and Alt clicks stay with the browser.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A fragment, a mail address and a script are never passed to the router. An unsafe address has no link."
       ],
       "verification": [
         "directives/src/directives.spec.tsx"
@@ -10190,17 +10170,16 @@
       "angularPath": "directives/src/sd-mobile.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "SdMobile is a component around the content, because React has no attribute directives.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "SdMobile is a component around the content, because React has no attribute directives."
       ],
       "verification": [
         "directives/src/directives.spec.tsx"
@@ -10212,18 +10191,17 @@
       "angularPath": "directives/src/sd-scroll.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "SdScroll is a component around the content, because React has no attribute directives.",
-        "The stylesheet follows the pointer and the focus in place of inline styles.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The stylesheet follows the pointer and the focus in place of inline styles."
       ],
       "verification": [
         "directives/src/directives.spec.tsx"
@@ -10235,10 +10213,10 @@
       "angularPath": "directives/src/sd-tooltip.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "sdTooltip",
         "sdTooltipPosition",
@@ -10250,8 +10228,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "SdTooltip is a component around the content, because React has no attribute directives. Content takes a React node in place of a template.",
-        "Ant Design draws and places the bubble. The focusable element inside the child gets the description.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Ant Design draws and places the bubble. The focusable element inside the child gets the description."
       ],
       "verification": [
         "directives/src/directives.spec.tsx"
@@ -13252,17 +13229,16 @@
       "angularPath": "handlers/global-error.handler.ts",
       "task": "P05-006",
       "reactPath": "handlers",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "A hook or listen() replaces the ErrorHandler provider and listens to the page.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A hook or listen() replaces the ErrorHandler provider and listens to the page."
       ],
       "verification": [
         "handlers/src/global-error.handler.spec.tsx"
@@ -13505,17 +13481,17 @@
       "angularPath": "interceptors/no-internet/no-internet.interceptor.ts",
       "task": "P05-007",
       "reactPath": "interceptors",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "It sees the requests of SdApiService in place of HttpClient. The probe address is an option.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The message is a toast with a title."
       ],
       "verification": [
         "interceptors/src/interceptors.spec.tsx"
@@ -13526,17 +13502,17 @@
       "angularPath": "interceptors/unauthorized/unauthorized.interceptor.ts",
       "task": "P05-007",
       "reactPath": "interceptors",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "It sees the requests of SdApiService in place of HttpClient.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The maintenance message is a toast with a title."
       ],
       "verification": [
         "interceptors/src/interceptors.spec.tsx"
@@ -15209,13 +15185,12 @@
       "angularPath": "pipes/src/empty.pipe.ts",
       "task": "P05-008",
       "reactPath": "pipes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "The function sdEmpty replaces the pipe.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The function sdEmpty replaces the pipe."
       ],
       "verification": [
         "pipes/src/pipes.spec.tsx"
@@ -15227,13 +15202,12 @@
       "angularPath": "pipes/src/format-date.pipe.ts",
       "task": "P05-008",
       "reactPath": "pipes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "sdFormatDate and useSdFormat replace the pipe. The hook uses the zone of the provider.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "sdFormatDate and useSdFormat replace the pipe. The hook uses the zone of the provider."
       ],
       "verification": [
         "pipes/src/pipes.spec.tsx"
@@ -15245,13 +15219,12 @@
       "angularPath": "pipes/src/format-datetime.pipe.ts",
       "task": "P05-008",
       "reactPath": "pipes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "sdFormatDatetime and useSdFormat replace the pipe. The hook uses the zone of the provider.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "sdFormatDatetime and useSdFormat replace the pipe. The hook uses the zone of the provider."
       ],
       "verification": [
         "pipes/src/pipes.spec.tsx"
@@ -15263,13 +15236,12 @@
       "angularPath": "pipes/src/format-number.pipe.ts",
       "task": "P05-008",
       "reactPath": "pipes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "sdFormatNumber and useSdFormat replace the pipe. The hook uses the number format of the provider.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "sdFormatNumber and useSdFormat replace the pipe. The hook uses the number format of the provider."
       ],
       "verification": [
         "pipes/src/pipes.spec.tsx"
@@ -15281,13 +15253,12 @@
       "angularPath": "pipes/src/safe-html.pipe.ts",
       "task": "P05-008",
       "reactPath": "pipes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "sdSafeHtml returns the object for dangerouslySetInnerHTML. It also removes styles and ids. The server escapes the whole text.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "sdSafeHtml returns the object for dangerouslySetInnerHTML. It also removes styles and ids. The server escapes the whole text."
       ],
       "verification": [
         "pipes/src/pipes.spec.tsx"
@@ -15299,13 +15270,12 @@
       "angularPath": "pipes/src/time-different.pipe.ts",
       "task": "P05-008",
       "reactPath": "pipes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "The component SdTimeDifferent replaces the pipe and its observable. The age uses the language of the page. Angular writes it in English.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The component SdTimeDifferent replaces the pipe and its observable. The age uses the language of the page. Angular writes it in English."
       ],
       "verification": [
         "pipes/src/pipes.spec.tsx"
@@ -15317,13 +15287,12 @@
       "angularPath": "pipes/src/view.pipe.ts",
       "task": "P05-008",
       "reactPath": "pipes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "The function sdView replaces the pipe.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The function sdView replaces the pipe."
       ],
       "verification": [
         "pipes/src/pipes.spec.tsx"
@@ -15335,16 +15304,16 @@
       "angularPath": "services/api/src/api-handler-registry.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "clear is added."
       ],
       "verification": [
         "services/api/api.service.spec.ts"
@@ -15366,15 +15335,15 @@
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/api/api.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "fetch, cache and loading can be passed to a service outside the provider."
       ]
     },
     {
@@ -15404,31 +15373,29 @@
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/api/api.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdApiHandler",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/api/api.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The hooks receive the request and the response of Fetch."
       ]
     },
     {
@@ -15442,9 +15409,10 @@
         "services/api/api.service.spec.ts"
       ],
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "HttpContext, progress events and the transfer cache of HttpClient are not available.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ]
     },
     {
@@ -15452,15 +15420,15 @@
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/api/api.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "loading is added."
       ]
     },
     {
@@ -15468,15 +15436,15 @@
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/api/api.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The hooks receive the request and the response of Fetch."
       ]
     },
     {
@@ -15484,32 +15452,28 @@
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/api/api.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdApiRetryOption",
       "angularPath": "services/api/src/api.model.ts",
       "task": "P05-010",
       "reactPath": "services/api",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/api/api.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdDeleteOption",
@@ -15522,9 +15486,10 @@
         "services/api/api.service.spec.ts"
       ],
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "HttpContext, progress events and the transfer cache of HttpClient are not available.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ]
     },
     {
@@ -15538,9 +15503,10 @@
         "services/api/api.service.spec.ts"
       ],
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "HttpContext, progress events and the transfer cache of HttpClient are not available.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ]
     },
     {
@@ -15554,9 +15520,10 @@
         "services/api/api.service.spec.ts"
       ],
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "HttpContext, progress events and the transfer cache of HttpClient are not available.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ]
     },
     {
@@ -15570,9 +15537,10 @@
         "services/api/api.service.spec.ts"
       ],
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "HttpContext, progress events and the transfer cache of HttpClient are not available.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ]
     },
     {
@@ -15586,9 +15554,10 @@
         "services/api/api.service.spec.ts"
       ],
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "HttpContext, progress events and the transfer cache of HttpClient are not available.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ]
     },
     {
@@ -15618,13 +15587,14 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "HttpContext, progress events and the transfer cache of HttpClient are not available. cancelAll and destroy are added.",
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "services/api/api.service.spec.ts"
@@ -15653,16 +15623,14 @@
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_CACHE_CONFIG",
@@ -15691,31 +15659,29 @@
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCache",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "An SdValueObserver replaces the RxJS observable. Read value or call subscribe."
       ]
     },
     {
@@ -15723,111 +15689,99 @@
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCacheOption",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCacheRemoveCallback",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCacheSetCallback",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCacheSnapshot",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCacheStoredValue",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCacheWithDefault",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "An SdValueObserver replaces the RxJS observable. Read value or call subscribe."
       ]
     },
     {
@@ -15835,48 +15789,44 @@
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "adaptLegacySdCacheCallbacks",
       "angularPath": "services/cache/src/cache.model.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/cache/cache.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdCacheService",
       "angularPath": "services/cache/src/cache.service.ts",
       "task": "P05-011",
       "reactPath": "services/cache",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "destroy is added."
       ],
       "verification": [
         "services/cache/cache.service.spec.ts"
@@ -15887,17 +15837,17 @@
       "angularPath": "services/confirm/src/lib/confirm.service.ts",
       "task": "P05-012",
       "reactPath": "services/confirm",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "Title and message are React nodes in place of HTML. The sheet depends on the window width in place of the device.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The dialog is named by its title or question. An optional question without an answer returns an empty value."
       ],
       "verification": [
         "services/confirm/confirm.service.spec.tsx"
@@ -15951,13 +15901,11 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/excel/src/excel.service.spec.tsx"
       ],
@@ -15968,13 +15916,11 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/excel/src/excel.service.spec.tsx"
       ],
@@ -15985,13 +15931,11 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/excel/src/excel.service.spec.tsx"
       ],
@@ -16002,13 +15946,11 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/excel/src/excel.service.spec.tsx"
       ],
@@ -16019,12 +15961,12 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "color is left out. Angular declares it and never reads it."
       ],
       "verification": [
         "services/excel/src/excel.service.spec.tsx"
@@ -16036,17 +15978,17 @@
       "angularPath": "services/excel/src/lib/excel.service.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "The Excel package is an optional peer dependency and loads with the first file. The service has its own import path.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A file that cannot be read has one message for every cause."
       ],
       "verification": [
         "services/excel/src/excel.service.spec.tsx"
@@ -16058,32 +16000,30 @@
       "angularPath": "services/loading/src/loading.service.ts",
       "task": "P05-015",
       "reactPath": "services/loading",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/loading/loading.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdLoadingService",
       "angularPath": "services/loading/src/loading.service.ts",
       "task": "P05-015",
       "reactPath": "services/loading",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "destroy is added."
       ],
       "verification": [
         "services/loading/loading.service.spec.ts"
@@ -16094,13 +16034,12 @@
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "The html flag has no counterpart. Pass a React node.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The html flag has no counterpart. Pass a React node."
       ],
       "verification": [
         "services/notify/notify.service.spec.tsx"
@@ -16111,13 +16050,12 @@
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "The html flag has no counterpart. Pass a React node.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The html flag has no counterpart. Pass a React node."
       ],
       "verification": [
         "services/notify/notify.service.spec.tsx"
@@ -16128,13 +16066,11 @@
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/notify/notify.service.spec.tsx"
       ]
@@ -16144,17 +16080,17 @@
       "angularPath": "services/notify/src/notify.service.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "Messages are React nodes in place of sanitized HTML. Clearing also drops warnings and errors that are still being collected.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "A cleared message does not come back with the next one."
       ],
       "verification": [
         "services/notify/notify.service.spec.tsx"
@@ -16165,612 +16101,544 @@
       "angularPath": "services/persistence/src/graph-serializer.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphSerializer",
       "angularPath": "services/persistence/src/graph-serializer.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceError",
       "angularPath": "services/persistence/src/graph-serializer.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_PERSISTENCE_ENVELOPE_FORMAT",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_PERSISTENCE_ENVELOPE_HARD_LIMITS",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_PERSISTENCE_ENVELOPE_VERSION",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceEnvelopeLimits",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceTombstoneEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceValueEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "parseSdPersistenceEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "stringifySdPersistenceTombstoneEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "stringifySdPersistenceValueEnvelope",
       "angularPath": "services/persistence/src/persistence-envelope.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphIdentityCanonicalizer",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceIdentityError",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceKeyField",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "buildSdPersistenceKey",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "canonicalizeSdPersistenceValue",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "digestSdPersistenceKey",
       "angularPath": "services/persistence/src/persistence-key.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_GRAPH_FORMAT",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_GRAPH_VERSION",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphArrayNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphDateNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphEnvelope",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphMapNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphObjectNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphSerializerLimits",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphSetNode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphSpecialNumber",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdGraphValue",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceErrorCode",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceIdentityCanonicalizer",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceSerializer",
       "angularPath": "services/persistence/src/persistence.model.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_PERSISTENCE_STORAGE_ADAPTER",
@@ -16788,16 +16656,16 @@
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The document is an optional argument."
       ],
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
@@ -16810,72 +16678,64 @@
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceStorageArea",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdPersistenceStorageRead",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "readSdPersistenceStorageItem",
       "angularPath": "services/persistence/src/storage-adapter.ts",
       "task": "P05-017",
       "reactPath": "services/persistence",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/persistence/graph-serializer.spec.ts",
         "services/persistence/persistence-envelope.spec.ts",
         "services/persistence/persistence-key.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "ɵSdQueryParamState",
@@ -16955,16 +16815,14 @@
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_STORAGE_CONFIG",
@@ -16993,15 +16851,15 @@
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "An SdValueObserver replaces the RxJS observable. Read value or call subscribe."
       ]
     },
     {
@@ -17009,31 +16867,29 @@
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
-      ]
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdStorageWithDefault",
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
       ],
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "An SdValueObserver replaces the RxJS observable. Read value or call subscribe."
       ]
     },
     {
@@ -17041,16 +16897,16 @@
       "angularPath": "services/storage/src/storage.service.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "destroy is added."
       ],
       "verification": [
         "services/storage/storage.service.spec.ts"
@@ -17061,13 +16917,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17077,13 +16931,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17093,13 +16945,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17109,13 +16959,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17125,13 +16973,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17141,13 +16987,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17157,13 +17001,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17173,13 +17015,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17189,13 +17029,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17205,13 +17043,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17221,13 +17057,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17237,13 +17071,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17253,13 +17085,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17269,12 +17099,12 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "destroyed is a boolean."
       ],
       "verification": [
         "services/task/task.service.spec.ts"
@@ -17285,12 +17115,12 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "One snapshot in value replaces the signals."
       ],
       "verification": [
         "services/task/task.service.spec.ts"
@@ -17301,13 +17131,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17317,13 +17145,11 @@
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17333,17 +17159,16 @@
       "angularPath": "services/task/src/task.service.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "One snapshot per task replaces the separate signals. The provider destroys the service.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "One snapshot per task replaces the separate signals. The provider destroys the service."
       ],
       "verification": [
         "services/task/task.service.spec.ts"
@@ -17376,13 +17201,11 @@
       "angularPath": "services/task/src/task.tokens.ts",
       "task": "P05-020",
       "reactPath": "services/task",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/task/task.service.spec.ts"
       ]
@@ -17414,13 +17237,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.adapters.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17452,13 +17273,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17468,13 +17287,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17484,13 +17301,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17500,12 +17315,12 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "An SdValueObserver replaces the signal."
       ],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
@@ -17516,13 +17331,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17532,13 +17345,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17548,13 +17359,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17564,13 +17373,13 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "A manual mark also ends when the source changes.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "dirty and destroyed are booleans."
       ],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
@@ -17581,13 +17390,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17597,17 +17404,16 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.service.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "Observers replace the signals. The provider destroys the service.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Observers replace the signals. The provider destroys the service."
       ],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
@@ -17640,13 +17446,11 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.tokens.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
       ]
@@ -17656,13 +17460,11 @@
       "angularPath": "services/viewport/src/viewport.model.ts",
       "task": "P05-022",
       "reactPath": "services/viewport",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/viewport/viewport.service.spec.tsx"
       ]
@@ -17672,13 +17474,11 @@
       "angularPath": "services/viewport/src/viewport.model.ts",
       "task": "P05-022",
       "reactPath": "services/viewport",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/viewport/viewport.service.spec.tsx"
       ]
@@ -17688,13 +17488,11 @@
       "angularPath": "services/viewport/src/viewport.model.ts",
       "task": "P05-022",
       "reactPath": "services/viewport",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/viewport/viewport.service.spec.tsx"
       ]
@@ -17704,17 +17502,17 @@
       "angularPath": "services/viewport/src/viewport.service.ts",
       "task": "P05-022",
       "reactPath": "services/viewport",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
         "One snapshot replaces the separate signals. The service listens while something is subscribed.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "One snapshot in value replaces the signals."
       ],
       "verification": [
         "services/viewport/viewport.service.spec.tsx"
@@ -17747,13 +17545,11 @@
       "angularPath": "services/viewport/src/viewport.tokens.ts",
       "task": "P05-022",
       "reactPath": "services/viewport",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/viewport/viewport.service.spec.tsx"
       ]
@@ -17763,13 +17559,11 @@
       "angularPath": "services/viewport/src/viewport.tokens.ts",
       "task": "P05-022",
       "reactPath": "services/viewport",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "services/viewport/viewport.service.spec.tsx"
       ]
@@ -17793,13 +17587,13 @@
       "angularPath": "utilities/data-state/src/data-state.ts",
       "task": "P05-024",
       "reactPath": "utilities/data-state",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "utilities/data-state/src/data-state.spec.ts"
       ],
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "Return an empty attribute when custom toJSON returns undefined. Angular can return undefined at runtime."
       ]
@@ -17809,13 +17603,12 @@
       "angularPath": "utilities/extensions/src/editor-html-sanitizer.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "The React version cleans inside a template element. The server escapes the whole text.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The React version cleans inside a template element. The server escapes the whole text."
       ],
       "verification": [
         "utilities/extensions/src/html-sanitizer.spec.ts"
@@ -17837,13 +17630,13 @@
       "angularPath": "utilities/extensions/src/object.extension.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "The module of @sdcorejs/utils replaces the local copy.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "It accepts null, and refuses the key __proto__ with an error."
       ],
       "verification": [
         "utilities/extensions/src/utilities.spec.ts"
@@ -17854,13 +17647,11 @@
       "angularPath": "utilities/extensions/src/text-search.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/text-search.spec.ts"
       ]
@@ -17870,13 +17661,11 @@
       "angularPath": "utilities/extensions/src/text-search.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/text-search.spec.ts"
       ]
@@ -17886,13 +17675,11 @@
       "angularPath": "utilities/extensions/src/text-search.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/text-search.spec.ts"
       ]
@@ -17902,13 +17689,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -17918,13 +17703,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -17934,13 +17717,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -17950,13 +17731,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -17966,13 +17745,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -17982,13 +17759,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -17998,13 +17773,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -18014,13 +17787,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -18030,13 +17801,11 @@
       "angularPath": "utilities/extensions/src/url-safety.ts",
       "task": "P05-025",
       "reactPath": "utilities/extensions",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/extensions/src/url-safety.spec.ts"
       ]
@@ -18048,11 +17817,11 @@
       "reactPath": "utilities/extensions",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Verified",
+      "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
         "The methods use @sdcorejs/utils. getClientPublicIp is left out, because Angular has deprecated it.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The file picker and downloads were not compared with Angular."
       ],
       "verification": [
         "utilities/extensions/src/utilities.spec.ts"
@@ -18085,13 +17854,11 @@
       "angularPath": "utilities/models/src/icon.model.ts",
       "task": "P05-026",
       "reactPath": "utilities/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/button/src/button.component.spec.tsx"
       ]
@@ -18101,13 +17868,11 @@
       "angularPath": "utilities/models/src/icon.model.ts",
       "task": "P05-026",
       "reactPath": "utilities/models",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "components/button/src/button.component.spec.tsx"
       ]
@@ -18150,69 +17915,61 @@
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
       "reactPath": "utilities/read-state",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "utilities/read-state/src/read-state.spec.ts",
         "components/table/src/table.types.spec.ts"
       ],
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ]
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdReadState",
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
       "reactPath": "utilities/read-state",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "utilities/read-state/src/read-state.spec.ts",
         "components/table/src/table.types.spec.ts"
       ],
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ]
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdReadStatus",
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
       "reactPath": "utilities/read-state",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "utilities/read-state/src/read-state.spec.ts",
         "components/table/src/table.types.spec.ts"
       ],
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ]
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdSearchReadState",
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
       "reactPath": "utilities/read-state",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "verification": [
         "utilities/read-state/src/read-state.spec.ts",
         "forms/select/src/select.component.spec.tsx",
         "forms/select/src/search.spec.tsx"
       ],
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ]
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "cloneReadRequest",
@@ -18230,13 +17987,11 @@
       "angularPath": "utilities/read-state/src/read-state.ts",
       "task": "P05-027",
       "reactPath": "utilities/read-state",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
-      "knownDifferences": [
-        "Compared with the Angular source. No side-by-side run with Angular yet."
-      ],
+      "behaviorParity": "Verified",
+      "knownDifferences": [],
       "verification": [
         "utilities/read-state/src/read-state.spec.ts",
         "forms/select/src/search.spec.tsx"
@@ -18260,11 +18015,11 @@
       "reactPath": "utilities/theme",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "The list has the tokens of the React stylesheet, which has no ramps from 50 to 950.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "utilities/theme/src/theme-tokens.spec.tsx"
@@ -18277,11 +18032,11 @@
       "reactPath": "utilities/theme",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
         "The names follow the React list.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Behavior compared side by side with Angular at 4aa403a1."
       ],
       "verification": [
         "utilities/theme/src/theme-tokens.spec.tsx"
@@ -18292,13 +18047,12 @@
       "angularPath": "utilities/theme/src/theme-tokens.ts",
       "task": "P05-028",
       "reactPath": "utilities/theme",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "knownDifferences": [
-        "The default element is the first SdCoreProvider in place of the html element.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "The default element is the first SdCoreProvider in place of the html element."
       ],
       "verification": [
         "utilities/theme/src/theme-tokens.spec.tsx"

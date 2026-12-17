@@ -48,6 +48,7 @@ function Field({
         <SdRadio
           {...shared}
           {...{ items, valueField, displayField, display }}
+          aria-label={name}
           model={value as SdRadioValue}
         />
       );
@@ -89,6 +90,9 @@ function Field({
   }
 }
 
+/** The answer to an optional question without one. A caller can use it as text or as a list at once. */
+const nothing = ({ kind, option }: ConfirmField) => (kind !== 'select' ? '' : option.multiple ? [] : null);
+
 /** One question in a dialog or a sheet. It answers after the closing animation. */
 export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
   const { message, option, field } = request;
@@ -99,7 +103,8 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
   const [value, setValue] = useState<unknown>(field?.option.defaultValue ?? null);
   const accepted = useRef(false);
   const first = useRef<HTMLElement>(null);
-  const answer = () => (accepted.current ? request.accept(field ? value : null) : request.cancel());
+  const answer = () =>
+    accepted.current ? request.accept(field ? (value ?? nothing(field)) : null) : request.cancel();
   useEffect(() => {
     if (open) return;
     // A hidden tab does not finish the animation. The caller still gets an answer.

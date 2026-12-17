@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { rest, violations } from './accessibility';
 
 const open = async (page: Page, route: string, mode: 'light' | 'dark' = 'light') => {
   await page.goto('/#' + route);
@@ -9,16 +9,10 @@ const open = async (page: Page, route: string, mode: 'light' | 'dark' = 'light')
   await expect(page.locator('.stage-inner')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 };
-const settled = (page: Page, selector: string) =>
-  page
-    .locator(selector)
-    .first()
-    .evaluate((node) =>
-      Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished.catch(() => null))),
-    );
 const button = (page: Page, name: string) => page.locator('.stage-inner').getByRole('button', { name });
 
 test('messages are readable, announced and stay while they are used', async ({ page }) => {
+  test.slow();
   for (const mode of ['light', 'dark'] as const) {
     await open(page, 'notify', mode);
     await page.getByText('Giữ tới khi đóng').click();
@@ -29,9 +23,7 @@ test('messages are readable, announced and stay while they are used', async ({ p
     await expect(toasts).toHaveCount(3);
     await expect(page.locator('.sd-notify').getByRole('alert')).toContainText('Chưa thể tạo đơn (3)');
     await expect(page.locator('.sd-notify').getByRole('status')).toContainText('Đã lưu đơn hàng DH-1042');
-    await settled(page, '.sd-notify');
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations, mode).toEqual([]);
+    expect(await violations(page), mode).toEqual([]);
     const box = (await toasts.first().boundingBox())!;
     expect(box.x).toBeGreaterThanOrEqual(0);
     expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
@@ -50,9 +42,7 @@ test('a question answers, cancels and returns the focus', async ({ page }) => {
     await trigger.click();
     const dialog = page.getByRole('dialog', { name: 'Xóa đơn DH-1042?' });
     await expect(dialog.getByRole('button', { name: 'Hủy bỏ' })).toBeFocused();
-    await settled(page, '.sd-confirm');
-    const { violations } = await new AxeBuilder({ page }).analyze();
-    expect(violations, mode).toEqual([]);
+    expect(await violations(page), mode).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeVisible();
     await dialog.getByRole('button', { name: 'Hủy bỏ' }).click();
@@ -85,9 +75,7 @@ test('choices and dates work inside a question', async ({ page }) => {
     /slide-up-(appear|enter)/,
   );
   await option.click();
-  await settled(page, '.sd-confirm');
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations).toEqual([]);
+  expect(await violations(page)).toEqual([]);
   await dialog.getByRole('button', { name: 'Có', exact: true }).click();
   await expect(page.locator('.feedback')).toHaveText('Trả lời: price');
 });
@@ -95,13 +83,9 @@ test('choices and dates work inside a question', async ({ page }) => {
 test('a question stays in place while the pointer is down', async ({ page }) => {
   await open(page, 'confirm');
   const press = async (target: Locator) => {
-    let before = (await target.boundingBox())!;
-    await expect(async () => {
-      const last = before.y;
-      await page.waitForTimeout(100);
-      before = (await target.boundingBox())!;
-      expect(before.y).toBe(last);
-    }).toPass();
+    // On a slow computer the dialog can stand still for a moment before it grows to its size.
+    await rest(page);
+    const before = (await target.boundingBox())!;
     await page.mouse.move(before.x + before.width / 2, before.y + 3);
     await page.mouse.down();
     await page.waitForTimeout(80);
@@ -127,7 +111,7 @@ test('a sheet is only as tall as its question', async ({ page }) => {
   await button(page, 'Xóa đơn hàng').click();
   const dialog = page.getByRole('dialog', { name: 'Xóa đơn DH-1042?' });
   await expect(dialog.getByRole('button', { name: 'Hủy bỏ' })).toBeFocused();
-  await settled(page, '.sd-confirm');
+  await rest(page);
   const height = page.viewportSize()!.height;
   const box = (await dialog.boundingBox())!;
   expect(Math.round(box.y + box.height)).toBe(height);
@@ -174,6 +158,5 @@ test('the breakpoint follows the window', async ({ page }) => {
   await expect(stage).toContainText('máy tính bảng');
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(stage).toContainText('điện thoại');
-  const { violations } = await new AxeBuilder({ page }).analyze();
-  expect(violations).toEqual([]);
+  expect(await violations(page)).toEqual([]);
 });

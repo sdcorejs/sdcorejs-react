@@ -40,4 +40,4 @@ Source [Angular v19 handlers](https://github.com/sdcorejs/sdcorejs-angular/tree/
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [tests](src/global-error.handler.spec.tsx) cover the messages, one reload and the page listeners. It has not been run side by side with Angular or with a real deployment.
+Verified at `4aa403a1`. The [tests](src/global-error.handler.spec.tsx) cover the messages, one reload and the page listeners. The [same steps](../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../docs/parity/known-differences.md#found-side-by-side). A real deployment has not been tested.

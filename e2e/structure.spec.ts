@@ -1,5 +1,5 @@
-import { AxeBuilder } from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { violations } from './accessibility';
 
 const routes = [
   'view',
@@ -31,8 +31,7 @@ test('layout pages are accessible and fit the screen in both themes', async ({ p
       const stage = await open(page, route);
       // A name that is missing from the icon map shows as a question mark.
       await expect(stage.locator('.anticon-question')).toHaveCount(0);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations, mode + ' ' + route).toEqual([]);
+      expect(await violations(page), mode + ' ' + route).toEqual([]);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
         mode + ' ' + route,
@@ -108,6 +107,14 @@ test('a contents list scrolls its own area and marks the section', async ({ page
   await target.click();
   await expect(target).toHaveAttribute('aria-current', /./);
   await expect(stage.getByRole('heading', { name: 'Giao hàng' })).toBeInViewport();
+  // The section above ends at the top edge. It must not become current after the jump.
+  const area = stage.locator('.sd-anchor');
+  const settled = () => area.evaluate((node) => Math.round(node.scrollTop));
+  await expect
+    .poll(async () => (await settled()) === (await page.waitForTimeout(150), await settled()))
+    .toBe(true);
+  await page.waitForTimeout(300);
+  await expect(target).toHaveAttribute('aria-current', 'location');
   expect(await page.evaluate(() => scrollY)).toBe(before);
 });
 
@@ -118,10 +125,8 @@ test('a window leaves the page usable and returns the focus', async ({ page, isM
   await opener.click();
   const order = page.getByRole('dialog', { name: 'Đơn DH-1042' });
   await expect(order).toBeVisible();
-  // Colors are only final after the window faded in.
-  await order.evaluate((window) => Promise.all(window.getAnimations().map(({ finished }) => finished)));
-  const { violations } = await new AxeBuilder({ page }).include('[role="dialog"]').analyze();
-  expect(violations).toEqual([]);
+  await expect(order).toBeFocused();
+  expect(await violations(page, '[role="dialog"]')).toEqual([]);
   if (!isMobile) {
     await stage.getByRole('button', { name: 'Mở khách hàng' }).click();
     const customer = page.getByRole('dialog', { name: 'Khách hàng' });

@@ -63,4 +63,4 @@ Source [Angular v19 interceptors](https://github.com/sdcorejs/sdcorejs-angular/t
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [tests](src/interceptors.spec.tsx) cover order, retries, messages, cancellation and teardown with a simulated network. It has not been run side by side with Angular or with a real lost connection.
+Verified at `4aa403a1`. The [tests](src/interceptors.spec.tsx) cover order, retries, messages, cancellation and teardown with a simulated network. The [same steps](../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../docs/parity/known-differences.md#found-side-by-side). A real lost connection has not been tested.

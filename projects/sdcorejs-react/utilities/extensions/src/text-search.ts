@@ -31,7 +31,7 @@ function normalize(text: string) {
 
 /** Lower case without accents, for comparison. Spaces and punctuation stay. Nullish text is empty. */
 export function sdNormalizeSearchText(value: string | null | undefined): string {
-  return value ? normalize(value).value : '';
+  return typeof value === 'string' ? normalize(value).value : '';
 }
 
 /**
@@ -42,8 +42,10 @@ export function sdFindHighlightRanges(
   text: string | null | undefined,
   term: string | null | undefined,
 ): SdHighlightRange[] {
-  const needle = sdNormalizeSearchText(term?.trim());
-  if (!text || !needle) return [];
+  // Cell values are often untyped. A number or an object has no match.
+  if (typeof text !== 'string' || typeof term !== 'string') return [];
+  const needle = sdNormalizeSearchText(term.trim());
+  if (!needle) return [];
   const { value, units } = normalize(text);
   const ranges: { start: number; end: number }[] = [];
   for (let i = value.indexOf(needle); i >= 0; i = value.indexOf(needle, i + needle.length)) {

@@ -1,25 +1,13 @@
 import { readFileSync } from 'node:fs';
 const metadataCount = JSON.parse(readFileSync('docs/parity/angular-baseline.json', 'utf8')).items.length;
 import { test, expect, type Page } from '@playwright/test';
-import { AxeBuilder } from '@axe-core/playwright';
+import { rest, violations } from './accessibility';
 async function inspect(page: Page) {
-  // Popup fades are CSS animations. Measure colors after finite motion, excluding looping indicators.
-  await page.evaluate(async () => {
-    await new Promise(requestAnimationFrame);
-    const motion = document
-      .getAnimations()
-      .filter(
-        (animation) =>
-          animation.playState === 'running' &&
-          animation.playbackRate !== 0 &&
-          Number.isFinite(animation.effect?.getComputedTiming().endTime),
-      );
-    await Promise.allSettled(motion.map((animation) => animation.finished));
-  });
+  await rest(page);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const { violations } = await new AxeBuilder({ page }).analyze();
+  const found = await violations(page);
   expect(
-    violations.map((v) => ({
+    found.map((v) => ({
       id: v.id,
       targets: v.nodes.map((n) => n.target),
       issue: v.nodes[0]?.failureSummary,

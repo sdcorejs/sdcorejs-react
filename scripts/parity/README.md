@@ -13,6 +13,32 @@ Run from the React root with locked dependencies installed. These commands never
 
 Use `node scripts/parity/cli.mjs check --offline` for JSON without npm's command banner. Use explicit modes in CI. The default scans a sibling `../sdcorejs-angular` checkout when present and labels the result offline otherwise. Set `SDCOREJS_ANGULAR` to select a different local checkout. Live mode requires the v19 path confirmed by Angular AGENTS.md and clean canonical sources. Diff always requires local Git history. Missing commits fail. No command establishes remote freshness.
 
+## Compare side by side
+
+The folder [side-by-side](side-by-side) builds one page with the Angular library and one with the React library. It runs the same steps on both and compares what a user, a screen reader and the calling code get.
+
+```sh
+npm run build:lib
+node scripts/parity/side-by-side/build.mjs
+node scripts/parity/side-by-side/helpers.mjs
+node scripts/parity/side-by-side/run.mjs
+node scripts/parity/side-by-side/types.mjs P05
+```
+
+| File | Compares |
+| --- | --- |
+| `helpers.mjs` | Text, URL, HTML, format and read state functions with many inputs |
+| `run.mjs` | The [scenarios](side-by-side/scenarios) for requests, storage, tasks, page services, components, links, Excel files and other exports |
+| `types.mjs` | The text of exported types and constants. It lists what is written in another way. Read that list yourself |
+
+`run.mjs components tabs` runs one file and the scenarios whose name contains the word. `SHOW=40` prints more differences. The run fails when an answer differs and no `accept` rule gives the reason. After a change in React repeat `npm run build:lib` and `build.mjs react`.
+
+The tool needs a sibling Angular checkout with installed packages, or `SDCOREJS_ANGULAR`. It never writes there. It extracts the revision of the manifest into a work folder and links that folder to the installed packages. Set `SDCOREJS_PARITY_WORK` to choose the folder and `CHROMIUM_PATH` to use an installed browser.
+
+> Remove the `node_modules` link in the work folder before you delete the folder. Otherwise the delete can follow the link into the Angular checkout. On Windows use `rmdir` for the link.
+
+The steps run in one browser on one computer. They do not cover touch, other browsers or screen readers. The display components, the modal and the side drawer have no scenario yet.
+
 ## Updating a mapping
 
 Match Angular path and exported name. Keep the roadmap task. Set `reactPath` to a public subpath relative to `projects/sdcorejs-react` and optionally `reactName` for a renamed export. `reactProperties` maps an Angular property or event to its React name. `reactSubpathOnly` marks an export that must stay out of the root entry, because it needs an optional package. Include nonempty package-relative `.spec.ts` or `.spec.tsx` file paths in `verification`. List every property and event exactly once under implemented or missing, using Angular aliases. A model creates a change event. The checker looks for corresponding public React properties and callable `onX` handlers. Verify intentional differences in the source contract and tests.

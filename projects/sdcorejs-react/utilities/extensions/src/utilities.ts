@@ -72,7 +72,7 @@ export const SdUtilities = {
   /** The last of several equal names wins. */
   parseQueryParams: (query?: string): Record<string, string> => Utilities.parseQueryParams(query),
   generateUuid: (): string => Utilities.generateUuid(),
-  /** Read a value by a path such as `user.address.city`. */
+  /** Read a value by a path such as `user.address.city`. Without a path there is no value. */
   getNestedValue: <T = unknown>(value: unknown, path: string): T | undefined =>
-    Utilities.getNestedValue<T>(value, path),
+    path ? Utilities.getNestedValue<T>(value, path) : undefined,
 };

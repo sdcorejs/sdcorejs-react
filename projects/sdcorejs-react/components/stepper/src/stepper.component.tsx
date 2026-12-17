@@ -88,7 +88,7 @@ export function SdStepper({
       visit([]);
       open(steps[0] ? [steps[0].key] : []);
     },
-    goTo: (next) => move(Math.max(0, Math.min(Math.trunc(next) || 0, steps.length - 1))),
+    goTo: (next) => request(Math.max(0, Math.min(Math.trunc(next) || 0, steps.length - 1))),
   }));
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>, position: number) {

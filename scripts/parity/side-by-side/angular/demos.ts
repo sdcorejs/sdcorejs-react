@@ -1,0 +1,301 @@
+// One demo per component. The React page has the same demos with the same names, properties and events.
+import { Component, signal, viewChild } from '@angular/core';
+import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
+import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
+import { SdJobProgress } from '@sdcorejs/angular/components/job-progress';
+import { SdQuickAction } from '@sdcorejs/angular/components/quick-action';
+import { SdSection, SdSectionItem } from '@sdcorejs/angular/components/section';
+import { SdSplitterComponent, SdSplitterPanelComponent } from '@sdcorejs/angular/components/splitter';
+import { SdStep, SdStepper } from '@sdcorejs/angular/components/stepper';
+import { SdTab, SdTabGroup } from '@sdcorejs/angular/components/tab';
+import { SdView } from '@sdcorejs/angular/components/view';
+import { SdWindow } from '@sdcorejs/angular/components/window';
+import {
+  SdDesktopDirective,
+  SdHoverCopyDirective,
+  SdHrefDirective,
+  SdMobileDirective,
+  SdScrollDirective,
+  SdTooltipDirective,
+} from '@sdcorejs/angular/directives';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
+type Props = Record<string, any>;
+
+@Component({
+  selector: 'parity-demo',
+  imports: [
+    SdAnchor,
+    SdAnchorItem,
+    SdBreadcrumb,
+    SdDesktopDirective,
+    SdHoverCopyDirective,
+    SdHrefDirective,
+    SdJobProgress,
+    SdMobileDirective,
+    SdQuickAction,
+    SdScrollDirective,
+    SdSection,
+    SdSectionItem,
+    SdSplitterComponent,
+    SdSplitterPanelComponent,
+    SdStep,
+    SdStepper,
+    SdTab,
+    SdTabGroup,
+    SdTooltipDirective,
+    SdView,
+    SdWindow,
+  ],
+  template: `
+    @let p = props();
+    @switch (demo()) {
+      @case ('view') {
+        <sd-view
+          [label]="p['label']"
+          [value]="p['value']"
+          [display]="p['display']"
+          [hyperlink]="p['hyperlink']"
+        />
+      }
+      @case ('viewSlots') {
+        <sd-view
+          label="Nhãn"
+          [value]="p['value']"
+          [display]="p['display']"
+          [selectedItems]="p['selectedItems']"
+          [hyperlink]="p['hyperlink']"
+          [labelTemplate]="ownLabel"
+          [valueTemplate]="ownValue"
+        />
+        <ng-template #ownLabel><em>Nhãn riêng</em></ng-template>
+        <ng-template
+          #ownValue
+          let-display
+          let-value="value"
+          let-selectedItem="selectedItem"
+          let-selectedItems="selectedItems"
+          ><b>{{ display }}/{{ value }}/{{ selectedItem?.name }}/{{ selectedItems?.length }}</b></ng-template
+        >
+      }
+      @case ('section') {
+        <sd-section
+          #ref
+          [title]="p['title']"
+          [subTitle]="p['subTitle']"
+          [icon]="p['icon']"
+          [collapsible]="p['collapsible'] ?? false"
+          [collapsed]="p['collapsed'] ?? false"
+          [hideHeader]="p['hideHeader'] ?? false"
+          (collapsedChange)="change('collapsed', $event)"
+        >
+          @if (p['actions']) {
+            <button sdHeaderRight type="button" (click)="on('action')">Sửa</button>
+          }
+          <p>Nội dung</p>
+          <span sdFooterLeft>Chân trái</span>
+          <span sdFooterRight>Chân phải</span>
+        </sd-section>
+      }
+      @case ('sectionItem') {
+        <sd-section-item [label]="p['label'] ?? ''" [labelWidth]="p['labelWidth']"
+          ><b>Giá trị</b></sd-section-item
+        >
+      }
+      @case ('breadcrumb') {
+        <sd-breadcrumb
+          [items]="p['items']"
+          [maxItems]="p['maxItems'] ?? 5"
+          [ariaLabel]="p['ariaLabel'] ?? 'Breadcrumb'"
+          (sdItemActivate)="on('activate', $event.url ?? $event.label)"
+        />
+      }
+      @case ('tabs') {
+        <sd-tab-group
+          #ref
+          [selectedIndex]="p['selectedIndex'] ?? 0"
+          [variant]="p['variant'] ?? 'line'"
+          [preserveContent]="p['preserveContent'] ?? false"
+          [autoId]="p['autoId']"
+          [syncQueryParams]="p['syncQueryParams'] ?? false"
+          (selectedIndexChange)="change('selectedIndex', $event)"
+          (tabClosed)="closed($event.index)"
+        >
+          @for (tab of p['tabs']; track tab.label) {
+            <sd-tab
+              [label]="tab.label"
+              [badge]="tab.badge"
+              [ariaLabel]="tab.ariaLabel"
+              [disabled]="tab.disabled ?? false"
+              [closable]="tab.closable ?? false"
+              [beforeClose]="tab.beforeClose"
+              (close)="on('close', tab.label)"
+              (closeError)="on('closeError', $any($event).message)"
+            >
+              <label>Ô {{ tab.label }} <input /></label>
+            </sd-tab>
+          }
+        </sd-tab-group>
+      }
+      @case ('steps') {
+        <sd-stepper
+          #ref
+          [selectedIndex]="p['selectedIndex'] ?? 0"
+          [linear]="p['linear'] ?? false"
+          [orientation]="p['orientation'] ?? 'horizontal'"
+          (selectedIndexChange)="change('selectedIndex', $event)"
+          (selectionChange)="on('selection', [$event.previouslySelectedIndex, $event.selectedIndex])"
+        >
+          @for (step of p['steps']; track step.label) {
+            <sd-step
+              [label]="step.label"
+              [optional]="step.optional ?? false"
+              [editable]="step.editable ?? true"
+              [state]="step.state"
+              [errorMessage]="step.errorMessage"
+              [stepControl]="step.control"
+              (selectChange)="on('step', step.label)"
+            >
+              <label>Ô {{ step.label }} <input /></label>
+            </sd-step>
+          }
+        </sd-stepper>
+      }
+      @case ('splitter') {
+        <div style="width: 600px; height: 300px">
+          <sd-splitter
+            #ref
+            [orientation]="p['orientation'] ?? 'horizontal'"
+            [disabled]="p['disabled'] ?? false"
+            [storageKey]="p['storageKey']"
+            [keyboardStep]="p['keyboardStep'] ?? 10"
+            (resizeEnd)="on('resizeEnd', layout($event))"
+            (layoutChange)="on('layout', layout($event))"
+            (collapsedChange)="on('collapsed', [$event.panelId, $event.collapsed])"
+          >
+            @for (panel of p['panels']; track panel.id) {
+              <sd-splitter-panel
+                [panelId]="panel.id"
+                [size]="panel.size ?? 1"
+                [unit]="panel.unit ?? 'flex'"
+                [minSize]="panel.minSize ?? 0"
+                [maxSize]="panel.maxSize"
+                [collapsible]="panel.collapsible ?? false"
+                [collapsed]="panel.collapsed ?? false"
+                [resizable]="panel.resizable ?? true"
+              >
+                <div [id]="'panel-' + panel.id" style="height: 100%">{{ panel.id }}</div>
+              </sd-splitter-panel>
+            }
+          </sd-splitter>
+        </div>
+      }
+      @case ('anchor') {
+        <div style="height: 400px">
+          <sd-anchor
+            [autoId]="p['autoId']"
+            [hideNav]="p['hideNav'] ?? false"
+            [syncQueryParams]="p['syncQueryParams'] ?? false"
+          >
+            @for (item of p['items']; track item.title) {
+              <sd-anchor-item [title]="item.title" [key]="item.key">
+                <div [style.height.px]="item.height ?? 300">Phần {{ item.title }}</div>
+              </sd-anchor-item>
+            }
+          </sd-anchor>
+        </div>
+      }
+      @case ('quickAction') {
+        <sd-quick-action [opened]="p['opened'] ?? false" [contained]="p['contained'] ?? false">
+          <span sdMessage>Đã chọn 2</span>
+          <button sdAction type="button" (click)="on('action')">Xóa</button>
+        </sd-quick-action>
+      }
+      @case ('jobProgress') {
+        <sd-job-progress
+          [state]="p['state']"
+          [mode]="p['mode'] ?? 'bar'"
+          [title]="p['title']"
+          [message]="p['message']"
+          [showActions]="p['showActions'] ?? true"
+          (sdCancel)="on('cancel')"
+          (sdRetry)="on('retry')"
+        />
+      }
+      @case ('window') {
+        <button type="button" (click)="opener()">Mở</button>
+        <sd-window
+          #ref
+          [title]="p['title']"
+          [hideClose]="p['hideClose'] ?? false"
+          [beforeClose]="p['beforeClose']"
+          [disableEscapeClose]="p['disableEscapeClose'] ?? true"
+          (sdClosed)="on('closed')"
+          (sdCloseError)="on('closeError', $any($event).message)"
+          (editingChanged)="on('editing', $event)"
+        >
+          <label>Tên <input /></label>
+          <button sdFooterRight type="button" (click)="on('save')">Lưu</button>
+        </sd-window>
+      }
+      @case ('resizable') {
+        <sd-modal-resizable #ref [title]="p['title']" (sdClosed)="on('closed')">
+          <label>Tên <input /></label>
+        </sd-modal-resizable>
+      }
+      @case ('tooltip') {
+        <button type="button" [sdTooltip]="p['content']" [sdTooltipPosition]="p['position'] ?? 'bottom'">
+          Nút
+        </button>
+        <button type="button">Khác</button>
+      }
+      @case ('hoverCopy') {
+        <span [sdHoverCopy]="p['text']" [sdHoverCopyDisabled]="p['disabled'] ?? false">{{ p['text'] }}</span>
+      }
+      @case ('href') {
+        <a [sdHref]="p['url']">Liên kết</a>
+      }
+      @case ('device') {
+        <span *sdDesktop>Máy bàn</span>
+        <span *sdMobile>Điện thoại</span>
+      }
+      @case ('scroll') {
+        <div sdScroll style="height: 100px; width: 300px">
+          <div style="height: 900px; width: 900px">Dài</div>
+        </div>
+      }
+    }
+  `,
+})
+export class Demo {
+  readonly demo = signal('');
+  readonly props = signal<Props>({});
+  readonly ref = viewChild<Props>('ref');
+  readonly events: unknown[] = [];
+
+  on(name: string, value?: unknown) {
+    this.events.push(value === undefined ? name : [name, value]);
+  }
+  change(name: string, value: unknown) {
+    this.on(name, value);
+    this.props.update((props) => ({ ...props, [name]: value }));
+  }
+  closed(index: number) {
+    this.on('tabClosed', index);
+    this.props.update((props) => ({
+      ...props,
+      tabs: props['tabs'].filter((_: unknown, i: number) => i !== index),
+    }));
+  }
+  layout({ panels }: { panels: readonly { id: unknown; size: number; unit: string; collapsed: boolean }[] }) {
+    return panels.map(({ id, size, unit, collapsed }) => [
+      id,
+      Math.round(size * 1000) / 1000,
+      unit,
+      collapsed,
+    ]);
+  }
+  opener() {
+    this.ref()?.['open']();
+  }
+}

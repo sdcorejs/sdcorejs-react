@@ -92,6 +92,26 @@ const items = [
   { id: 'a', name: 'Wrong price' },
   { id: 'b', name: 'Out of stock' },
 ];
+it('gives an empty answer to an optional question that was not touched', async () => {
+  const user = userEvent.setup();
+  const { ask } = setup();
+  const list = { items: [{ id: 1, name: 'One' }], valueField: 'id', displayField: 'name' };
+  const questions: [(service: SdConfirmService) => Promise<unknown>, unknown][] = [
+    [({ withInput }) => withInput('Note?'), ''],
+    [({ withRadio }) => withRadio('Which?', list), ''],
+    [({ withSelect }) => withSelect('Which?', list), null],
+    [({ withSelect }) => withSelect('Which?', { ...list, multiple: true }), []],
+    [({ withDate }) => withDate('When?'), ''],
+  ];
+  for (const [question, expected] of questions) {
+    const { answer, dialog } = await ask(question);
+    if (question === questions[1]?.[0])
+      expect(within(dialog).getByRole('radiogroup')).toHaveAccessibleName('Which?');
+    await user.click(within(dialog).getByRole('button', { name: 'Yes' }));
+    await waitFor(() => expect(answer).toHaveBeenCalledWith(expected));
+  }
+});
+
 it('returns the chosen option', async () => {
   const user = userEvent.setup();
   const { ask } = setup();

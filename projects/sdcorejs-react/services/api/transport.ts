@@ -76,7 +76,11 @@ export function prepareRequest(
   if (params.size) {
     const fragment = url.indexOf('#');
     const path = fragment < 0 ? url : url.slice(0, fragment);
-    url = path + (path.includes('?') ? '&' : '?') + params.toString() + url.slice(path.length);
+    url =
+      path +
+      (path.includes('?') ? '&' : '?') +
+      params.toString().replaceAll('+', '%20') +
+      url.slice(path.length);
   }
 
   const headers = options.headers instanceof Headers ? new Headers(options.headers) : new Headers();
@@ -125,9 +129,11 @@ async function decode(response: Response, type: SdApiRequest['responseType']): P
   if (type === 'text') return text;
   if (!text) return null;
   try {
-    return JSON.parse(text) as unknown;
-  } catch (error) {
-    if (response.ok) throw error;
+    // Some servers put this prefix before JSON, so that a script tag cannot read it.
+    return JSON.parse(text.replace(/^\)\]\}',?\n/, '')) as unknown;
+  } catch {
+    // A proxy or a sign-in page can answer 200 with HTML. The caller needs the status and the text.
+    if (response.ok) throw new SdApiHttpError(response.status, text, response);
     return text;
   }
 }
@@ -142,6 +148,8 @@ export async function send(
   const before = handler?.beforeRemote?.(request);
   if (before) await before;
   signal.throwIfAborted();
+  // A server that can answer with a page or with JSON chooses by this header.
+  if (!request.headers.has('Accept')) request.headers.set('Accept', 'application/json, text/plain, */*');
   const init: RequestInit = {
     method: request.method,
     headers: request.headers,

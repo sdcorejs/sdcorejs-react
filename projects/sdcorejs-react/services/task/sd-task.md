@@ -50,4 +50,4 @@ Source [Angular v19 services/task](https://github.com/sdcorejs/sdcorejs-angular/
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [service tests](task.service.spec.ts) cover polling, streams, retries, cancellation and cleanup. It has not been run side by side with Angular or against a real server.
+Verified at `4aa403a1`. The [service tests](task.service.spec.ts) cover polling, streams, retries, cancellation and cleanup. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). The server of the comparison is a small local one.

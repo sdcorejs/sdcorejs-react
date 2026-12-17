@@ -41,6 +41,12 @@ it.each([
   expect(sdIsExternalHttpUrl(url)).toBe(expected);
 });
 
+it('parses an absolute URL with an empty base', () => {
+  for (const base of ['', null, undefined])
+    expect(sdParseUrl('https://a.example/x', base as string)?.href).toBe('https://a.example/x');
+  expect(sdParseUrl('/x', '')).toBeUndefined();
+});
+
 it('opens only external URLs, cut off from this page', () => {
   const open = vi.spyOn(window, 'open').mockReturnValue(null);
   for (const url of ['javascript:alert(1)', '/orders', undefined]) expect(sdOpenExternal(url)).toBeNull();

@@ -40,4 +40,4 @@ Source [Angular v19 breadcrumb](https://github.com/sdcorejs/sdcorejs-angular/tre
 
 ## Status
 
-Partial. The public contract was compared with the source above, and the [component tests](src/breadcrumb.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. It has not been run side by side with the Angular component. Firefox, Safari, phones and screen readers have not been tested.
+Partial. Items from route data and command arrays are missing. The [component tests](src/breadcrumb.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). Firefox, Safari, phones and screen readers have not been tested.

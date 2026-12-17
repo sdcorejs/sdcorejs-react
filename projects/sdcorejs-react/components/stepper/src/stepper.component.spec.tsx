@@ -30,6 +30,7 @@ it('blocks a linear stepper until earlier steps are complete or optional', async
   const change = vi.fn();
   const { rerender } = render(<Wizard ref={ref} linear invalid onSelectedIndexChange={change} />);
   act(() => ref.current?.next());
+  act(() => ref.current?.goTo(2));
   await user.click(screen.getByRole('tab', { name: /Confirm/ }));
   expect(change).not.toHaveBeenCalled();
   rerender(<Wizard ref={ref} linear onSelectedIndexChange={change} />);
@@ -43,6 +44,8 @@ it('blocks a linear stepper until earlier steps are complete or optional', async
   expect(current()).toHaveTextContent('Done');
   // Confirm cannot be edited again.
   act(() => ref.current?.previous());
+  expect(current()).toHaveTextContent('Done');
+  act(() => ref.current?.goTo(2));
   expect(current()).toHaveTextContent('Done');
   act(() => ref.current?.goTo(-3));
   expect(current()).toHaveTextContent('Customer');

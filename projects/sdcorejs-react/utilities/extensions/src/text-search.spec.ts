@@ -23,6 +23,14 @@ it('compares special characters literally and ignores a blank term', () => {
   expect(sdFindHighlightRanges(null, 'a')).toEqual([]);
 });
 
+it('finds nothing in a value that is not text', () => {
+  for (const value of [12, {}, true]) {
+    expect(sdNormalizeSearchText(value as never)).toBe('');
+    expect(sdFindHighlightRanges(value as never, 'a')).toEqual([]);
+    expect(sdFindHighlightRanges('a', value as never)).toEqual([]);
+  }
+});
+
 it('joins matches that share one character', () => {
   // This syllable folds to three units.
   expect(sdFindHighlightRanges('각', 'ᄀ')).toEqual([{ start: 0, end: 1 }]);

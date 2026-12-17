@@ -30,6 +30,8 @@ Every promise settles. It rejects with `'CANCEL'` when the user declines, closes
 | `withRadio`, `withSelect` | The `valueField` of the chosen item, or a list with `multiple` |
 | `withDate`, `withDatetime` | The same text as [SdDate](../../forms/date/sd-date.md) and [SdDatetime](../../forms/datetime/sd-datetime.md) |
 
+An optional question without an answer gives an empty text, an empty list with `multiple`, or `null` from a single `withSelect`.
+
 With `required` the accept button stays disabled while the answer is empty. Text of only spaces counts as empty.
 
 Name the action on the accept button, such as "Xóa đơn". Use `yesButtonColor: 'error'` for an action that cannot be undone. The focus starts on the decline button, or on the field when there is one.
@@ -54,4 +56,4 @@ The buttons have the automation ids `components-button-confirm-accept` and `comp
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [service tests](confirm.service.spec.tsx) cover answers, every way to cancel, required fields, focus and the sheet. It has not been run side by side with Angular.
+Verified at `4aa403a1`. The [service tests](confirm.service.spec.tsx) cover answers, every way to cancel, required fields, focus and the sheet. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side).

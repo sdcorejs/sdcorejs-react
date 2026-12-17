@@ -18,7 +18,7 @@ const customer = useSdForm();
 
 With `linear` a step opens only when each step before it is visited and valid, or optional. `stepControl` takes any object with `invalid` and an optional `pending`. A step with `editable={false}` cannot be reopened.
 
-`next()` and `previous()` follow these rules. `goTo(index)` and a controlled `selectedIndex` do not. `reset()` returns to the first step and forgets the visited ones. It does not clear your form.
+`next()`, `previous()` and `goTo(index)` follow these rules. A controlled `selectedIndex` does not. `reset()` returns to the first step and forgets the visited ones. It does not clear your form.
 
 Visited bodies stay mounted, so a draft survives going back. On a narrow screen the horizontal list scrolls and keeps the current step visible.
 
@@ -40,4 +40,4 @@ The label position applies to the horizontal layout. A vertical stepper is a lis
 
 ## Status
 
-Partial. The public contract was compared with the source above, and the [component tests](src/stepper.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. It has not been run side by side with the Angular component. Firefox, Safari, phones and screen readers have not been tested.
+Partial. The Material animation and ripple settings are missing. The [component tests](src/stepper.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). Firefox, Safari, phones and screen readers have not been tested.

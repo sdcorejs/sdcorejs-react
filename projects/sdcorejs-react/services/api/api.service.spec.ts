@@ -54,8 +54,50 @@ describe('SdApiService', () => {
     expect((await api.get<Blob>('/file', { responseType: 'blob' })).size).toBe(2);
     fetch.mockResolvedValueOnce(new Response(null, { status: 204 }));
     await expect(api.delete('/file')).resolves.toBeNull();
-    await expect(api.get('/file')).rejects.toThrow(SyntaxError);
+    const page = await api.get('/file').catch((error: unknown) => error);
+    expect(page).toBeInstanceOf(SdApiHttpError);
+    expect(page).toMatchObject({ status: 200, body: 'hi' });
+    fetch.mockResolvedValueOnce(new Response(`)]}',\n{"a":1}`));
+    await expect(api.get('/guarded')).resolves.toEqual({ a: 1 });
     await expect(api.get('')).rejects.toThrow(/Invalid URL/);
+  });
+
+  it('asks for JSON unless the call names another type, and writes a space as %20', async () => {
+    const fetch = vi.fn<SdApiFetch>(async () => Response.json(null));
+    const api = client(fetch);
+    await api.get('/a', { params: { q: 'a b+c' } });
+    await api.get('/b', { headers: { accept: 'text/csv' } });
+    expect(fetch.mock.calls[0]![0]).toBe('/a?q=a%20b%2Bc');
+    expect(fetch.mock.calls.map(([, init]) => new Headers(init.headers).get('Accept'))).toEqual([
+      'application/json, text/plain, */*',
+      'text/csv',
+    ]);
+  });
+
+  it('shares requests that name the same parameters in another order', async () => {
+    const fetch = vi.fn<SdApiFetch>(async () => Response.json(1));
+    const api = client(fetch);
+    await Promise.all([
+      api.get('/a', { params: { x: 1, y: 2 } }),
+      api.get('/a', { params: { y: 2, x: 1 } }),
+      api.get('/a?y=2', { params: { x: 1 } }),
+    ]);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await Promise.all([
+      api.get('/b', { params: { x: [1, 2] } }),
+      api.get('/b', { params: { x: [2, 1] } }),
+      api.get('/b#top', { params: { x: [1, 2] } }),
+    ]);
+    expect(fetch).toHaveBeenCalledTimes(4);
+  });
+
+  it('has no time limit with a timeout of zero', async () => {
+    vi.useFakeTimers();
+    const fetch: SdApiFetch = () =>
+      new Promise((resolve) => setTimeout(() => resolve(Response.json('late')), 300_000));
+    const call = client(fetch).get('/slow', { timeout: 0 });
+    await vi.advanceTimersByTimeAsync(300_000);
+    await expect(call).resolves.toBe('late');
   });
 
   it('selects the longest origin and path-segment match, waits for hooks then maps', async () => {

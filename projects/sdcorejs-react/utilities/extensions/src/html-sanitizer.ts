@@ -22,7 +22,15 @@ const attributes = words(
   'align alt class colspan datetime dir headers height id lang loading rel reversed rowspan scope sizes start style ' +
     'target title width',
 );
-const none: ReadonlySet<string> = new Set();
+
+/** Attributes Angular keeps in `[innerHTML]`. A style can cover the page, and an id can replace a variable. */
+const pageAttributes = words(
+  'abbr accesskey align alt autoplay axis bgcolor border cellpadding cellspacing class clear color cols colspan ' +
+    'compact controls coords datetime default dir download face headers height hidden hreflang hspace ismap ' +
+    'itemscope itemprop kind label lang language loop media muted nohref nowrap open preload rel rev role rows ' +
+    'rowspan rules scope scrolling shape size sizes span srclang start summary tabindex target title translate ' +
+    'type usemap valign value vspace width',
+);
 
 const xhtml = 'http://www.w3.org/1999/xhtml';
 const elementNode = 1;
@@ -57,26 +65,63 @@ function srcsetUrls(value: string) {
   }
 }
 
-function isAllowed(tag: string, name: string, value: string) {
-  if (name.startsWith('data-') || name.startsWith('aria-')) return true;
+/** The answer for an attribute with a URL. Undefined for any other attribute. */
+function isSafeUrlAttribute(name: string, value: string): boolean | undefined {
   if (name === 'href' || name === 'cite') return isSafeLink(value);
-  if (name === 'src') return isSafeImage(value);
-  if (name === 'srcset') {
-    const urls = srcsetUrls(value);
-    return urls.length > 0 && urls.every(isSafeImage);
-  }
+  if (name === 'src' || name === 'poster') return isSafeImage(value);
+  if (name !== 'srcset') return undefined;
+  const urls = srcsetUrls(value);
+  return urls.length > 0 && urls.every(isSafeImage);
+}
+
+function isEditorAttribute(tag: string, name: string, value: string) {
+  if (name.startsWith('data-') || name.startsWith('aria-')) return true;
+  const safe = isSafeUrlAttribute(name, value);
+  if (safe !== undefined) return safe;
   if (name === 'type') return tag === 'ol';
   // A mention of the small editor cannot be edited inside.
   if (name === 'contenteditable') return value.trim().toLowerCase() === 'false';
   return attributes.has(name);
 }
 
+interface Rules {
+  readonly tags: ReadonlySet<string>;
+  readonly dropped: ReadonlySet<string>;
+  readonly allows: (tag: string, name: string, value: string) => boolean;
+}
+const editorRules: Rules = { tags, dropped, allows: isEditorAttribute };
+
+/** The tags Angular keeps in `[innerHTML]`. The text of a form control stays without the control. */
+const pageRules: Rules = {
+  tags: new Set([
+    ...tags,
+    ...words(
+      'acronym address area article aside audio bdi bdo big center details dfn dialog dir font footer header hgroup ' +
+        'label main map menu nav picture rp rt ruby samp section source summary time track tt var video wbr',
+    ),
+  ]),
+  dropped: new Set(
+    [...dropped].filter(
+      (tag) => !words('button datalist form optgroup option output select textarea title').has(tag),
+    ),
+  ),
+  allows: (_, name, value) =>
+    name.startsWith('aria-') || (isSafeUrlAttribute(name, value) ?? pageAttributes.has(name)),
+};
+
 /** Clean the children in place. Returns true when something was removed. */
-function clean(parent: Node, without: ReadonlySet<string>): boolean {
+function clean(parent: Node, rules: Rules): boolean {
   let removed = false;
-  // The controls of a form replace its properties, such as localName, by name. Remove forms first.
-  for (const form of Array.from(parent.childNodes).filter((node) => node instanceof HTMLFormElement)) {
-    parent.removeChild(form);
+  // The controls of a form replace its properties, such as localName, by name. Handle forms first, and
+  // only through the parent and a range.
+  for (;;) {
+    const form = Array.from(parent.childNodes).find((node) => node instanceof HTMLFormElement);
+    if (!form) break;
+    const range = document.createRange();
+    range.selectNodeContents(form);
+    const content = range.extractContents();
+    if (rules.dropped.has('form')) parent.removeChild(form);
+    else parent.replaceChild(content, form);
     removed = true;
   }
   for (const node of Array.from(parent.childNodes)) {
@@ -88,21 +133,20 @@ function clean(parent: Node, without: ReadonlySet<string>): boolean {
     }
     const element = node as Element;
     const tag = element.localName.toLowerCase();
-    if (dropped.has(tag)) {
+    if (rules.dropped.has(tag)) {
       element.remove();
       removed = true;
       continue;
     }
-    removed = clean(element, without) || removed;
+    removed = clean(element, rules) || removed;
     // SVG and MathML are always unwrapped, so the result never changes namespace.
-    if (element.namespaceURI !== xhtml || !tags.has(tag)) {
+    if (element.namespaceURI !== xhtml || !rules.tags.has(tag)) {
       element.replaceWith(...element.childNodes);
       removed = true;
       continue;
     }
     for (const item of Array.from(element.attributes)) {
-      const name = item.name.toLowerCase();
-      if (!without.has(name) && isAllowed(tag, name, item.value)) continue;
+      if (rules.allows(tag, item.name.toLowerCase(), item.value)) continue;
       element.removeAttributeNode(item);
       removed = true;
     }
@@ -110,25 +154,26 @@ function clean(parent: Node, without: ReadonlySet<string>): boolean {
   return removed;
 }
 
-/** Keep the allowed tags, attributes and URLs. `without` removes more attributes. */
-export function sanitizeHtml(html: string | null | undefined, without = none): string {
+/** Keep the allowed tags, attributes and URLs. */
+function sanitize(html: string | null | undefined, rules: Rules): string {
   if (typeof html !== 'string' || !html) return '';
   if (typeof document === 'undefined') return escapeHtml(html);
-  // The content of a template is inert: no script runs and no image loads. Unlike a document, it also
-  // has no named properties that an element in the text could replace.
-  const template = document.createElement('template');
+  // A document without a window is inert: no script runs and no image loads. The text is parsed as the
+  // content of a div, like the place it goes to. A template would keep a stray table cell and lose the
+  // text after a stray col.
+  const host = document.implementation.createHTMLDocument('').createElement('div');
   const parse = (text: string) => {
-    template.innerHTML = text;
-    return template.content;
+    host.innerHTML = text;
+    return host;
   };
-  const removed = clean(parse(html), without);
-  let output = template.innerHTML;
+  const removed = clean(parse(html), rules);
+  let output = host.innerHTML;
   if (!removed && output === html) return html;
   // Unwrapping can leave a tree that the parser would never build. Parse again until it is stable.
   for (let round = 0; round < 3; round++) {
     parse(output);
-    if (template.innerHTML === output) break;
-    output = template.innerHTML;
+    if (host.innerHTML === output) break;
+    output = host.innerHTML;
   }
   return output;
 }
@@ -139,5 +184,10 @@ export function sanitizeHtml(html: string | null | undefined, without = none): s
  * Without a document, for example on the server, the whole text is escaped.
  */
 export function sdSanitizeEditorHtml(html: string | null | undefined): string {
-  return sanitizeHtml(html);
+  return sanitize(html, editorRules);
+}
+
+/** Clean HTML from data before the page shows it. Styles, ids and `data-*` are removed as well. */
+export function sanitizePageHtml(html: string): string {
+  return sanitize(html, pageRules);
 }

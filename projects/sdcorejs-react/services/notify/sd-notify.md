@@ -46,4 +46,4 @@ Automation ids are `services-notify-toast-<type>`, `services-notify-live-polite`
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [service tests](notify.service.spec.tsx) cover collecting, timing, focus, announcements and teardown. It has not been run side by side with Angular or with a screen reader.
+Verified at `4aa403a1`. The [service tests](notify.service.spec.tsx) cover collecting, timing, focus, announcements and teardown. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). A screen reader has not been tested.

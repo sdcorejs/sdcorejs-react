@@ -102,7 +102,8 @@ export function SdAnchor({
         const first = sections.find(({ element }) => visible.has(element));
         if (first && !jumping.current) setCurrent(first.element);
       },
-      { root: root.current },
+      // A section that ends exactly at the top edge counts as visible without this margin.
+      { root: root.current, rootMargin: '-1px 0px 0px' },
     );
     for (const { element } of sections) observer.observe(element);
     return () => observer.disconnect();

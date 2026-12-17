@@ -1,7 +1,4 @@
-import { sanitizeHtml } from '../../utilities/extensions/src/html-sanitizer.js';
-
-// A style can cover the page, and an id can replace a global variable.
-const without: ReadonlySet<string> = new Set(['id', 'style']);
+import { sanitizePageHtml } from '../../utilities/extensions/src/html-sanitizer.js';
 
 /**
  * Prepare HTML for `dangerouslySetInnerHTML`. Scripts, event handlers, styles and unsafe URLs are
@@ -13,5 +10,5 @@ export function sdSafeHtml(
 ): { __html: string } | undefined {
   if (html === null || html === undefined || html === '') return undefined;
   const text = String(html);
-  return { __html: trusted ? text : sanitizeHtml(text, without) };
+  return { __html: trusted ? text : sanitizePageHtml(text) };
 }

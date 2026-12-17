@@ -1,14 +1,14 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P05-HELPERS.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P05-COMPARISON.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
 | [01](PHASE-01-ENVIRONMENT.md) | Environment | Verified | 4 | 0 |
 | [02](PHASE-02-FOUNDATION.md) | Foundation | Verified | 9 | 0 |
 | [03](PHASE-03-FORMS.md) | Forms | In Progress | 19 | 9 |
-| [04](PHASE-04-COMPONENTS.md) | Components | In Progress | 1 | 26 |
-| [05](PHASE-05-SERVICES.md) | Services | In Progress | 5 | 23 |
+| [04](PHASE-04-COMPONENTS.md) | Components | In Progress | 4 | 23 |
+| [05](PHASE-05-SERVICES.md) | Services | In Progress | 22 | 6 |
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
 | [07](PHASE-07-PATTERNS.md) | Patterns | In Progress | 2 | 40 |
 | [08](PHASE-08-SYNC.md) | Sync | Verified | 4 | 0 |
@@ -22,12 +22,14 @@ Work in phase order. Within phases first settle shared types, then behavior, ada
 
 ## Current integration
 
-The [layout checkpoint](checkpoints/P04-STRUCTURE.md) adds eleven components (view, section, breadcrumb, tab, stepper, splitter, anchor, quick action, job progress, window and its earlier name) and five services (task, notification, confirmation, viewport and unsaved changes). Their API is compared with the Angular source. A side-by-side run with Angular is still open, so their reviews are not counted as completed. P03-005 is complete, because its only export is an Angular module. P05-018 is complete, because its exports are internal helpers for the Angular router.
+The [layout checkpoint](checkpoints/P04-STRUCTURE.md) adds eleven components (view, section, breadcrumb, tab, stepper, splitter, anchor, quick action, job progress, window and its earlier name) and five services (task, notification, confirmation, viewport and unsaved changes). P03-005 is complete, because its only export is an Angular module. P05-018 is complete, because its exports are internal helpers for the Angular router.
 
-The [helper checkpoint](checkpoints/P05-HELPERS.md) adds the rest of P05: directives, pipes, the global error handler, interceptors, the Excel service and the utility packages. Every symbol of P05 now has a React counterpart or an Angular-only decision. The reviews stay open until a side-by-side run. P05-023 is complete, because its only export holds positions for Angular overlays.
+The [helper checkpoint](checkpoints/P05-HELPERS.md) adds the rest of P05: directives, pipes, the global error handler, interceptors, the Excel service and the utility packages. Every symbol of P05 now has a React counterpart or an Angular-only decision. P05-023 is complete, because its only export holds positions for Angular overlays.
+
+The [comparison checkpoint](checkpoints/P05-COMPARISON.md) ran the components and services of these two checkpoints side by side with Angular, found and fixed deviations in React, and completed 20 reviews. The display components, the modal and the side drawer have not run side by side yet.
 
 The table, query bar and query builder wait until the owner has finished them in the Angular package. Work on every other package first.
 
-See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdChip, SdChipCalendar, SdCheckbox, SdDate, SdDateRange, SdDatetime, SdInput, SdInputColor, SdInputNumber, SdLabel, SdInlineText, SdRadio and SdSearchField. Their parent controls retain separate statuses. The 92 verified symbols include 22 shared form contracts, three select footer types, 17 scan model and decoder exports, these thirteen components, the HEX color pattern, the date range value type, the search size type, four calendar chip types, the tree key normalizer, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
+See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdAnchor, SdAnchorItem, SdJobProgress, SdQuickAction, SdSectionItem, SdSplitterPanel, SdStep, SdTab, SdView, SdChip, SdChipCalendar, SdCheckbox, SdDate, SdDateRange, SdDatetime, SdInput, SdInputColor, SdInputNumber, SdLabel, SdInlineText, SdRadio and SdSearchField. Their parent controls retain separate statuses. Of the 267 verified symbols, the comparison added 175, most of them services and helpers. The other 92 include 22 shared form contracts, three select footer types, 17 scan model and decoder exports, the thirteen form components, the HEX color pattern, the date range value type, the search size type, four calendar chip types, the tree key normalizer, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
 
 Resume P03. The [training form](../architecture/training-form.md) completes the selection and calendar workflow in P03-004. P03-023 now supports filter conditions. The shared selection source now retains labels across queries and popup closure. The P03-023 footer supports static and asynchronous predicates. Both controls support keyboard retry after search and value errors. P03-006 now separates IME drafts and committed choices. P03-006 virtual results support keyboard navigation through 10,000 items. P03-023 covers virtual paging, multiple choice and offscreen labels. Both selectors now retain inline text, support custom views and preserve focus. Their public form state, empty values, validation timing and parent replacement now have regression coverage. P03-007 is verified at the current inventory. P03-008 through P03-020 are verified for the documented React contracts and Angular-only decisions. P03-021 covers camera cancellation, focus recovery and simulated video. Continue P03-022 with segmented selection and overflow navigation. Revisit the selection template and keyboard gaps before closing the forms phase. Keep P03-021 partial pending physical scanner and camera tests. Keep the documented calendar differences covered when adding new controls. The time-only helpers and picker behavior are covered by [clock comparisons](checkpoints/P08-CLOCK.md) and [time editor tests](checkpoints/P03-TIME.md). Keep the later table, tree, service and CRUD prototypes under review while their dependencies evolve.

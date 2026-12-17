@@ -38,9 +38,30 @@ Messages and questions take React nodes in place of HTML. Clearing the messages 
 
 [Pipes](../../projects/sdcorejs-react/pipes/sd-pipes.md) are functions. SdTimeDifferent is a component, because its text changes with the time. It uses the language of the page. Angular always writes the age in English.
 
-[Interceptors](../../projects/sdcorejs-react/interceptors/sd-interceptors.md) see the requests of SdApiService. Angular ones see every request of HttpClient. [SdExcelService](../../projects/sdcorejs-react/services/excel/sd-excel.md) has its own import path and an optional peer dependency, so an application without Excel does not install the Excel package. [readSdTokens](../../projects/sdcorejs-react/utilities/theme/sd-theme-tokens.md) reads the tokens of the nearest provider. The React stylesheet has no color ramps from 50 to 950.
+[Interceptors](../../projects/sdcorejs-react/interceptors/sd-interceptors.md) see the requests of SdApiService. Angular ones see every request of HttpClient. [SdExcelService](../../projects/sdcorejs-react/services/excel/sd-excel.md) has its own import path and an optional peer dependency, so an application without Excel does not install the Excel package. [readSdTokens](../../projects/sdcorejs-react/utilities/theme/sd-theme-tokens.md) reads the tokens of the nearest provider. The React stylesheet has no color ramps from 50 to 950. It has every other color token of Angular.
 
 The injection tokens of the API, cache and storage services and SD_NO_INTERNET_PROBE_URL have no React export. Pass the same values to SdServicesProvider or to the interceptor. SdUtilities leaves out getClientPublicIp, which Angular has deprecated.
+
+## Found side by side
+
+The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) showed these differences. They are intended, and the tool accepts them by name.
+
+| Part | React | Angular |
+| --- | --- | --- |
+| Unsafe addresses | Shown as text, or removed from HTML | Kept as a link to `unsafe:…` |
+| Sanitized HTML | The fallback text of embedded content goes with it, and so do obsolete attributes with an address | Both stay |
+| SdAnchor | A click marks the section it goes to | The section above can stay marked and can be written to the address, when it ends exactly at the top edge |
+| SdTabGroup | The arrow keys and a link skip a disabled tab. The owner hears the new index when an earlier tab closes, and the focus stays in the tabs. Only the selected content is mounted unless `preserveContent` is set | A link opens a disabled tab. After an earlier tab closes another tab is shown than `selectedIndex` says, and the focus is lost |
+| SdStepper | A refused step changes nothing. `errorMessage` is shown. A vertical stepper is a list of buttons | A refused `goTo` still changes `selectedIndex`. `errorMessage` has no effect |
+| SdSplitter | A layout is reported once. A closed panel reports the size it opens with. Screen readers get the limits | A layout can be reported again without a change. A panel that snapped shut reports 0 |
+| SdSectionItem | 8 pixels more padding, part of the new design | |
+| SdJobProgress, SdWindow | A rounded percentage. The loading status names what is loading, in the language of the page | Every digit. Always "Loading" |
+| SdHref | A fragment, a mail address or a script never reaches the router | The router gets them as a path, such as `/%23b` |
+| SdConfirmService | The title or the question names the dialog | The title is a heading |
+| SdNotifyService | Clearing also drops what is still being collected | A cleared message comes back with the next one |
+| SdApiService | Requests that are equal on the wire are sent once. URL parameters and views of a buffer are sent as such | Compared before they are written. Sent as JSON |
+| SdExcelService | One message for every file that cannot be read | The message of the zip reader |
+| Object functions | Null is accepted. `__proto__` is refused with an error | Null throws. `__proto__` is skipped |
 
 ## Field labels
 

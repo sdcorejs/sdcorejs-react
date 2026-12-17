@@ -53,9 +53,11 @@ export function SdTimeDifferent({ value, format = 'dd/MM/yyyy', different }: SdT
     const age = Math.round((Date.now() - instant) / 1000);
     if (!(age >= 0 && age < limit)) return date;
     // Keep the unit and the rounding of the utility, which answers in English: "5 minutes ago".
-    const [count, unit] = DateUtilities.timeDifference(new Date(instant)).split(' ');
+    // In local time the utility reads a date without a time as midnight, so it gets the value itself.
+    const start = dateTime.timeZone === 'local' ? (value as string | number | Date) : new Date(instant);
+    const [count, unit] = DateUtilities.timeDifference(start).split(' ');
     return relative.format(-Number(count), unit as Intl.RelativeTimeFormatUnit);
-  }, [instant, limit, date, relative]);
+  }, [instant, limit, date, relative, dateTime, value]);
   const follow = useCallback(
     (changed: () => void) => {
       const left = () => limit - Math.round((Date.now() - instant) / 1000);

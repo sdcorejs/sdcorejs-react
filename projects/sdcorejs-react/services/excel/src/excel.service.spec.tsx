@@ -75,6 +75,19 @@ describe('export', () => {
     expect(formats).toEqual(['dd/mm/yyyy', 'dd/mm/yyyy', undefined]);
     expect(sheet?.getCell('A5').value).toBe('28/10/2026');
   });
+  it('shows a date as a date without numFmt, also after text', async () => {
+    const day = new Date(Date.UTC(2026, 11, 18));
+    await excel.export({
+      columns: [{ field: 'day', title: 'Ngày' }],
+      items: [{ day: 'chưa rõ' }, { day }],
+      sheets: [
+        { name: 'Lịch', headers: [{ value: 'on', display: 'Ngày' }], items: [{ on: 'trống' }, { on: day }] },
+      ],
+    });
+    const workbook = await open();
+    expect(workbook.getWorksheet('data')?.getCell('A4').value).toEqual(day);
+    expect(workbook.getWorksheet('Lịch')?.getCell('A4').value).toEqual(day);
+  });
   it('keeps text that looks like a formula as text, in every sheet', async () => {
     await excel.export({
       columns: [{ field: 'a', title: '=1+1' }],

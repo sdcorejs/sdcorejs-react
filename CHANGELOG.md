@@ -11,6 +11,12 @@ Changed defaults, worth a visual check in applications that use the preview:
 - `SdCheckbox` draws 16 and 20 px squares at the medium and large sizes.
 - The time, tree selection and badge pickers open under their field instead of in a dialog.
 
+Changed requests of `SdApiService`, to match the Angular package:
+
+- A request sends `Accept: application/json, text/plain, */*` unless you set the header, and writes a space in `params` as `%20`.
+- A successful response that is not valid JSON rejects with `SdApiHttpError`. Its `body` has the text. Before this it was a `SyntaxError`.
+- `timeout: 0` means no limit. Requests that differ only in the order of their parameters share one result.
+
 Changed automation ids, to match the Angular package. Update selectors in end-to-end tests:
 
 - `SdModal` and `SdSideDrawer` use `components-modal-<autoId>` and `components-side-drawer-<autoId>`.

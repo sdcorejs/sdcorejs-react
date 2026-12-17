@@ -9,6 +9,7 @@
 | `items`, `valueField`, `displayField` | Readonly objects and two required field names | Null or missing items give an empty Ant Radio.Group. Supply unique primitive keys and text labels. |
 | `model` | Optional number, string, boolean or null | Select by strict equality. Emit `onModelChange`, `onSdChange`, then `onSdSelection({ value, item })`. Selection payload and viewed text use the first matching string representation. |
 | `label`, `placeholder`, `display`, `color` | React node label, accessible fallback, row or column, SD accent | Row and primary by default. Native arrow navigation follows the group. |
+| — | `aria-label` | The name of the group for screen readers when the label is drawn elsewhere. |
 | `required`, `inlineError` | Required has priority | A touched group describes the visible error. A dirty invalid group already has invalid semantics. False and zero are valid. |
 | `viewed`, `disabled`, `hyperlink` | Static text or link, editable inline unless disabled | Fallback is the placeholder or `EMPTY_STR`. Safe external HTTP links open with opener protection. |
 | `sdLabelDef`, `sdSuffixDef`, `reValidate()` | `label` and `suffix` nodes, ref method | Suffix appears in edit mode. Revalidation is silent. |

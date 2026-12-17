@@ -80,4 +80,4 @@ Source [Angular v19 services/unsaved-changes](https://github.com/sdcorejs/sdcore
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [service tests](unsaved-changes.service.spec.tsx) cover questions, scopes, failures, the page guard and the hook. It has not been run side by side with Angular or with a router.
+Verified at `4aa403a1`. The [service tests](unsaved-changes.service.spec.tsx) cover questions, scopes, failures, the page guard and the hook. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). A router has not been tested.

@@ -107,6 +107,49 @@ it('asks once before closing and lets the owner remove the tab', async () => {
   expect(closed).toHaveBeenLastCalledWith(0, 'a');
 });
 
+it('keeps the selected tab when one before it is closed or added', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  function Files({ controlled }: { controlled: boolean }) {
+    const [names, setNames] = useState(['a', 'b', 'c', 'd']);
+    const [selected, select] = useState(0);
+    return (
+      <>
+        <SdTabGroup
+          selectedIndex={controlled ? selected : undefined}
+          onSelectedIndexChange={(index) => {
+            change(index);
+            select(index);
+          }}
+          onTabClosed={({ index }) => setNames((list) => list.filter((_, i) => i !== index))}
+        >
+          {names.map((name) => (
+            <SdTab key={name} label={name} closable>
+              {name} body
+            </SdTab>
+          ))}
+        </SdTabGroup>
+        <button onClick={() => setNames((list) => ['new', ...list])}>Add</button>
+      </>
+    );
+  }
+  for (const controlled of [false, true]) {
+    const { unmount } = render(<Files controlled={controlled} />);
+    await user.click(screen.getByRole('tab', { name: 'c' }));
+    await user.click(screen.getByRole('button', { name: 'Đóng a' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('c body');
+    expect(change).toHaveBeenLastCalledWith(1);
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('c body');
+    expect(change).toHaveBeenLastCalledWith(2);
+    await user.click(screen.getByRole('button', { name: 'Đóng c' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('d body');
+    await user.click(screen.getByRole('tab', { name: 'b' }));
+    expect(screen.getByRole('tabpanel')).toHaveTextContent('b body');
+    unmount();
+  }
+});
+
 it('reports a failed guard and keeps the tab', async () => {
   const user = userEvent.setup();
   const failed = vi.fn();

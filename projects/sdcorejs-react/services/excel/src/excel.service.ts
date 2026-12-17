@@ -29,6 +29,12 @@ const descriptionStyle: Partial<Style> = {
   alignment: { wrapText: true },
 };
 const cellStyle: Partial<Style> = { alignment: { vertical: 'middle', wrapText: true } };
+/**
+ * ExcelJS gives a date its format only with a style object that no other cell has used. With a shared
+ * one the date shows as a number.
+ */
+const styleOf = (value: unknown, numFmt?: string): Partial<Style> =>
+  numFmt || value instanceof Date ? { ...cellStyle, ...(numFmt && { numFmt }) } : cellStyle;
 
 /** Text that starts like a formula would run when the file is opened. A quote keeps it as text. */
 function textual<T>(value: T): T | string {
@@ -85,7 +91,10 @@ function writeSheets(workbook: Workbook, sheets: readonly SdExcelSheet[] = []) {
       Object.assign(sheet.getCell(1, at), { value: textual(value), style: titleStyle() });
       Object.assign(sheet.getCell(2, at), { value: textual(display || value), style: titleStyle() });
       items.forEach((item, row) => {
-        Object.assign(sheet.getCell(3 + row, at), { value: textual(item[value]), style: cellStyle });
+        Object.assign(sheet.getCell(3 + row, at), {
+          value: textual(item[value]),
+          style: styleOf(item[value]),
+        });
       });
     });
   }
@@ -152,7 +161,7 @@ export class SdExcelService {
         Object.assign(sheet.getCell(first + row, index + 1), {
           value: textual(value),
           // Assigning a style replaces all of it, so the format belongs to the same object.
-          style: format ? { ...cellStyle, numFmt: format } : cellStyle,
+          style: styleOf(value, format),
         });
       });
     });

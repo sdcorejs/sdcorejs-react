@@ -55,26 +55,28 @@ export function WindowPanel({ ref, kind, ...props }: SdWindowProps & { kind: Kin
   const width = props.width || '480px';
   const stack = useSyncExternalStore(windowStack.subscribe, windowStack.read, windowStack.readServer);
   const place = placement(stack, id);
+  const placed = visible && !!place;
 
   useLayoutEffect(() => {
     if (visible && panel.current) windowStack.set({ id, panel: panel.current, width, minimized, fullscreen });
   }, [visible, id, width, minimized, fullscreen]);
+  useLayoutEffect(() => (visible ? () => windowStack.remove(id) : undefined), [visible, id]);
+  // The panel is hidden until it has its place, and a hidden element cannot take the focus.
   useLayoutEffect(() => {
     const element = panel.current;
-    if (!visible || !element) return;
+    if (!placed || !element) return;
     const page = element.ownerDocument;
     const opener = page.activeElement;
     windowStack.activate(id);
     element.focus({ preventScroll: true });
     return () => {
-      windowStack.remove(id);
       // Leave the focus of a user who already went back to the page.
       if (!focused.current) return;
       focused.current = false;
       if (opener instanceof HTMLElement && opener.isConnected && !opener.closest('[inert]'))
         opener.focus({ preventScroll: true });
     };
-  }, [visible, id]);
+  }, [placed, id]);
   useEffect(() => afterOpenChange(visible));
 
   /** Focus must not stay in content that is about to be hidden or inert. */

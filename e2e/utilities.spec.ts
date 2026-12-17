@@ -1,21 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { violations } from './accessibility';
 
 const open = async (page: Page, route: string, mode: 'light' | 'dark' = 'light') => {
   await page.goto('/#' + route);
   const dark = page.getByRole('button', { name: 'Chế độ tối' });
   if (mode === 'dark' && (await dark.count())) await dark.click();
   await expect(page.locator('[data-sd-theme]').first()).toHaveAttribute('data-sd-theme', mode);
-  // The colors fade to the new theme. A contrast check in between would measure neither theme.
-  await page.evaluate(() =>
-    Promise.all(
-      document
-        .getAnimations()
-        .filter((animation) => animation instanceof CSSTransition)
-        .map(({ finished }) => finished.catch(() => null)),
-    ),
-  );
   await expect(page.locator('.stage-inner')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 };
@@ -71,8 +62,7 @@ test('every helper page is accessible in light and dark', async ({ page }) => {
   for (const mode of ['light', 'dark'] as const)
     for (const route of routes) {
       await open(page, route, mode);
-      const { violations } = await new AxeBuilder({ page }).analyze();
-      expect(violations, `${route} ${mode}`).toEqual([]);
+      expect(await violations(page), `${route} ${mode}`).toEqual([]);
     }
 });
 
@@ -86,8 +76,7 @@ test('a tooltip opens by keyboard, describes its button and closes with Escape',
     await settled(bubble(page, 'Nguyễn Hà'));
     const box = (await bubble(page, 'Nguyễn Hà').boundingBox())!;
     expect(box.y).toBeGreaterThan((await button.boundingBox())!.y);
-    const { violations } = await new AxeBuilder({ page }).include('.ant-tooltip').analyze();
-    expect(violations, mode).toEqual([]);
+    expect(await violations(page, '.ant-tooltip'), mode).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(bubble(page, 'Nguyễn Hà')).toHaveCount(0);
     await expect(button).toBeFocused();

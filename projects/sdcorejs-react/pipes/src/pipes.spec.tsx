@@ -73,6 +73,23 @@ it('cleans HTML unless the application wrote it', () => {
   expect(container.querySelector('mark')).toHaveTextContent('a');
 });
 
+it('keeps the structure and every visible word of HTML from data', () => {
+  const clean = (html: string) => sdSafeHtml(html)!.__html;
+  for (const same of [
+    '<section><h2>Ghi chú</h2><details open=""><summary>Thêm</summary>a</details></section>',
+    '<video src="/huong-dan.mp4" poster="/anh.png" controls=""></video>',
+    '<table><tbody><tr><td colspan="2" bgcolor="red">a</td></tr></tbody></table>',
+  ])
+    expect(clean(same)).toBe(same);
+  expect(clean('<p>Bấm <button onclick="x()">Gửi</button></p>')).toBe('<p>Bấm Gửi</p>');
+  expect(clean('<select><option>A</option></select><textarea>&lt;b></textarea>')).toBe('A&lt;b&gt;');
+  expect(clean('<form>a <input name="childNodes"><b onclick="x()">b</b></form>c')).toBe('a <b>b</b>c');
+  expect(clean('x<col>giữ lại</col>')).toBe('xgiữ lại');
+  // An attribute from data must not switch the theme or the behavior of a component.
+  expect(clean('<p data-sd-theme="dark" data-toggle="x">a</p>')).toBe('<p>a</p>');
+  expect(clean('<video src="javascript:x" poster="data:text/html,x"></video>')).toBe('<video></video>');
+});
+
 describe('SdTimeDifferent', () => {
   const now = new Date(2026, 11, 17, 9, 0, 0).getTime();
   beforeEach(() => void vi.useFakeTimers({ now }));
@@ -98,6 +115,11 @@ describe('SdTimeDifferent', () => {
     expect(texts()[1]).toBe('3 giờ trước');
     unmount();
     expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('counts a date without a time from midnight of the local day', () => {
+    const { container } = render(<SdTimeDifferent value="2026-12-16" different="day" />);
+    expect(container).toHaveTextContent('1 ngày trước');
   });
 
   it('speaks the language of the provider', () => {

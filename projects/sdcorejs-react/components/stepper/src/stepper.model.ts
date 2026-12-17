@@ -34,7 +34,7 @@ export interface SdStepperRef {
   previous(): void;
   /** Return to the first step and forget which steps were visited. Form values belong to the owner. */
   reset(): void;
-  /** Select a step without the linear and editable checks. */
+  /** Select a step. The linear and editable rules apply, like a click on its header. */
   goTo(index: number): void;
 }
 export interface SdStepperProps {

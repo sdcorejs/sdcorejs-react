@@ -90,6 +90,10 @@ it('keeps the small helpers', async () => {
   vi.unstubAllGlobals();
 });
 
+it('has no value without a path', () => {
+  for (const path of ['', null]) expect(SdUtilities.getNestedValue({ a: 1 }, path as string)).toBeUndefined();
+});
+
 it('merges objects the way Core Angular does', () => {
   const base = { filter: { page: 1, size: 20 }, columns: ['a'], at: new Date(0) };
   const merged = ObjectUtilities.deepMerge<object>(base, {

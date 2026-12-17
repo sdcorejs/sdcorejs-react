@@ -7,5 +7,5 @@
     "e2e/**/*.ts",
     "*.ts"
   ],
-  "exclude": ["**/dist", "node_modules"]
+  "exclude": ["**/dist", "node_modules", "scripts/parity/side-by-side/angular"]
 }

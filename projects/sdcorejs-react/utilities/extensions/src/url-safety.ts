@@ -16,7 +16,7 @@ export function sdParseUrl(value: string | null | undefined, base?: string): URL
   const text = typeof value === 'string' ? value.trim() : '';
   if (!text) return undefined;
   try {
-    return new URL(text, base);
+    return new URL(text, base || undefined);
   } catch {
     return undefined;
   }
@@ -70,8 +70,9 @@ export function sdMatchesSecureRoute(
 ): boolean {
   const base = sdResolveBaseOrigin(baseOrigin);
   const parsed = sdParseUrl(url, base);
-  if (!parsed || !routes) return false;
-  return routes.some((item) => {
+  // The list often comes from a configuration file. Anything but a list covers nothing.
+  if (!parsed || !Array.isArray(routes)) return false;
+  return routes.some((item: string) => {
     const route = sdParseUrl(item, base);
     return !!route && route.origin === parsed.origin && sdIsPathPrefix(route.pathname, parsed.pathname);
   });

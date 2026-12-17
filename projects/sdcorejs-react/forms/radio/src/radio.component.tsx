@@ -113,7 +113,7 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
           className={column ? 'c-radio-group-column' : 'c-radio-group-row'}
           orientation={column ? 'vertical' : 'horizontal'}
           aria-labelledby={label ? labelId : undefined}
-          aria-label={!label ? placeholder || field.name : undefined}
+          aria-label={!label ? props['aria-label'] || placeholder || field.name : undefined}
           aria-required={field.required}
           aria-invalid={!!field.visibleErrorMessage}
           aria-describedby={error ? errorId : undefined}

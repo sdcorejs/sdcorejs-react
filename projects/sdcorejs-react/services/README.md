@@ -1,6 +1,6 @@
 # Application services
 
-The reference is Core Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` under `versions/v19/projects/sdcorejs-angular/services/`. Each row links the equivalent React module. The graph, key, envelope, cache, storage and overlay algorithms and related tests are adapted from this MIT-licensed source (see the package LICENSE). The React implementation has no Angular runtime dependency.
+The reference is Core Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` under `versions/v19/projects/sdcorejs-angular/services/`. Each row links the equivalent React module. The graph, key, envelope, cache, storage and overlay algorithms and related tests are adapted from this MIT-licensed source (see the package LICENSE). The React implementation has no Angular runtime dependency.
 
 | Reference source and specs | React contract | Defaults and behavior to check | Differences |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ The reference is Core Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` under `
 | `viewport/src/*.ts` | [SdViewportService](viewport/sd-viewport.md) | Breakpoints at 0, 768 and 1024 pixels | One snapshot replaces the signals |
 | `unsaved-changes/src/*.ts` | [SdUnsavedChangesService](unsaved-changes/sd-unsaved-changes.md) | One question per scope, page guard while something changed | A hook replaces the form adapter, the router guard stays with the application |
 
-The Excel row and the last five rows were compared with `4aa403a16790db3d544f3b005d49a7f01788a25b`.
+Every service except the date-time service [ran side by side](../../../scripts/parity/README.md#compare-side-by-side) with that revision. The date-time service has its own [comparison](date-time/sd-date-time.md).
 
 ## React scope
 

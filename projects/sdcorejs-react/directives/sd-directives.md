@@ -82,4 +82,4 @@ Source [Angular v19 directives](https://github.com/sdcorejs/sdcorejs-angular/tre
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [tests](src/directives.spec.tsx) cover timing, focus, Escape, copying and addresses. It has not been run side by side with Angular, on a real phone or with a screen reader.
+Verified at `4aa403a1`. The [tests](src/directives.spec.tsx) cover timing, focus, Escape, copying and addresses. The [same steps](../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../docs/parity/known-differences.md#found-side-by-side). A real phone and a screen reader have not been tested.

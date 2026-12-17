@@ -1,0 +1,273 @@
+// One demo per component. The Angular page has the same demos with the same names, properties and events.
+import { useSyncExternalStore } from 'react';
+import * as lib from '@sdcorejs/react';
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
+type Props = Record<string, any>;
+
+let current: { demo: string; props: Props } = { demo: '', props: {} };
+let listener = () => {};
+const ref: { current: Props | null } = { current: null };
+
+export const events: unknown[] = [];
+export const demoRef = () => ref.current;
+export function show(demo: string, props: Props) {
+  current = { demo, props };
+  listener();
+}
+export const patch = (props: Props) => show(current.demo, { ...current.props, ...props });
+
+const on = (name: string, value?: unknown) => void events.push(value === undefined ? name : [name, value]);
+const change = (name: string) => (value: unknown) => {
+  on(name, value);
+  patch({ [name]: value });
+};
+/** In place of a router. */
+const navigate = (url: string) => history.pushState(null, '', url);
+const layout = ({ panels }: lib.SplitterLayoutState) =>
+  panels.map(({ id, size, unit, collapsed }) => [id, Math.round(size * 1000) / 1000, unit, collapsed]);
+
+const demos: Record<string, (props: Props) => React.ReactNode> = {
+  view: (p) => <lib.SdView label={p.label} value={p.value} display={p.display} hyperlink={p.hyperlink} />,
+  viewSlots: (p) => (
+    <lib.SdView<string, { name: string }>
+      label="Nhãn"
+      value={p.value}
+      display={p.display}
+      selectedItems={p.selectedItems}
+      hyperlink={p.hyperlink}
+      renderLabel={() => <em>Nhãn riêng</em>}
+      renderValue={({ display, value, selectedItem, selectedItems }) => (
+        <b>
+          {display}/{value}/{selectedItem?.name}/{selectedItems?.length}
+        </b>
+      )}
+    />
+  ),
+  section: (p) => (
+    <lib.SdSection
+      ref={ref as React.Ref<lib.SdSectionRef>}
+      title={p.title}
+      subTitle={p.subTitle}
+      icon={p.icon}
+      collapsible={p.collapsible}
+      collapsed={p.collapsed ?? false}
+      hideHeader={p.hideHeader}
+      onCollapsedChange={change('collapsed')}
+      headerRight={
+        p.actions && (
+          <button type="button" onClick={() => on('action')}>
+            Sửa
+          </button>
+        )
+      }
+      footerLeft={<span>Chân trái</span>}
+      footerRight={<span>Chân phải</span>}
+    >
+      <p>Nội dung</p>
+    </lib.SdSection>
+  ),
+  sectionItem: (p) => (
+    <lib.SdSectionItem label={p.label} labelWidth={p.labelWidth}>
+      <b>Giá trị</b>
+    </lib.SdSectionItem>
+  ),
+  breadcrumb: (p) => (
+    <lib.SdBreadcrumb
+      items={p.items}
+      maxItems={p.maxItems}
+      ariaLabel={p.ariaLabel}
+      onSdItemActivate={(item, event) => {
+        on('activate', item.url ?? item.label);
+        event.preventDefault();
+        if (item.url) navigate(item.url);
+      }}
+    />
+  ),
+  tabs: (p) => (
+    <lib.SdTabGroup
+      ref={ref as unknown as React.Ref<lib.SdTabGroupRef>}
+      selectedIndex={p.selectedIndex ?? 0}
+      variant={p.variant}
+      preserveContent={p.preserveContent}
+      autoId={p.autoId}
+      syncQueryParams={p.syncQueryParams}
+      onSelectedIndexChange={change('selectedIndex')}
+      onTabClosed={({ index }) => {
+        on('tabClosed', index);
+        patch({ tabs: current.props.tabs.filter((_: unknown, i: number) => i !== index) });
+      }}
+    >
+      {p.tabs.map((tab: lib.SdTabProps) => (
+        <lib.SdTab
+          key={tab.label}
+          {...tab}
+          onClose={() => on('close', tab.label)}
+          onCloseError={(error) => on('closeError', (error as Error).message)}
+        >
+          <label>
+            Ô {tab.label} <input />
+          </label>
+        </lib.SdTab>
+      ))}
+    </lib.SdTabGroup>
+  ),
+  steps: (p) => (
+    <lib.SdStepper
+      ref={ref as unknown as React.Ref<lib.SdStepperRef>}
+      selectedIndex={p.selectedIndex ?? 0}
+      linear={p.linear}
+      orientation={p.orientation}
+      onSelectedIndexChange={change('selectedIndex')}
+      onSelectionChange={(event) => on('selection', [event.previouslySelectedIndex, event.selectedIndex])}
+    >
+      {p.steps.map(({ control, ...step }: lib.SdStepProps & { control?: lib.SdStepControl }) => (
+        <lib.SdStep
+          key={step.label}
+          {...step}
+          stepControl={control}
+          onSelectChange={() => on('step', step.label)}
+        >
+          <label>
+            Ô {step.label} <input />
+          </label>
+        </lib.SdStep>
+      ))}
+    </lib.SdStepper>
+  ),
+  splitter: (p) => (
+    <div style={{ width: 600, height: 300 }}>
+      <lib.SdSplitter
+        ref={ref as unknown as React.Ref<lib.SdSplitterRef>}
+        orientation={p.orientation}
+        disabled={p.disabled}
+        storageKey={p.storageKey}
+        keyboardStep={p.keyboardStep}
+        onResizeEnd={(value) => on('resizeEnd', layout(value))}
+        onLayoutChange={(value) => on('layout', layout(value))}
+        onCollapsedChange={({ panelId, collapsed }) => on('collapsed', [panelId, collapsed])}
+      >
+        {p.panels.map(({ id, ...panel }: lib.SdSplitterPanelProps & { id: string }) => (
+          <lib.SdSplitterPanel key={id} panelId={id} {...panel}>
+            <div id={'panel-' + id} style={{ height: '100%' }}>
+              {id}
+            </div>
+          </lib.SdSplitterPanel>
+        ))}
+      </lib.SdSplitter>
+    </div>
+  ),
+  anchor: (p) => (
+    <div style={{ height: 400 }}>
+      <lib.SdAnchor autoId={p.autoId} hideNav={p.hideNav} syncQueryParams={p.syncQueryParams}>
+        {p.items.map((item: { title: string; key?: string; height?: number }) => (
+          <lib.SdAnchorItem key={item.title} title={item.title} itemKey={item.key}>
+            <div style={{ height: item.height ?? 300 }}>Phần {item.title}</div>
+          </lib.SdAnchorItem>
+        ))}
+      </lib.SdAnchor>
+    </div>
+  ),
+  quickAction: (p) => (
+    <lib.SdQuickAction
+      opened={p.opened}
+      contained={p.contained}
+      message={<span>Đã chọn 2</span>}
+      action={
+        <button type="button" onClick={() => on('action')}>
+          Xóa
+        </button>
+      }
+    />
+  ),
+  jobProgress: (p) => (
+    <lib.SdJobProgress
+      state={p.state}
+      mode={p.mode}
+      title={p.title}
+      message={p.message}
+      showActions={p.showActions}
+      onSdCancel={() => on('cancel')}
+      onSdRetry={() => on('retry')}
+    />
+  ),
+  window: (p) => (
+    <>
+      <button type="button" onClick={() => ref.current?.open()}>
+        Mở
+      </button>
+      <lib.SdWindow
+        ref={ref as unknown as React.Ref<lib.SdWindowRef>}
+        title={p.title}
+        hideClose={p.hideClose}
+        beforeClose={p.beforeClose}
+        disableEscapeClose={p.disableEscapeClose}
+        onSdClosed={() => on('closed')}
+        onSdCloseError={(error) => on('closeError', (error as Error).message)}
+        onEditingChanged={(value) => on('editing', value)}
+        footerRight={
+          <button type="button" onClick={() => on('save')}>
+            Lưu
+          </button>
+        }
+      >
+        <label>
+          Tên <input />
+        </label>
+      </lib.SdWindow>
+    </>
+  ),
+  resizable: (p) => (
+    <lib.SdModalResizable
+      ref={ref as unknown as React.Ref<lib.SdWindowRef>}
+      title={p.title}
+      onSdClosed={() => on('closed')}
+    >
+      <label>
+        Tên <input />
+      </label>
+    </lib.SdModalResizable>
+  ),
+  tooltip: (p) => (
+    <>
+      <lib.SdTooltip content={p.content} position={p.position}>
+        <button type="button">Nút</button>
+      </lib.SdTooltip>
+      <button type="button">Khác</button>
+    </>
+  ),
+  hoverCopy: (p) => (
+    <lib.SdHoverCopy text={p.text} disabled={p.disabled}>
+      {p.text}
+    </lib.SdHoverCopy>
+  ),
+  href: (p) => (
+    <lib.SdHref url={p.url} onNavigate={({ url }) => navigate(url)}>
+      Liên kết
+    </lib.SdHref>
+  ),
+  device: () => (
+    <>
+      <lib.SdDesktop>
+        <span>Máy bàn</span>
+      </lib.SdDesktop>
+      <lib.SdMobile>
+        <span>Điện thoại</span>
+      </lib.SdMobile>
+    </>
+  ),
+  scroll: () => (
+    <lib.SdScroll style={{ height: 100, width: 300 }}>
+      <div style={{ height: 900, width: 900 }}>Dài</div>
+    </lib.SdScroll>
+  ),
+};
+
+export function Demo() {
+  const { demo, props } = useSyncExternalStore(
+    (listen) => ((listener = listen), () => {}),
+    () => current,
+  );
+  const Current = demos[demo];
+  return Current ? <Current key={demo} {...props} /> : null;
+}

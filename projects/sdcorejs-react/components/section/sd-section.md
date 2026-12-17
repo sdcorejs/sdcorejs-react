@@ -28,4 +28,4 @@ Source [Angular v19 section](https://github.com/sdcorejs/sdcorejs-angular/tree/4
 
 ## Status
 
-Partial. The public contract was compared with the source above, and the [component tests](src/section.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. It has not been run side by side with the Angular component. Firefox, Safari, phones and screen readers have not been tested.
+Partial. The section registry comes with the page pattern. The [component tests](src/section.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). Firefox, Safari, phones and screen readers have not been tested.

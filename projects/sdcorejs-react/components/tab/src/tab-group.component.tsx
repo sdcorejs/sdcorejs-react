@@ -44,13 +44,18 @@ export function SdTabGroup({
   const tabs = declaredChildren(children, SdTab);
   const [internal, update] = useState(0);
   const requested = selectedIndex ?? internal;
-  const index = Math.max(0, Math.min(requested, tabs.length - 1));
+  // A tab before the selected one came or went. The same tab stays selected, at its new place.
+  const [shown, remember] = useState<{ requested: number; key: string }>();
+  const moved = shown?.requested === requested ? tabs.findIndex((tab) => tab.key === shown.key) : -1;
+  const index = moved >= 0 ? moved : Math.max(0, Math.min(requested, tabs.length - 1));
   const preserve = fieldFlag(props.preserveContent);
   const list = useRef<HTMLDivElement>(null);
   const closing = useRef(new Set<string>());
   const [focused, focus] = useState<string>();
   const [visited, visit] = useState<readonly string[]>([]);
   const active = tabs[index]?.key;
+  if (active !== undefined && (active !== shown?.key || requested !== shown.requested))
+    remember({ requested, key: active });
   if (preserve && active !== undefined && !visited.includes(active)) visit([...visited, active]);
 
   function select(next: number) {
@@ -59,15 +64,15 @@ export function SdTabGroup({
     onSelectedIndexChange?.(next);
   }
   const clamp = (next: number) => Math.max(0, Math.min(Math.trunc(next) || 0, tabs.length - 1));
-  // Removing the last tabs can leave the selection past the end. Tell the owner which tab is shown.
-  const outside = tabs.length > 0 && requested >= tabs.length;
+  // The selection has moved, or removing the last tabs left it past the end. Tell the owner which tab is shown.
+  const corrected = tabs.length > 0 && (requested >= tabs.length || moved >= 0) && index !== requested;
   const correct = useRef(select);
   useEffect(() => {
     correct.current = select;
   });
   useEffect(() => {
-    if (outside) correct.current(tabs.length - 1);
-  }, [outside, tabs.length]);
+    if (corrected) correct.current(index);
+  }, [corrected, index]);
 
   const [initial] = useState(index);
   const sync = fieldFlag(props.syncQueryParams);

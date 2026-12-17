@@ -36,4 +36,4 @@ Source [Angular v19 services/viewport](https://github.com/sdcorejs/sdcorejs-angu
 
 ## Status
 
-Partial. The contract was compared with the source above, and the [service tests](viewport.service.spec.tsx) cover breakpoints, resizing, server rendering and cleanup. It has not been run side by side with Angular.
+Verified at `4aa403a1`. The [service tests](viewport.service.spec.tsx) cover breakpoints, resizing, server rendering and cleanup. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side).
