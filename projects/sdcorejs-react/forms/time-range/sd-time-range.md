@@ -1,6 +1,6 @@
 # SdTimeRange
 
-Compared [Angular v19 forms/time-range](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/time-range). The MIT value contract is shared with [time](../time/sd-time.md). The legend names the group. Each endpoint has a separate linked label and shares the same editor and picker metrics as a single time.
+Compared [Angular v19 forms/time-range](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/time-range). The MIT value contract is shared with [time](../time/sd-time.md). The legend names the group. Each endpoint has a separate linked label and shares the same editor and picker metrics as a single time.
 
 | Source | React contract |
 | --- | --- |
@@ -23,3 +23,9 @@ export function Shift() {
 ```
 
 A fieldset groups the two [time editors](../time/sd-time.md) under a single name in useSdForm. Each endpoint retains its own invalid text until corrected, cleared or replaced by a different external value. Setting allowOpenEnded permits a lone endpoint unless required is true. Clearing both through the ref publishes one object with both endpoints set to null. Use the ref to focus the first field or inspect formControl. Viewed mode renders a summary. The showcase route is `/#time-range`.
+
+## Source review
+
+Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17. Boolean properties accept an empty string and text such as `"false"`, like an HTML attribute. The automation id of the group is `forms-time-range-<autoId>`, and the endpoints add `-from` and `-to`. `renderLabel` and `renderView` replace the Angular templates of a static field. A static value reads `08:00 → 17:00`.
+
+The [attribute contract tests](../models/src/field-contract.spec.tsx) cover these points. The control has not been run side by side with Angular at this revision.

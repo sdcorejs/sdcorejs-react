@@ -1,7 +1,9 @@
 import { useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useSdI18n } from '../../../core/index.js';
+import { fieldFlag, type FieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl, type SdFormControl } from '../../models/index.js';
 import { FieldLabel } from '../../label/src/label.component.js';
+import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { safeViewLink } from '../../input/src/input.adapter.js';
 import { sdNormalizeTime } from '../../time/src/time-value.js';
 import { TimeEditor, minuteStep, type TimeProps, type EditorRef } from '../../time/src/time-editor.js';
@@ -12,7 +14,7 @@ export interface SdTimeRangeProps extends TimeProps<SdTimeRangeModelValue> {
   ref?: Ref<SdTimeRangeRef>;
   fromPlaceholder?: string;
   toPlaceholder?: string;
-  allowOpenEnded?: boolean;
+  allowOpenEnded?: FieldFlag;
 }
 export interface SdTimeRangeRef {
   readonly formControl: SdFormControl<SdTimeRangeModelValue>;
@@ -31,7 +33,9 @@ function useEndpoint(model: string | null | undefined) {
 }
 
 export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
-  const { model, label, helperText, autoId, min, max, allowOpenEnded } = props;
+  const { model, label, helperText, min, max } = props;
+  const allowOpenEnded = fieldFlag(props.allowOpenEnded);
+  const autoId = props.autoId ? 'forms-time-range-' + props.autoId : undefined;
   const { t } = useSdI18n();
   const id = 'R' + useId();
   const editor = useRef<EditorRef>(null);
@@ -60,6 +64,9 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
   const field = useSdFormControl<SdTimeRangeModelValue>({
     ...props,
     name: props.name ?? id,
+    disabled: fieldFlag(props.disabled),
+    readonly: fieldFlag(props.readonly),
+    required: fieldFlag(props.required),
     empty: !from.text.trim() || !to.text.trim(),
     requiredMessage: t('core.form.time-range.required'),
     validationError: reason
@@ -101,13 +108,23 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
     },
   }));
   const href = safeViewLink(props.hyperlink);
-  const summary = from.text || to.text ? (from.text || '…') + ' – ' + (to.text || '…') : '--';
+  const summary = from.text || to.text ? `${from.text} → ${to.text}` : '--';
   const names = { from: t('core.form.time-range.from'), to: t('core.form.time-range.to') };
   return (
-    <fieldset className="sd-time" aria-label={label || names.from + ' / ' + names.to}>
+    <fieldset
+      className="sd-time"
+      aria-label={label || names.from + ' / ' + names.to}
+      data-autoid={autoId}
+      data-disabled={field.disabled}
+      data-invalid={!!field.visibleErrorMessage}
+      data-empty={!from.text && !to.text}
+      data-value={sdSerializeDataValue(model)}
+      data-required={field.required}
+      data-error-message={field.errorMessage}
+    >
       {label && (
         <legend className="sd-field-legend">
-          {label}
+          {field.isViewed && props.renderLabel ? props.renderLabel(label) : label}
           {field.required && (
             <span className="sd-label__required" aria-hidden="true">
               {' '}
@@ -117,7 +134,9 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
         </legend>
       )}
       {field.isViewed ? (
-        href ? (
+        props.renderView ? (
+          props.renderView(model, summary)
+        ) : href ? (
           <a href={href}>{summary}</a>
         ) : (
           <span>{summary}</span>
@@ -134,12 +153,15 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
                 name={field.name + '-' + side}
                 label={label ? label + ': ' + names[side] : names[side]}
                 placeholder={side === 'from' ? props.fromPlaceholder : props.toPlaceholder}
-                autoId={autoId ? 'forms-time-' + autoId + '-' + side : undefined}
+                autoId={autoId ? autoId + '-' + side : undefined}
                 value={ends[side].text}
                 step={step}
                 inline={field.isInline}
                 appearance={props.appearance ?? props.form?.appearance}
-                clearable={props.clearable ?? true}
+                clearable={fieldFlag(props.clearable, true)}
+                required={field.required}
+                invalid={!!field.visibleErrorMessage}
+                message={field.errorMessage}
                 disabled={field.disabled}
                 readonly={field.readonly}
                 error={error}
@@ -158,7 +180,7 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
         <span
           id={id + '-note'}
           role={error ? 'alert' : undefined}
-          className={error && props.hideInlineError ? 'sd-input__hidden' : 'sd-input__details'}
+          className={error && fieldFlag(props.hideInlineError) ? 'sd-input__hidden' : 'sd-input__details'}
         >
           {error || helperText}
         </span>

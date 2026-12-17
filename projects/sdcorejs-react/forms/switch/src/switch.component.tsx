@@ -3,6 +3,7 @@ import { ConfigProvider, Switch } from 'antd';
 import { solidColor } from '../../../assets/theme.js';
 import { useSdCore } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl } from '../../models/index.js';
 import type { SdSwitchProps } from './switch.model.js';
 
@@ -23,8 +24,14 @@ export function SdSwitch({ ref, ...props }: SdSwitchProps) {
     i18n: { t },
   } = useSdCore();
   const track = solidColor(theme, color).background;
-  const field = useSdFormControl<boolean>({ ...props, model, name: props.name || id });
-  const error = props.hideInlineError ? undefined : field.visibleErrorMessage;
+  const field = useSdFormControl<boolean>({
+    ...props,
+    model,
+    name: props.name || id,
+    disabled: fieldFlag(props.disabled),
+    required: fieldFlag(props.required),
+  });
+  const error = fieldFlag(props.hideInlineError) ? undefined : field.visibleErrorMessage;
   useImperativeHandle(ref, () => ({
     formControl: field,
     connectorState: field,

@@ -9,6 +9,7 @@ import { TreeView } from '../../../components/tree/src/tree.component.js';
 import { useTreeSource } from '../../../components/tree/src/use-tree-source.js';
 import type { SdTreeOption } from '../../../components/tree/index.js';
 import { projectTree } from '../../../components/tree/src/tree-data.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl } from '../../models/index.js';
 import { SdSearchField } from '../../search-field/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
@@ -38,13 +39,13 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
     items = empty,
     tree = defaultTree,
     compareWith = Object.is,
-    multiple = false,
     size = 'md',
     label,
-    autoId,
     helperText,
-    clearable = true,
   } = props;
+  const multiple = fieldFlag(props.multiple);
+  const clearable = fieldFlag(props.clearable, true);
+  const autoId = props.autoId ? 'forms-tree-select-' + props.autoId : undefined;
   const { t } = useSdI18n();
   const generated = useId();
   const id = props.id || 'TS' + generated;
@@ -57,6 +58,9 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
   const field = useSdFormControl<SdTreeSelectModel<TKey>>({
     ...props,
     name: props.name ?? id,
+    disabled: fieldFlag(props.disabled),
+    readonly: fieldFlag(props.readonly),
+    required: fieldFlag(props.required),
     empty: !keys.length,
     requiredMessage: t('core.form.select.required'),
   });
@@ -235,7 +239,9 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
           <span
             id={hint}
             role={error ? 'alert' : undefined}
-            className={error ? (props.hideInlineError ? 'sd-input__hidden' : 'sd-input__error') : undefined}
+            className={
+              error ? (fieldFlag(props.hideInlineError) ? 'sd-input__hidden' : 'sd-input__error') : undefined
+            }
           >
             {error || helperText}
           </span>
@@ -246,7 +252,7 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
           id={id + '-picker'}
           className="sd-tree-select__panel"
           label={title}
-          autoId={autoId || undefined}
+          autoId={autoId}
           anchor=".sd-input__control"
           matchWidth
           focused={search}
@@ -258,7 +264,7 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
               model={query}
               ariaLabel={t('core.form.tree-select.search')}
               placeholder={t('core.form.tree-select.search')}
-              autoId={autoId ? autoId + '-search' : undefined}
+              autoId={props.autoId ? 'forms-input-' + props.autoId + '-search' : undefined}
               size="sm"
               clearable
               onModelChange={filter}
@@ -295,11 +301,13 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
             <SdButton
               size="sm"
               type="text"
+              autoId={props.autoId ? props.autoId + '-cancel' : undefined}
               title={t('core.form.tree-select.cancel')}
               onClick={() => dismiss(true)}
             />
             <SdButton
               size="sm"
+              autoId={props.autoId ? props.autoId + '-apply' : undefined}
               title={t('core.form.tree-select.apply')}
               color="primary"
               type="fill"

@@ -29,7 +29,7 @@ it('places its content inside the requested container and detaches on unmount', 
       Product
     </SdSideDrawer>,
   );
-  expect(host.querySelector('[data-autoid="product"]')).toHaveTextContent('Product');
+  expect(host.querySelector('[data-autoid="components-side-drawer-product"]')).toHaveTextContent('Product');
   app.unmount();
   expect(host).toBeEmptyDOMElement();
   host.remove();

@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import type { Size } from '@sdcorejs/utils/models';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type {
   ISdFormConfiguration,
   SdFormControl,
@@ -18,7 +19,10 @@ export interface SdTextareaRef {
 export interface SdTextareaProps
   extends
     ISdFormConfiguration,
-    Omit<SdFormControlOptions<string>, 'validationError' | 'empty' | 'requiredMessage'> {
+    Omit<
+      SdFormControlOptions<string>,
+      'validationError' | 'empty' | 'requiredMessage' | 'disabled' | 'readonly' | 'required'
+    > {
   ref?: Ref<SdTextareaRef>;
   autoId?: string | null;
   id?: string;
@@ -32,8 +36,11 @@ export interface SdTextareaProps
   floatLabel?: 'auto' | 'always';
   size?: Size;
   rows?: number;
-  autoHeight?: boolean;
-  hideInlineError?: boolean;
+  disabled?: FieldFlag;
+  readonly?: FieldFlag;
+  required?: FieldFlag;
+  autoHeight?: FieldFlag;
+  hideInlineError?: FieldFlag;
   minlength?: number | string | null;
   maxlength?: number | string | null;
   pattern?: string | null;

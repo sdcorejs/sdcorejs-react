@@ -1,9 +1,10 @@
-import { useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Input, type InputRef } from 'antd';
 import { ClockCircleOutlined, CloseOutlined } from '@ant-design/icons';
 import type { Size } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { ISdFormConfiguration, SdCustomValidator, SdForm, SdViewedInput } from '../../models/index.js';
 import { sdTimeToMinutes, sdNormalizeTime } from './time-value.js';
 import { TimePanel } from './time-panel.js';
@@ -19,15 +20,19 @@ export interface TimeProps<M> extends ISdFormConfiguration {
   min?: string | null;
   max?: string | null;
   step?: number | string | null;
-  required?: boolean;
-  clearable?: boolean;
-  disabled?: boolean;
-  readonly?: boolean;
+  required?: FieldFlag;
+  clearable?: FieldFlag;
+  disabled?: FieldFlag;
+  readonly?: FieldFlag;
   viewed?: SdViewedInput;
-  hideInlineError?: boolean;
+  hideInlineError?: FieldFlag;
   inlineError?: string;
   hyperlink?: string | null;
   validator?: SdCustomValidator<M>;
+  /** Replace the label of a static view. */
+  renderLabel?: (label: string | undefined) => ReactNode;
+  /** Replace the text of a static view. A custom view takes the place of hyperlink. */
+  renderView?: (value: M, text: string) => ReactNode;
   onModelChange?: (value: M) => void;
   onSdChange?: (value: M) => void;
   onSdFocus?: () => void;
@@ -46,17 +51,14 @@ function format(minutes: number) {
 }
 interface EditorProps extends Pick<
   TimeProps<string>,
-  | 'size'
-  | 'min'
-  | 'max'
-  | 'required'
-  | 'disabled'
-  | 'readonly'
-  | 'clearable'
-  | 'appearance'
-  | 'autoId'
-  | 'onSdFocus'
+  'size' | 'min' | 'max' | 'appearance' | 'autoId' | 'onSdFocus'
 > {
+  required: boolean;
+  disabled: boolean;
+  readonly: boolean;
+  clearable: boolean;
+  invalid: boolean;
+  message?: string;
   id: string;
   name: string;
   label: string;
@@ -77,6 +79,8 @@ export function TimeEditor({
   label,
   placeholder,
   error,
+  invalid,
+  message,
   description,
   value,
   step,
@@ -119,12 +123,19 @@ export function TimeEditor({
         readOnly={readonly}
         required={required}
         autoComplete="off"
+        autoCorrect="off"
+        inputMode="numeric"
+        maxLength={5}
         size={inputSizes[size ?? 'md']}
         variant={inline ? 'borderless' : appearance === 'fill' ? 'filled' : 'outlined'}
         classNames={{ root: 'sd-time__editor sd-input__control', input: 'sd-input__editor' }}
         data-autoid={autoId || undefined}
         data-value={value}
         data-empty={!value}
+        data-disabled={disabled}
+        data-required={required}
+        data-invalid={invalid}
+        data-error-message={message}
         status={error ? 'error' : undefined}
         aria-invalid={!!error}
         aria-describedby={description}

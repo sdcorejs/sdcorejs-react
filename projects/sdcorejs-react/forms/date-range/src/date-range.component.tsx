@@ -309,7 +309,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
       data-required={required}
       data-empty={!from || !to}
       data-value={sdSerializeDataValue(editor)}
-      data-invalid={field.invalid}
+      data-invalid={!!field.visibleErrorMessage}
       data-error-message={field.errorMessage}
       onBlur={(e) => {
         if (!active && (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget))) {

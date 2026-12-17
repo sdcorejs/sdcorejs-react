@@ -10,6 +10,7 @@ import {
 import { Button } from 'antd';
 import { SdLabel } from '../../label/index.js';
 import { useSdI18n } from '../../../core/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl } from '../../models/index.js';
 import { invalidItems, revealChoice, selectedValues } from './segmented.adapter.js';
 import type {
@@ -43,19 +44,11 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
   ref,
   ...props
 }: SdSegmentedProps<T>) {
-  const {
-    autoId,
-    label,
-    loading = false,
-    color = 'primary',
-    size = 'md',
-    type = 'light',
-    validator,
-    renderItem,
-  } = props;
+  const { autoId, label, color = 'primary', size = 'md', type = 'light', validator, renderItem } = props;
   const model = 'model' in props ? props.model : null;
   const { t } = useSdI18n();
   const id = 'sd-segmented-' + useId();
+  const loading = fieldFlag(props.loading);
   const items = props.items ?? [];
   const invalid = invalidItems(items);
   const choices = invalid ? [] : items;
@@ -66,6 +59,9 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
     ...props,
     model,
     name: props.name ?? id,
+    disabled: fieldFlag(props.disabled),
+    readonly: fieldFlag(props.readonly),
+    required: fieldFlag(props.required),
     validator: validate,
     requiredMessage: props.inlineError || t('core.form.segmented.required'),
   });

@@ -39,3 +39,9 @@ A ref exposes formControl, focus, open, cancel, applySelection, clear, filter, r
 Reviewed [Angular v19 tree-select](https://github.com/sdcorejs/sdcorejs-angular/tree/81176b46ae4ce4642163adc8b62b9a67483c4be8/versions/v19/projects/sdcorejs-angular/forms/tree-select), its template, component spec, tree and modal dependencies. React uses a render function in place of the template directive. The trigger uses an Ant Design read-only input with combobox semantics. React suppresses identical writes and drops obsolete drafts. Unknown keys display their string representations until loaded. Complete parity of the picker, custom content and nested lazy policies is still under review.
 
 The normalization helper was checked against the pinned function extracted from the TypeScript source. The comparison covered 288 cases across single and multiple modes, scalars, missing values and arrays with mixed keys. The [interaction tests](src/tree-select.component.spec.tsx) cover registration, disabled descendants, custom rendering, errors and retries, draft replacement and both selection modes.
+
+## Source review
+
+Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17. Boolean properties accept an empty string and text such as `"false"`, like an HTML attribute. The automation id is `forms-tree-select-<autoId>`. The search field and the two buttons of the panel derive theirs from the same value.
+
+The [attribute contract tests](../models/src/field-contract.spec.tsx) cover these points. The control has not been run side by side with Angular at this revision.

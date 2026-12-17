@@ -3,6 +3,7 @@ import { AutoComplete, Button, type RefSelectProps } from 'antd';
 import { PlusOutlined, SearchOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl } from '../../models/index.js';
 import { useSelectionActions } from '../../select/src/selection-actions.js';
 import { VirtualOptions, type VirtualOptionsRef } from '../../select/src/virtual-options.js';
@@ -20,9 +21,13 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
   const generated = useId();
   const id = props.id || 'A' + generated;
   const { model, limit = 100 } = props;
+  const virtualScroll = fieldFlag(props.virtualScroll);
   const field = useSdFormControl<string | number>({
     ...props,
     name: props.name ?? id,
+    disabled: fieldFlag(props.disabled),
+    readonly: fieldFlag(props.readonly),
+    required: fieldFlag(props.required),
     requiredMessage: t('core.form.autocomplete.required'),
   });
   const editable = !field.disabled && !field.readonly && !field.isViewed;
@@ -44,15 +49,13 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
       String(key).toLowerCase().includes(needle) ||
       itemDisplay(item).toLowerCase().includes(needle),
   );
-  const options = (props.virtualScroll || source.loader ? matches : matches.slice(0, limit)).map(
-    ([key, item]) => ({
-      item,
-      value: typeof key + '-' + String(key),
-      label: itemDisplay(item),
-      selected: key === model,
-      disabled: itemDisabled(item),
-    }),
-  );
+  const options = (virtualScroll || source.loader ? matches : matches.slice(0, limit)).map(([key, item]) => ({
+    item,
+    value: typeof key + '-' + String(key),
+    label: itemDisplay(item),
+    selected: key === model,
+    disabled: itemDisabled(item),
+  }));
   const filteredItems = options.map((option) => option.item);
   function close() {
     setComposition(undefined);
@@ -155,7 +158,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
       }}
       closedError={actions.closedError}
       extra={
-        props.addable &&
+        fieldFlag(props.addable) &&
         props.onSdAdd && (
           <Button
             htmlType="button"
@@ -175,14 +178,14 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         prefix={
           field.isInline ? undefined : <SearchOutlined className="sd-selection__search" aria-hidden="true" />
         }
-        options={props.virtualScroll ? [] : options}
+        options={virtualScroll ? [] : options}
         classNames={field.isInline ? { popup: { root: 'sd-selection__popup' } } : undefined}
         styles={field.isInline ? { popup: { root: { minWidth: 200 } } } : undefined}
         optionRender={({ data }) => (props.renderItem ? props.renderItem(data.item) : data.label)}
-        defaultActiveFirstOption={!props.virtualScroll}
+        defaultActiveFirstOption={!virtualScroll}
         popupRender={(menu) => (
           <SelectionPopup label={props['aria-label'] || props.label || props.placeholder || field.name}>
-            {props.virtualScroll && open && options.length > 0 ? (
+            {virtualScroll && open && options.length > 0 ? (
               <VirtualOptions
                 key={query}
                 ref={list}

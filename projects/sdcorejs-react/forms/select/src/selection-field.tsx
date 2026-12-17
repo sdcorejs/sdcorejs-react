@@ -1,3 +1,4 @@
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { FieldLabel } from '../../label/src/label.component.js';
 import { useLayoutEffect, useRef } from 'react';
 import type { CompositionEventHandler, KeyboardEventHandler, ReactNode } from 'react';
@@ -42,7 +43,7 @@ export function editorProps<T, V>(
         : ('outlined' as const),
     className: 'sd-input__control',
     style: { width: '100%' },
-    virtual: !!props.virtualScroll,
+    virtual: fieldFlag(props.virtualScroll),
     listItemHeight: props.itemSize ?? 36,
     listHeight: (props.itemSize ?? 36) * 7,
     onBlur: field.markAsTouched,
@@ -91,7 +92,10 @@ export function SelectionField<T, V>({
   const { display, selectedItems } = source;
   const href = safeViewLink(props.hyperlink);
   const error = field.touched && field.errorMessage;
-  const showClear = !required && !disabled && !readonly && (props.clearable ?? true) && !sdIsEmpty(model);
+  const hideInlineError = fieldFlag(props.hideInlineError);
+  const caption = props.renderLabel ? props.renderLabel(label) : label;
+  const showClear =
+    !required && !disabled && !readonly && fieldFlag(props.clearable, true) && !sdIsEmpty(model);
   const trigger = useRef<HTMLButtonElement>(null);
   const inline = isInline && !readonly && !disabled;
   useLayoutEffect(() => {
@@ -115,7 +119,7 @@ export function SelectionField<T, V>({
   if (isViewed || (isInline && readonly))
     return (
       <div className="sd-input sd-input--view">
-        {label && <span className="sd-input__label">{label}</span>}
+        {caption && <span className="sd-input__label">{caption}</span>}
         {view()}
         {closedError}
       </div>
@@ -123,7 +127,13 @@ export function SelectionField<T, V>({
   return (
     <div className="sd-input sd-selection" data-inline={isInline} data-size={props.size ?? 'md'}>
       <div className="sd-input__field">
-        {label && <FieldLabel id={id} label={label} required={required} />}
+        {props.renderLabel ? (
+          <label id={id + '-label'} htmlFor={id} className="sd-input__label">
+            {caption}
+          </label>
+        ) : (
+          label && <FieldLabel id={id} label={label} required={required} />
+        )}
         <div
           className="sd-selection__row"
           onKeyDownCapture={onKeyDownCapture}
@@ -182,7 +192,7 @@ export function SelectionField<T, V>({
             </button>
           )}
           {extra}
-          {error && props.hideInlineError && (
+          {error && hideInlineError && (
             <Tooltip title={error}>
               <ExclamationCircleOutlined className="sd-input__error" aria-hidden="true" />
             </Tooltip>
@@ -194,7 +204,7 @@ export function SelectionField<T, V>({
           <span
             role="alert"
             id={id + '-error'}
-            className={props.hideInlineError ? 'sd-input__hidden' : 'sd-input__error'}
+            className={hideInlineError ? 'sd-input__hidden' : 'sd-input__error'}
           >
             {error}
           </span>

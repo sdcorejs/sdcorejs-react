@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type KeyboardEventHandler, type ReactNode } from 'react';
 import { useSdI18n } from '../../../core/index.js';
+import { fieldFlag, type FieldFlag } from '../../models/src/field-flag.js';
 import type { SdSearchReadState } from './select.types.js';
 
 interface ActionOptions {
@@ -12,7 +13,7 @@ interface ActionOptions {
   footer?: ReactNode;
   source: { loading: boolean; readState: SdSearchReadState; retryRead: () => Promise<void> };
   props: {
-    hideReadError?: boolean;
+    hideReadError?: FieldFlag;
     renderDataState?: (state: SdSearchReadState, retry: () => Promise<void>) => ReactNode;
   };
 }
@@ -49,7 +50,7 @@ export function useSelectionActions({
   const area = useRef<HTMLDivElement>(null);
   const moving = useRef(false);
   const { loading, readState, retryRead } = source;
-  const failed = !loading && !props.hideReadError && readState.status === 'error';
+  const failed = !loading && !fieldFlag(props.hideReadError) && readState.status === 'error';
   const retry = async () => {
     if (disabled) return;
     if (open) focus();

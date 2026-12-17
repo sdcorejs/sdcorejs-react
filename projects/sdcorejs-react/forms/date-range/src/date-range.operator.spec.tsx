@@ -131,7 +131,9 @@ it('separates the editor pair, grouped data attributes and the transformed form'
   const group = screen.getByRole('group', { name: 'Dates' });
   expect(result.current.value).toEqual({ period: null });
   expect(group).toHaveAttribute('data-required', 'true');
-  expect(group).toHaveAttribute('data-invalid', 'true');
+  // Angular gates the automation state on touch or edit. The form is still invalid.
+  expect(result.current.invalid).toBe(true);
+  expect(group).toHaveAttribute('data-invalid', 'false');
   expect(group).toHaveAttribute('data-empty', 'true');
   expect(group).toHaveAttribute('data-disabled', 'false');
   expect(group).toHaveAttribute('data-autoid', 'forms-date-range-period');

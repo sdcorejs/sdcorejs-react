@@ -60,3 +60,9 @@ The [inline guide](../select/sd-select.md#inline-editing) and [tests](../select/
 ## Form state and validation
 
 The v19 `inputControl` owns text while `formControl` owns validation. Only a committed selection or a clear changes the registered value. Zero is a valid key. Clearing it sends null to the validator. A blur marks the control touched. Rechecking an external rule updates the error without editing the selection. See the [shared form contract](../select/sd-select.md#form-state-and-validation) and [state tests](../select/src/selection-state.spec.tsx).
+
+## Source review
+
+Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17. Boolean properties accept an empty string and text such as `"false"`, like an HTML attribute. `renderLabel` replaces the Angular label template. The full input and template behavior still needs a comparison.
+
+The [attribute contract tests](../models/src/field-contract.spec.tsx) cover these points. The control has not been run side by side with Angular at this revision.

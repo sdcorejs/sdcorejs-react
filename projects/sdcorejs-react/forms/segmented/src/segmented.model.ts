@@ -1,5 +1,6 @@
 import type { ReactNode, Ref } from 'react';
 import type { Color, Size } from '@sdcorejs/utils/models';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { SdCustomValidator, SdFormControl, SdFormControlOptions } from '../../models/index.js';
 
 /** Numeric keys must be finite. Keys of different types remain distinct. */
@@ -45,7 +46,7 @@ export interface SdSegmentedRef<T extends SdSegmentedValue = SdSegmentedValue> {
 /** Controlled choice group. Parent code owns any associated panels. */
 export interface SdSegmentedProps<T extends SdSegmentedValue = SdSegmentedValue> extends Pick<
   SdFormControlOptions<SdSegmentedModel<T>>,
-  'model' | 'form' | 'name' | 'disabled' | 'readonly' | 'required' | 'inlineError'
+  'model' | 'form' | 'name' | 'inlineError'
 > {
   ref?: Ref<SdSegmentedRef<T>>;
   autoId?: string | null;
@@ -56,7 +57,10 @@ export interface SdSegmentedProps<T extends SdSegmentedValue = SdSegmentedValue>
   type?: SdSegmentedType;
   items?: readonly SdSegmentedItem<T>[] | null;
   option?: SdSegmentedOption | null;
-  loading?: boolean;
+  disabled?: FieldFlag;
+  readonly?: FieldFlag;
+  required?: FieldFlag;
+  loading?: FieldFlag;
   validator?:
     SdCustomValidator<SdSegmentedModel<T>> | readonly SdCustomValidator<SdSegmentedModel<T>>[] | null;
   renderItem?: (context: SdSegmentedItemTemplateContext<T>) => ReactNode;

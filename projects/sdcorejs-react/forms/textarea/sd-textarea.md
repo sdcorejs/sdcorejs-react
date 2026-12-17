@@ -2,7 +2,7 @@
 
 ## Source contract
 
-Compared with Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` in `versions/v19/projects/sdcorejs-angular/forms/textarea/src/textarea.component.{ts,html,spec.ts}`. Status is partial.
+Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` in `versions/v19/projects/sdcorejs-angular/forms/textarea/src/textarea.component.{ts,html,spec.ts}`. Status is partial.
 
 | Angular behavior | React mapping | Check |
 | --- | --- | --- |
@@ -24,3 +24,9 @@ function Notes() {
 ```
 
 Use a ref for focus, blur, inline editing, form state and length checks. Ant owns auto-sizing. The React editor accepts strings, a suffix node and a label. Angular template directives and Material positioning are outside this adapter.
+
+## Source review
+
+Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17. `disabled`, `readonly`, `required`, `autoHeight` and `hideInlineError` accept an empty string and text such as `"false"`, like an HTML attribute.
+
+The [attribute contract tests](../models/src/field-contract.spec.tsx) cover these points. The control has not been run side by side with Angular at this revision.

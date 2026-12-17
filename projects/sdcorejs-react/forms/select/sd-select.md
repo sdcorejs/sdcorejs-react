@@ -121,3 +121,9 @@ The v19 contract comes from `normalizedValue`, the form sync effect, `onOpenedCh
 The selection element exposes `data-empty`, `data-value` and `data-invalid` for its form state. A dirty invalid field may report `data-invalid="true"` before its first blur. The linked message and `aria-invalid` wait for touch.
 
 Try “Kiểm tra tuyến giao hàng” on `/#select`. Check the initial form value, clear the choices, choose Huế to trigger a route error and reset the field. The [same example](../../../../showcase/src/editors.tsx) on `/#autocomplete` registers one scalar key.
+
+## Source review
+
+Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17. Boolean properties accept an empty string and text such as `"false"`, like an HTML attribute. `renderLabel` replaces the Angular label template. The select-all row has its own automation id. Combined search, the summary of several values and the footer layout still need a full comparison.
+
+The [attribute contract tests](../models/src/field-contract.spec.tsx) cover these points. The control has not been run side by side with Angular at this revision.

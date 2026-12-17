@@ -41,3 +41,9 @@ See [interaction tests](src/segmented.component.spec.tsx).
 The [v19 scrolling tests](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/segmented/src/segmented.keyboard-scroll.spec.ts) establish the focus and scrolling behavior. React keeps the Ant height, regular text weight and a separate field label. The inset ring fits the compact track. A selected filled choice uses its contrast text color for the ring. If selection changes a custom item's width, the control reveals the focused item after rendering.
 
 In the `#segmented` reporting example, tab to **Tháng 1**, press Right to skip the locked second month, then End. Focus moves to **Tháng 12** while January stays selected. Press Space, then Right. Both months remain selected and focus returns to January. The [browser tests](../../../../e2e/ant-fields.spec.ts) cover these transitions in both themes and at desktop and phone widths. Full form validation and icon rendering are separate review items.
+
+## Source review
+
+Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17. `disabled`, `readonly`, `required` and `loading` accept an empty string and text such as `"false"`, like an HTML attribute. Angular shows a missing required value at once. React waits until the field was edited or left.
+
+The [attribute contract tests](../models/src/field-contract.spec.tsx) cover these points. The control has not been run side by side with Angular at this revision.
