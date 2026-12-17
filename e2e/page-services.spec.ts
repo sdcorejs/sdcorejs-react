@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Locator, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const open = async (page: Page, route: string, mode: 'light' | 'dark' = 'light') => {
@@ -85,6 +85,35 @@ test('choices and dates work inside a question', async ({ page }) => {
   expect(violations).toEqual([]);
   await dialog.getByRole('button', { name: 'Có', exact: true }).click();
   await expect(page.locator('.feedback')).toHaveText('Trả lời: price');
+});
+
+test('a question stays in place while the pointer is down', async ({ page }) => {
+  await open(page, 'confirm');
+  const press = async (target: Locator) => {
+    let before = (await target.boundingBox())!;
+    await expect(async () => {
+      const last = before.y;
+      await page.waitForTimeout(100);
+      before = (await target.boundingBox())!;
+      expect(before.y).toBe(last);
+    }).toPass();
+    await page.mouse.move(before.x + before.width / 2, before.y + 3);
+    await page.mouse.down();
+    await page.waitForTimeout(80);
+    expect((await target.boundingBox())!.y).toBeCloseTo(before.y, 0);
+    await page.mouse.up();
+  };
+  const dialog = page.getByRole('dialog').first();
+  await button(page, 'Chọn một').click();
+  await expect(dialog.getByRole('radio').first()).toBeFocused();
+  await press(dialog.getByText('Hết hàng'));
+  await expect(dialog.getByRole('radio', { name: 'Hết hàng' })).toBeChecked();
+  await dialog.getByRole('button', { name: 'Có', exact: true }).click();
+  await expect(page.locator('.feedback')).toHaveText('Trả lời: stock');
+  await button(page, 'Chọn ngày').click();
+  await expect(dialog.getByRole('textbox')).toBeFocused();
+  await press(dialog.getByRole('button', { name: 'Không', exact: true }));
+  await expect(page.locator('.feedback')).toHaveText('Đã hủy');
 });
 
 test('a sheet is only as tall as its question', async ({ page }) => {

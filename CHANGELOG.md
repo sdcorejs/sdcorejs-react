@@ -29,6 +29,11 @@ Added:
 - `SdTable`: a filter bar (`filter.mode`), quick search (`filter.quickSearch`), actions for selected rows (`selector.actions`, `selector.message`) and phone cards (`mobile`).
 - `SdInput.prefix`, `SdTree.selectionCounts` and common periods in `SdDateRange`.
 
+Fixed:
+
+- `data-invalid` of `SdDate` and `SdDatetime` follows the visible error, as in the other fields.
+- `SdRadio`, `SdCheckbox` and `SdSwitch` show no error while their own label is pressed. In a centered dialog the error moved the label and the click was lost.
+
 ## 0.1.0-beta.0 · Showcase preview
 
 - The showcase uses the package version for its header and local installation instructions on desktop and mobile.

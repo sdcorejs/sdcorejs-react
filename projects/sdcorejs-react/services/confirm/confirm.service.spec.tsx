@@ -120,6 +120,18 @@ it('asks for a date and a date with time', async () => {
   expect(within(time.dialog).getByRole('textbox', { name: /Pickup/ })).toHaveValue('');
 });
 
+it('shows no error while the cancel button is pressed', async () => {
+  const user = userEvent.setup();
+  const { ask } = setup();
+  const { refusal, dialog } = await ask(({ withDate }) => withDate('When?', { required: true }));
+  await waitFor(() => expect(within(dialog).getByRole('textbox')).toHaveFocus());
+  const cancel = within(dialog).getByRole('button', { name: 'No' });
+  await user.pointer({ keys: '[MouseLeft>]', target: cancel });
+  expect(within(dialog).queryByRole('alert')).toBeNull();
+  await user.pointer({ keys: '[/MouseLeft]', target: cancel });
+  await waitFor(() => expect(refusal).toHaveBeenCalledWith('CANCEL'));
+});
+
 it('uses a sheet with the main action on top on a phone', async () => {
   const { ask } = setup({ width: 390 });
   const { dialog } = await ask(({ confirm }) => confirm('Leave?'));

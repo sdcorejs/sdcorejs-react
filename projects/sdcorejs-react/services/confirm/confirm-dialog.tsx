@@ -141,7 +141,13 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
     />
   );
   const no: ReactNode = (
-    <span key="no" className="sd-confirm__no" ref={field ? undefined : focusFirst}>
+    <span
+      key="no"
+      className="sd-confirm__no"
+      ref={field ? undefined : focusFirst}
+      // Leaving the field would show its error and move this button under the pointer.
+      onMouseDown={(event) => event.preventDefault()}
+    >
       <SdButton
         autoId="confirm-cancel"
         size={size}

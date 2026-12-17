@@ -6,6 +6,7 @@ import { solidColor } from '../../../assets/theme.js';
 import { useSdCore } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
+import { keepFocusOnLabelPress } from '../../models/src/label-press.js';
 import { useSdFormControl } from '../../models/index.js';
 import type { SdRadioProps, SdRadioRef, SdRadioValue } from './radio.model.js';
 
@@ -91,7 +92,7 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
   }
 
   return (
-    <div className={hostClass}>
+    <div className={hostClass} onMouseDown={keepFocusOnLabelPress}>
       {label && (
         <div className="sd-field-legend" id={labelId}>
           {label}
