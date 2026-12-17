@@ -53,6 +53,8 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 ## Request and persistence scope
 
+[The task service](checkpoints/P04-STRUCTURE.md) implements P05-020 for polling, server-sent events and manual progress, and P05-012, P05-016, P05-021 and P05-022. The provider shows messages and questions, which covers their part of P05-004. Injection tokens, the router guard and the form adapter have Angular-only decisions. The reviews stay open until each service has run side by side with Angular, and the task service against a real server. P05-018 is complete, because it holds internal helpers for the Angular router.
+
 [P05 request and persistence](checkpoints/P05-SERVICES.md) verifies retry, timeout, interceptors, cancellation, overlay lifetime, invalidation, restoration and shared graph identity for P05-002 and P05-003. The service provider is covered by Strict Mode and SSR tests. Continue P05-001 with error boundary integration. The five subpackage mappings stay partial.
 
 [P05 date-time](checkpoints/P05-ZONE.md) supports the upcoming calendar controls. The time service uses the configured IANA zone and @sdcorejs/utils 1.3.2. The user-facing contract is distinct from the private Angular injection helpers. See the [conversion matrix](../../projects/sdcorejs-react/services/date-time/sd-date-time.md).

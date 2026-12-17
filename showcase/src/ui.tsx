@@ -1,5 +1,5 @@
 import { CheckOutlined, CopyOutlined, ReloadOutlined, CodeOutlined, EyeOutlined } from '@ant-design/icons';
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import meta from 'virtual:sd-api';
 import type { Member } from './metadata';
 
@@ -171,18 +171,36 @@ function Members({ title, items }: { title: string; items: Member[] }) {
     </section>
   );
 }
-export function Reference({ name, path, children }: { name: string; path: string; children?: ReactNode }) {
-  const api = meta.api[name + 'Props'] ?? [];
+export function Reference({
+  name,
+  path,
+  parts = [],
+  children,
+}: {
+  name: string;
+  path: string;
+  /** Components that are only used inside the main one. */
+  parts?: readonly string[];
+  children?: ReactNode;
+}) {
   const methods = meta.api[name + 'Ref'] ?? [];
   const entry = meta.parity.find((x) => x.name === name || x.name === name + 'Component');
   return (
     <>
       <h2>Import</h2>
-      <Snippet code={`import { ${name} } from '@sdcorejs/react/${path}';`} />
+      <Snippet code={`import { ${[name, ...parts].join(', ')} } from '@sdcorejs/react/${path}';`} />
       {children}
       <h2>API</h2>
-      <Members title="Thuộc tính" items={api.filter((m) => !m.name.startsWith('on'))} />
-      <Members title="Sự kiện" items={api.filter((m) => m.name.startsWith('on'))} />
+      {[name, ...parts].map((part) => {
+        const api = meta.api[part + 'Props'] ?? [];
+        const owner = part === name ? '' : ' của ' + part;
+        return (
+          <Fragment key={part}>
+            <Members title={'Thuộc tính' + owner} items={api.filter((m) => !m.name.startsWith('on'))} />
+            <Members title={'Sự kiện' + owner} items={api.filter((m) => m.name.startsWith('on'))} />
+          </Fragment>
+        );
+      })}
       <Members title="Phương thức" items={methods} />
       {entry && (
         <p className="note">

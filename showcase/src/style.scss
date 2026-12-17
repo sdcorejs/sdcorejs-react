@@ -93,7 +93,7 @@ body {
   .tools,
   .locale,
   .icon,
-  nav a,
+  aside nav a,
   .search,
   .crumb,
   .toolbar,
@@ -167,7 +167,7 @@ body {
     top: 10px;
   }
   .icon:hover,
-  nav a:hover,
+  aside nav a:hover,
   .actions button:hover {
     background: var(--soft);
   }
@@ -211,7 +211,7 @@ body {
     font-weight: 700;
     margin: 27px 0 8px 12px;
   }
-  nav a {
+  aside nav a {
     padding: 9px 12px;
     border-radius: 8px;
     color: var(--fg);
@@ -220,15 +220,15 @@ body {
     gap: 12px;
     margin-bottom: 2px;
   }
-  nav a .anticon {
+  aside nav a .anticon {
     font-size: 16px;
   }
-  nav a[aria-current] {
+  aside nav a[aria-current] {
     background: var(--active);
     color: var(--accent);
     font-weight: 650;
   }
-  nav a .anticon-right {
+  aside nav a .anticon-right {
     margin-left: auto;
     font-size: 10px;
   }
@@ -264,7 +264,9 @@ body {
   }
   h1 {
     margin: 14px 0 6px;
-    font-size: clamp(32px, 3vw, 42px);
+    // The longest service name has to fit a phone.
+    font-size: min(42px, max(clamp(24px, 7vw, 32px), 3vw));
+    overflow-wrap: anywhere;
   }
   h2 {
     font-size: 23px;
@@ -803,5 +805,46 @@ body {
   #service-host {
     position: relative;
     padding: 12px;
+  }
+}
+// Also used inside overlays, which render outside the shell.
+.demo-grid,
+.demo-stack,
+.demo-chapter {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+.demo-grid {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.demo-frame {
+  width: 100%;
+  height: 320px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.demo-pad,
+.demo-frame .sd-anchor {
+  padding: 16px;
+}
+.demo-pad {
+  display: grid;
+  gap: 12px;
+}
+.demo-chapter {
+  padding-bottom: 32px;
+  h2 {
+    margin: 0;
+    font-size: 17px;
   }
 }

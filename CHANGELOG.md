@@ -11,8 +11,21 @@ Changed defaults, worth a visual check in applications that use the preview:
 - `SdCheckbox` draws 16 and 20 px squares at the medium and large sizes.
 - The time, tree selection and badge pickers open under their field instead of in a dialog.
 
+Changed automation ids, to match the Angular package. Update selectors in end-to-end tests:
+
+- `SdModal` and `SdSideDrawer` use `components-modal-<autoId>` and `components-side-drawer-<autoId>`.
+- `SdTimeRange` uses `forms-time-range-<autoId>`, with `-from` and `-to` for its two fields.
+- `SdTreeSelect` uses `forms-tree-select-<autoId>`.
+
 Added:
 
+- `SdView`, `SdSection`, `SdBreadcrumb`, `SdTabGroup`, `SdStepper`, `SdSplitter`, `SdAnchor`, `SdQuickAction`, `SdJobProgress` and `SdWindow`. `SdModalResizable` is the earlier name of `SdWindow` and is deprecated.
+- `SdNotifyService`, `SdConfirmService`, `SdViewportService` and `SdUnsavedChangesService`, each with a hook. `SdServicesProvider` shows their messages and questions. Put it inside `SdCoreProvider`. An inner provider shares these four services with the outer one.
+- `title` of `SdModal` accepts a React node.
+- `SdTaskService` and `useSdTask` follow jobs on the server by polling, server-sent events or manual updates.
+- `renderLabel` for `SdSelect`, `SdAutocomplete`, `SdTime` and `SdTimeRange`, and `renderView` for the two time fields.
+- Flags such as `disabled` and `required` accept an empty string and text such as `"false"` in the segmented, switch, text area, time, tree selection, select and autocomplete fields.
+- More icon names work in every component, including Lucide names.
 - `SdTable`: a filter bar (`filter.mode`), quick search (`filter.quickSearch`), actions for selected rows (`selector.actions`, `selector.message`) and phone cards (`mobile`).
 - `SdInput.prefix`, `SdTree.selectionCounts` and common periods in `SdDateRange`.
 

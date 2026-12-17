@@ -29,3 +29,15 @@
 @use './forms/chip-calendar/src/chip-calendar.component';
 @use './forms/scan-input/src/scan-input.component';
 @use './forms/search-field/src/search-field.component';
+@use './components/view/src/view.component';
+@use './components/section/src/section.component';
+@use './components/breadcrumb/src/breadcrumb.component';
+@use './components/tab/src/tab.component';
+@use './components/stepper/src/stepper.component';
+@use './components/splitter/src/splitter.component';
+@use './components/anchor/src/anchor.component';
+@use './components/quick-action/src/quick-action.component';
+@use './components/job-progress/src/job-progress.component';
+@use './components/window/src/window.component';
+@use './services/notify/notify';
+@use './services/confirm/confirm';

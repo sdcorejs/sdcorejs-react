@@ -1,0 +1,145 @@
+import { test, expect, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const open = async (page: Page, route: string, mode: 'light' | 'dark' = 'light') => {
+  await page.goto('/#' + route);
+  const dark = page.getByRole('button', { name: 'Chế độ tối' });
+  if (mode === 'dark' && (await dark.count())) await dark.click();
+  await expect(page.locator('[data-sd-theme]').first()).toHaveAttribute('data-sd-theme', mode);
+  await expect(page.locator('.stage-inner')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+};
+const settled = (page: Page, selector: string) =>
+  page
+    .locator(selector)
+    .first()
+    .evaluate((node) =>
+      Promise.all(node.getAnimations({ subtree: true }).map(({ finished }) => finished.catch(() => null))),
+    );
+const button = (page: Page, name: string) => page.locator('.stage-inner').getByRole('button', { name });
+
+test('messages are readable, announced and stay while they are used', async ({ page }) => {
+  for (const mode of ['light', 'dark'] as const) {
+    await open(page, 'notify', mode);
+    await page.getByText('Giữ tới khi đóng').click();
+    await button(page, 'Hiện thông báo').click();
+    await button(page, 'Có thao tác').click();
+    await button(page, 'Nhiều lỗi cùng lúc').click();
+    const toasts = page.locator('.sd-toast');
+    await expect(toasts).toHaveCount(3);
+    await expect(page.locator('.sd-notify').getByRole('alert')).toContainText('Chưa thể tạo đơn (3)');
+    await expect(page.locator('.sd-notify').getByRole('status')).toContainText('Đã lưu đơn hàng DH-1042');
+    await settled(page, '.sd-notify');
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations, mode).toEqual([]);
+    const box = (await toasts.first().boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await toasts.first().getByRole('button', { name: 'Hiện thêm (1)' }).click();
+    await expect(toasts.first().getByRole('listitem')).toHaveCount(3);
+    await toasts.first().getByRole('button', { name: 'Đóng thông báo' }).click();
+    await expect(toasts).toHaveCount(2);
+    await page.reload();
+  }
+});
+
+test('a question answers, cancels and returns the focus', async ({ page }) => {
+  for (const mode of ['light', 'dark'] as const) {
+    await open(page, 'confirm', mode);
+    const trigger = button(page, 'Xóa đơn hàng');
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: 'Xóa đơn DH-1042?' });
+    await expect(dialog.getByRole('button', { name: 'Hủy bỏ' })).toBeFocused();
+    await settled(page, '.sd-confirm');
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations, mode).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('button', { name: 'Hủy bỏ' }).click();
+    await expect(page.locator('.feedback')).toHaveText('Đã hủy');
+    await expect(trigger).toBeFocused();
+  }
+  await button(page, 'Nhập lý do').click();
+  const dialog = page.getByRole('dialog', { name: 'Từ chối đơn DH-1042' });
+  await expect(dialog.getByRole('textbox')).toBeFocused();
+  const accept = dialog.getByRole('button', { name: 'Từ chối' });
+  await expect(accept).toBeDisabled();
+  await page.keyboard.type('Sai giá');
+  await accept.click();
+  await expect(page.locator('.feedback')).toHaveText('Trả lời: Sai giá');
+});
+
+test('choices and dates work inside a question', async ({ page }) => {
+  await open(page, 'confirm');
+  await button(page, 'Chọn một').click();
+  let dialog = page.getByRole('dialog');
+  await dialog.getByText('Hết hàng').click();
+  await dialog.getByRole('button', { name: 'Có', exact: true }).click();
+  await expect(page.locator('.feedback')).toHaveText('Trả lời: stock');
+  await button(page, 'Chọn từ danh sách').click();
+  dialog = page.getByRole('dialog').first();
+  await dialog.getByRole('combobox').click();
+  await page.getByRole('option', { name: 'Sai giá' }).click();
+  await settled(page, '.sd-confirm');
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toEqual([]);
+  await dialog.getByRole('button', { name: 'Có', exact: true }).click();
+  await expect(page.locator('.feedback')).toHaveText('Trả lời: price');
+});
+
+test('a sheet is only as tall as its question', async ({ page }) => {
+  await open(page, 'confirm');
+  await page.getByRole('group', { name: 'view' }).getByRole('button', { name: 'bottom-sheet' }).click();
+  await button(page, 'Xóa đơn hàng').click();
+  const dialog = page.getByRole('dialog', { name: 'Xóa đơn DH-1042?' });
+  await expect(dialog.getByRole('button', { name: 'Hủy bỏ' })).toBeFocused();
+  await settled(page, '.sd-confirm');
+  const height = page.viewportSize()!.height;
+  const box = (await dialog.boundingBox())!;
+  expect(Math.round(box.y + box.height)).toBe(height);
+  expect(box.height).toBeLessThan(height * 0.5);
+  const [first, second] = await dialog.getByRole('button').all();
+  expect((await first!.boundingBox())!.y).toBeLessThan((await second!.boundingBox())!.y);
+  await first!.click();
+  await expect(page.locator('.feedback')).toHaveText('Đã đồng ý');
+});
+
+test('a dialog with unsaved changes asks before it closes and the browser asks before it leaves', async ({
+  page,
+}) => {
+  await open(page, 'unsaved-changes');
+  await button(page, 'Sửa khách hàng').click();
+  const form = page.getByRole('dialog', { name: 'Sửa khách hàng' });
+  await form.getByLabel('Họ tên').fill('Nguyễn Thu Hà');
+  await form.locator('.ant-modal-close').click();
+  const question = page.getByRole('dialog', { name: 'Rời khỏi biểu mẫu?' });
+  await expect(question.getByRole('radio', { name: 'Lưu rồi rời đi' })).toBeFocused();
+  await question.getByRole('button', { name: 'Ở lại' }).click();
+  await expect(question).toBeHidden();
+  await expect(form.getByLabel('Họ tên')).toHaveValue('Nguyễn Thu Hà');
+  const asked = page.waitForEvent('dialog');
+  const leaving = page.evaluate(() => location.reload());
+  const prompt = await asked;
+  expect(prompt.type()).toBe('beforeunload');
+  await prompt.dismiss();
+  await leaving.catch(() => null);
+  await form.locator('.ant-modal-close').click();
+  await question.getByText('Bỏ thay đổi').click();
+  await question.getByRole('button', { name: 'Tiếp tục' }).click();
+  await expect(form).toBeHidden();
+  await expect(page.locator('.stage-inner')).toContainText('Nguyễn Hà');
+  await expect(page.locator('.stage-inner')).toContainText('Đã bỏ thay đổi');
+});
+
+test('the breakpoint follows the window', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await open(page, 'viewport');
+  const stage = page.locator('.stage-inner');
+  await expect(stage).toContainText('thuộc nhóm máy tính');
+  await page.setViewportSize({ width: 900, height: 800 });
+  await expect(stage).toContainText('máy tính bảng');
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(stage).toContainText('điện thoại');
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toEqual([]);
+});

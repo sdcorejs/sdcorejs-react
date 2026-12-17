@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, type ReactNode, type RefObject } from 'react';
 import { Modal, Drawer } from 'antd';
 import type { Color } from '@sdcorejs/utils/models';
 import {
@@ -13,7 +13,8 @@ import {
 } from './overlay.js';
 export type SdModalBeforeClose = () => boolean | Promise<boolean>;
 export type SdModalRef = OverlayRef;
-export interface SdModalProps extends OverlayProps {
+export interface SdModalProps extends Omit<OverlayProps, 'title'> {
+  title?: ReactNode;
   /** Preferred element inside the dialog after Ant Design establishes its focus trap. */
   initialFocusRef?: RefObject<HTMLElement | null>;
   color?: Color | null;
@@ -62,7 +63,11 @@ export function SdModal({ ref, ...props }: SdModalProps) {
     focusable: { trap: true, focusTriggerAfterClose: true },
     rootClassName: 'sd-modal ' + names(modalClass),
   };
-  const content = <OverlayContent autoId={props.autoId}>{props.children}</OverlayContent>;
+  const content = (
+    <OverlayContent autoId={props.autoId && 'components-modal-' + props.autoId}>
+      {props.children}
+    </OverlayContent>
+  );
   if (view === 'bottom-sheet')
     return (
       <Drawer

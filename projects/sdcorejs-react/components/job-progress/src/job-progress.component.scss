@@ -1,0 +1,119 @@
+.sd-job-progress {
+  --accent: var(--sd-primary);
+  --ink: var(--sd-primary-dark);
+  &[data-status='succeeded'] {
+    --accent: var(--sd-success-dot);
+    --ink: var(--sd-success-dark);
+  }
+  &[data-status='failed'] {
+    --accent: var(--sd-error-dot);
+    --ink: var(--sd-error-dark);
+  }
+  &[data-status='cancelled'],
+  &[data-status='idle'] {
+    --accent: var(--sd-border-strong);
+    --ink: var(--sd-text-secondary);
+  }
+  min-width: 0;
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sd-text);
+  &__panel {
+    display: grid;
+    gap: 8px;
+    padding: 12px 16px;
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-panel-radius);
+    background: var(--sd-surface);
+  }
+  &__header {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 8px;
+    min-width: 0;
+  }
+  &__title {
+    min-width: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  &__status {
+    font-size: 13px;
+    color: var(--ink);
+  }
+  &__percentage {
+    margin-inline-start: auto;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--sd-text-secondary);
+  }
+  &__track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--sd-text) 10%, var(--sd-surface));
+    > span {
+      display: block;
+      width: 30%;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--accent);
+      transition: width 160ms ease;
+    }
+    &[data-indeterminate='true'] > span {
+      animation: sd-job-progress-pass 1.2s ease-in-out infinite;
+    }
+  }
+  &__message,
+  &__error {
+    overflow-wrap: anywhere;
+  }
+  &__message {
+    color: var(--sd-text-secondary);
+  }
+  &__error {
+    color: var(--sd-error-dark);
+  }
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  &[data-mode='compact'] &__panel {
+    grid-template-columns: minmax(0, 1fr) minmax(80px, 30%);
+    align-items: center;
+    padding: 8px 12px;
+  }
+  &[data-mode='compact'] &__actions,
+  &[data-mode='compact'] &__error {
+    grid-column: 1 / -1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &__track > span {
+      transition: none;
+    }
+    &__track[data-indeterminate='true'] > span {
+      width: 100%;
+      opacity: 0.4;
+      animation: none;
+    }
+  }
+  @media (forced-colors: active) {
+    &__track {
+      border: 1px solid CanvasText;
+      > span {
+        background: Highlight;
+      }
+    }
+  }
+}
+@keyframes sd-job-progress-pass {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(380%);
+  }
+}

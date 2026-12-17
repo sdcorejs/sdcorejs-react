@@ -10,6 +10,13 @@ The reference is Core Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` under `
 | `storage/src/storage.service.ts`, `storage.model.ts` | [SdStorageService](storage/sd-storage.md) | Local by default, explicit namespace, version, silent writes, refresh, defaults, unavailable storage | Injectable storage adapter and subscriptions |
 | `persistence/src/{graph-serializer,persistence-key,persistence-envelope,storage-adapter}.ts` | [SdGraphSerializer and adapters](persistence/sd-persistence.md) | Version 1, shared references, bounded parsing, tombstones and corruption | Optional browser document passed directly |
 | `loading/src/loading.service.ts`, `loading-rendering.spec.ts` | [SdLoadingService](loading/sd-loading.md) | Body by default, reference-counted overlays, original aria-busy restored on final release | Explicit teardown and document, reduced-motion support |
+| `task/src/*.ts` | [SdTaskService](task/sd-task.md) | Polling, server-sent events, retries and shared owners | One snapshot per task replaces the signals |
+| `notify/src/*.ts` | [SdNotifyService](notify/sd-notify.md) | Five messages, half a second to collect errors, 3000 and 5000 ms | React nodes replace sanitized HTML |
+| `confirm/src/lib/confirm.service.ts` | [SdConfirmService](confirm/sd-confirm.md) | Six questions, rejects with `'CANCEL'` | React nodes replace HTML, sheet by window width |
+| `viewport/src/*.ts` | [SdViewportService](viewport/sd-viewport.md) | Breakpoints at 0, 768 and 1024 pixels | One snapshot replaces the signals |
+| `unsaved-changes/src/*.ts` | [SdUnsavedChangesService](unsaved-changes/sd-unsaved-changes.md) | One question per scope, page guard while something changed | A hook replaces the form adapter, the router guard stays with the application |
+
+The last five rows were compared with `4aa403a16790db3d544f3b005d49a7f01788a25b`.
 
 ## React scope
 
@@ -33,4 +40,4 @@ export function Orders() {
 }
 ```
 
-Keep configuration identity stable. Replacing it creates a fresh service scope. Nested providers have separate in-memory state. Browser storage is shared by origin, so use different namespaces for different applications or accounts. Each hook requires a provider. Standalone classes require explicit `destroy()` on teardown. Network requests begin only on explicit calls. Do not create handles or start tasks during render.
+Keep configuration identity stable. Replacing it creates a fresh service scope. Nested providers have separate in-memory state, except for messages, questions, the viewport and unsaved changes. A page has one set of these, so an inner provider uses those of the outer one. Browser storage is shared by origin, so use different namespaces for different applications or accounts. Each hook requires a provider. Standalone classes require explicit `destroy()` on teardown. Network requests begin only on explicit calls. Do not create handles or start tasks during render.

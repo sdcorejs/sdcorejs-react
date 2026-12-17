@@ -67,7 +67,11 @@ export default defineConfig({
           groups: [
             { name: 'reference', test: /virtual:sd-api/ },
             { name: 'react', test: /node_modules\/(?:react|react-dom|scheduler)\// },
-            { name: 'icons', test: /node_modules\/@ant-design\/icons/ },
+            // With their helpers. Otherwise this chunk and the one of the library import each other.
+            {
+              name: 'icons',
+              test: /node_modules\/(?:@ant-design\/(?:icons|icons-svg|colors|fast-color)|@rc-component\/util|clsx|is-mobile|react-is)\//,
+            },
             ...['vi', 'en', 'zh', 'ko', 'ja'].map((locale) => ({
               name: 'messages-' + locale,
               test: new RegExp('/dist/i18n/locales/' + locale + '/'),

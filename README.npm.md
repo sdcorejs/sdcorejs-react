@@ -59,7 +59,7 @@ export function App() {
 - `useSdConfiguration()` trả về cấu hình đã áp dụng cho cây con. Gán đối tượng cấu hình mới khi thay đổi.
 - `useSdI18n()` cung cấp hàm `t` kiểm tra khóa dịch. Các ngôn ngữ hiện có gồm vi, en, ja, ko và zh. Mặc định là vi. Cả năm bộ thông điệp đều được tải cùng provider.
 - `useSdTheme()` đọc chế độ sáng hoặc tối và các biến giao diện. Với portal tự tạo, bảo đảm biến CSS có hiệu lực ở nơi hiển thị.
-- `SdServicesProvider` cấp API, cache, lưu trữ và trạng thái tải theo phạm vi. Dùng cấu hình ổn định và namespace riêng theo tài khoản. Dọn dẹp các handle do ứng dụng tạo khi ngừng sử dụng.
+- `SdServicesProvider` cấp API, cache, lưu trữ và trạng thái tải theo phạm vi. Nó cũng hiển thị thông báo, câu hỏi xác nhận và cảnh báo chưa lưu. Đặt nó bên trong `SdCoreProvider`. Dùng cấu hình ổn định và namespace riêng theo tài khoản. Dọn dẹp các handle do ứng dụng tạo khi ngừng sử dụng.
 
 ## Từ Angular sang React
 

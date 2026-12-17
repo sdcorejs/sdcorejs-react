@@ -162,6 +162,7 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.notify.show-more': '더 보기 ({count})',
   'core.notify.show-less': '접기',
   'core.notify.close': '알림 닫기',
+  'core.notify.region': '알림',
 
   // ---- Service: confirm ----
   'core.confirm.title': '확인',
@@ -261,6 +262,7 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.section.expand': '{title} 펼치기',
   'core.component.section.collapse': '{title} 접기',
   'core.service.unsaved-changes.message': '저장하지 않은 변경 사항이 있습니다. 변경을 버리고 계속할까요?',
+  'core.component.stepper.optional': '선택 사항',
   'core.component.job-progress.status.idle': '준비됨',
   'core.component.job-progress.status.queued': '대기 중',
   'core.component.job-progress.status.running': '진행 중',

@@ -160,6 +160,7 @@ export const EN_MESSAGES = Object.freeze({
   'core.notify.show-more': 'Show more ({count})',
   'core.notify.show-less': 'Show less',
   'core.notify.close': 'Close notification',
+  'core.notify.region': 'Notifications',
 
   // ---- Service: confirm ----
   'core.confirm.title': 'Confirm',
@@ -259,6 +260,7 @@ export const EN_MESSAGES = Object.freeze({
   'core.component.section.expand': 'Expand {title}',
   'core.component.section.collapse': 'Collapse {title}',
   'core.service.unsaved-changes.message': 'You have unsaved changes. Discard them and continue?',
+  'core.component.stepper.optional': 'Optional',
   'core.component.job-progress.status.idle': 'Ready',
   'core.component.job-progress.status.queued': 'Queued',
   'core.component.job-progress.status.running': 'In progress',

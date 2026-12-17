@@ -163,6 +163,7 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.notify.show-more': 'もっと見る ({count})',
   'core.notify.show-less': '折りたたむ',
   'core.notify.close': '通知を閉じる',
+  'core.notify.region': '通知',
 
   // ---- Service: confirm ----
   'core.confirm.title': '確認',
@@ -262,6 +263,7 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.section.expand': '「{title}」を展開',
   'core.component.section.collapse': '「{title}」を折りたたむ',
   'core.service.unsaved-changes.message': '未保存の変更があります。破棄して続行しますか？',
+  'core.component.stepper.optional': '任意',
   'core.component.job-progress.status.idle': '準備完了',
   'core.component.job-progress.status.queued': '待機中',
   'core.component.job-progress.status.running': '処理中',

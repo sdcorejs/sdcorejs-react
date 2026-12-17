@@ -161,6 +161,7 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.notify.show-more': '显示更多 ({count})',
   'core.notify.show-less': '收起',
   'core.notify.close': '关闭通知',
+  'core.notify.region': '通知',
 
   // ---- Service: confirm ----
   'core.confirm.title': '确认',
@@ -260,6 +261,7 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.section.expand': '展开{title}',
   'core.component.section.collapse': '收起{title}',
   'core.service.unsaved-changes.message': '您有未保存的更改。是否放弃更改并继续？',
+  'core.component.stepper.optional': '选填',
   'core.component.job-progress.status.idle': '就绪',
   'core.component.job-progress.status.queued': '排队中',
   'core.component.job-progress.status.running': '进行中',

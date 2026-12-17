@@ -9,12 +9,12 @@ owner: sdcorejs-git
 ---
 # Handoff · Ngôn ngữ thiết kế SD cho @sdcorejs/react
 
-Đọc tệp này trước khi làm tiếp trên máy khác. Chi tiết kỹ thuật và kết quả kiểm tra nằm trong [biên bản thực hiện](../../docs/react/2026-12-16-visual-language.md).
+Phần này đã merge vào `main` ngày 2026-12-17. Việc đang làm nằm trên nhánh `codex/core-react-roadmap`, xem [biên bản mới nhất](../../docs/react/2026-12-17-p04-structure.md). Tệp này giữ lại bản thiết kế và các điểm còn mở của giao diện. Chi tiết kỹ thuật và kết quả kiểm tra nằm trong [biên bản thực hiện](../../docs/react/2026-12-16-visual-language.md).
 
 | Mục | Giá trị |
 | --- | --- |
 | Nhánh | `feat/react-visual-language`, tách từ `main` tại `36b47d9` |
-| Trạng thái | Code xong, kiểm tra tự động đều đạt, chưa merge vào `main` |
+| Trạng thái | Đã merge vào `main` tại `5867064` |
 | Chủ dự án đã duyệt | [Bản thiết kế](#bản-thiết-kế). Chưa duyệt spec, plan, biên bản và giao diện đã dựng. |
 | Showcase trên GitHub Pages | Vẫn là giao diện cũ. Chưa triển khai lại. |
 
@@ -50,7 +50,7 @@ Nếu đã có repo, chạy `git status` trước để chắc không còn thay 
 
 ```sh
 git fetch origin
-git switch --track origin/feat/react-visual-language
+git switch --track origin/codex/core-react-roadmap
 npm ci
 npm run dev
 ```
@@ -60,10 +60,9 @@ Phải chạy `npm ci` vì showcase có thêm gói `@fontsource/ibm-plex-sans`. 
 ## Việc tiếp theo
 
 1. Xem giao diện đã dựng. Bắt đầu với `/#customers`, `/#products`, `/#booking`, `/#table`, `/#date-range`, `/#time` và `/#tree-select`, ở máy tính và điện thoại, chế độ sáng và tối.
-2. Ghi lại chỗ chưa ưng, sửa ngay trên nhánh này. Giá trị màu, cỡ và bo góc nằm ở `projects/sdcorejs-react/assets/theme.ts`. Quy tắc nằm ở [React controls](../../../docs/conventions/react-controls.md#visual-language).
-3. Mở pull request vào `main` khi đã ưng. CI chỉ chạy khi có pull request, hoặc khi push lên `codex/core-react-roadmap`. Push lên nhánh này không chạy CI.
-4. Merge trước khi giao việc giao diện mới cho Astra. `codex/core-react-roadmap` vẫn theo quy tắc cũ là giữ giao diện mặc định của Ant, nên dễ xung đột.
-5. Sau đó quay lại lộ trình tại P03-021.
+2. Ghi lại chỗ chưa ưng, sửa trên `codex/core-react-roadmap`. Giá trị màu, cỡ và bo góc nằm ở `projects/sdcorejs-react/assets/theme.ts`. Quy tắc nằm ở [React controls](../../../docs/conventions/react-controls.md#visual-language).
+3. Làm tiếp lộ trình theo [biên bản mới nhất](../../docs/react/2026-12-17-p04-structure.md#next-task). CI chạy khi push lên `codex/core-react-roadmap` hoặc khi có pull request.
+4. Để bảng, query bar và query builder sau cùng, vì chủ dự án đang cải tiến chúng ở bản Angular.
 
 ## Cần quyết định
 

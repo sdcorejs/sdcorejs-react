@@ -26,6 +26,12 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#filter-bar-and-quick-search) aligns number columns to the right, including their header. Set `align` to keep a column on the left. The filter bar edits one condition at a time in a panel. It has no saved filters, column configuration, required filters or range conditions. The quick search has no required filters and no remote suggestions. Phone cards need an explicit `mobile.template`. Angular derives them from the columns.
 
+## Layout and progress
+
+The owner of a React application navigates. [SdBreadcrumb](../../projects/sdcorejs-react/components/breadcrumb/sd-breadcrumb.md) takes addresses as text and does not read route data. [SdTabGroup](../../projects/sdcorejs-react/components/tab/sd-tab.md) and [SdStepper](../../projects/sdcorejs-react/components/stepper/sd-stepper.md) have no Material animation or ripple settings. The owner removes a closed tab and resets the form of a stepper. [SdWindow](../../projects/sdcorejs-react/components/window/sd-window.md) does not report `sdClosed` when it is unmounted and has no `editable` property, which Angular never reads. [SdAnchorItem](../../projects/sdcorejs-react/components/anchor/sd-anchor.md) uses `itemKey` in place of `key`. [SdTaskService](../../projects/sdcorejs-react/services/task/sd-task.md) publishes one snapshot per task in place of separate signals.
+
+Messages and questions take React nodes in place of HTML. Clearing the messages of [SdNotifyService](../../projects/sdcorejs-react/services/notify/sd-notify.md) also drops errors that are still being collected. Angular shows them with the next error. [SdConfirmService](../../projects/sdcorejs-react/services/confirm/sd-confirm.md) opens a sheet by window width in place of the device. [SdUnsavedChangesService](../../projects/sdcorejs-react/services/unsaved-changes/sd-unsaved-changes.md) has no form adapter or router guard. Compare the state in `useSdUnsavedChanges` and ask in the blocker of your router.
+
 ## Field labels
 
 [SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) uses a localized, focusable information button and a bottom Ant Design tooltip, placed in the provider root so a scrolling parent cannot clip it. This keeps the helper available on focus and touch. Icon shape and vendor overlay geometry are outside the label contract. A label alone does not set required on a target input.

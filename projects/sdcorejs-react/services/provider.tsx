@@ -1,14 +1,28 @@
-import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, type ReactNode } from 'react';
+import { useSdI18n } from '../core/index.js';
 import { SdApiService, type ISdApiConfiguration, type SdApiFetch } from './api/index.js';
 import { SdCacheService, type ISdCacheConfiguration } from './cache/index.js';
 import { SdStorageService, type ISdStorageConfiguration } from './storage/index.js';
 import { SdLoadingService } from './loading/index.js';
+import { SdTaskService } from './task/task.service.js';
+import type { ISdTaskConfiguration } from './task/task.model.js';
+import { SdViewportService } from './viewport/viewport.service.js';
+import type { ISdViewportConfiguration } from './viewport/viewport.model.js';
+import { SdNotifyService } from './notify/notify.service.js';
+import { NotifyHost } from './notify/notify-host.js';
+import { SdConfirmService } from './confirm/confirm.service.js';
+import { ConfirmHost } from './confirm/confirm-host.js';
+import { SdUnsavedChangesService } from './unsaved-changes/unsaved-changes.service.js';
+import type { ISdUnsavedChangesConfiguration } from './unsaved-changes/unsaved-changes.model.js';
 import { SdBrowserStorageAdapter, type SdPersistenceStorageAdapter } from './persistence/index.js';
 
 export interface SdServicesConfiguration {
   readonly api?: Omit<ISdApiConfiguration, 'cache' | 'loading'>;
   readonly cache?: ISdCacheConfiguration;
   readonly storage?: ISdStorageConfiguration;
+  readonly task?: ISdTaskConfiguration;
+  readonly viewport?: ISdViewportConfiguration;
+  readonly unsavedChanges?: ISdUnsavedChangesConfiguration;
   readonly adapter?: SdPersistenceStorageAdapter;
   readonly fetch?: SdApiFetch;
   /** Explicit null disables browser access for overlays and built-in persistence. */
@@ -20,6 +34,11 @@ export interface SdServices {
   readonly cache: SdCacheService;
   readonly storage: SdStorageService;
   readonly loading: SdLoadingService;
+  readonly task: SdTaskService;
+  readonly viewport: SdViewportService;
+  readonly notify: SdNotifyService;
+  readonly confirm: SdConfirmService;
+  readonly unsavedChanges: SdUnsavedChangesService;
 }
 export interface SdServicesProviderProps {
   readonly configuration?: SdServicesConfiguration;
@@ -28,20 +47,29 @@ export interface SdServicesProviderProps {
 
 const ServicesContext = createContext<SdServices | null>(null);
 
-function createScope(configuration: SdServicesConfiguration = {}) {
+function createScope(configuration: SdServicesConfiguration = {}, outer: SdServices | null) {
   const adapter = configuration.adapter ?? new SdBrowserStorageAdapter(configuration.document);
   const cache = new SdCacheService(configuration.cache, adapter);
   const storage = new SdStorageService(configuration.storage, adapter);
   const loading = new SdLoadingService(configuration.document);
+  const task = new SdTaskService(configuration.task, configuration.document);
   const api = new SdApiService({
     ...configuration.api,
     fetch: configuration.api?.fetch ?? configuration.fetch,
     cache,
     loading,
   });
+  // One page has one set of messages and questions, so an inner provider uses those of the outer one.
+  const page = outer ?? {
+    viewport: new SdViewportService(configuration.viewport, configuration.document),
+    notify: new SdNotifyService(),
+    confirm: new SdConfirmService(),
+    unsavedChanges: new SdUnsavedChangesService(configuration.unsavedChanges, configuration.document),
+  };
+  const { viewport, notify, confirm, unsavedChanges } = page;
   let mounted = false;
   return {
-    services: { api, cache, storage, loading },
+    services: { api, cache, storage, loading, task, viewport, notify, confirm, unsavedChanges },
     mount() {
       mounted = true;
       return () => {
@@ -54,6 +82,12 @@ function createScope(configuration: SdServicesConfiguration = {}) {
           cache.destroy();
           storage.destroy();
           loading.destroy();
+          task.destroy();
+          if (outer) return;
+          viewport.destroy();
+          notify.destroy();
+          confirm.destroy();
+          unsavedChanges.destroy();
         });
       };
     },
@@ -62,14 +96,34 @@ function createScope(configuration: SdServicesConfiguration = {}) {
 
 /** Replacing configuration establishes a fresh scope and tears down the old one. */
 export function SdServicesProvider({ configuration, children }: SdServicesProviderProps) {
-  const scope = useMemo(() => createScope(configuration), [configuration]);
+  const outer = useOptionalSdServices();
+  const scope = useMemo(() => createScope(configuration, outer), [configuration, outer]);
+  const { services } = scope;
+  const { t } = useSdI18n();
   useEffect(() => scope.mount(), [scope]);
-  return <ServicesContext.Provider value={scope.services}>{children}</ServicesContext.Provider>;
+  useLayoutEffect(() => {
+    if (!outer) services.unsavedChanges.translate(t('core.service.unsaved-changes.message'));
+  }, [outer, services, t]);
+  return (
+    <ServicesContext.Provider value={services}>
+      {children}
+      {!outer && (
+        <>
+          <ConfirmHost service={services.confirm} />
+          <NotifyHost service={services.notify} document={configuration?.document} />
+        </>
+      )}
+    </ServicesContext.Provider>
+  );
 }
 
+/** The nearest service scope, or null. Components use it for a feature that is off without a provider. */
+export function useOptionalSdServices(): SdServices | null {
+  return useContext(ServicesContext);
+}
 /** Access the nearest service scope. No process-wide instance is created. */
 export function useSdServices(): SdServices {
-  const scope = useContext(ServicesContext);
+  const scope = useOptionalSdServices();
   if (!scope) throw new Error('Service hooks require SdServicesProvider');
   return scope;
 }

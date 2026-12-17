@@ -1,0 +1,31 @@
+# SdSection
+
+Group related information in a titled panel. Use `SdSectionItem` for its label and value rows.
+
+```tsx
+import { SdSection, SdSectionItem } from '@sdcorejs/react/components/section';
+
+<SdSection title="Delivery" icon="inventory_2" collapsible headerRight={<SdButton size="sm" title="Edit" />}>
+  <SdSectionItem label="Customer">{order.customer}</SdSectionItem>
+  <SdSectionItem label="Fee" labelWidth="auto">{order.fee}</SdSectionItem>
+</SdSection>;
+```
+
+A press on the header folds the body. Buttons, links and fields in the header keep their own click. The fold button is the keyboard control. A folded body is not mounted, so its local state is lost. Keep drafts in the owner.
+
+## Contract
+
+Source [Angular v19 section](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/components/section).
+
+| Angular | React |
+| --- | --- |
+| `title`, `subTitle`, `icon`, `iconColor`, `iconShape`, `dividers`, `appearance`, `collapsible`, `hideHeader` | Same names. `icon` also accepts a React node. |
+| `[(collapsed)]` | `collapsed` and `onCollapsedChange`. Omit `collapsed` to let the section keep it. |
+| `toggleCollapse()` | Same method on the ref. |
+| `sdHeaderLeft`, `sdHeaderRight`, `sdFooterLeft`, `sdFooterRight` slots | `headerLeft`, `headerRight`, `footerLeft`, `footerRight` |
+| `SdSectionItem` with `label`, `labelWidth` and a label slot | Same names, with `itemLeft` for the slot. |
+| `SD_SECTION_REGISTRY` | Not ported. It belongs to the page pattern and comes with it. |
+
+## Status
+
+Partial. The public contract was compared with the source above, and the [component tests](src/section.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. It has not been run side by side with the Angular component. Firefox, Safari, phones and screen readers have not been tested.

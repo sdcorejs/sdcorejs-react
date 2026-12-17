@@ -475,33 +475,38 @@
       "name": "SdAnchorItem",
       "angularPath": "components/anchor/src/components/anchor-item/anchor-item.component.ts",
       "task": "P04-004",
-      "reactPath": null,
+      "reactPath": "components/anchor",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "title",
-        "icon",
+        "icon"
+      ],
+      "missingProperties": [
         "key"
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "key is itemKey, because React reserves key.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/anchor/src/anchor.component.spec.tsx"
+      ]
     },
     {
       "name": "SdAnchor",
       "angularPath": "components/anchor/src/components/anchor/anchor.component.ts",
       "task": "P04-004",
-      "reactPath": null,
+      "reactPath": "components/anchor",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "sidebarWidth",
         "ellipsis",
@@ -511,10 +516,16 @@
         "color",
         "syncQueryParams"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Sections register themselves. Each click jumps at once, without the 200 ms delay.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/anchor/src/anchor.component.spec.tsx"
+      ]
     },
     {
       "name": "IAnchorItem",
@@ -522,7 +533,10 @@
       "task": "P04-004",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "React sections register themselves, so the list entry is not part of the API."
+      ]
     },
     {
       "name": "SdApiContractBuilder",
@@ -1773,32 +1787,45 @@
       "name": "SdBreadcrumb",
       "angularPath": "components/breadcrumb/src/breadcrumb.component.ts",
       "task": "P04-008",
-      "reactPath": null,
+      "reactPath": "components/breadcrumb",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "items",
         "maxItems",
         "ariaLabel",
         "separator"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdItemActivate"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "The owner navigates. Command arrays in url and items from route data are not available.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/breadcrumb/src/breadcrumb.component.spec.tsx"
+      ]
     },
     {
       "name": "SdBreadcrumbItem",
       "angularPath": "components/breadcrumb/src/breadcrumb.component.ts",
       "task": "P04-008",
-      "reactPath": null,
+      "reactPath": "components/breadcrumb",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/breadcrumb/src/breadcrumb.component.spec.tsx"
+      ]
     },
     {
       "name": "SdBreadcrumbItemTemplateContext",
@@ -1806,23 +1833,42 @@
       "task": "P04-008",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "renderItem receives the resolved item directly."
+      ]
     },
     {
       "name": "SdBreadcrumbLabel",
       "angularPath": "components/breadcrumb/src/breadcrumb.component.ts",
       "task": "P04-008",
-      "reactPath": null,
+      "reactPath": "components/breadcrumb",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/breadcrumb/src/breadcrumb.component.spec.tsx"
+      ]
     },
     {
       "name": "SdBreadcrumbResolvedItem",
       "angularPath": "components/breadcrumb/src/breadcrumb.component.ts",
       "task": "P04-008",
-      "reactPath": null,
+      "reactPath": "components/breadcrumb",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/breadcrumb/src/breadcrumb.component.spec.tsx"
+      ]
     },
     {
       "name": "SdBreadcrumbRouteConfig",
@@ -1830,7 +1876,10 @@
       "task": "P04-008",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Route data belongs to the Angular router. A React application builds items from its own router."
+      ]
     },
     {
       "name": "SdButtonItemDivider",
@@ -5285,13 +5334,12 @@
       "name": "SdJobProgress",
       "angularPath": "components/job-progress/src/job-progress.component.ts",
       "task": "P04-014",
-      "reactPath": null,
+      "reactPath": "components/job-progress",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "taskId",
         "state",
         "mode",
@@ -5299,21 +5347,35 @@
         "message",
         "showActions"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdCancel",
         "sdRetry"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Reads the task service of the nearest provider.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/job-progress/src/job-progress.component.spec.tsx"
+      ]
     },
     {
       "name": "SdJobProgressMode",
       "angularPath": "components/job-progress/src/job-progress.component.ts",
       "task": "P04-014",
-      "reactPath": null,
+      "reactPath": "components/job-progress",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/job-progress/src/job-progress.component.spec.tsx"
+      ]
     },
     {
       "name": "SdKanban",
@@ -7261,20 +7323,25 @@
       "name": "SdQuickAction",
       "angularPath": "components/quick-action/src/quick-action.component.ts",
       "task": "P04-018",
-      "reactPath": null,
+      "reactPath": "components/quick-action",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "opened",
         "contained"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "message and action replace the two slots.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/quick-action/src/quick-action.component.spec.tsx"
+      ]
     },
     {
       "name": "ɵSdSelectionBar",
@@ -7595,20 +7662,25 @@
       "name": "SdSectionItem",
       "angularPath": "components/section/src/section-item/section-item.component.ts",
       "task": "P04-019",
-      "reactPath": null,
+      "reactPath": "components/section",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "label",
         "labelWidth"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "itemLeft replaces the label slot.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/section/src/section.component.spec.tsx"
+      ]
     },
     {
       "name": "SD_SECTION_REGISTRY",
@@ -7630,13 +7702,12 @@
       "name": "SdSection",
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
-      "reactPath": null,
+      "reactPath": "components/section",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "title",
         "subTitle",
         "icon",
@@ -7648,28 +7719,50 @@
         "collapsible",
         "hideHeader"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "collapsedChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Slots are properties. The section registry comes with the page pattern.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/section/src/section.component.spec.tsx"
+      ]
     },
     {
       "name": "SdSectionAppearance",
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
-      "reactPath": null,
+      "reactPath": "components/section",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/section/src/section.component.spec.tsx"
+      ]
     },
     {
       "name": "SdSectionDividers",
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
-      "reactPath": null,
+      "reactPath": "components/section",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/section/src/section.component.spec.tsx"
+      ]
     },
     {
       "name": "SdSideDrawer",
@@ -7739,13 +7832,12 @@
       "name": "SdSplitterPanelComponent",
       "angularPath": "components/splitter/src/splitter-panel/splitter-panel.component.ts",
       "task": "P04-021",
-      "reactPath": null,
+      "reactPath": "components/splitter",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "panelId",
         "size",
         "unit",
@@ -7755,39 +7847,55 @@
         "collapsed",
         "resizable"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "collapsedChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Exported as SdSplitterPanel.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/splitter/src/splitter.component.spec.tsx",
+        "components/splitter/src/splitter-layout.spec.ts"
+      ],
+      "reactName": "SdSplitterPanel"
     },
     {
       "name": "SdSplitterComponent",
       "angularPath": "components/splitter/src/splitter.component.ts",
       "task": "P04-021",
-      "reactPath": null,
+      "reactPath": "components/splitter",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
-        "option",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "orientation",
         "disabled",
         "storageKey",
         "snapThreshold",
         "keyboardStep"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [
+        "option"
+      ],
+      "implementedEvents": [
         "resizeEnd",
         "collapsedChange",
         "layoutChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Exported as SdSplitter. Spread an option object as properties.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/splitter/src/splitter.component.spec.tsx",
+        "components/splitter/src/splitter-layout.spec.ts"
+      ],
+      "reactName": "SdSplitter"
     },
     {
       "name": "SdSplitterOption",
@@ -7795,51 +7903,89 @@
       "task": "P04-021",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The same settings are properties. Spread an object to pass them together."
+      ]
     },
     {
       "name": "SplitterLayoutState",
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
-      "reactPath": null,
+      "reactPath": "components/splitter",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/splitter/src/splitter.component.spec.tsx",
+        "components/splitter/src/splitter-layout.spec.ts"
+      ]
     },
     {
       "name": "SplitterOrientation",
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
-      "reactPath": null,
+      "reactPath": "components/splitter",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/splitter/src/splitter.component.spec.tsx",
+        "components/splitter/src/splitter-layout.spec.ts"
+      ]
     },
     {
       "name": "SplitterPanelState",
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
-      "reactPath": null,
+      "reactPath": "components/splitter",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/splitter/src/splitter.component.spec.tsx",
+        "components/splitter/src/splitter-layout.spec.ts"
+      ]
     },
     {
       "name": "SplitterPanelUnit",
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
-      "reactPath": null,
+      "reactPath": "components/splitter",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/splitter/src/splitter.component.spec.tsx",
+        "components/splitter/src/splitter-layout.spec.ts"
+      ]
     },
     {
       "name": "SdStep",
       "angularPath": "components/stepper/src/step.component.ts",
       "task": "P04-022",
-      "reactPath": null,
+      "reactPath": "components/stepper",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "label",
         "icon",
         "optional",
@@ -7848,49 +7994,69 @@
         "state",
         "errorMessage"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "selectChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "stepControl takes an object with invalid and pending.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/stepper/src/stepper.component.spec.tsx"
+      ]
     },
     {
       "name": "SdStepState",
       "angularPath": "components/stepper/src/step.component.ts",
       "task": "P04-022",
-      "reactPath": null,
+      "reactPath": "components/stepper",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/stepper/src/stepper.component.spec.tsx"
+      ]
     },
     {
       "name": "SdStepper",
       "angularPath": "components/stepper/src/stepper.component.ts",
       "task": "P04-022",
-      "reactPath": null,
+      "reactPath": "components/stepper",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "selectedIndex",
         "linear",
         "orientation",
         "labelPosition",
         "headerPosition",
-        "animationDuration",
-        "disableRipple",
         "color",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [
+        "animationDuration",
+        "disableRipple"
+      ],
+      "implementedEvents": [
         "selectedIndexChange",
         "selectionChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Material animation and ripple settings are not available. reset keeps the form values.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/stepper/src/stepper.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTabRouterOutletComponent",
@@ -7979,21 +8145,28 @@
       "name": "SdTabClosedEvent",
       "angularPath": "components/tab/src/tab-group.component.ts",
       "task": "P04-023",
-      "reactPath": null,
+      "reactPath": "components/tab",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/tab/src/tab.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTabGroup",
       "angularPath": "components/tab/src/tab-group.component.ts",
       "task": "P04-023",
-      "reactPath": null,
+      "reactPath": "components/tab",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "preserveContent",
         "selectedIndex",
         "variant",
@@ -8005,19 +8178,26 @@
         "bodyStyle",
         "alignTabs",
         "stretchTabs",
-        "animationDuration",
-        "disableRipple",
-        "dynamicHeight",
         "autoId",
         "syncQueryParams"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [
+        "animationDuration",
+        "disableRipple",
+        "dynamicHeight"
+      ],
+      "implementedEvents": [
         "selectedIndexChange",
         "tabClosed"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Material animation, ripple and height settings are not available. The owner removes a closed tab.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/tab/src/tab.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTabRegionStyle",
@@ -8025,19 +8205,21 @@
       "task": "P04-023",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "React uses CSSProperties."
+      ]
     },
     {
       "name": "SdTab",
       "angularPath": "components/tab/src/tab.component.ts",
       "task": "P04-023",
-      "reactPath": null,
+      "reactPath": "components/tab",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "label",
         "icon",
         "badge",
@@ -8047,21 +8229,35 @@
         "closable",
         "beforeClose"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "close",
         "closeError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Delete closes a closable tab.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/tab/src/tab.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTabBeforeClose",
       "angularPath": "components/tab/src/tab.component.ts",
       "task": "P04-023",
-      "reactPath": null,
+      "reactPath": "components/tab",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/tab/src/tab.component.spec.tsx"
+      ]
     },
     {
       "name": "SD_TABLE_LAYOUT",
@@ -9729,38 +9925,42 @@
       "name": "SdView",
       "angularPath": "components/view/src/view.component.ts",
       "task": "P04-025",
-      "reactPath": null,
+      "reactPath": "components/view",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "label",
         "value",
         "display",
         "hyperlink",
-        "labelTemplate",
-        "valueTemplate",
         "selectedItems"
+      ],
+      "missingProperties": [
+        "labelTemplate",
+        "valueTemplate"
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "renderLabel and renderValue replace the templates.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/view/src/view.component.spec.tsx"
+      ]
     },
     {
       "name": "SdModalResizable",
       "angularPath": "components/window/src/window.component.ts",
       "task": "P04-027",
-      "reactPath": null,
+      "reactPath": "components/modal-resizable",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
-        "editable",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "width",
         "title",
         "hideClose",
@@ -9770,27 +9970,33 @@
         "disableEscapeClose",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [
+        "editable"
+      ],
+      "implementedEvents": [
         "sdClosed",
         "sdCloseError",
         "editingChanged"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Deprecated alias of SdWindow with its own automation and translation keys.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/window/src/window.component.spec.tsx"
+      ]
     },
     {
       "name": "SdWindow",
       "angularPath": "components/window/src/window.component.ts",
       "task": "P04-027",
-      "reactPath": null,
+      "reactPath": "components/window",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
-        "editable",
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "width",
         "title",
         "hideClose",
@@ -9800,22 +10006,38 @@
         "disableEscapeClose",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [
+        "editable"
+      ],
+      "implementedEvents": [
         "sdClosed",
         "sdCloseError",
         "editingChanged"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "editable is not available. Angular never reads it. An unmount does not report sdClosed.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/window/src/window.component.spec.tsx"
+      ]
     },
     {
       "name": "SdWindowBeforeClose",
       "angularPath": "components/window/src/window.component.ts",
       "task": "P04-027",
-      "reactPath": null,
+      "reactPath": "components/window",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/window/src/window.component.spec.tsx"
+      ]
     },
     {
       "name": "ISdCoreConfiguration",
@@ -12138,7 +12360,7 @@
       "reactPath": "forms/segmented",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Partial",
+      "apiParity": "Verified",
       "behaviorParity": "Partial",
       "implementedProperties": [
         "items",
@@ -12166,10 +12388,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "A missing required value shows its error after the field was edited or left. Angular shows it at once.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
       ],
       "verification": [
-        "forms/segmented/src/segmented.component.spec.tsx"
+        "forms/segmented/src/segmented.component.spec.tsx",
+        "forms/models/src/field-contract.spec.tsx"
       ]
     },
     {
@@ -12178,7 +12402,7 @@
       "task": "P03-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -12187,7 +12411,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "TemplateRef belongs to Angular. React passes the item to renderItem."
+      ],
       "verification": []
     },
     {
@@ -12439,7 +12665,7 @@
       "reactPath": "forms/switch",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Partial",
+      "apiParity": "Verified",
       "behaviorParity": "Partial",
       "implementedProperties": [
         "autoId",
@@ -12461,10 +12687,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ant draws the handle animation.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
       ],
       "verification": [
-        "forms/switch/src/switch.component.spec.tsx"
+        "forms/switch/src/switch.component.spec.tsx",
+        "forms/models/src/field-contract.spec.tsx"
       ]
     },
     {
@@ -12474,7 +12702,7 @@
       "reactPath": "forms/textarea",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Partial",
+      "apiParity": "Verified",
       "behaviorParity": "Partial",
       "implementedProperties": [
         "autoId",
@@ -12507,10 +12735,12 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ant measures the automatic height.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
       ],
       "verification": [
-        "forms/textarea/src/textarea.component.spec.tsx"
+        "forms/textarea/src/textarea.component.spec.tsx",
+        "forms/models/src/field-contract.spec.tsx"
       ]
     },
     {
@@ -12590,7 +12820,7 @@
       "reactPath": "forms/time-range",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Partial",
+      "apiParity": "Verified",
       "behaviorParity": "Partial",
       "implementedProperties": [
         "autoId",
@@ -12624,11 +12854,13 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Two labelled endpoints share the editor of SdTime.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
       ],
       "verification": [
         "forms/time-range/src/time-range-value.spec.ts",
-        "forms/time-range/src/time-range.component.spec.tsx"
+        "forms/time-range/src/time-range.component.spec.tsx",
+        "forms/models/src/field-contract.spec.tsx"
       ]
     },
     {
@@ -12781,7 +13013,7 @@
       "reactPath": "forms/time",
       "angularBaseline": null,
       "implementationStatus": "Partial",
-      "apiParity": "Partial",
+      "apiParity": "Verified",
       "behaviorParity": "Partial",
       "implementedProperties": [
         "autoId",
@@ -12816,12 +13048,14 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "The panel with hour and minute lists replaces the CDK spinner.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
       ],
       "verification": [
         "forms/time/src/time-picker.adapter.spec.ts",
         "forms/time/src/time-value.spec.ts",
-        "forms/time/src/time.component.spec.tsx"
+        "forms/time/src/time.component.spec.tsx",
+        "forms/models/src/field-contract.spec.tsx"
       ]
     },
     {
@@ -12892,7 +13126,8 @@
         "React renderNode receives a typed item context. The dialog discards stale drafts and suppresses unchanged writes. Nested lazy and template parity remain open."
       ],
       "verification": [
-        "forms/tree-select/src/tree-select.component.spec.tsx"
+        "forms/tree-select/src/tree-select.component.spec.tsx",
+        "forms/models/src/field-contract.spec.tsx"
       ]
     },
     {
@@ -15490,17 +15725,22 @@
       "name": "SdConfirmService",
       "angularPath": "services/confirm/src/lib/confirm.service.ts",
       "task": "P05-012",
-      "reactPath": null,
+      "reactPath": "services/confirm",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Title and message are React nodes in place of HTML. The sheet depends on the window width in place of the device.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/confirm/confirm.service.spec.tsx"
+      ]
     },
     {
       "name": "SdDateTimeService",
@@ -15641,41 +15881,72 @@
       "name": "SdNotifyOption",
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
-      "reactPath": null,
+      "reactPath": "services/notify",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "The html flag has no counterpart. Pass a React node.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/notify/notify.service.spec.tsx"
+      ]
     },
     {
       "name": "SdToastData",
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
-      "reactPath": null,
+      "reactPath": "services/notify",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "The html flag has no counterpart. Pass a React node.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/notify/notify.service.spec.tsx"
+      ]
     },
     {
       "name": "SdToastType",
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
-      "reactPath": null,
+      "reactPath": "services/notify",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/notify/notify.service.spec.tsx"
+      ]
     },
     {
       "name": "SdNotifyService",
       "angularPath": "services/notify/src/notify.service.ts",
       "task": "P05-016",
-      "reactPath": null,
+      "reactPath": "services/notify",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Messages are React nodes in place of sanitized HTML. Clearing also drops warnings and errors that are still being collected.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/notify/notify.service.spec.tsx"
+      ]
     },
     {
       "name": "SD_GRAPH_HARD_LIMITS",
@@ -16397,7 +16668,10 @@
       "task": "P05-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal helper for the Angular router. React keeps the state in the browser history with core/query-param.ts, which the tab and anchor tests cover."
+      ]
     },
     {
       "name": "ɵSdQueryParamStateOptions",
@@ -16405,7 +16679,10 @@
       "task": "P05-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal helper for the Angular router. React keeps the state in the browser history with core/query-param.ts, which the tab and anchor tests cover."
+      ]
     },
     {
       "name": "ɵSdQueryParamSync",
@@ -16413,7 +16690,10 @@
       "task": "P05-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal helper for the Angular router. React keeps the state in the browser history with core/query-param.ts, which the tab and anchor tests cover."
+      ]
     },
     {
       "name": "ɵSdQueryParamWriter",
@@ -16421,14 +16701,16 @@
       "task": "P05-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Internal helper for the Angular router. React keeps the state in the browser history with core/query-param.ts, which the tab and anchor tests cover."
+      ],
       "verification": []
     },
     {
@@ -16437,7 +16719,10 @@
       "task": "P05-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal helper for the Angular router. React keeps the state in the browser history with core/query-param.ts, which the tab and anchor tests cover."
+      ]
     },
     {
       "name": "ɵsdQueryParamSync",
@@ -16445,7 +16730,10 @@
       "task": "P05-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal helper for the Angular router. React keeps the state in the browser history with core/query-param.ts, which the tab and anchor tests cover."
+      ]
     },
     {
       "name": "ISdStorageConfiguration",
@@ -16551,153 +16839,294 @@
       "name": "SdTaskActionContext",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskCancelHandler",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskCancelResult",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskConnectionState",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskLoadContext",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskManualSource",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskMaybeAsync",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskPollingSource",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskRetryPolicy",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskSource",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskSseSource",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskState",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskStatus",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskSubscription",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskView",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskWatchOptions",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "isSdTaskTerminal",
       "angularPath": "services/task/src/task.model.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskService",
       "angularPath": "services/task/src/task.service.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "One snapshot per task replaces the separate signals. The provider destroys the service.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SD_TASK_EVENT_SOURCE_FACTORY",
@@ -16705,7 +17134,10 @@
       "task": "P05-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular injection token. React reads createEventSource from the provider configuration."
+      ]
     },
     {
       "name": "SD_TASK_RANDOM",
@@ -16713,15 +17145,26 @@
       "task": "P05-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular injection token. React reads random from the provider configuration."
+      ]
     },
     {
       "name": "SdTaskEventSource",
       "angularPath": "services/task/src/task.tokens.ts",
       "task": "P05-020",
-      "reactPath": null,
+      "reactPath": "services/task",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/task/task.service.spec.ts"
+      ]
     },
     {
       "name": "SdTaskEventSourceFactory",
@@ -16729,7 +17172,10 @@
       "task": "P05-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Type of the injection token. ISdTaskConfiguration holds the function."
+      ]
     },
     {
       "name": "SdUnsavedChangesFormOptions",
@@ -16737,15 +17183,26 @@
       "task": "P05-021",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Options of registerSdUnsavedChangesForm. React compares its own state in useSdUnsavedChanges."
+      ]
     },
     {
       "name": "createSdUnsavedChangesCloseGuard",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.adapters.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "registerSdUnsavedChangesForm",
@@ -16753,7 +17210,10 @@
       "task": "P05-021",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Reads an Angular FormGroup. React compares its own state in useSdUnsavedChanges."
+      ]
     },
     {
       "name": "sdUnsavedChangesGuard",
@@ -16761,95 +17221,176 @@
       "task": "P05-021",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular router guard. React asks confirmLeave in the blocker of its router."
+      ]
     },
     {
       "name": "SdUnsavedChangesConfirmOptions",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesConfirmationAdapter",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesDecision",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesDirtySource",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesMaybeAsync",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesPromptContext",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesReason",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesRegistration",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "A manual mark also ends when the source changes.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesWatcher",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdUnsavedChangesService",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.service.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Observers replace the signals. The provider destroys the service.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SD_UNSAVED_CHANGES_CONFIRMATION_ADAPTER",
@@ -16857,7 +17398,10 @@
       "task": "P05-021",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular injection token. React reads adapter from the provider configuration."
+      ]
     },
     {
       "name": "SD_UNSAVED_CHANGES_WINDOW",
@@ -16865,55 +17409,95 @@
       "task": "P05-021",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular injection token. React reads window from the provider configuration."
+      ]
     },
     {
       "name": "SdUnsavedChangesWindow",
       "angularPath": "services/unsaved-changes/src/unsaved-changes.tokens.ts",
       "task": "P05-021",
-      "reactPath": null,
+      "reactPath": "services/unsaved-changes",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
     },
     {
       "name": "SdViewport",
       "angularPath": "services/viewport/src/viewport.model.ts",
       "task": "P05-022",
-      "reactPath": null,
+      "reactPath": "services/viewport",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/viewport/viewport.service.spec.tsx"
+      ]
     },
     {
       "name": "SdViewportBreakpoint",
       "angularPath": "services/viewport/src/viewport.model.ts",
       "task": "P05-022",
-      "reactPath": null,
+      "reactPath": "services/viewport",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/viewport/viewport.service.spec.tsx"
+      ]
     },
     {
       "name": "SdViewportBreakpoints",
       "angularPath": "services/viewport/src/viewport.model.ts",
       "task": "P05-022",
-      "reactPath": null,
+      "reactPath": "services/viewport",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/viewport/viewport.service.spec.tsx"
+      ]
     },
     {
       "name": "SdViewportService",
       "angularPath": "services/viewport/src/viewport.service.ts",
       "task": "P05-022",
-      "reactPath": null,
+      "reactPath": "services/viewport",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "One snapshot replaces the separate signals. The service listens while something is subscribed.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/viewport/viewport.service.spec.tsx"
+      ]
     },
     {
       "name": "SD_VIEWPORT",
@@ -16921,7 +17505,10 @@
       "task": "P05-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular injection token. React reads viewport from the provider configuration."
+      ]
     },
     {
       "name": "SD_VIEWPORT_BREAKPOINTS",
@@ -16929,23 +17516,42 @@
       "task": "P05-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular injection token. React reads breakpoints from the provider configuration."
+      ]
     },
     {
       "name": "SD_VIEWPORT_DEFAULT_BREAKPOINTS",
       "angularPath": "services/viewport/src/viewport.tokens.ts",
       "task": "P05-022",
-      "reactPath": null,
+      "reactPath": "services/viewport",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/viewport/viewport.service.spec.tsx"
+      ]
     },
     {
       "name": "sdNormalizeViewportBreakpoints",
       "angularPath": "services/viewport/src/viewport.tokens.ts",
       "task": "P05-022",
-      "reactPath": null,
+      "reactPath": "services/viewport",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Verified",
+      "behaviorParity": "Partial",
+      "knownDifferences": [
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "services/viewport/viewport.service.spec.tsx"
+      ]
     },
     {
       "name": "sdIsEmpty",
