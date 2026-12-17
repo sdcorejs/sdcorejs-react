@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Tooltip } from 'antd';
 import { InfoCircleOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
+import { tooltipContainer } from '../../../components/popup/src/tooltip-container.js';
 
 export interface SdLabelProps {
   label?: string | null;
@@ -19,7 +20,7 @@ function LabelHelp({ label, text }: { label: string; text: string }) {
   const [open, setOpen] = useState(false);
   return (
     <Tooltip
-      getPopupContainer={(trigger) => trigger.parentElement ?? trigger.ownerDocument.body}
+      getPopupContainer={tooltipContainer}
       placement="bottom"
       title={text}
       trigger={['hover', 'focus']}

@@ -43,7 +43,7 @@ function pendingSupport() {
   return { promise, reply };
 }
 const hit: SdScanDetection = { rawValue: ' LOT-7 ', format: 'qr_code' };
-const camera = () => screen.findByRole('button', { name: 'Quét bằng camera' });
+const camera = () => screen.findByRole('button', { name: 'Dùng camera' });
 
 it('resolves only supported formats, filters detections and reuses native instances', async () => {
   const created = vi.fn();
@@ -213,7 +213,7 @@ it('treats a failed capability check as unsupported even if the decoder throws a
   fireEvent.click(await camera());
   await waitFor(() => expect(report).toHaveBeenCalledExactlyOnceWith({ code: null, reason: 'unsupported' }));
   expect(request).not.toHaveBeenCalled();
-  expect(screen.queryByRole('button', { name: 'Quét bằng camera' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Dùng camera' })).toBeNull();
   expect(screen.getByRole('textbox')).toHaveFocus();
 });
 
@@ -260,7 +260,7 @@ it('ignores the original background capability answer after a newer camera open 
     reply(true);
   });
   expect(report).toHaveBeenCalledExactlyOnceWith({ code: null, reason: 'unsupported' });
-  expect(screen.queryByRole('button', { name: 'Quét bằng camera' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Dùng camera' })).toBeNull();
   expect(screen.getByRole('textbox')).toHaveFocus();
   expect(request).not.toHaveBeenCalled();
 });

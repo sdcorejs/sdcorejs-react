@@ -61,7 +61,12 @@ describe('SdLabel', () => {
     );
     await user.tab();
     expect(screen.getByRole('button', { name: 'Information · Contact' })).toHaveFocus();
-    expect(await screen.findByRole('tooltip')).toHaveTextContent('Business email');
+    const help = await screen.findByRole('tooltip');
+    expect(help).toHaveTextContent('Business email');
+    // The help stays in the region of its field, outside boxes that could clip it.
+    const label = screen.getByRole('button').closest('.sd-label');
+    expect(label).not.toContainElement(help);
+    expect(label?.closest('.sd-core')).toContainElement(help);
   });
   it.each([undefined, 'top', 'float'] as const)(
     'keeps one separate label per control for placement %s',

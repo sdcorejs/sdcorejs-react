@@ -21,6 +21,18 @@ import {
   SunOutlined,
   CloseOutlined,
 } from '@ant-design/icons';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+import '@fontsource/ibm-plex-sans/vietnamese-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-ext-500.css';
+import '@fontsource/ibm-plex-sans/vietnamese-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-ext-600.css';
+import '@fontsource/ibm-plex-sans/vietnamese-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '@fontsource/ibm-plex-sans/latin-ext-700.css';
+import '@fontsource/ibm-plex-sans/vietnamese-700.css';
 import { choices } from './fields';
 import { LabelDemo } from './label';
 import { editors } from './editors';

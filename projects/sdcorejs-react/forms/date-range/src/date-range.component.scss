@@ -11,23 +11,86 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  // Both dates share one frame, so the range reads as a single value.
+  &__frame {
+    flex: 1 1 240px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--sd-control-height-md, 36px);
+    padding-inline: 10px 4px;
+    border: 1px solid var(--sd-control-border, #8592a6);
+    border-radius: var(--sd-control-radius, 8px);
+    background: var(--sd-surface, white);
+    &:hover {
+      border-color: var(--sd-control-border-hover, #475569);
+    }
+    &[data-appearance='fill'] {
+      background: var(--sd-surface-muted, #ebeff4);
+    }
+    &:has(input[aria-invalid='true']) {
+      border-color: var(--sd-error, #c4362b);
+    }
+    &:has(input:disabled) {
+      background: var(--sd-surface-muted, #ebeff4);
+      border-color: var(--sd-border, #e1e7ee);
+    }
+    &:has(input:focus) {
+      border-color: var(--sd-focus-ring-color, #1554d1);
+      outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: var(--sd-focus-ring-offset, 2px);
+    }
+  }
+  &[data-size='sm'] &__frame {
+    min-height: var(--sd-control-height-sm, 28px);
+  }
+  &[data-size='lg'] &__frame {
+    min-height: var(--sd-control-height-lg, 44px);
+  }
+  &[data-inline='true'] &__frame {
+    flex: none;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  &__arrow {
+    flex: none;
+    font-size: 12px;
+    color: var(--sd-text-secondary, #475569);
+  }
   &__field {
     min-width: 0;
-    flex: 1 1 119px;
+    flex: 0 1 88px;
     gap: 0;
+    .sd-input__editor {
+      // The frame draws the border, so each editor leaves room for it.
+      min-height: calc(var(--sd-input-height, 36px) - 2px);
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    // The group names the range. Each date keeps its own label for assistive technology.
+    .sd-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+      overflow: hidden;
+      white-space: nowrap;
+    }
   }
   &__actions {
     display: flex;
     align-items: center;
-    min-height: var(--sd-control-height-md, 32px);
     margin-inline-start: auto;
     gap: 2px;
   }
-  &[data-size='sm'] &__actions {
-    min-height: var(--sd-control-height-sm, 24px);
-  }
-  &[data-size='lg'] &__actions {
-    min-height: var(--sd-control-height-lg, 40px);
+  &-panel__quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   &-panel .sd-month__summary {
     min-height: 1.5em;
@@ -54,12 +117,15 @@
     display: none;
   }
   @media (pointer: coarse) {
-    &[data-size] &__actions {
+    &[data-size]:not([data-inline='true']) &__frame {
       min-height: var(--sd-control-height-coarse, 44px);
     }
+    &__field {
+      flex-basis: 100px;
+    }
     &__actions .sd-input__clear {
-      min-height: 40px;
-      min-width: 40px;
+      min-height: 36px;
+      min-width: 36px;
     }
   }
 }

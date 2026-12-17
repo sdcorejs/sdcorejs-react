@@ -73,21 +73,21 @@ for (const mode of ['light', 'dark']) {
         await expect(input).toBeFocused();
         await expect(input).toHaveCSS('outline-style', 'none');
         await expect(input).toHaveCSS('box-shadow', 'none');
-        await expect(frame).not.toHaveCSS('box-shadow', 'none');
+        await expect(frame).toHaveCSS('outline-style', 'solid');
         await input.fill('HQ');
         await input.press('Tab');
         const clear = frame.locator('.sd-search-field__clear');
         await expect(clear).toBeFocused();
         await expect(clear).toHaveCSS('outline-style', 'solid');
-        await expect(frame).toHaveCSS('box-shadow', 'none');
+        await expect(frame).toHaveCSS('outline-style', 'none');
         await clear.press('Shift+Tab');
         await expect(input).toBeFocused();
         await expect(input).toHaveCSS('outline-style', 'none');
-        await expect(frame).not.toHaveCSS('box-shadow', 'none');
+        await expect(frame).toHaveCSS('outline-style', 'solid');
       }
     });
 
-    test('address label stays above the editor and operator icons fit the target', async ({ page }) => {
+    test('address label stays above the editor and the condition name fits its target', async ({ page }) => {
       await page.goto('/#operator');
       const stage = page.locator('.stage');
       const editor = stage.getByRole('textbox', { name: 'Địa chỉ' });
@@ -100,10 +100,9 @@ for (const mode of ['light', 'dark']) {
         await editor.fill(value);
         expect(await labelGap(editor)).toBeCloseTo(gap);
         const target = (await button.boundingBox())!;
-        const icons = await button.locator('svg').all();
-        expect(icons).toHaveLength(2);
-        for (const icon of icons) {
-          const bounds = (await icon.boundingBox())!;
+        await expect(button).toHaveText('Chứa');
+        for (const part of [button.getByText('Chứa'), button.locator('svg')]) {
+          const bounds = (await part.boundingBox())!;
           expect(bounds.x - target.x).toBeGreaterThanOrEqual(3);
           expect(target.x + target.width - bounds.x - bounds.width).toBeGreaterThanOrEqual(3);
           expect(Math.abs(bounds.y + bounds.height / 2 - target.y - target.height / 2)).toBeLessThan(2);
@@ -119,7 +118,7 @@ for (const mode of ['light', 'dark']) {
       });
       const target = (await button.boundingBox())!;
       expect((await editor.boundingBox())!.x - target.x - target.width - ring).toBeGreaterThanOrEqual(2);
-      await expect(stage.locator('.sd-input__control')).toHaveCSS('box-shadow', 'none');
+      await expect(stage.locator('.sd-input__control')).toHaveCSS('outline-style', 'none');
       const tooltip = page.getByRole('tooltip');
       await expect(tooltip).toBeVisible();
       await waitForMotion(tooltip);

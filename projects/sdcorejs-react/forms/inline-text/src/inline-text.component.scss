@@ -14,6 +14,11 @@
     padding: 0;
     min-width: 0;
     max-width: 240px;
+    // The size attribute counts characters, so wide letters overflow it. Fit the text where supported.
+    @supports (field-sizing: content) {
+      field-sizing: content;
+      min-width: 3ch;
+    }
     min-height: 24px;
     color: inherit;
     font: inherit;
@@ -34,10 +39,15 @@
     box-shadow: inset 0 0 0 1px var(--sd-error, #ba1a1a);
   }
   &--standalone {
+    gap: 4px;
     padding: 1px 6px;
-    background: color-mix(in srgb, currentColor 5%, transparent);
-    &:hover {
-      background: color-mix(in srgb, currentColor 8%, transparent);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    // At rest it reads as text. The edge and pencil appear on approach.
+    &:hover,
+    &:focus-within {
+      border-color: var(--sd-border-strong, #8592a6);
+      background: var(--sd-surface, white);
     }
   }
   &--seamless {
@@ -52,6 +62,17 @@
     }
     &[data-state='error'] .sd-inline-text__input {
       color: var(--sd-error, #ba1a1a);
+    }
+  }
+  &__hint {
+    flex: none;
+    font-size: 13px;
+    color: var(--sd-text-tertiary, #5f6e82);
+    pointer-events: none;
+  }
+  @media (hover: hover) {
+    &:not(:hover, :focus-within) .sd-inline-text__hint {
+      opacity: 0.55;
     }
   }
   &__clear {

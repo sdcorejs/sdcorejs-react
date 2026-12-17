@@ -25,6 +25,8 @@ The [Angular v19 DP-05 tests](https://github.com/sdcorejs/sdcorejs-angular/blob/
 | Escape or click outside | Keep the current value, including an incomplete range. Notify onSdChange even if the value did not change. Escape restores focus. Outside activation keeps its own target. |
 | Reopen | Show the selected days and localized inclusive count. Each day counts once across daylight saving changes. |
 
+Both dates share one frame. The panel offers the last 7 days, this month and this quarter. A period is cut to min and max, and one that lies outside them is hidden. Choosing a period sends one pair and closes the panel.
+
 Use a controlled parent and apply onModelChange on each selection. In the Angular Material probe, replacing an existing range could emit a momentary pair with the old end before clearing it. React sends a single pair per changed selection. This prevents subscribers from processing a stale end. The user-facing result and closing event are the same.
 
 ## Controlled example
@@ -77,7 +79,7 @@ The [v19 view and inline template](https://github.com/sdcorejs/sdcorejs-angular/
 
 | Mode | Label and interaction |
 | --- | --- |
-| Regular | Keep the group legend and two localized, linked labels. Each label stays above its endpoint on focus and after edits. The legacy floatLabel prop has no visual effect. |
+| Regular | Show the group legend above one frame with both dates. A click on it focuses the start date. The two localized, linked labels stay available to assistive technology. The legacy floatLabel prop has no visual effect. |
 | Inline | Use the displayed range or its edit button to open the calendar. Space, Enter, Escape, the last selection and clear preserve keyboard access. The clear button is separate. The two hidden inputs retain the original names and visible day strings for native form submission. |
 | Static | Viewed, disabled inline and readonly inline values expose no editing actions. A partial value retains the arrow. |
 | Custom templates | Supply renderLabel for the legend or display caption and renderView for the displayed value. Keep a plain label for the accessible name. |

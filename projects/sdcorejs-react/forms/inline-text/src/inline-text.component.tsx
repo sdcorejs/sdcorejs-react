@@ -1,5 +1,5 @@
 import { useImperativeHandle, useRef, useState, type ComponentPropsWithRef } from 'react';
-import { CloseOutlined } from '@ant-design/icons';
+import { CloseOutlined, EditOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import type { SdInlineTextProps } from './inline-text.types.js';
 
@@ -38,6 +38,9 @@ export function InlineEditor({
           editor.onBlur?.(e);
         }}
       />
+      {chrome === 'standalone' && !focused && !disabled && !readOnly && (
+        <EditOutlined className="sd-inline-text__hint" aria-hidden="true" />
+      )}
       {clearable && !!value && !disabled && !readOnly && (
         <button
           type="button"

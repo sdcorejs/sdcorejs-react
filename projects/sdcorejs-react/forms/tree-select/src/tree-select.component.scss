@@ -1,21 +1,77 @@
 .sd-tree-select {
   &__trigger:not(:disabled) {
     cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  &__arrow .anticon {
+    font-size: 12px;
+    transition: rotate 0.15s;
+  }
+  .sd-input__control:has([data-open='true']) &__arrow .anticon {
+    rotate: 180deg;
+  }
+  &__chips {
+    display: flex;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  &__chip {
+    box-sizing: border-box;
+    min-width: 28px;
+    max-width: 160px;
+    height: 24px;
+    padding: 2px 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    line-height: 20px;
+    border-radius: var(--sd-radius-6, 6px);
+    color: var(--sd-text, #14202e);
+    background: var(--sd-secondary-light, #ebeff4);
+    &--more {
+      flex: none;
+      color: var(--sd-text-secondary, #475569);
+    }
+  }
+  // Chips show the value. The combobox keeps its text for assistive technology.
+  &__control--chips {
+    .ant-input-prefix {
+      flex: 0 1 auto;
+      min-width: 0;
+      margin-inline: -6px 0;
+    }
+    .sd-tree-select__trigger.sd-input__editor {
+      flex: 1 1 0;
+      min-width: 0;
+      width: 0;
+      color: transparent;
+      caret-color: transparent;
+      &::selection {
+        color: transparent;
+        background: transparent;
+      }
+    }
+  }
+  &__panel {
+    width: min(360px, calc(100vw - 16px));
   }
   &__body {
     display: grid;
-    gap: 12px;
+    gap: 8px;
     min-width: 0;
   }
   &__body .sd-tree {
     overflow: auto;
-    max-height: min(44dvh, 380px);
-    min-height: 80px;
+    max-height: min(36dvh, 280px);
+    min-height: 64px;
+    margin-block-end: 8px;
   }
-  &__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: flex-end;
+  @media (prefers-reduced-motion: reduce) {
+    &__arrow .anticon {
+      transition: none;
+    }
   }
 }

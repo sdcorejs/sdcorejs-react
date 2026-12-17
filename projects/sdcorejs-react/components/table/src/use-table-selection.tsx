@@ -13,7 +13,11 @@ function reconcile<T>(option: SdTableOption<T>, page?: TablePage<T>, previous?: 
   }
   return { option, page, values };
 }
-export function useTableSelection<T>(option: SdTableOption<T>, page?: TablePage<T>, offset = 0) {
+export function useTableSelection<T>(
+  option: SdTableOption<T>,
+  page: TablePage<T> | undefined,
+  label: (row: TableRow<T>, index: number) => string,
+) {
   const { t } = useSdI18n();
   const [selection, setSelection] = useState(() => reconcile(option, page));
   if (selection.page !== page || selection.option !== option)
@@ -42,31 +46,42 @@ export function useTableSelection<T>(option: SdTableOption<T>, page?: TablePage<
     if (row) selector?.onSelect?.(row.item, items);
     else selector?.onSelectAll?.(items);
   }
+  function clear() {
+    setSelection({ ...selection, values: new Map() });
+    selector?.onSelectAll?.([]);
+  }
+  const visible = !!selector?.visible;
+  const toggle = visible && !selector?.single && (
+    <Checkbox
+      aria-label={t('core.component.table.mobile.select-page')}
+      checked={all}
+      disabled={!enabled.length}
+      indeterminate={!all && enabled.some((r) => values.has(r.key))}
+      onChange={() => change()}
+    />
+  );
+  const Choice = selector?.single ? Radio : Checkbox;
+  const choice = (row: TableRow<T>, index: number) => (
+    <Choice
+      aria-label={t('core.component.table.mobile.select-row', { row: label(row, index) })}
+      checked={values.has(row.key)}
+      disabled={disabled.has(row.key)}
+      onChange={() => change(row)}
+    />
+  );
   const column: TableColumnType<TableRow<T>> = {
     key: 'selection',
-    width: 48,
-    title: selector?.single ? null : (
-      <Checkbox
-        aria-label={t('core.component.table.mobile.select-page')}
-        checked={all}
-        disabled={!enabled.length}
-        indeterminate={!all && enabled.some((r) => values.has(r.key))}
-        onChange={() => change()}
-      />
-    ),
-    render: (_, row, index) => {
-      const Choice = selector?.single ? Radio : Checkbox;
-      return (
-        <Choice
-          aria-label={t('core.component.table.mobile.select-row', {
-            row: t('core.component.table.mobile.row', { index: offset + index + 1 }),
-          })}
-          checked={values.has(row.key)}
-          disabled={disabled.has(row.key)}
-          onChange={() => change(row)}
-        />
-      );
-    },
+    width: 44,
+    className: 'sd-table__selection',
+    title: toggle || null,
+    render: (_, row, index) => choice(row, index),
   };
-  return { selectedItems, column: selector?.visible ? column : undefined };
+  return {
+    selectedItems,
+    clear,
+    has: (row: TableRow<T>) => values.has(row.key),
+    all: toggle || null,
+    choice: visible ? choice : undefined,
+    column: visible ? column : undefined,
+  };
 }

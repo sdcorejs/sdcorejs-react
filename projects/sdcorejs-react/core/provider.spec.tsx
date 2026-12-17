@@ -38,22 +38,31 @@ describe('SdCoreProvider', () => {
         </SdCoreProvider>
       </>,
     );
-    expect(screen.getAllByText('vi|local|1,234,567.89|light|#1668dc|Hủy')).toHaveLength(2);
+    expect(screen.getAllByText('vi|local|1,234,567.89|light|#1554d1|Hủy')).toHaveLength(2);
   });
 
-  it.each(['light', 'dark'] as const)('uses Ant control metrics and surfaces in %s', (mode) => {
-    const ant = theme.getDesignToken({
-      algorithm: mode === 'dark' ? theme.darkAlgorithm : theme.defaultAlgorithm,
-    });
-    expect(SD_THEME_TOKENS[mode]).toMatchObject({
-      fontFamily: ant.fontFamily,
-      fontSize: ant.fontSize,
-      controlHeightSm: ant.controlHeightSM,
-      controlHeightMd: ant.controlHeight,
-      controlHeightLg: ant.controlHeightLG,
-      controlRadius: ant.borderRadius,
-      surface: ant.colorBgContainer,
-      borderStrong: ant.colorBorder,
+  it.each(['light', 'dark'] as const)('gives Ant controls the SD metrics and surfaces in %s', (mode) => {
+    const tokens = SD_THEME_TOKENS[mode];
+    let ant: Record<string, unknown> = {};
+    function Probe() {
+      ant = { ...theme.useToken().token };
+      return null;
+    }
+    render(
+      <SdCoreProvider configuration={{ theme: mode }}>
+        <Probe />
+      </SdCoreProvider>,
+    );
+    expect(tokens).toMatchObject({ controlHeightSm: 28, controlHeightMd: 36, controlHeightLg: 44 });
+    expect(ant).toMatchObject({
+      fontFamily: tokens.fontFamily,
+      fontSize: tokens.fontSize,
+      controlHeightSM: tokens.controlHeightSm,
+      controlHeight: tokens.controlHeightMd,
+      controlHeightLG: tokens.controlHeightLg,
+      borderRadius: tokens.controlRadius,
+      colorBgContainer: tokens.surface,
+      colorBorder: tokens.borderStrong,
     });
   });
 
@@ -95,7 +104,7 @@ describe('SdCoreProvider', () => {
         <Settings id="second" />
       </SdCoreProvider>,
     );
-    expect(screen.getByText('#1668dc|32|14')).toBeDefined();
+    expect(screen.getByText('#1554d1|36|14')).toBeDefined();
     first.rerender(
       <SdCoreProvider
         configuration={{
@@ -115,15 +124,15 @@ describe('SdCoreProvider', () => {
     expect(root.dataset.sdTheme).toBe('dark');
     expect(root.style.getPropertyValue('--sd-primary')).toBe('#55ffaa');
     expect(root.style.getPropertyValue('--sd-control-height-md')).toBe('46px');
-    expect(root.style.getPropertyValue('--sd-surface')).toBe('#141414');
-    expect(screen.getByTestId('second').textContent).toBe('ko|local|1,234,567.89|light|#1668dc|취소');
+    expect(root.style.getPropertyValue('--sd-surface')).toBe('#16202d');
+    expect(screen.getByTestId('second').textContent).toBe('ko|local|1,234,567.89|light|#1554d1|취소');
     first.rerender(
       <SdCoreProvider>
         <Settings />
         <AntProbe />
       </SdCoreProvider>,
     );
-    expect(screen.getByText('#1668dc|32|14')).toBeDefined();
+    expect(screen.getByText('#1554d1|36|14')).toBeDefined();
     expect(root.dataset.sdTheme).toBe('light');
   });
 

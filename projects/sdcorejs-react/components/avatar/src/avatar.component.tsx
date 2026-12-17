@@ -3,6 +3,7 @@ import { Tooltip, Popover } from 'antd';
 import type { Color } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { SdBadge } from '../../badge/index.js';
+import { OverlayContent } from '../../modal/src/overlay.js';
 
 export interface SdAvatarGroupItem {
   src: string | null | undefined;
@@ -209,8 +210,7 @@ export function SdAvatarGroup({ items, max = 4, size = 32, ariaLabel, onMoreClic
             if (next && onMoreClick) onMoreClick([...hidden]);
             else setOpen(next);
           }}
-          content={<>{dialog}</>}
-          getPopupContainer={(node) => node.parentElement ?? node}
+          content={<OverlayContent>{dialog}</OverlayContent>}
         >
           <button
             type="button"

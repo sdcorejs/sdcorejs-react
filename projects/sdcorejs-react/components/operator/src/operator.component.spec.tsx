@@ -23,7 +23,7 @@ it('maps all pinned glyphs, localized labels and separators and keeps the activa
     />,
   );
   const button = screen.getByRole('button', { name: 'Điều kiện: Bằng' });
-  expect(button.querySelectorAll('svg line')).toHaveLength(2);
+  expect(button).toHaveTextContent('Bằng');
   act(() => ref.current?.open());
   const menu = screen.getByRole('menu');
   const rows = within(menu).getAllByRole('menuitem');
@@ -37,6 +37,12 @@ it('maps all pinned glyphs, localized labels and separators and keeps the activa
   await user.click(within(menu).getByText('Trống'));
   expect(events).toEqual(['change NULL', 'chosen NULL']);
   expect(button).toHaveFocus();
+});
+it('uses the glyph instead of the label in the smallest size', () => {
+  render(<SdOperator operators={['EQUAL']} model="EQUAL" size="xs" />);
+  const button = screen.getByRole('button', { name: 'Điều kiện: Bằng' });
+  expect(button.querySelectorAll('svg line')).toHaveLength(2);
+  expect(button).not.toHaveTextContent('Bằng');
 });
 it('keeps readonly out of tab order and gives disabled precedence', () => {
   const ref = createRef<SdOperatorRef>();

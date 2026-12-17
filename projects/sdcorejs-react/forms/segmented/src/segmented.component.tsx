@@ -192,7 +192,7 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
               ) : (
                 <>
                   {item.prefixIcon && icon(item.prefixIcon)}
-                  {!item.iconOnly && <span>{item.label}</span>}
+                  {!item.iconOnly && <span data-text={item.label}>{item.label}</span>}
                   {item.suffixIcon && icon(item.suffixIcon)}
                 </>
               )}

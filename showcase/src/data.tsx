@@ -1,5 +1,11 @@
 import { useMemo, useState } from 'react';
-import { SdTable, SdTree, type SdTableOption, type SdTreeComponentOption } from '@sdcorejs/react';
+import {
+  SdSegmented,
+  SdTable,
+  SdTree,
+  type SdTableOption,
+  type SdTreeComponentOption,
+} from '@sdcorejs/react';
 import { Playground, Reference, Toggle } from './ui';
 
 const customers = [
@@ -17,6 +23,7 @@ const columns: SdTableOption<Customer>['columns'] = [
 export function TableDemo() {
   const [paging, page] = useState(true),
     [multi, allow] = useState(true),
+    [bar, layout] = useState<'default' | 'query-bar'>('default'),
     [selected, select] = useState<Customer[]>([]);
   const [revision, refresh] = useState(0);
   const option = useMemo<SdTableOption<Customer>>(
@@ -26,6 +33,7 @@ export function TableDemo() {
       items: () => customers,
       columns,
       sort: { enable: true },
+      filter: { mode: bar },
       paginate: paging ? { pageSize: 2, hidePageSize: true } : { hidden: true, pageSize: customers.length },
       selector: {
         visible: true,
@@ -35,7 +43,7 @@ export function TableDemo() {
         onSelectAll: select,
       },
     }),
-    [paging, multi],
+    [paging, multi, bar],
   );
   function reset() {
     select([]);
@@ -48,6 +56,7 @@ const option: SdTableOption<typeof rows[number]> = {
   type: 'local', rowKey: 'id', items: () => rows,
   columns: ${JSON.stringify(columns, null, 2)},
   sort: { enable: true },
+  filter: { mode: '${bar}' },
   paginate: ${JSON.stringify(option.paginate)},
   selector: { visible: true, single: ${!multi}, preserveSelection: true }
 };
@@ -60,10 +69,24 @@ export const Customers = () => <SdTable option={option} />;`;
         onReset={() => {
           page(true);
           allow(true);
+          layout('default');
           reset();
         }}
         controls={
           <>
+            <SdSegmented
+              label="filter.mode"
+              size="sm"
+              items={[
+                { value: 'default', label: 'default' },
+                { value: 'query-bar', label: 'query-bar' },
+              ]}
+              model={bar}
+              onModelChange={(v) => {
+                layout(v === 'query-bar' ? v : 'default');
+                reset();
+              }}
+            />
             <Toggle
               label="Phân trang"
               value={paging}
@@ -88,7 +111,7 @@ export const Customers = () => <SdTable option={option} />;`;
           </>
         }
       >
-        <div className="data-demo">
+        <div className="data-demo data-demo--table">
           <SdTable key={revision} option={option} autoId="customers" />
         </div>
       </Playground>

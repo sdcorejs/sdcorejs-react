@@ -122,7 +122,7 @@ Mask slots and selection offsets count UTF-16 code units. A character outside th
 
 Set `viewed="inline"` to use the [native inline editor](../inline-text/sd-inline-text.md). The editor sizes to the current display. It preserves the suffix, mask selection, form registration and accessible label. In this mode the inline clear button empties the text to `''` before onCleared, as in Angular. The imperative clear() and the standard input clear button send `null`. A required field hides both clear buttons. Disabled inline fields render their static view.
 
-Use `renderLabel(label)` for the static label and `renderView(value, display)` for the static value. They correspond to the Angular label and value templates. In edit mode the original string label stays associated with the native control. The `suffix` prop supplies the edit or inline accessory.
+Use `renderLabel(label)` for the static label and `renderView(value, display)` for the static value. They correspond to the Angular label and value templates. In edit mode the original string label stays associated with the native control. The `suffix` prop supplies the edit or inline accessory. Use `prefix` for an icon or a short fixed text before the value. It follows the condition trigger and also appears in inline mode. Angular has no prefix slot.
 
 ## Attribute audit
 

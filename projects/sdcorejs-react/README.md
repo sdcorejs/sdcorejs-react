@@ -20,6 +20,8 @@ npm install antd@^6.7.4 ./sdcorejs-react-0.1.0-beta.0.tgz
 
 Gói ESM cung cấp khai báo TypeScript. Import CSS một lần ở đầu ứng dụng. Đặt provider tại vị trí có thể chứa phần tử div. Có thể import từ gói chính hoặc đường dẫn riêng của từng tính năng.
 
+Giao diện được thiết kế cho phông IBM Plex Sans. Gói không kèm phông. Ứng dụng tự nạp phông, ví dụ bằng `@fontsource/ibm-plex-sans` với các tập `latin`, `latin-ext` và `vietnamese`, độ đậm 400, 500, 600 và 700. Khi chưa nạp, trình duyệt dùng phông hệ thống.
+
 ```tsx
 import { useState } from 'react'
 import { SdCoreProvider, useSdForm } from '@sdcorejs/react'

@@ -1,24 +1,24 @@
 .sd-chip-field {
   --sd-chip-height: 24px;
   --sd-chip-font: 13px;
-  --sd-chip-icon: 14px;
+  --sd-chip-icon: 11px;
   --sd-chip-pad: 8px;
   --sd-chip-clear: 28px;
-  --sd-chip-clear-icon: 18px;
+  --sd-chip-clear-icon: 13px;
   &[data-size='sm'] {
     --sd-chip-height: 20px;
     --sd-chip-font: 12px;
-    --sd-chip-icon: 12px;
+    --sd-chip-icon: 10px;
     --sd-chip-clear: 24px;
-    --sd-chip-clear-icon: 16px;
+    --sd-chip-clear-icon: 12px;
   }
   &[data-size='lg'] {
     --sd-chip-height: 28px;
     --sd-chip-font: 14px;
-    --sd-chip-icon: 16px;
+    --sd-chip-icon: 12px;
     --sd-chip-pad: 10px;
     --sd-chip-clear: 32px;
-    --sd-chip-clear-icon: 20px;
+    --sd-chip-clear-icon: 14px;
   }
   &__preview {
     color: inherit;
@@ -56,23 +56,21 @@
   &__row {
     box-sizing: border-box;
     min-height: var(--sd-input-height);
-    padding: 1px 8px;
-    border: 1px solid var(--sd-border-strong, #d9d9d9);
+    padding: 3px 6px 3px 5px;
+    border: 1px solid var(--sd-border-strong, #8592a6);
     background: var(--sd-surface, white);
     color: inherit;
     border-radius: var(--sd-control-radius, 6px);
     &:hover {
-      border-color: var(--sd-primary);
+      border-color: var(--sd-control-border-hover, #475569);
     }
     &[data-appearance='fill'] {
       background: color-mix(in srgb, currentColor 5%, transparent);
     }
     &:has(.sd-chip-field__editor:focus) {
-      border-color: var(--sd-focus-ring-color, #005cbb);
-      box-shadow: 0 0 0 2px color-mix(in srgb, var(--sd-focus-ring-color, #005cbb) 15%, transparent);
-      @media (forced-colors: active) {
-        outline: 2px solid Highlight;
-      }
+      border-color: var(--sd-focus-ring-color, #1554d1);
+      outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: var(--sd-focus-ring-offset, 2px);
     }
   }
   &[data-invalid='true'] &__row {
@@ -88,8 +86,8 @@
   &__item,
   &__more {
     color: inherit;
-    background: var(--sd-surface, white);
-    border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    background: var(--sd-secondary-light, #ebeff4);
+    border: 0;
     border-radius: 6px;
     padding: 0 6px;
     min-height: var(--sd-chip-height);
@@ -106,17 +104,14 @@
     line-height: 1.25;
     font-variant-numeric: tabular-nums;
   }
-  &__item[data-locked='true'] {
-    background: color-mix(in srgb, currentColor 9%, transparent);
-  }
   &__item[data-duplicate='true'] {
     outline: 2px solid var(--sd-primary, #005cbb);
   }
   &__item {
-    padding-inline: calc(var(--sd-chip-pad) - 1px) 3px;
+    padding-inline: var(--sd-chip-pad) 3px;
     gap: 2px;
     &:has(> :only-child) {
-      padding-inline-end: calc(var(--sd-chip-pad) - 1px);
+      padding-inline-end: var(--sd-chip-pad);
     }
   }
   &__item button,
@@ -127,19 +122,41 @@
     border: 0;
     padding: 0;
     background: transparent;
-    color: inherit;
-    border-radius: 50%;
+    color: var(--sd-text-secondary, #475569);
+    border-radius: 4px;
     font-size: var(--sd-chip-icon);
-    width: calc(var(--sd-chip-icon) + 4px);
-    height: calc(var(--sd-chip-icon) + 4px);
+    width: calc(var(--sd-chip-icon) + 7px);
+    height: calc(var(--sd-chip-icon) + 7px);
   }
   &__item button {
     cursor: pointer;
+    &:hover {
+      color: var(--sd-text, #14202e);
+      background: color-mix(in srgb, currentColor 14%, transparent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+    }
+  }
+  // The limit sits on the label row, so it does not move the fields below.
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-block-end: 2px;
+    .sd-input__counter {
+      opacity: 1;
+      font-size: 13px;
+      color: var(--sd-text-secondary, #475569);
+    }
   }
   .sd-input__clear {
     flex: none;
     width: var(--sd-chip-clear);
     height: min(var(--sd-chip-clear), calc(var(--sd-input-height) - 4px));
+    // The target may use the row padding, so it never makes a small field taller.
+    margin-block: -3px;
     font-size: var(--sd-chip-clear-icon);
     line-height: 1;
     &:disabled {
@@ -159,6 +176,10 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     max-width: 240px;
+  }
+  // Without chips the text starts where it does in the other fields.
+  &__items &__editor:first-child {
+    margin-inline-start: 6px;
   }
   &__items &__editor {
     flex: 1 1 80px;

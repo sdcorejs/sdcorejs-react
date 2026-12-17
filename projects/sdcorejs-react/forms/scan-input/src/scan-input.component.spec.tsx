@@ -296,7 +296,7 @@ it('maintains a stable mode label without stealing focus from another input', as
       <button>Other</button>
     </>,
   );
-  const mode = screen.getByRole('button', { name: 'Máy quét · giữ focus' });
+  const mode = screen.getByRole('button', { name: 'Luôn sẵn sàng quét' });
   await user.click(mode);
   expect(change).toHaveBeenCalledExactlyOnceWith(true);
   expect(box()).toHaveFocus();

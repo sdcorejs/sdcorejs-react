@@ -3,9 +3,10 @@ import { useSdCore } from '../../../core/index.js';
 import { themeStyle } from '../../../assets/theme.js';
 
 export const drawerStyles = {
-  header: { borderBlockEnd: 0, paddingBlock: 12 },
-  body: { paddingBlockStart: 0 },
-  close: { width: 40, height: 40, marginInlineEnd: -8, flexShrink: 0 },
+  header: { paddingBlock: 12, paddingInline: 20 },
+  body: { paddingBlock: 12, paddingInline: 20 },
+  footer: { paddingBlock: 12, paddingInline: 20 },
+  close: { width: 36, height: 36, marginInlineEnd: -8, flexShrink: 0 },
 };
 
 export interface OverlayRef {
@@ -37,6 +38,10 @@ export interface OverlayProps {
   onSdClosed?: () => void;
   onSdCloseError?: (error: unknown) => void;
   children?: ReactNode;
+  /**
+   * Actions at the end of the dialog. They stay in view while the content scrolls.
+   * Wrap a secondary or destructive action in `sd-overlay-footer__start` to move it to the other side.
+   */
   footer?: ReactNode;
 }
 export function useVisibility({
@@ -115,11 +120,19 @@ export function useVisibility({
   }
   return { visible, close, afterOpenChange };
 }
-export function OverlayContent({ autoId, children }: Pick<OverlayProps, 'autoId' | 'children'>) {
+/** Actions of a dialog or drawer. They sit outside the content, so they need their own theme scope. */
+export function OverlayFooter({ children }: Pick<OverlayProps, 'children'>) {
+  return <OverlayContent className="sd-overlay-footer">{children}</OverlayContent>;
+}
+export function OverlayContent({
+  autoId,
+  children,
+  className = 'sd-overlay-content',
+}: Pick<OverlayProps, 'autoId' | 'children'> & { className?: string }) {
   const { theme, i18n } = useSdCore();
   return (
     <div
-      className="sd-core sd-overlay-content"
+      className={'sd-core ' + className}
       lang={i18n.locale}
       style={themeStyle(theme)}
       data-sd-theme={theme.mode}

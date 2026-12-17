@@ -5,6 +5,7 @@ import {
   drawerStyles,
   names,
   OverlayContent,
+  OverlayFooter,
   useVisibility,
   type Classes,
   type OverlayProps,
@@ -24,6 +25,9 @@ export interface SdModalProps extends OverlayProps {
   enableBackdropClose?: boolean | null;
   closeOnNavigation?: boolean;
 }
+// Fixed widths keep a form readable on a wide screen. The dialog still shrinks on a narrow one.
+const widths: Record<string, string> = { sx: '400px', sm: '520px', md: '720px', lg: '960px' };
+
 /** Render a guarded modal or bottom sheet. The owner supplies a descriptive title. */
 export function SdModal({ ref, ...props }: SdModalProps) {
   const { visible, close, afterOpenChange } = useVisibility({ ref, ...props });
@@ -41,7 +45,7 @@ export function SdModal({ ref, ...props }: SdModalProps) {
   const common = {
     open: visible,
     title: title || undefined,
-    footer: footer ?? null,
+    footer: footer ? <OverlayFooter>{footer}</OverlayFooter> : null,
     closable: !props.hideClose,
     keyboard: allowed,
     mask: { closable: allowed },
@@ -72,14 +76,14 @@ export function SdModal({ ref, ...props }: SdModalProps) {
         {content}
       </Drawer>
     );
-  const widths: Record<string, string> = { sm: '40vw', md: '60vw', lg: '80vw', sx: '20vw' };
   return (
     <Modal
       {...common}
       onCancel={close}
       centered
-      width={width ? (widths[width] ?? width) : '60vw'}
-      styles={{ body: { height: height || 'auto', maxHeight: '75dvh', overflow: 'auto' } }}
+      width={widths[width || 'md'] ?? width ?? undefined}
+      style={{ maxWidth: 'calc(100vw - 24px)' }}
+      styles={{ body: { height: height || 'auto' } }}
     >
       {content}
     </Modal>

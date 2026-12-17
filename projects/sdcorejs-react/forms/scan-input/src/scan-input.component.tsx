@@ -2,6 +2,8 @@ import { useId, useState, useRef, useLayoutEffect, useImperativeHandle, type Key
 import {
   BarcodeOutlined,
   CameraOutlined,
+  PushpinFilled,
+  PushpinOutlined,
   CheckCircleOutlined,
   CloseCircleOutlined,
   LoadingOutlined,
@@ -10,6 +12,7 @@ import {
 } from '@ant-design/icons';
 import { Button } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
+import { SdBadge } from '../../../components/badge/index.js';
 import { SdModal } from '../../../components/modal/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { useSdFormControl } from '../../models/index.js';
@@ -29,6 +32,13 @@ interface Row {
   message: string;
   event?: SdScanEvent;
 }
+const colors = {
+  accepted: 'success',
+  duplicate: 'warning',
+  rejected: 'error',
+  error: 'error',
+  validating: 'secondary',
+} as const;
 const emptyBuffer = () => ({ manual: false, times: [] as number[], ime: false });
 
 /** Keep raw keystrokes outside React state. Only accepted codes update the public value. */
@@ -227,12 +237,14 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
   const active = feedback?.state ?? (focused ? 'ready' : 'idle');
   const buttonSize = size === 'sm' ? 'small' : size === 'lg' ? 'large' : 'middle';
   const cameraTitle = t('core.component.scan-input.camera.open');
+  const modeTitle = t('core.component.scan-input.mode.scanner');
   return (
     <div className="sd-scan-input sd-input" data-busy={busy} data-size={size} data-invalid={!!error}>
       {label && <FieldLabel label={label} id={id} required={field.required} />}
-      <div className="sd-scan-input__bar">
+      <div className="sd-scan-input__bar" data-camera-only={camera.only}>
         {!camera.only && (
           <>
+            <BarcodeOutlined className="sd-scan-input__icon" aria-hidden="true" />
             <input
               id={id}
               name={field.name}
@@ -289,12 +301,13 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
               }}
             />
             {size !== 'sm' && (
-              <Button
-                type={keep ? 'primary' : 'default'}
-                size={buttonSize}
-                icon={<BarcodeOutlined aria-hidden="true" />}
+              <button
+                type="button"
+                className="sd-input__picker sd-scan-input__mode"
                 data-autoid={suffix('mode')}
                 aria-pressed={keep}
+                aria-label={modeTitle}
+                title={modeTitle}
                 disabled={!enabled}
                 onClick={() => {
                   setKeep(!keep);
@@ -302,14 +315,16 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
                   if (!keep) focus();
                 }}
               >
-                {t('core.component.scan-input.mode.scanner')}
-              </Button>
+                {keep ? <PushpinFilled aria-hidden="true" /> : <PushpinOutlined aria-hidden="true" />}
+              </button>
             )}
           </>
         )}
         {camera.button && (
           <Button
-            size={buttonSize}
+            size={camera.only ? buttonSize : 'small'}
+            {...(camera.only ? {} : { color: 'default' as const, variant: 'filled' as const })}
+            className="sd-scan-input__camera-button"
             icon={<CameraOutlined aria-hidden="true" />}
             ref={cameraButton}
             id={camera.only ? id : undefined}
@@ -320,7 +335,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
             disabled={!enabled}
             onClick={() => void camera.open()}
           >
-            {camera.only && cameraTitle}
+            {(camera.only || size !== 'sm') && <span>{cameraTitle}</span>}
           </Button>
         )}
       </div>
@@ -394,7 +409,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
                   <td>{dates.toFormat(row.at, 'HH:mm:ss')}</td>
                   <td>{row.code}</td>
                   <td>
-                    {statusLabel(row)} {row.message}
+                    <SdBadge type="round" color={colors[row.state]} title={statusLabel(row)} /> {row.message}
                   </td>
                 </tr>
               ))

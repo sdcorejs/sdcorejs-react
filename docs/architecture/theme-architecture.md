@@ -1,3 +1,3 @@
 # Theme architecture
 
-Supply semantic CSS variables within provider boundaries. Map values into ConfigProvider tokens. Component CSS must also work without a global reset. Test light and dark, overrides and nested roots. Use the Angular theme references for contrast and sizing.
+Supply semantic CSS variables within provider boundaries. Map values into ConfigProvider tokens. `SD_THEME_TOKENS` holds the public palette and dimensions. Each color family also has a tint, line, ink, dot and solid role. The default palette supplies exact values for those roles. When an application overrides a family, `sd-core.scss` derives its roles from the override, so one token is enough to rebrand. Shadows, the focus ring and neutral fills follow the mode. Component CSS must also work without a global reset. Test light and dark, overrides and nested roots. Use the Angular theme references for contrast and sizing.

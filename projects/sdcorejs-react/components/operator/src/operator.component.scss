@@ -3,18 +3,24 @@
   align-items: center;
   vertical-align: middle;
   flex: none;
+  max-width: 50%;
   .sd-button button.sd-button__trigger[data-type] {
     min-width: 24px;
     min-height: 0;
-    padding-inline: 6px;
-    height: 28px;
+    padding-inline: 8px;
+    height: 26px;
+    border-radius: var(--sd-radius-6, 6px);
+    font-size: 13px;
     &:focus-visible {
       outline-offset: -1px;
     }
   }
+  &[data-size='xs'] .sd-button button.sd-button__trigger[data-type] {
+    padding-inline: 6px;
+  }
   &[data-size='xs'] .sd-button__trigger,
   &[data-size='sm'] .sd-button__trigger {
-    max-height: 24px;
+    max-height: 22px;
   }
   .sd-button .sd-button__content {
     gap: 4px;
@@ -23,15 +29,25 @@
     font-size: 9px;
   }
 }
+// Adjacent to a prefix, the chip follows the editor's own inset.
+.ant-input-prefix > .sd-operator {
+  max-width: none;
+  margin-inline: -6px 2px;
+}
+.sd-button__action:has(.sd-operator__option[aria-current]) {
+  background: var(--sd-primary-light);
+  color: var(--sd-primary-dark);
+  .sd-button__icon {
+    color: inherit;
+  }
+}
 .sd-operator__option {
   display: flex;
   align-items: center;
   gap: 12px;
   white-space: nowrap;
   &[aria-current] {
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    font-weight: 600;
   }
   code {
     font-size: 0.8em;

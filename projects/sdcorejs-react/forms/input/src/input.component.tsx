@@ -252,6 +252,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
         {isInline ? (
           <span className="sd-input__inline">
             {conditionMenu}
+            {props.prefix}
             <InlineEditor
               editor={{ ...bindings, ref: inline }}
               state={field.invalid ? 'error' : 'auto'}
@@ -265,7 +266,16 @@ export function SdInput({ ref, ...options }: SdInputProps) {
           </span>
         ) : (
           <Input
-            prefix={conditionMenu}
+            prefix={
+              props.prefix && conditionMenu ? (
+                <>
+                  {conditionMenu}
+                  {props.prefix}
+                </>
+              ) : (
+                props.prefix || conditionMenu
+              )
+            }
             ref={input}
             {...bindings}
             classNames={{ input: 'sd-input__editor', root: 'sd-input__control' }}

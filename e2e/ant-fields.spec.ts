@@ -8,6 +8,29 @@ async function typography(label: Locator) {
   });
 }
 
+async function iconContrast(button: Locator) {
+  return button.evaluate((el) => {
+    const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+    const layers: string[] = [];
+    for (let node: Element | null = el; node; node = node.parentElement)
+      layers.unshift(getComputedStyle(node).backgroundColor);
+    const paint = (color: string) => {
+      context.fillStyle = color;
+      context.fillRect(0, 0, 1, 1);
+      const [r, g, b] = Array.from(context.getImageData(0, 0, 1, 1).data, (value) => {
+        const part = value / 255;
+        return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4;
+      }) as [number, number, number];
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05;
+    };
+    paint('white');
+    let background = 1.05;
+    for (const layer of layers) background = paint(layer);
+    const icon = paint(getComputedStyle(el).color);
+    return Math.max(icon, background) / Math.min(icon, background);
+  });
+}
+
 for (const mode of ['light', 'dark']) {
   test.describe(mode, () => {
     test.beforeEach(async ({ page }) => {
@@ -16,43 +39,50 @@ for (const mode of ['light', 'dark']) {
       if (mode === 'dark') await page.getByRole('button', { name: 'Chế độ tối' }).click();
     });
 
-    test('record actions align with the Ant input before and after filtering', async ({ page, isMobile }) => {
+    test('record actions and filters keep their size and place while filtering', async ({
+      page,
+      isMobile,
+    }) => {
       for (const path of ['customers', 'products']) {
         await page.goto('/#' + path);
         const demo = page.locator('.record-demo');
-        const query = demo.getByRole('textbox', { name: 'Tìm theo tên hoặc nhóm' });
-        const control = demo.locator('.sd-input__control').first();
-        const add = demo.getByRole('button', { name: /^Thêm / });
+        const query = demo.getByRole('textbox', { name: 'Tìm theo tên hoặc mã' });
+        const control = demo.locator('.sd-search-field').first();
+        const add = demo.getByRole('button', { name: /^Thêm (khách hàng|sản phẩm)$/ });
         await expect(add).toBeEnabled();
-        const height = isMobile ? 44 : 32;
+        // The web font can change text widths when it arrives.
+        await page.evaluate(() => document.fonts.ready);
+        const height = isMobile ? 44 : 36;
+        const condition = demo.getByRole('button', { name: 'Thêm điều kiện' });
+        const origin = { field: await control.boundingBox(), button: await add.boundingBox() };
         const check = async () => {
           const field = (await control.boundingBox())!;
           const button = (await add.boundingBox())!;
+          const frame = (await demo.boundingBox())!;
           expect(field.height).toBe(height);
           expect(button.height).toBe(height);
-          if (isMobile) {
-            expect(button.y).toBeGreaterThanOrEqual(field.y + field.height);
-            expect(button.x + button.width).toBeLessThanOrEqual(field.x + field.width + 1);
-          } else {
-            expect(button.y).toBeCloseTo(field.y, 1);
-            expect(button.x).toBeGreaterThan(field.x + field.width);
-          }
+          expect(button.x + button.width).toBeCloseTo(frame.x + frame.width, 0);
+          expect(button.y + button.height).toBeLessThanOrEqual(field.y);
+          expect({ field, button }).toEqual(origin);
+          const next = (await condition.boundingBox())!;
+          if (isMobile) expect(next.y).toBeGreaterThanOrEqual(field.y + field.height);
+          else expect(next.y + next.height / 2).toBeCloseTo(field.y + field.height / 2, 0);
         };
         await check();
         await expect(add).toHaveCSS('padding-inline-start', '15px');
-        await expect(add).toHaveCSS('border-radius', '6px');
+        await expect(add).toHaveCSS('border-radius', '8px');
         await expect(add.locator('svg')).toHaveCSS('font-size', '14px');
         await query.fill('Nguyễn '.repeat(20));
         await check();
-        const clear = demo.locator('.sd-input__clear');
+        const clear = control.locator('.sd-search-field__clear');
         await query.press('Tab');
         await expect(clear).toBeFocused();
-        await expect(control).toHaveCSS('box-shadow', 'none');
+        await expect(control).toHaveCSS('outline-style', 'none');
         await clear.press('Enter');
         await expect(query).toHaveValue('');
         await expect(query).toBeFocused();
         await query.press('Tab');
-        await expect(add).toBeFocused();
+        await expect(condition).toBeFocused();
         await check();
         await demo.getByRole('switch', { name: 'Chỉ xem' }).check();
         await expect(add).toBeDisabled();
@@ -64,14 +94,14 @@ for (const mode of ['light', 'dark']) {
       {
         path: 'customers',
         name: 'Thêm khách hàng',
-        selector: '.record-search .sd-button',
+        selector: '.record-head .sd-button:last-child',
         property: 'backgroundColor',
       },
       {
         path: 'scan-input',
-        name: 'Máy quét · giữ focus',
+        name: 'Luôn sẵn sàng quét',
         selector: '.sd-scan-input__bar button',
-        property: 'color',
+        property: 'backgroundColor',
       },
     ] as const) {
       test(`${action.name} keeps visible hover and pressed states with readable text`, async ({ page }) => {
@@ -85,6 +115,9 @@ for (const mode of ['light', 'dark']) {
             return getComputedStyle(el)[property];
           }, action.property);
         const contrast = async () => {
+          // Axe only measures text. An icon needs 3:1 against what is painted behind it.
+          if (!(await button.innerText()).trim())
+            return expect(await iconContrast(button)).toBeGreaterThanOrEqual(3);
           const result = await new AxeBuilder({ page })
             .include(action.selector)
             .withRules(['color-contrast'])
@@ -184,9 +217,9 @@ for (const mode of ['light', 'dark']) {
       const check = async () => {
         const { y: top, ...date } = await measure(day);
         const { y: start, ...clock } = await measure(time);
-        expect(date.height).toBe(isMobile ? 44 : 32);
+        expect(date.height).toBe(isMobile ? 44 : 36);
         expect(date.center).toBeCloseTo(0);
-        expect(date.gap).toBe(8);
+        expect(date.gap).toBe(6);
         expect(date.mark).not.toBe(labelStyle[4]);
         expect(clock).toEqual(date);
         if (!isMobile) expect(start).toBeCloseTo(top, 1);
@@ -200,7 +233,7 @@ for (const mode of ['light', 'dark']) {
       const clock = form.locator('.sd-time .sd-input__picker');
       await expect(clock).toBeFocused();
       await expect(clock).toHaveCSS('outline-style', 'solid');
-      await expect(form.locator('.sd-time .sd-input__control')).toHaveCSS('box-shadow', 'none');
+      await expect(form.locator('.sd-time .sd-input__control')).toHaveCSS('outline-style', 'none');
       await check();
       await time.fill('09:15');
       await form.getByRole('radio', { name: 'Nhiều buổi' }).click();
@@ -208,7 +241,22 @@ for (const mode of ['light', 'dark']) {
         const group = form.locator('fieldset' + selector);
         await expect(group).toHaveCSS('border-top-width', '0px');
         await expect(group.locator('input:not([type=hidden])')).toHaveCount(2);
-        for (const label of await group.locator('label').all()) {
+        const inputs = group.locator('input:not([type=hidden])');
+        const labels = await group.locator('label').all();
+        expect(labels).toHaveLength(2);
+        if (selector === '.sd-date-range') {
+          // One caption names both dates. Each date keeps a label for assistive technology.
+          const caption = group.locator('legend');
+          expect(await typography(caption)).toEqual(labelStyle);
+          await caption.click();
+          await expect(inputs.first()).toBeFocused();
+          for (const [index, label] of labels.entries()) {
+            const id = await label.evaluate((el: HTMLLabelElement) => el.control!.id);
+            await expect(inputs.nth(index)).toHaveAttribute('id', id);
+          }
+          continue;
+        }
+        for (const label of labels) {
           expect(await typography(label)).toEqual(labelStyle);
           await label.click();
           expect(await label.evaluate((el: HTMLLabelElement) => el.control === document.activeElement)).toBe(

@@ -32,14 +32,14 @@ body {
 }
 .shell {
   --bg: #fff;
-  --fg: #172439;
-  --muted: #56657a;
-  --line: #dee5ee;
-  --soft: #f6f8fc;
-  --active: #eaf2ff;
-  --accent: #095acd;
+  --fg: #14202e;
+  --muted: #475569;
+  --line: #e1e7ee;
+  --soft: #f4f6f9;
+  --active: #e8f0fe;
+  --accent: #1554d1;
   --grid: #dce4ef;
-  --demo-primary: var(--sd-primary, #1668dc);
+  --demo-primary: var(--sd-primary, #1554d1);
   --demo-secondary: #5c6270;
   --demo-info: #006a6a;
   --demo-success: #2e7d32;
@@ -49,7 +49,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font:
-    15px/1.6 system-ui,
+    15px/1.6 'IBM Plex Sans',
+    system-ui,
     sans-serif;
   min-height: 100vh;
   &.night {
@@ -100,7 +101,7 @@ body {
   .example,
   .filters,
   .actions,
-  footer,
+  main > footer,
   .picker {
     display: flex;
     align-items: center;
@@ -285,7 +286,8 @@ body {
   }
   .docs {
     font:
-      15px/1.65 system-ui,
+      15px/1.65 'IBM Plex Sans',
+      system-ui,
       sans-serif;
     color: var(--fg);
   }
@@ -373,10 +375,15 @@ body {
     border: 1px solid var(--muted);
     background: var(--bg);
     color: inherit;
-    padding: 9px 12px;
-    border-radius: 6px;
+    padding: 7px 10px;
+    border-radius: 8px;
     margin-top: 6px;
-    font-size: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    @media (pointer: coarse) {
+      min-height: 44px;
+      font-size: 16px;
+    }
   }
   .feedback {
     min-width: 0;
@@ -414,7 +421,8 @@ body {
     background: var(--bg);
     padding: 7px 11px;
     font:
-      14px/1.4 system-ui,
+      14px/1.4 'IBM Plex Sans',
+      system-ui,
       sans-serif;
     border: 1px solid var(--line);
     border-radius: 7px;
@@ -602,7 +610,7 @@ body {
     font-size: 13px;
     padding-top: 14px;
   }
-  footer {
+  main > footer {
     justify-content: space-between;
     border-top: 1px solid var(--line);
     margin-top: 46px;
@@ -762,7 +770,7 @@ body {
     }
   }
 }
-.shell main > .sd-core {
+.shell main .sd-core {
   background: transparent;
 }
 
@@ -773,6 +781,11 @@ body {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px;
+  &--table {
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+  }
 }
 .display-demo {
   max-width: 100%;

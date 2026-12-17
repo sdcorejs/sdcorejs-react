@@ -102,7 +102,7 @@ export function SdDataState({
         <div className="sd-data-state__actions">
           {retryable && (
             <SdButton
-              color="primary"
+              type="outline"
               prefixIcon={<ReloadOutlined />}
               title={retryLabel || t('core.component.data-state.retry')}
               onClick={retry}

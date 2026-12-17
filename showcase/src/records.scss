@@ -5,47 +5,46 @@
   gap: 16px;
 }
 .record-demo {
-  border: 1px solid var(--line);
-  padding: clamp(12px, 2vw, 24px);
-  border-radius: 14px;
-  background: var(--bg);
-  .record-actions {
-    justify-content: space-between;
+  .record-head {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    > :first-child {
+      margin-inline-end: auto;
+    }
   }
-  .record-search {
-    align-items: flex-end;
-    .sd-input {
-      flex: 1 1 210px;
-    }
-    @media (max-width: 480px) {
-      .sd-button {
-        width: 100%;
-      }
-    }
+  .row-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
   .row-open {
     text-align: start;
-    color: var(--sd-primary);
+    color: var(--sd-text);
     background: transparent;
     border: 0;
-    min-height: 32px;
+    border-radius: 4px;
+    min-height: 28px;
     padding: 2px;
     cursor: pointer;
     font: inherit;
-    text-decoration: underline;
-    text-underline-offset: 4px;
+    font-weight: 500;
+    &:hover {
+      color: var(--sd-primary);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
   }
   .sd-table {
     min-width: 0;
   }
 }
-.record-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: flex-end;
-}
-.record-editor {
-  padding: 8px 0;
+.record-warning {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--sd-error-light);
+  color: var(--sd-error-dark);
 }

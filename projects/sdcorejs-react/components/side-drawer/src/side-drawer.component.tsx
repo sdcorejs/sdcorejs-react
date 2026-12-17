@@ -3,6 +3,7 @@ import {
   drawerStyles,
   names,
   OverlayContent,
+  OverlayFooter,
   useVisibility,
   type Classes,
   type OverlayProps,
@@ -35,7 +36,7 @@ export function SdSideDrawer({ ref, ...props }: SdSideDrawerProps) {
       rootStyle={container ? { position: 'absolute' } : undefined}
       rootClassName={'sd-side-drawer ' + names(drawerClass)}
       size={width || '480px'}
-      footer={footer}
+      footer={footer ? <OverlayFooter>{footer}</OverlayFooter> : null}
       focusable={{ trap: !container, focusTriggerAfterClose: true }}
     >
       <OverlayContent autoId={autoId}>{children}</OverlayContent>

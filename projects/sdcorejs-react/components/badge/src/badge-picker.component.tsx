@@ -1,10 +1,12 @@
 import { SdLabel } from '../../../forms/label/index.js';
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { Popover } from 'antd';
-import { DownOutlined, StopOutlined } from '@ant-design/icons';
+import { CheckOutlined, DownOutlined, StopOutlined } from '@ant-design/icons';
 import type { Color } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdFormControl } from '../../../forms/models/index.js';
+import { SdSearchField } from '../../../forms/search-field/index.js';
+import { SdButton } from '../../button/index.js';
+import { PopupPanel } from '../../popup/src/popup-panel.js';
 import { SdBadge, BadgeIcon } from './badge.component.js';
 import {
   SD_BADGE_ICON_PRESET,
@@ -40,6 +42,7 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
   const { t } = useSdI18n();
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
+  const focused = useRef<HTMLButtonElement>(null);
   const [local, setLocal] = useState<SdBadgePickerValue>();
   const type = 'type' in props ? props.type : local?.type;
   const color = 'color' in props ? props.color : local?.color;
@@ -117,114 +120,147 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
     control.markAsDirty();
     props.onSdChange?.({ ...draft });
   }
-  function handleKey(e: KeyboardEvent<HTMLDivElement>) {
-    if (e.key === 'Escape') {
-      e.stopPropagation();
-      e.preventDefault();
-      close(true, true);
-    }
-    if (e.key === 'Tab') {
-      const stops = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('input,button')).filter(
-        (el) => el.tabIndex >= 0,
-      );
-      if (e.target === stops.at(e.shiftKey ? 0 : -1)) {
-        if (e.shiftKey) e.preventDefault();
-        close(false, true);
-      }
-    }
+  // Leaving by Tab keeps the choices, like a click outside.
+  function leave(e: KeyboardEvent<HTMLDivElement>) {
+    if (e.key !== 'Tab') return;
+    const stops = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('input,button')).filter(
+      (el) => el.tabIndex >= 0,
+    );
+    if (e.target !== stops.at(e.shiftKey ? 0 : -1)) return;
+    e.stopPropagation();
+    if (e.shiftKey) e.preventDefault();
+    close(false, true);
   }
   const desc = draft?.type === 'icon' || draft?.type === 'tag';
+  const currentType = draft && (types.includes(draft.type) ? draft.type : types[0]);
+  const currentColor = draft && (colors.includes(draft.color) ? draft.color : colors[0]);
   const panel = draft && (
-    <div
-      role="dialog"
+    <PopupPanel
       id={id}
-      aria-label={props.label || placeholder}
+      autoId={autoId}
       className="sd-badge-picker__panel"
-      data-autoid={autoId && autoId + '-panel'}
-      onKeyDown={handleKey}
+      label={props.label || placeholder}
+      anchor=".sd-badge-picker__trigger"
+      focused={focused}
+      close={(escaped) => close(escaped, escaped)}
     >
-      <strong>{t('core.component.badge.picker.preview')}</strong>
-      <SdBadge {...draft} title={title} label={label} description={desc ? props.previewDescription : null} />
-      {props.previewDescription && !desc && (
-        <small>{t('core.component.badge.picker.description-hint')}</small>
-      )}
-      <span id={id + '-type'}>{t('core.component.badge.picker.type')}</span>
-      <div role="radiogroup" aria-labelledby={id + '-type'} onKeyDown={(e) => move(e, 3)}>
-        {types.map((v) => (
-          <button
-            type="button"
-            key={v}
-            role="radio"
-            aria-checked={v === draft.type}
-            aria-label={t(`core.component.badge.type.${v}`)}
-            data-badge-picker-type={v}
-            autoFocus={v === (types.includes(draft.type) ? draft.type : types[0])}
-            tabIndex={v === (types.includes(draft.type) ? draft.type : types[0]) ? 0 : -1}
-            onClick={() => setDraft({ ...draft, type: v })}
-          >
-            <span aria-hidden="true">
-              <SdBadge {...draft} type={v} title={title} label={label} />
-            </span>
-            {t(`core.component.badge.type.${v}`)}
-          </button>
-        ))}
-      </div>
-      <span id={id + '-color'}>{t('core.component.badge.picker.color')}</span>
-      <div role="radiogroup" aria-labelledby={id + '-color'} onKeyDown={(e) => move(e, colors.length)}>
-        {colors.map((v) => (
-          <button
-            key={v}
-            type="button"
-            role="radio"
-            aria-checked={v === draft.color}
-            aria-label={t(`core.component.badge.color.${v}`)}
-            data-badge-picker-color={v}
-            tabIndex={v === (colors.includes(draft.color) ? draft.color : colors[0]) ? 0 : -1}
-            onClick={() => setDraft({ ...draft, color: v })}
-          >
-            <span style={{ color: `var(--sd-${v})` }}>●</span>
-          </button>
-        ))}
-      </div>
-      {withIcon(draft.type) && (
-        <>
-          <span id={id + '-icon'}>{t('core.component.badge.picker.icon')}</span>
-          <input
-            aria-label={t('core.form.select.search')}
-            placeholder={t('core.form.select.search')}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+      <div className="sd-badge-picker__body" onKeyDown={leave}>
+        <div className="sd-badge-picker__head">
+          <strong>{props.label || placeholder}</strong>
+          <span aria-label={t('core.component.badge.picker.preview')} role="group">
+            <SdBadge
+              {...draft}
+              title={title}
+              label={label}
+              description={desc ? props.previewDescription : null}
+            />
+          </span>
+        </div>
+        {props.previewDescription && !desc && (
+          <small>{t('core.component.badge.picker.description-hint')}</small>
+        )}
+        <span id={id + '-type'}>{t('core.component.badge.picker.type')}</span>
+        <div
+          role="radiogroup"
+          aria-labelledby={id + '-type'}
+          className="sd-badge-picker__types"
+          onKeyDown={(e) => move(e, types.length)}
+        >
+          {types.map((v) => (
+            <button
+              type="button"
+              key={v}
+              role="radio"
+              aria-checked={v === draft.type}
+              data-badge-picker-type={v}
+              ref={v === currentType ? focused : undefined}
+              tabIndex={v === currentType ? 0 : -1}
+              onClick={() => setDraft({ ...draft, type: v })}
+            >
+              {t(`core.component.badge.type.${v}`)}
+            </button>
+          ))}
+        </div>
+        <span id={id + '-color'}>{t('core.component.badge.picker.color')}</span>
+        <div
+          role="radiogroup"
+          aria-labelledby={id + '-color'}
+          className="sd-badge-picker__colors"
+          onKeyDown={(e) => move(e, colors.length)}
+        >
+          {colors.map((v) => (
+            <button
+              key={v}
+              type="button"
+              role="radio"
+              aria-checked={v === draft.color}
+              aria-label={t(`core.component.badge.color.${v}`)}
+              title={t(`core.component.badge.color.${v}`)}
+              data-badge-picker-color={v}
+              tabIndex={v === currentColor ? 0 : -1}
+              style={{
+                background: `var(--sd-${v}-solid, var(--sd-${v}))`,
+                color: `var(--sd-${v}-solid-contrast, white)`,
+              }}
+              onClick={() => setDraft({ ...draft, color: v })}
+            >
+              {v === draft.color && <CheckOutlined aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+        {withIcon(draft.type) && (
+          <>
+            <span id={id + '-icon'}>{t('core.component.badge.picker.icon')}</span>
+            <SdSearchField
+              size="sm"
+              ariaLabel={t('core.form.select.search')}
+              placeholder={t('core.form.select.search')}
+              model={query}
+              onModelChange={setQuery}
+            />
+            <div
+              role="radiogroup"
+              aria-labelledby={id + '-icon'}
+              className="sd-badge-picker__icons"
+              onKeyDown={(e) => move(e, 8)}
+            >
+              {[null, ...icons].map((v) => (
+                <button
+                  key={v ?? 'none'}
+                  type="button"
+                  role="radio"
+                  aria-checked={v === draft.icon}
+                  aria-label={
+                    v ??
+                    t(
+                      draft.type === 'icon'
+                        ? 'core.component.badge.picker.dot'
+                        : 'core.component.badge.picker.no-icon',
+                    )
+                  }
+                  tabIndex={selectedIcon === v ? 0 : -1}
+                  onClick={() => setDraft({ ...draft, icon: v })}
+                >
+                  {v ? <BadgeIcon icon={v} /> : <StopOutlined />}
+                </button>
+              ))}
+            </div>
+            {!icons.length && <small>{t('core.component.badge.picker.no-icon-match')}</small>}
+          </>
+        )}
+        <div className="sd-popup__footer">
+          <span className="sd-popup__spacer" />
+          <SdButton size="sm" type="text" title={t('core.common.cancel')} onClick={() => close(true, true)} />
+          <SdButton
+            size="sm"
+            type="fill"
+            color="primary"
+            title={t('core.component.badge.picker.done')}
+            onClick={() => close(false, true)}
           />
-          <div role="radiogroup" aria-labelledby={id + '-icon'} onKeyDown={(e) => move(e, 8)}>
-            {[null, ...icons].map((v) => (
-              <button
-                key={v ?? 'none'}
-                type="button"
-                role="radio"
-                aria-checked={v === draft.icon}
-                aria-label={
-                  v ??
-                  t(
-                    draft.type === 'icon'
-                      ? 'core.component.badge.picker.dot'
-                      : 'core.component.badge.picker.no-icon',
-                  )
-                }
-                tabIndex={selectedIcon === v ? 0 : -1}
-                onClick={() => setDraft({ ...draft, icon: v })}
-              >
-                {v ? <BadgeIcon icon={v} /> : <StopOutlined />}
-              </button>
-            ))}
-          </div>
-          {!icons.length && <small>{t('core.component.badge.picker.no-icon-match')}</small>}
-        </>
-      )}
-      <small>{t('core.component.badge.picker.esc-hint', { key: 'Esc' })}</small>
-      <button type="button" onClick={() => close(false, true)}>
-        {t('core.component.badge.picker.done')}
-      </button>
-    </div>
+        </div>
+      </div>
+    </PopupPanel>
   );
   return (
     <div
@@ -233,50 +269,40 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
       data-appearance={props.appearance ?? props.form?.appearance ?? 'outline'}
     >
       <SdLabel for={id + '-trigger'} label={props.label} required={props.required} />
-      <Popover
-        content={<>{panel}</>}
-        trigger="click"
-        open={!!draft}
-        fresh
-        destroyOnHidden
-        placement="bottomLeft"
-        arrow={false}
-        getPopupContainer={(node) => node.parentElement ?? node}
-        onOpenChange={(next) => (next ? open() : close())}
+      <button
+        ref={trigger}
+        id={id + '-trigger'}
+        type="button"
+        role="combobox"
+        aria-expanded={!!draft}
+        aria-haspopup="dialog"
+        aria-controls={draft ? id : undefined}
+        aria-label={props.label || placeholder}
+        aria-invalid={!!error || undefined}
+        aria-describedby={error || props.helperText ? id + '-hint' : undefined}
+        aria-required={props.required}
+        disabled={control.disabled}
+        data-autoid={autoId}
+        className="sd-badge-picker__trigger"
+        onClick={() => (draft ? close(false, true) : open())}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            open();
+          } else if (e.key === 'Escape') close(true, true);
+        }}
       >
-        <button
-          ref={trigger}
-          id={id + '-trigger'}
-          type="button"
-          role="combobox"
-          aria-expanded={!!draft}
-          aria-haspopup="dialog"
-          aria-controls={draft ? id : undefined}
-          aria-label={props.label || placeholder}
-          aria-invalid={!!error || undefined}
-          aria-describedby={error || props.helperText ? id + '-hint' : undefined}
-          aria-required={props.required}
-          disabled={control.disabled}
-          data-autoid={autoId}
-          className="sd-badge-picker__trigger"
-          onKeyDown={(e) => {
-            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-              e.preventDefault();
-              open();
-            } else if (e.key === 'Escape') close(true, true);
-          }}
-        >
-          {value ? (
-            <>
-              {preview}
-              {size !== 'sm' && <span>{summary}</span>}
-            </>
-          ) : (
-            placeholder
-          )}
-          <DownOutlined aria-hidden="true" />
-        </button>
-      </Popover>
+        {value ? (
+          <>
+            {preview}
+            {size !== 'sm' && <span>{summary}</span>}
+          </>
+        ) : (
+          placeholder
+        )}
+        <DownOutlined aria-hidden="true" />
+      </button>
+      {panel}
       {(error || props.helperText) && (
         <small id={id + '-hint'} role={error ? 'alert' : undefined} title={error}>
           {error && props.hideInlineError ? (

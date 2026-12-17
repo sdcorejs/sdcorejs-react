@@ -177,7 +177,7 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
         allowed={allowed}
         select={toggle}
       />
-      <div className="sd-month__footer">
+      <div className="sd-popup__footer sd-month__footer">
         {clearable && (
           <span data-chip-calendar-clear-all="">
             <SdButton

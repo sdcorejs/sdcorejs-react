@@ -1,6 +1,11 @@
 .sd-highlight-mark {
-  background: var(--sd-highlight-bg, Mark);
-  color: var(--sd-highlight-color, MarkText);
+  background: var(--sd-highlight-bg, var(--sd-mark, #fce7a8));
+  color: var(--sd-highlight-color, inherit);
   padding: 0;
-  border-radius: 2px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  @media (forced-colors: active) {
+    background: Mark;
+    color: MarkText;
+  }
 }

@@ -16,6 +16,7 @@ function copyRequest<T>(request: SdTableFilterRequest<T>): SdTableFilterRequest<
     rawColumnFilter: { ...request.rawColumnFilter },
     rawExternalFilter: structuredClone(request.rawExternalFilter),
     columnOperator: { ...request.columnOperator },
+    ...(request.quickSearch ? { quickSearch: { ...request.quickSearch } } : {}),
     visibledColumns: request.visibledColumns?.map((c) => ({ ...c })),
   };
 }
@@ -63,7 +64,10 @@ export function useTableData<T extends object>({ option, onSdReadStateChange }: 
         if (option.type === 'server' && remote) {
           snapshot = copyRequest(retry ?? remote);
           if (!retry) option.onFilter?.(snapshot, { externalFilterValid: true, quickSearchValid: true });
-          const response = await option.items(copyRequest(snapshot), pagingRequest(snapshot, option.columns));
+          const response = await option.items(
+            copyRequest(snapshot),
+            pagingRequest(snapshot, option.columns, option.filter?.quickSearch),
+          );
           if (!active) return;
           const data = serverPage(response, snapshot, option.paginate?.total === 'unknown');
           page = {
@@ -95,18 +99,21 @@ export function useTableData<T extends object>({ option, onSdReadStateChange }: 
   const current = result?.load === load ? result : undefined;
   const page = useMemo(() => {
     if (!current?.page) return;
-    return option.type === 'local' ? localPage(current.page.rows, option.columns, request) : current.page;
+    return option.type === 'local'
+      ? localPage(current.page.rows, option.columns, request, option.filter?.quickSearch)
+      : current.page;
   }, [current, option, request]);
   function update(next: SdTableFilterRequest<T>) {
-    setQuery({ ...query, request: next, retry: undefined });
+    setQuery((current) => ({ ...current, request: next, retry: undefined }));
   }
   function reload(first = false) {
-    setQuery({
-      ...query,
-      request: first ? { ...request, pageNumber: 0 } : request,
-      revision: revision + 1,
+    // clearFilter() followed by reload() keeps the cleared filters.
+    setQuery((current) => ({
+      ...current,
+      request: first ? { ...current.request, pageNumber: 0 } : current.request,
+      revision: current.revision + 1,
       retry: undefined,
-    });
+    }));
   }
   function retryRead() {
     if (current?.state.status === 'error')

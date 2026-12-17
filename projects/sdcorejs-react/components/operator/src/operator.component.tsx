@@ -1,5 +1,5 @@
 import { Fragment, useImperativeHandle, useRef, type Ref } from 'react';
-import { DownOutlined } from '@ant-design/icons';
+import { CheckOutlined, DownOutlined } from '@ant-design/icons';
 import type { Operator } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { SdButton, SdButtonItem, SdButtonItemDivider } from '../../button/index.js';
@@ -83,13 +83,18 @@ export function SdOperator({
         type="light"
         disabled={disabled || !items.length}
         color={active ? 'primary' : 'secondary'}
-        prefixIcon={current.icon}
+        prefixIcon={size === 'xs' || !current.label ? current.icon : undefined}
         suffixIcon={size === 'xs' ? undefined : <DownOutlined />}
       >
+        {size !== 'xs' && current.label}
         {items.map(({ value, label, icon, separated }, index) => (
           <Fragment key={value + '-' + index}>
             {separated && <SdButtonItemDivider />}
-            <SdButtonItem prefixIcon={icon} onClick={() => select(value)}>
+            <SdButtonItem
+              prefixIcon={icon}
+              suffixIcon={value === model ? <CheckOutlined /> : undefined}
+              onClick={() => select(value)}
+            >
               <span className="sd-operator__option" aria-current={value === model ? 'true' : undefined}>
                 {label}
                 {showCode && <code>{value}</code>}

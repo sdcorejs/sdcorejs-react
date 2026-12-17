@@ -41,4 +41,6 @@ For lazy data set `tree.loadType` to `'lazy'`, provide `tree.onExpandChildren(it
 
 The adapter uses Ant Tree focus and expansion, with radio controls for single selection. Client filtering uses `StringUtilities.aliasIncludes` on loaded labels, including its punctuation folding. It reveals matching paths during search. Root errors have a generic retry action and branch failures can retry in place. Only loaded descendants participate in cascade selection. Remote search, command menus, icons, navigation mode, imperative reveal, indentation settings, selection bar and additional ref methods are open.
 
+Set `selectionCounts` to show how many of its loaded descendants are selected beside a partly selected branch, such as `1/2`. It defaults to false. Angular has no counterpart.
+
 See `src/tree.types.spec.ts` and `src/tree.component.spec.tsx` for model and interaction coverage.

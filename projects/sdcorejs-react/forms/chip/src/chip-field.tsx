@@ -6,6 +6,7 @@ import { useSdI18n } from '../../../core/index.js';
 import type { SdFormControl } from '../../models/index.js';
 import { FieldLabel } from '../../label/src/label.component.js';
 import { safeViewLink } from '../../input/src/input.adapter.js';
+import { tooltipContainer } from '../../../components/popup/src/tooltip-container.js';
 import type { ChipOptions, SdChipValue } from './chip.types.js';
 
 type ChipKind = 'chip' | 'chip-calendar';
@@ -107,12 +108,7 @@ function ChipText({ title, focused }: { title: string; focused: boolean }) {
     return () => observer.disconnect();
   }, [title, active]);
   return (
-    <Tooltip
-      getPopupContainer={(node) => node.closest<HTMLElement>('.sd-chip-field') ?? node.ownerDocument.body}
-      title={title}
-      open={active && cut}
-      trigger={[]}
-    >
+    <Tooltip getPopupContainer={tooltipContainer} title={title} open={active && cut} trigger={[]}>
       <span
         ref={text}
         className="sd-chip-field__text"
@@ -215,6 +211,11 @@ export function ChipField<V extends SdChipValue, M>({
   const canClear = editable && clearable && !required && values.some((v) => mayRemove(v, removable));
   const allowClear = calendar ? canClear : editable && clearable && !required;
   const errorId = error ? id + '-error' : undefined;
+  const counter = !calendar && !preview && max > 0 && (
+    <span className="sd-input__counter" data-full={values.length >= max}>
+      {values.length}/{max}
+    </span>
+  );
   const clearLabel = t(`core.form.${kind}.clear`);
   const last = () => {
     const target = document.getElementById(id + '-chip-' + (shown.length - 1));
@@ -237,18 +238,23 @@ export function ChipField<V extends SdChipValue, M>({
         if (!preview) blur?.();
       }}
     >
-      {options.renderLabel ? (
-        <label className="sd-input__label" htmlFor={preview ? undefined : id}>
-          {options.renderLabel(label ?? undefined)}
-        </label>
-      ) : (
-        label &&
-        (preview ? (
-          <span className="sd-input__label">{label}</span>
-        ) : (
-          <FieldLabel label={label} required={required} id={id} />
-        ))
-      )}
+      {label || options.renderLabel ? (
+        <div className="sd-chip-field__head">
+          {options.renderLabel ? (
+            <label className="sd-input__label" htmlFor={preview ? undefined : id}>
+              {options.renderLabel(label ?? undefined)}
+            </label>
+          ) : (
+            label &&
+            (preview ? (
+              <span className="sd-input__label">{label}</span>
+            ) : (
+              <FieldLabel label={label} required={required} id={id} />
+            ))
+          )}
+          {counter}
+        </div>
+      ) : null}
       {preview ? (
         <button type="button" className="sd-chip-field__preview" disabled={disabled} onClick={focus}>
           {preview()}
@@ -381,11 +387,7 @@ export function ChipField<V extends SdChipValue, M>({
                 {error}
               </span>
             )}
-            {!calendar && max > 0 && (
-              <span className="sd-input__counter" data-full={values.length >= max}>
-                {values.length}/{max}
-              </span>
-            )}
+            {!label && !options.renderLabel && counter}
           </div>
         </>
       )}

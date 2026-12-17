@@ -34,25 +34,45 @@
   --sd-border-danger: var(--sd-error);
   --sd-border-focus: var(--sd-primary);
   --sd-focus-ring-color: var(--sd-primary);
-  --sd-control-border: color-mix(in srgb, var(--sd-border-strong) 60%, var(--sd-surface));
-  --sd-control-border-hover: var(--sd-border-strong);
+  // A control edge must reach 3:1 against the surface, so do not mix it down.
+  --sd-control-border: var(--sd-border-strong);
+  --sd-control-border-hover: var(--sd-text-secondary);
   --sd-control-border-focus: var(--sd-border-focus);
   --sd-control-border-disabled: var(--sd-border);
   --sd-control-bg-disabled: var(--sd-disabled-bg);
   --sd-control-ring: 0 0 0 3px color-mix(in srgb, var(--sd-focus-ring-color) 20%, transparent);
   --sd-control-ring-error: 0 0 0 3px color-mix(in srgb, var(--sd-error) 18%, transparent);
-  --sd-overlay-backdrop: color-mix(in srgb, black 32%, transparent);
+  --sd-overlay-backdrop: rgb(20 32 46 / 45%);
+  // Raised bands such as a table header, and text between secondary and placeholder.
+  --sd-surface-subtle: color-mix(in srgb, var(--sd-surface-muted) 55%, var(--sd-surface));
+  --sd-text-tertiary: color-mix(in srgb, var(--sd-text-secondary) 86%, var(--sd-surface));
+  --sd-mark: #fce7a8;
+  --sd-shadow-sm: 0 1px 2px rgb(20 32 46 / 6%);
+  --sd-shadow-md: 0 8px 24px -6px rgb(20 32 46 / 18%), 0 2px 6px rgb(20 32 46 / 8%);
+  --sd-shadow-lg: 0 24px 56px -12px rgb(20 32 46 / 32%);
 
   @each $family in primary, secondary, info, success, warning, error {
-    --sd-#{$family}-light: color-mix(in srgb, var(--sd-#{$family}) 14%, white);
+    // themeStyle writes exact values for the default palette. These follow an override.
+    --sd-#{$family}-light: color-mix(in srgb, var(--sd-#{$family}) 10%, white);
+    --sd-#{$family}-line: color-mix(in srgb, var(--sd-#{$family}) 32%, white);
     --sd-#{$family}-dark: color-mix(in srgb, var(--sd-#{$family}) 84%, black);
+    --sd-#{$family}-dot: var(--sd-#{$family});
+    --sd-#{$family}-solid: var(--sd-#{$family});
+    --sd-#{$family}-solid-contrast: var(--sd-#{$family}-contrast);
   }
-  --sd-secondary-light: color-mix(in srgb, var(--sd-secondary) 12%, white);
 
   &[data-sd-theme='dark'] {
-    --sd-overlay-backdrop: color-mix(in srgb, black 60%, transparent);
+    --sd-overlay-backdrop: rgb(0 0 0 / 60%);
+    // The muted page is darker than the surface, so a raised band moves toward the text.
+    --sd-surface-subtle: color-mix(in srgb, var(--sd-text) 3%, var(--sd-surface));
+    --sd-text-tertiary: var(--sd-text-secondary);
+    --sd-mark: #5c4a12;
+    --sd-shadow-sm: none;
+    --sd-shadow-md: 0 12px 28px -6px rgb(0 0 0 / 60%);
+    --sd-shadow-lg: 0 24px 56px -12px rgb(0 0 0 / 70%);
     @each $family in primary, secondary, info, success, warning, error {
       --sd-#{$family}-light: color-mix(in srgb, var(--sd-#{$family}) 16%, var(--sd-surface));
+      --sd-#{$family}-line: color-mix(in srgb, var(--sd-#{$family}) 36%, var(--sd-surface));
       --sd-#{$family}-dark: color-mix(in srgb, var(--sd-#{$family}) 72%, white);
     }
   }

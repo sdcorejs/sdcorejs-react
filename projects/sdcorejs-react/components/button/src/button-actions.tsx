@@ -112,10 +112,12 @@ function enabledItems(panel: HTMLElement) {
 function positionPanel(trigger: HTMLElement, panel: HTMLElement) {
   const rect = trigger.getBoundingClientRect();
   const { width, height } = panel.getBoundingClientRect();
-  const x = rect.right - width;
+  // Share the trigger's start edge. Near the far viewport edge, share its end edge instead.
+  const start = rect.left + width <= window.innerWidth - 8;
+  const x = start ? rect.left : rect.right - width;
   const y = rect.bottom + 4;
   const top = y + height > window.innerHeight - 8 ? rect.top - height - 4 : y;
-  panel.style.left = `${Math.max(8, Math.min(x < 8 ? rect.left : x, window.innerWidth - width - 8))}px`;
+  panel.style.left = `${Math.max(8, Math.min(x, window.innerWidth - width - 8))}px`;
   panel.style.top = `${Math.max(8, Math.min(top, window.innerHeight - height - 8))}px`;
 }
 

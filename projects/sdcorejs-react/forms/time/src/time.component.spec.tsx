@@ -1,7 +1,9 @@
 import type {} from '@testing-library/jest-dom/vitest';
 import { createRef, useState } from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
+import { SdCoreProvider } from '../../../core/index.js';
 import { SdTime, type SdTimeModelValue, type SdTimeRef } from '../index.js';
 
 describe('SdTime', () => {
@@ -84,5 +86,64 @@ describe('SdTime', () => {
     expect(screen.queryByRole('link')).toBeNull();
     expect(screen.getByText('08:00')).toBeVisible();
     expect(send).not.toHaveBeenCalled();
+  });
+});
+describe('time panel', () => {
+  function setup() {
+    const user = userEvent.setup();
+    const send = vi.fn();
+    function Example() {
+      const [value, update] = useState<SdTimeModelValue>('08:30');
+      return (
+        <SdTime
+          label="Start"
+          model={value}
+          min="08:15"
+          max="10:30"
+          step="15"
+          onModelChange={(next) => {
+            update(next);
+            send(next);
+          }}
+        />
+      );
+    }
+    render(
+      <SdCoreProvider configuration={{ language: 'en' }}>
+        <Example />
+      </SdCoreProvider>,
+    );
+    const box = screen.getByRole('textbox', { name: 'Start' });
+    const open = () => fireEvent.keyDown(box, { key: 'ArrowDown', altKey: true });
+    const options = (index: number) =>
+      within(screen.getAllByRole('listbox')[index]!)
+        .getAllByRole('option')
+        .map((option) => option.textContent);
+    return { user, send, box, open, options };
+  }
+  it('lists only allowed times and applies a clicked minute once', async () => {
+    const { user, send, box, open, options } = setup();
+    open();
+    expect(options(0)).toEqual(['08', '09', '10']);
+    expect(options(1)).toEqual(['15', '30', '45']);
+    await user.click(screen.getByRole('option', { name: '10' }));
+    expect(options(1)).toEqual(['00', '15', '30']);
+    expect(send).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('option', { name: '15' }));
+    expect(send).toHaveBeenCalledExactlyOnceWith('10:15');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(box).toHaveFocus();
+  });
+  it('moves with the arrow keys, cancels on Escape and confirms on Enter', async () => {
+    const { user, send, box, open } = setup();
+    open();
+    await user.keyboard('{ArrowDown}{Escape}');
+    expect(send).not.toHaveBeenCalled();
+    expect(box).toHaveValue('08:30');
+    expect(box).toHaveFocus();
+    open();
+    expect(screen.getAllByRole('listbox')[0]).toHaveFocus();
+    await user.keyboard('{ArrowDown}{ArrowRight}{End}{Enter}');
+    expect(send).toHaveBeenCalledExactlyOnceWith('09:45');
   });
 });

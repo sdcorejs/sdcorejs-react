@@ -9,8 +9,7 @@ import {
 import { Skeleton } from 'antd';
 import {
   CheckCircleOutlined,
-  CheckSquareOutlined,
-  BorderOutlined,
+  CheckOutlined,
   FilePdfOutlined,
   FileExcelOutlined,
   FileWordOutlined,
@@ -76,7 +75,6 @@ function useContent(
   switch (content.layout) {
     case 'option': {
       const { title, description, icon: name, badge: data } = content.data;
-      const Mark = selected ? (radio ? CheckCircleOutlined : CheckSquareOutlined) : BorderOutlined;
       return {
         body: (
           <div className="sd-card__row">
@@ -85,7 +83,14 @@ function useContent(
               <strong>{title}</strong> {badge(data)}
               <small>{description}</small>
             </div>
-            <Mark aria-hidden="true" />
+            <span
+              className="sd-card__mark"
+              data-mark={radio ? 'radio' : 'checkbox'}
+              data-selected={selected}
+              aria-hidden="true"
+            >
+              {selected && !radio && <CheckOutlined />}
+            </span>
           </div>
         ),
       };

@@ -14,8 +14,8 @@
     cursor: wait;
   }
 
-  @each $size, $height, $dot, $count, $inset in (sm, 24px, 8px, 16px, 4px), (md, 32px, 8px, 18px, 5px),
-    (lg, 40px, 10px, 20px, 6px)
+  @each $size, $height, $dot, $count, $inset in (sm, 28px, 8px, 16px, 4px), (md, 36px, 8px, 18px, 5px),
+    (lg, 44px, 10px, 20px, 6px)
   {
     &[data-size='#{$size}'] {
       --_height: var(--sd-control-height-#{$size}, #{$height});
@@ -35,20 +35,24 @@
     [data-color='#{$name}'] {
       --_ink: var(--sd-#{$name}, #{$fallback});
       --_contrast: var(--sd-#{$name}-contrast, var(--sd-text-on-solid, white));
+      --_solid: var(--sd-#{$name}-solid, var(--_ink));
+      --_on-solid: var(--sd-#{$name}-solid-contrast, var(--_contrast));
       --_light: var(--sd-#{$name}-light, color-mix(in srgb, var(--_ink) 10%, transparent));
       --_outline: var(--sd-button-outline-#{$name}, var(--_ink));
     }
   }
-
-  @each $tone in info, success, warning {
-    [data-color='#{$tone}'] {
-      --_outline: var(
-        --sd-button-outline-#{$tone},
-        light-dark(color-mix(in srgb, var(--_ink) 92%, black), color-mix(in srgb, var(--_ink) 60%, white))
-      );
-    }
+  // A secondary command reads as body text on a neutral surface.
+  button[data-color='secondary'] {
+    --_ink: var(--sd-text, #14202e);
+    --_solid: var(--sd-secondary, #475569);
   }
 
+  &[data-size='sm'] button.sd-button__trigger[data-type]:not([data-square='true']) {
+    padding-inline: 10px;
+    @media (pointer: coarse) {
+      padding-inline: 14px;
+    }
+  }
   button.sd-button__trigger[data-type] {
     width: 100%;
     max-width: 100%;
@@ -61,39 +65,46 @@
       width: var(--_height);
       padding: 0;
     }
-    // The default dark preset lightens on press, dropping white text to 3.54:1.
-    // Keep the deeper Ant pressed blue for the default solid action only.
-    &.sd-button__trigger--dark-solid:enabled:active {
-      background-color: #094bb5;
-    }
-    // SD supplies additional semantic colors outside Ant's primary palette.
-    &:not([data-color='primary']):enabled {
+    // One state model for every color: solid fills deepen, quiet ones gain tint.
+    &:enabled {
       color: var(--_ink);
+      border-color: transparent;
+      box-shadow: none;
       &[data-type='fill'] {
-        background: var(--_ink);
-        color: var(--_contrast);
+        background: var(--_solid);
+        color: var(--_on-solid);
+        box-shadow: var(--sd-shadow-sm, none);
       }
       &[data-type='light'] {
         background: var(--_light);
       }
       &[data-type='outline'] {
         color: var(--_outline);
-        border-color: var(--sd-button-outline-border, var(--_outline));
+        background: var(--sd-surface, white);
+        border-color: var(--sd-button-outline-border, var(--sd-border-strong, #8592a6));
       }
       &:hover:not([aria-disabled='true']) {
         &[data-type='fill'] {
-          background: color-mix(in srgb, var(--_ink) 92%, var(--_contrast));
+          background: color-mix(in srgb, var(--_solid) 90%, black);
         }
-        &:not([data-type='fill']) {
-          background: color-mix(in srgb, var(--_ink) 12%, var(--sd-surface, white));
+        &[data-type='light'] {
+          background: color-mix(in srgb, var(--_ink) 8%, var(--_light));
+        }
+        &[data-type='outline'],
+        &[data-type='text'] {
+          background: color-mix(in srgb, var(--_ink) 7%, var(--sd-surface, white));
         }
       }
       &:active:not([aria-disabled='true']) {
         &[data-type='fill'] {
-          background: color-mix(in srgb, var(--_ink) 88%, black);
+          background: color-mix(in srgb, var(--_solid) 82%, black);
         }
-        &:not([data-type='fill']) {
-          background: color-mix(in srgb, var(--_ink) 20%, var(--sd-surface, white));
+        &[data-type='light'] {
+          background: color-mix(in srgb, var(--_ink) 15%, var(--_light));
+        }
+        &[data-type='outline'],
+        &[data-type='text'] {
+          background: color-mix(in srgb, var(--_ink) 13%, var(--sd-surface, white));
         }
       }
     }
@@ -150,8 +161,8 @@
     height: var(--_count);
     min-width: var(--_count);
     padding-inline: var(--_inset);
-    background: var(--_ink);
-    color: var(--_contrast);
+    background: var(--_solid);
+    color: var(--_on-solid);
     border-radius: 999px;
     box-shadow: 0 0 0 2px var(--sd-button-indicator-ring, var(--sd-surface, white));
     font-size: var(--sd-font-size-11, 11px);
@@ -188,19 +199,19 @@
     box-sizing: border-box;
     background: var(--sd-select-panel-bg, var(--sd-surface, white));
     color: var(--sd-text, #1a1b1f);
-    border: 1px solid color-mix(in srgb, var(--sd-border, #c4c6d0) 60%, var(--sd-surface, white));
-    border-radius: var(--sd-panel-radius, 10px);
+    border: 1px solid var(--sd-border, #c4c6d0);
+    border-radius: var(--sd-control-radius, 8px);
     box-shadow: var(--sd-shadow-md, 0 4px 16px #0002);
   }
   &__action {
-    --_glyph: 18px;
+    --_glyph: 16px;
     display: flex;
     align-items: center;
     gap: 8px;
     box-sizing: border-box;
     width: 100%;
-    min-height: 40px;
-    padding: 8px 12px;
+    min-height: 36px;
+    padding: 6px 10px;
     border: 0;
     border-radius: var(--sd-radius-6, 6px);
     font: inherit;
@@ -242,10 +253,15 @@
   }
   &__divider {
     border-top: 1px solid var(--sd-select-panel-divider, var(--sd-border, #c4c6d0));
-    margin: 4px 8px;
+    margin: 4px 0;
+    // A leading divider only introduces its heading. There is nothing above to separate.
+    &:first-child {
+      display: none;
+    }
   }
   &__heading {
-    padding: 4px 12px;
+    padding: 6px 10px 2px;
+    font-weight: var(--sd-font-weight-medium, 500);
     font-size: var(--sd-font-size-12, 12px);
     color: var(--sd-text-secondary, #555);
   }

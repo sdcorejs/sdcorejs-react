@@ -1,6 +1,6 @@
 import { useId, useImperativeHandle, useRef, useState, useEffect } from 'react';
 import { AutoComplete, Button, type RefSelectProps } from 'antd';
-import { PlusOutlined } from '@ant-design/icons';
+import { PlusOutlined, SearchOutlined } from '@ant-design/icons';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
 import { useSdFormControl } from '../../models/index.js';
@@ -172,6 +172,9 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         {...editorProps(props, field, id, loading)}
         data-autoid={props.autoId ? 'forms-autocomplete-' + props.autoId : undefined}
         ref={input}
+        prefix={
+          field.isInline ? undefined : <SearchOutlined className="sd-selection__search" aria-hidden="true" />
+        }
         options={props.virtualScroll ? [] : options}
         classNames={field.isInline ? { popup: { root: 'sd-selection__popup' } } : undefined}
         styles={field.isInline ? { popup: { root: { minWidth: 200 } } } : undefined}

@@ -17,7 +17,8 @@ const [warned, warn] = useState(false);
   beforeClose={() => {
     if (${block} && !warned) { warn(true); return false; }
     return true;
-  }}>
+  }}
+  footer={<SdButton title="Xong" color="primary" type="fill" onClick={() => setOpen(false)} />}>
   <SdInput label="Nội dung" />
 </${name}>`;
   return (
@@ -54,6 +55,8 @@ const [warned, warn] = useState(false);
             }
             return true;
           }}
+          width={drawer ? undefined : 'sm'}
+          footer={<SdButton title="Xong" color="primary" type="fill" onClick={() => ref.current?.close()} />}
         >
           <SdInput label="Nội dung" model={value} onModelChange={setValue} />
           {guarded && <p role="alert">Đã giữ lại thay đổi. Đóng thêm lần nữa để thoát.</p>}

@@ -151,7 +151,7 @@ describe('SdInlineText', () => {
     act(() => ref.current?.clear());
     expect(send).toHaveBeenLastCalledWith(null);
   });
-  it('keeps the color picker mounted inside the inline suffix', () => {
+  it('keeps the color picker mounted beside the inline editor', () => {
     const change = vi.fn();
     const { container } = render(
       <SdInputColor viewed="inline" label="Color" model="#abc" onModelChange={change} />,

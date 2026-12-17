@@ -8,9 +8,9 @@ The default locale is vi. The host owns language persistence. React uses synchro
 
 ## Button and input
 
-Follow the [React sizing and contrast rules](../conventions/react-controls.md#sizing-and-contrast) for form controls, action bars and pickers. Angular v19 supplies the layout, public API and interaction behavior. Ant Design supplies the control sizes and typography. Existing consumers can set controlHeightSm, controlHeightMd and controlHeightLg to 32, 40 and 48 respectively through configuration.tokens to retain the former scale.
+Follow the [React sizing and contrast rules](../conventions/react-controls.md#sizing-and-contrast) for form controls, action bars and pickers. Angular v19 supplies the layout, public API and interaction behavior. Ant Design supplies the control sizes and typography. Existing consumers can set controlHeightSm, controlHeightMd and controlHeightLg to 32, 40 and 48 respectively through configuration.tokens to retain the former scale. The default heights are 28, 36 and 44 pixels.
 
-The button uses a native MouseEvent. Its string icon adapter maps common names. Supply a React node for custom icons. Menu definitions must be direct children or fragments. See [button](../../projects/sdcorejs-react/components/button/sd-button.md).
+The button defaults to the medium size, so it lines up with a medium editor. Angular defaults to small. The button uses a native MouseEvent. Its string icon adapter maps common names. Supply a React node for custom icons. Menu definitions must be direct children or fragments. See [button](../../projects/sdcorejs-react/components/button/sd-button.md).
 
 The input accepts controlled strings with null for explicit clear and undefined for an unset model. React refs expose supported methods. Readonly and disabled also guard imperative clear. The registry manages interaction state, while the caller resets values. The [condition trigger](../../projects/sdcorejs-react/components/operator/sd-operator.md) respects explicit disabled and read-only states. See [input](../../projects/sdcorejs-react/forms/input/sd-input.md).
 
@@ -18,19 +18,25 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ## Time-only editors
 
-[SdTime](../../projects/sdcorejs-react/forms/time/sd-time.md) and [SdTimeRange](../../projects/sdcorejs-react/forms/time-range/sd-time-range.md) keep wall-clock strings and local incomplete text. A native time field inside SdModal replaces the CDK spinner. Static labels remain visible and picker presentation depends on the device locale. Cross-browser picker interaction and an independent comparison of the full Angular event sequence remain open.
+[SdTime](../../projects/sdcorejs-react/forms/time/sd-time.md) and [SdTimeRange](../../projects/sdcorejs-react/forms/time-range/sd-time-range.md) keep wall-clock strings and local incomplete text. An anchored panel with hour and minute lists replaces the CDK spinner. It shows only the times allowed by min, max and step, always in 24-hour form. Static labels remain visible. Cross-browser picker interaction and an independent comparison of the full Angular event sequence remain open.
+
+## Dialogs and tables
+
+[SdModal](../../projects/sdcorejs-react/components/modal/sd-modal.md) maps its named widths to fixed pixels in place of viewport percentages. The footer of the modal and drawer aligns its actions to the right and offers a slot for an action on the other side.
+
+[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#filter-bar-and-quick-search) aligns number columns to the right, including their header. Set `align` to keep a column on the left. The filter bar edits one condition at a time in a panel. It has no saved filters, column configuration, required filters or range conditions. The quick search has no required filters and no remote suggestions. Phone cards need an explicit `mobile.template`. Angular derives them from the columns.
 
 ## Field labels
 
-[SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) uses a localized, focusable information button and a bottom Ant Design tooltip. This keeps the helper available on focus and touch. Icon shape and vendor overlay geometry are outside the label contract. A label alone does not set required on a target input.
+[SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) uses a localized, focusable information button and a bottom Ant Design tooltip, placed in the provider root so a scrolling parent cannot clip it. This keeps the helper available on focus and touch. Icon shape and vendor overlay geometry are outside the label contract. A label alone does not set required on a target input.
 
 ## Calendar dates and zones
 
 [SdDate](../../projects/sdcorejs-react/forms/date/sd-date.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date/sd-date.md#picker-contract) and a separate inline trigger. Selecting a valid day commits it immediately. The editor keeps day digits, while the [form value](../../projects/sdcorejs-react/forms/date/sd-date.md#day-values-and-comparison-evidence) depends on the transform and provider zone. The [condition menu](../../projects/sdcorejs-react/forms/date/sd-date.md#filter-conditions) stays available while the editor is locked. The parent controls resets and the trigger takes focus on return from the panel.
 
-[SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#calendar-selection). It sends one pair per changed click. A new start clears the old end. Closing emits the current value even on Escape. [The condition menu](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#conditions-and-form-values) stays available during a no-data lock. The ref always exposes the editor dates. The group keeps a legend with two linked labels above the endpoints. The [inline trigger](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#inline-and-static-display) uses hidden named values for native form submission. The parent owns resets and group blur uses the browser focus target.
+[SdDateRange](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#calendar-selection). Both endpoints share one frame and the panel adds three common periods. It sends one pair per changed click. A new start clears the old end. Closing emits the current value even on Escape. [The condition menu](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#conditions-and-form-values) stays available during a no-data lock. The ref always exposes the editor dates. The group keeps a legend with two linked labels above the endpoints. The [inline trigger](../../projects/sdcorejs-react/forms/date-range/sd-date-range.md#inline-and-static-display) uses hidden named values for native form submission. The parent owns resets and group blur uses the browser focus target.
 
-[SdDatetime](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md#calendar-and-clock) with a separate confirmation action. The clock uses localized minus and plus buttons. The inline trigger stays visible. React retires stale drafts on changes to the displayed source, precision or zone. [Missing local hours](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md#local-clock-confirmation) follow the browser clock on confirmation. The ref exposes display text. Use the named form entry for the registered model.
+[SdDatetime](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md) uses the [shared calendar](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md#calendar-and-clock) with a separate confirmation action. The clock uses localized step buttons with a mouse and typed values on a touch screen. The inline trigger stays visible. React retires stale drafts on changes to the displayed source, precision or zone. [Missing local hours](../../projects/sdcorejs-react/forms/datetime/sd-datetime.md#local-clock-confirmation) follow the browser clock on confirmation. The ref exposes display text. Use the named form entry for the registered model.
 
 ## Input masks
 
@@ -50,7 +56,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ## Tree selection
 
-[SdTreeSelect](../../projects/sdcorejs-react/forms/tree-select/sd-tree-select.md) uses a render function for node templates. The trigger uses combobox semantics with a dialog. A parent replacement of the key set dismisses obsolete pending changes. Identical selections stay silent. Disabled tree rows and unknown keys remain separate from filtered-out labels.
+[SdTreeSelect](../../projects/sdcorejs-react/forms/tree-select/sd-tree-select.md) uses a render function for node templates. The trigger uses combobox semantics with a dialog anchored under the field. Multiple values appear as chips and branches count their selected children. A parent replacement of the key set dismisses obsolete pending changes. Identical selections stay silent. Disabled tree rows and unknown keys remain separate from filtered-out labels.
 
 ### Editable chips
 
@@ -62,7 +68,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 ### Scan input
 
-[SdScanInput](../../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) uses a local input buffer and a controlled accepted code. SdScanDecoderContext and a per-field decoder prop replace Angular injection. The default adapter and model declarations have independent reference evidence. Real camera behavior and scanner timing remain unverified. React uses Ant actions and a responsive modal with a native scan buffer. Cancellation and focus recovery are covered by simulated devices and [keyboard checks](../../e2e/scan-input.spec.ts).
+[SdScanInput](../../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) uses a local input buffer and a controlled accepted code. SdScanDecoderContext and a per-field decoder prop replace Angular injection. The default adapter and model declarations have independent reference evidence. Real camera behavior and scanner timing remain unverified. The keep-focus mode is a pin inside the field in place of a separate mode switch. React uses Ant actions and a responsive modal with a native scan buffer. Cancellation and focus recovery are covered by simulated devices and [keyboard checks](../../e2e/scan-input.spec.ts).
 
 ### Form templates and filters
 
