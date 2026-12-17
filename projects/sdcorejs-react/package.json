@@ -23,6 +23,42 @@
       "types": "./dist/utilities/data-state/index.d.ts",
       "import": "./dist/utilities/data-state/index.js"
     },
+    "./utilities/extensions": {
+      "types": "./dist/utilities/extensions/index.d.ts",
+      "import": "./dist/utilities/extensions/index.js"
+    },
+    "./utilities/models": {
+      "types": "./dist/utilities/models/index.d.ts",
+      "import": "./dist/utilities/models/index.js"
+    },
+    "./utilities/read-state": {
+      "types": "./dist/utilities/read-state/index.d.ts",
+      "import": "./dist/utilities/read-state/index.js"
+    },
+    "./utilities/theme": {
+      "types": "./dist/utilities/theme/index.d.ts",
+      "import": "./dist/utilities/theme/index.js"
+    },
+    "./directives": {
+      "types": "./dist/directives/index.d.ts",
+      "import": "./dist/directives/index.js"
+    },
+    "./pipes": {
+      "types": "./dist/pipes/index.d.ts",
+      "import": "./dist/pipes/index.js"
+    },
+    "./handlers": {
+      "types": "./dist/handlers/index.d.ts",
+      "import": "./dist/handlers/index.js"
+    },
+    "./interceptors": {
+      "types": "./dist/interceptors/index.d.ts",
+      "import": "./dist/interceptors/index.js"
+    },
+    "./services/excel": {
+      "types": "./dist/services/excel/index.d.ts",
+      "import": "./dist/services/excel/index.js"
+    },
     "./configurations": {
       "types": "./dist/configurations/index.d.ts",
       "import": "./dist/configurations/index.js"
@@ -304,7 +340,13 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "antd": "^6.7.4"
+    "antd": "^6.7.4",
+    "exceljs": "^4.4.0"
+  },
+  "peerDependenciesMeta": {
+    "exceljs": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@sdcorejs/utils": "1.3.2",

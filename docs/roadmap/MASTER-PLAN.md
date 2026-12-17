@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P04-STRUCTURE.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P05-HELPERS.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -8,7 +8,7 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 | [02](PHASE-02-FOUNDATION.md) | Foundation | Verified | 9 | 0 |
 | [03](PHASE-03-FORMS.md) | Forms | In Progress | 19 | 9 |
 | [04](PHASE-04-COMPONENTS.md) | Components | In Progress | 1 | 26 |
-| [05](PHASE-05-SERVICES.md) | Services | In Progress | 4 | 24 |
+| [05](PHASE-05-SERVICES.md) | Services | In Progress | 5 | 23 |
 | [06](PHASE-06-DATA.md) | Data | In Progress | 0 | 20 |
 | [07](PHASE-07-PATTERNS.md) | Patterns | In Progress | 2 | 40 |
 | [08](PHASE-08-SYNC.md) | Sync | Verified | 4 | 0 |
@@ -23,6 +23,8 @@ Work in phase order. Within phases first settle shared types, then behavior, ada
 ## Current integration
 
 The [layout checkpoint](checkpoints/P04-STRUCTURE.md) adds eleven components (view, section, breadcrumb, tab, stepper, splitter, anchor, quick action, job progress, window and its earlier name) and five services (task, notification, confirmation, viewport and unsaved changes). Their API is compared with the Angular source. A side-by-side run with Angular is still open, so their reviews are not counted as completed. P03-005 is complete, because its only export is an Angular module. P05-018 is complete, because its exports are internal helpers for the Angular router.
+
+The [helper checkpoint](checkpoints/P05-HELPERS.md) adds the rest of P05: directives, pipes, the global error handler, interceptors, the Excel service and the utility packages. Every symbol of P05 now has a React counterpart or an Angular-only decision. The reviews stay open until a side-by-side run. P05-023 is complete, because its only export holds positions for Angular overlays.
 
 The table, query bar and query builder wait until the owner has finished them in the Angular package. Work on every other package first.
 

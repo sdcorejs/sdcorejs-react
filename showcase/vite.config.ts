@@ -24,7 +24,11 @@ function metadata(): Metadata {
     const name = sym.getName();
     if (!/^Sd\w+(Props|Ref)$/.test(name)) continue;
     const type = checker.getDeclaredTypeOfSymbol(sym);
-    api[name] = checker.getPropertiesOfType(type).map((p) => {
+    // Standard HTML attributes are documented elsewhere.
+    const own = checker
+      .getPropertiesOfType(type)
+      .filter((p) => !p.declarations?.every((d) => /\/@types\/react\//.test(d.getSourceFile().fileName)));
+    api[name] = own.map((p) => {
       const d = p.valueDeclaration ?? p.declarations?.[0] ?? file;
       const text = checker.typeToString(
         checker.getTypeOfSymbolAtLocation(p, d),

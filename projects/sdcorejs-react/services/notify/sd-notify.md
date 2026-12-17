@@ -25,6 +25,8 @@ Warnings and errors within half a second of each other become one message withou
 
 The time stops while the pointer or the keyboard focus is on a message. Closing a message with the keyboard returns the focus to where it was.
 
+`show(type, message, option)` shows one message at once, without collecting it, and returns the function that removes it. Use it for a state that ends, such as a lost connection.
+
 A message can be a React node. A screen reader hears only the text inside its elements, not the text that a component renders, so keep the important words in plain text.
 
 ## Contract

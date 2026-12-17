@@ -34,3 +34,7 @@ Matching uses exact HTTP(S) origin, longest path prefix by segment and registrat
 - `uploadFile` sends one file in a FormData field named `file`. The file must have an extension. `upload` uses the shared browser picker and resolves to undefined on cancellation.
 
 Compared with [Angular v19](../README.md), the transport is Fetch. HttpContext, transfer cache, progress events and automatic router registration are absent. Requests with non-graph bodies such as FormData bypass both cache layers. Request keys are React-specific. Interception runs once per caller, including cache lookups. A retry reuses that request. See [tests](api.service.spec.ts) for cancellation, failure and timer behavior.
+
+## Interceptors
+
+Pass `interceptors` to `SdServicesProvider` to add a header, sign out or explain a lost connection for every request. See [interceptors](../../interceptors/sd-interceptors.md).

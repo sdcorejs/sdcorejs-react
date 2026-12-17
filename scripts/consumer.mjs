@@ -247,6 +247,43 @@ try {
  import { useSdNotify, type SdToastType } from '@sdcorejs/react/services/notify'
  import { useSdConfirm } from '@sdcorejs/react/services/confirm'
  import { SdUnsavedChangesService, createSdUnsavedChangesCloseGuard, useSdUnsavedChanges } from '@sdcorejs/react/services/unsaved-changes'
+ import { SdDesktop, SdHoverCopy, SdHref, SdScroll, SdTooltip, type SdHrefTarget, type SdScrollRef } from '@sdcorejs/react/directives'
+ import { SdTimeDifferent, sdEmpty, sdFormatNumber, sdSafeHtml, useSdFormat } from '@sdcorejs/react/pipes'
+ import { SdGlobalErrorHandler, useSdGlobalErrorHandler } from '@sdcorejs/react/handlers'
+ import { SdNoInternetInterceptor, SdUnauthorizedInterceptor } from '@sdcorejs/react/interceptors'
+ import type { SdApiInterceptorFactory, SdServicesConfiguration } from '@sdcorejs/react/services'
+ import { SdUtilities, sdMatchesSecureRoute } from '@sdcorejs/react/utilities/extensions'
+ import { readSdTokens, type SdColorToken } from '@sdcorejs/react/utilities/theme'
+ import { combineReadStates, type SdReadState } from '@sdcorejs/react/utilities/read-state'
+ import type { SdIconSet } from '@sdcorejs/react/utilities/models'
+ import { SdExcelService, type SdExcelColumn } from '@sdcorejs/react/services/excel'
+ const withToken: SdApiInterceptorFactory = ({t}) => ({intercept(url,init,next){
+  return sdMatchesSecureRoute(url,['/api'])?next(url,{...init,headers:{'X-Name':t('core.common.cancel')}}):next(url,init)
+ }})
+ export const network: SdServicesConfiguration = {interceptors:[withToken,c=>new SdNoInternetInterceptor(c,{probeUrl:'/health.txt'}),()=>new SdUnauthorizedInterceptor({signout(){}})]}
+ const chart: SdColorToken[] = ['primary','status-error-fg']
+ export const palette: string|undefined = readSdTokens(null,chart).primary
+ // @ts-expect-error only the colors of the theme are tokens
+ readSdTokens(null,['primary-50'])
+ const idle: SdReadState = {operation:'SEARCH',status:'idle'}
+ export const visible2: string = combineReadStates({operation:'VALUE',status:'ready'},idle).channels.VALUE.status
+ export const font: SdIconSet = 'lucide'
+ const priceColumns: SdExcelColumn[] = [{field:'price',title:'Price',numFmt:'0.00'}]
+ export const saveBook = (rows:{price:number}[]): Promise<void> => new SdExcelService().export({columns:priceColumns,items:rows})
+ export const pick = async () => { const files = await SdUtilities.upload({multiple:true}); return files?.map(f=>f.name) }
+ export const Links = ({go}:{go:(t:SdHrefTarget)=>void}) => {
+  useSdGlobalErrorHandler()
+  const format = useSdFormat()
+  return <SdScroll tabIndex={0} aria-label="Orders" ref={(r:SdScrollRef|null)=>r?.scrollTop()}>
+   <SdTooltip content={<b>Open</b>} position="top" delay={0}><SdHref url="/a?b=1" onNavigate={go} className="x">{sdEmpty(format.date(null))}</SdHref></SdTooltip>
+   <SdHoverCopy text={0}>{sdFormatNumber('1',0)}</SdHoverCopy>
+   <SdDesktop><p dangerouslySetInnerHTML={sdSafeHtml('<b>A</b>')} /></SdDesktop>
+   <SdTimeDifferent value={0} different="hour" />
+  </SdScroll>
+ }
+ // @ts-expect-error the address belongs in url
+ export const badHref = <SdHref href="/a" />
+ export const reportError: (error:unknown)=>void = new SdGlobalErrorHandler().handleError
  export const steps: number = sdNormalizeViewportBreakpoints({mobile:0,tablet:600,desktop:900}).tablet
  export const guard: () => Promise<boolean> = createSdUnsavedChangesCloseGuard(new SdUnsavedChangesService(), {scope:'a'})
  export function useQuestions() {
@@ -460,6 +497,17 @@ try {
  assert.match(label,/id="tag"/)
  assert.match(label,/aria-hidden="true"/)
  assert.equal(renderToString(h(root.SdLabel,{label:null,helperText:'Info'})),'')
+ assert.match(renderToString(h(root.SdTooltip,{content:'Open'},h('button',null,'A'))),/<button>A<[/]button>/)
+ assert.match(renderToString(h(root.SdHref,{url:'javascript:alert(1)'},'A')),/href="#"/)
+ assert.match(renderToString(h(root.SdDesktop,null,'Desk'),h(root.SdMobile,null,'Phone')),/^Desk$/)
+ assert.match(renderToString(h(root.SdTimeDifferent,{value:'2026/12/17',different:'day'})),/17.12.2026/)
+ assert.equal(root.sdSafeHtml('<b>').__html,'&lt;b&gt;')
+ assert.deepEqual(root.readSdTokens(),{})
+ assert.equal(root.SdUtilities.isMobile(),false)
+ assert.equal('SdExcelService' in root,false)
+ const {SdExcelService} = await import('@sdcorejs/react/services/excel')
+ // The package for Excel is optional. Without it the error says what to install.
+ await assert.rejects(new SdExcelService().export({columns:[{field:'a',title:'A'}],items:[]}),/exceljs/)
  assert.equal(new root.SdDateTimeService('UTC').toFormat(0,'yyyy/MM/dd'),'1970/01/01')
  const dateEditor=renderToString(h(root.SdDate,{model:'2026/08/15',label:'Delivery',autoId:'duty'}))
  assert.match(dateEditor,/15[/]08[/]2026/)

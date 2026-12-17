@@ -53,7 +53,8 @@ function bindings(row, source, react, fail) {
     if (implemented.length && !react) fail('claimed ' + field + ' without React export');
     if (!react) continue;
     for (const name of names) {
-      const alias = events ? 'on' + name[0].toUpperCase() + name.slice(1) : name;
+      const alias =
+        row.reactProperties?.[name] ?? (events ? 'on' + name[0].toUpperCase() + name.slice(1) : name);
       const prop = Object.hasOwn(react.props, alias) && react.props[alias];
       const present = !!prop && (!events || prop.callback);
       if (implemented.includes(name) !== present) fail('stale ' + field + ' mapping for ' + alias);
@@ -113,7 +114,8 @@ export function validate(angular, manifest, react, roadmap, hasSpec) {
       const name = row.reactName ?? row.name;
       const root = react['.']?.[name];
       component = react['./' + row.reactPath]?.[name];
-      if (!component?.path || !root?.path || component.path !== root.path)
+      // A module with an optional package stays out of the root. Otherwise every application would need it.
+      if (row.reactSubpathOnly ? !component?.path || root : !component?.path || component.path !== root?.path)
         fail('missing or inconsistent React export ' + name);
       if (source.kind === 'Component' && !component?.callable) fail('expected callable component');
     } else if (row.reactPath !== null || row.verification?.length)

@@ -1,5 +1,6 @@
 import type { NestedKeyOf, Operator, Size } from '@sdcorejs/utils/models';
 import type { ReactNode, Ref } from 'react';
+import type { SdSearchReadState } from '../../../utilities/read-state/index.js';
 import type { FieldFlag } from '../../models/src/field-flag.js';
 import type {
   ISdFormConfiguration,
@@ -12,14 +13,7 @@ import type {
 
 export type SdSelectValue = string | number | boolean | (string | number)[] | null;
 export type { SdSearch, SdSearchReq, SdSelectionData } from '../../models/index.js';
-type Channel = Readonly<
-  { operation: 'VALUE' | 'SEARCH' } & (
-    { status: 'loading' | 'idle' | 'ready' | 'empty' } | { status: 'error'; error: unknown }
-  )
->;
-export type SdSearchReadState = Channel & {
-  readonly channels: Readonly<{ VALUE: Channel; SEARCH: Channel }>;
-};
+export type { SdSearchReadState } from '../../../utilities/read-state/index.js';
 
 export interface SelectionProps<T, V, K extends string>
   extends

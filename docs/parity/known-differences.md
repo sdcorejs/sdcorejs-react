@@ -32,6 +32,16 @@ The owner of a React application navigates. [SdBreadcrumb](../../projects/sdcore
 
 Messages and questions take React nodes in place of HTML. Clearing the messages of [SdNotifyService](../../projects/sdcorejs-react/services/notify/sd-notify.md) also drops errors that are still being collected. Angular shows them with the next error. [SdConfirmService](../../projects/sdcorejs-react/services/confirm/sd-confirm.md) opens a sheet by window width in place of the device. [SdUnsavedChangesService](../../projects/sdcorejs-react/services/unsaved-changes/sd-unsaved-changes.md) has no form adapter or router guard. Compare the state in `useSdUnsavedChanges` and ask in the blocker of your router.
 
+## Directives, pipes and interceptors
+
+[Directives](../../projects/sdcorejs-react/directives/sd-directives.md) are components around the content, because React has no attribute directives. SdHref hands an internal address to the router of the application. SdScroll follows the pointer and the focus with CSS instead of inline styles. A tooltip takes a React node in place of a template.
+
+[Pipes](../../projects/sdcorejs-react/pipes/sd-pipes.md) are functions. SdTimeDifferent is a component, because its text changes with the time. It uses the language of the page. Angular always writes the age in English.
+
+[Interceptors](../../projects/sdcorejs-react/interceptors/sd-interceptors.md) see the requests of SdApiService. Angular ones see every request of HttpClient. [SdExcelService](../../projects/sdcorejs-react/services/excel/sd-excel.md) has its own import path and an optional peer dependency, so an application without Excel does not install the Excel package. [readSdTokens](../../projects/sdcorejs-react/utilities/theme/sd-theme-tokens.md) reads the tokens of the nearest provider. The React stylesheet has no color ramps from 50 to 950.
+
+The injection tokens of the API, cache and storage services and SD_NO_INTERNET_PROBE_URL have no React export. Pass the same values to SdServicesProvider or to the interceptor. SdUtilities leaves out getClientPublicIp, which Angular has deprecated.
+
 ## Field labels
 
 [SdLabel](../../projects/sdcorejs-react/forms/label/sd-label.md) uses a localized, focusable information button and a bottom Ant Design tooltip, placed in the provider root so a scrolling parent cannot clip it. This keeps the helper available on focus and touch. Icon shape and vendor overlay geometry are outside the label contract. A label alone does not set required on a target input.

@@ -21,6 +21,12 @@ Added:
 
 - `SdView`, `SdSection`, `SdBreadcrumb`, `SdTabGroup`, `SdStepper`, `SdSplitter`, `SdAnchor`, `SdQuickAction`, `SdJobProgress` and `SdWindow`. `SdModalResizable` is the earlier name of `SdWindow` and is deprecated.
 - `SdNotifyService`, `SdConfirmService`, `SdViewportService` and `SdUnsavedChangesService`, each with a hook. `SdServicesProvider` shows their messages and questions. Put it inside `SdCoreProvider`. An inner provider shares these four services with the outer one.
+- `SdTooltip`, `SdHoverCopy`, `SdHref`, `SdScroll`, `SdDesktop` and `SdMobile` from `@sdcorejs/react/directives`.
+- Format functions, `useSdFormat`, `sdSafeHtml` and `SdTimeDifferent` from `@sdcorejs/react/pipes`.
+- `interceptors` of `SdServicesProvider`, with `SdNoInternetInterceptor` and `SdUnauthorizedInterceptor`. `SdGlobalErrorHandler` and its hook handle errors that no code handled.
+- `SdExcelService` from `@sdcorejs/react/services/excel`. It needs the optional peer dependency `exceljs`.
+- URL, text search and HTML helpers, `SdUtilities`, `readSdTokens` and `combineReadStates` from `@sdcorejs/react/utilities`.
+- `SdNotifyService.show` shows a message at once and returns the function that removes it.
 - `title` of `SdModal` accepts a React node.
 - `SdTaskService` and `useSdTask` follow jobs on the server by polling, server-sent events or manual updates.
 - `renderLabel` for `SdSelect`, `SdAutocomplete`, `SdTime` and `SdTimeRange`, and `renderView` for the two time fields.

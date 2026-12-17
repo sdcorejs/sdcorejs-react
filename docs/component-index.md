@@ -29,6 +29,7 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/components/view` | [SdView](../projects/sdcorejs-react/components/view/sd-view.md) |
 | `/components/window` | [SdWindow](../projects/sdcorejs-react/components/window/sd-window.md) |
 | `/core` | [SdCoreProvider](../projects/sdcorejs-react/core/README.md) |
+| `/directives` | [SdTooltip, SdHoverCopy, SdHref, SdScroll, SdDesktop and SdMobile](../projects/sdcorejs-react/directives/sd-directives.md) |
 | `/forms/autocomplete` | [SdAutocomplete](../projects/sdcorejs-react/forms/autocomplete/sd-autocomplete.md) |
 | `/forms/checkbox` | [SdCheckbox](../projects/sdcorejs-react/forms/checkbox/sd-checkbox.md) |
 | `/forms/chip` | [SdChip](../projects/sdcorejs-react/forms/chip/sd-chip.md) |
@@ -52,10 +53,14 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/forms/time` | [SdTime](../projects/sdcorejs-react/forms/time/sd-time.md) |
 | `/forms/time-range` | [SdTimeRange](../projects/sdcorejs-react/forms/time-range/sd-time-range.md) |
 | `/forms/tree-select` | [SdTreeSelect](../projects/sdcorejs-react/forms/tree-select/sd-tree-select.md) |
+| `/handlers` | [SdGlobalErrorHandler](../projects/sdcorejs-react/handlers/sd-global-error-handler.md) |
+| `/interceptors` | [SdNoInternetInterceptor and SdUnauthorizedInterceptor](../projects/sdcorejs-react/interceptors/sd-interceptors.md) |
+| `/pipes` | [Dates, numbers, empty values and HTML](../projects/sdcorejs-react/pipes/sd-pipes.md) |
 | `/services/api` | [SdApiService](../projects/sdcorejs-react/services/api/sd-api.md) |
 | `/services/cache` | [SdCacheService](../projects/sdcorejs-react/services/cache/sd-cache.md) |
 | `/services/confirm` | [SdConfirmService](../projects/sdcorejs-react/services/confirm/sd-confirm.md) |
 | `/services/date-time` | [SdDateTimeService](../projects/sdcorejs-react/services/date-time/sd-date-time.md) |
+| `/services/excel` | [SdExcelService](../projects/sdcorejs-react/services/excel/sd-excel.md) |
 | `/services/loading` | [SdLoadingService](../projects/sdcorejs-react/services/loading/sd-loading.md) |
 | `/services/notify` | [SdNotifyService](../projects/sdcorejs-react/services/notify/sd-notify.md) |
 | `/services/persistence` | [Persistence and graph format](../projects/sdcorejs-react/services/persistence/sd-persistence.md) |
@@ -64,5 +69,8 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/services/unsaved-changes` | [SdUnsavedChangesService](../projects/sdcorejs-react/services/unsaved-changes/sd-unsaved-changes.md) |
 | `/services/viewport` | [SdViewportService](../projects/sdcorejs-react/services/viewport/sd-viewport.md) |
 | `/utilities/data-state` | [Data attributes](../projects/sdcorejs-react/utilities/data-state/README.md) |
+| `/utilities/extensions` | [URLs, text, HTML and SdUtilities](../projects/sdcorejs-react/utilities/extensions/sd-extensions.md) |
+| `/utilities/read-state` | [Read state](../projects/sdcorejs-react/utilities/read-state/sd-read-state.md) |
+| `/utilities/theme` | [Color tokens](../projects/sdcorejs-react/utilities/theme/sd-theme-tokens.md) |
 
 See [service lifetimes](../projects/sdcorejs-react/services/README.md), [useSdForm](../projects/sdcorejs-react/forms/models/sd-form-control.md) and [the package example](../README.npm.md).

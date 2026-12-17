@@ -7,6 +7,7 @@ The reference is Core Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` under `
 | `api/src/api.service.ts`, `api.model.ts`, `interceptors/api.interceptor.ts`, `api-host.ts` | [SdApiService](api/sd-api.md) | GET deduplication, 1000 ms replay, 60000 ms timeout, retry opt-in, one abort signal per caller, HTTP and envelope failures | Fetch and explicit handler registration replace HttpClient, DI and router discovery |
 | `cache/src/cache.service.ts`, `cache.model.ts` | [SdCacheService](cache/sd-cache.md) | 500-entry memory LRU, identity, TTL, shared loaders, removal, late results and release | Synchronous subscriptions replace RxJS |
 | `date-time/src/date-time.service.ts` | [SdDateTimeService](date-time/sd-date-time.md) | Zone-local carrier conversion, historical offsets, parsing and exclusive day bounds | The date hook depends only on SdCoreProvider. |
+| `excel/src/lib/*.ts` | [SdExcelService](excel/sd-excel.md) | Field, title and description rows, 10 MB uploads, formulas from data stay text | Optional peer dependency with its own import path |
 | `storage/src/storage.service.ts`, `storage.model.ts` | [SdStorageService](storage/sd-storage.md) | Local by default, explicit namespace, version, silent writes, refresh, defaults, unavailable storage | Injectable storage adapter and subscriptions |
 | `persistence/src/{graph-serializer,persistence-key,persistence-envelope,storage-adapter}.ts` | [SdGraphSerializer and adapters](persistence/sd-persistence.md) | Version 1, shared references, bounded parsing, tombstones and corruption | Optional browser document passed directly |
 | `loading/src/loading.service.ts`, `loading-rendering.spec.ts` | [SdLoadingService](loading/sd-loading.md) | Body by default, reference-counted overlays, original aria-busy restored on final release | Explicit teardown and document, reduced-motion support |
@@ -16,7 +17,7 @@ The reference is Core Angular `81176b46ae4ce4642163adc8b62b9a67483c4be8` under `
 | `viewport/src/*.ts` | [SdViewportService](viewport/sd-viewport.md) | Breakpoints at 0, 768 and 1024 pixels | One snapshot replaces the signals |
 | `unsaved-changes/src/*.ts` | [SdUnsavedChangesService](unsaved-changes/sd-unsaved-changes.md) | One question per scope, page guard while something changed | A hook replaces the form adapter, the router guard stays with the application |
 
-The last five rows were compared with `4aa403a16790db3d544f3b005d49a7f01788a25b`.
+The Excel row and the last five rows were compared with `4aa403a16790db3d544f3b005d49a7f01788a25b`.
 
 ## React scope
 

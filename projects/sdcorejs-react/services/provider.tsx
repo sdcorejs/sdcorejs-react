@@ -1,6 +1,13 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, type ReactNode } from 'react';
 import { useSdI18n } from '../core/index.js';
-import { SdApiService, type ISdApiConfiguration, type SdApiFetch } from './api/index.js';
+import type { SdI18n } from '../i18n/index.js';
+import {
+  SdApiService,
+  type ISdApiConfiguration,
+  type SdApiFetch,
+  type SdApiInterceptorContext,
+  type SdApiInterceptorFactory,
+} from './api/index.js';
 import { SdCacheService, type ISdCacheConfiguration } from './cache/index.js';
 import { SdStorageService, type ISdStorageConfiguration } from './storage/index.js';
 import { SdLoadingService } from './loading/index.js';
@@ -25,6 +32,8 @@ export interface SdServicesConfiguration {
   readonly unsavedChanges?: ISdUnsavedChangesConfiguration;
   readonly adapter?: SdPersistenceStorageAdapter;
   readonly fetch?: SdApiFetch;
+  /** Run around every request of `api`. The first one is the outermost. */
+  readonly interceptors?: readonly SdApiInterceptorFactory[];
   /** Explicit null disables browser access for overlays and built-in persistence. */
   readonly document?: Document | null;
 }
@@ -53,12 +62,6 @@ function createScope(configuration: SdServicesConfiguration = {}, outer: SdServi
   const storage = new SdStorageService(configuration.storage, adapter);
   const loading = new SdLoadingService(configuration.document);
   const task = new SdTaskService(configuration.task, configuration.document);
-  const api = new SdApiService({
-    ...configuration.api,
-    fetch: configuration.api?.fetch ?? configuration.fetch,
-    cache,
-    loading,
-  });
   // One page has one set of messages and questions, so an inner provider uses those of the outer one.
   const page = outer ?? {
     viewport: new SdViewportService(configuration.viewport, configuration.document),
@@ -67,8 +70,25 @@ function createScope(configuration: SdServicesConfiguration = {}, outer: SdServi
     unsavedChanges: new SdUnsavedChangesService(configuration.unsavedChanges, configuration.document),
   };
   const { viewport, notify, confirm, unsavedChanges } = page;
+  const fetch: SdApiFetch =
+    configuration.api?.fetch ?? configuration.fetch ?? ((url, init) => globalThis.fetch(url, init));
+  let translate: SdI18n['t'] = (key) => key;
+  const context: SdApiInterceptorContext = { notify, fetch, t: (key, params) => translate(key, params) };
+  const interceptors = (configuration.interceptors ?? []).map((create) => create(context));
+  const api = new SdApiService({
+    ...configuration.api,
+    fetch: interceptors.reduceRight<SdApiFetch>(
+      (next, item) => (url, init) => item.intercept(url, init, next),
+      fetch,
+    ),
+    cache,
+    loading,
+  });
   let mounted = false;
   return {
+    translate(t: SdI18n['t']) {
+      translate = t;
+    },
     services: { api, cache, storage, loading, task, viewport, notify, confirm, unsavedChanges },
     mount() {
       mounted = true;
@@ -79,6 +99,7 @@ function createScope(configuration: SdServicesConfiguration = {}, outer: SdServi
         queueMicrotask(() => {
           if (mounted) return;
           api.destroy();
+          for (const item of interceptors) item.destroy?.();
           cache.destroy();
           storage.destroy();
           loading.destroy();
@@ -102,8 +123,9 @@ export function SdServicesProvider({ configuration, children }: SdServicesProvid
   const { t } = useSdI18n();
   useEffect(() => scope.mount(), [scope]);
   useLayoutEffect(() => {
+    scope.translate(t);
     if (!outer) services.unsavedChanges.translate(t('core.service.unsaved-changes.message'));
-  }, [outer, services, t]);
+  }, [outer, scope, services, t]);
   return (
     <ServicesContext.Provider value={services}>
       {children}

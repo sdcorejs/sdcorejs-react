@@ -21,14 +21,22 @@ export class SdNotifyService {
   get toasts(): SdValueObserver<readonly SdToastData[]> {
     return this.#toasts;
   }
-  success = (message: ReactNode, option?: SdNotifyOption) => this.#show('success', message, 3000, option);
-  info = (message: ReactNode, option?: SdNotifyOption) => this.#show('info', message, 3000, option);
+  success = (message: ReactNode, option?: SdNotifyOption): void =>
+    void this.#show('success', message, 3000, option);
+  info = (message: ReactNode, option?: SdNotifyOption): void =>
+    void this.#show('info', message, 3000, option);
   /** Warnings within half a second become one message. The options of the last call apply. */
   warning = (message: ReactNode | readonly ReactNode[], option?: SdNotifyOption) =>
     this.#collect('warning', message, option);
   /** Errors within half a second become one message. The options of the last call apply. */
   error = (message: ReactNode | readonly ReactNode[], option?: SdNotifyOption) =>
     this.#collect('error', message, option);
+
+  /** Show one message at once, without collecting it. Returns the function that removes it. */
+  show = (type: SdToastType, message: ReactNode, option?: SdNotifyOption): (() => void) => {
+    const id = this.#show(type, message, type === 'warning' || type === 'error' ? 5000 : 3000, option);
+    return () => this.remove(id);
+  };
 
   remove(id: string) {
     this.#keep((toast) => toast.id !== id);
@@ -58,14 +66,16 @@ export class SdNotifyService {
   }
   #show(type: SdToastType, message: ReactNode, duration: number, option?: SdNotifyOption) {
     this.#next += 1;
+    const id = String(this.#next);
     const toast = {
       ...option,
-      id: String(this.#next),
+      id,
       type,
       message,
       duration: option?.duration ?? duration,
     };
     this.#toasts.next([toast, ...this.#toasts.value].slice(0, limit));
+    return id;
   }
   #collect(type: SdToastType, message: ReactNode | readonly ReactNode[], option?: SdNotifyOption) {
     if (this.#toasts.closed) return;
