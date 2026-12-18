@@ -16,7 +16,7 @@ Pushing development commits alone does not update Pages. To roll back with appro
 
 ## Development verification
 
-Use Node.js 24, npm 11 and a clean checkout of the exact commit. Confirm Chromium is available. Run `npm ci`, `npm run verify`, `npm run test:coverage` and `npm audit --omit=dev`. Run `npm run parity:check -- --live` separately with the trusted Angular checkout. Review the generated declarations, CSS, version, package exports, license, changelog, peer ranges and every new dependency. The consumer verifies SSR, positive and negative TypeScript examples, all import paths, absence of Angular and an isolated utility bundle. Record browser widths and any untested environments.
+Use Node.js 24, npm 11 and a clean checkout of the exact commit. On Windows, keep LF line endings in that copy, for example with `git -c core.autocrlf=false archive`, because `prettier --check` rejects CRLF. Confirm Chromium is available. Run `npm ci`, `npm run verify`, `npm run test:coverage` and `npm audit --omit=dev`. Run `npm run parity:check -- --live` separately with the trusted Angular checkout. Review the generated declarations, CSS, version, package exports, license, changelog, peer ranges and every new dependency. The consumer verifies SSR, positive and negative TypeScript examples, all import paths, absence of Angular and an isolated utility bundle. Record browser widths and any untested environments.
 
 ## Inspect the archive
 

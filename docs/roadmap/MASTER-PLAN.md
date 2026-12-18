@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P05-COMPARISON.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P09-PAGES-VISUAL-LANGUAGE.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -26,7 +26,7 @@ The [layout checkpoint](checkpoints/P04-STRUCTURE.md) adds eleven components (vi
 
 The [helper checkpoint](checkpoints/P05-HELPERS.md) adds the rest of P05: directives, pipes, the global error handler, interceptors, the Excel service and the utility packages. Every symbol of P05 now has a React counterpart or an Angular-only decision. P05-023 is complete, because its only export holds positions for Angular overlays.
 
-The [comparison checkpoint](checkpoints/P05-COMPARISON.md) ran the components and services of these two checkpoints side by side with Angular, found and fixed deviations in React, and completed 20 reviews. The display components, the modal and the side drawer have not run side by side yet.
+The [comparison checkpoint](checkpoints/P05-COMPARISON.md) ran the components and services of these two checkpoints side by side with Angular, found and fixed deviations in React, and completed 20 reviews. The display components, the modal and the side drawer have not run side by side yet. The [Pages checkpoint](checkpoints/P09-PAGES-VISUAL-LANGUAGE.md) put this work and the visual language on the public showcase.
 
 The table, query bar and query builder wait until the owner has finished them in the Angular package. Work on every other package first.
 
