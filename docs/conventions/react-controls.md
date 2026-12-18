@@ -21,7 +21,7 @@ The product owner approved this direction on 2026-12-16. It is an explicit overr
 | Color | Deep blue for actions and selection. Status uses an ink on its own tint, with a brighter dot as a second cue. Text stays at 4.5:1 and control borders at 3:1 against the surface. |
 | Shape | Radius 4 for check marks, 6 for chips, badges and menu items, 8 for buttons, editors and menus, 12 for cards and dialogs. |
 | Elevation | Three shadows: resting actions, popups and dialogs. Panels on the page use a border. |
-| Focus | One 2 px primary outline with a 2 px gap on buttons, editors and choices. Use an inset outline inside a clipped or scrolling list. |
+| Focus | One 2 px primary outline with a 2 px gap on buttons and choices. A text editor shows its edge in the primary color inside a soft 3 px ring instead. An invalid editor keeps its error edge, and its error ring deepens while it has focus. Use an inset outline inside a clipped or scrolling list. |
 | Icons | Use an icon for sort, paging and menu direction. Do not use a text glyph, because the platform font can draw it as an emoji. |
 | Popups | Anchor a menu or picker to the start edge of its trigger and render it in the top layer or the body, so an ancestor with `overflow: hidden` cannot clip it. |
 

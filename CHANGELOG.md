@@ -4,7 +4,7 @@
 
 Changed defaults, worth a visual check in applications that use the preview:
 
-- New colors, IBM Plex Sans first in the font stack, control heights of 28, 36 and 44 px, 8 px control corners and one focus outline. The library does not ship the font. Load it in the application, or the system font is used.
+- New colors, IBM Plex Sans first in the font stack, control heights of 28, 36 and 44 px, 8 px control corners and one focus indicator: an outline with a gap on buttons and choices, and a primary edge inside a soft ring on text editors. The `control-ring-error-focus` color token holds the deeper ring of a focused invalid editor. The library does not ship the font. Load it in the application, or the system font is used.
 - `SdButton` defaults to the medium size.
 - `SdModal` uses fixed widths of 400, 520, 720 and 960 px for `sx`, `sm`, `md` and `lg`. The modal and drawer footer aligns its actions to the right.
 - Number columns in `SdTable` align to the right unless the column sets `align`.

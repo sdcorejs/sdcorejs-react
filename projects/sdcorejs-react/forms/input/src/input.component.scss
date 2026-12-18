@@ -23,11 +23,16 @@
     padding-block: 0;
     align-items: center;
   }
-  // One ring for the whole control. Ant's soft shadow is turned off in the theme.
+  // One indicator for the whole control: a primary edge inside a soft ring.
+  // Ant's own shadow is turned off in the theme.
   .sd-input__control:focus-within:not(:has(button:focus-visible)) {
-    outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
-    outline-offset: var(--sd-focus-ring-offset, 2px);
-    box-shadow: none;
+    outline: 0;
+    border-color: var(--sd-control-border-focus, #1554d1);
+    box-shadow: var(--sd-control-ring, 0 0 0 3px rgb(21 84 209 / 20%));
+    &:has([aria-invalid='true']) {
+      border-color: var(--sd-error, #b42318);
+      box-shadow: var(--sd-control-ring-error-focus, 0 0 0 3px rgb(180 35 24 / 32%));
+    }
   }
   .sd-input__control:has([aria-invalid='true']):not(:focus-within) {
     box-shadow: var(--sd-control-ring-error, none);
