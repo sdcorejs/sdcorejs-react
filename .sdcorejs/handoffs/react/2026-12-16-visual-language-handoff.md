@@ -9,14 +9,14 @@ owner: sdcorejs-git
 ---
 # Handoff · Ngôn ngữ thiết kế SD cho @sdcorejs/react
 
-Phần này đã merge vào `main` ngày 2026-12-17. Việc đang làm nằm trên nhánh `codex/core-react-roadmap`, xem [biên bản mới nhất](../../docs/react/2026-12-17-p04-structure.md). Tệp này giữ lại bản thiết kế và các điểm còn mở của giao diện. Chi tiết kỹ thuật và kết quả kiểm tra nằm trong [biên bản thực hiện](../../docs/react/2026-12-16-visual-language.md).
+Phần này đã merge vào `main` ngày 2026-12-17. Việc đang làm nằm trên nhánh `codex/core-react-roadmap`, xem [biên bản mới nhất](../../docs/react/2026-12-18-p09-pages-visual-language.md). Tệp này giữ lại bản thiết kế và các điểm còn mở của giao diện. Chi tiết kỹ thuật và kết quả kiểm tra nằm trong [biên bản thực hiện](../../docs/react/2026-12-16-visual-language.md).
 
 | Mục | Giá trị |
 | --- | --- |
 | Nhánh | `feat/react-visual-language`, tách từ `main` tại `36b47d9` |
 | Trạng thái | Đã merge vào `main` tại `5867064` |
 | Chủ dự án đã duyệt | [Bản thiết kế](#bản-thiết-kế). Chưa duyệt spec, plan, biên bản và giao diện đã dựng. |
-| Showcase trên GitHub Pages | Vẫn là giao diện cũ. Chưa triển khai lại. |
+| Showcase trên GitHub Pages | Đã triển khai lại ngày 2026-12-18, lần cuối từ `deef0be` trên nhánh roadmap, có viền focus mới của ô nhập. Xem [biên bản deploy](../../docs/react/2026-12-18-p09-pages-visual-language.md). |
 
 ## Bản thiết kế
 

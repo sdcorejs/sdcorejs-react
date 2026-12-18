@@ -76,6 +76,7 @@ test('GitHub Pages serves the beta guide and demos under the project path', asyn
   const search = page.locator('.sd-table .sd-search-field').first();
   await search.locator('input').click();
   await expect(search.locator('input')).toHaveCSS('outline-style', 'none');
-  await expect(search).toHaveCSS('outline-style', 'solid');
+  await expect(search).toHaveCSS('outline-style', 'none');
+  await expect(search).not.toHaveCSS('box-shadow', 'none');
   expect(failures).toEqual([]);
 });

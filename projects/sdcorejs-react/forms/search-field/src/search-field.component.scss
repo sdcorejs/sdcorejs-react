@@ -37,9 +37,8 @@
     border-color: var(--sd-control-border-hover, #475569);
   }
   &:has(> input:focus) {
-    border-color: var(--sd-focus-ring-color, #1554d1);
-    outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
-    outline-offset: var(--sd-focus-ring-offset, 2px);
+    border-color: var(--sd-control-border-focus, #1554d1);
+    box-shadow: var(--sd-control-ring, 0 0 0 3px rgb(21 84 209 / 20%));
   }
   &__icon {
     font-size: var(--sd-search-icon);

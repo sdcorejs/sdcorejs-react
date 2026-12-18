@@ -2,7 +2,10 @@ const families = ['primary', 'secondary', 'info', 'success', 'warning', 'error']
 const roles = ['', '-contrast', '-light', '-line', '-dark', '-dot', '-solid', '-solid-contrast'] as const;
 const states = ['info', 'success', 'warning', 'error'] as const;
 
-/** Public color tokens, without the `--sd-` prefix. `control-ring` and `control-ring-error` hold a shadow. */
+/**
+ * Public color tokens, without the `--sd-` prefix. `control-ring`, `control-ring-error` and
+ * `control-ring-error-focus` hold a shadow.
+ */
 export const SD_COLOR_TOKENS = Object.freeze([
   ...families.flatMap((family) => roles.map((role) => `${family}${role}` as const)),
   ...states.flatMap((state) => [`status-${state}-bg` as const, `status-${state}-fg` as const]),
@@ -33,6 +36,7 @@ export const SD_COLOR_TOKENS = Object.freeze([
   'control-bg-disabled',
   'control-ring',
   'control-ring-error',
+  'control-ring-error-focus',
 ] as const);
 
 /** Name of a public color token, for example `primary`, `primary-light` or `status-error-fg`. */

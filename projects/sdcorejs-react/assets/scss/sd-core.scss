@@ -42,6 +42,8 @@
   --sd-control-bg-disabled: var(--sd-disabled-bg);
   --sd-control-ring: 0 0 0 3px color-mix(in srgb, var(--sd-focus-ring-color) 20%, transparent);
   --sd-control-ring-error: 0 0 0 3px color-mix(in srgb, var(--sd-error) 18%, transparent);
+  // A focused invalid editor keeps its error edge and deepens the error ring.
+  --sd-control-ring-error-focus: 0 0 0 3px color-mix(in srgb, var(--sd-error) 32%, transparent);
   --sd-overlay-backdrop: rgb(20 32 46 / 45%);
   // Raised bands such as a table header, and text between secondary and placeholder.
   --sd-surface-subtle: color-mix(in srgb, var(--sd-surface-muted) 55%, var(--sd-surface));

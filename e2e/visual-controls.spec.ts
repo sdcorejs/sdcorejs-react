@@ -73,18 +73,53 @@ for (const mode of ['light', 'dark']) {
         await expect(input).toBeFocused();
         await expect(input).toHaveCSS('outline-style', 'none');
         await expect(input).toHaveCSS('box-shadow', 'none');
-        await expect(frame).toHaveCSS('outline-style', 'solid');
+        await expect(frame).toHaveCSS('outline-style', 'none');
+        await expect(frame).not.toHaveCSS('box-shadow', 'none');
         await input.fill('HQ');
         await input.press('Tab');
         const clear = frame.locator('.sd-search-field__clear');
         await expect(clear).toBeFocused();
         await expect(clear).toHaveCSS('outline-style', 'solid');
         await expect(frame).toHaveCSS('outline-style', 'none');
+        await expect(frame).toHaveCSS('box-shadow', 'none');
         await clear.press('Shift+Tab');
         await expect(input).toBeFocused();
         await expect(input).toHaveCSS('outline-style', 'none');
-        await expect(frame).toHaveCSS('outline-style', 'solid');
+        await expect(frame).toHaveCSS('outline-style', 'none');
+        await expect(frame).not.toHaveCSS('box-shadow', 'none');
       }
+    });
+
+    test('a focused editor has a primary edge in a soft ring, and an invalid one keeps its error edge', async ({
+      page,
+    }) => {
+      await page.goto('/#booking');
+      const form = page.getByRole('form', { name: 'Lịch đào tạo' });
+      const save = form.getByRole('button', { name: 'Kiểm tra lịch' });
+      const title = form.getByRole('textbox', { name: /Tên lớp/ });
+      const look = async () => {
+        await waitForMotion(title);
+        return title.evaluate((el) => {
+          const css = getComputedStyle(el.closest('.sd-input__control')!);
+          return { edge: css.borderTopColor, ring: css.boxShadow, outline: css.outlineStyle };
+        });
+      };
+      await title.focus();
+      const valid = await look();
+      expect(valid.outline).toBe('none');
+      expect(valid.ring).not.toBe('none');
+      await save.click();
+      await expect(title).toHaveAttribute('aria-invalid', 'true');
+      await save.focus();
+      const resting = await look();
+      expect(resting.edge).not.toBe(valid.edge);
+      expect(resting.ring).not.toBe('none');
+      await title.focus();
+      const focused = await look();
+      expect(focused.outline).toBe('none');
+      expect(focused.edge).toBe(resting.edge);
+      expect(focused.ring).not.toBe('none');
+      expect(focused.ring).not.toBe(resting.ring);
     });
 
     test('address label stays above the editor and the condition name fits its target', async ({ page }) => {

@@ -16,13 +16,14 @@ for (const mode of ['light', 'dark']) {
     await page.keyboard.press('Shift+Tab');
     await expect(field).toBeFocused();
     await expect(field).toHaveCSS('outline-style', 'none');
-    await expect(frame).toHaveCSS('outline-style', 'solid');
+    await expect(frame).toHaveCSS('outline-style', 'none');
+    await expect(frame).not.toHaveCSS('box-shadow', 'none');
     if (isMobile) expect((await frame.boundingBox())!.height).toBeGreaterThanOrEqual(44);
-    const focusColor = await frame.evaluate((element) => getComputedStyle(element).outlineColor);
+    const focusColor = await frame.evaluate((element) => getComputedStyle(element).borderTopColor);
     await field.fill('ab-007');
     await field.press('Tab');
     await expect(toggle).toBeFocused();
-    await expect(frame).toHaveCSS('outline-style', 'none');
+    await expect(frame).toHaveCSS('box-shadow', 'none');
     await expect(toggle).toHaveCSS('outline-style', 'solid');
     await expect(toggle).toHaveCSS('outline-color', focusColor);
     await expect(field).toHaveValue('ab-007');

@@ -27,9 +27,8 @@
     border: 1px solid var(--sd-border-strong, #8592a6);
     border-radius: 8px;
     &:focus-within:has(input:focus) {
-      border-color: var(--sd-focus-ring-color, #1554d1);
-      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
-      outline-offset: 1px;
+      border-color: var(--sd-control-border-focus, #1554d1);
+      box-shadow: var(--sd-control-ring, 0 0 0 3px rgb(21 84 209 / 20%));
     }
     input,
     button {

@@ -32,7 +32,7 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 The [0.1.0-beta.0 checkpoint](checkpoints/P09-SHOWCASE-BETA.md) covers the separately requested static site on GitHub Pages. The [deployment guide](../release.md#github-pages) describes the artifact and public checks. This is a preview of the implemented surface. P09-005 and npm publication remain open. Resume Forms from the [radio checkpoint](checkpoints/P03-RADIO-VERIFIED.md).
 
-The [public showcase](https://sdcorejs.github.io/sdcorejs-reactjs/) runs the static output of [source 38264d2](https://github.com/sdcorejs/sdcorejs-reactjs/commit/38264d2643a52cb2ca28f9fbdab519b2ed9e832b). [Pages run 49717530470](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/49717530470) deployed [602982e](https://github.com/sdcorejs/sdcorejs-reactjs/commit/602982e6d2479450edb30994bc301b8fb170a52f) to the project path. The [deployment checkpoint](checkpoints/P09-PAGES-DEPLOYED.md) records the artifact comparison and the optional public browser check.
+The [public showcase](https://sdcorejs.github.io/sdcorejs-reactjs/) runs the static output of [source deef0be](https://github.com/sdcorejs/sdcorejs-reactjs/commit/deef0be64e2cdaecd0fe7f3f64ef1c6c05bcd444) on the development branch. [Pages run 50274347570](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/50274347570) deployed [24cb396](https://github.com/sdcorejs/sdcorejs-reactjs/commit/24cb396dd8e6f974967151ef7a229103409ef8a9) to the project path, as recorded in the [latest deployment checkpoint](checkpoints/P09-PAGES-VISUAL-LANGUAGE.md). The [first deployment checkpoint](checkpoints/P09-PAGES-DEPLOYED.md) records the artifact comparison and the optional public browser check.
 
 ## Alpha history
 

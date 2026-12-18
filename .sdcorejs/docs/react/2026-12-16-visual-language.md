@@ -53,6 +53,10 @@ Run on Windows 11 with Node.js 26.13.0, outside the supported 20, 22 and 24 rang
 
 Browser expectations changed where the requested appearance or flow changed: sizes, radii, outlines in place of shadows, the palette, the record workflow and the single date range frame. The tests also found four regressions that were fixed in the code: lost focus after clearing the quick search, an operator tooltip over its label, help text outside the landmarks, and a small chip field that grew to 32 px.
 
+## Later changes
+
+On 2026-12-18 the owner found the focus ring of text editors too heavy and chose the soft ring. The edge of a focused editor turns primary inside a 3 px ring at 20 %. An invalid editor keeps its error edge, and its error ring deepens from 18 % to 32 % while it has focus. Buttons and choices keep the 2 px outline with a 2 px gap.
+
 ## Remaining work and known issues
 
 - Checkbox squares measure 14, 16 and 20 px. Angular uses 14, 18 and 22 px.
