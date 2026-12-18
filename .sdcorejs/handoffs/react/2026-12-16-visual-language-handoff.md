@@ -16,7 +16,7 @@ Phần này đã merge vào `main` ngày 2026-12-17. Việc đang làm nằm tr�
 | Nhánh | `feat/react-visual-language`, tách từ `main` tại `36b47d9` |
 | Trạng thái | Đã merge vào `main` tại `5867064` |
 | Chủ dự án đã duyệt | [Bản thiết kế](#bản-thiết-kế). Chưa duyệt spec, plan, biên bản và giao diện đã dựng. |
-| Showcase trên GitHub Pages | Đã triển khai lại ngày 2026-12-18 từ `main` tại `c7eb43d`. Xem [biên bản deploy](../../docs/react/2026-12-18-p09-pages-visual-language.md). |
+| Showcase trên GitHub Pages | Đã triển khai lại ngày 2026-12-18, lần cuối từ `deef0be` trên nhánh roadmap, có viền focus mới của ô nhập. Xem [biên bản deploy](../../docs/react/2026-12-18-p09-pages-visual-language.md). |
 
 ## Bản thiết kế
 

@@ -41,9 +41,15 @@ Each staged file on `gh-pages` was byte-identical to the build output. After the
 
 A first export kept the Windows CRLF line endings, and `prettier --check` failed on 529 files. That was an export problem, not a source problem. The second export used LF and passed.
 
+## Later deployment
+
+Later the same day the owner chose a soft focus ring for text editors, and asked to deploy it. The site now serves deef0be64e2cdaecd0fe7f3f64ef1c6c05bcd444 on this branch through the static branch commit 24cb396dd8e6f974967151ef7a229103409ef8a9. [Pages run 50274347570](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/50274347570) built, reported and deployed it. That source is not on `main` yet.
+
+`npm run verify` passed on a clean LF copy of the source with Node.js 24.22.1: 909 unit tests and 227 Chromium tests, with the same skipped touch test. [Verify React](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/50271702625) passed on the source commit. The deployment changed 19 of the 63 files. All 62 served files on the public site were byte-identical to the build, and the public Pages test, which now expects the soft ring on the table search, passed on desktop and mobile.
+
 ## Remaining work and known issues
 
-This deployment did not run `npm run test:coverage`, `npm audit --omit=dev`, the React 19.0.0 consumer probe or the live parity check. It did not test other browsers. The public check in Verify React runs on the push of this record, because its commit message is marked for it. No npm release, tag or further merge was requested. P09-005 remains open.
+This deployment did not run `npm run test:coverage`, `npm audit --omit=dev`, the React 19.0.0 consumer probe or the live parity check. It did not test other browsers. The public check in Verify React passed in [run 50256642978](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/50256642978) on the push of this record. No npm release, tag or further merge was requested. P09-005 remains open.
 
 ## Next task
 
