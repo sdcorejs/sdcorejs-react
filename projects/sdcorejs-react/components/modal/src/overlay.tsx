@@ -51,7 +51,7 @@ export function useVisibility({
   onSdCloseError,
   onSdClosed,
   beforeClose,
-}: OverlayProps) {
+}: Omit<OverlayProps, 'title'>) {
   const [internal, update] = useState(false);
   const visible = open ?? internal;
   const pending = useRef<Promise<boolean> | undefined>(undefined);

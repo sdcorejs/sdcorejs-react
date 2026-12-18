@@ -39,7 +39,7 @@ export function SdSideDrawer({ ref, ...props }: SdSideDrawerProps) {
       footer={footer ? <OverlayFooter>{footer}</OverlayFooter> : null}
       focusable={{ trap: !container, focusTriggerAfterClose: true }}
     >
-      <OverlayContent autoId={autoId}>{children}</OverlayContent>
+      <OverlayContent autoId={autoId && 'components-side-drawer-' + autoId}>{children}</OverlayContent>
     </Drawer>
   );
 }

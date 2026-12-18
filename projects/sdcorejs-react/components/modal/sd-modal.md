@@ -11,7 +11,7 @@ Source [Angular v19 modal](https://github.com/sdcorejs/sdcorejs-angular/tree/811
 | sdClosed, lazyLoadContent | Emit onSdClosed once after the close transition. Lazy children mount at first open. Keep children mounted between uses. |
 | enableBackdropClose, disableBackdropClose | The explicit positive flag wins. The backdrop and Escape are both disabled by default. Close control remains available unless hidden. |
 | initialFocusRef | Give a dialog control focus after opening. A user's focus move inside the dialog during the transition takes precedence. |
-| title, color, view, modalClass, width, height, autoId | Width maps sx, sm, md and lg to 400, 520, 720 and 960px, or takes a CSS length. A dialog never exceeds the viewport. Angular uses 40, 60 and 80vw for sm, md and lg. Bottom sheet uses a bottom drawer. Footer and body use nodes. |
+| title, color, view, modalClass, width, height, autoId | The automation id is `components-modal-<autoId>`. Width maps sx, sm, md and lg to 400, 520, 720 and 960px, or takes a CSS length. A dialog never exceeds the viewport. Angular uses 40, 60 and 80vw for sm, md and lg. Bottom sheet uses a bottom drawer. Footer and body use nodes. |
 
 ```tsx
 const modal = useRef<SdModalRef>(null)

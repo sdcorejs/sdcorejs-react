@@ -1,0 +1,248 @@
+.sd-tab-group {
+  @each $c in primary, secondary, info, success, warning, error {
+    &[data-color='#{$c}'] {
+      --accent: var(--sd-#{$c});
+      --ink: var(--sd-#{$c}-dark);
+      --tint: var(--sd-#{$c}-light);
+    }
+  }
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sd-text);
+  &__header {
+    flex: none;
+    min-width: 0;
+  }
+  &__list {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  &[data-align='center'] &__list {
+    justify-content: safe center;
+  }
+  &[data-align='end'] &__list {
+    justify-content: safe flex-end;
+  }
+  &__body {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+  }
+  &__panel {
+    padding-block: 16px;
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+      border-radius: var(--sd-control-radius);
+    }
+  }
+  &[data-position='below'] &__panel {
+    padding-top: 0;
+  }
+  &[data-variant='line'] {
+    > .sd-tab-group__header {
+      box-shadow: inset 0 -1px var(--sd-border);
+    }
+    &[data-position='below'] > .sd-tab-group__header {
+      box-shadow: inset 0 1px var(--sd-border);
+    }
+    &[data-stretch='true'] > .sd-tab-group__header .sd-tab {
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+    > .sd-tab-group__header .sd-tab {
+      height: 44px;
+      padding-inline: 16px;
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        height: 2px;
+        background: transparent;
+      }
+      &[data-selected='true'] {
+        color: var(--ink);
+        &::after {
+          background: var(--accent);
+        }
+      }
+      &:not([data-selected='true'], [data-disabled='true']):hover {
+        color: var(--sd-text);
+        &::after {
+          background: var(--sd-border-strong);
+        }
+      }
+    }
+    &[data-position='below'] > .sd-tab-group__header .sd-tab::after {
+      bottom: auto;
+      top: 0;
+    }
+  }
+  &[data-variant='pills'] > &__header &__list {
+    gap: 4px;
+    padding-block: 2px;
+  }
+  &[data-variant='pills'] > &__header .sd-tab {
+    height: 32px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    &:not([data-selected='true'], [data-disabled='true']):hover {
+      background: color-mix(in srgb, var(--accent) 8%, transparent);
+    }
+    &[data-selected='true'] {
+      color: var(--ink);
+      background: var(--tint);
+    }
+  }
+  &[data-variant='segmented'] > &__header {
+    display: flex;
+    .sd-tab-group__list {
+      gap: 2px;
+      padding: 3px;
+      border-radius: var(--sd-control-radius);
+      background: color-mix(in srgb, var(--sd-text) 8%, var(--sd-surface));
+    }
+    .sd-tab {
+      height: 30px;
+      padding-inline: 14px;
+      border-radius: 6px;
+      &:not([data-selected='true'], [data-disabled='true']):hover {
+        color: var(--sd-text);
+      }
+      &[data-selected='true'] {
+        color: var(--ink);
+        background: var(--sd-surface);
+        box-shadow: var(--sd-shadow-sm);
+      }
+    }
+  }
+  &[data-variant='segmented'][data-align='center'] > &__header {
+    justify-content: center;
+  }
+  &[data-variant='segmented'][data-align='end'] > &__header {
+    justify-content: flex-end;
+  }
+}
+.sd-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  box-sizing: border-box;
+  color: var(--sd-text-secondary);
+  font-weight: 500;
+  &[data-disabled='true'] {
+    color: var(--sd-disabled-text);
+  }
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    // The whole tab is the target. The close button sits above it.
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+    &:disabled {
+      cursor: default;
+    }
+    &:focus-visible {
+      outline: none;
+    }
+    &:focus-visible::before {
+      border-radius: 6px;
+      outline: 2px solid var(--sd-focus-ring-color);
+      outline-offset: -2px;
+    }
+  }
+  &__text {
+    white-space: nowrap;
+  }
+  &__icon {
+    display: inline-flex;
+    font-size: 16px;
+  }
+  &__badge {
+    @each $c in primary, secondary, info, success, warning, error {
+      &[data-badge-color='#{$c}'] {
+        --badge-tint: var(--sd-#{$c}-light);
+        --badge-ink: var(--sd-#{$c}-dark);
+      }
+    }
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 20px;
+    height: 18px;
+    padding-inline: 6px;
+    border-radius: 9px;
+    font-size: 12px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--badge-ink, var(--sd-secondary-dark));
+    background: var(--badge-tint, var(--sd-secondary-light));
+  }
+  &[data-selected='true'] &__badge:not([data-badge-color]) {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 14%, var(--sd-surface));
+  }
+  &__close {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-inline-end: -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sd-text-secondary);
+    font-size: 11px;
+    cursor: pointer;
+    &:hover:enabled {
+      color: var(--sd-error);
+      background: var(--sd-error-light);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color);
+      outline-offset: -1px;
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .sd-tab[data-selected='true'] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  .sd-tab__badge {
+    border: 1px solid CanvasText;
+  }
+}
+@media (pointer: coarse) {
+  .sd-tab-group[data-variant] > .sd-tab-group__header .sd-tab {
+    height: 44px;
+  }
+}

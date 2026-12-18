@@ -162,6 +162,7 @@ export const VI_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.notify.show-more': 'Hiện thêm ({count})',
   'core.notify.show-less': 'Thu gọn',
   'core.notify.close': 'Đóng thông báo',
+  'core.notify.region': 'Thông báo',
 
   // ---- Service: confirm ----
   'core.confirm.title': 'Xác nhận',
@@ -261,6 +262,7 @@ export const VI_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.section.expand': 'Mở rộng {title}',
   'core.component.section.collapse': 'Thu gọn {title}',
   'core.service.unsaved-changes.message': 'Bạn có thay đổi chưa lưu. Bỏ thay đổi và tiếp tục?',
+  'core.component.stepper.optional': 'Không bắt buộc',
   'core.component.job-progress.status.idle': 'Sẵn sàng',
   'core.component.job-progress.status.queued': 'Đang chờ',
   'core.component.job-progress.status.running': 'Đang thực hiện',

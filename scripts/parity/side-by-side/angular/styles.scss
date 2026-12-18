@@ -1,0 +1,5 @@
+@use '../projects/sdcorejs-angular/assets/scss/themes/default' as sd;
+
+:root {
+  @include sd.theme();
+}

@@ -6,3 +6,7 @@ export * from '../i18n/index.js';
 export * from '../components/index.js';
 export * from '../forms/index.js';
 export * from '../services/index.js';
+export * from '../directives/index.js';
+export * from '../pipes/index.js';
+export * from '../interceptors/index.js';
+export * from '../handlers/index.js';

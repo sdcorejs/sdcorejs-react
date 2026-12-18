@@ -125,6 +125,19 @@ describe('manifest', () => {
     edited['./forms'].Control.props.onModelChange.callback = false;
     expect(audit([item], edited)).toContainEqual(expect.stringContaining('onModelChange'));
   });
+  it('follows a renamed property and an export with its own path only', () => {
+    const renamed = structuredClone(react);
+    const { props } = renamed['./forms'].Control;
+    const [name] = item.implementedProperties;
+    props.value = props[name];
+    delete props[name];
+    expect(audit([item], renamed)).toContainEqual(expect.stringContaining('stale Properties'));
+    expect(audit([{ ...item, reactProperties: { [name]: 'value' } }], renamed)).toEqual([]);
+    const own = { ...item, reactSubpathOnly: true };
+    expect(audit([own])).toContainEqual(expect.stringContaining('React export'));
+    expect(audit([own], { './forms': react['./forms'], '.': {} })).toEqual([]);
+    expect(audit([own], { '.': {} })).toContainEqual(expect.stringContaining('React export'));
+  });
   it('rejects verification paths outside the library or missing files', () => {
     for (const name of ['../other.spec.ts', '/other.spec.ts', 'missing.spec.ts', 'package.json'])
       expect(isSpec(import.meta.dirname, name)).toBe(false);

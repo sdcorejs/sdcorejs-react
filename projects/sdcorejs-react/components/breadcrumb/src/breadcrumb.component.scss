@@ -1,0 +1,75 @@
+.sd-breadcrumb {
+  min-width: 0;
+  font-family: var(--sd-font-family);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--sd-text-secondary);
+  ol {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+  // The current page keeps its name longest when space is short.
+  li:last-child {
+    flex-shrink: 0.25;
+  }
+  &__fold {
+    flex: none;
+  }
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 240px;
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+  }
+  a.sd-breadcrumb__item:hover,
+  button.sd-breadcrumb__item:hover {
+    color: var(--sd-text);
+    background: color-mix(in srgb, var(--sd-text) 6%, transparent);
+  }
+  button.sd-breadcrumb__item {
+    cursor: pointer;
+  }
+  &__item:focus-visible {
+    outline: 2px solid var(--sd-focus-ring-color);
+    outline-offset: 0;
+  }
+  &__item[aria-current] {
+    color: var(--sd-text);
+    font-weight: 500;
+  }
+  &__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__icon,
+  &__separator {
+    display: inline-flex;
+    flex: none;
+  }
+  &__separator {
+    margin-inline: 2px;
+    font-size: 10px;
+    color: var(--sd-border-strong);
+    &:dir(rtl) {
+      transform: scaleX(-1);
+    }
+  }
+}

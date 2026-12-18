@@ -23,6 +23,42 @@
       "types": "./dist/utilities/data-state/index.d.ts",
       "import": "./dist/utilities/data-state/index.js"
     },
+    "./utilities/extensions": {
+      "types": "./dist/utilities/extensions/index.d.ts",
+      "import": "./dist/utilities/extensions/index.js"
+    },
+    "./utilities/models": {
+      "types": "./dist/utilities/models/index.d.ts",
+      "import": "./dist/utilities/models/index.js"
+    },
+    "./utilities/read-state": {
+      "types": "./dist/utilities/read-state/index.d.ts",
+      "import": "./dist/utilities/read-state/index.js"
+    },
+    "./utilities/theme": {
+      "types": "./dist/utilities/theme/index.d.ts",
+      "import": "./dist/utilities/theme/index.js"
+    },
+    "./directives": {
+      "types": "./dist/directives/index.d.ts",
+      "import": "./dist/directives/index.js"
+    },
+    "./pipes": {
+      "types": "./dist/pipes/index.d.ts",
+      "import": "./dist/pipes/index.js"
+    },
+    "./handlers": {
+      "types": "./dist/handlers/index.d.ts",
+      "import": "./dist/handlers/index.js"
+    },
+    "./interceptors": {
+      "types": "./dist/interceptors/index.d.ts",
+      "import": "./dist/interceptors/index.js"
+    },
+    "./services/excel": {
+      "types": "./dist/services/excel/index.d.ts",
+      "import": "./dist/services/excel/index.js"
+    },
     "./configurations": {
       "types": "./dist/configurations/index.d.ts",
       "import": "./dist/configurations/index.js"
@@ -235,12 +271,82 @@
     "./forms/search-field": {
       "types": "./dist/forms/search-field/index.d.ts",
       "import": "./dist/forms/search-field/index.js"
+    },
+    "./components/view": {
+      "types": "./dist/components/view/index.d.ts",
+      "import": "./dist/components/view/index.js"
+    },
+    "./components/section": {
+      "types": "./dist/components/section/index.d.ts",
+      "import": "./dist/components/section/index.js"
+    },
+    "./components/breadcrumb": {
+      "types": "./dist/components/breadcrumb/index.d.ts",
+      "import": "./dist/components/breadcrumb/index.js"
+    },
+    "./components/tab": {
+      "types": "./dist/components/tab/index.d.ts",
+      "import": "./dist/components/tab/index.js"
+    },
+    "./components/stepper": {
+      "types": "./dist/components/stepper/index.d.ts",
+      "import": "./dist/components/stepper/index.js"
+    },
+    "./components/splitter": {
+      "types": "./dist/components/splitter/index.d.ts",
+      "import": "./dist/components/splitter/index.js"
+    },
+    "./components/anchor": {
+      "types": "./dist/components/anchor/index.d.ts",
+      "import": "./dist/components/anchor/index.js"
+    },
+    "./components/quick-action": {
+      "types": "./dist/components/quick-action/index.d.ts",
+      "import": "./dist/components/quick-action/index.js"
+    },
+    "./components/job-progress": {
+      "types": "./dist/components/job-progress/index.d.ts",
+      "import": "./dist/components/job-progress/index.js"
+    },
+    "./components/window": {
+      "types": "./dist/components/window/index.d.ts",
+      "import": "./dist/components/window/index.js"
+    },
+    "./components/modal-resizable": {
+      "types": "./dist/components/modal-resizable/index.d.ts",
+      "import": "./dist/components/modal-resizable/index.js"
+    },
+    "./services/task": {
+      "types": "./dist/services/task/index.d.ts",
+      "import": "./dist/services/task/index.js"
+    },
+    "./services/viewport": {
+      "types": "./dist/services/viewport/index.d.ts",
+      "import": "./dist/services/viewport/index.js"
+    },
+    "./services/notify": {
+      "types": "./dist/services/notify/index.d.ts",
+      "import": "./dist/services/notify/index.js"
+    },
+    "./services/confirm": {
+      "types": "./dist/services/confirm/index.d.ts",
+      "import": "./dist/services/confirm/index.js"
+    },
+    "./services/unsaved-changes": {
+      "types": "./dist/services/unsaved-changes/index.d.ts",
+      "import": "./dist/services/unsaved-changes/index.js"
     }
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "antd": "^6.7.4"
+    "antd": "^6.7.4",
+    "exceljs": "^4.4.0"
+  },
+  "peerDependenciesMeta": {
+    "exceljs": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@sdcorejs/utils": "1.3.2",

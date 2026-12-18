@@ -1,5 +1,6 @@
 import type { Ref, ReactNode } from 'react';
 import type { NestedKeyOf, Size } from '@sdcorejs/utils/models';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { SdFormControl, SdFormControlOptions, ISdFormConfiguration } from '../../models/index.js';
 import type {
   SdTreeItemContext,
@@ -26,7 +27,10 @@ export interface SdTreeSelectRef<T = unknown, TKey = string | number> {
 export interface SdTreeSelectProps<T = unknown, TKey = string | number>
   extends
     ISdFormConfiguration,
-    Omit<SdFormControlOptions<SdTreeSelectModel<TKey>>, 'validationError' | 'requiredMessage' | 'empty'> {
+    Omit<
+      SdFormControlOptions<SdTreeSelectModel<TKey>>,
+      'validationError' | 'requiredMessage' | 'empty' | 'disabled' | 'readonly' | 'required'
+    > {
   ref?: Ref<SdTreeSelectRef<T, TKey>>;
   id?: string;
   autoId?: string | null;
@@ -36,7 +40,10 @@ export interface SdTreeSelectProps<T = unknown, TKey = string | number>
   modalTitle?: string | null;
   ariaLabel?: string;
   size?: Size;
-  hideInlineError?: boolean;
+  disabled?: FieldFlag;
+  readonly?: FieldFlag;
+  required?: FieldFlag;
+  hideInlineError?: FieldFlag;
   items?: SdTreeDataSource<SdTreeItem<T>>;
   tree?: SdTreeOption<T>;
   /** Dot-separated property path for keys when no keySelector is supplied. */
@@ -46,9 +53,9 @@ export interface SdTreeSelectProps<T = unknown, TKey = string | number>
   displayWith?: (item: T) => string;
   compareWith?: (left: TKey, right: TKey) => boolean;
   disabledNode?: (item: T, selectedItems: T[]) => boolean;
-  multiple?: boolean;
+  multiple?: FieldFlag;
   cascade?: 'independent' | 'descendants';
-  clearable?: boolean;
+  clearable?: FieldFlag;
   renderNode?: (context: SdTreeSelectTemplateContext<T>) => ReactNode;
   onModelChange?: (model: SdTreeSelectModel<TKey>) => void;
   onSdChange?: (model: SdTreeSelectModel<TKey>) => void;

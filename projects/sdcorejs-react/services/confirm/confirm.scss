@@ -1,0 +1,58 @@
+.sd-confirm {
+  &__title.sd-core {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: inherit;
+    line-height: inherit;
+    background: none;
+  }
+  &__icon {
+    @each $tone in primary, secondary, info, success, warning, error {
+      &[data-tone='#{$tone}'] {
+        color: var(--sd-#{$tone}-dark);
+        background: var(--sd-#{$tone}-light);
+      }
+    }
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    border-radius: 8px;
+    &[data-shape='circle'] {
+      border-radius: 50%;
+    }
+    &[data-shape='none'] {
+      width: 20px;
+      height: 20px;
+      background: none;
+    }
+  }
+  &__message {
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  &__field {
+    margin-block-start: 12px;
+  }
+  &__no {
+    display: inline-flex;
+  }
+  // There is no close button, so the title uses the whole width.
+  .ant-modal-header {
+    padding-inline-end: 20px;
+  }
+}
+.sd-confirm--sheet {
+  // The sheet is as tall as the question.
+  .ant-drawer-content-wrapper {
+    height: auto !important;
+    max-height: 90dvh;
+  }
+  .sd-confirm__no {
+    display: block;
+    width: 100%;
+  }
+}

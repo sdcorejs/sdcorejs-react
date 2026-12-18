@@ -2,14 +2,9 @@ import type { ReactNode, Ref } from 'react';
 import type { Color, NestedKeyOf, Order, PagingReq } from '@sdcorejs/utils/models';
 import type { SdBadgeData } from '../../badge/index.js';
 import type { SdButtonType } from '../../button/index.js';
+import type { SdReadState } from '../../../utilities/read-state/index.js';
 
-export type SdReadOperation = 'TABLE' | 'VALUE' | 'SEARCH';
-export type SdReadStatus = 'idle' | 'loading' | 'ready' | 'empty' | 'error';
-/** Only a current failure exposes the original exception. */
-export type SdReadState = Readonly<
-  | { status: Exclude<SdReadStatus, 'error'>; operation: SdReadOperation }
-  | { status: 'error'; operation: SdReadOperation; error: unknown }
->;
+export type { SdReadOperation, SdReadState, SdReadStatus } from '../../../utilities/read-state/index.js';
 
 export type SdTableFilterValue = string | number | boolean | null;
 export type SdTableColumnOperator =

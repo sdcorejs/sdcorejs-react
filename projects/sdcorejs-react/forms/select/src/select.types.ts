@@ -1,5 +1,7 @@
 import type { NestedKeyOf, Operator, Size } from '@sdcorejs/utils/models';
 import type { ReactNode, Ref } from 'react';
+import type { SdSearchReadState } from '../../../utilities/read-state/index.js';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type {
   ISdFormConfiguration,
   SdFormControl,
@@ -11,19 +13,15 @@ import type {
 
 export type SdSelectValue = string | number | boolean | (string | number)[] | null;
 export type { SdSearch, SdSearchReq, SdSelectionData } from '../../models/index.js';
-type Channel = Readonly<
-  { operation: 'VALUE' | 'SEARCH' } & (
-    { status: 'loading' | 'idle' | 'ready' | 'empty' } | { status: 'error'; error: unknown }
-  )
->;
-export type SdSearchReadState = Channel & {
-  readonly channels: Readonly<{ VALUE: Channel; SEARCH: Channel }>;
-};
+export type { SdSearchReadState } from '../../../utilities/read-state/index.js';
 
 export interface SelectionProps<T, V, K extends string>
   extends
     ISdFormConfiguration,
-    Omit<SdFormControlOptions<V>, 'empty' | 'requiredMessage' | 'validationError'> {
+    Omit<
+      SdFormControlOptions<V>,
+      'empty' | 'requiredMessage' | 'validationError' | 'disabled' | 'readonly' | 'required'
+    > {
   id?: string;
   'aria-label'?: string;
   autoId?: string | null;
@@ -42,14 +40,19 @@ export interface SelectionProps<T, V, K extends string>
   cacheChecksum?: unknown;
   limit?: number;
   /** Render a fixed-height window over all matches instead of applying the local limit. */
-  virtualScroll?: boolean;
+  virtualScroll?: FieldFlag;
   /** Virtual row height in pixels. Defaults to 36. The viewport contains up to six rows. */
   itemSize?: number;
   hyperlink?: string | null;
-  clearable?: boolean;
-  hideInlineError?: boolean;
-  hideReadError?: boolean;
+  disabled?: FieldFlag;
+  readonly?: FieldFlag;
+  required?: FieldFlag;
+  clearable?: FieldFlag;
+  hideInlineError?: FieldFlag;
+  hideReadError?: FieldFlag;
   renderItem?: (item: T) => ReactNode;
+  /** Replace the visible label. The field keeps label as its accessible name. */
+  renderLabel?: (label: string | undefined) => ReactNode;
   renderView?: (model: V | null | undefined, display: string, items: T[]) => ReactNode;
   renderDataState?: (state: SdSearchReadState, retry: () => Promise<void>) => ReactNode;
   onModelChange?: (value: V | null) => void;
@@ -86,8 +89,8 @@ export interface SdSelectProps<
   T extends object | string | number = Record<string, unknown>,
 > extends SelectionProps<T, SdSelectValue, NestedKeyOf<T> | ''> {
   ref?: Ref<SdSelectRef<T>>;
-  multiple?: boolean;
-  showSelectAll?: boolean;
+  multiple?: FieldFlag;
+  showSelectAll?: FieldFlag;
   operators?: readonly Operator[];
   operator?: Operator;
   onOperatorChange?: (operator: Operator | undefined) => void;

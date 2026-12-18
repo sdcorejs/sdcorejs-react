@@ -12,6 +12,7 @@ import { Select, Checkbox, Tooltip, type RefSelectProps } from 'antd';
 import { StringUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useFormControlState } from '../../models/src/form-control.js';
 import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
 import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
@@ -42,7 +43,9 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   ...props
 }: SdSelectProps<T>) {
   const { t } = useSdI18n();
-  const { model, multiple = false, limit = 50, itemSize = 36 } = props;
+  const { model, limit = 50, itemSize = 36 } = props;
+  const multiple = fieldFlag(props.multiple);
+  const virtualScroll = fieldFlag(props.virtualScroll);
   const generated = useId();
   const id = props.id || 'S' + generated;
   const condition = useRef<SdOperatorRef>(null);
@@ -54,6 +57,9 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       ...props,
       model: formValue,
       name: props.name ?? id,
+      disabled: fieldFlag(props.disabled),
+      readonly: fieldFlag(props.readonly),
+      required: fieldFlag(props.required),
       requiredMessage: t('core.form.select.required'),
     },
     locked,
@@ -99,7 +105,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   }
   const pinned = keys.filter((key) => index.has(key));
   const initial = searchText ? firstMatch : pinned[0];
-  const visible = props.virtualScroll
+  const visible = virtualScroll
     ? matches
     : matches.slice(0, Math.max(0, limit - (multiple ? 0 : pinned.length)));
   const order = new Set([...pinned, ...visible]);
@@ -117,12 +123,12 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   });
   const chosen = scope.filter((key) => selected.has(key)).length;
   const all = scope.length > 0 && chosen === scope.length;
-  const showAll = props.showSelectAll && multiple && !source.loader && scope.length > 0;
+  const showAll = fieldFlag(props.showSelectAll) && multiple && !source.loader && scope.length > 0;
   const tooltip =
     multiple && keys.length > 0 && !open ? (
       <div>
         {t('core.form.select.selected-count', { count: keys.length })}
-        {!props.virtualScroll && keys.map((key, i) => <div key={i}>{source.displayFor(key)}</div>)}
+        {!virtualScroll && keys.map((key, i) => <div key={i}>{source.displayFor(key)}</div>)}
       </div>
     ) : null;
 
@@ -180,7 +186,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     clearValue(false);
   }
   function toggleSelectAll() {
-    if (!editable || !multiple || (source.loader && !props.virtualScroll) || !scope.length) return;
+    if (!editable || !multiple || (source.loader && !virtualScroll) || !scope.length) return;
     const current = keys.filter((key) => typeof key !== 'boolean');
     const remove = new Set(scope);
     change(
@@ -211,7 +217,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
     actions.onKeyDownCapture(event);
     if (
-      !props.virtualScroll ||
+      !virtualScroll ||
       !editable ||
       event.defaultPrevented ||
       !(event.target instanceof HTMLInputElement) ||
@@ -322,7 +328,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
             ref={condition}
             operators={props.operators}
             model={props.operator}
-            disabled={props.disabled}
+            disabled={fieldFlag(props.disabled)}
             readonly={field.readonly}
             size={props.size === 'sm' ? 'sm' : 'md'}
             active={!sdIsEmpty(model)}
@@ -364,7 +370,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
                 }
               : false
           }
-          options={props.virtualScroll ? [] : options}
+          options={virtualScroll ? [] : options}
           classNames={field.isInline ? { popup: { root: 'sd-selection__popup' } } : undefined}
           styles={{
             popup: {
@@ -384,8 +390,8 @@ export function SdSelect<T extends object | string | number = Record<string, unk
             const key = encoded.get(String(value));
             return key === undefined ? '' : source.displayFor(key);
           }}
-          maxTagCount={multiple && (props.renderSelected || props.virtualScroll) ? 0 : 'responsive'}
-          maxTagPlaceholder={selection ?? (props.virtualScroll ? display : undefined)}
+          maxTagCount={multiple && (props.renderSelected || virtualScroll) ? 0 : 'responsive'}
+          maxTagPlaceholder={selection ?? (virtualScroll ? display : undefined)}
           onChange={(value) => {
             if (Array.isArray(value)) {
               const next = value
@@ -401,7 +407,12 @@ export function SdSelect<T extends object | string | number = Record<string, unk
             <SelectionPopup label={props['aria-label'] || props.label || props.placeholder || field.name}>
               {showAll && (
                 <div className="sd-selection__all" onMouseDown={(e) => e.preventDefault()}>
-                  <Checkbox checked={all} indeterminate={chosen > 0 && !all} onChange={toggleSelectAll}>
+                  <Checkbox
+                    data-autoid={props.autoId ? 'forms-select-' + props.autoId + '-select-all' : undefined}
+                    checked={all}
+                    indeterminate={chosen > 0 && !all}
+                    onChange={toggleSelectAll}
+                  >
                     {t('core.form.select.selectAll')}
                     <small>
                       {t('core.form.select.selectAllCount', { selected: chosen, total: scope.length })}
@@ -409,7 +420,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
                   </Checkbox>
                 </div>
               )}
-              {props.virtualScroll && open && options.length > 0 ? (
+              {virtualScroll && open && options.length > 0 ? (
                 <VirtualOptions
                   key={searchText}
                   ref={list}

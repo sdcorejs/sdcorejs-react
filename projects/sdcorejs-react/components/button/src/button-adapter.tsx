@@ -1,29 +1,5 @@
-import {
-  BellOutlined,
-  CheckOutlined,
-  CloseOutlined,
-  DeleteOutlined,
-  DownOutlined,
-  DownloadOutlined,
-  EditOutlined,
-  EllipsisOutlined,
-  ExportOutlined,
-  EyeOutlined,
-  FilterOutlined,
-  HistoryOutlined,
-  MessageOutlined,
-  MoreOutlined,
-  PlusOutlined,
-  QuestionOutlined,
-  RightOutlined,
-  SaveOutlined,
-  SearchOutlined,
-  SendOutlined,
-  SettingOutlined,
-  ShoppingCartOutlined,
-  ThunderboltOutlined,
-} from '@ant-design/icons';
 import type { ReactNode } from 'react';
+import { glyph } from '../../icon/src/glyph.js';
 import type { SdButtonProps } from './button.types.js';
 
 export const variants = { fill: 'solid', light: 'filled', outline: 'outlined', text: 'text' } as const;
@@ -50,45 +26,13 @@ export function indicatorText(value: SdButtonProps['indicator'], limit: SdButton
   return count > max ? `${max}+` : String(count);
 }
 
-const icons = new Map<string, typeof SaveOutlined>(
-  Object.entries({
-    add: PlusOutlined,
-    save: SaveOutlined,
-    check: CheckOutlined,
-    close: CloseOutlined,
-    edit: EditOutlined,
-    delete: DeleteOutlined,
-    search: SearchOutlined,
-    notifications: BellOutlined,
-    settings: SettingOutlined,
-    visibility: EyeOutlined,
-    filter_list: FilterOutlined,
-    filter_alt: FilterOutlined,
-    download: DownloadOutlined,
-    file_download: DownloadOutlined,
-    more_vert: MoreOutlined,
-    more_horiz: EllipsisOutlined,
-    chevron_right: RightOutlined,
-    expand_more: DownOutlined,
-    open_in_new: ExportOutlined,
-    send: SendOutlined,
-    shopping_cart: ShoppingCartOutlined,
-    chat: MessageOutlined,
-    bolt: ThunderboltOutlined,
-    restore: HistoryOutlined,
-  }),
-);
-
 export function icon(value: ReactNode, fontSet?: SdButtonProps['fontSet']) {
-  if (value == null || value === '' || typeof value === 'boolean') return null;
-  let content = value;
-  if (typeof value === 'string') {
-    const Glyph = icons.get(value) ?? QuestionOutlined;
-    content = fontSet && fontSet !== 'lucide' ? <span className={fontSet}>{value}</span> : <Glyph />;
-  }
+  const content = glyph(value, fontSet);
   return (
-    <span className="sd-button__icon" aria-hidden="true">
-      {content}
-    </span>
+    content && (
+      <span className="sd-button__icon" aria-hidden="true">
+        {content}
+      </span>
+    )
   );
 }

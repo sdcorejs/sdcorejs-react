@@ -4,6 +4,7 @@ import { Input, Tooltip } from 'antd';
 import { ExclamationCircleOutlined } from '@ant-design/icons';
 import { NumberUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl } from '../../models/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
 import type { SdTextareaProps } from './textarea.types.js';
@@ -25,7 +26,8 @@ export function SdTextarea({ ref, ...props }: SdTextareaProps) {
   const { t } = useSdI18n();
   const generated = useId();
   const id = props.id || 'T' + generated;
-  const { label, model, helperText, pattern, size = 'md', rows = 5, hideInlineError } = props;
+  const { label, model, helperText, pattern, size = 'md', rows = 5 } = props;
+  const hideInlineError = fieldFlag(props.hideInlineError);
   const text = model ?? '';
   const max = lengthLimit(props.maxlength);
   const min = lengthLimit(props.minlength);
@@ -42,6 +44,9 @@ export function SdTextarea({ ref, ...props }: SdTextareaProps) {
   const field = useSdFormControl<string>({
     ...props,
     name: props.name ?? id,
+    disabled: fieldFlag(props.disabled),
+    readonly: fieldFlag(props.readonly),
+    required: fieldFlag(props.required),
     requiredMessage: t('core.form.textarea.required'),
     validationError,
   });
@@ -89,7 +94,7 @@ export function SdTextarea({ ref, ...props }: SdTextareaProps) {
           name={field.name}
           size={inputSizes[size]}
           rows={rows}
-          autoSize={props.autoHeight ?? false}
+          autoSize={fieldFlag(props.autoHeight)}
           value={text}
           disabled={disabled}
           required={required}

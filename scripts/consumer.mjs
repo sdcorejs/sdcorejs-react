@@ -231,6 +231,101 @@ try {
  export const boundary: Date | null = new SdDateTimeService('UTC').beginOfNextDay('2026/01/01')
  export const Clock = () => <time>{useSdDateTime().toFormat(0, 'yyyy/MM/dd')}</time>
  import { SdServicesProvider, useSdApi } from '@sdcorejs/react/services'
+ import { SdView } from '@sdcorejs/react/components/view'
+ import { SdSection, SdSectionItem, type SdSectionRef } from '@sdcorejs/react/components/section'
+ import { SdBreadcrumb, type SdBreadcrumbItem } from '@sdcorejs/react/components/breadcrumb'
+ import { SdTab, SdTabGroup, type SdTabGroupRef } from '@sdcorejs/react/components/tab'
+ import { SdStep, SdStepper, type SdStepperRef } from '@sdcorejs/react/components/stepper'
+ import { SdSplitter, SdSplitterPanel, type SdSplitterRef, type SplitterLayoutState } from '@sdcorejs/react/components/splitter'
+ import { SdAnchor, SdAnchorItem } from '@sdcorejs/react/components/anchor'
+ import { SdQuickAction } from '@sdcorejs/react/components/quick-action'
+ import { SdJobProgress } from '@sdcorejs/react/components/job-progress'
+ import { SdWindow, type SdWindowRef } from '@sdcorejs/react/components/window'
+ import { SdModalResizable } from '@sdcorejs/react/components/modal-resizable'
+ import { SdTaskService, useSdTask, type SdTaskSource } from '@sdcorejs/react/services/task'
+ import { useSdViewport, sdNormalizeViewportBreakpoints, type SdViewportSnapshot } from '@sdcorejs/react/services/viewport'
+ import { useSdNotify, type SdToastType } from '@sdcorejs/react/services/notify'
+ import { useSdConfirm } from '@sdcorejs/react/services/confirm'
+ import { SdUnsavedChangesService, createSdUnsavedChangesCloseGuard, useSdUnsavedChanges } from '@sdcorejs/react/services/unsaved-changes'
+ import { SdDesktop, SdHoverCopy, SdHref, SdScroll, SdTooltip, type SdHrefTarget, type SdScrollRef } from '@sdcorejs/react/directives'
+ import { SdTimeDifferent, sdEmpty, sdFormatNumber, sdSafeHtml, useSdFormat } from '@sdcorejs/react/pipes'
+ import { SdGlobalErrorHandler, useSdGlobalErrorHandler } from '@sdcorejs/react/handlers'
+ import { SdNoInternetInterceptor, SdUnauthorizedInterceptor } from '@sdcorejs/react/interceptors'
+ import type { SdApiInterceptorFactory, SdServicesConfiguration } from '@sdcorejs/react/services'
+ import { SdUtilities, sdMatchesSecureRoute } from '@sdcorejs/react/utilities/extensions'
+ import { readSdTokens, type SdColorToken } from '@sdcorejs/react/utilities/theme'
+ import { combineReadStates, type SdReadState } from '@sdcorejs/react/utilities/read-state'
+ import type { SdIconSet } from '@sdcorejs/react/utilities/models'
+ import { SdExcelService, type SdExcelColumn } from '@sdcorejs/react/services/excel'
+ const withToken: SdApiInterceptorFactory = ({t}) => ({intercept(url,init,next){
+  return sdMatchesSecureRoute(url,['/api'])?next(url,{...init,headers:{'X-Name':t('core.common.cancel')}}):next(url,init)
+ }})
+ export const network: SdServicesConfiguration = {interceptors:[withToken,c=>new SdNoInternetInterceptor(c,{probeUrl:'/health.txt'}),()=>new SdUnauthorizedInterceptor({signout(){}})]}
+ const chart: SdColorToken[] = ['primary','status-error-fg']
+ export const palette: string|undefined = readSdTokens(null,chart).primary
+ // @ts-expect-error only the colors of the theme are tokens
+ readSdTokens(null,['primary-50'])
+ const idle: SdReadState = {operation:'SEARCH',status:'idle'}
+ export const visible2: string = combineReadStates({operation:'VALUE',status:'ready'},idle).channels.VALUE.status
+ export const font: SdIconSet = 'lucide'
+ const priceColumns: SdExcelColumn[] = [{field:'price',title:'Price',numFmt:'0.00'}]
+ export const saveBook = (rows:{price:number}[]): Promise<void> => new SdExcelService().export({columns:priceColumns,items:rows})
+ export const pick = async () => { const files = await SdUtilities.upload({multiple:true}); return files?.map(f=>f.name) }
+ export const Links = ({go}:{go:(t:SdHrefTarget)=>void}) => {
+  useSdGlobalErrorHandler()
+  const format = useSdFormat()
+  return <SdScroll tabIndex={0} aria-label="Orders" ref={(r:SdScrollRef|null)=>r?.scrollTop()}>
+   <SdTooltip content={<b>Open</b>} position="top" delay={0}><SdHref url="/a?b=1" onNavigate={go} className="x">{sdEmpty(format.date(null))}</SdHref></SdTooltip>
+   <SdHoverCopy text={0}>{sdFormatNumber('1',0)}</SdHoverCopy>
+   <SdDesktop><p dangerouslySetInnerHTML={sdSafeHtml('<b>A</b>')} /></SdDesktop>
+   <SdTimeDifferent value={0} different="hour" />
+  </SdScroll>
+ }
+ // @ts-expect-error the address belongs in url
+ export const badHref = <SdHref href="/a" />
+ export const reportError: (error:unknown)=>void = new SdGlobalErrorHandler().handleError
+ export const steps: number = sdNormalizeViewportBreakpoints({mobile:0,tablet:600,desktop:900}).tablet
+ export const guard: () => Promise<boolean> = createSdUnsavedChangesCloseGuard(new SdUnsavedChangesService(), {scope:'a'})
+ export function useQuestions() {
+  const notify=useSdNotify(), ask=useSdConfirm(), page: SdViewportSnapshot=useSdViewport()
+  useSdUnsavedChanges({id:'order',isDirty:page.isMobile,save:async()=>true})
+  const type: SdToastType='error'
+  return async () => {
+   notify[type](['A','B'],{title:'Order',duration:0})
+   const reason: string = await ask.withInput('Why?',{required:true})
+   const picked: number = await ask.withRadio<number>('Which?',{items:[{id:1,name:'A'}],valueField:'id',displayField:'name'})
+   return reason.trim()+picked.toFixed()
+  }
+ }
+ // @ts-expect-error a choice needs its items
+ export const badChoice = (ask: ReturnType<typeof useSdConfirm>) => ask.withRadio('Which?',{valueField:'id'})
+ const trail: SdBreadcrumbItem[] = [{label:'Home',url:'/'},{label:async()=>'Orders',clickable:true},{label:'1042'}]
+ const layoutState: SplitterLayoutState = {v:1,panels:[{id:'list',size:240,unit:'px',collapsed:false}]}
+ const exportSource: SdTaskSource<{file:string}> = {mode:'poll',load:async({id,signal})=>({id,status:signal.aborted?'cancelled':'running',progress:10})}
+ export const job = new SdTaskService({random:()=>0.5}).watch<{file:string}>({id:'export',source:exportSource}).value.state.result?.file.trim()
+ export const Job = () => <p>{useSdTask<{file:string}>('export')?.state.result?.file}</p>
+ export const Layouts = () => <>
+  <SdBreadcrumb items={trail} maxItems={3} onSdItemActivate={(item,event)=>{event.preventDefault();item.url?.trim()}} />
+  <SdSection title="Order" collapsible="" onCollapsedChange={folded=>folded.valueOf()} ref={(r:SdSectionRef|null)=>r?.toggleCollapse()}>
+   <SdSectionItem label="Total" labelWidth="auto"><SdView display={0} renderValue={({display})=>String(display)} /></SdSectionItem>
+  </SdSection>
+  <SdTabGroup variant="pills" ref={(r:SdTabGroupRef|null)=>r?.selectTab(0)} onTabClosed={({index,tab})=>tab.label.repeat(index)}>
+   <SdTab label="General" closable beforeClose={async()=>true}>Body</SdTab>
+  </SdTabGroup>
+  <SdStepper linear ref={(r:SdStepperRef|null)=>r?.next()}><SdStep label="Name" stepControl={{invalid:false}}>Body</SdStep></SdStepper>
+  <SdSplitter ref={(r:SdSplitterRef|null)=>r?.setLayout(layoutState)}><SdSplitterPanel panelId="list" size={240} unit="px" /><SdSplitterPanel /></SdSplitter>
+  <SdAnchor hideNavOnMobile="false"><SdAnchorItem title="Contact" itemKey="contact">Body</SdAnchorItem></SdAnchor>
+  <SdQuickAction opened message="1 selected" action={<SdButton title="Print" />} />
+  <SdJobProgress state={{id:'a',status:'running'}} mode="compact" onSdCancel={()=>undefined} />
+  <SdWindow title="Order" ref={(r:SdWindowRef|null)=>{if(r?.isOpened)r.minimize()}} beforeClose={()=>true}>Body</SdWindow>
+  <SdModalResizable title="Order" />
+ </>
+ // @ts-expect-error a splitter panel uses pixels or a share
+ export const badPanel = <SdSplitterPanel unit="%" />
+ // @ts-expect-error SdView needs the text to display
+ export const badView = <SdView label="Email" />
+ // @ts-expect-error a tab needs a label
+ export const badTab = <SdTab>Body</SdTab>
  const constraints: SdTimeConstraints = { min: '08:00', max: '17:00', step: 15 }
  const picker: SdTimePickerAdapter<Date> = new SdDateTimePickerAdapter()
  const normalized: SdTimeModelValue = picker.fromPickerValue(picker.toPickerValue(sdNormalizeTime('8:15')))
@@ -316,6 +411,12 @@ try {
  assert.equal(SdCheckbox,root.SdCheckbox)
  assert.match(renderToString(h(SdCheckbox,{disabled:'', viewed:'inline', model:false})),/Không/)
  assert.match(renderToString(h(SdCheckbox,{disabled:'false',model:0,autoId:'paper'})),/data-autoid="forms-checkbox-paper"/)
+ assert.match(renderToString(h(root.SdView,{label:'Total',display:0})),/>0</)
+ assert.match(renderToString(h(root.SdTabGroup,{'aria-label':'Order'},h(root.SdTab,{label:'General'},'Draft'))),/role="tab"[^]*Draft/)
+ assert.match(renderToString(h(root.SdStepper,null,h(root.SdStep,{label:'Name'},'Draft'))),/Draft/)
+ assert.match(renderToString(h(root.SdSplitter,null,h(root.SdSplitterPanel,null,'A'),h(root.SdSplitterPanel,null,'B'))),/role="separator"/)
+ assert.match(renderToString(h(root.SdAnchor,null,h(root.SdAnchorItem,{title:'Contact'},'Phone'))),/Phone/)
+ assert.equal(renderToString(h(root.SdWindow,{title:'Order',open:true},'Body')),'')
  assert.match(renderToString(h(root.SdSearchField,{model:'ABC',ariaLabel:'Find'})),/value="ABC"/)
  assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
@@ -396,6 +497,17 @@ try {
  assert.match(label,/id="tag"/)
  assert.match(label,/aria-hidden="true"/)
  assert.equal(renderToString(h(root.SdLabel,{label:null,helperText:'Info'})),'')
+ assert.match(renderToString(h(root.SdTooltip,{content:'Open'},h('button',null,'A'))),/<button>A<[/]button>/)
+ assert.match(renderToString(h(root.SdHref,{url:'javascript:alert(1)'},'A')),/href="#"/)
+ assert.match(renderToString(h(root.SdDesktop,null,'Desk'),h(root.SdMobile,null,'Phone')),/^Desk$/)
+ assert.match(renderToString(h(root.SdTimeDifferent,{value:'2026/12/17',different:'day'})),/17.12.2026/)
+ assert.equal(root.sdSafeHtml('<b>').__html,'&lt;b&gt;')
+ assert.deepEqual(root.readSdTokens(),{})
+ assert.equal(root.SdUtilities.isMobile(),false)
+ assert.equal('SdExcelService' in root,false)
+ const {SdExcelService} = await import('@sdcorejs/react/services/excel')
+ // The package for Excel is optional. Without it the error says what to install.
+ await assert.rejects(new SdExcelService().export({columns:[{field:'a',title:'A'}],items:[]}),/exceljs/)
  assert.equal(new root.SdDateTimeService('UTC').toFormat(0,'yyyy/MM/dd'),'1970/01/01')
  const dateEditor=renderToString(h(root.SdDate,{model:'2026/08/15',label:'Delivery',autoId:'duty'}))
  assert.match(dateEditor,/15[/]08[/]2026/)

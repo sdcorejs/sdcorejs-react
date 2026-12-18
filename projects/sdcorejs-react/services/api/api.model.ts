@@ -1,5 +1,7 @@
 import type { SdCacheOption, SdCacheService } from '../cache/index.js';
 import type { SdLoadingService } from '../loading/index.js';
+import type { SdNotifyService } from '../notify/index.js';
+import type { I18nKey, I18nParams } from '../../i18n/index.js';
 
 export type SdApiResponseType = 'arraybuffer' | 'blob' | 'json' | 'text';
 export type SdApiFetch = (url: string, init: RequestInit) => Promise<Response>;
@@ -28,7 +30,7 @@ export interface SdApiRetryOption {
 
 export interface SdApiOption {
   cacheOption?: SdCacheOption;
-  /** Per-attempt timeout in milliseconds, including body parsing. Defaults to 60000. */
+  /** Per-attempt timeout in milliseconds, including body parsing. Defaults to 60000. Zero means no limit. */
   timeout?: number;
   /** Aborting one caller leaves other owners of a shared request active. */
   signal?: AbortSignal;
@@ -80,6 +82,26 @@ export interface ISdApiConfiguration {
   loading?: SdLoadingService;
 }
 
+/** What SdServicesProvider gives to an interceptor. */
+export interface SdApiInterceptorContext {
+  readonly notify: SdNotifyService;
+  /** Translate with the language of the page at the time of the call. */
+  readonly t: (key: I18nKey, params?: I18nParams) => string;
+  /** The transport behind every interceptor. */
+  readonly fetch: SdApiFetch;
+}
+
+/** Sees every request of SdApiService, including each retry. */
+export interface SdApiInterceptor {
+  /** Call `next` to continue, then return its response or throw its error. */
+  intercept(url: string, init: RequestInit, next: SdApiFetch): Promise<Response>;
+  /** Stop timers and requests. The provider calls it when it leaves the page. */
+  destroy?(): void;
+}
+
+/** Create an interceptor without side effects. Each provider has its own instance. */
+export type SdApiInterceptorFactory = (context: SdApiInterceptorContext) => SdApiInterceptor;
+
 /** Successful HTTP response whose business envelope reports a failure. */
 export class SdApiError<TBody = unknown> extends Error {
   override readonly name = 'SdApiError';
@@ -100,7 +122,10 @@ export class SdApiError<TBody = unknown> extends Error {
   }
 }
 
-/** Non-successful HTTP response or transport failure (status zero). */
+/**
+ * Non-successful HTTP response or transport failure (status zero). A successful status means that the
+ * answer was not JSON. `body` then holds its text.
+ */
 export class SdApiHttpError extends Error {
   override readonly name = 'SdApiHttpError';
   constructor(

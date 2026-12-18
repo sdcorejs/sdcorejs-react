@@ -4,4 +4,6 @@
 
 Replaced the Ant Design default look with the SD visual language, moved the field pickers to anchored panels and extended SdTable with a filter bar, quick search, actions for selected rows and phone cards.
 
-Next action — The owner reviews the showcase on `feat/react-visual-language`, then decides on a pull request into main. For development resume P03-021 from P03-RADIO-VERIFIED.
+Merged into main at `5867064435d4adf15524f1b05ae0ff16f4c58be0` on 2026-12-17.
+
+Next action — Continue from [P04-STRUCTURE](P04-STRUCTURE.md).

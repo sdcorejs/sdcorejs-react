@@ -38,6 +38,15 @@ function retryTransient(error: unknown) {
     ((error instanceof Error || error instanceof DOMException) && error.name === 'TimeoutError')
   );
 }
+/** Two callers can name the same parameters in another order. Values of one name keep their order. */
+function sortParams(url: string) {
+  const [address = '', fragment] = url.split('#', 2);
+  const start = address.indexOf('?');
+  if (start < 0) return url;
+  const params = new URLSearchParams(address.slice(start));
+  params.sort();
+  return [address.slice(0, start), params.toString(), fragment];
+}
 function aborted() {
   return new DOMException('The operation was aborted', 'AbortError');
 }
@@ -176,6 +185,7 @@ export class SdApiService {
     try {
       const descriptor = {
         ...request,
+        url: sortParams(request.url),
         headers: Array.from(request.headers, ([key, value]) => [key, value]),
         handler: this.#id(handler),
         timeout,
@@ -278,10 +288,9 @@ export class SdApiService {
     const controller = new AbortController();
     const cancel = () => controller.abort(aborted());
     signal.addEventListener('abort', cancel, { once: true });
-    const timer = setTimeout(
-      () => controller.abort(new DOMException('Request timed out', 'TimeoutError')),
-      timeout,
-    );
+    const timer = timeout
+      ? setTimeout(() => controller.abort(new DOMException('Request timed out', 'TimeoutError')), timeout)
+      : undefined;
     // A fixture or custom transport may ignore abort. Reject promptly and suppress late mapping/cache writes.
     const stopped = new Promise<never>((_, reject) => {
       controller.signal.addEventListener('abort', () => reject(controller.signal.reason), { once: true });

@@ -9,7 +9,7 @@ Source [Angular v19 side-drawer](https://github.com/sdcorejs/sdcorejs-angular/tr
 | open, close, requestClose, forceClose, isOpened | Same [guarded visibility](../modal/sd-modal.md) contract as the modal with optional open and onOpenChange. |
 | beforeClose, sdClosed, sdCloseError | Deduplicate guards, preserve rejected errors and restore focus after the transition. |
 | disableBackdropClose and hideClose | Backdrop and Escape enabled by default. The close control is independent. |
-| width, title, drawerClass, container | Right drawer with 480px default. For a contained drawer pass an HTMLElement with a positioned parent. The surrounding application owns container positioning. |
+| width, title, drawerClass, container, autoId | The automation id is `components-side-drawer-<autoId>`. Right drawer with 480px default. For a contained drawer pass an HTMLElement with a positioned parent. The surrounding application owns container positioning. |
 
 ```tsx
 <SdSideDrawer title="Product" open={editing} onOpenChange={setEditing} beforeClose={checkDirty}>

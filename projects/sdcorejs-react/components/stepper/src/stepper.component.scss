@@ -1,0 +1,156 @@
+.sd-stepper {
+  @each $c in primary, secondary, info, success, warning, error {
+    &[data-color='#{$c}'] {
+      --accent: var(--sd-#{$c});
+      --ink: var(--sd-#{$c}-dark);
+      --tint: var(--sd-#{$c}-light);
+      --solid: var(--sd-#{$c}-solid);
+      --on-solid: var(--sd-#{$c}-solid-contrast);
+    }
+  }
+  min-width: 0;
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sd-text);
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 4px;
+    scrollbar-width: thin;
+  }
+  &__line {
+    flex: 1 1 16px;
+    min-width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--sd-border);
+    &[data-done='true'] {
+      background: var(--accent);
+    }
+  }
+  &__body {
+    padding-block: 16px;
+    min-width: 0;
+  }
+  &[data-orientation='horizontal'][data-label='bottom'] &__list {
+    align-items: flex-start;
+  }
+  &[data-orientation='horizontal'][data-label='bottom'] &__line {
+    margin-top: 23px;
+  }
+  &[data-orientation='horizontal'][data-label='bottom'] .sd-step {
+    flex-direction: column;
+    text-align: center;
+  }
+  &[data-orientation='vertical'] &__item {
+    position: relative;
+    padding-bottom: 8px;
+    // The line runs from one mark to the next through the open body.
+    &:not([data-last='true'])::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 23px;
+      top: 44px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--sd-border);
+    }
+  }
+  &[data-orientation='vertical'] .sd-step {
+    width: 100%;
+  }
+  &[data-orientation='vertical'] &__body {
+    padding: 8px 8px 16px;
+    margin-inline-start: 48px;
+  }
+}
+.sd-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--sd-control-radius);
+  background: transparent;
+  color: var(--sd-text-secondary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  &:hover {
+    background: color-mix(in srgb, var(--sd-text) 5%, transparent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--sd-focus-ring-color);
+    outline-offset: -2px;
+  }
+  &__mark {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    box-sizing: border-box;
+    border: 1px solid var(--sd-border-strong);
+    border-radius: 50%;
+    background: var(--sd-surface);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  &__label {
+    display: grid;
+    min-width: 0;
+  }
+  &__text {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  &__hint,
+  &__error {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  &__hint {
+    color: var(--sd-text-tertiary);
+  }
+  &[data-state='completed'] {
+    color: var(--sd-text);
+    .sd-step__mark {
+      color: var(--ink);
+      border-color: transparent;
+      background: var(--tint);
+    }
+  }
+  &[data-selected='true'] {
+    color: var(--ink);
+    .sd-step__text {
+      font-weight: 600;
+    }
+    .sd-step__mark {
+      color: var(--on-solid);
+      border-color: var(--solid);
+      background: var(--solid);
+    }
+  }
+  &[data-state='error'] {
+    color: var(--sd-error-dark);
+    .sd-step__mark {
+      color: var(--sd-error-dark);
+      border-color: var(--sd-error);
+      background: var(--sd-error-light);
+    }
+  }
+  @media (max-width: 600px) {
+    max-width: 200px;
+  }
+}
+@media (forced-colors: active) {
+  .sd-step[data-selected='true'] .sd-step__mark {
+    outline: 2px solid Highlight;
+  }
+}

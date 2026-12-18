@@ -39,6 +39,8 @@ export interface SdRadioProps<T extends object = object> extends Pick<
   label?: ReactNode;
   suffix?: ReactNode;
   placeholder?: string | null;
+  /** Accessible name when there is no visible label. */
+  'aria-label'?: string;
   display?: 'row' | 'column' | null;
   items?: readonly T[] | null;
   valueField: string;

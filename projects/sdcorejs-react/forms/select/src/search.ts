@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Utilities } from '@sdcorejs/utils/fns';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
+import { combineReadStates, type SdReadState } from '../../../utilities/read-state/index.js';
 import type { SdSearch, SdSearchReq, SdSearchReadState, SdSelectValue } from './select.types.js';
 
-type Channel = SdSearchReadState['channels']['VALUE'];
 type Key = string | number | boolean;
 interface Cache<T> {
   pages: Map<string, T[]>;
@@ -14,7 +14,7 @@ type Request<T> = { loader: SdSearch<T>; key: string; cache: Cache<T> };
 interface Result<T> {
   request: Request<T>;
   rows: T[];
-  state: Channel;
+  state: SdReadState;
   retry?: () => Promise<void>;
 }
 
@@ -54,7 +54,7 @@ function remember<T>({ cache, key }: Request<T>, rows: T[]) {
 const idleRetry = () => Promise.resolve();
 
 function useChannel<T>(
-  operation: Channel['operation'],
+  operation: SdReadState['operation'],
   loader: SdSearch<T> | undefined,
   key: string | undefined,
   cache: Cache<T>,
@@ -102,8 +102,8 @@ function useChannel<T>(
     };
   }, [request, operation]);
   const resolved = result?.request === request ? result : undefined;
-  const state = useMemo<Channel>(
-    () => Object.freeze<Channel>(resolved?.state ?? { operation, status: request ? 'loading' : 'idle' }),
+  const state = useMemo<SdReadState>(
+    () => Object.freeze<SdReadState>(resolved?.state ?? { operation, status: request ? 'loading' : 'idle' }),
     [resolved, operation, request],
   );
   return { state, rows: resolved?.rows, retry: resolved?.retry ?? idleRetry };
@@ -149,14 +149,7 @@ export function useSelectionSource<T>(
     open ? JSON.stringify({ type: 'SEARCH', searchText }) : undefined,
     context,
   );
-  const readState = useMemo<SdSearchReadState>(() => {
-    const chosen =
-      value.state.status === 'error' || search.state.status === 'idle' ? value.state : search.state;
-    return Object.freeze({
-      ...chosen,
-      channels: Object.freeze({ VALUE: value.state, SEARCH: search.state }),
-    });
-  }, [value.state, search.state]);
+  const readState = useMemo(() => combineReadStates(value.state, search.state), [value.state, search.state]);
   const callback = useRef(props.onSdReadStateChange);
   useEffect(() => {
     callback.current = props.onSdReadStateChange;

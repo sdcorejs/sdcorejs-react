@@ -1,5 +1,6 @@
 import { useId, useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { useSdI18n } from '../../../core/index.js';
+import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl, type SdFormControl } from '../../models/index.js';
 import { FieldLabel } from '../../label/src/label.component.js';
 import { safeViewLink } from '../../input/src/input.adapter.js';
@@ -31,6 +32,9 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
   const field = useSdFormControl<SdTimeModelValue>({
     ...props,
     name: props.name ?? id,
+    disabled: fieldFlag(props.disabled),
+    readonly: fieldFlag(props.readonly),
+    required: fieldFlag(props.required),
     empty: !value.trim(),
     requiredMessage: t('core.form.time.required'),
     validationError: code
@@ -71,12 +75,14 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
     <div className="sd-time sd-input" data-size={props.size ?? 'md'} data-inline={field.isInline}>
       {label &&
         (field.isViewed ? (
-          <span className="sd-input__label">{label}</span>
+          <span className="sd-input__label">{props.renderLabel ? props.renderLabel(label) : label}</span>
         ) : (
           <FieldLabel id={id} label={label} required={field.required} />
         ))}
       {field.isViewed ? (
-        href ? (
+        props.renderView ? (
+          props.renderView(model, value)
+        ) : href ? (
           <a href={href}>{value || '--'}</a>
         ) : (
           <span>{value || '--'}</span>
@@ -95,6 +101,10 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
           appearance={props.appearance ?? props.form?.appearance}
           disabled={field.disabled}
           readonly={field.readonly}
+          required={field.required}
+          clearable={fieldFlag(props.clearable)}
+          invalid={!!field.visibleErrorMessage}
+          message={field.errorMessage}
           error={error}
           description={error || helperText ? id + '-note' : undefined}
           onInput={commit}
@@ -108,7 +118,7 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
         <span
           id={id + '-note'}
           role={error ? 'alert' : undefined}
-          className={error && props.hideInlineError ? 'sd-input__hidden' : 'sd-input__details'}
+          className={error && fieldFlag(props.hideInlineError) ? 'sd-input__hidden' : 'sd-input__details'}
         >
           {error || helperText}
         </span>

@@ -11,10 +11,40 @@ Changed defaults, worth a visual check in applications that use the preview:
 - `SdCheckbox` draws 16 and 20 px squares at the medium and large sizes.
 - The time, tree selection and badge pickers open under their field instead of in a dialog.
 
+Changed requests of `SdApiService`, to match the Angular package:
+
+- A request sends `Accept: application/json, text/plain, */*` unless you set the header, and writes a space in `params` as `%20`.
+- A successful response that is not valid JSON rejects with `SdApiHttpError`. Its `body` has the text. Before this it was a `SyntaxError`.
+- `timeout: 0` means no limit. Requests that differ only in the order of their parameters share one result.
+
+Changed automation ids, to match the Angular package. Update selectors in end-to-end tests:
+
+- `SdModal` and `SdSideDrawer` use `components-modal-<autoId>` and `components-side-drawer-<autoId>`.
+- `SdTimeRange` uses `forms-time-range-<autoId>`, with `-from` and `-to` for its two fields.
+- `SdTreeSelect` uses `forms-tree-select-<autoId>`.
+
 Added:
 
+- `SdView`, `SdSection`, `SdBreadcrumb`, `SdTabGroup`, `SdStepper`, `SdSplitter`, `SdAnchor`, `SdQuickAction`, `SdJobProgress` and `SdWindow`. `SdModalResizable` is the earlier name of `SdWindow` and is deprecated.
+- `SdNotifyService`, `SdConfirmService`, `SdViewportService` and `SdUnsavedChangesService`, each with a hook. `SdServicesProvider` shows their messages and questions. Put it inside `SdCoreProvider`. An inner provider shares these four services with the outer one.
+- `SdTooltip`, `SdHoverCopy`, `SdHref`, `SdScroll`, `SdDesktop` and `SdMobile` from `@sdcorejs/react/directives`.
+- Format functions, `useSdFormat`, `sdSafeHtml` and `SdTimeDifferent` from `@sdcorejs/react/pipes`.
+- `interceptors` of `SdServicesProvider`, with `SdNoInternetInterceptor` and `SdUnauthorizedInterceptor`. `SdGlobalErrorHandler` and its hook handle errors that no code handled.
+- `SdExcelService` from `@sdcorejs/react/services/excel`. It needs the optional peer dependency `exceljs`.
+- URL, text search and HTML helpers, `SdUtilities`, `readSdTokens` and `combineReadStates` from `@sdcorejs/react/utilities`.
+- `SdNotifyService.show` shows a message at once and returns the function that removes it.
+- `title` of `SdModal` accepts a React node.
+- `SdTaskService` and `useSdTask` follow jobs on the server by polling, server-sent events or manual updates.
+- `renderLabel` for `SdSelect`, `SdAutocomplete`, `SdTime` and `SdTimeRange`, and `renderView` for the two time fields.
+- Flags such as `disabled` and `required` accept an empty string and text such as `"false"` in the segmented, switch, text area, time, tree selection, select and autocomplete fields.
+- More icon names work in every component, including Lucide names.
 - `SdTable`: a filter bar (`filter.mode`), quick search (`filter.quickSearch`), actions for selected rows (`selector.actions`, `selector.message`) and phone cards (`mobile`).
 - `SdInput.prefix`, `SdTree.selectionCounts` and common periods in `SdDateRange`.
+
+Fixed:
+
+- `data-invalid` of `SdDate` and `SdDatetime` follows the visible error, as in the other fields.
+- `SdRadio`, `SdCheckbox` and `SdSwitch` show no error while their own label is pressed. In a centered dialog the error moved the label and the click was lost.
 
 ## 0.1.0-beta.0 · Showcase preview
 

@@ -1,5 +1,6 @@
 import type { Ref } from 'react';
 import type { Color, Size } from '@sdcorejs/utils/models';
+import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { SdFormControl, SdFormControlOptions } from '../../models/index.js';
 
 /** Validation and interaction snapshots, including the effect of hideInlineError. */
@@ -13,7 +14,7 @@ export interface SdSwitchRef {
 /** Boolean switch. An omitted model defaults to false. Nullish values fail required. */
 export interface SdSwitchProps extends Pick<
   SdFormControlOptions<boolean>,
-  'form' | 'name' | 'model' | 'disabled' | 'viewed' | 'required'
+  'form' | 'name' | 'model' | 'viewed'
 > {
   ref?: Ref<SdSwitchRef>;
   autoId?: string | null;
@@ -21,7 +22,9 @@ export interface SdSwitchProps extends Pick<
   'aria-label'?: string;
   color?: Color | null;
   size?: Size;
-  hideInlineError?: boolean;
+  disabled?: FieldFlag;
+  required?: FieldFlag;
+  hideInlineError?: FieldFlag;
   onModelChange?: (value: boolean | null | undefined) => void;
   onSdChange?: (value: unknown) => void;
 }

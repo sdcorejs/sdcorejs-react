@@ -1,5 +1,5 @@
-import { StrictMode, type ReactNode, useState } from 'react';
-import { fireEvent, render, renderHook, screen } from '@testing-library/react';
+import { StrictMode, type ReactNode, useEffect, useState } from 'react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { describe, it, expect, vi } from 'vitest';
 import {
@@ -10,6 +10,7 @@ import {
   useSdLoading,
   useSdCache,
   type SdApiFetch,
+  type SdServices,
 } from './index.js';
 
 function Probe() {
@@ -96,4 +97,36 @@ describe('SdServicesProvider', () => {
     ).toContain('ready');
     expect(fetch).not.toHaveBeenCalled();
   });
+});
+
+it('shares one set of messages and questions with an inner provider', async () => {
+  const scopes: Record<string, SdServices> = {};
+  function Read({ name }: { name: string }) {
+    const services = useSdServices();
+    useEffect(() => {
+      scopes[name] = services;
+    });
+    return null;
+  }
+  const view = (inner: boolean) => (
+    <SdServicesProvider>
+      <Read name="outer" />
+      {inner && (
+        <SdServicesProvider>
+          <Read name="inner" />
+        </SdServicesProvider>
+      )}
+    </SdServicesProvider>
+  );
+  const { rerender } = render(view(true));
+  const { outer, inner } = scopes;
+  for (const name of ['notify', 'confirm', 'viewport', 'unsavedChanges'] as const)
+    expect(inner![name]).toBe(outer![name]);
+  expect(inner!.cache).not.toBe(outer!.cache);
+  expect(document.querySelectorAll('.sd-notify')).toHaveLength(1);
+  rerender(view(false));
+  await act(() => Promise.resolve());
+  act(() => outer!.notify.success('Saved'));
+  expect(document.querySelectorAll('.sd-toast')).toHaveLength(1);
+  expect(outer!.viewport.closed).toBe(false);
 });

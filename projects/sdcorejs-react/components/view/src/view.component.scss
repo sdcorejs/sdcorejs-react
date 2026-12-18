@@ -1,0 +1,25 @@
+.sd-view {
+  min-width: 0;
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sd-text);
+  &__label {
+    margin-bottom: 2px;
+    font-size: 13px;
+    color: var(--sd-text-secondary);
+  }
+  &__value {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  a.sd-view__value {
+    color: var(--sd-link);
+    text-underline-offset: 3px;
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  }
+}

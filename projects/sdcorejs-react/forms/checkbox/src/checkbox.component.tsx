@@ -3,6 +3,7 @@ import { Checkbox, ConfigProvider } from 'antd';
 import { solidColor } from '../../../assets/theme.js';
 import { useSdCore } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
+import { keepFocusOnLabelPress } from '../../models/src/label-press.js';
 import { useSdFormControl } from '../../models/index.js';
 import type { SdCheckboxProps } from './checkbox.model.js';
 
@@ -29,7 +30,7 @@ export function SdCheckbox({ ref, ...props }: SdCheckboxProps) {
   useImperativeHandle(ref, () => ({ id, autoId, isViewed: field.isViewed, formControl: field }));
 
   return (
-    <div className={`sd-checkbox sd-c-${color}`} data-size={size}>
+    <div className={`sd-checkbox sd-c-${color}`} data-size={size} onMouseDown={keepFocusOnLabelPress}>
       {field.isViewed ? (
         <>
           {label && <div className="sd-view-label">{label}</div>}

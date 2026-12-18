@@ -59,7 +59,18 @@ export function App() {
 - `useSdConfiguration()` trả về cấu hình đã áp dụng cho cây con. Gán đối tượng cấu hình mới khi thay đổi.
 - `useSdI18n()` cung cấp hàm `t` kiểm tra khóa dịch. Các ngôn ngữ hiện có gồm vi, en, ja, ko và zh. Mặc định là vi. Cả năm bộ thông điệp đều được tải cùng provider.
 - `useSdTheme()` đọc chế độ sáng hoặc tối và các biến giao diện. Với portal tự tạo, bảo đảm biến CSS có hiệu lực ở nơi hiển thị.
-- `SdServicesProvider` cấp API, cache, lưu trữ và trạng thái tải theo phạm vi. Dùng cấu hình ổn định và namespace riêng theo tài khoản. Dọn dẹp các handle do ứng dụng tạo khi ngừng sử dụng.
+- `SdServicesProvider` cấp API, cache, lưu trữ và trạng thái tải theo phạm vi. Nó cũng hiển thị thông báo, câu hỏi xác nhận và cảnh báo chưa lưu. Đặt nó bên trong `SdCoreProvider`. Dùng cấu hình ổn định và namespace riêng theo tài khoản. Dọn dẹp các handle do ứng dụng tạo khi ngừng sử dụng.
+- `interceptors` của `SdServicesProvider` báo mất mạng, bảo trì, hết phiên, hoặc gắn thêm header cho mọi yêu cầu. `useSdGlobalErrorHandler()` xử lý lỗi chưa nơi nào xử lý.
+
+## Xuất và đọc Excel
+
+`SdExcelService` nằm ở đường dẫn riêng `@sdcorejs/react/services/excel` và cần gói `exceljs`. Chỉ cài khi ứng dụng dùng Excel.
+
+```sh
+npm install exceljs@npm:exceljs-lts@4.5.6
+```
+
+`exceljs` còn kéo theo bản cũ của `unzipper` và `glob` mà `npm audit` cảnh báo. [Tài liệu Excel](https://github.com/sdcorejs/sdcorejs-reactjs/blob/codex/core-react-roadmap/projects/sdcorejs-react/services/excel/sd-excel.md#security-notice-for-the-excel-package) ghi cách chọn bản đã vá.
 
 ## Từ Angular sang React
 
