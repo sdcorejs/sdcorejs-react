@@ -25,7 +25,7 @@ describe('SdAutocomplete', () => {
           model={value}
           onModelChange={setValue}
           onSdChange={change}
-          onSdSelection={selection}
+          onSelection={selection}
         />
       );
     }
@@ -63,7 +63,7 @@ describe('SdAutocomplete', () => {
       model: 'Pear',
       onModelChange: change,
       addable: true,
-      onSdAdd: add,
+      onAdd: add,
     };
     const view = render(<SdAutocomplete {...props} />);
     const editor = screen.getByRole('combobox');

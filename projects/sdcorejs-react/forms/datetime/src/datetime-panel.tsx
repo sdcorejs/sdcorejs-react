@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { DownOutlined, UpOutlined } from '@ant-design/icons';
+import { GlyphChevronDown, GlyphChevronUp } from '../../../components/icon/src/lucide.js';
 import { SdButton } from '../../../components/button/index.js';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
@@ -53,14 +53,14 @@ function TimeUnit({ unit, time, change }: UnitProps) {
           aria-label={t(`core.form.time-spinner.increase-${unit}`)}
           onClick={() => move('ArrowUp')}
         >
-          <UpOutlined aria-hidden="true" />
+          <GlyphChevronUp aria-hidden="true" />
         </button>
         <button
           type="button"
           aria-label={t(`core.form.time-spinner.decrease-${unit}`)}
           onClick={() => move('ArrowDown')}
         >
-          <DownOutlined aria-hidden="true" />
+          <GlyphChevronDown aria-hidden="true" />
         </button>
       </div>
     </div>

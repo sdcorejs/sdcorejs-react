@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { CheckOutlined, DownloadOutlined, PlusOutlined } from '@ant-design/icons';
+import { IconCheck } from './icons.js';
 import {
   SdButton,
   SdButtonItem,
@@ -38,13 +38,13 @@ export function ButtonDemo() {
     showIcon(true);
     click(0);
   };
-  const code = `${icon ? "import { CheckOutlined } from '@ant-design/icons';\n" : ''}import { SdButton } from '@sdcorejs/react/components/button';
+  const code = `import { SdButton } from '@sdcorejs/react/components/button';
 
 <SdButton
   title={${JSON.stringify(title)}}
   type="${type}"
   color="${color}"
-  size="${size}"${icon ? '\n  prefixIcon={<CheckOutlined />}' : ''}${disabled ? '\n  disabled' : ''}${loading ? '\n  loading' : ''}
+  size="${size}"${icon ? '\n  prefixIcon="check"' : ''}${disabled ? '\n  disabled' : ''}${loading ? '\n  loading' : ''}
   onClick={() => console.log('save')}
 />`;
   return (
@@ -77,7 +77,7 @@ export function ButtonDemo() {
                     aria-pressed={color === c}
                     onClick={() => choose(c)}
                   >
-                    {color === c && <CheckOutlined />}
+                    {color === c && <IconCheck />}
                   </button>
                 ))}
               </div>
@@ -99,7 +99,7 @@ export function ButtonDemo() {
           size={size}
           loading={loading}
           disabled={disabled}
-          prefixIcon={icon ? <CheckOutlined /> : undefined}
+          prefixIcon={icon ? 'check' : undefined}
           onClick={() => click((n) => n + 1)}
         />
       </Playground>
@@ -110,7 +110,7 @@ export function ButtonDemo() {
             size="md"
             type="fill"
             color="primary"
-            prefixIcon={<PlusOutlined />}
+            prefixIcon="add"
             title="Tạo mới"
             onClick={() => variant('fill')}
           />
@@ -125,7 +125,7 @@ export function ButtonDemo() {
             size="md"
             type="outline"
             color="primary"
-            prefixIcon={<DownloadOutlined />}
+            prefixIcon="download"
             title="Tải về"
             onClick={() => variant('outline')}
           />

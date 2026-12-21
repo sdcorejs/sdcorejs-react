@@ -74,8 +74,8 @@ it('shows labelled cards with selection, sorting and row commands on a phone', a
   await user.click(screen.getByRole('button', { name: 'Sort' }));
   await user.click(await screen.findByRole('menuitem', { name: 'Name' }));
   expect(screen.getAllByRole('listitem')[0]).toHaveTextContent('Desk');
-  // Without a header, filters are conditions.
-  expect(screen.getByRole('button', { name: 'Add condition' })).toBeInTheDocument();
+  // Without a header, the filters live in the query bar.
+  expect(screen.getByRole('combobox')).toBeInTheDocument();
 });
 
 it('keeps the table on wide screens and on phones without a template', async () => {

@@ -61,8 +61,11 @@ it('applies keyboard sorting, paging, disabled selection, custom rendering and f
   fireEvent.click(screen.getByText('Customer'));
   expect(screen.getByText('Ana')).toBeInTheDocument();
   expect(screen.queryByText('Zed')).toBeNull();
+  // A text filter applies on Enter (or when the field is left), as in Angular.
   fireEvent.change(screen.getByLabelText('Filter by Name'), { target: { value: 'ze' } });
-  expect(screen.getByText('Zed')).toBeInTheDocument();
+  expect(screen.queryByText('Zed')).toBeNull();
+  fireEvent.keyUp(screen.getByLabelText('Filter by Name'), { key: 'Enter' });
+  expect(await screen.findByText('Zed')).toBeInTheDocument();
   expect(items).toHaveBeenCalledTimes(1);
 });
 it('ignores stale failures and retries an isolated server request without exposing error text', async () => {
@@ -86,12 +89,13 @@ it('ignores stale failures and retries an isolated server request without exposi
   render(
     <StrictMode>
       <SdCoreProvider configuration={en}>
-        <SdTable option={option} onSdReadStateChange={(s) => states.push(s)} />
+        <SdTable option={option} onReadStateChange={(s) => states.push(s)} />
       </SdCoreProvider>
     </StrictMode>,
   );
   await waitFor(() => expect(calls).toEqual(['']));
   fireEvent.change(screen.getByLabelText('Filter by Name'), { target: { value: 'An' } });
+  fireEvent.keyUp(screen.getByLabelText('Filter by Name'), { key: 'Enter' });
   expect(await screen.findByRole('alert')).not.toHaveTextContent('internal info');
   fireEvent.click(screen.getByText('Retry'));
   await screen.findByText('Ana');

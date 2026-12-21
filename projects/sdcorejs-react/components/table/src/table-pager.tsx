@@ -1,6 +1,11 @@
 import type { ReactNode } from 'react';
 import { Button } from 'antd';
-import { DoubleLeftOutlined, DoubleRightOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
+import {
+  GlyphChevronLeft,
+  GlyphChevronRight,
+  GlyphChevronsLeft,
+  GlyphChevronsRight,
+} from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import type { SdTableFilterRequest, SdTableOptionPaginate } from './table.types.js';
 import type { TablePage } from './table-data.js';
@@ -52,10 +57,10 @@ export function TablePager<T>({
       )}
       <span className="sd-table__steps">
         {option?.showFirstLastButtons &&
-          step(t('core.component.table.paginator.first-page'), <DoubleLeftOutlined />, 0, !pageNumber)}
+          step(t('core.component.table.paginator.first-page'), <GlyphChevronsLeft />, 0, !pageNumber)}
         {step(
           t('core.component.table.paginator.previous-page'),
-          <LeftOutlined />,
+          <GlyphChevronLeft />,
           pageNumber - 1,
           !pageNumber,
         )}
@@ -65,13 +70,13 @@ export function TablePager<T>({
         </span>
         {step(
           t('core.component.table.paginator.next-page'),
-          <RightOutlined />,
+          <GlyphChevronRight />,
           pageNumber + 1,
           !page.hasMore,
         )}
         {option?.showFirstLastButtons &&
           last !== undefined &&
-          step(t('core.component.table.paginator.last-page'), <DoubleRightOutlined />, last, !page.hasMore)}
+          step(t('core.component.table.paginator.last-page'), <GlyphChevronsRight />, last, !page.hasMore)}
       </span>
     </div>
   );

@@ -15,8 +15,8 @@ it('renders localized defaults, suppresses explicit empty content and invokes na
           state="error"
           retryable
           actionLabel="Logs"
-          onSdRetry={retry}
-          onSdAction={action}
+          onRetry={retry}
+          onAction={action}
           message=""
           icon=""
         />
@@ -42,8 +42,8 @@ it('limits custom contexts to shared read states and rearms reconnection only af
   const renderState = vi.fn(({ state, retry }: SdDataStateTemplateContext) => (
     <button onClick={retry}>{state}</button>
   ));
-  const view = (onSdRetry: () => void, state: 'offline' | 'forbidden' = 'offline') => (
-    <SdDataState state={state} retryable onSdRetry={onSdRetry} renderState={renderState} />
+  const view = (onRetry: () => void, state: 'offline' | 'forbidden' = 'offline') => (
+    <SdDataState state={state} retryable onRetry={onRetry} renderState={renderState} />
   );
   const { rerender, unmount } = render(view(first));
   expect(renderState).not.toHaveBeenCalled();

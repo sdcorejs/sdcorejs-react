@@ -87,7 +87,7 @@ it('does not touch the group on arrow navigation or emit changes for replacement
   const form = renderHook(() => useSdForm()).result.current;
   const change = vi.fn(),
     select = vi.fn();
-  const props = { ...fields, form, onSdChange: change, onSdSelection: select };
+  const props = { ...fields, form, onSdChange: change, onSelection: select };
   const view = render(
     <>
       <SdRadio {...props} model={0} />

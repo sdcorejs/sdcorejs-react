@@ -30,7 +30,7 @@ test('layout pages are accessible and fit the screen in both themes', async ({ p
     for (const route of routes) {
       const stage = await open(page, route);
       // A name that is missing from the icon map shows as a question mark.
-      await expect(stage.locator('.anticon-question')).toHaveCount(0);
+      await expect(stage.locator('.sd-glyph--unknown')).toHaveCount(0);
       expect(await violations(page), mode + ' ' + route).toEqual([]);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),

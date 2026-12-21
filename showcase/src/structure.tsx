@@ -142,7 +142,7 @@ export function BreadcrumbDemo() {
       <Playground
         code={`<SdBreadcrumb maxItems={${all ? 6 : 4}}
   items={[{ label: 'Trang chủ', url: '/', icon: 'home' }, …, { label: 'Đơn DH-1042' }]}
-  onSdItemActivate={(item, event) => { event.preventDefault(); navigate(item.url); }} />`}
+  onItemActivate={(item, event) => { event.preventDefault(); navigate(item.url); }} />`}
         onReset={() => {
           expand(false);
           log('');
@@ -154,9 +154,9 @@ export function BreadcrumbDemo() {
           items={trail}
           maxItems={all ? 6 : 4}
           ariaLabel="Vị trí trang"
-          onSdItemActivate={(item, event) => {
+          onItemActivate={(item, event) => {
             event.preventDefault();
-            log('onSdItemActivate: ' + (item.url ?? 'nút'));
+            log('onItemActivate: ' + (item.url ?? 'nút'));
           }}
         />
       </Playground>

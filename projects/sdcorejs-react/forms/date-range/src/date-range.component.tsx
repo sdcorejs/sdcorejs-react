@@ -11,11 +11,11 @@ import {
 } from 'react';
 import { Input, type InputRef } from 'antd';
 import {
-  ArrowRightOutlined,
-  CalendarOutlined,
-  CloseOutlined,
-  ExclamationCircleFilled,
-} from '@ant-design/icons';
+  GlyphArrowRight,
+  GlyphCalendar,
+  GlyphCircleAlert,
+  GlyphX,
+} from '../../../components/icon/src/lucide.js';
 import { DateUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
@@ -382,7 +382,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
               />
             ) : (
               <Fragment key={side}>
-                {side === 'to' && <ArrowRightOutlined className="sd-date-range__arrow" aria-hidden="true" />}
+                {side === 'to' && <GlyphArrowRight className="sd-date-range__arrow" aria-hidden="true" />}
                 <div className="sd-date-range__field sd-input sd-input__field" data-size={size}>
                   <FieldLabel id={id + side} label={labels[side]} required={false} />
                   <Input
@@ -444,7 +444,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
           <div className="sd-date-range__actions">
             {error && fieldFlag(props.hideInlineError) && (
               <span className="sd-input__error" aria-hidden="true" title={error}>
-                <ExclamationCircleFilled />
+                <GlyphCircleAlert />
               </span>
             )}
             {editable &&
@@ -461,7 +461,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
                     focus();
                   }}
                 >
-                  <CloseOutlined aria-hidden="true" />
+                  <GlyphX aria-hidden="true" />
                 </button>
               )}
             {!isInline && (
@@ -475,7 +475,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
                 disabled={!editable}
                 onClick={toggle}
               >
-                <CalendarOutlined aria-hidden="true" />
+                <GlyphCalendar aria-hidden="true" />
               </button>
             )}
           </div>

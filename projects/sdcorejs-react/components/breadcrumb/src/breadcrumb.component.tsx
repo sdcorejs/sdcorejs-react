@@ -36,7 +36,7 @@ export interface SdBreadcrumbProps {
    * A user activated an item. Call event.preventDefault() to navigate with your router instead of
    * loading the address. Leave clicks with Ctrl, Cmd or Shift to the browser, so they open a new tab.
    */
-  onSdItemActivate?: (item: SdBreadcrumbItem, event: MouseEvent<HTMLElement>) => void;
+  onItemActivate?: (item: SdBreadcrumbItem, event: MouseEvent<HTMLElement>) => void;
 }
 
 const clean = (value: Text) => String(value ?? '').trim();
@@ -92,7 +92,7 @@ export function SdBreadcrumb({
   ariaLabel = 'Breadcrumb',
   separator = 'chevron_right',
   renderItem,
-  onSdItemActivate,
+  onItemActivate,
 }: SdBreadcrumbProps) {
   const source = items ?? none;
   const labels = useLabels(source);
@@ -120,7 +120,7 @@ export function SdBreadcrumb({
     );
   }
   const activate = (item: SdBreadcrumbResolvedItem) => (event: MouseEvent<HTMLElement>) =>
-    onSdItemActivate?.(item.source, event);
+    onItemActivate?.(item.source, event);
   const divider = (
     <span className="sd-breadcrumb__separator" aria-hidden="true">
       {glyph(separator)}

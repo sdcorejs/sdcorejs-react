@@ -61,7 +61,7 @@ test('GitHub Pages serves the installation guide and demos under the project pat
   if (!isMobile) expect((await time.boundingBox())!.y).toBeCloseTo((await day.boundingBox())!.y, 1);
   await page.goto(site + '#customers');
   const add = page.getByRole('button', { name: 'Thêm khách hàng' });
-  const filter = page.locator('.record-demo .sd-search-field').first();
+  const filter = page.locator('.record-demo .sd-query-bar__box');
   await expect(add).toBeEnabled();
   await expect(filter).toHaveCSS('height', height + 'px');
   await expect(add).toHaveCSS('height', height + 'px');

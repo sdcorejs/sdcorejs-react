@@ -15,7 +15,7 @@ useEffect(() => {
 <SdJobProgress taskId="export" mode="details" />;
 ```
 
-`taskId` follows a job of the [task service](../../services/task/sd-task.md). Pass `state` instead when the owner already has the progress. Then do the work in `onSdCancel` and `onSdRetry`.
+`taskId` follows a job of the [task service](../../services/task/sd-task.md). Pass `state` instead when the owner already has the progress. Then do the work in `onCancel` and `onRetry`.
 
 Leave `progress` out of the state when the amount of work is unknown. The bar then moves without a percentage. The modes are `bar`, `compact` for a list row and `details` with the message.
 
@@ -28,7 +28,7 @@ Source [Angular v19 job-progress](https://github.com/sdcorejs/sdcorejs-angular/t
 | Angular | React |
 | --- | --- |
 | `taskId`, `state`, `mode`, `title`, `message`, `showActions` | Same names. |
-| `(sdCancel)`, `(sdRetry)` | `onSdCancel`, `onSdRetry` |
+| `(sdCancel)`, `(sdRetry)` | `onCancel`, `onRetry` |
 | `SdTaskService` from Angular injection | The service of the nearest `SdServicesProvider`. |
 
 ## Status

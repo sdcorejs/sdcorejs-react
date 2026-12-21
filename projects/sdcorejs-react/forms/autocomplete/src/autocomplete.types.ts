@@ -4,7 +4,7 @@ import type { SelectionProps, SelectionRef } from '../../select/src/select.types
 export interface SdAutocompleteProps<T = unknown> extends SelectionProps<T, string | number, string> {
   ref?: Ref<SdAutocompleteRef<T>>;
   addable?: FieldFlag;
-  onSdAdd?: () => void;
+  onAdd?: () => void;
 }
 export interface SdAutocompleteRef<T = unknown> extends SelectionRef<string | number> {
   readonly selected: T | undefined;

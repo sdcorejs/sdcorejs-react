@@ -6712,14 +6712,15 @@
       "name": "SdQueryBar",
       "angularPath": "components/query-bar/src/query-bar.component.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
+        "option"
+      ],
       "missingProperties": [
-        "option",
         "autoId",
         "fields",
         "filters",
@@ -6742,8 +6743,15 @@
         "queryChange",
         "apply"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Inputs live in option; outputs are option.onQueryChange and option.onApply. A controlled query prop replaces the two-way filters, logic and search.",
+        "Lucide icons replace Material icons.",
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ],
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/table-query-bar.spec.tsx"
+      ]
     },
     {
       "name": "BuildingChip",
@@ -6757,182 +6765,330 @@
       "name": "SD_QUERY_DEFAULT_OPERATOR_BY_TYPE",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QUERY_MULTI_OPERATORS",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QUERY_NO_DATA_OPERATORS",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QUERY_OPERATORS_BY_TYPE",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QUERY_TYPE_ICON",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQuery",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryBarOption",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryField",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryFieldBoolean",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryFieldDate",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryFieldLazyValues",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryFieldNumber",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryFieldString",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryFieldType",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryFieldValues",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryLogic",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdSavedFilter",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQueryAllowedOperators",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQueryDefaultOperator",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQueryFieldIcon",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQueryShowOperatorSelector",
       "angularPath": "components/query-bar/src/query-bar.model.ts",
       "task": "P06-015",
-      "reactPath": null,
+      "reactPath": "components/query-bar",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-bar/src/query-bar.component.spec.tsx",
+        "components/table/src/filter/filter-query.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryBuilder",
       "angularPath": "components/query-builder/src/query-builder.component.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
+        "option"
+      ],
       "missingProperties": [
-        "option",
         "fields",
         "mode",
         "comparisonMode",
@@ -6948,24 +7104,46 @@
         "filtersChange",
         "rootLogicChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Inputs live in option; outputs are option.onValueChange, onFiltersChange and onRootLogicChange.",
+        "The builder emits on user edits only; Angular also emits when a new value arrives.",
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ],
+      "verification": [
+        "components/query-builder/src/query-builder.component.spec.tsx",
+        "components/query-builder/src/query-builder.serializer.spec.ts",
+        "components/query-builder/src/query-builder.model.spec.ts"
+      ]
     },
     {
       "name": "SD_QB_DATE_MODES",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_DEFAULT_OPERATOR_BY_TYPE",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_EMPTY_OPTIONS",
@@ -6973,351 +7151,653 @@
       "task": "P06-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "A stable empty list for Angular change detection. React needs none."
+      ]
     },
     {
       "name": "SD_QB_MULTI_OPERATORS",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_NO_DATA_OPERATORS",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_OPERATORS_BY_TYPE",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_RELATIVE_UNIT_OPTIONS",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_TODAY",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_TYPE_ICON",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SD_QB_VALUE_SOURCE_OPTIONS",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbComparisonMode",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbDateMode",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbDateModeOption",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbGroup",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbNode",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbRelativeDirection",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbRelativeUnit",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbRelativeUnitOption",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbRule",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbToday",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbToken",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbTokenKind",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbValueSource",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbValueSourceOption",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryBuilderField",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryBuilderFieldOption",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryBuilderFieldType",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQueryBuilderOption",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "qbRelativeLabelKey",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "React uses the sd prefix of the other query-builder exports.",
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ],
+      "reactName": "sdQbRelativeLabelKey"
     },
     {
       "name": "sdIsQbGroup",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbAllowedOperators",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbDefaultOperator",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbDefaultRelative",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbFieldIcon",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbId",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbIsMultiOperator",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbIsNoDataOperator",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbIsRelativeDate",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbIsToday",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbNewGroup",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbNewRule",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "sdQbSupportsFieldCompareOperator",
       "angularPath": "components/query-builder/src/query-builder.model.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.model.spec.ts",
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQbTranslate",
       "angularPath": "components/query-builder/src/query-builder.serializer.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "filterToTokens",
       "angularPath": "components/query-builder/src/query-builder.serializer.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "filterToTree",
       "angularPath": "components/query-builder/src/query-builder.serializer.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "treeToFilter",
       "angularPath": "components/query-builder/src/query-builder.serializer.ts",
       "task": "P06-016",
-      "reactPath": null,
+      "reactPath": "components/query-builder",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/query-builder/src/query-builder.serializer.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdQuickAction",
@@ -8815,9 +9295,15 @@
       "name": "SdConvertToPagingReq",
       "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/filter/filter-request.spec.ts"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTableExternalFilter",
@@ -8835,12 +9321,15 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/table/src/table.types.spec.ts"
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/filter/filter-request.spec.ts",
+        "components/table/src/filter/filter-query.spec.ts",
+        "components/table/src/filter/filter-fields.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Search bar, query bar, applyOn, required fields and saved filters follow Angular 085d4788d. Settings modal, filter.key, cacheable and URL sync are not ported."
       ]
     },
     {
@@ -8851,21 +9340,31 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/table/src/table.types.spec.ts"
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/filter/filter-request.spec.ts",
+        "components/table/src/filter/filter-query.spec.ts",
+        "components/table/src/filter/filter-fields.spec.ts"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Search bar, query bar, applyOn, required fields and saved filters follow Angular 085d4788d. Settings modal, filter.key, cacheable and URL sync are not ported."
       ]
     },
     {
       "name": "SdTableOptionFilterQueryBar",
       "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/filter/filter-query.spec.ts",
+        "components/table/src/table-query-bar.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTableQuickFilter",
@@ -8961,12 +9460,18 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Filters follow Angular 085d4788d: search bar, query bar, applyOn, required fields, saved filters and the new column filter types. Settings modal, filter.key, cacheable, URL sync (syncQueryParams), export, tree and grouped columns are not ported.",
+        "Lucide icons replace Material icons."
       ],
       "verification": [
         "components/table/src/table-data.spec.ts",
         "components/table/src/table.component.spec.tsx",
-        "components/table/src/table.types.spec.ts"
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-query-bar.spec.tsx",
+        "components/table/src/table-cards.spec.tsx",
+        "components/table/src/filter/filter-request.spec.ts",
+        "components/table/src/filter/filter-query.spec.ts",
+        "components/table/src/filter/filter-fields.spec.ts"
       ]
     },
     {

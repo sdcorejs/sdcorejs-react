@@ -24,7 +24,7 @@ it('opens beside the page, takes focus and gives it back', async () => {
   const ref = createRef<SdWindowRef>();
   const closed = vi.fn();
   const change = vi.fn();
-  render(<Page ref={ref} autoId="order" onSdClosed={closed} onOpenChange={change} />);
+  render(<Page ref={ref} autoId="order" onClosed={closed} onOpenChange={change} />);
   expect(screen.queryByRole('dialog')).toBeNull();
   expect(await ref.current?.requestClose()).toBe(false);
   await user.click(screen.getByRole('button', { name: 'Row' }));
@@ -85,7 +85,7 @@ it('guards closing and reports a failure', async () => {
     .mockResolvedValueOnce(false)
     .mockRejectedValueOnce(new Error('offline'))
     .mockResolvedValueOnce(true);
-  render(<Page ref={ref} beforeClose={guard} onSdCloseError={failed} />);
+  render(<Page ref={ref} beforeClose={guard} onCloseError={failed} />);
   act(() => ref.current?.open());
   for (const expected of [false, false, true])
     await act(async () => expect(await ref.current?.requestClose()).toBe(expected));

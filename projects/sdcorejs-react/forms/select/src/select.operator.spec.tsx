@@ -42,7 +42,7 @@ it.each(cases.map((value) => ({ value })))(
             write(v);
           }}
           onSdChange={(v) => events.push(['sd', v])}
-          onSdSelection={(v) => events.push(v)}
+          onSelection={(v) => events.push(v)}
         />
       );
     }

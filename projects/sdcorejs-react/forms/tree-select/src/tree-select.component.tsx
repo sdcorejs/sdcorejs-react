@@ -1,6 +1,6 @@
 import { useId, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Input, type InputRef } from 'antd';
-import { CloseOutlined, DownOutlined } from '@ant-design/icons';
+import { GlyphChevronDown, GlyphX } from '../../../components/icon/src/lucide.js';
 import { Utilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
 import { PopupPanel } from '../../../components/popup/src/popup-panel.js';
@@ -217,7 +217,7 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
                     focus();
                   }}
                 >
-                  <CloseOutlined aria-hidden="true" />
+                  <GlyphX aria-hidden="true" />
                 </button>
               )}
               <button
@@ -228,7 +228,7 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
                 aria-label={title}
                 onClick={() => (draft ? dismiss(true) : open())}
               >
-                <DownOutlined aria-hidden="true" />
+                <GlyphChevronDown aria-hidden="true" />
               </button>
             </>
           }

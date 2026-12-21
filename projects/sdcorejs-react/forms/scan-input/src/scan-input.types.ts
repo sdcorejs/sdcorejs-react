@@ -48,9 +48,9 @@ export interface SdScanInputProps extends Omit<
   onSdChange?: (code: string | null) => void;
   onSdFocus?: () => void;
   onSdBlur?: (code: string | null) => void;
-  onSdScan?: (event: SdScanEvent) => void;
-  onSdScanError?: (error: SdScanError) => void;
-  onSdUndo?: (event: SdScanEvent) => void;
+  onScan?: (event: SdScanEvent) => void;
+  onScanError?: (error: SdScanError) => void;
+  onUndo?: (event: SdScanEvent) => void;
 }
 export interface SdScanInputRef {
   readonly formControl: SdFormControl<string>;

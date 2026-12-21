@@ -228,7 +228,7 @@ body {
     color: var(--accent);
     font-weight: 650;
   }
-  aside nav a .anticon-right {
+  aside nav a .showcase-icon--chevron-right {
     margin-left: auto;
     font-size: 10px;
   }
@@ -245,7 +245,7 @@ body {
     font-size: 13px;
     color: var(--muted);
   }
-  .crumb .anticon-right {
+  .crumb .showcase-icon--chevron-right {
     font-size: 9px;
   }
   .crumb a {
@@ -787,6 +787,18 @@ body {
     padding: 0;
     border: 0;
     border-radius: 12px;
+  }
+}
+.filter-demo {
+  min-width: 0;
+  width: 100%;
+  &__output {
+    display: block;
+    max-height: 120px;
+    overflow: auto;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
   }
 }
 .display-demo {

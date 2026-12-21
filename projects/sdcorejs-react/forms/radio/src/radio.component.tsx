@@ -88,7 +88,7 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
     field.markAsDirty();
     props.onModelChange?.(value);
     props.onSdChange?.(value);
-    props.onSdSelection?.({ value, item: findItem(value) });
+    props.onSelection?.({ value, item: findItem(value) });
   }
 
   return (

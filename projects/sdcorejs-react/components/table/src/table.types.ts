@@ -1,28 +1,64 @@
 import type { ReactNode, Ref } from 'react';
-import type { Color, NestedKeyOf, Order, PagingReq } from '@sdcorejs/utils/models';
+import type { Color, NestedKeyOf, Operator, Order, PagingReq } from '@sdcorejs/utils/models';
+import type { SdSearch } from '../../../forms/models/index.js';
+import type {
+  SdTableFilterDefContext,
+  SdTableOptionFilter,
+  SdTableSearchValue,
+} from './filter/filter.types.js';
 import type { SdBadgeData } from '../../badge/index.js';
 import type { SdButtonType } from '../../button/index.js';
 import type { SdReadState } from '../../../utilities/read-state/index.js';
 
 export type { SdReadOperation, SdReadState, SdReadStatus } from '../../../utilities/read-state/index.js';
 
-export type SdTableFilterValue = string | number | boolean | null;
-export type SdTableColumnOperator =
-  | 'CONTAIN'
-  | 'NOT_CONTAIN'
-  | 'START_WITH'
-  | 'END_WITH'
-  | 'EQUAL'
-  | 'NOT_EQUAL'
-  | 'GREATER_THAN'
-  | 'LESS_THAN'
-  | 'GREATER_OR_EQUAL'
-  | 'LESS_OR_EQUAL';
+/** A column or search filter value: text, number, boolean, date, a selection, or a `{ from, to }` range. */
+export type SdTableFilterValue = unknown;
+/** Any SD operator. Only string and number columns choose one; other types send a fixed operator. */
+export type SdTableColumnOperator = Operator;
 export type SdTableColumnTransformFunc<T = unknown> = (
   value: unknown,
   rowData: T,
   args?: { isExport?: boolean },
 ) => string | Promise<string>;
+
+export interface SdTableColumnFilter<T = unknown> {
+  disabled?: boolean;
+  default?: SdTableFilterValue;
+  operator?: {
+    default?: Operator;
+    /** Offer a choice of operator. String and number columns have built-in lists. */
+    enable?: boolean;
+    /** The choice, in this order. */
+    list?: Operator[];
+  };
+  /** The committed value changed: a pick, Enter or leaving a text field. */
+  onChange?: (
+    value: SdTableFilterValue,
+    column?: SdTableColumn<T>,
+    columnFilter?: Record<string, unknown>,
+  ) => void;
+  /** Renders the column filter instead of the built-in control. Replaces Angular's filterDef template. */
+  filterDef?: (context: SdTableFilterDefContext) => ReactNode;
+  /** `split-number` for number columns; `daterange` (default), `date` or `split-date` for date, datetime and time. */
+  type?: 'split-number' | 'daterange' | 'date' | 'split-date';
+}
+
+/** Items of a `values` column: an array or a loader called once. */
+export interface SdTableColumnValuesOption<K extends object = Record<string, unknown>> {
+  items: readonly K[] | (() => Promise<K[]>);
+  valueField: NestedKeyOf<K> | (string & {});
+  displayField: NestedKeyOf<K> | (string & {});
+  selection?: 'MULTIPLE';
+}
+/** A searchable `lazy-values` column. `views` names the values shown in cells. */
+export interface SdTableColumnLazyValuesOption<K extends object = Record<string, unknown>> {
+  items: SdSearch<K>;
+  valueField: NestedKeyOf<K> | (string & {});
+  displayField: NestedKeyOf<K> | (string & {});
+  views?: (values: unknown[]) => Promise<K[]>;
+  selection?: 'MULTIPLE';
+}
 
 /** Slot callbacks replace Angular title and cell TemplateRefs. */
 export type SdTableColumn<T = unknown> = {
@@ -39,19 +75,13 @@ export type SdTableColumn<T = unknown> = {
   transform?: SdTableColumnTransformFunc<T>;
   tooltip?: (value: unknown, rowData: T) => string;
   click?: (value: unknown, rowData: T) => void;
-  filter?: {
-    disabled?: boolean;
-    default?: SdTableFilterValue;
-    operator?: { default?: SdTableColumnOperator };
-    onChange?: (
-      value: SdTableFilterValue,
-      column?: SdTableColumn<T>,
-      columnFilter?: Record<string, SdTableFilterValue>,
-    ) => void;
-  };
+  filter?: SdTableColumnFilter<T>;
 } & (
   | { type: 'string' | 'number' }
   | { type: 'boolean'; option?: { displayOnTrue?: string; displayOnFalse?: string } }
+  | { type: 'date' | 'datetime' | 'time' }
+  | { type: 'values'; option: SdTableColumnValuesOption }
+  | { type: 'lazy-values'; option: SdTableColumnLazyValuesOption }
 );
 export type SdTableColumnNormal<T = unknown> = SdTableColumn<T>;
 export interface SdTableOptionPaginate {
@@ -65,29 +95,6 @@ export interface SdTableOptionPaginate {
 }
 export interface SdTableOptionSort {
   enable?: boolean;
-}
-/** A keyword matched against several fields with OR. Other filters still apply. */
-export interface SdTableOptionQuickSearch<T = unknown> {
-  /** Fields that contain the keyword. They need not be columns. */
-  containFields?: NestedKeyOf<T>[];
-  /** Fields equal to the keyword. */
-  equalFields?: NestedKeyOf<T>[];
-  placeholder?: string;
-}
-/** The applied keyword. Text that is not submitted yet stays in the input. */
-export interface SdTableQuickSearchValue {
-  term: string;
-}
-export interface SdTableOptionFilter<T = unknown> {
-  disabled?: boolean;
-  /**
-   * `query-bar` shows filters as removable conditions above the table instead of fields in the header.
-   * Both modes send the same request. Phone cards always use the bar.
-   * @defaultValue 'default'
-   */
-  mode?: 'default' | 'query-bar';
-  hideInlineFilter?: boolean | 'auto';
-  quickSearch?: SdTableOptionQuickSearch<T>;
 }
 /** A command for all selected rows. */
 export interface SdTableAction<T = unknown> {
@@ -127,13 +134,12 @@ export interface SdTableCommandOption<T = unknown> {
   commands?: SdTableCommand<T>[];
 }
 
-/** Zero-based SD filter snapshot. Fields absent from the active filter can be omitted. */
+/** Zero-based SD filter snapshot of the applied values. Fields without a value can be omitted. */
 export interface SdTableFilterRequest<T = unknown> {
-  columnOperator: Partial<Record<NestedKeyOf<T>, SdTableColumnOperator>>;
+  /** The applied keyword and fields of `filter.search`; absent without `filter.search`. */
+  search?: SdTableSearchValue;
+  columnOperator: Partial<Record<NestedKeyOf<T>, Operator>>;
   rawColumnFilter: Partial<Record<NestedKeyOf<T>, SdTableFilterValue>>;
-  /** Present when the table has a quick search. */
-  quickSearch?: SdTableQuickSearchValue;
-  rawExternalFilter: Record<string, unknown>;
   pageNumber: number;
   pageSize: number;
   orderBy?: NestedKeyOf<T> | '';
@@ -197,10 +203,8 @@ export type SdTableOption<T = unknown> = TableBase<T> &
           filterRequest: SdTableFilterRequest<T>,
           pagingReq: PagingReq<T>,
         ) => Promise<SdTableServerTotalResult<T> | SdTableServerHasMoreResult<T>>;
-        onFilter?: (
-          request: SdTableFilterRequest<T>,
-          args: { externalFilterValid: boolean; quickSearchValid?: boolean },
-        ) => void;
+        /** Runs before each server read. `searchValid` is false while a required field is empty: the read is skipped. */
+        onFilter?: (request: SdTableFilterRequest<T>, args: { searchValid: boolean }) => void;
       }
   );
 export interface SdTableRef<T = unknown> {
@@ -211,12 +215,21 @@ export interface SdTableRef<T = unknown> {
   retryRead: () => void;
   reload: () => void;
   reloadFirstPage: () => void;
+  /** Every filter back to its default, required fields included. Reads once. */
   clearFilter: () => void;
+  /**
+   * Replace filter values and read once. `columnFilter` replaces every column filter; `search` replaces the term and the
+   * values of `filter.search` that are passed.
+   */
+  setFilter: (value?: {
+    columnFilter?: Record<string, unknown>;
+    search?: Partial<SdTableSearchValue>;
+  }) => void;
 }
 export interface SdTableProps<T extends object> {
   option: SdTableOption<T>;
   autoId?: string | null;
   hideReadError?: boolean;
-  onSdReadStateChange?: (state: SdReadState) => void;
+  onReadStateChange?: (state: SdReadState) => void;
   ref?: Ref<SdTableRef<T>>;
 }

@@ -118,7 +118,7 @@ export function useSelectionSource<T>(
     disabledField?: string;
     model?: SdSelectValue;
     cacheChecksum?: unknown;
-    onSdReadStateChange?: (state: SdSearchReadState) => void;
+    onReadStateChange?: (state: SdSearchReadState) => void;
   },
   searchText: string,
   open: boolean,
@@ -150,10 +150,10 @@ export function useSelectionSource<T>(
     context,
   );
   const readState = useMemo(() => combineReadStates(value.state, search.state), [value.state, search.state]);
-  const callback = useRef(props.onSdReadStateChange);
+  const callback = useRef(props.onReadStateChange);
   useEffect(() => {
-    callback.current = props.onSdReadStateChange;
-  }, [props.onSdReadStateChange]);
+    callback.current = props.onReadStateChange;
+  }, [props.onReadStateChange]);
   useEffect(() => {
     if (loader) callback.current?.(readState);
   }, [loader, readState]);

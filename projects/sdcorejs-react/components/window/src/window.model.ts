@@ -43,7 +43,7 @@ export interface SdWindowProps {
   footerLeft?: ReactNode;
   footerRight?: ReactNode;
   children?: ReactNode;
-  onSdClosed?: () => void;
-  onSdCloseError?: (error: unknown) => void;
+  onClosed?: () => void;
+  onCloseError?: (error: unknown) => void;
   onEditingChanged?: (editing: boolean) => void;
 }

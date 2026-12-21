@@ -57,8 +57,8 @@ export interface SelectionProps<T, V, K extends string>
   renderDataState?: (state: SdSearchReadState, retry: () => Promise<void>) => ReactNode;
   onModelChange?: (value: V | null) => void;
   onSdChange?: (value: V | null) => void;
-  onSdSelection?: (selection: SdSelectionData<T>) => void;
-  onSdReadStateChange?: (state: SdSearchReadState) => void;
+  onSelection?: (selection: SdSelectionData<T>) => void;
+  onReadStateChange?: (state: SdSearchReadState) => void;
 }
 
 export interface SelectionRef<V> {

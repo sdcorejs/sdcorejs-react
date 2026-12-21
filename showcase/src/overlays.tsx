@@ -30,7 +30,7 @@ const [warned, warn] = useState(false);
           count(0);
           setValue(null);
         }}
-        feedback={closed > 0 ? 'onSdClosed × ' + closed : ''}
+        feedback={closed > 0 ? 'onClosed × ' + closed : ''}
         controls={<Toggle label="Chặn lần đóng đầu" value={block} set={prevent} />}
       >
         <SdButton
@@ -47,7 +47,7 @@ const [warned, warn] = useState(false);
           ref={ref}
           title="Ghi chú"
           disableBackdropClose={false}
-          onSdClosed={() => count((c) => c + 1)}
+          onClosed={() => count((c) => c + 1)}
           beforeClose={() => {
             if (block && !guarded) {
               warn(true);

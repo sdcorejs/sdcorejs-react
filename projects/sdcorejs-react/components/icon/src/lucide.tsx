@@ -1,0 +1,289 @@
+// Lucide icons (lucide-react 1.94.0, ISC) used by SDCoreJS React components. They replace @ant-design/icons, which the
+// 1.0.0-beta used. The product owner chose Lucide as the default icon set on 2026-12-21.
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowLeftRight,
+  ArrowRight,
+  ArrowUp,
+  ArrowUpDown,
+  Ban,
+  Barcode,
+  Bell,
+  Book,
+  Bot,
+  BrushCleaning,
+  Calendar,
+  Camera,
+  ChartColumn,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  ChevronsLeft,
+  ChevronsRight,
+  CircleAlert,
+  CircleArrowRight,
+  CircleCheck,
+  CirclePause,
+  CirclePlay,
+  CirclePlus,
+  CircleQuestionMark,
+  CircleX,
+  Clock,
+  Code,
+  Copy,
+  CreditCard,
+  Download,
+  Ellipsis,
+  EllipsisVertical,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  File,
+  FileImage,
+  FileSpreadsheet,
+  FileText,
+  FileType,
+  Flag,
+  Folder,
+  FolderOpen,
+  Funnel,
+  GitBranch,
+  Globe,
+  GripVertical,
+  History,
+  Hourglass,
+  House,
+  IdCard,
+  Image,
+  Inbox,
+  Info,
+  Landmark,
+  LayoutGrid,
+  Lightbulb,
+  Link,
+  List,
+  LoaderCircle,
+  Lock,
+  LockOpen,
+  LogIn,
+  LogOut,
+  Mail,
+  Megaphone,
+  Menu,
+  MessageSquare,
+  Minus,
+  Moon,
+  Package,
+  Paperclip,
+  Pencil,
+  Phone,
+  Pin,
+  Plus,
+  Printer,
+  RefreshCw,
+  RotateCcw,
+  Save,
+  Search,
+  Send,
+  Settings,
+  Share2,
+  ShoppingCart,
+  SlidersHorizontal,
+  SlidersVertical,
+  Square,
+  SquareCheck,
+  SquarePen,
+  Star,
+  Store,
+  Sun,
+  Table,
+  Tag,
+  Tags,
+  Trash2,
+  TriangleAlert,
+  Truck,
+  Upload,
+  User,
+  Users,
+  WifiOff,
+  Wrench,
+  X,
+  Zap,
+  ZoomIn,
+  ZoomOut,
+  type LucideIcon,
+} from 'lucide-react';
+import type { CSSProperties } from 'react';
+
+export interface SdGlyphProps {
+  className?: string;
+  style?: CSSProperties;
+  /** Decorative by default. Pass `aria-label` when the icon alone carries meaning. */
+  'aria-hidden'?: boolean | 'true' | 'false';
+  'aria-label'?: string;
+}
+
+interface GlyphOptions {
+  /** Fill the shape with the text color: the "on" state of an outline icon (an active filter, a pinned item). */
+  filled?: boolean;
+  /** Turn continuously: a loading mark. */
+  spin?: boolean;
+}
+
+/**
+ * A Lucide icon at the size of the text. It sits in a span with Ant Design's `anticon` class, so the spacing Ant Design
+ * gives icons in buttons, menus and input affixes applies, as it did to @ant-design/icons.
+ */
+export function SdLucideGlyph({
+  icon: Icon,
+  name,
+  filled,
+  spin,
+  className,
+  style,
+  'aria-label': label,
+  'aria-hidden': hidden,
+}: SdGlyphProps & GlyphOptions & { icon: LucideIcon; name: string }) {
+  return (
+    <span
+      className={['anticon', 'sd-glyph', 'sd-glyph--' + name, spin && 'sd-glyph--spin', className]
+        .filter(Boolean)
+        .join(' ')}
+      style={style}
+      role={label ? 'img' : undefined}
+      aria-label={label}
+      aria-hidden={label ? undefined : (hidden ?? true)}
+      data-filled={filled || undefined}
+    >
+      <Icon size="1em" aria-hidden="true" fill={filled ? 'currentColor' : 'none'} />
+    </span>
+  );
+}
+
+/** A component that draws one Lucide icon through `SdLucideGlyph`. */
+export function sdGlyph(icon: LucideIcon, name: string, options: GlyphOptions = {}) {
+  function Glyph(props: SdGlyphProps) {
+    return <SdLucideGlyph icon={icon} name={name} {...options} {...props} />;
+  }
+  Glyph.displayName = 'Glyph(' + name + ')';
+  return Glyph;
+}
+
+export const GlyphArrowDown = /*#__PURE__*/ sdGlyph(ArrowDown, 'arrow-down');
+export const GlyphArrowLeft = /*#__PURE__*/ sdGlyph(ArrowLeft, 'arrow-left');
+export const GlyphArrowLeftRight = /*#__PURE__*/ sdGlyph(ArrowLeftRight, 'arrow-left-right');
+export const GlyphArrowRight = /*#__PURE__*/ sdGlyph(ArrowRight, 'arrow-right');
+export const GlyphArrowUp = /*#__PURE__*/ sdGlyph(ArrowUp, 'arrow-up');
+export const GlyphArrowUpDown = /*#__PURE__*/ sdGlyph(ArrowUpDown, 'arrow-up-down');
+export const GlyphBan = /*#__PURE__*/ sdGlyph(Ban, 'ban');
+export const GlyphBarcode = /*#__PURE__*/ sdGlyph(Barcode, 'barcode');
+export const GlyphBell = /*#__PURE__*/ sdGlyph(Bell, 'bell');
+export const GlyphBook = /*#__PURE__*/ sdGlyph(Book, 'book');
+export const GlyphBot = /*#__PURE__*/ sdGlyph(Bot, 'bot');
+export const GlyphBrushCleaning = /*#__PURE__*/ sdGlyph(BrushCleaning, 'brush-cleaning');
+export const GlyphCalendar = /*#__PURE__*/ sdGlyph(Calendar, 'calendar');
+export const GlyphCamera = /*#__PURE__*/ sdGlyph(Camera, 'camera');
+export const GlyphChartColumn = /*#__PURE__*/ sdGlyph(ChartColumn, 'chart-column');
+export const GlyphCheck = /*#__PURE__*/ sdGlyph(Check, 'check');
+export const GlyphChevronDown = /*#__PURE__*/ sdGlyph(ChevronDown, 'chevron-down');
+export const GlyphChevronLeft = /*#__PURE__*/ sdGlyph(ChevronLeft, 'chevron-left');
+export const GlyphChevronRight = /*#__PURE__*/ sdGlyph(ChevronRight, 'chevron-right');
+export const GlyphChevronUp = /*#__PURE__*/ sdGlyph(ChevronUp, 'chevron-up');
+export const GlyphChevronsLeft = /*#__PURE__*/ sdGlyph(ChevronsLeft, 'chevrons-left');
+export const GlyphChevronsRight = /*#__PURE__*/ sdGlyph(ChevronsRight, 'chevrons-right');
+export const GlyphCircleAlert = /*#__PURE__*/ sdGlyph(CircleAlert, 'circle-alert');
+export const GlyphCircleArrowRight = /*#__PURE__*/ sdGlyph(CircleArrowRight, 'circle-arrow-right');
+export const GlyphCircleCheck = /*#__PURE__*/ sdGlyph(CircleCheck, 'circle-check');
+export const GlyphCirclePause = /*#__PURE__*/ sdGlyph(CirclePause, 'circle-pause');
+export const GlyphCirclePlay = /*#__PURE__*/ sdGlyph(CirclePlay, 'circle-play');
+export const GlyphCirclePlus = /*#__PURE__*/ sdGlyph(CirclePlus, 'circle-plus');
+export const GlyphCircleQuestionMark = /*#__PURE__*/ sdGlyph(CircleQuestionMark, 'circle-question-mark');
+export const GlyphCircleX = /*#__PURE__*/ sdGlyph(CircleX, 'circle-x');
+export const GlyphClock = /*#__PURE__*/ sdGlyph(Clock, 'clock');
+export const GlyphCode = /*#__PURE__*/ sdGlyph(Code, 'code');
+export const GlyphCopy = /*#__PURE__*/ sdGlyph(Copy, 'copy');
+export const GlyphCreditCard = /*#__PURE__*/ sdGlyph(CreditCard, 'credit-card');
+export const GlyphDownload = /*#__PURE__*/ sdGlyph(Download, 'download');
+export const GlyphEllipsis = /*#__PURE__*/ sdGlyph(Ellipsis, 'ellipsis');
+export const GlyphEllipsisVertical = /*#__PURE__*/ sdGlyph(EllipsisVertical, 'ellipsis-vertical');
+export const GlyphExternalLink = /*#__PURE__*/ sdGlyph(ExternalLink, 'external-link');
+export const GlyphEye = /*#__PURE__*/ sdGlyph(Eye, 'eye');
+export const GlyphEyeOff = /*#__PURE__*/ sdGlyph(EyeOff, 'eye-off');
+export const GlyphFile = /*#__PURE__*/ sdGlyph(File, 'file');
+export const GlyphFileImage = /*#__PURE__*/ sdGlyph(FileImage, 'file-image');
+export const GlyphFileSpreadsheet = /*#__PURE__*/ sdGlyph(FileSpreadsheet, 'file-spreadsheet');
+export const GlyphFileText = /*#__PURE__*/ sdGlyph(FileText, 'file-text');
+export const GlyphFileType = /*#__PURE__*/ sdGlyph(FileType, 'file-type');
+export const GlyphFlag = /*#__PURE__*/ sdGlyph(Flag, 'flag');
+export const GlyphFolder = /*#__PURE__*/ sdGlyph(Folder, 'folder');
+export const GlyphFolderOpen = /*#__PURE__*/ sdGlyph(FolderOpen, 'folder-open');
+export const GlyphFunnel = /*#__PURE__*/ sdGlyph(Funnel, 'funnel');
+export const GlyphFunnelFilled = /*#__PURE__*/ sdGlyph(Funnel, 'funnel', { filled: true });
+export const GlyphGitBranch = /*#__PURE__*/ sdGlyph(GitBranch, 'git-branch');
+export const GlyphGlobe = /*#__PURE__*/ sdGlyph(Globe, 'globe');
+export const GlyphGripVertical = /*#__PURE__*/ sdGlyph(GripVertical, 'grip-vertical');
+export const GlyphHistory = /*#__PURE__*/ sdGlyph(History, 'history');
+export const GlyphHourglass = /*#__PURE__*/ sdGlyph(Hourglass, 'hourglass');
+export const GlyphHouse = /*#__PURE__*/ sdGlyph(House, 'house');
+export const GlyphIdCard = /*#__PURE__*/ sdGlyph(IdCard, 'id-card');
+export const GlyphImage = /*#__PURE__*/ sdGlyph(Image, 'image');
+export const GlyphInbox = /*#__PURE__*/ sdGlyph(Inbox, 'inbox');
+export const GlyphInfo = /*#__PURE__*/ sdGlyph(Info, 'info');
+export const GlyphLandmark = /*#__PURE__*/ sdGlyph(Landmark, 'landmark');
+export const GlyphLayoutGrid = /*#__PURE__*/ sdGlyph(LayoutGrid, 'layout-grid');
+export const GlyphLightbulb = /*#__PURE__*/ sdGlyph(Lightbulb, 'lightbulb');
+export const GlyphLink = /*#__PURE__*/ sdGlyph(Link, 'link');
+export const GlyphList = /*#__PURE__*/ sdGlyph(List, 'list');
+export const GlyphLoading = /*#__PURE__*/ sdGlyph(LoaderCircle, 'loader-circle', { spin: true });
+export const GlyphLock = /*#__PURE__*/ sdGlyph(Lock, 'lock');
+export const GlyphLockOpen = /*#__PURE__*/ sdGlyph(LockOpen, 'lock-open');
+export const GlyphLogIn = /*#__PURE__*/ sdGlyph(LogIn, 'log-in');
+export const GlyphLogOut = /*#__PURE__*/ sdGlyph(LogOut, 'log-out');
+export const GlyphMail = /*#__PURE__*/ sdGlyph(Mail, 'mail');
+export const GlyphMegaphone = /*#__PURE__*/ sdGlyph(Megaphone, 'megaphone');
+export const GlyphMenu = /*#__PURE__*/ sdGlyph(Menu, 'menu');
+export const GlyphMessageSquare = /*#__PURE__*/ sdGlyph(MessageSquare, 'message-square');
+export const GlyphMinus = /*#__PURE__*/ sdGlyph(Minus, 'minus');
+export const GlyphMoon = /*#__PURE__*/ sdGlyph(Moon, 'moon');
+export const GlyphPackage = /*#__PURE__*/ sdGlyph(Package, 'package');
+export const GlyphPaperclip = /*#__PURE__*/ sdGlyph(Paperclip, 'paperclip');
+export const GlyphPencil = /*#__PURE__*/ sdGlyph(Pencil, 'pencil');
+export const GlyphPhone = /*#__PURE__*/ sdGlyph(Phone, 'phone');
+export const GlyphPin = /*#__PURE__*/ sdGlyph(Pin, 'pin');
+export const GlyphPinFilled = /*#__PURE__*/ sdGlyph(Pin, 'pin', { filled: true });
+export const GlyphPlus = /*#__PURE__*/ sdGlyph(Plus, 'plus');
+export const GlyphPrinter = /*#__PURE__*/ sdGlyph(Printer, 'printer');
+export const GlyphRefreshCw = /*#__PURE__*/ sdGlyph(RefreshCw, 'refresh-cw');
+export const GlyphRotateCcw = /*#__PURE__*/ sdGlyph(RotateCcw, 'rotate-ccw');
+export const GlyphSave = /*#__PURE__*/ sdGlyph(Save, 'save');
+export const GlyphSearch = /*#__PURE__*/ sdGlyph(Search, 'search');
+export const GlyphSend = /*#__PURE__*/ sdGlyph(Send, 'send');
+export const GlyphSettings = /*#__PURE__*/ sdGlyph(Settings, 'settings');
+export const GlyphShare2 = /*#__PURE__*/ sdGlyph(Share2, 'share-2');
+export const GlyphShoppingCart = /*#__PURE__*/ sdGlyph(ShoppingCart, 'shopping-cart');
+export const GlyphSlidersHorizontal = /*#__PURE__*/ sdGlyph(SlidersHorizontal, 'sliders-horizontal');
+export const GlyphSlidersVertical = /*#__PURE__*/ sdGlyph(SlidersVertical, 'sliders-vertical');
+export const GlyphSquare = /*#__PURE__*/ sdGlyph(Square, 'square');
+export const GlyphSquareCheck = /*#__PURE__*/ sdGlyph(SquareCheck, 'square-check');
+export const GlyphSquarePen = /*#__PURE__*/ sdGlyph(SquarePen, 'square-pen');
+export const GlyphStar = /*#__PURE__*/ sdGlyph(Star, 'star');
+export const GlyphStore = /*#__PURE__*/ sdGlyph(Store, 'store');
+export const GlyphSun = /*#__PURE__*/ sdGlyph(Sun, 'sun');
+export const GlyphTable = /*#__PURE__*/ sdGlyph(Table, 'table');
+export const GlyphTag = /*#__PURE__*/ sdGlyph(Tag, 'tag');
+export const GlyphTags = /*#__PURE__*/ sdGlyph(Tags, 'tags');
+export const GlyphTrash2 = /*#__PURE__*/ sdGlyph(Trash2, 'trash-2');
+export const GlyphTriangleAlert = /*#__PURE__*/ sdGlyph(TriangleAlert, 'triangle-alert');
+export const GlyphTruck = /*#__PURE__*/ sdGlyph(Truck, 'truck');
+export const GlyphUpload = /*#__PURE__*/ sdGlyph(Upload, 'upload');
+export const GlyphUser = /*#__PURE__*/ sdGlyph(User, 'user');
+export const GlyphUsers = /*#__PURE__*/ sdGlyph(Users, 'users');
+export const GlyphWifiOff = /*#__PURE__*/ sdGlyph(WifiOff, 'wifi-off');
+export const GlyphWrench = /*#__PURE__*/ sdGlyph(Wrench, 'wrench');
+export const GlyphX = /*#__PURE__*/ sdGlyph(X, 'x');
+export const GlyphZap = /*#__PURE__*/ sdGlyph(Zap, 'zap');
+export const GlyphZoomIn = /*#__PURE__*/ sdGlyph(ZoomIn, 'zoom-in');
+export const GlyphZoomOut = /*#__PURE__*/ sdGlyph(ZoomOut, 'zoom-out');

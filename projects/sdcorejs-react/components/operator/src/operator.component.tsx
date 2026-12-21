@@ -1,5 +1,5 @@
 import { Fragment, useImperativeHandle, useRef, type Ref } from 'react';
-import { CheckOutlined, DownOutlined } from '@ant-design/icons';
+import { GlyphCheck, GlyphChevronDown } from '../../icon/src/lucide.js';
 import type { Operator } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { SdButton, SdButtonItem, SdButtonItemDivider } from '../../button/index.js';
@@ -84,7 +84,7 @@ export function SdOperator({
         disabled={disabled || !items.length}
         color={active ? 'primary' : 'secondary'}
         prefixIcon={size === 'xs' || !current.label ? current.icon : undefined}
-        suffixIcon={size === 'xs' ? undefined : <DownOutlined />}
+        suffixIcon={size === 'xs' ? undefined : <GlyphChevronDown />}
       >
         {size !== 'xs' && current.label}
         {items.map(({ value, label, icon, separated }, index) => (
@@ -92,7 +92,7 @@ export function SdOperator({
             {separated && <SdButtonItemDivider />}
             <SdButtonItem
               prefixIcon={icon}
-              suffixIcon={value === model ? <CheckOutlined /> : undefined}
+              suffixIcon={value === model ? <GlyphCheck /> : undefined}
               onClick={() => select(value)}
             >
               <span className="sd-operator__option" aria-current={value === model ? 'true' : undefined}>

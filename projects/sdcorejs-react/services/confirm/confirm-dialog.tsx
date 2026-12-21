@@ -167,7 +167,7 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
     <SdModal
       open={open}
       onOpenChange={setOpen}
-      onSdClosed={answer}
+      onClosed={answer}
       view={sheet ? 'bottom-sheet' : 'dialog'}
       width={option.width || '440px'}
       modalClass={sheet ? 'sd-confirm sd-confirm--sheet' : 'sd-confirm'}

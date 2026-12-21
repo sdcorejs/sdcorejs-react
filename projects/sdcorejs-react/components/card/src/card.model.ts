@@ -79,7 +79,7 @@ export interface SdCardProps<T = unknown> extends Shared {
   href?: string;
   target?: string;
   onClick?: (event: MouseEvent) => void;
-  onSdRetry?: () => void;
+  onRetry?: () => void;
   /** Secondary actions for files and regular-size entities. */
   actions?: ReactNode;
 }

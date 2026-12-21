@@ -24,14 +24,14 @@ type Kind = 'window' | 'modal-resizable';
 /** Shared body of SdWindow and its earlier name. Only translations and automation keys differ. */
 export function WindowPanel({ ref, kind, ...props }: SdWindowProps & { kind: Kind }) {
   const overlay = useRef<OverlayRef>(null);
-  const { open, onOpenChange, beforeClose, onSdClosed, onSdCloseError } = props;
+  const { open, onOpenChange, beforeClose, onClosed, onCloseError } = props;
   const { visible, afterOpenChange } = useVisibility({
     ref: overlay,
     open,
     onOpenChange,
     beforeClose,
-    onSdClosed,
-    onSdCloseError,
+    onClosed,
+    onCloseError,
   });
   const { theme, i18n } = useSdCore();
   const id = useId();

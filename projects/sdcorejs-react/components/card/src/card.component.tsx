@@ -8,20 +8,20 @@ import {
 } from 'react';
 import { Skeleton } from 'antd';
 import {
-  CheckCircleOutlined,
-  CheckOutlined,
-  FilePdfOutlined,
-  FileExcelOutlined,
-  FileWordOutlined,
-  FileImageOutlined,
-  FileOutlined,
-  RightCircleOutlined,
-  UserOutlined,
-  AppstoreOutlined,
-  SettingOutlined,
-  TeamOutlined,
-  BarChartOutlined,
-} from '@ant-design/icons';
+  GlyphChartColumn,
+  GlyphCheck,
+  GlyphCircleArrowRight,
+  GlyphCircleCheck,
+  GlyphFile,
+  GlyphFileImage,
+  GlyphFileSpreadsheet,
+  GlyphFileText,
+  GlyphFileType,
+  GlyphLayoutGrid,
+  GlyphSettings,
+  GlyphUser,
+  GlyphUsers,
+} from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { SdBadge, type SdBadgeData } from '../../badge/index.js';
 import { SdAvatar } from '../../avatar/index.js';
@@ -30,25 +30,25 @@ import type { SdCardProps, SdCardContent } from './card.model.js';
 import { cardHref, fileInfo, statValue } from './card.format.js';
 
 const files = {
-  pdf: FilePdfOutlined,
-  sheet: FileExcelOutlined,
-  doc: FileWordOutlined,
-  image: FileImageOutlined,
-  other: FileOutlined,
+  pdf: GlyphFileText,
+  sheet: GlyphFileSpreadsheet,
+  doc: GlyphFileType,
+  image: GlyphFileImage,
+  other: GlyphFile,
 };
 const icons = new Map(
   Object.entries({
-    settings: SettingOutlined,
-    group: TeamOutlined,
-    people: TeamOutlined,
-    person: UserOutlined,
-    analytics: BarChartOutlined,
-    arrow_forward: RightCircleOutlined,
+    settings: GlyphSettings,
+    group: GlyphUsers,
+    people: GlyphUsers,
+    person: GlyphUser,
+    analytics: GlyphChartColumn,
+    arrow_forward: GlyphCircleArrowRight,
   }),
 );
 function icon(name?: string) {
   if (!name) return null;
-  const Glyph = icons.get(name) ?? AppstoreOutlined;
+  const Glyph = icons.get(name) ?? GlyphLayoutGrid;
   return (
     <span className="sd-card__icon" aria-hidden="true" data-icon={name}>
       <Glyph />
@@ -89,7 +89,7 @@ function useContent(
               data-selected={selected}
               aria-hidden="true"
             >
-              {selected && !radio && <CheckOutlined />}
+              {selected && !radio && <GlyphCheck />}
             </span>
           </div>
         ),
@@ -124,7 +124,7 @@ function useContent(
                 <strong>{title}</strong>
                 <small>{subtitle}</small>
               </div>
-              {sm ? selected && <CheckCircleOutlined aria-hidden="true" /> : badge(data)}
+              {sm ? selected && <GlyphCircleCheck aria-hidden="true" /> : badge(data)}
             </div>
             {!sm && !!meta?.length && (
               <dl>
@@ -349,7 +349,7 @@ export function SdCard<T = unknown>(props: SdCardProps<T>) {
           className="sd-card__retry"
           onClick={(e) => {
             e.stopPropagation();
-            props.onSdRetry?.();
+            props.onRetry?.();
           }}
         >
           {t('core.component.card.retry')}

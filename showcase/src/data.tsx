@@ -9,21 +9,35 @@ import {
 import { Playground, Reference, Toggle } from './ui';
 
 const customers = [
-  { id: 1, name: 'Nguyễn Hà', city: 'Huế' },
-  { id: 2, name: 'Trần Sơn', city: 'Hà Nội' },
-  { id: 3, name: 'An Bình', city: 'Đà Nẵng' },
-  { id: 4, name: 'Mai Chi', city: 'Hà Nội' },
+  { id: 1, name: 'Nguyễn Hà', city: 'Huế', orders: 12, since: '2024-03-02' },
+  { id: 2, name: 'Trần Sơn', city: 'Hà Nội', orders: 3, since: '2025-07-18' },
+  { id: 3, name: 'An Bình', city: 'Đà Nẵng', orders: 7, since: '2023-11-09' },
+  { id: 4, name: 'Mai Chi', city: 'Hà Nội', orders: 0, since: '2026-01-21' },
 ];
 type Customer = (typeof customers)[number];
+const cities = [
+  { id: 'Hà Nội', name: 'Hà Nội' },
+  { id: 'Huế', name: 'Huế' },
+  { id: 'Đà Nẵng', name: 'Đà Nẵng' },
+];
 const columns: SdTableOption<Customer>['columns'] = [
   { field: 'name', type: 'string', title: 'Khách hàng', sortable: true },
-  { field: 'city', type: 'string', title: 'Thành phố', sortable: true },
+  {
+    field: 'city',
+    type: 'values',
+    title: 'Thành phố',
+    sortable: true,
+    option: { items: cities, valueField: 'id', displayField: 'name', selection: 'MULTIPLE' },
+  },
+  { field: 'orders', type: 'number', title: 'Đơn hàng', filter: { operator: { enable: true } } },
+  { field: 'since', type: 'date', title: 'Khách từ' },
 ];
 
 export function TableDemo() {
   const [paging, page] = useState(true),
     [multi, allow] = useState(true),
-    [bar, layout] = useState<'default' | 'query-bar'>('default'),
+    [bar, layout] = useState<'search-bar' | 'query-bar'>('search-bar'),
+    [onSearch, waitForSearch] = useState(false),
     [selected, select] = useState<Customer[]>([]);
   const [revision, refresh] = useState(0);
   const option = useMemo<SdTableOption<Customer>>(
@@ -33,7 +47,12 @@ export function TableDemo() {
       items: () => customers,
       columns,
       sort: { enable: true },
-      filter: { mode: bar },
+      filter: {
+        mode: bar,
+        applyOn: onSearch ? 'search' : 'commit',
+        savedFilters: { key: 'showcase-customers' },
+        search: { containFields: ['name'], placeholder: 'Tên khách hàng' },
+      },
       paginate: paging ? { pageSize: 2, hidePageSize: true } : { hidden: true, pageSize: customers.length },
       selector: {
         visible: true,
@@ -43,7 +62,7 @@ export function TableDemo() {
         onSelectAll: select,
       },
     }),
-    [paging, multi, bar],
+    [paging, multi, bar, onSearch],
   );
   function reset() {
     select([]);
@@ -56,7 +75,11 @@ const option: SdTableOption<typeof rows[number]> = {
   type: 'local', rowKey: 'id', items: () => rows,
   columns: ${JSON.stringify(columns, null, 2)},
   sort: { enable: true },
-  filter: { mode: '${bar}' },
+  filter: {
+    mode: '${bar}', applyOn: '${onSearch ? 'search' : 'commit'}',
+    savedFilters: { key: 'showcase-customers' },
+    search: { containFields: ['name'], placeholder: 'Tên khách hàng' },
+  },
   paginate: ${JSON.stringify(option.paginate)},
   selector: { visible: true, single: ${!multi}, preserveSelection: true }
 };
@@ -69,7 +92,8 @@ export const Customers = () => <SdTable option={option} />;`;
         onReset={() => {
           page(true);
           allow(true);
-          layout('default');
+          layout('search-bar');
+          waitForSearch(false);
           reset();
         }}
         controls={
@@ -78,12 +102,20 @@ export const Customers = () => <SdTable option={option} />;`;
               label="filter.mode"
               size="sm"
               items={[
-                { value: 'default', label: 'default' },
+                { value: 'search-bar', label: 'search-bar' },
                 { value: 'query-bar', label: 'query-bar' },
               ]}
               model={bar}
               onModelChange={(v) => {
-                layout(v === 'query-bar' ? v : 'default');
+                layout(v === 'query-bar' ? v : 'search-bar');
+                reset();
+              }}
+            />
+            <Toggle
+              label="Chờ bấm Tìm kiếm"
+              value={onSearch}
+              set={(v) => {
+                waitForSearch(v);
                 reset();
               }}
             />
@@ -120,6 +152,10 @@ export const Customers = () => <SdTable option={option} />;`;
           Giữ tham chiếu <code>option</code> ổn định giữa các lần render. Với <code>type="server"</code>, hàm
           đọc nhận bộ lọc và số trang tính từ 0. Trả về <code>items</code> kèm <code>total</code> hoặc dùng{' '}
           <code>hasMore</code> khi chưa có tổng số dòng.
+        </p>
+        <p className="note">
+          Bộ lọc theo Core UI Angular <code>085d4788d</code>: thanh tìm kiếm hoặc query bar,{' '}
+          <code>applyOn</code>, trường bắt buộc và bộ lọc đã lưu. Xem <code>sd-table.md</code>, mục Filters.
         </p>
       </Reference>
     </>

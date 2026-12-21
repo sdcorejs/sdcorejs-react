@@ -1,0 +1,328 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/query-builder/src/query-builder.component.scss), MIT.
+// Layout kept from Angular: a dashed tree, a glyph operator, "+" with Condition / Group, and a value column that
+// ends at one edge and stops at 520px.
+$line: var(--sd-query-builder-line, var(--sd-border-strong));
+$border: var(--sd-query-builder-border, var(--sd-border));
+$indent: 24px;
+$node-gap: 12px;
+$value-gap: 12px;
+$value-max: 520px;
+$source-width: 160px;
+
+.sd-query-builder {
+  display: block;
+  padding: 16px;
+  border: 1px solid $border;
+  border-radius: var(--sd-radius-6, 6px);
+  background: var(--sd-surface);
+  color: var(--sd-text);
+  font-size: var(--sd-font-size-14, 14px);
+
+  &--disabled {
+    opacity: 0.7;
+  }
+
+  &--view {
+    min-height: 38px;
+    padding: 8px 12px;
+    border-color: $line;
+    background: var(--sd-surface-subtle);
+    font-family: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: var(--sd-font-size-13, 13px);
+    line-height: 1.7;
+    cursor: default;
+    user-select: text;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  &__view-empty {
+    color: var(--sd-text-muted);
+  }
+
+  &__token {
+    white-space: pre;
+
+    &--field {
+      font-weight: var(--sd-font-weight-semibold, 600);
+    }
+    &--op {
+      color: var(--sd-primary);
+      font-weight: var(--sd-font-weight-semibold, 600);
+    }
+    &--value {
+      color: var(--sd-success);
+    }
+    &--logic {
+      color: var(--sd-text-muted);
+      font-weight: var(--sd-font-weight-bold, 700);
+      text-transform: uppercase;
+    }
+    &--paren {
+      color: var(--sd-text-secondary);
+    }
+  }
+
+  &__header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: $node-gap;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  &__body {
+    padding-left: $indent;
+  }
+
+  &__node {
+    position: relative;
+    margin-bottom: $node-gap;
+    padding-left: 22px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    // The tree: a dashed line down the group and one across to each node.
+    &::before {
+      position: absolute;
+      top: -#{$node-gap};
+      bottom: 0;
+      left: 0;
+      border-left: 1px dashed $line;
+      content: '';
+    }
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 18px;
+      border-top: 1px dashed $line;
+      content: '';
+    }
+    &:last-child::before {
+      bottom: auto;
+      height: calc(50% + #{$node-gap});
+    }
+
+    &--group > .sd-query-builder__group {
+      padding: 12px;
+      border: 1px solid $border;
+      border-left: 2px solid var(--sd-primary);
+      border-radius: var(--sd-radius-6, 6px);
+      background: var(--sd-surface);
+    }
+
+    &--rule {
+      container-type: inline-size;
+    }
+  }
+
+  &__empty {
+    padding: 4px 0;
+    color: var(--sd-text-muted);
+    font-size: var(--sd-font-size-13, 13px);
+    font-style: italic;
+  }
+
+  &__rule {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid $border;
+    border-radius: var(--sd-radius-6, 6px);
+    background: var(--sd-surface-subtle);
+
+    &:hover {
+      border-color: var(--sd-border-strong);
+    }
+  }
+
+  &__remove-rule {
+    margin-left: auto;
+  }
+
+  &__field {
+    flex: 0 0 170px;
+    min-width: 0;
+  }
+
+  // A glyph with its menu, as in Angular. The operator's own 50% cap would clip it in an auto-sized cell.
+  &__op {
+    flex: 0 0 auto;
+    > .sd-operator {
+      max-width: none;
+    }
+  }
+
+  &__value-source {
+    flex: 0 0 $source-width;
+    min-width: 0;
+  }
+
+  &__value {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px $value-gap;
+    min-width: 0;
+    max-width: $value-max;
+    // Keeps the focus ring of the editors while the column clips long content.
+    clip-path: inset(-3px);
+  }
+
+  &__value-source ~ &__value {
+    max-width: $value-max - $source-width - 17px;
+  }
+
+  &__val {
+    flex: 1 1 max(calc(50% - #{$value-gap * 0.5}), 72px);
+    min-width: 0;
+  }
+
+  &__date-val {
+    flex-basis: max(calc(50% - #{$value-gap * 0.5}), 130px);
+  }
+
+  &__datetime-val {
+    flex-basis: max(calc(50% - #{$value-gap * 0.5}), 164px);
+  }
+
+  &__date-mode {
+    flex: 1 1 calc(42% - #{$value-gap * 0.5});
+    min-width: min(100%, 132px);
+
+    + .sd-query-builder__date-val {
+      flex: 999 1 130px;
+    }
+    + .sd-query-builder__datetime-val {
+      flex: 999 1 164px;
+    }
+    + .sd-query-builder__rel {
+      flex: 999 1 184px;
+    }
+  }
+
+  &__rel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__rel-amount {
+    flex: 0 0 52px;
+    min-width: 0;
+  }
+
+  &__rel-unit {
+    flex: 1 1 108px;
+    min-width: 0;
+  }
+
+  &__field > *,
+  &__value-source > *,
+  &__val > *,
+  &__date-mode > *,
+  &__rel-amount > *,
+  &__rel-unit > * {
+    width: 100%;
+  }
+
+  &__dash {
+    flex: 0 0 6px;
+    margin: 0 -9px;
+    border-top: 1px solid var(--sd-text-muted);
+  }
+
+  &__divider {
+    width: 1px;
+    align-self: stretch;
+    background: $border;
+  }
+}
+
+// Options of the field, value-source and date-mode lists, also inside the popups.
+.sd-query-builder__option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.sd-query-builder__option-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--sd-text-secondary);
+  font-size: 16px;
+}
+.sd-query-builder__option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin stacked-rule {
+  flex-wrap: wrap;
+
+  .sd-query-builder__divider {
+    display: none;
+  }
+  // Leave room for the remove button on the field's row: up to 44px on touch screens, plus the 8px gap.
+  .sd-query-builder__field {
+    flex: 1 1 calc(100% - 52px);
+  }
+  .sd-query-builder__remove-rule {
+    order: 1;
+  }
+  .sd-query-builder__op,
+  .sd-query-builder__value-source,
+  .sd-query-builder__value {
+    order: 2;
+  }
+  .sd-query-builder__value {
+    flex-basis: 140px;
+    max-width: none;
+
+    &:has(> .sd-query-builder__rel) {
+      flex-basis: 190px;
+    }
+  }
+}
+
+@container (max-width: 499px) {
+  .sd-query-builder__rule {
+    @include stacked-rule;
+  }
+}
+@container (max-width: 669px) {
+  .sd-query-builder__rule:has(> .sd-query-builder__value-source) {
+    @include stacked-rule;
+  }
+}
+@media (max-width: 599px) {
+  .sd-query-builder:not(.sd-query-builder--view),
+  .sd-query-builder__node--group > .sd-query-builder__group {
+    padding: 8px;
+  }
+  .sd-query-builder__body {
+    padding-left: 8px;
+  }
+  .sd-query-builder__node {
+    padding-left: 12px;
+
+    &::after {
+      width: 10px;
+    }
+  }
+}

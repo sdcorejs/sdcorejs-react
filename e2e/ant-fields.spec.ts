@@ -46,14 +46,13 @@ for (const mode of ['light', 'dark']) {
       for (const path of ['customers', 'products']) {
         await page.goto('/#' + path);
         const demo = page.locator('.record-demo');
-        const query = demo.getByRole('textbox', { name: 'Tìm theo tên hoặc mã' });
-        const control = demo.locator('.sd-search-field').first();
+        const query = demo.getByRole('combobox', { name: 'Tìm theo tên hoặc mã' });
+        const control = demo.locator('.sd-query-bar__box');
         const add = demo.getByRole('button', { name: /^Thêm (khách hàng|sản phẩm)$/ });
         await expect(add).toBeEnabled();
         // The web font can change text widths when it arrives.
         await page.evaluate(() => document.fonts.ready);
         const height = isMobile ? 44 : 36;
-        const condition = demo.getByRole('button', { name: 'Thêm điều kiện' });
         const origin = { field: await control.boundingBox(), button: await add.boundingBox() };
         const check = async () => {
           const field = (await control.boundingBox())!;
@@ -64,25 +63,20 @@ for (const mode of ['light', 'dark']) {
           expect(button.x + button.width).toBeCloseTo(frame.x + frame.width, 0);
           expect(button.y + button.height).toBeLessThanOrEqual(field.y);
           expect({ field, button }).toEqual(origin);
-          const next = (await condition.boundingBox())!;
-          if (isMobile) expect(next.y).toBeGreaterThanOrEqual(field.y + field.height);
-          else expect(next.y + next.height / 2).toBeCloseTo(field.y + field.height / 2, 0);
         };
         await check();
         await expect(add).toHaveCSS('padding-inline-start', '15px');
         await expect(add).toHaveCSS('border-radius', '8px');
         await expect(add.locator('svg')).toHaveCSS('font-size', '14px');
+        // A long keyword scrolls inside the box instead of growing it.
         await query.fill('Nguyễn '.repeat(20));
         await check();
-        const clear = control.locator('.sd-search-field__clear');
-        await query.press('Tab');
-        await expect(clear).toBeFocused();
-        await expect(control).toHaveCSS('outline-style', 'none');
-        await clear.press('Enter');
-        await expect(query).toHaveValue('');
+        await query.press('Escape');
+        await expect(page.getByRole('listbox', { name: 'Tìm theo tên hoặc mã' })).toHaveCount(0);
+        await query.fill('');
         await expect(query).toBeFocused();
-        await query.press('Tab');
-        await expect(condition).toBeFocused();
+        // Nothing to clear yet: the button keeps its place but is hidden.
+        await expect(demo.getByRole('button', { name: 'Bỏ lọc' })).toBeHidden();
         await check();
         await demo.getByRole('switch', { name: 'Chỉ xem' }).check();
         await expect(add).toBeDisabled();

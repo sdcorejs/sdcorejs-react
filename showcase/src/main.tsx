@@ -2,25 +2,25 @@ import { lazy, Suspense, StrictMode, useEffect, useState, useRef, type Component
 import { createRoot } from 'react-dom/client';
 import { SdCoreProvider } from '@sdcorejs/react';
 import meta from 'virtual:sd-api';
+import { GithubOutlined } from '@ant-design/icons';
 import {
-  AppstoreOutlined,
-  ArrowRightOutlined,
-  BookOutlined,
-  CheckCircleOutlined,
-  CodeOutlined,
-  GlobalOutlined,
-  ControlOutlined,
-  BranchesOutlined,
-  BulbOutlined,
-  FormOutlined,
-  GithubOutlined,
-  MenuOutlined,
-  MoonOutlined,
-  RightOutlined,
-  SearchOutlined,
-  SunOutlined,
-  CloseOutlined,
-} from '@ant-design/icons';
+  IconArrowRight,
+  IconBook,
+  IconChevronRight,
+  IconCircleCheck,
+  IconCode,
+  IconGitBranch,
+  IconGlobe,
+  IconLayoutGrid,
+  IconLightbulb,
+  IconMenu,
+  IconMoon,
+  IconSearch,
+  IconSlidersVertical,
+  IconSquarePen,
+  IconSun,
+  IconX,
+} from './icons.js';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-ext-400.css';
 import '@fontsource/ibm-plex-sans/vietnamese-400.css';
@@ -56,7 +56,7 @@ const pages: Page[] = [
     path: 'start',
     name: 'Bắt đầu',
     group: 'Hướng dẫn',
-    icon: BookOutlined,
+    icon: IconBook,
     description: 'Cài đặt và dùng SDCoreJS trong ứng dụng React.',
     example: Start,
   },
@@ -64,7 +64,7 @@ const pages: Page[] = [
     path: 'configuration',
     name: 'Cấu hình',
     group: 'Hướng dẫn',
-    icon: ControlOutlined,
+    icon: IconSlidersVertical,
     description: 'Thiết lập cấu hình cho từng phần của ứng dụng.',
     example: Configuration,
   },
@@ -72,7 +72,7 @@ const pages: Page[] = [
     path: 'theme',
     name: 'Giao diện',
     group: 'Hướng dẫn',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Chuyển giữa chế độ sáng và tối hoặc tùy chỉnh bảng màu.',
     example: Theme,
   },
@@ -80,7 +80,7 @@ const pages: Page[] = [
     path: 'i18n',
     name: 'Ngôn ngữ',
     group: 'Hướng dẫn',
-    icon: GlobalOutlined,
+    icon: IconGlobe,
     description: 'Dùng khóa dịch có kiểm tra kiểu trong năm ngôn ngữ.',
     example: Locales,
   },
@@ -88,7 +88,7 @@ const pages: Page[] = [
     path: 'button',
     name: 'SdButton',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description:
       'Kích hoạt một hành động bằng chuột hoặc bàn phím. Tùy chỉnh kiểu dáng, màu sắc và trạng thái tải.',
     example: ButtonDemo,
@@ -98,7 +98,7 @@ const pages: Page[] = [
     path: 'view',
     name: 'SdView',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Hiển thị một giá trị chỉ đọc kèm nhãn, liên kết hoặc nội dung riêng.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.ViewDemo }))),
   },
@@ -106,7 +106,7 @@ const pages: Page[] = [
     path: 'section',
     name: 'SdSection',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Gom thông tin liên quan vào một khối có tiêu đề, thao tác và phần thu gọn.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.SectionDemo }))),
   },
@@ -114,7 +114,7 @@ const pages: Page[] = [
     path: 'breadcrumb',
     name: 'SdBreadcrumb',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Cho biết vị trí của trang và đường quay về các cấp trên.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.BreadcrumbDemo }))),
   },
@@ -122,7 +122,7 @@ const pages: Page[] = [
     path: 'tab',
     name: 'SdTabGroup',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Chuyển giữa các nội dung cùng cấp mà không rời trang.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.TabDemo }))),
   },
@@ -130,7 +130,7 @@ const pages: Page[] = [
     path: 'stepper',
     name: 'SdStepper',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Dẫn người dùng qua từng bước của một quy trình.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.StepperDemo }))),
   },
@@ -138,7 +138,7 @@ const pages: Page[] = [
     path: 'splitter',
     name: 'SdSplitter',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Chia màn hình thành các vùng có thể kéo rộng, thu hẹp hoặc ẩn đi.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.SplitterDemo }))),
   },
@@ -146,7 +146,7 @@ const pages: Page[] = [
     path: 'anchor',
     name: 'SdAnchor',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Đi nhanh tới từng mục của một nội dung dài.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.AnchorDemo }))),
   },
@@ -154,7 +154,7 @@ const pages: Page[] = [
     path: 'quick-action',
     name: 'SdQuickAction',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Đưa ra thao tác cho những dòng vừa chọn.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.QuickActionDemo }))),
   },
@@ -162,7 +162,7 @@ const pages: Page[] = [
     path: 'job-progress',
     name: 'SdJobProgress',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Theo dõi một công việc chạy lâu trên máy chủ.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.JobProgressDemo }))),
   },
@@ -170,7 +170,7 @@ const pages: Page[] = [
     path: 'window',
     name: 'SdWindow',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Mở chi tiết bên cạnh trang mà vẫn thao tác được với trang.',
     example: lazy(() => import('./structure').then((m) => ({ default: m.WindowDemo }))),
   },
@@ -178,7 +178,7 @@ const pages: Page[] = [
     path: 'modal',
     name: 'SdModal',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Mở hộp thoại và kiểm tra điều kiện trước khi đóng.',
     example: lazy(() => import('./overlays').then((m) => ({ default: m.ModalDemo }))),
   },
@@ -186,7 +186,7 @@ const pages: Page[] = [
     path: 'side-drawer',
     name: 'SdSideDrawer',
     group: 'Thành phần',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Hiển thị bảng bên mà vẫn giữ nguyên nội dung trang bên dưới.',
     example: lazy(() => import('./overlays').then((m) => ({ default: m.DrawerDemo }))),
   },
@@ -194,7 +194,7 @@ const pages: Page[] = [
     path: 'operator',
     name: 'SdOperator',
     group: 'Thành phần',
-    icon: ControlOutlined,
+    icon: IconSlidersVertical,
     description: 'Chọn điều kiện lọc độc lập hoặc ở đầu trường nhập liệu.',
     example: lazy(() => import('./operator')),
   },
@@ -202,15 +202,31 @@ const pages: Page[] = [
     path: 'table',
     name: 'SdTable',
     group: 'Dữ liệu',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Lọc khách hàng, sắp xếp theo tên và chọn bản ghi trên nhiều trang.',
     example: lazy(() => import('./data').then((mod) => ({ default: mod.TableDemo }))),
+  },
+  {
+    path: 'query-bar',
+    name: 'SdQueryBar',
+    group: 'Dữ liệu',
+    icon: IconSearch,
+    description: 'Gom mọi bộ lọc vào một ô nhập: chọn trường, sửa chip và lưu bộ lọc hay dùng.',
+    example: lazy(() => import('./filters').then((mod) => ({ default: mod.QueryBarDemo }))),
+  },
+  {
+    path: 'query-builder',
+    name: 'SdQueryBuilder',
+    group: 'Dữ liệu',
+    icon: IconSlidersVertical,
+    description: 'Dựng nhóm điều kiện AND / OR lồng nhau và xem lại dưới dạng câu truy vấn.',
+    example: lazy(() => import('./filters').then((mod) => ({ default: mod.QueryBuilderDemo }))),
   },
   {
     path: 'tree',
     name: 'SdTree',
     group: 'Dữ liệu',
-    icon: BranchesOutlined,
+    icon: IconGitBranch,
     description: 'Mở từng nhánh và chọn các địa điểm trong cấu trúc phân cấp.',
     example: lazy(() => import('./data').then((mod) => ({ default: mod.TreeDemo }))),
   },
@@ -218,7 +234,7 @@ const pages: Page[] = [
     path: 'input',
     name: 'SdInput',
     group: 'Biểu mẫu',
-    icon: FormOutlined,
+    icon: IconSquarePen,
     description: 'Nhập văn bản, kiểm tra dữ liệu và theo dõi sự kiện khi thay đổi giá trị.',
     example: InputDemo,
   },
@@ -226,7 +242,7 @@ const pages: Page[] = [
     path: 'inline-text',
     name: 'SdInlineText',
     group: 'Biểu mẫu',
-    icon: FormOutlined,
+    icon: IconSquarePen,
     description: 'Sửa trực tiếp trong dòng và theo dõi sự kiện bàn phím.',
     example: InlineTextDemo,
   },
@@ -234,7 +250,7 @@ const pages: Page[] = [
     path: 'label',
     name: 'SdLabel',
     group: 'Biểu mẫu',
-    icon: FormOutlined,
+    icon: IconSquarePen,
     description: 'Liên kết nhãn với ô nhập và cung cấp trợ giúp bằng bàn phím.',
     example: LabelDemo,
   },
@@ -244,7 +260,7 @@ const pages: Page[] = [
     path: 'services',
     name: 'API và lưu trữ',
     group: 'Dịch vụ',
-    icon: ControlOutlined,
+    icon: IconSlidersVertical,
     description: 'Thử tải dữ liệu, xử lý lỗi và hủy một yêu cầu trong phạm vi riêng.',
     example: lazy(() => import('./services')),
   },
@@ -252,7 +268,7 @@ const pages: Page[] = [
     path: 'notify',
     name: 'SdNotifyService',
     group: 'Dịch vụ',
-    icon: ControlOutlined,
+    icon: IconSlidersVertical,
     description: 'Báo kết quả ở góc màn hình mà không ngắt việc đang làm.',
     example: lazy(() => import('./feedback').then((m) => ({ default: m.NotifyDemo }))),
   },
@@ -260,7 +276,7 @@ const pages: Page[] = [
     path: 'confirm',
     name: 'SdConfirmService',
     group: 'Dịch vụ',
-    icon: ControlOutlined,
+    icon: IconSlidersVertical,
     description: 'Hỏi người dùng rồi chờ câu trả lời, có thể kèm một ô nhập.',
     example: lazy(() => import('./feedback').then((m) => ({ default: m.ConfirmDemo }))),
   },
@@ -268,7 +284,7 @@ const pages: Page[] = [
     path: 'unsaved-changes',
     name: 'SdUnsavedChangesService',
     group: 'Dịch vụ',
-    icon: ControlOutlined,
+    icon: IconSlidersVertical,
     description: 'Hỏi trước khi người dùng rời đi mà chưa lưu.',
     example: lazy(() => import('./feedback').then((m) => ({ default: m.UnsavedChangesDemo }))),
   },
@@ -276,7 +292,7 @@ const pages: Page[] = [
     path: 'viewport',
     name: 'SdViewportService',
     group: 'Dịch vụ',
-    icon: ControlOutlined,
+    icon: IconSlidersVertical,
     description: 'Biết kích thước cửa sổ để chọn cách hiển thị phù hợp.',
     example: lazy(() => import('./feedback').then((m) => ({ default: m.ViewportDemo }))),
   },
@@ -284,7 +300,7 @@ const pages: Page[] = [
     path: 'tooltip',
     name: 'SdTooltip',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Giải thích thêm về một nút hoặc một giá trị khi đưa chuột hoặc phím Tab tới.',
     example: lazy(() => import('./directives').then((m) => ({ default: m.TooltipDemo }))),
   },
@@ -292,7 +308,7 @@ const pages: Page[] = [
     path: 'hover-copy',
     name: 'SdHoverCopy',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Sao chép một giá trị bằng nút nhỏ ở cuối dòng.',
     example: lazy(() => import('./directives').then((m) => ({ default: m.HoverCopyDemo }))),
   },
@@ -300,7 +316,7 @@ const pages: Page[] = [
     path: 'href',
     name: 'SdHref',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Liên kết cho địa chỉ lấy từ dữ liệu, trong hoặc ngoài ứng dụng.',
     example: lazy(() => import('./directives').then((m) => ({ default: m.HrefDemo }))),
   },
@@ -308,7 +324,7 @@ const pages: Page[] = [
     path: 'scroll',
     name: 'SdScroll',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Vùng cuộn gọn gàng với chuột và vuốt được trên màn hình cảm ứng.',
     example: lazy(() => import('./directives').then((m) => ({ default: m.ScrollDemo }))),
   },
@@ -316,7 +332,7 @@ const pages: Page[] = [
     path: 'device',
     name: 'SdDesktop và SdMobile',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Chọn nội dung theo loại thiết bị.',
     example: lazy(() => import('./directives').then((m) => ({ default: m.DeviceDemo }))),
   },
@@ -324,7 +340,7 @@ const pages: Page[] = [
     path: 'formats',
     name: 'Định dạng',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Hiện ngày, giờ và số theo cấu hình của ứng dụng.',
     example: lazy(() => import('./helpers').then((m) => ({ default: m.FormatDemo }))),
   },
@@ -332,7 +348,7 @@ const pages: Page[] = [
     path: 'connection',
     name: 'Lỗi kết nối',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Báo cho người dùng khi mất mạng, máy chủ bảo trì hoặc phiên đã hết.',
     example: lazy(() => import('./helpers').then((m) => ({ default: m.ConnectionDemo }))),
   },
@@ -340,7 +356,7 @@ const pages: Page[] = [
     path: 'global-error',
     name: 'SdGlobalErrorHandler',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Xử lý những lỗi mà chưa nơi nào xử lý.',
     example: lazy(() => import('./helpers').then((m) => ({ default: m.ErrorHandlerDemo }))),
   },
@@ -348,7 +364,7 @@ const pages: Page[] = [
     path: 'excel',
     name: 'SdExcelService',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Tạo tệp mẫu, xuất dữ liệu và đọc tệp Excel ngay trong trình duyệt.',
     example: lazy(() => import('./excel')),
   },
@@ -356,7 +372,7 @@ const pages: Page[] = [
     path: 'utilities',
     name: 'Hàm tiện ích',
     group: 'Tiện ích',
-    icon: BulbOutlined,
+    icon: IconLightbulb,
     description: 'Tìm chữ không dấu, kiểm tra địa chỉ, lọc HTML và đọc màu của giao diện.',
     example: lazy(() => import('./helpers').then((m) => ({ default: m.UtilitiesDemo }))),
   },
@@ -364,7 +380,7 @@ const pages: Page[] = [
     path: 'booking',
     name: 'Lịch đào tạo',
     group: 'Ứng dụng mẫu',
-    icon: FormOutlined,
+    icon: IconSquarePen,
     description:
       'Tạo lịch một buổi hoặc nhiều buổi, chọn giảng viên và xem dữ liệu của biểu mẫu. Ví dụ dùng dữ liệu cục bộ.',
     example: lazy(() => import('./booking')),
@@ -373,7 +389,7 @@ const pages: Page[] = [
     path: 'customers',
     name: 'Khách hàng',
     group: 'Ứng dụng mẫu',
-    icon: FormOutlined,
+    icon: IconSquarePen,
     description: 'Tra cứu khách hàng và cập nhật hồ sơ trong hộp thoại.',
     example: lazy(() => import('./records').then((m) => ({ default: m.Customers }))),
   },
@@ -381,7 +397,7 @@ const pages: Page[] = [
     path: 'products',
     name: 'Sản phẩm',
     group: 'Ứng dụng mẫu',
-    icon: AppstoreOutlined,
+    icon: IconLayoutGrid,
     description: 'Quản lý danh mục, đơn giá và trạng thái kinh doanh trong bảng bên.',
     example: lazy(() => import('./records').then((m) => ({ default: m.Products }))),
   },
@@ -389,7 +405,7 @@ const pages: Page[] = [
     path: 'angular',
     name: 'Từ Angular sang React',
     group: 'Đối chiếu',
-    icon: BranchesOutlined,
+    icon: IconGitBranch,
     description: 'Chuyển một điều khiển sang React và giữ nguyên thứ tự sự kiện.',
     example: Migration,
   },
@@ -397,7 +413,7 @@ const pages: Page[] = [
     path: 'parity',
     name: 'Tương thích API',
     group: 'Đối chiếu',
-    icon: CheckCircleOutlined,
+    icon: IconCircleCheck,
     description: 'Tra cứu trạng thái triển khai theo từng export của Core Angular.',
     example: Parity,
   },
@@ -468,7 +484,7 @@ function Showcase() {
             aria-expanded={menu}
             onClick={() => open(!menu)}
           >
-            {menu ? <CloseOutlined /> : <MenuOutlined />}
+            {menu ? <IconX /> : <IconMenu />}
           </button>
           <div className="identity">
             <a className="brand" href="#start">
@@ -479,7 +495,7 @@ function Showcase() {
           </div>
           <div className="tools">
             <label className="locale">
-              <GlobalOutlined />
+              <IconGlobe />
               <select
                 aria-label="Ngôn ngữ ví dụ"
                 value={language}
@@ -497,7 +513,7 @@ function Showcase() {
               aria-label={dark ? 'Chế độ sáng' : 'Chế độ tối'}
               onClick={() => toggle(!dark)}
             >
-              {dark ? <SunOutlined /> : <MoonOutlined />}
+              {dark ? <IconSun /> : <IconMoon />}
             </button>
             <a className="icon" href={repo} title="GitHub" aria-label="GitHub">
               <GithubOutlined />
@@ -509,7 +525,7 @@ function Showcase() {
         {menu && <button aria-label="Đóng danh mục" className="scrim" onClick={() => open(false)} />}
         <aside className={menu ? 'open' : ''}>
           <label className="search">
-            <SearchOutlined />
+            <IconSearch />
             <input
               ref={filter}
               type="search"
@@ -541,7 +557,7 @@ function Showcase() {
                 >
                   <p.icon />
                   {p.name}
-                  {p.path === page.path && <RightOutlined />}
+                  {p.path === page.path && <IconChevronRight />}
                 </a>
               </div>
             ))}
@@ -551,10 +567,10 @@ function Showcase() {
         <main id="content" tabIndex={-1} key={page.path}>
           <div className="crumb">
             <span>{page.group}</span>
-            <RightOutlined />
+            <IconChevronRight />
             {page.name}
             <a href={repo + '/projects/sdcorejs-react'}>
-              <CodeOutlined />
+              <IconCode />
               Xem trên GitHub
             </a>
           </div>
@@ -570,7 +586,7 @@ function Showcase() {
           <footer>
             <a href="#start">SDCoreJS React</a>
             <a href="#parity">
-              Đối chiếu API <ArrowRightOutlined />
+              Đối chiếu API <IconArrowRight />
             </a>
           </footer>
         </main>

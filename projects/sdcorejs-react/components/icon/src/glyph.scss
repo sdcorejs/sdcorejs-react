@@ -1,0 +1,20 @@
+// Lucide glyphs: the SVG follows the text size and color; `anticon` on the span gives Ant Design's alignment.
+.sd-glyph {
+  svg {
+    display: block;
+    flex: none;
+  }
+  &--spin svg {
+    animation: sd-glyph-spin 1s linear infinite;
+  }
+}
+@keyframes sd-glyph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-glyph--spin svg {
+    animation-duration: 2.4s;
+  }
+}

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  InfoCircleOutlined,
-  CheckCircleOutlined,
-  WarningOutlined,
-  ExclamationCircleOutlined,
-  CloseOutlined,
-  BulbOutlined,
-} from '@ant-design/icons';
+  GlyphCircleAlert,
+  GlyphCircleCheck,
+  GlyphInfo,
+  GlyphLightbulb,
+  GlyphTriangleAlert,
+  GlyphX,
+} from '../../icon/src/lucide.js';
 import type { Color, MaterialIconFontSet } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 
@@ -26,19 +26,19 @@ export interface SdInformProps extends Partial<Record<Color, boolean>> {
   actionLabel?: string;
   lineClamp?: number;
   autoId?: string;
-  onSdClosed?: (event: Event) => void;
-  onSdAction?: (event: Event) => void;
+  onClosed?: (event: Event) => void;
+  onAction?: (event: Event) => void;
   action?: ReactNode;
   children?: ReactNode;
 }
 const colors: Color[] = ['primary', 'secondary', 'info', 'success', 'warning', 'error'];
 const icons = new Map(
   Object.entries({
-    info: <InfoCircleOutlined />,
-    check_circle: <CheckCircleOutlined />,
-    warning_amber: <WarningOutlined />,
-    report_gmailerrorred: <ExclamationCircleOutlined />,
-    lightbulb: <BulbOutlined />,
+    info: <GlyphInfo />,
+    check_circle: <GlyphCircleCheck />,
+    warning_amber: <GlyphTriangleAlert />,
+    report_gmailerrorred: <GlyphCircleAlert />,
+    lightbulb: <GlyphLightbulb />,
   }),
 );
 const defaults = {
@@ -73,7 +73,7 @@ export function SdInform(props: SdInformProps) {
   const color = colors.find((c) => props[c]) ?? props.color ?? 'primary';
   const tip = props.type === 'tip';
   const name = props.icon?.trim() || defaults[color];
-  const glyph = icons.get(name) ?? <InfoCircleOutlined />;
+  const glyph = icons.get(name) ?? <GlyphInfo />;
   const role =
     tip || props.live === false ? 'note' : color === 'error' || color === 'warning' ? 'alert' : 'status';
   return (
@@ -136,7 +136,7 @@ export function SdInform(props: SdInformProps) {
           type="button"
           onClick={(e) => {
             e.stopPropagation();
-            props.onSdAction?.(e.nativeEvent);
+            props.onAction?.(e.nativeEvent);
           }}
         >
           {actionLabel}
@@ -150,10 +150,10 @@ export function SdInform(props: SdInformProps) {
           onClick={(e) => {
             e.stopPropagation();
             close(true);
-            props.onSdClosed?.(e.nativeEvent);
+            props.onClosed?.(e.nativeEvent);
           }}
         >
-          <CloseOutlined aria-hidden="true" />
+          <GlyphX aria-hidden="true" />
         </button>
       )}
     </div>

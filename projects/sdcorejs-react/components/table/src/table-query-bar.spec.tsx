@@ -1,11 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 import { createRef } from 'react';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
 import { SdTable } from './table.component.js';
-import type { SdTableOption, SdTableRef } from '../index.js';
+import type { PagingReq } from '@sdcorejs/utils/models';
+import type { SdTableFilterRequest, SdTableOption, SdTableRef } from '../index.js';
 
 type Row = { id: number; code: string; name: string; price: number; active: boolean };
 const rows: Row[] = [
@@ -17,7 +18,7 @@ const base: SdTableOption<Row> = {
   type: 'local',
   rowKey: 'id',
   items: () => rows,
-  filter: { mode: 'query-bar', quickSearch: { containFields: ['name'], equalFields: ['code'] } },
+  filter: { mode: 'query-bar', search: { containFields: ['name'], equalFields: ['code'] } },
   columns: [
     { field: 'name', type: 'string', title: 'Name', sortable: true },
     { field: 'price', type: 'number', title: 'Price' },
@@ -43,128 +44,93 @@ const names = () =>
     .getAllByRole('row')
     .slice(1)
     .map((row) => within(row).getAllByRole('cell')[0]?.textContent);
-const add = () => screen.getByRole('button', { name: 'Add condition' });
+const box = () => screen.getByRole('combobox', { name: 'Search or add a filter…' });
 
-it('adds, edits and removes conditions while the header keeps no inline filter', async () => {
-  const changed = vi.fn();
-  const option: SdTableOption<Row> = {
-    ...base,
-    columns: base.columns.map((column) =>
-      column.field === 'name' ? { ...column, filter: { onChange: changed } } : column,
-    ),
-  };
-  const { user, ref } = setup(option);
-  await screen.findByText('Chair');
-  expect(screen.queryByLabelText('Filter by Name')).toBeNull();
-
-  await user.click(add());
-  await user.click(await screen.findByRole('menuitem', { name: 'Name' }));
-  const editor = screen.getByRole('dialog', { name: 'Filter by Name' });
-  const input = within(editor).getByRole('textbox', { name: 'Name' });
-  expect(input).toHaveFocus();
-  await user.type(input, 'desk');
-  expect(names()).toHaveLength(3);
-  await user.keyboard('{Enter}');
-  expect(names()).toEqual(['Desk', 'Desk lamp']);
-  expect(changed).toHaveBeenCalledExactlyOnceWith('desk', option.columns[0], { name: 'desk' });
-  const chip = screen.getByRole('button', { name: 'Name desk' });
-  expect(chip).toHaveFocus();
-
-  await user.click(chip);
-  await user.clear(within(screen.getByRole('dialog')).getByRole('textbox'));
-  await user.keyboard('lamp{Escape}');
-  expect(screen.queryByRole('dialog')).toBeNull();
-  expect(names()).toEqual(['Desk', 'Desk lamp']);
-  expect(chip).toHaveFocus();
-
-  await user.click(screen.getByRole('button', { name: 'Remove Name filter' }));
-  expect(names()).toHaveLength(3);
-  expect(add()).toHaveFocus();
-  expect(ref.current?.getFilterRequest().rawColumnFilter).toEqual({});
-});
-
-it('applies a comparison and a boolean choice together, then clears every filter', async () => {
+it('applies a keyword chip on Enter and clears it, with header icons instead of inline filters', async () => {
   const { user, ref } = setup(base);
   await screen.findByText('Chair');
-  await user.click(add());
-  await user.click(await screen.findByRole('menuitem', { name: 'Price' }));
-  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /Equal/ }));
-  await user.click(await screen.findByRole('menuitem', { name: 'Greater than' }));
-  await user.type(within(screen.getByRole('dialog', { name: 'Filter by Price' })).getByRole('textbox'), '0');
-  await user.click(screen.getByRole('button', { name: 'Apply' }));
-  expect(names()).toEqual(['Desk', 'Desk lamp']);
-  expect(screen.getByRole('button', { name: 'Price greater than 0' })).toBeInTheDocument();
-  await user.click(add());
-  await user.click(await screen.findByRole('menuitem', { name: 'Status' }));
-  await user.click(screen.getByRole('button', { name: 'Off' }));
-  expect(names()).toEqual(['Desk lamp']);
-  expect(ref.current?.getFilterRequest()).toMatchObject({
-    rawColumnFilter: { price: 0, active: false },
-    columnOperator: { price: 'GREATER_THAN' },
-  });
-  await user.click(screen.getByRole('button', { name: 'Clear all' }));
-  expect(names()).toHaveLength(3);
-  expect(screen.queryByRole('button', { name: /^Price/ })).toBeNull();
+  // The query bar replaces the filter row: the header has an icon per filterable column.
+  expect(screen.getByRole('button', { name: 'Filter by Name' })).toBeInTheDocument();
+  expect(screen.queryByRole('textbox', { name: 'Filter by Name' })).toBeNull();
+  await user.type(box(), 'desk{Enter}');
+  await waitFor(() => expect(names()).toEqual(['Desk', 'Desk lamp']));
+  expect(screen.getByRole('button', { name: 'Edit keyword desk' })).toBeInTheDocument();
+  expect(ref.current?.getFilterRequest().search).toEqual({ term: 'desk', filters: {} });
+  // An equal field matches the whole code only.
+  await user.click(screen.getByRole('button', { name: 'Clear search' }));
+  await waitFor(() => expect(names()).toHaveLength(3));
+  await user.type(box(), 'c-3{Enter}');
+  await waitFor(() => expect(names()).toEqual(['Chair']));
 });
 
-it('drops an abandoned condition that never had a value', async () => {
+it('opens the chip of a column from its header icon, inline for text and in a popover for a choice', async () => {
   const { user } = setup(base);
   await screen.findByText('Chair');
-  await user.click(add());
-  await user.click(await screen.findByRole('menuitem', { name: 'Price' }));
-  await user.keyboard('{Escape}');
-  expect(screen.queryByRole('button', { name: /^Price/ })).toBeNull();
-  expect(add()).toHaveFocus();
+  await user.click(screen.getByRole('button', { name: 'Filter by Name' }));
+  await user.type(await screen.findByRole('textbox', { name: 'Name' }), 'lamp{Enter}');
+  await waitFor(() => expect(names()).toEqual(['Desk lamp']));
+  await user.click(screen.getByRole('button', { name: 'Remove Name filter' }));
+  await waitFor(() => expect(names()).toHaveLength(3));
+
+  await user.click(screen.getByRole('button', { name: 'Filter by Status' }));
+  const dialog = await screen.findByRole('dialog', { name: 'Filter by Status' });
+  await user.click(within(dialog).getByRole('button', { name: 'Off' }));
+  await user.click(within(dialog).getByRole('button', { name: 'Apply' }));
+  await waitFor(() => expect(names()).toEqual(['Desk lamp']));
+  // The icon shows that the column filters.
+  expect(screen.getByRole('button', { name: 'Filter by Status' })).toHaveAttribute('data-active', 'true');
 });
 
-it('searches several local fields at once and reports an empty search', async () => {
-  const { user, ref } = setup(base);
-  await screen.findByText('Chair');
-  const search = screen.getByRole('textbox', { name: 'Search…' });
-  await user.type(search, 'DESK');
-  expect(names()).toEqual(['Desk', 'Desk lamp']);
-  await user.clear(search);
-  await user.type(search, 'c-3');
-  expect(names()).toEqual(['Chair']);
-  await user.type(search, '3');
-  expect(screen.getByText('No results found')).toBeInTheDocument();
-  expect(ref.current?.getFilterRequest().quickSearch).toEqual({ term: 'c-33' });
-  await user.click(screen.getByRole('button', { name: 'Clear search term' }));
-  expect(names()).toHaveLength(3);
-  expect(search).toHaveFocus();
-});
-
-it('sends a server keyword only on Enter or clear, as one OR filter', async () => {
-  const items = vi.fn(async () => ({ items: rows, total: rows.length }));
-  const { user } = setup({
-    ...base,
+it('asks for a required search field instead of reading, then reads once it has a value', async () => {
+  const onFilter = vi.fn();
+  const items = vi.fn<
+    (request: SdTableFilterRequest<Row>, paging: PagingReq<Row>) => Promise<{ items: Row[]; total: number }>
+  >(async () => ({
+    items: rows.filter((row) => row.name === 'Chair'),
+    total: 1,
+  }));
+  const option: SdTableOption<Row> = {
     type: 'server',
+    columns: base.columns,
     items,
-    // Quick search also works with the inline header filters.
-    filter: { quickSearch: { containFields: ['name'], equalFields: ['code'] } },
+    onFilter,
+    filter: {
+      search: { filters: [{ field: 'name', title: 'Product', type: 'string', required: true }] },
+    },
+  };
+  const { user } = setup(option as SdTableOption<Row>);
+  expect(await screen.findByText('Select Product to view data')).toBeInTheDocument();
+  expect(items).not.toHaveBeenCalled();
+  expect(onFilter).toHaveBeenLastCalledWith(
+    expect.objectContaining({ search: { term: '', filters: { name: undefined } } }),
+    {
+      searchValid: false,
+    },
+  );
+  await user.type(screen.getByRole('textbox', { name: 'Product' }), 'Chair{Enter}');
+  expect(await screen.findByText('Chair')).toBeInTheDocument();
+  expect(items).toHaveBeenCalledTimes(1);
+  expect(items.mock.calls[0]?.[1].filters).toEqual([{ field: 'name', operator: 'CONTAIN', data: 'Chair' }]);
+  expect(onFilter).toHaveBeenLastCalledWith(expect.anything(), { searchValid: true });
+});
+
+it('waits for Search with applyOn "search", and setFilter / clearFilter replace the values', async () => {
+  const { user, ref } = setup({
+    ...base,
+    filter: { applyOn: 'search', search: { containFields: ['name'] } },
   });
   await screen.findByText('Chair');
-  expect(screen.getByLabelText('Filter by Name')).toBeInTheDocument();
-  await user.type(screen.getByRole('textbox', { name: 'Search…' }), 'desk');
-  expect(items).toHaveBeenCalledTimes(1);
-  await user.keyboard('{Enter}');
-  await waitFor(() => expect(items).toHaveBeenCalledTimes(2));
-  expect(items).toHaveBeenLastCalledWith(
-    expect.objectContaining({ quickSearch: { term: 'desk' }, pageNumber: 0 }),
-    expect.objectContaining({
-      filters: [
-        {
-          operator: 'OR',
-          data: [
-            { field: 'name', operator: 'CONTAIN', data: 'desk' },
-            { field: 'code', operator: 'EQUAL', data: 'desk' },
-          ],
-        },
-      ],
-    }),
-  );
-  await user.click(screen.getByRole('button', { name: /clear/i }));
-  await waitFor(() => expect(items).toHaveBeenCalledTimes(3));
+  const keyword = screen.getByRole('textbox', { name: 'Search…' });
+  await user.type(keyword, 'lamp');
+  expect(names()).toHaveLength(3);
+  await user.click(screen.getByRole('button', { name: 'Search' }));
+  await waitFor(() => expect(names()).toEqual(['Desk lamp']));
+  act(() => ref.current?.setFilter({ search: { term: 'chair' } }));
+  await waitFor(() => expect(names()).toEqual(['Chair']));
+  expect(keyword).toHaveValue('chair');
+  act(() => ref.current?.clearFilter());
+  await waitFor(() => expect(names()).toHaveLength(3));
+  expect(keyword).toHaveValue('');
 });
 
 it('offers actions for the selected rows and clears the selection', async () => {

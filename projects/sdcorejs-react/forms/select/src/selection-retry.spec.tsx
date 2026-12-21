@@ -21,7 +21,7 @@ it.each(modes)('%s offers SEARCH retry via Tab without editing, closing or submi
   const change = vi.fn(),
     selection = vi.fn(),
     submit = vi.fn();
-  const common = { label: 'Area', items: loader, onSdChange: change, onSdSelection: selection };
+  const common = { label: 'Area', items: loader, onSdChange: change, onSelection: selection };
   renderField(
     <StrictMode>
       <form

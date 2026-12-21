@@ -49,5 +49,5 @@ export interface SdRadioProps<T extends object = object> extends Pick<
   hyperlink?: string | null;
   onModelChange?: (value: SdRadioValue) => void;
   onSdChange?: (value: unknown) => void;
-  onSdSelection?: (event: SdRadioSelection<T>) => void;
+  onSelection?: (event: SdRadioSelection<T>) => void;
 }

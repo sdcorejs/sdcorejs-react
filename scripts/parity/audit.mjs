@@ -14,6 +14,21 @@ const strings = (list) =>
   new Set(list).size === list.length;
 const key = (s) => (s.angularPath ?? s.path) + '#' + s.name;
 const level = ['Pending', 'Partial', 'Verified'];
+// React drops the Sd prefix of events (sdCancel → onCancel), except where on<Name> is a DOM event (onSdChange).
+// See docs/conventions/react-controls.md, Event names and icons.
+const DOM_EVENTS = new Set([
+  'sdChange',
+  'sdFocus',
+  'sdBlur',
+  'sdKeydown',
+  'sdPaste',
+  'sdCompositionStart',
+  'sdCompositionEnd',
+]);
+export function eventProp(name) {
+  const bare = /^sd[A-Z]/.test(name) && !DOM_EVENTS.has(name) ? name.slice(2) : name;
+  return 'on' + bare[0].toUpperCase() + bare.slice(1);
+}
 const mapped = ['Partial', 'Implemented', 'Verified'];
 export function tasks(root) {
   const tasks = new Map();
@@ -53,8 +68,7 @@ function bindings(row, source, react, fail) {
     if (implemented.length && !react) fail('claimed ' + field + ' without React export');
     if (!react) continue;
     for (const name of names) {
-      const alias =
-        row.reactProperties?.[name] ?? (events ? 'on' + name[0].toUpperCase() + name.slice(1) : name);
+      const alias = row.reactProperties?.[name] ?? (events ? eventProp(name) : name);
       const prop = Object.hasOwn(react.props, alias) && react.props[alias];
       const present = !!prop && (!events || prop.callback);
       if (implemented.includes(name) !== present) fail('stale ' + field + ' mapping for ' + alias);

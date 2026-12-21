@@ -28,10 +28,10 @@ it('offers the action that fits the status', async () => {
   const cancel = vi.fn();
   const retry = vi.fn();
   const { rerender } = render(
-    <SdJobProgress state={{ id: '1', status: 'queued' }} onSdCancel={cancel} onSdRetry={retry} />,
+    <SdJobProgress state={{ id: '1', status: 'queued' }} onCancel={cancel} onRetry={retry} />,
   );
   await user.click(screen.getByRole('button', { name: 'Hủy' }));
-  rerender(<SdJobProgress state={{ id: '1', status: 'cancelled' }} onSdRetry={retry} />);
+  rerender(<SdJobProgress state={{ id: '1', status: 'cancelled' }} onRetry={retry} />);
   await user.click(screen.getByRole('button', { name: 'Thử lại' }));
   expect([cancel.mock.calls.length, retry.mock.calls.length]).toEqual([1, 1]);
   rerender(<SdJobProgress state={{ id: '1', status: 'failed' }} showActions={false} />);
@@ -49,7 +49,7 @@ it('follows a watched task and asks the service to cancel or retry', async () =>
   render(
     <SdServicesProvider>
       <Grab />
-      <SdJobProgress taskId="export" onSdCancel={stop} />
+      <SdJobProgress taskId="export" onCancel={stop} />
     </SdServicesProvider>,
   );
   expect(screen.queryByRole('progressbar')).toBeNull();

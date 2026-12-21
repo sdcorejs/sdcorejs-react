@@ -79,7 +79,7 @@ describe('selection form state', () => {
       required: true,
       onModelChange: changed,
       onSdChange: changed,
-      onSdSelection: changed,
+      onSelection: changed,
       validator,
     } as const;
     const view = render(<SdSelect {...props} model={0} />);
@@ -107,7 +107,7 @@ describe('selection form state', () => {
       multiple: true,
       onModelChange: edit,
       onSdChange: commit,
-      onSdSelection: commit,
+      onSelection: commit,
     };
     const view = render(<SdSelect {...props} model={0} />);
     act(() => ref.current?.open());
@@ -195,7 +195,7 @@ describe('selection form state', () => {
         items: [0, 1, 2],
         onModelChange: edit,
         onSdChange: emit,
-        onSdSelection: emit,
+        onSelection: emit,
       };
       const view = render(<SdSelect {...props} model={[0]} />);
       act(() => ref.current?.open());

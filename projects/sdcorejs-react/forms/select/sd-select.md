@@ -9,7 +9,7 @@ Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` in `versions/v1
 | `sd-select`, `valueModel` as `model` | `SdSelect<T extends object \| string \| number>` with controlled `model` | Silent external writes, 0 and false stay selected |
 | `valueField`, `displayField`, `disabledField` default empty | Typed nested paths, primitive fallback, Ant options with private keys | Search by value or display ignoring accents |
 | `multiple`, `showSelectAll` default false, `limit` 50 | Selected values retained beside one unselected page, bulk selection over enabled local matches | Preserve selections outside the search |
-| Change timing | `onModelChange` on edit, then `onSdChange` and `onSdSelection` once on changed close | Clear immediately emits null or [] and empty selection |
+| Change timing | `onModelChange` on edit, then `onSdChange` and `onSelection` once on changed close | Clear immediately emits null or [] and empty selection |
 | `clearable` true, required, disabled, viewed, form | Registered control, hint replaced by linked error, static view or inline edit trigger | No editing disabled, no required clear |
 | Lazy `SdSearch`, `cacheChecksum` | Independent VALUE and SEARCH reads with 500 ms search debounce, success cache and retry | Discard stale responses, preserve model on errors |
 | `virtualScroll` false, `itemSize` 36 | Six visible rows plus a buffer, uncapped results | Test boundaries, disabled choices and offscreen labels |
@@ -39,13 +39,13 @@ The two read channels expose frozen status snapshots. A failed VALUE takes prece
 
 In an open list a failed read adds a retry button before other commands. Press Tab in the field, then Enter to issue the failed request once and return focus to the editor. The popup stays open with the original query and value. Escape or Shift + Tab from the retry button dismisses the popup and restores field focus. A failed label lookup can also be retried beside the closed field. When another read is pending the loading state takes precedence.
 
-Use a real button or link when supplying `renderDataState`. Call its retry argument to run the current request. The default UI never displays the raw exception. Use `onSdReadStateChange` for application diagnostics. The [tests](src/selection-retry.spec.tsx) cover both channels, selection modes, form submission, focus and cleanup. At `/#select` choose “Giả lập lỗi tìm kho” to try a failed search.
+Use a real button or link when supplying `renderDataState`. Call its retry argument to run the current request. The default UI never displays the raw exception. Use `onReadStateChange` for application diagnostics. The [tests](src/selection-retry.spec.tsx) cover both channels, selection modes, form submission, focus and cleanup. At `/#select` choose “Giả lập lỗi tìm kho” to try a failed search.
 
 ## Filter conditions
 
 Pass a list of `operators`, the controlled `operator` and `onOperatorChange`. A single choice is synchronized once without a menu. Multiple choices show a trigger before the field. Alt + Down opens that menu. The [operator example](../../../../showcase/src/operator.tsx) uses a delivery zone with key zero.
 
-Selecting `NULL` or `NOT_NULL` reports the condition first. If the field has a value it then reports `onModelChange`, `onSdChange` and `onSdSelection` once, even when required. Single selection clears to null and multiple selection clears to an empty array. Zero and false are values. Other conditions keep the selection and focus the editor. A normal clear leaves the condition unchanged.
+Selecting `NULL` or `NOT_NULL` reports the condition first. If the field has a value it then reports `onModelChange`, `onSdChange` and `onSelection` once, even when required. Single selection clears to null and multiple selection clears to an empty array. Zero and false are values. Other conditions keep the selection and focus the editor. A normal clear leaves the condition unchanged.
 
 A condition that takes no data excludes the value from form submission and validation. Its trigger stays available in inline mode. An explicit disabled or readonly setting prevents changes to the condition. Parent writes do not emit a clear. See the [selection tests](src/select.operator.spec.tsx).
 

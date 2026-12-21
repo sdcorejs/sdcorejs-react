@@ -6,12 +6,12 @@ Compared with [Angular v19 components/data-state](https://github.com/sdcorejs/sd
 | --- | --- | --- |
 | `src/data-state.component.ts` and template | `SdDataState` defaults to success and renders children directly | A `renderState` callback receives the typed `$implicit`, `state`, `retry` and `action` for loading, empty, error, forbidden and success. Offline and not-found always use built-in content. |
 | `src/data-state.component.port.spec.ts` | `title`, `message`, `icon`, `compact`, `fullPage`, `retryLabel`, `actionLabel` | Nullish content uses localized defaults. Explicit empty title, message and icon hide them. Loading marks busy. Loading and empty announce politely. All error presentations alert. |
-| `src/data-state.extra-states.spec.ts` | `retryable`, `onSdRetry`, `onSdAction` | Callbacks have no payload. Offline retry listens for one online event per retryable offline interval. Unmount removes the listener. Buttons never submit a form. |
+| `src/data-state.extra-states.spec.ts` | `retryable`, `onRetry`, `onAction` | Callbacks have no payload. Offline retry listens for one online event per retryable offline interval. Unmount removes the listener. Buttons never submit a form. |
 
 ```tsx
 import { SdDataState } from '@sdcorejs/react/components/data-state';
 
-<SdDataState state="offline" retryable onSdRetry={() => location.reload()} />
+<SdDataState state="offline" retryable onRetry={() => location.reload()} />
 ```
 
 React render functions replace template directives. Ant Design glyphs stand in for default icons. Custom Material names need the corresponding font. App-wide icon configuration remains open.

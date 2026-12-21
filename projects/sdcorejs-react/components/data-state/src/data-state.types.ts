@@ -24,8 +24,8 @@ export interface SdDataStateProps {
   actionLabel?: string | null;
   compact?: boolean;
   fullPage?: boolean;
-  onSdRetry?: () => void;
-  onSdAction?: () => void;
+  onRetry?: () => void;
+  onAction?: () => void;
   renderState?: (context: SdDataStateTemplateContext) => ReactNode;
   /** Success content when no custom renderer is provided. */
   children?: ReactNode;

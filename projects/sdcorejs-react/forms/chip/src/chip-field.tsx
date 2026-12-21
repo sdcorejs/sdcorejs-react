@@ -1,7 +1,7 @@
 import { fieldFlag } from '../../models/src/field-flag.js';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Tooltip } from 'antd';
-import { CloseOutlined, ExclamationCircleFilled, LockOutlined } from '@ant-design/icons';
+import { GlyphCircleAlert, GlyphLock, GlyphX } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import type { SdFormControl } from '../../models/index.js';
 import { FieldLabel } from '../../label/src/label.component.js';
@@ -329,11 +329,11 @@ export function ChipField<V extends SdChipValue, M>({
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={() => remove(v)}
                           >
-                            <CloseOutlined aria-hidden="true" />
+                            <GlyphX aria-hidden="true" />
                           </button>
                         ) : (
                           <span title={lockedLabel}>
-                            <LockOutlined aria-hidden="true" />
+                            <GlyphLock aria-hidden="true" />
                           </span>
                         ))}
                     </span>
@@ -357,7 +357,7 @@ export function ChipField<V extends SdChipValue, M>({
               </div>
               {hideInlineError && error && (
                 <span className="sd-input__error" aria-hidden="true" title={error}>
-                  <ExclamationCircleFilled />
+                  <GlyphCircleAlert />
                 </span>
               )}
               {allowClear && (
@@ -371,7 +371,7 @@ export function ChipField<V extends SdChipValue, M>({
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={clear}
                 >
-                  <CloseOutlined aria-hidden="true" />
+                  <GlyphX aria-hidden="true" />
                 </button>
               )}
               {calendar?.toggle}

@@ -7,7 +7,7 @@ interface Item extends Omit<SdScanEvent, 'result'> {
 }
 interface PipelineOptions extends Pick<
   SdScanInputProps,
-  'duplicateWindow' | 'duplicate' | 'validate' | 'queueSize' | 'onSdScanError' | 'onSdScan'
+  'duplicateWindow' | 'duplicate' | 'validate' | 'queueSize' | 'onScanError' | 'onScan'
 > {
   enabled: boolean;
   accept: (code: string) => void;
@@ -35,7 +35,7 @@ export class ScanPipeline {
     if (!this.running) void this.run(item);
     else if (!this.waiting.offer(item, options.queueSize ?? 5)) {
       this.log.forget(code, at.getTime());
-      options.onSdScanError?.({ code, reason: 'queue-full' });
+      options.onScanError?.({ code, reason: 'queue-full' });
       options.refuse(code, at, 'queue-full', this.waiting.size + 1);
     }
   }
@@ -86,7 +86,7 @@ export class ScanPipeline {
         } catch (error) {
           if (signal.aborted) return;
           const options = this.current();
-          options.onSdScanError?.({ code, reason: 'validate-failed', error });
+          options.onScanError?.({ code, reason: 'validate-failed', error });
           options.refuse(code, at, 'validate-failed', count);
           return;
         }
@@ -98,9 +98,9 @@ export class ScanPipeline {
     const options = this.current();
     const event = { code, at, source, format, result };
     if (result.status === 'accepted') options.accept(code);
-    options.onSdScan?.(event);
+    options.onScan?.(event);
     if (result.status === 'rejected' || blocked)
-      options.onSdScanError?.({ code, reason: blocked ? 'duplicate' : 'rejected' });
+      options.onScanError?.({ code, reason: blocked ? 'duplicate' : 'rejected' });
     options.finish(event, count);
   }
 }

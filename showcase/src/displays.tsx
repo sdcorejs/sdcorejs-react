@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AppstoreOutlined } from '@ant-design/icons';
+import { IconLayoutGrid } from './icons.js';
 import {
   SdAvatar,
   SdAvatarGroup,
@@ -52,10 +52,10 @@ function Display({ path, name, control }: { path: Path; name: string; control: s
   <SdCard value="pickup">Tại cửa hàng</SdCard>
   <SdCard value="home">Tận nhà</SdCard>
 </SdCardGroup>`,
-    'data-state': `<SdDataState state="${flag ? 'offline' : 'success'}" retryable={${flag}} onSdRetry={reload} />`,
+    'data-state': `<SdDataState state="${flag ? 'offline' : 'success'}" retryable={${flag}} onRetry={reload} />`,
     highlight: `<SdHighlight text="Đà Nẵng • Quảng Nam" term="${flag ? 'nang' : 'nam'}" />`,
     inform: `<SdInform type="tip" title="Đã lưu bản nháp" closable={${flag}}
-  actionLabel="Hoàn tác" onSdAction={undo} />`,
+  actionLabel="Hoàn tác" onAction={undo} />`,
   };
   const previews = {
     avatar: (
@@ -93,9 +93,9 @@ function Display({ path, name, control }: { path: Path; name: string; control: s
       <SdDataState
         state={flag ? 'offline' : 'success'}
         retryable={flag}
-        onSdRetry={() => {
+        onRetry={() => {
           update(false);
-          log('onSdRetry');
+          log('onRetry');
         }}
       />
     ),
@@ -106,8 +106,8 @@ function Display({ path, name, control }: { path: Path; name: string; control: s
         title="Đã lưu bản nháp"
         closable={flag}
         actionLabel="Hoàn tác"
-        onSdAction={() => log('Đã hoàn tác')}
-        onSdClosed={() => log('Đã đóng')}
+        onAction={() => log('Đã hoàn tác')}
+        onClosed={() => log('Đã đóng')}
       />
     ),
   };
@@ -141,7 +141,7 @@ export const displayPages = sections.map(([path, name, description, control]) =>
   name,
   description,
   group: 'Thành phần',
-  icon: AppstoreOutlined,
+  icon: IconLayoutGrid,
   example: function DisplayPage() {
     return <Display path={path} name={name} control={control} />;
   },

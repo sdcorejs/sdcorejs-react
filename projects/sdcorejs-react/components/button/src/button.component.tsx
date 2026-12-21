@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Button, Tooltip } from 'antd';
-import { DownOutlined, LoadingOutlined } from '@ant-design/icons';
+import { GlyphChevronDown, GlyphLoading } from '../../icon/src/lucide.js';
 import { ActionPanel, focusItem, splitChildren } from './button-actions.js';
 import { colors, flag, icon, indicatorText, sizes, variants } from './button-adapter.js';
 import type { SdButtonProps, SdButtonType } from './button.types.js';
@@ -120,11 +120,11 @@ export function SdButton(props: SdButtonProps) {
       }}
     >
       <span className="sd-button__content">
-        {loading ? <LoadingOutlined className="sd-button__spinner" aria-hidden="true" /> : iconOnly && prefix}
+        {loading ? <GlyphLoading className="sd-button__spinner" aria-hidden="true" /> : iconOnly && prefix}
         {(title || label.length > 0) && <span className="sd-button__label">{title || label}</span>}
         {!loading && suffix}
         {hasActions && !iconOnly && !suffix && (
-          <DownOutlined className="sd-button__chevron" aria-hidden="true" />
+          <GlyphChevronDown className="sd-button__chevron" aria-hidden="true" />
         )}
       </span>
     </Button>

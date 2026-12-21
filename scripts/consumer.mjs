@@ -80,7 +80,7 @@ try {
  import { SdRadio, type SdRadioRef, type SdRadioValue } from '@sdcorejs/react/forms/radio'
  type RadioRow={id:number|boolean;title:string}
  export const flag:SdRadioValue=false
- export const NotificationGroup = <SdRadio<RadioRow> model={flag} items={[{id:false,title:'Off'},{id:0,title:'Immediate'}]} display="column" valueField="id" displayField="title" disabled="false" required="" viewed="inline" onSdSelection={({item})=>item?.title.trim()}/>
+ export const NotificationGroup = <SdRadio<RadioRow> model={flag} items={[{id:false,title:'Off'},{id:0,title:'Immediate'}]} display="column" valueField="id" displayField="title" disabled="false" required="" viewed="inline" onSelection={({item})=>item?.title.trim()}/>
  export function fieldIdentity(r:SdRadioRef<RadioRow>){return [r.id,r.labelId,r.errorId,r.autoId,r.visibleError,r.isViewed,r.viewedText,r.normalizedItems.length]}
  // @ts-expect-error a radio option requires a display field
  export const BadRadio = <SdRadio items={[]} valueField="key"/>
@@ -93,7 +93,7 @@ try {
  export const requiredCheckbox = <SdCheckbox required />
  type CityRow = { id: number, name: string }
  export const Lookup = () => <SdAutocomplete<CityRow> model={0} items={[{id:0,name:'Đà Nẵng'}]}
-   valueField="id" displayField="name" onSdSelection={event=>event.selectedItem?.name.trim()}
+   valueField="id" displayField="name" onSelection={event=>event.selectedItem?.name.trim()}
    ref={(field: SdAutocompleteRef<CityRow>|null)=>{field?.selected?.id.toFixed()}} />
  // @ts-expect-error an autocomplete commits one key at a time
  export const multiLookup = <SdAutocomplete model={[0]} />
@@ -162,7 +162,7 @@ try {
  import {SdScanDecoderContext, SdScanInput, SD_SCAN_FORMATS, type SdScanValidator, type SdScanDecoder} from '@sdcorejs/react/forms/scan-input'
  const checkCode:SdScanValidator=async (code,ctx)=>({status:code && !ctx.signal.aborted?'accepted':'rejected',message:String(ctx.count)})
  const scanner:SdScanDecoder={isSupported:async()=>true, detect:async()=>[{rawValue:'A',format:'qr_code'}]}
- export const Scan = <SdScanDecoderContext value={scanner}><SdScanInput validate={checkCode} onSdScan={event=>event.at.getTime()} formats={SD_SCAN_FORMATS}/></SdScanDecoderContext>
+ export const Scan = <SdScanDecoderContext value={scanner}><SdScanInput validate={checkCode} onScan={event=>event.at.getTime()} formats={SD_SCAN_FORMATS}/></SdScanDecoderContext>
  // @ts-expect-error unsupported decoder format
  export const badFormat = <SdScanInput formats={['QR']}/>
  // @ts-expect-error validator returns a typed decision
@@ -223,7 +223,9 @@ try {
  import { SdTime, type SdTimeModelValue, SdDateTimePickerAdapter, type SdTimePickerAdapter, type SdTimeConstraints, type SdTimeValidationError, type SdTimeParts, sdParseTime, sdNormalizeTime, sdTimeToMinutes, sdValidateTime } from '@sdcorejs/react/forms/time'
  import { SdTimeRange, sdNormalizeTimeRange, sdValidateTimeRange, type SdTimeRangeConstraints, type SdTimeRangeModelValue, type SdTimeRangeValue, type SdTimeRangeValidationError } from '@sdcorejs/react/forms/time-range'
  import { sdIsEmpty } from '@sdcorejs/react/utilities/data-state'
- import { SdTable, type SdTableOption } from '@sdcorejs/react/components/table'
+ import { SdTable, SdConvertToPagingReq, type SdTableOption, type SdTableRef } from '@sdcorejs/react/components/table'
+ import { SdQueryBar, type SdQuery, type SdQueryField } from '@sdcorejs/react/components/query-bar'
+ import { SdQueryBuilder, filterToTokens, filterToTree, treeToFilter, type SdQueryBuilderField } from '@sdcorejs/react/components/query-builder'
  import { SdTree } from '@sdcorejs/react/components/tree'
  import { SdModal } from '@sdcorejs/react/components/modal'
  import { SdSideDrawer } from '@sdcorejs/react/components/side-drawer'
@@ -305,7 +307,7 @@ try {
  export const job = new SdTaskService({random:()=>0.5}).watch<{file:string}>({id:'export',source:exportSource}).value.state.result?.file.trim()
  export const Job = () => <p>{useSdTask<{file:string}>('export')?.state.result?.file}</p>
  export const Layouts = () => <>
-  <SdBreadcrumb items={trail} maxItems={3} onSdItemActivate={(item,event)=>{event.preventDefault();item.url?.trim()}} />
+  <SdBreadcrumb items={trail} maxItems={3} onItemActivate={(item,event)=>{event.preventDefault();item.url?.trim()}} />
   <SdSection title="Order" collapsible="" onCollapsedChange={folded=>folded.valueOf()} ref={(r:SdSectionRef|null)=>r?.toggleCollapse()}>
    <SdSectionItem label="Total" labelWidth="auto"><SdView display={0} renderValue={({display})=>String(display)} /></SdSectionItem>
   </SdSection>
@@ -316,7 +318,7 @@ try {
   <SdSplitter ref={(r:SdSplitterRef|null)=>r?.setLayout(layoutState)}><SdSplitterPanel panelId="list" size={240} unit="px" /><SdSplitterPanel /></SdSplitter>
   <SdAnchor hideNavOnMobile="false"><SdAnchorItem title="Contact" itemKey="contact">Body</SdAnchorItem></SdAnchor>
   <SdQuickAction opened message="1 selected" action={<SdButton title="Print" />} />
-  <SdJobProgress state={{id:'a',status:'running'}} mode="compact" onSdCancel={()=>undefined} />
+  <SdJobProgress state={{id:'a',status:'running'}} mode="compact" onCancel={()=>undefined} />
   <SdWindow title="Order" ref={(r:SdWindowRef|null)=>{if(r?.isOpened)r.minimize()}} beforeClose={()=>true}>Body</SdWindow>
   <SdModalResizable title="Order" />
  </>
@@ -352,6 +354,24 @@ try {
  }
  // @ts-expect-error fields must refer to a member of the row
  const invalidField: SdTableOption<RecordRow>['rowKey'] = 'another'
+ const regions = [{id:'n',name:'North'}]
+ export const filtered: SdTableOption<RecordRow> = {
+   type:'server', columns:[{field:'label', title:'Customer', type:'string', filter:{operator:{enable:true}}}],
+   items: async (req, paging) => ({items:[], total: req.search?.term.length ?? paging.filters?.length ?? 0}),
+   onFilter: (req, {searchValid}) => { if (searchValid) req.search?.filters['region'] },
+   filter: {mode:'query-bar', applyOn:'search', savedFilters:{key:'customers'}, queryBar:{editor:'popover', pinned:['region']},
+     search:{containFields:['label'], filters:[{field:'region', title:'Region', type:'values', required:true, option:{items:regions, valueField:'id', displayField:'name'}}]}},
+ }
+ export const resetTable = (ref: SdTableRef<RecordRow>|null) => { ref?.setFilter({search:{term:'a'}}); ref?.clearFilter() }
+ export const paging = SdConvertToPagingReq({search:{term:'a',filters:{}}, columnOperator:{}, rawColumnFilter:{}, pageNumber:0, pageSize:20}, {columns:[], search:{containFields:['label']}})
+ // @ts-expect-error applyOn is 'commit' or 'search'
+ export const badApply: SdTableOption<RecordRow>['filter'] = {applyOn:'blur'}
+ const queryFields: SdQueryField<RecordRow>[] = [{key:'label', label:'Customer', type:'string', operators:true, required:true}]
+ export const Bar = () => <SdQueryBar<RecordRow> option={{fields:queryFields, showSearch:true, applyOn:'commit', onApply:(q:SdQuery<RecordRow>)=>q.filters.length}} />
+ const builderFields: SdQueryBuilderField[] = [{key:'label', label:'Customer', type:'string'}, {key:'total', label:'Total', type:'number', compareGroup:'money'}]
+ export const Rules = () => <SdQueryBuilder option={{fields:builderFields, comparisonMode:'value-or-field', onValueChange:f=>filterToTokens(treeToFilter(filterToTree(f)), builderFields).length}} />
+ // @ts-expect-error builder fields have a known type
+ export const badBuilder: SdQueryBuilderField = {key:'x', label:'X', type:'text'}
  export function useRecords() {
    const api=useSdApi()
    return (signal:AbortSignal)=>api.get<RecordRow[]>('/records',{signal})
@@ -548,7 +568,7 @@ try {
     build: {
       write: false,
       lib: { entry: join(cwd, 'small.js'), formats: ['es'] },
-      rolldownOptions: { external: /^(react(-dom)?|antd|@ant-design\/icons|@sdcorejs\/utils)(\/|$)/ },
+      rolldownOptions: { external: /^(react(-dom)?|antd|lucide-react|@sdcorejs\/utils)(\/|$)/ },
     },
   });
   const chunks = [result].flat().flatMap((r) => r.output.filter((x) => x.type === 'chunk'));

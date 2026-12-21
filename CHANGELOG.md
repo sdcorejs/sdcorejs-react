@@ -4,6 +4,17 @@
 
 The first version on npm. Install it with `npm install @sdcorejs/react antd@^6.7.4`. The repository is now `sdcorejs/sdcorejs-react` and the showcase is at https://sdcorejs.github.io/sdcorejs-react/. Changes since the 0.1.0-beta.0 preview follow.
 
+Breaking changes since `1.0.0-beta.0` on npm:
+
+- **Table filters**, ported from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. `filter.quickSearch` is now `filter.search` (`containFields`, `equalFields`, `placeholder`, `filters`, `hideTerm`). The loader reads the keyword from `request.search.term` instead of `request.quickSearch`. `onFilter` receives `{ searchValid }` as a second argument, and `items()` is not called while a required field is empty. A text column filter applies on Enter or when the field is left, not on every key.
+- **Icons**: `@ant-design/icons` is replaced by `lucide-react`, now a dependency. Material and Ant icon names keep working through a name map; an unknown name shows a question mark. Icons inside Ant Design's own components are unchanged.
+- **Event names** lose the `Sd` prefix: `onSdCancel` → `onCancel`, `onSdRetry` → `onRetry`, also `onSelection`, `onReadStateChange`, `onClosed`, `onFocusForceBlur`, `onScan`, `onScanError`, `onCloseError`, `onAction`, `onAdd`, `onUndo` and `onItemActivate`. Names that would clash with DOM events keep it: `onSdChange`, `onSdFocus`, `onSdBlur`, `onSdKeydown`, `onSdPaste`, `onSdCompositionStart` and `onSdCompositionEnd`.
+
+Added since `1.0.0-beta.0`:
+
+- `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.
+- `SdQueryBar` from `@sdcorejs/react/components/query-bar` and `SdQueryBuilder` from `@sdcorejs/react/components/query-builder`.
+
 Changed defaults, worth a visual check in applications that use the preview:
 
 - New colors, IBM Plex Sans first in the font stack, control heights of 28, 36 and 44 px, 8 px control corners and one focus indicator: an outline with a gap on buttons and choices, and a primary edge inside a soft ring on text editors. The `control-ring-error-focus` color token holds the deeper ring of a focused invalid editor. The library does not ship the font. Load it in the application, or the system font is used.
@@ -40,7 +51,7 @@ Added:
 - `renderLabel` for `SdSelect`, `SdAutocomplete`, `SdTime` and `SdTimeRange`, and `renderView` for the two time fields.
 - Flags such as `disabled` and `required` accept an empty string and text such as `"false"` in the segmented, switch, text area, time, tree selection, select and autocomplete fields.
 - More icon names work in every component, including Lucide names.
-- `SdTable`: a filter bar (`filter.mode`), quick search (`filter.quickSearch`), actions for selected rows (`selector.actions`, `selector.message`) and phone cards (`mobile`).
+- `SdTable`: actions for selected rows (`selector.actions`, `selector.message`) and phone cards (`mobile`). The filters are listed above.
 - `SdInput.prefix`, `SdTree.selectionCounts` and common periods in `SdDateRange`.
 
 Fixed:

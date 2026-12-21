@@ -1,7 +1,7 @@
 import { FieldLabel } from '../../label/src/label.component.js';
 import { useEffect, useId, useImperativeHandle, useRef, type ComponentRef } from 'react';
 import { Input, Tooltip } from 'antd';
-import { ExclamationCircleOutlined } from '@ant-design/icons';
+import { GlyphCircleAlert } from '../../../components/icon/src/lucide.js';
 import { NumberUtilities } from '@sdcorejs/utils/fns';
 import { useSdI18n } from '../../../core/index.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
@@ -144,7 +144,7 @@ export function SdTextarea({ ref, ...props }: SdTextareaProps) {
             </span>
             {hideInlineError && (
               <Tooltip title={error}>
-                <ExclamationCircleOutlined className="sd-input__error" aria-hidden="true" />
+                <GlyphCircleAlert className="sd-input__error" aria-hidden="true" />
               </Tooltip>
             )}
           </>
