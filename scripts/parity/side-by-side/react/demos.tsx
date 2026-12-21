@@ -77,7 +77,7 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
       items={p.items}
       maxItems={p.maxItems}
       ariaLabel={p.ariaLabel}
-      onSdItemActivate={(item, event) => {
+      onItemActivate={(item, event) => {
         on('activate', item.url ?? item.label);
         event.preventDefault();
         if (item.url) navigate(item.url);
@@ -187,8 +187,8 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
       title={p.title}
       message={p.message}
       showActions={p.showActions}
-      onSdCancel={() => on('cancel')}
-      onSdRetry={() => on('retry')}
+      onCancel={() => on('cancel')}
+      onRetry={() => on('retry')}
     />
   ),
   window: (p) => (
@@ -202,8 +202,8 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
         hideClose={p.hideClose}
         beforeClose={p.beforeClose}
         disableEscapeClose={p.disableEscapeClose}
-        onSdClosed={() => on('closed')}
-        onSdCloseError={(error) => on('closeError', (error as Error).message)}
+        onClosed={() => on('closed')}
+        onCloseError={(error) => on('closeError', (error as Error).message)}
         onEditingChanged={(value) => on('editing', value)}
         footerRight={
           <button type="button" onClick={() => on('save')}>
@@ -221,7 +221,7 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
     <lib.SdModalResizable
       ref={ref as unknown as React.Ref<lib.SdWindowRef>}
       title={p.title}
-      onSdClosed={() => on('closed')}
+      onClosed={() => on('closed')}
     >
       <label>
         Tên <input />

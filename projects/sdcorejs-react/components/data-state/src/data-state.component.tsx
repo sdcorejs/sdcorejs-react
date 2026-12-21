@@ -1,13 +1,13 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import {
-  InboxOutlined,
-  ExclamationCircleOutlined,
-  LockOutlined,
-  ReloadOutlined,
-  SearchOutlined,
-  DisconnectOutlined,
-  InfoCircleOutlined,
-} from '@ant-design/icons';
+  GlyphCircleAlert,
+  GlyphInbox,
+  GlyphInfo,
+  GlyphLock,
+  GlyphRefreshCw,
+  GlyphSearch,
+  GlyphWifiOff,
+} from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { SdButton } from '../../button/index.js';
 import type { SdDataStateProps } from './data-state.types.js';
@@ -22,14 +22,14 @@ const defaults = {
 };
 const icons = new Map(
   Object.entries({
-    autorenew: <ReloadOutlined />,
-    inbox: <InboxOutlined />,
-    error_outline: <ExclamationCircleOutlined />,
-    lock: <LockOutlined />,
-    wifi_off: <DisconnectOutlined />,
-    search_off: <SearchOutlined />,
-    refresh: <ReloadOutlined />,
-    search: <SearchOutlined />,
+    autorenew: <GlyphRefreshCw />,
+    inbox: <GlyphInbox />,
+    error_outline: <GlyphCircleAlert />,
+    lock: <GlyphLock />,
+    wifi_off: <GlyphWifiOff />,
+    search_off: <GlyphSearch />,
+    refresh: <GlyphRefreshCw />,
+    search: <GlyphSearch />,
   }),
 );
 
@@ -46,16 +46,16 @@ export function SdDataState({
   actionLabel,
   compact,
   fullPage,
-  onSdAction,
-  onSdRetry,
+  onAction,
+  onRetry,
   renderState,
   children,
 }: SdDataStateProps) {
   const { t } = useSdI18n();
-  const latest = useRef(onSdRetry);
+  const latest = useRef(onRetry);
   useLayoutEffect(() => {
-    latest.current = onSdRetry;
-  }, [onSdRetry]);
+    latest.current = onRetry;
+  }, [onRetry]);
   const listen = state === 'offline' && !!retryable;
   useEffect(() => {
     if (!listen || typeof window === 'undefined') return;
@@ -64,13 +64,13 @@ export function SdDataState({
     return () => window.removeEventListener('online', retry);
   }, [listen]);
 
-  const retry = () => onSdRetry?.();
-  const action = () => onSdAction?.();
+  const retry = () => onRetry?.();
+  const action = () => onAction?.();
   if (renderState && state !== 'offline' && state !== 'not-found')
     return <>{renderState({ $implicit: state, state, retry, action })}</>;
   if (state === 'success') return <>{children}</>;
   const name = icon ?? defaults[state];
-  const glyph = icons.get(name) ?? <InfoCircleOutlined />;
+  const glyph = icons.get(name) ?? <GlyphInfo />;
   const polite = state === 'loading' || state === 'empty';
   return (
     <section
@@ -103,7 +103,7 @@ export function SdDataState({
           {retryable && (
             <SdButton
               type="outline"
-              prefixIcon={<ReloadOutlined />}
+              prefixIcon={<GlyphRefreshCw />}
               title={retryLabel || t('core.component.data-state.retry')}
               onClick={retry}
             />

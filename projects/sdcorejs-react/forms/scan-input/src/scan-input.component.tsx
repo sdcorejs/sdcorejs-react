@@ -1,15 +1,15 @@
 import { useId, useState, useRef, useLayoutEffect, useImperativeHandle, type KeyboardEvent } from 'react';
 import {
-  BarcodeOutlined,
-  CameraOutlined,
-  PushpinFilled,
-  PushpinOutlined,
-  CheckCircleOutlined,
-  CloseCircleOutlined,
-  LoadingOutlined,
-  UndoOutlined,
-  SyncOutlined,
-} from '@ant-design/icons';
+  GlyphBarcode,
+  GlyphCamera,
+  GlyphCircleCheck,
+  GlyphCircleX,
+  GlyphLoading,
+  GlyphPin,
+  GlyphPinFilled,
+  GlyphRefreshCw,
+  GlyphRotateCcw,
+} from '../../../components/icon/src/lucide.js';
 import { Button } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { SdBadge } from '../../../components/badge/index.js';
@@ -175,7 +175,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
     show(undefined);
     setHistory((items) => items.filter((entry) => entry.id !== feedback.id));
     pipeline.current?.undo(feedback.event);
-    props.onSdUndo?.(feedback.event);
+    props.onUndo?.(feedback.event);
     focus();
   }
   function keydown(e: KeyboardEvent<HTMLInputElement>) {
@@ -244,7 +244,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
       <div className="sd-scan-input__bar" data-camera-only={camera.only}>
         {!camera.only && (
           <>
-            <BarcodeOutlined className="sd-scan-input__icon" aria-hidden="true" />
+            <GlyphBarcode className="sd-scan-input__icon" aria-hidden="true" />
             <input
               id={id}
               name={field.name}
@@ -315,7 +315,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
                   if (!keep) focus();
                 }}
               >
-                {keep ? <PushpinFilled aria-hidden="true" /> : <PushpinOutlined aria-hidden="true" />}
+                {keep ? <GlyphPinFilled aria-hidden="true" /> : <GlyphPin aria-hidden="true" />}
               </button>
             )}
           </>
@@ -325,7 +325,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
             size={camera.only ? buttonSize : 'small'}
             {...(camera.only ? {} : { color: 'default' as const, variant: 'filled' as const })}
             className="sd-scan-input__camera-button"
-            icon={<CameraOutlined aria-hidden="true" />}
+            icon={<GlyphCamera aria-hidden="true" />}
             ref={cameraButton}
             id={camera.only ? id : undefined}
             aria-label={cameraTitle}
@@ -362,20 +362,20 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
           <>
             <span aria-hidden="true" className="sd-scan-input__message" title={announced}>
               {active === 'accepted' ? (
-                <CheckCircleOutlined />
+                <GlyphCircleCheck />
               ) : active === 'validating' ? (
-                <LoadingOutlined />
+                <GlyphLoading />
               ) : active === 'duplicate' ? (
-                <SyncOutlined />
+                <GlyphRefreshCw />
               ) : (
-                <CloseCircleOutlined />
+                <GlyphCircleX />
               )}{' '}
               {announced}
             </span>
             {props.undoable && feedback.event && active !== 'rejected' && (
               <Button
                 size="small"
-                icon={<UndoOutlined aria-hidden="true" />}
+                icon={<GlyphRotateCcw aria-hidden="true" />}
                 disabled={!enabled}
                 data-autoid={suffix('undo')}
                 onClick={undo}
@@ -429,7 +429,7 @@ export function SdScanInput({ ref, ...props }: SdScanInputProps) {
         onOpenChange={(open) => {
           if (!open) camera.close();
         }}
-        onSdClosed={focus}
+        onClosed={focus}
       >
         {camera.visible && (
           <div className="sd-scan-input__camera">

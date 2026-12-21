@@ -668,12 +668,17 @@ test('sort, filter and select across pages, then cascade a tree branch', async (
   await expect(page.locator('.feedback')).toContainText('2 / 4');
   await table.getByText('Khách hàng', { exact: true }).click();
   await expect(table.getByText('An Bình')).toBeVisible();
-  await table.getByLabel('Lọc theo Khách hàng').fill('Mai');
+  // A text filter applies on Enter or when the field is left, as in Angular.
+  const filter = table.getByLabel('Lọc theo Khách hàng');
+  await filter.fill('Mai');
+  await expect(table.getByText('An Bình')).toBeVisible();
+  await filter.press('Enter');
   await expect(table.getByText('An Bình')).toHaveCount(0);
   await expect(table.getByText('Mai Chi')).toBeVisible();
   await inspect(page);
-  await table.getByRole('button', { name: 'Xóa nội dung tìm kiếm' }).click();
-  await expect(table.getByLabel('Lọc theo Khách hàng')).toHaveValue('');
+  await filter.fill('');
+  await filter.press('Enter');
+  await expect(filter).toHaveValue('');
   await expect(table.getByText('An Bình')).toBeVisible();
   await page.goto('/#tree');
   const root = page.getByRole('checkbox', { name: 'Việt Nam' });
@@ -969,7 +974,7 @@ test('overlays retain focus on a veto and restore the invoker after close', asyn
     await inspect(page);
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
-    await expect(page.locator('.feedback')).toHaveText('onSdClosed × 1');
+    await expect(page.locator('.feedback')).toHaveText('onClosed × 1');
     await expect(trigger).toBeFocused();
   }
 });
@@ -995,8 +1000,9 @@ for (const product of [false, true]) {
     const rows = table.locator('.row-open');
     await expect(rows).not.toHaveCount(0);
     const total = await rows.count();
-    await demo.getByRole('button', { name: 'Thêm điều kiện' }).click();
-    await page.getByRole('menuitem', { name: 'Trạng thái' }).click();
+    const query = demo.getByRole('combobox', { name: 'Tìm theo tên hoặc mã' });
+    await query.click();
+    await page.getByRole('option', { name: 'Trạng thái' }).click();
     await dialog.getByRole('button', { name: 'Ngừng', exact: true }).click();
     await expect(dialog).toHaveCount(0);
     await expect(demo.getByRole('button', { name: 'Trạng thái Ngừng' })).toBeVisible();
@@ -1004,11 +1010,12 @@ for (const product of [false, true]) {
     await inspect(page);
     await demo.getByRole('button', { name: 'Xoá bộ lọc Trạng thái' }).click();
     await expect(rows).toHaveCount(total);
-    const query = demo.getByRole('textbox', { name: 'Tìm theo tên hoặc mã' });
     await query.fill('xxx');
+    await query.press('Enter');
     await expect(rows).toHaveCount(0);
+    await expect(demo.getByRole('button', { name: 'Sửa từ khoá xxx' })).toBeVisible();
     await inspect(page);
-    await demo.getByRole('button', { name: 'Xóa từ khóa tìm kiếm' }).click();
+    await demo.getByRole('button', { name: 'Xoá từ khoá' }).click();
     await expect(query).toBeFocused();
     await expect(rows).toHaveCount(total);
     await demo.getByRole('button', { name: 'Giả lập lỗi' }).click();

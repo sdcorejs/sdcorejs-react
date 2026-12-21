@@ -1,6 +1,6 @@
 import { SdLabel } from '../../../forms/label/index.js';
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { CheckOutlined, DownOutlined, StopOutlined } from '@ant-design/icons';
+import { GlyphBan, GlyphCheck, GlyphChevronDown } from '../../icon/src/lucide.js';
 import type { Color } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { useSdFormControl } from '../../../forms/models/index.js';
@@ -204,7 +204,7 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
               }}
               onClick={() => setDraft({ ...draft, color: v })}
             >
-              {v === draft.color && <CheckOutlined aria-hidden="true" />}
+              {v === draft.color && <GlyphCheck aria-hidden="true" />}
             </button>
           ))}
         </div>
@@ -241,7 +241,7 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
                   tabIndex={selectedIcon === v ? 0 : -1}
                   onClick={() => setDraft({ ...draft, icon: v })}
                 >
-                  {v ? <BadgeIcon icon={v} /> : <StopOutlined />}
+                  {v ? <BadgeIcon icon={v} /> : <GlyphBan />}
                 </button>
               ))}
             </div>
@@ -300,7 +300,7 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
         ) : (
           placeholder
         )}
-        <DownOutlined aria-hidden="true" />
+        <GlyphChevronDown aria-hidden="true" />
       </button>
       {panel}
       {(error || props.helperText) && (

@@ -43,7 +43,7 @@ function setup(initial: SdSelectValue = null, source: Item[] | SdSearch<Item> = 
           set(next);
         }}
         onSdChange={change}
-        onSdSelection={selection}
+        onSelection={selection}
       />
     );
   }

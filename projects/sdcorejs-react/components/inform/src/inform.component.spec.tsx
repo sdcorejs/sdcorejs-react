@@ -13,9 +13,9 @@ it('keeps projected tips non-live and close independent from action', () => {
         type={tip ? 'tip' : null}
         error
         closable
-        onSdClosed={close}
+        onClosed={close}
         actionLabel="Run"
-        onSdAction={action}
+        onAction={action}
         title="Alert"
       >
         {tip ? <b>Custom</b> : null}

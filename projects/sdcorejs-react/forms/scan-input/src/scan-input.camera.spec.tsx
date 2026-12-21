@@ -77,7 +77,7 @@ it('never requests permission on mount, falls back to manual entry with a null p
   const fail = vi.fn();
   render(
     <SdScanDecoderContext value={null}>
-      <SdScanInput ref={ref} camera="only" onSdScanError={fail} />
+      <SdScanInput ref={ref} camera="only" onScanError={fail} />
     </SdScanDecoderContext>,
   );
   expect(await screen.findByText(/Chưa có quyền/)).toBeVisible();
@@ -95,7 +95,7 @@ it('emits one trimmed camera code with its format and stops all tracks on succes
   const { unmount } = render(
     <ConfigProvider theme={{ token: { motion: false } }}>
       <SdScanDecoderContext value={decoder(detect)}>
-        <SdScanInput formats={['qr_code']} onSdScan={scan} />
+        <SdScanInput formats={['qr_code']} onScan={scan} />
       </SdScanDecoderContext>
     </ConfigProvider>,
   );
@@ -143,7 +143,7 @@ it('handles a permission refusal without substituting a scan event', async () =>
   });
   const fail = vi.fn(),
     scan = vi.fn();
-  render(<SdScanInput camera="only" decoder={decoder()} onSdScanError={fail} onSdScan={scan} />);
+  render(<SdScanInput camera="only" decoder={decoder()} onScanError={fail} onScan={scan} />);
   fireEvent.click(await camera());
   expect(await screen.findByText(/Chưa có quyền/)).toBeVisible();
   expect(fail).toHaveBeenCalledExactlyOnceWith({ code: null, reason: 'camera-denied', error: denied });
@@ -165,7 +165,7 @@ it('switches devices, discards a pending frame and releases the new stream on ma
   );
   render(
     <ConfigProvider theme={{ token: { motion: false } }}>
-      <SdScanInput camera="only" decoder={decoder(detect)} onSdScan={send} />
+      <SdScanInput camera="only" decoder={decoder(detect)} onScan={send} />
     </ConfigProvider>,
   );
   fireEvent.click(await camera());
@@ -192,7 +192,7 @@ it('reads a continuous code once until the frame clears and stops when disabled'
     .mockResolvedValueOnce([hit])
     .mockResolvedValueOnce([])
     .mockResolvedValue([hit]);
-  const props = { decoder: decoder(detect), onSdScan: send, cameraContinuous: true };
+  const props = { decoder: decoder(detect), onScan: send, cameraContinuous: true };
   const { rerender } = render(<SdScanInput {...props} />);
   fireEvent.click(await camera());
   await waitFor(() => expect(send).toHaveBeenCalledTimes(2), { timeout: 3000 });
@@ -209,7 +209,7 @@ it('treats a failed capability check as unsupported even if the decoder throws a
     .fn<SdScanDecoder['isSupported']>()
     .mockResolvedValueOnce(true)
     .mockRejectedValue(new DOMException('Probe', 'NotAllowedError'));
-  render(<SdScanInput decoder={{ ...decoder(), isSupported: support }} onSdScanError={report} />);
+  render(<SdScanInput decoder={{ ...decoder(), isSupported: support }} onScanError={report} />);
   fireEvent.click(await camera());
   await waitFor(() => expect(report).toHaveBeenCalledExactlyOnceWith({ code: null, reason: 'unsupported' }));
   expect(request).not.toHaveBeenCalled();
@@ -224,7 +224,7 @@ it('cancels overlapping starts before permission and restores focus even before 
   const report = vi.fn();
   const { promise, reply } = pendingSupport();
   const support = vi.fn<SdScanDecoder['isSupported']>().mockResolvedValueOnce(true).mockReturnValue(promise);
-  render(<SdScanInput ref={ref} decoder={{ ...decoder(), isSupported: support }} onSdScanError={report} />);
+  render(<SdScanInput ref={ref} decoder={{ ...decoder(), isSupported: support }} onScanError={report} />);
   const trigger = await camera();
   trigger.focus();
   fireEvent.click(trigger);
@@ -252,7 +252,7 @@ it('ignores the original background capability answer after a newer camera open 
       ref={ref}
       camera="only"
       decoder={{ ...decoder(), isSupported: support }}
-      onSdScanError={report}
+      onScanError={report}
     />,
   );
   await act(async () => ref.current?.openCamera());
@@ -276,7 +276,7 @@ it('does not start a device after disabling or replacing an in-flight decoder', 
     .mockResolvedValueOnce(true)
     .mockReturnValueOnce(first.promise)
     .mockReturnValueOnce(second.promise);
-  const props = { decoder: { ...decoder(), isSupported: probe }, onSdScanError: report };
+  const props = { decoder: { ...decoder(), isSupported: probe }, onScanError: report };
   const { rerender } = render(<SdScanInput {...props} />);
   fireEvent.click(await camera());
   rerender(<SdScanInput {...props} disabled />);
@@ -301,7 +301,7 @@ it('stops an active camera on Escape and returns focus to the camera-only trigge
   const report = vi.fn();
   render(
     <ConfigProvider theme={{ token: { motion: false } }}>
-      <SdScanInput camera="only" decoder={decoder()} onSdScanError={report} />
+      <SdScanInput camera="only" decoder={decoder()} onScanError={report} />
     </ConfigProvider>,
   );
   const trigger = await camera();

@@ -40,3 +40,11 @@ For a new port, compare the SD control with the same control in the running show
 Check the [record, booking and keyboard selection scenarios](../../e2e/ant-fields.spec.ts) against the built theme. For a filled selection, check the indicator against the selected background, including the first and last item in a scrolling group. The [provider tests](../../projects/sdcorejs-react/core/provider.spec.tsx) check the default palette, its contrast and the values passed to Ant Design.
 
 Use [the browser regression suite](../../e2e/visual-controls.spec.ts) to check the shared controls. Keep exceptions local and explain their purpose. A visual difference alone does not justify changing a public prop, callback order, keyboard interaction, validation, localization or persisted value.
+
+## Event names and icons
+
+The product owner set these rules on 2026-12-21, before 1.0.0.
+
+- An Angular output `(sdX)` becomes `onX`: `(sdCancel)` → `onCancel`, `(sdRetry)` → `onRetry`, `(sdClosed)` → `onClosed`, `(sdSelection)` → `onSelection`. `(modelChange)` stays `onModelChange`.
+- The `Sd` prefix stays only where the plain name is a React DOM event that fires at another time: `onSdChange` (on commit, not on every keystroke), `onSdFocus`, `onSdBlur`, `onSdKeydown`, `onSdPaste`, `onSdCompositionStart` and `onSdCompositionEnd`.
+- Icons are Lucide (`lucide-react`). Components draw them through `components/icon/src/lucide.tsx`, which keeps Ant Design's `anticon` class on the wrapper so Ant Design's icon spacing applies. A string icon name resolves through `glyph()`: Material names map to Lucide with the aliases of Angular `SdIcon` (`SD_DEFAULT_LUCIDE_ALIASES` at 085d4788d), Lucide names stay, an unknown name shows a question mark. `fontSet` still selects a Material font the application loads. Angular defaults to Material; React defaults to Lucide.

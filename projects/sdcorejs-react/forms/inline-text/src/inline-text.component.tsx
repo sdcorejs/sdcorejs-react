@@ -1,5 +1,5 @@
 import { useImperativeHandle, useRef, useState, type ComponentPropsWithRef } from 'react';
-import { CloseOutlined, EditOutlined } from '@ant-design/icons';
+import { GlyphPencil, GlyphX } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import type { SdInlineTextProps } from './inline-text.types.js';
 
@@ -39,7 +39,7 @@ export function InlineEditor({
         }}
       />
       {chrome === 'standalone' && !focused && !disabled && !readOnly && (
-        <EditOutlined className="sd-inline-text__hint" aria-hidden="true" />
+        <GlyphPencil className="sd-inline-text__hint" aria-hidden="true" />
       )}
       {clearable && !!value && !disabled && !readOnly && (
         <button
@@ -62,7 +62,7 @@ export function InlineEditor({
             clear();
           }}
         >
-          <CloseOutlined aria-hidden="true" />
+          <GlyphX aria-hidden="true" />
         </button>
       )}
     </span>

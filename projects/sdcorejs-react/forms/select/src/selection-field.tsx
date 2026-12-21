@@ -3,7 +3,7 @@ import { FieldLabel } from '../../label/src/label.component.js';
 import { useLayoutEffect, useRef } from 'react';
 import type { CompositionEventHandler, KeyboardEventHandler, ReactNode } from 'react';
 import { Tooltip } from 'antd';
-import { EditOutlined, CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import { GlyphCircleAlert, GlyphPencil, GlyphX } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
@@ -162,7 +162,7 @@ export function SelectionField<T, V>({
                   aria-describedby={id + '-view' + (error ? ' ' + id + '-error' : '')}
                   onClick={openPanel}
                 >
-                  <EditOutlined aria-hidden="true" />
+                  <GlyphPencil aria-hidden="true" />
                 </button>
               </div>
               {open && query && (
@@ -188,13 +188,13 @@ export function SelectionField<T, V>({
                 if (inline) trigger.current?.focus({ preventScroll: true });
               }}
             >
-              <CloseOutlined aria-hidden="true" />
+              <GlyphX aria-hidden="true" />
             </button>
           )}
           {extra}
           {error && hideInlineError && (
             <Tooltip title={error}>
-              <ExclamationCircleOutlined className="sd-input__error" aria-hidden="true" />
+              <GlyphCircleAlert className="sd-input__error" aria-hidden="true" />
             </Tooltip>
           )}
         </div>

@@ -29,7 +29,7 @@ describe('SdSelect', () => {
             setValue(next);
           }}
           onSdChange={(next) => calls.push(['sd', next])}
-          onSdSelection={(next) => calls.push(next)}
+          onSelection={(next) => calls.push(next)}
         />
       );
     }

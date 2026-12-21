@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { FormOutlined } from '@ant-design/icons';
+import { IconSquarePen } from './icons.js';
 import {
   SdCheckbox,
   SdButton,
@@ -83,7 +83,7 @@ export function Example() {
       </>
     );
   }
-  return { path, name, description, group: 'Biểu mẫu', icon: FormOutlined, example: Example };
+  return { path, name, description, group: 'Biểu mẫu', icon: IconSquarePen, example: Example };
 }
 const channels = [
   { id: 0, name: 'Email' },
@@ -214,7 +214,7 @@ function NotificationSchedule() {
           model={mode}
           onModelChange={change}
           onSdChange={() => count((n) => n + 1)}
-          onSdSelection={({ item }) => record(item?.title ?? 'Chưa chọn')}
+          onSelection={({ item }) => record(item?.title ?? 'Chưa chọn')}
         />
         <SdButton title="Kiểm tra" type="outline" onClick={() => form.markAllAsTouched()} />
         <Toggle label="Khóa lựa chọn" value={disabled} set={lock} />

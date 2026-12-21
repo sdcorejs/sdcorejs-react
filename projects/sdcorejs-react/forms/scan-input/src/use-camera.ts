@@ -22,7 +22,7 @@ export const SdScanDecoderContext = createContext<SdScanDecoder | null | undefin
 
 type CameraProps = Pick<
   SdScanInputProps,
-  'camera' | 'formats' | 'decoder' | 'cameraContinuous' | 'onSdScanError'
+  'camera' | 'formats' | 'decoder' | 'cameraContinuous' | 'onScanError'
 > & {
   enabled: boolean;
   send: (code: string, format: SdScanFormat) => void;
@@ -122,7 +122,7 @@ export function useCamera(props: CameraProps) {
     close();
     if (!denied) available(false);
     warn(true);
-    latest.current.onSdScanError?.({
+    latest.current.onScanError?.({
       code: null,
       reason: denied ? 'camera-denied' : 'unsupported',
       ...(error === undefined ? {} : { error }),

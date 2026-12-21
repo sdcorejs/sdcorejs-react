@@ -300,7 +300,7 @@ Frontend development stack:
 - React DOM.
 - TypeScript strict mode.
 - Ant Design.
-- @ant-design/icons.
+- lucide-react (library icons; `@ant-design/icons` only in the showcase header).
 - Vite.
 - Sass.
 - ESLint.

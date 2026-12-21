@@ -32,7 +32,7 @@ describe('SdRadio', () => {
             setValue(v);
           }}
           onSdChange={(v) => events.push(['sd', v])}
-          onSdSelection={(event) => events.push(event)}
+          onSelection={(event) => events.push(event)}
         />
       );
     }

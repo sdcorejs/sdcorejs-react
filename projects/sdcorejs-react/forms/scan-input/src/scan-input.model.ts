@@ -74,7 +74,7 @@ export interface SdScanContext {
   readonly signal: AbortSignal;
 }
 
-/** One scan and its result, emitted by `onSdScan` and `onSdUndo`. */
+/** One scan and its result, emitted by `onScan` and `onUndo`. */
 export interface SdScanEvent {
   readonly code: string;
   readonly format?: SdScanFormat;
@@ -88,7 +88,7 @@ export interface SdScanEvent {
 export type SdScanErrorReason =
   'rejected' | 'duplicate' | 'validate-failed' | 'queue-full' | 'camera-denied' | 'unsupported';
 
-/** Payload of `onSdScanError`. */
+/** Payload of `onScanError`. */
 export interface SdScanError {
   /** The code, or `null` for a camera error. */
   readonly code: string | null;

@@ -36,7 +36,7 @@ it('keeps candidate edits local and emits model, change and selection only for d
           set(v);
         }}
         onSdChange={(v) => events.push(['change', v])}
-        onSdSelection={(v) => events.push(['selection', v.selectedItem])}
+        onSelection={(v) => events.push(['selection', v.selectedItem])}
       />
     );
   }

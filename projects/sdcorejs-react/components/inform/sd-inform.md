@@ -5,7 +5,7 @@ Compared with [Angular v19 components/inform](https://github.com/sdcorejs/sdcore
 | Angular evidence | React API | Behavior to check |
 | --- | --- | --- |
 | `src/inform.component.ts`, `inform-tip.spec.ts` | `SdInform` defaults to primary, default type and live | Flags win in primary, secondary, info, success, warning, error order. Tip or live false gives a note. Warning and error otherwise alert. Remaining banners have status semantics. |
-| `src/inform.component.html`, `inform-content.spec.ts` | `children`, `action`, `actionLabel`, `closable`, `onSdClosed`, `onSdAction` | Children replace title, description and actions. An action node overrides the label. Built-in action and close stop propagation and emit native events. Close dismisses until remount. |
+| `src/inform.component.html`, `inform-content.spec.ts` | `children`, `action`, `actionLabel`, `closable`, `onClosed`, `onAction` | Children replace title, description and actions. An action node overrides the label. Built-in action and close stop propagation and emit native events. Close dismisses until remount. |
 | `src/inform.component.spec.ts` | `lineClamp` | Positive limits show a localized toggle on overflow greater than 1px. Expansion and resize update the control. |
 
 ```tsx

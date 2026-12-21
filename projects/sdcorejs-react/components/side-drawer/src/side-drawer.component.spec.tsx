@@ -8,7 +8,7 @@ it('keeps a refused drawer open, then closes once', async () => {
     closed = vi.fn(),
     guard = vi.fn<() => boolean>().mockReturnValueOnce(false).mockReturnValue(true);
   render(
-    <SdSideDrawer ref={ref} title="Details" onSdClosed={closed} beforeClose={guard}>
+    <SdSideDrawer ref={ref} title="Details" onClosed={closed} beforeClose={guard}>
       Record
     </SdSideDrawer>,
   );

@@ -19,8 +19,8 @@ export interface SdJobProgressProps {
   /** Offer cancel while the job runs and retry when it stopped. Defaults to true. */
   showActions?: FieldFlag;
   /** After taskId was asked to cancel. With state, the owner does the work here. */
-  onSdCancel?: () => void;
-  onSdRetry?: () => void;
+  onCancel?: () => void;
+  onRetry?: () => void;
 }
 
 /** Status of one long-running job. It renders nothing while there is no state. */
@@ -30,8 +30,8 @@ export function SdJobProgress({
   mode = 'bar',
   title: name,
   message: note,
-  onSdCancel,
-  onSdRetry,
+  onCancel,
+  onRetry,
   ...props
 }: SdJobProgressProps) {
   const { t } = useSdI18n();
@@ -95,7 +95,7 @@ export function SdJobProgress({
                     title={t('core.component.job-progress.cancel')}
                     onClick={() => {
                       void task?.cancel();
-                      onSdCancel?.();
+                      onCancel?.();
                     }}
                   />
                 </span>
@@ -108,7 +108,7 @@ export function SdJobProgress({
                     title={t('core.component.job-progress.retry')}
                     onClick={() => {
                       task?.retry();
-                      onSdRetry?.();
+                      onRetry?.();
                     }}
                   />
                 </span>

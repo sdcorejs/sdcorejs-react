@@ -9,6 +9,8 @@ export * from './data-state/index.js';
 export * from './highlight/index.js';
 export * from './inform/index.js';
 export * from './operator/index.js';
+export * from './query-bar/index.js';
+export * from './query-builder/index.js';
 export * from './modal/index.js';
 export * from './side-drawer/index.js';
 export * from './view/index.js';

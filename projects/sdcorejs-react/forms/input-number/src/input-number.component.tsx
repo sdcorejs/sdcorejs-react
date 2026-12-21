@@ -1,7 +1,7 @@
 import { FieldLabel } from '../../label/src/label.component.js';
 import { useId, useEffect, useRef, useState, useImperativeHandle } from 'react';
 import { Input, Tooltip, type InputRef } from 'antd';
-import { CloseOutlined, ExclamationCircleOutlined } from '@ant-design/icons';
+import { GlyphCircleAlert, GlyphX } from '../../../components/icon/src/lucide.js';
 import { useSdCore } from '../../../core/index.js';
 import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
 import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
@@ -265,9 +265,9 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
           onFocus={() => {
             if (!disabled) {
               props.onSdFocus?.();
-              if (props.onSdFocusForceBlur) {
+              if (props.onFocusForceBlur) {
                 blur();
-                props.onSdFocusForceBlur();
+                props.onFocusForceBlur();
               }
             }
           }}
@@ -291,12 +291,12 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={clear}
                 >
-                  <CloseOutlined aria-hidden="true" />
+                  <GlyphX aria-hidden="true" />
                 </button>
               )}
               {error && props.hideInlineError && (
                 <Tooltip title={error}>
-                  <ExclamationCircleOutlined className="sd-input__error" aria-hidden="true" />
+                  <GlyphCircleAlert className="sd-input__error" aria-hidden="true" />
                 </Tooltip>
               )}
               {props.suffix}

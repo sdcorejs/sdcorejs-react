@@ -233,6 +233,14 @@
       "types": "./dist/components/operator/index.d.ts",
       "import": "./dist/components/operator/index.js"
     },
+    "./components/query-bar": {
+      "types": "./dist/components/query-bar/index.d.ts",
+      "import": "./dist/components/query-bar/index.js"
+    },
+    "./components/query-builder": {
+      "types": "./dist/components/query-builder/index.d.ts",
+      "import": "./dist/components/query-builder/index.js"
+    },
     "./components/modal": {
       "types": "./dist/components/modal/index.d.ts",
       "import": "./dist/components/modal/index.js"
@@ -359,10 +367,10 @@
     }
   },
   "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "antd": "^6.7.4",
-    "exceljs": "^4.4.0"
+    "exceljs": "^4.4.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
   },
   "peerDependenciesMeta": {
     "exceljs": {
@@ -371,7 +379,7 @@
   },
   "dependencies": {
     "@sdcorejs/utils": "1.3.2",
-    "@ant-design/icons": "6.3.4"
+    "lucide-react": "1.94.0"
   },
   "scripts": {
     "build": "vite build && tsc -p tsconfig.json && sass --style=compressed --no-source-map sd-core.scss dist/assets/css/sd-core.css"

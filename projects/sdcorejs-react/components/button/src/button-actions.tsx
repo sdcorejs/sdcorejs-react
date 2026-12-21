@@ -1,4 +1,4 @@
-import { CheckSquareOutlined, BorderOutlined } from '@ant-design/icons';
+import { GlyphSquare, GlyphSquareCheck } from '../../icon/src/lucide.js';
 import { Tooltip } from 'antd';
 import {
   Children,
@@ -46,7 +46,7 @@ export function SdButtonItem(props: SdButtonItemProps) {
     >
       {checked != null && (
         <span className="sd-button__check" aria-hidden="true">
-          {checked ? <CheckSquareOutlined /> : <BorderOutlined />}
+          {checked ? <GlyphSquareCheck /> : <GlyphSquare />}
         </span>
       )}
       {icon(prefixIcon, fontSet)}

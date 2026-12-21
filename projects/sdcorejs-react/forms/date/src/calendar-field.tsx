@@ -1,7 +1,7 @@
 import { fieldFlag } from '../../models/src/field-flag.js';
 import { InlineCalendar } from './inline-calendar.js';
 import type { RefObject, ReactNode } from 'react';
-import { CalendarOutlined, CloseOutlined, ExclamationCircleFilled } from '@ant-design/icons';
+import { GlyphCalendar, GlyphCircleAlert, GlyphX } from '../../../components/icon/src/lucide.js';
 import { Input, type InputRef } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
@@ -92,7 +92,7 @@ export function CalendarField(params: CalendarFieldProps) {
   };
   const indicator = error && props.hideInlineError && (
     <span className="sd-input__error" aria-hidden="true" title={error}>
-      <ExclamationCircleFilled />
+      <GlyphCircleAlert />
     </span>
   );
   const details = (error || helperText) && (
@@ -148,7 +148,7 @@ export function CalendarField(params: CalendarFieldProps) {
                 trigger.current?.focus();
               }}
             >
-              <CloseOutlined aria-hidden="true" />
+              <GlyphX aria-hidden="true" />
             </button>
           )}
           <input type="hidden" name={field.name} value={base} disabled={disabled} />
@@ -226,7 +226,7 @@ export function CalendarField(params: CalendarFieldProps) {
                     input.current?.focus();
                   }}
                 >
-                  <CloseOutlined aria-hidden="true" />
+                  <GlyphX aria-hidden="true" />
                 </button>
               )}
               <button
@@ -239,7 +239,7 @@ export function CalendarField(params: CalendarFieldProps) {
                 aria-controls={panelId}
                 onClick={params.panel ? params.close : open}
               >
-                <CalendarOutlined aria-hidden="true" />
+                <GlyphCalendar aria-hidden="true" />
               </button>
             </>
           }

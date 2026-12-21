@@ -35,8 +35,8 @@ export interface OverlayProps {
   hideClose?: boolean;
   disableBackdropClose?: boolean;
   beforeClose?: () => boolean | Promise<boolean>;
-  onSdClosed?: () => void;
-  onSdCloseError?: (error: unknown) => void;
+  onClosed?: () => void;
+  onCloseError?: (error: unknown) => void;
   children?: ReactNode;
   /**
    * Actions at the end of the dialog. They stay in view while the content scrolls.
@@ -48,18 +48,18 @@ export function useVisibility({
   ref,
   open,
   onOpenChange,
-  onSdCloseError,
-  onSdClosed,
+  onCloseError,
+  onClosed,
   beforeClose,
 }: Omit<OverlayProps, 'title'>) {
   const [internal, update] = useState(false);
   const visible = open ?? internal;
   const pending = useRef<Promise<boolean> | undefined>(undefined);
-  const latest = useRef({ onOpenChange, onSdCloseError });
+  const latest = useRef({ onOpenChange, onCloseError });
   const cycle = useRef<object>({});
   const closing = useRef(false);
   useLayoutEffect(() => {
-    latest.current = { onOpenChange, onSdCloseError };
+    latest.current = { onOpenChange, onCloseError };
   });
   useLayoutEffect(() => {
     if (visible) closing.current = true;
@@ -92,7 +92,7 @@ export function useVisibility({
           return true;
         },
         (error: unknown) => {
-          if (token === cycle.current) latest.current.onSdCloseError?.(error);
+          if (token === cycle.current) latest.current.onCloseError?.(error);
           return false;
         },
       )
@@ -115,7 +115,7 @@ export function useVisibility({
   function afterOpenChange(next: boolean) {
     if (!next && !visible && closing.current) {
       closing.current = false;
-      onSdClosed?.();
+      onClosed?.();
     }
   }
   return { visible, close, afterOpenChange };

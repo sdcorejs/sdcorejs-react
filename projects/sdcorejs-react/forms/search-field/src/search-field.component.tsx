@@ -1,5 +1,5 @@
 import { useImperativeHandle, useRef, type KeyboardEventHandler, type ReactNode, type Ref } from 'react';
-import { CloseOutlined, SearchOutlined } from '@ant-design/icons';
+import { GlyphSearch, GlyphX } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 
 export type SdSearchFieldSize = 'xs' | 'sm' | 'md';
@@ -58,7 +58,7 @@ export function SdSearchField({
         input.current?.focus();
       }}
     >
-      <SearchOutlined className="sd-search-field__icon" aria-hidden="true" />
+      <GlyphSearch className="sd-search-field__icon" aria-hidden="true" />
       <input
         ref={input}
         id={id}
@@ -84,7 +84,7 @@ export function SdSearchField({
           aria-label={clearLabel || t('core.form.search-field.clear')}
           onClick={onCleared}
         >
-          <CloseOutlined aria-hidden="true" />
+          <GlyphX aria-hidden="true" />
         </button>
       )}
       {end != null && <span data-sd-search-end="">{end}</span>}

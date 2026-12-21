@@ -136,13 +136,11 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     props.onSdChange?.(next);
     if (Array.isArray(next)) {
       const payload = { multiple: true, values: next, selectedItems: source.resolve(next) };
-      props.onSdSelection?.(
-        next.length ? payload : { ...payload, value: undefined, selectedItem: undefined },
-      );
+      props.onSelection?.(next.length ? payload : { ...payload, value: undefined, selectedItem: undefined });
     } else {
       const values = next === null ? [] : [next];
       const items = source.resolve(values);
-      props.onSdSelection?.({
+      props.onSelection?.({
         multiple: false,
         values,
         selectedItems: items,

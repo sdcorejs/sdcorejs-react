@@ -187,7 +187,7 @@ function Entry({
       width={product ? '440px' : 'sm'}
       footer={footer}
       disableBackdropClose={false}
-      onSdClosed={done}
+      onClosed={done}
       beforeClose={() => {
         if (busy) return false;
         if (state === 'remove') {
@@ -279,7 +279,7 @@ function Records({ product }: { product: boolean }) {
       sort: { enable: true },
       filter: {
         mode: 'query-bar',
-        quickSearch: { containFields: ['name', 'alias', 'code'], placeholder: 'Tìm theo tên hoặc mã' },
+        search: { containFields: ['name', 'alias', 'code'], placeholder: 'Tìm theo tên hoặc mã' },
       },
       paginate: { pageSize: 5, pages: [5, 10, 20] },
       mobile: {
@@ -366,7 +366,7 @@ function Records({ product }: { product: boolean }) {
         />
       </div>
       {message && (
-        <SdInform key={message} title={message} color="success" closable onSdClosed={() => notify('')} />
+        <SdInform key={message} title={message} color="success" closable onClosed={() => notify('')} />
       )}
       <SdTable ref={table} option={option} autoId={product ? 'products' : 'customers'} />
       <p className="note">

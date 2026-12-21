@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Tooltip } from 'antd';
-import { InfoCircleOutlined } from '@ant-design/icons';
+import { GlyphInfo } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { tooltipContainer } from '../../../components/popup/src/tooltip-container.js';
 
@@ -39,7 +39,7 @@ function LabelHelp({ label, text }: { label: string; text: string }) {
           }
         }}
       >
-        <InfoCircleOutlined aria-hidden="true" />
+        <GlyphInfo aria-hidden="true" />
       </button>
     </Tooltip>
   );

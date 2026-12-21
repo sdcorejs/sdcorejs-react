@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P09-RELEASE-1.0.0.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P06-FILTERS.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -28,7 +28,7 @@ The [helper checkpoint](checkpoints/P05-HELPERS.md) adds the rest of P05: direct
 
 The [comparison checkpoint](checkpoints/P05-COMPARISON.md) ran the components and services of these two checkpoints side by side with Angular, found and fixed deviations in React, and completed 20 reviews. The display components, the modal and the side drawer have not run side by side yet. The [Pages checkpoint](checkpoints/P09-PAGES-VISUAL-LANGUAGE.md) put this work and the visual language on the public showcase.
 
-The table, query bar and query builder wait until the owner has finished them in the Angular package. Work on every other package first.
+The [filter checkpoint](checkpoints/P06-FILTERS.md) ported the table filters, `SdQueryBar` and `SdQueryBuilder` from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. P06-015, P06-016 and P06-017 stay partial: the table settings, persistence, URL sync, export, tree, grouping and aggregates are open.
 
 See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdAnchor, SdAnchorItem, SdJobProgress, SdQuickAction, SdSectionItem, SdSplitterPanel, SdStep, SdTab, SdView, SdChip, SdChipCalendar, SdCheckbox, SdDate, SdDateRange, SdDatetime, SdInput, SdInputColor, SdInputNumber, SdLabel, SdInlineText, SdRadio and SdSearchField. Their parent controls retain separate statuses. Of the 267 verified symbols, the comparison added 175, most of them services and helpers. The other 92 include 22 shared form contracts, three select footer types, 17 scan model and decoder exports, the thirteen form components, the HEX color pattern, the date range value type, the search size type, four calendar chip types, the tree key normalizer, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
 

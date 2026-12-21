@@ -17,7 +17,7 @@ export default defineConfig({
     sourcemap: true,
     minify: false,
     rolldownOptions: {
-      external: /^(react(-dom)?|antd|@ant-design\/icons|@sdcorejs\/utils|exceljs)(\/|$)/,
+      external: /^(react(-dom)?|antd|lucide-react|@sdcorejs\/utils|exceljs)(\/|$)/,
       output: { chunkFileNames: 'shared/[name]-[hash].js' },
     },
   },

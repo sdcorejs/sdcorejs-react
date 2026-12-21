@@ -10,7 +10,7 @@ Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b`, `versions/v19/
 | `format` inherited, `precision` 3 | ISO or Vietnamese grouping, numeric sign policy | Preserve zero, reject malformed input |
 | Paste at selection | Prefer configured separators, accept either format, truncate fraction | No binary rounding or edits on rejection |
 | Edit and clear | `onModelChange` then `onSdChange`, explicit clear ends with `onCleared` | No duplicate change on blur |
-| Focus and Enter | `onSdFocus`, `onSdFocusForceBlur`, `onKeyupEnter` text, `onSdBlur` numeric | Blur on Enter opt-in |
+| Focus and Enter | `onSdFocus`, `onFocusForceBlur`, `onKeyupEnter` text, `onSdBlur` numeric | Blur on Enter opt-in |
 | Form, min, max, required, validators | Preserve out-of-range values, linked validation error on touch | Disabled and readonly guard edits |
 
 ```tsx

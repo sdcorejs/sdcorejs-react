@@ -6,6 +6,8 @@ export interface PopupPanelProps {
   autoId?: string;
   /** Accessible name of the dialog. */
   label: string;
+  /** `menu` for a list of actions. @defaultValue 'dialog' */
+  role?: 'dialog' | 'menu';
   /** Selector of the control inside the panel's parent. The panel opens under it. */
   anchor: string;
   /** Receives focus when the panel opens. Defaults to the first field, then the first control. */
@@ -18,7 +20,13 @@ export interface PopupPanelProps {
   children: ReactNode;
 }
 
-function position(anchor: HTMLElement, panel: HTMLElement, matchWidth: boolean, cover: boolean) {
+function position(
+  anchor: HTMLElement,
+  panel: HTMLElement,
+  matchWidth: boolean,
+  cover: boolean,
+  limit = Infinity,
+) {
   const rect = anchor.getBoundingClientRect();
   const { clientWidth, clientHeight } = anchor.ownerDocument.documentElement;
   if (matchWidth) panel.style.minWidth = Math.min(rect.width, clientWidth - 16) + 'px';
@@ -29,7 +37,7 @@ function position(anchor: HTMLElement, panel: HTMLElement, matchWidth: boolean, 
   const needed = panel.scrollHeight + 2;
   let room = down ? below : above;
   if (cover && room < needed && clientHeight - 16 >= needed) room = needed;
-  panel.style.maxHeight = Math.min(clientHeight - 16, Math.max(128, room)) + 'px';
+  panel.style.maxHeight = Math.min(limit, clientHeight - 16, Math.max(128, room)) + 'px';
   const { width, height } = panel.getBoundingClientRect();
   const top = down ? rect.bottom + 6 : rect.top - 6 - height;
   panel.style.left = Math.max(8, Math.min(rect.left, clientWidth - width - 8)) + 'px';
@@ -45,6 +53,42 @@ function reveal(panel: HTMLElement, target: HTMLElement) {
 }
 
 const stops = 'button:not(:disabled),input:not(:disabled),a[href],[tabindex="0"]';
+/** `popover` value of a top-layer panel, or nothing where the browser lacks the API. */
+export const sdPopoverMode =
+  typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
+    ? ('manual' as const)
+    : undefined;
+/**
+ * Keeps an open panel in the browser top layer under its anchor, outside every clipping ancestor, while it
+ * stays in place in the DOM. Give the panel `popover={sdPopoverMode}` and `position: fixed; inset: auto`.
+ */
+export function useAnchoredPopover(
+  panel: RefObject<HTMLElement | null>,
+  anchor: RefObject<HTMLElement | null>,
+  open: boolean,
+  { matchWidth = false, limit = Infinity }: { matchWidth?: boolean; limit?: number } = {},
+) {
+  useLayoutEffect(() => {
+    const node = panel.current;
+    const control = anchor.current;
+    if (!open || !node || !control) return;
+    node.showPopover?.();
+    const move = () => position(control, node, matchWidth, false, limit);
+    move();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(move);
+    observer?.observe(control);
+    observer?.observe(node);
+    const doc = node.ownerDocument;
+    doc.defaultView?.addEventListener('resize', move);
+    doc.addEventListener('scroll', move, true);
+    return () => {
+      observer?.disconnect();
+      doc.defaultView?.removeEventListener('resize', move);
+      doc.removeEventListener('scroll', move, true);
+      node.hidePopover?.();
+    };
+  }, [panel, anchor, open, matchWidth, limit]);
+}
 
 /**
  * A non-modal dialog under a field. The browser top layer keeps it above dialogs and outside every
@@ -59,6 +103,7 @@ export function PopupPanel({
   focused,
   matchWidth = false,
   cover = false,
+  role = 'dialog',
   close,
   children,
 }: PopupPanelProps) {
@@ -125,12 +170,10 @@ export function PopupPanel({
       id={id}
       ref={panel}
       className={'sd-popup ' + className}
-      role="dialog"
+      role={role}
       data-autoid={autoId ? autoId + '-panel' : undefined}
       aria-label={label}
-      popover={
-        typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype ? 'manual' : undefined
-      }
+      popover={sdPopoverMode}
       onKeyDown={navigate}
       onFocus={(event) => reveal(event.currentTarget, event.target)}
     >

@@ -1,13 +1,19 @@
-import { NumberUtilities, Utilities } from '@sdcorejs/utils/fns';
-import type { NestedKeyOf, PagingReq } from '@sdcorejs/utils/models';
+import { NumberUtilities } from '@sdcorejs/utils/fns';
+import type { NestedKeyOf } from '@sdcorejs/utils/models';
 import type {
   SdTableColumn,
   SdTableFilterRequest,
   SdTableOption,
-  SdTableOptionQuickSearch,
   SdTableServerHasMoreResult,
   SdTableServerTotalResult,
 } from './table.types.js';
+import {
+  createSearchMatcher,
+  fieldValue,
+  matchesColumnFilter,
+  type TableFilterDateTime,
+} from './filter/filter-request.js';
+import type { TableFilterState } from './filter/filter-fields.js';
 
 export type TableRow<T> = { key: string; item: T; display: Map<string, string> };
 export type TablePage<T> = { rows: TableRow<T>[]; total?: number; hasMore: boolean };
@@ -17,15 +23,7 @@ export const booleanText = <T>(column: SdTableColumn<T>, value: boolean) => {
   const option = column.type === 'boolean' ? column.option : undefined;
   return value ? option?.displayOnTrue || 'True' : option?.displayOnFalse || 'False';
 };
-export const isFiltered = (value: unknown) => value !== undefined && value !== null && value !== '';
-
-export function fieldValue(item: unknown, field: string): unknown {
-  try {
-    return Utilities.getNestedValue(item, field);
-  } catch {
-    return undefined;
-  }
-}
+export { fieldValue };
 
 /** Identity is local to a mounted table, never shared between roots. */
 export function createRowKey() {
@@ -78,24 +76,22 @@ export async function prepareRows<T extends object>(
     );
   return rows;
 }
-export function initialRequest<T>(option: SdTableOption<T>): SdTableFilterRequest<T> {
+/** The first request: page size, no sort, and the filter values to start with. */
+export function initialRequest<T>(
+  option: SdTableOption<T>,
+  filters: TableFilterState,
+): SdTableFilterRequest<T> {
   const size = option.paginate?.pageSize;
   const request: SdTableFilterRequest<T> = {
     pageSize: size && Number.isSafeInteger(size) && size > 0 ? size : 20,
     pageNumber: 0,
     orderBy: '',
-    columnOperator: {},
-    rawColumnFilter: {},
-    rawExternalFilter: {},
+    columnOperator: { ...filters.columnOperator } as SdTableFilterRequest<T>['columnOperator'],
+    rawColumnFilter: { ...filters.columnFilter } as SdTableFilterRequest<T>['rawColumnFilter'],
     visibledColumns: option.columns.filter((column) => !column.hidden && !column.invisible),
   };
-  if (option.filter?.quickSearch && !option.filter.disabled) request.quickSearch = { term: '' };
-  if (!option.filter?.disabled)
-    for (const { field, filter } of option.columns) {
-      if (filter?.disabled) continue;
-      if (filter?.default !== undefined) request.rawColumnFilter[field] = filter.default;
-      if (filter?.operator?.default) request.columnOperator[field] = filter.operator.default;
-    }
+  if (option.filter?.search && !option.filter.disabled)
+    request.search = { term: filters.search.term, filters: { ...filters.search.filters } };
   return request;
 }
 export function sortRequest<T>(
@@ -106,134 +102,31 @@ export function sortRequest<T>(
   const orderDirection = current === 'DESC' ? undefined : current === 'ASC' ? 'DESC' : 'ASC';
   return { ...request, pageNumber: 0, orderDirection, orderBy: orderDirection ? field : '' };
 }
-export function pagingRequest<T>(
-  request: SdTableFilterRequest<T>,
-  columns: SdTableColumn<T>[],
-  quickSearch?: SdTableOptionQuickSearch<T>,
-): PagingReq<T> {
-  const { pageNumber, pageSize, orderBy, orderDirection, rawColumnFilter, columnOperator } = request;
-  const filters: NonNullable<PagingReq<T>['filters']> = [];
-  for (const { field, type } of columns) {
-    const data = rawColumnFilter[field];
-    if (data === undefined || data === null || data === '') continue;
-    if (type === 'boolean')
-      filters.push({
-        field,
-        operator: 'EQUAL',
-        data: data === true || data === 1 || data === 'true' || data === '1',
-      });
-    else
-      filters.push({
-        field,
-        operator: columnOperator[field] ?? (type === 'string' ? 'CONTAIN' : 'EQUAL'),
-        data,
-      });
-  }
-  const term = request.quickSearch?.term.trim();
-  const fields = [
-    ...[...new Set(quickSearch?.containFields)].map((field) => ({ field, operator: 'CONTAIN' as const })),
-    ...[...new Set(quickSearch?.equalFields)].map((field) => ({ field, operator: 'EQUAL' as const })),
-  ];
-  if (term && fields.length)
-    filters.push({ operator: 'OR', data: fields.map((item) => ({ ...item, data: term })) });
-  return {
-    pageNumber,
-    pageSize,
-    orders: orderBy && orderDirection ? [{ field: orderBy, direction: orderDirection }] : [],
-    filters,
-  };
-}
-const prefixes = {
-  '>=': 'GREATER_OR_EQUAL',
-  '<=': 'LESS_OR_EQUAL',
-  '>': 'GREATER_THAN',
-  '<': 'LESS_THAN',
-} as const;
-function matches<T>(item: T, column: SdTableColumn<T>, request: SdTableFilterRequest<T>) {
-  const { field, type } = column;
-  const filter = request.rawColumnFilter[field];
-  if (filter == null || filter === '') return true;
-  const raw = fieldValue(item, field);
-  if (raw == null || raw === '') return false;
-  let operator = request.columnOperator[field];
-  if (type === 'number') {
-    const text = String(filter).trim();
-    const prefix = Object.keys(prefixes).find((key) => text.startsWith(key));
-    if (prefix) operator = prefixes[prefix as keyof typeof prefixes];
-    const target = NumberUtilities.parseFiniteNumber(text.slice(prefix?.length ?? 0), { trim: true });
-    if (target === null) return true;
-    const value = NumberUtilities.parseFiniteNumber(raw, { trim: true });
-    if (value === null) return false;
-    switch (operator) {
-      case 'NOT_EQUAL':
-        return value !== target;
-      case 'GREATER_THAN':
-        return value > target;
-      case 'LESS_THAN':
-        return value < target;
-      case 'GREATER_OR_EQUAL':
-        return value >= target;
-      case 'LESS_OR_EQUAL':
-        return value <= target;
-      default:
-        return value === target;
-    }
-  }
-  const target = String(filter).trim().toLowerCase();
-  const value = String(raw).trim().toLowerCase();
-  if (type === 'boolean')
-    return target === 'true' || target === '1'
-      ? value === 'true' || value === '1'
-      : value === 'false' || value === '0';
-  switch (operator) {
-    case 'EQUAL':
-      return value === target;
-    case 'NOT_EQUAL':
-      return value !== target;
-    case 'NOT_CONTAIN':
-      return !value.includes(target);
-    case 'START_WITH':
-      return value.startsWith(target);
-    case 'END_WITH':
-      return value.endsWith(target);
-    default:
-      return value.includes(target);
-  }
-}
-function matchesQuickSearch<T>(
-  item: T,
-  quickSearch: SdTableOptionQuickSearch<T> | undefined,
-  request: SdTableFilterRequest<T>,
-) {
-  const term = request.quickSearch?.term.trim().toLowerCase();
-  const { containFields = [], equalFields = [] } = quickSearch ?? {};
-  if (!term || !(containFields.length + equalFields.length)) return true;
-  const text = (field: string) => String(fieldValue(item, field) ?? '').toLowerCase();
-  return (
-    containFields.some((field) => text(field).includes(term)) ||
-    equalFields.some((field) => text(field) === term)
-  );
-}
 function sortable(value: unknown, type: SdTableColumn['type']) {
   if (value == null || value === '') return null;
-  return type === 'number'
-    ? NumberUtilities.parseFiniteNumber(value, { trim: true, allowBoolean: true })
-    : String(value);
+  if (type === 'number') return NumberUtilities.parseFiniteNumber(value, { trim: true, allowBoolean: true });
+  if (type === 'date' || type === 'datetime') {
+    const time = value instanceof Date ? value.getTime() : Date.parse(String(value));
+    return Number.isNaN(time) ? String(value) : time;
+  }
+  if (Array.isArray(value)) return value.join(', ');
+  return String(value);
 }
+/** Filter, sort and slice a local collection with the same rules as the server request. */
 export function localPage<T>(
   rows: TableRow<T>[],
-  columns: SdTableColumn<T>[],
+  option: SdTableOption<T>,
   request: SdTableFilterRequest<T>,
-  quickSearch?: SdTableOptionQuickSearch<T>,
+  dateTime?: TableFilterDateTime,
 ): TablePage<T> {
   const { orderBy, orderDirection, pageNumber, pageSize } = request;
-  const active = columns.filter(
-    ({ field }) => request.rawColumnFilter[field] != null && request.rawColumnFilter[field] !== '',
-  );
+  const columns = option.columns;
+  const filter = option.filter?.disabled ? undefined : option.filter;
+  const matchesSearch = createSearchMatcher(filter?.search, request.search, dateTime);
   const result = rows.filter(
     (row) =>
-      active.every((c) => matches(row.item, c, request)) &&
-      matchesQuickSearch(row.item, quickSearch, request),
+      matchesColumnFilter(row.item, columns, request.rawColumnFilter, request.columnOperator, dateTime) &&
+      (!matchesSearch || matchesSearch(row.item)),
   );
   const column = columns.find((c) => c.field === orderBy);
   if (column && orderDirection) {

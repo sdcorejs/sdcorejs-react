@@ -16,7 +16,7 @@ it('links every level but the current page', async () => {
     { label: 'Bad', url: 'javascript:alert(1)' },
     { label: 'DH-1', url: '/orders/1' },
   ];
-  render(<SdBreadcrumb items={items} onSdItemActivate={activate} />);
+  render(<SdBreadcrumb items={items} onItemActivate={activate} />);
   expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
   expect(texts()).toEqual(['Home', 'Orders', 'Locked', 'Bad', 'DH-1']);
   expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/']);

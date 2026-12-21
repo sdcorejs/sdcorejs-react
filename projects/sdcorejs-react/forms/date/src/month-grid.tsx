@@ -1,5 +1,9 @@
 import { useId, useLayoutEffect, useMemo, useState, type RefObject, type KeyboardEvent } from 'react';
-import { DownOutlined, LeftOutlined, RightOutlined } from '@ant-design/icons';
+import {
+  GlyphChevronDown,
+  GlyphChevronLeft,
+  GlyphChevronRight,
+} from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { antLocales } from '../../../core/antd.js';
 import { dayKey, offsetDay, offsetMonth } from './date-adapter.js';
@@ -133,7 +137,7 @@ export function MonthGrid({
           aria-label={title(offsetMonth(first, -months))}
           onClick={() => move(offsetMonth(active, -months))}
         >
-          <LeftOutlined aria-hidden="true" />
+          <GlyphChevronLeft aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -144,7 +148,7 @@ export function MonthGrid({
           <span aria-live="polite" aria-atomic="true">
             {heading}
           </span>
-          <DownOutlined aria-hidden="true" />
+          <GlyphChevronDown aria-hidden="true" />
         </button>
         <span className="sd-input__hidden" aria-live="polite" id={hint}>
           {action}
@@ -156,7 +160,7 @@ export function MonthGrid({
           aria-label={title(after)}
           onClick={() => move(offsetMonth(active, months))}
         >
-          <RightOutlined aria-hidden="true" />
+          <GlyphChevronRight aria-hidden="true" />
         </button>
       </div>
       <table className="sd-month__days" data-view={view} aria-label={heading}>

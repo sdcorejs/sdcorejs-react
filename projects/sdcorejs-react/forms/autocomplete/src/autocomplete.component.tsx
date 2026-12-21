@@ -1,6 +1,6 @@
 import { useId, useImperativeHandle, useRef, useState, useEffect } from 'react';
 import { AutoComplete, Button, type RefSelectProps } from 'antd';
-import { PlusOutlined, SearchOutlined } from '@ant-design/icons';
+import { GlyphPlus, GlyphSearch } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
@@ -13,7 +13,7 @@ import type { SdAutocompleteProps } from './autocomplete.types.js';
 
 /**
  * Choose a string or numeric key. Typing and IME composition edit a local query only.
- * Choosing a different key or clearing emits onModelChange, onSdChange and onSdSelection
+ * Choosing a different key or clearing emits onModelChange, onSdChange and onSelection
  * in order. The owner supplies the next model. Blur discards an unfinished query.
  */
 export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompleteProps<T>) {
@@ -72,7 +72,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
     field.markAsDirty();
     props.onModelChange?.(next);
     props.onSdChange?.(next);
-    props.onSdSelection?.({
+    props.onSelection?.({
       values: [next],
       value: next,
       selectedItems: item === null ? [] : [item],
@@ -159,14 +159,14 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
       closedError={actions.closedError}
       extra={
         fieldFlag(props.addable) &&
-        props.onSdAdd && (
+        props.onAdd && (
           <Button
             htmlType="button"
-            icon={<PlusOutlined />}
+            icon={<GlyphPlus />}
             type="text"
             disabled={!editable}
             aria-label={t('core.form.entity-picker.add')}
-            onClick={() => props.onSdAdd?.()}
+            onClick={() => props.onAdd?.()}
           />
         )
       }
@@ -176,7 +176,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
         data-autoid={props.autoId ? 'forms-autocomplete-' + props.autoId : undefined}
         ref={input}
         prefix={
-          field.isInline ? undefined : <SearchOutlined className="sd-selection__search" aria-hidden="true" />
+          field.isInline ? undefined : <GlyphSearch className="sd-selection__search" aria-hidden="true" />
         }
         options={virtualScroll ? [] : options}
         classNames={field.isInline ? { popup: { root: 'sd-selection__popup' } } : undefined}

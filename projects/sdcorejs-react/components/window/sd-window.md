@@ -28,7 +28,7 @@ Source [Angular v19 window](https://github.com/sdcorejs/sdcorejs-angular/tree/4a
 | `title`, `width`, `hideClose`, `beforeClose`, `windowClass`, `ariaDescribedBy`, `disableEscapeClose`, `autoId` | Same names. |
 | `open()`, `close()`, `requestClose()`, `forceClose()` and the state getters | Same names on the ref. `open` and `onOpenChange` also allow controlled use. |
 | `minimize()`, `restore()`, `toggleFullscreen()`, `startLoading()`, `stopLoading()`, `toggleEditable()` | Same methods on the ref. |
-| `(sdClosed)`, `(sdCloseError)`, `(editingChanged)` | `onSdClosed`, `onSdCloseError`, `onEditingChanged` |
+| `(sdClosed)`, `(sdCloseError)`, `(editingChanged)` | `onClosed`, `onCloseError`, `onEditingChanged` |
 | Header and footer slots | `headerLeft`, `headerRight`, `footerLeft`, `footerRight` |
 | `editable` | Not ported. The Angular input is declared but never read. |
 | `sdClosed` when the component is destroyed | Not sent. An unmount in React is a decision of the owner. |

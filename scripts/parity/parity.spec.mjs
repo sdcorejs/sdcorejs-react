@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import ts from 'typescript';
 import { canonical, contract } from './angular.mjs';
-import { drift, validate, isSpec } from './audit.mjs';
+import { drift, eventProp, validate, isSpec } from './audit.mjs';
 import { filesChanged, impact, comparisonGroups } from './diff.mjs';
 
 // Deliberately unrelated names exercise the member/alias boundary.
@@ -92,6 +92,22 @@ describe('public API', () => {
       'entries',
       'properties',
       'events',
+    ]);
+  });
+});
+describe('event names', () => {
+  it('drops the Sd prefix except where the React name is a DOM event', () => {
+    expect(
+      ['sdCancel', 'sdReadStateChange', 'modelChange', 'sdChange', 'sdKeydown', 'sdCompositionEnd'].map(
+        eventProp,
+      ),
+    ).toEqual([
+      'onCancel',
+      'onReadStateChange',
+      'onModelChange',
+      'onSdChange',
+      'onSdKeydown',
+      'onSdCompositionEnd',
     ]);
   });
 });

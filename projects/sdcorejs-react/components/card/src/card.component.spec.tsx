@@ -86,7 +86,7 @@ it('separates file actions and retry from card activation', () => {
       behavior="link"
       href="/notes"
       onClick={click}
-      onSdRetry={retry}
+      onRetry={retry}
       actions={<button>More</button>}
     />
   );

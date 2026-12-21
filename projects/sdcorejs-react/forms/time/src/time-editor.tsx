@@ -1,6 +1,6 @@
 import { useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react';
 import { Input, type InputRef } from 'antd';
-import { ClockCircleOutlined, CloseOutlined } from '@ant-design/icons';
+import { GlyphClock, GlyphX } from '../../../components/icon/src/lucide.js';
 import type { Size } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
@@ -168,7 +168,7 @@ export function TimeEditor({
                   input.current?.focus();
                 }}
               >
-                <CloseOutlined />
+                <GlyphX />
               </button>
             )}
             <button
@@ -181,7 +181,7 @@ export function TimeEditor({
               aria-controls={initial !== undefined ? id + '-panel' : undefined}
               onClick={() => (initial === undefined ? open() : setInitial(undefined))}
             >
-              <ClockCircleOutlined />
+              <GlyphClock />
             </button>
           </>
         }

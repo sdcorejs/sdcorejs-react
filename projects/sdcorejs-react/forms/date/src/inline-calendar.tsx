@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react';
-import { CalendarOutlined } from '@ant-design/icons';
+import { GlyphCalendar } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 
 type InlineCalendarProps = ComponentPropsWithRef<'button'> & {
@@ -28,7 +28,7 @@ export function InlineCalendar({ id, label, caption, hint, children, ...button }
         aria-describedby={hint ? display + ' ' + hint : display}
         aria-haspopup="dialog"
       >
-        <CalendarOutlined aria-hidden="true" />
+        <GlyphCalendar aria-hidden="true" />
       </button>
     </div>
   );

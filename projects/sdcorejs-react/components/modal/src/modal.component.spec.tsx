@@ -20,7 +20,7 @@ it('mounts lazily, shares a pending request and emits once after close', async (
     <StrictMode>
       {/* jsdom has no CSS animation timeline. Playwright runs with motion enabled. */}
       <ConfigProvider theme={{ token: { motion: false } }}>
-        <SdModal ref={ref} title="Edit" beforeClose={guard} onSdClosed={closed} onOpenChange={visibility}>
+        <SdModal ref={ref} title="Edit" beforeClose={guard} onClosed={closed} onOpenChange={visibility}>
           Editor
         </SdModal>
       </ConfigProvider>
@@ -58,7 +58,7 @@ it('reports errors without dismissing and ignores a stale guard after a new open
         ref={ref}
         title="Update"
         beforeClose={guard}
-        onSdCloseError={error}
+        onCloseError={error}
         onOpenChange={change}
       />
     );

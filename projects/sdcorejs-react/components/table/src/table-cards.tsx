@@ -1,5 +1,10 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
-import { ArrowDownOutlined, ArrowUpOutlined, MoreOutlined, SortAscendingOutlined } from '@ant-design/icons';
+import {
+  GlyphArrowDown,
+  GlyphArrowUp,
+  GlyphArrowUpDown,
+  GlyphEllipsisVertical,
+} from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { SdBadge } from '../../badge/index.js';
 import { SdButton, SdButtonItem } from '../../button/index.js';
@@ -40,7 +45,7 @@ export function TableSort<T>({
   return (
     <SdButton
       type="text"
-      prefixIcon={<SortAscendingOutlined />}
+      prefixIcon={<GlyphArrowUpDown />}
       title={
         current && request.orderDirection
           ? t('core.component.table.mobile.sort-active', {
@@ -58,9 +63,9 @@ export function TableSort<T>({
           suffixIcon={
             column === current && request.orderDirection ? (
               ascending ? (
-                <ArrowUpOutlined />
+                <GlyphArrowUp />
               ) : (
-                <ArrowDownOutlined />
+                <GlyphArrowDown />
               )
             ) : undefined
           }
@@ -147,7 +152,7 @@ export function TableCards<T>({
               <SdButton
                 type="text"
                 tooltip={t('core.component.table.mobile.commands-for', { row: label(row, index) })}
-                prefixIcon={<MoreOutlined />}
+                prefixIcon={<GlyphEllipsisVertical />}
               >
                 {shown.map(({ command, title, disabled }, i) => (
                   <SdButtonItem key={i} disabled={disabled} onClick={() => command.click(item)}>

@@ -12,7 +12,7 @@ import { SdBreadcrumb } from '@sdcorejs/react/components/breadcrumb';
     { label: () => loadBranchName(id), url: '/branches/' + id },
     { label: 'Order 1042' },
   ]}
-  onSdItemActivate={(item, event) => {
+  onItemActivate={(item, event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || !item.url) return;
     event.preventDefault();
     navigate(item.url);
@@ -33,7 +33,7 @@ Source [Angular v19 breadcrumb](https://github.com/sdcorejs/sdcorejs-angular/tre
 | Angular | React |
 | --- | --- |
 | `items`, `maxItems`, `ariaLabel`, `separator` | Same names. `separator` also accepts a React node. |
-| `(sdItemActivate)` | `onSdItemActivate(item, event)`. The event lets the owner stop the page load. |
+| `(sdItemActivate)` | `onItemActivate(item, event)`. The event lets the owner stop the page load. |
 | Item template with the resolved item | `renderItem(item)` |
 | Router navigation and command arrays in `url` | Not ported. React has no built-in router, so `url` is a string and the owner navigates. |
 | Items read from route data | Not ported. Build `items` from your router. |

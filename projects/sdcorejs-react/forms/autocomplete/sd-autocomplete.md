@@ -9,8 +9,8 @@ Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b`, `versions/v19/
 | `sd-autocomplete`, `model` alias | `SdAutocomplete<T>`, string or number plus null, omitted when pristine | Only selection commits, discard uncommitted search on blur |
 | `items`, nested fields, disabled field | Local array or stable `SdSearch<T>`, Ant AutoComplete | Case-insensitive local filtering, selected label distinct from key |
 | `limit` 100, `virtualScroll` false, `itemSize` 36 | Cap local search unless virtual | Disabled options remain visible |
-| Select and clear | `onModelChange`, `onSdChange`, `onSdSelection` in order | Clear emits null, [null], no selected items |
-| `clearable` true, `addable` false, viewed, disabled | Clear for optional values, add action needs `onSdAdd`, registered form | Zero remains valid, reset is silent |
+| Select and clear | `onModelChange`, `onSdChange`, `onSelection` in order | Clear emits null, [null], no selected items |
+| `clearable` true, `addable` false, viewed, disabled | Clear for optional values, add action needs `onAdd`, registered form | Zero remains valid, reset is silent |
 | VALUE and SEARCH reads | Cancellable result acceptance, 500 ms debounce, retry and cache | Search failure leaves the value intact |
 
 ```tsx

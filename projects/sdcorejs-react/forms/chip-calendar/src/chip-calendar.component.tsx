@@ -1,6 +1,6 @@
 import { fieldFlag } from '../../models/src/field-flag.js';
 import { useId, useRef, useState, useImperativeHandle, useMemo } from 'react';
-import { CalendarOutlined } from '@ant-design/icons';
+import { GlyphCalendar } from '../../../components/icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { CalendarPanel } from '../../date/src/calendar-panel.js';
@@ -217,7 +217,7 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
       {...relationship}
       onClick={() => (active ? close(true) : open())}
     >
-      <CalendarOutlined aria-hidden="true" />
+      <GlyphCalendar aria-hidden="true" />
     </button>
   );
   return (

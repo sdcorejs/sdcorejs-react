@@ -1,4 +1,5 @@
 @use './assets/scss/sd-core';
+@use './components/icon/src/glyph';
 @use './components/button/src/button.component';
 @use './components/popup/src/popup-panel';
 @use './forms/input/src/input.component';
@@ -17,6 +18,8 @@
 @use './components/highlight/src/highlight.component';
 @use './components/inform/src/inform.component';
 @use './components/operator/src/operator.component';
+@use './components/query-bar/src/query-bar.component';
+@use './components/query-builder/src/query-builder.component';
 @use './components/modal/src/modal.component';
 @use './forms/time/src/time.component';
 @use './forms/label/src/label.component';

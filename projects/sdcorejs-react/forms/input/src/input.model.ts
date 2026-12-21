@@ -84,7 +84,7 @@ export interface SdInputProps
   onCleared?: () => void;
   onSdFocus?: () => void;
   /** When present, immediately blur after onSdFocus, then invoke this handler. */
-  onSdFocusForceBlur?: () => void;
+  onFocusForceBlur?: () => void;
   onSdBlur?: (model: string | null | undefined) => void;
   onKeyupEnter?: (model: string | null | undefined) => void;
 }

@@ -8,7 +8,7 @@ Source [Angular v19 modal](https://github.com/sdcorejs/sdcorejs-angular/tree/811
 | --- | --- |
 | open, close, requestClose, forceClose, isOpened | Use ref methods for imperative flows or open and onOpenChange for controlled flows. Closed initially. A controlled parent can replace the open value directly. |
 | beforeClose, sdCloseError | Resolve only one pending guard. Return false on refusal or rejection. Report the original rejection. Invalidate outstanding work on unmount, forced closure or a controlled visibility change. |
-| sdClosed, lazyLoadContent | Emit onSdClosed once after the close transition. Lazy children mount at first open. Keep children mounted between uses. |
+| sdClosed, lazyLoadContent | Emit onClosed once after the close transition. Lazy children mount at first open. Keep children mounted between uses. |
 | enableBackdropClose, disableBackdropClose | The explicit positive flag wins. The backdrop and Escape are both disabled by default. Close control remains available unless hidden. |
 | initialFocusRef | Give a dialog control focus after opening. A user's focus move inside the dialog during the transition takes precedence. |
 | title, color, view, modalClass, width, height, autoId | The automation id is `components-modal-<autoId>`. Width maps sx, sm, md and lg to 400, 520, 720 and 960px, or takes a CSS length. A dialog never exceeds the viewport. Angular uses 40, 60 and 80vw for sm, md and lg. Bottom sheet uses a bottom drawer. Footer and body use nodes. |

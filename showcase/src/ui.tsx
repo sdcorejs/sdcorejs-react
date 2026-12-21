@@ -1,4 +1,4 @@
-import { CheckOutlined, CopyOutlined, ReloadOutlined, CodeOutlined, EyeOutlined } from '@ant-design/icons';
+import { IconCheck, IconCode, IconCopy, IconEye, IconRefreshCw } from './icons.js';
 import { Fragment, useState, type ReactNode } from 'react';
 import meta from 'virtual:sd-api';
 import type { Member } from './metadata';
@@ -42,7 +42,7 @@ export function Snippet({ code }: { code: string }) {
           }
         }}
       >
-        {copied === code ? <CheckOutlined /> : <CopyOutlined />}
+        {copied === code ? <IconCheck /> : <IconCopy />}
       </button>
     </div>
   );
@@ -107,11 +107,11 @@ export function Playground({
     <section aria-label="Thử trực tiếp" className="playground">
       <div className="toolbar">
         <button aria-pressed={!source} onClick={() => setSource(false)}>
-          <EyeOutlined />
+          <IconEye />
           Xem trước
         </button>
         <button aria-pressed={source} onClick={() => setSource(true)}>
-          <CodeOutlined />
+          <IconCode />
           Mã nguồn
         </button>
         <button
@@ -121,7 +121,7 @@ export function Playground({
             setSource(false);
           }}
         >
-          <ReloadOutlined />
+          <IconRefreshCw />
           Đặt lại
         </button>
       </div>

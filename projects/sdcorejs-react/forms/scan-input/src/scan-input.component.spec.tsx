@@ -83,7 +83,7 @@ it('submits trimmed codes only once, leaves the edit buffer empty and registers 
         virtualKeyboard={false}
         onModelChange={(v) => events.push('model ' + v)}
         onSdChange={(v) => events.push('change ' + v)}
-        onSdScan={(v) => events.push('scan ' + v.code)}
+        onScan={(v) => events.push('scan ' + v.code)}
       />
     </StrictMode>,
   );
@@ -107,7 +107,7 @@ it('submits trimmed codes only once, leaves the edit buffer empty and registers 
 });
 it('keeps focus on a scanner Tab, ignores IME and shift+Tab, and treats paste as typing', async () => {
   const scan = vi.fn();
-  render(<Example wedgeInterval={1000} onSdScan={scan} />);
+  render(<Example wedgeInterval={1000} onScan={scan} />);
   box().focus();
   fireEvent.keyDown(box(), { key: 'A' });
   fireEvent.input(box(), { target: { value: 'A' }, inputType: 'insertText' });
@@ -140,8 +140,8 @@ it('reports warn duplicates after validation, undoes only their own history row 
     <Example
       historySize={2}
       undoable
-      onSdUndo={undo}
-      onSdScan={send}
+      onUndo={undo}
+      onScan={send}
       onSdChange={change}
       validate={async (_, ctx) => {
         counts.push(ctx.count);
@@ -169,9 +169,7 @@ it('blocks duplicates before validation, keeps rejection messages and limits his
   );
   const errors = vi.fn(),
     scan = vi.fn();
-  render(
-    <Example historySize={1} duplicate="block" validate={check} onSdScanError={errors} onSdScan={scan} />,
-  );
+  render(<Example historySize={1} duplicate="block" validate={check} onScanError={errors} onScan={scan} />);
   for (const value of ['A', 'A', 'B']) {
     submit(value);
     await idle();
@@ -192,8 +190,8 @@ it('runs FIFO validation and forgets refused overflow so it can be retried', asy
     <Example
       queueSize={1}
       historySize={4}
-      onSdScanError={report}
-      onSdScan={(v) => order.push(v.code)}
+      onScanError={report}
+      onScan={(v) => order.push(v.code)}
       validate={async (code, ctx) => {
         seen.push(code + ctx.count);
         return code === 'A' ? first.promise : accepted;
@@ -222,8 +220,8 @@ it('rejects malformed and thrown validator results without publishing an accepte
     scan = vi.fn();
   render(
     <Example
-      onSdScanError={fail}
-      onSdScan={scan}
+      onScanError={fail}
+      onScan={scan}
       validate={async (code) => {
         if (code === 'A') throw error;
         return { status: 'bad' } as unknown as SdScanResult;
@@ -249,7 +247,7 @@ it('finishes the active validation, discards waiting codes on disable and never 
   const validate = vi.fn(async (code: string, ctx: SdScanContext) =>
     code === 'A' ? first.promise : { ...accepted, message: String(ctx.count) },
   );
-  const props = { validate, onSdScan: (event: SdScanEvent) => events.push(event) };
+  const props = { validate, onScan: (event: SdScanEvent) => events.push(event) };
   const { rerender } = render(<Example {...props} />);
   submit('A');
   submit('B');
@@ -271,7 +269,7 @@ it('aborts outstanding validation and silences late answers on unmount', async (
   const send = vi.fn();
   const { unmount } = render(
     <Example
-      onSdScan={send}
+      onScan={send}
       validate={(_, ctx) => {
         signal = ctx.signal;
         return first.promise;

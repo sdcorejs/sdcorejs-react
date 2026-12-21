@@ -62,7 +62,7 @@ export interface SdInputNumberProps
   onModelChange?: (value: number | null) => void;
   onSdChange?: (value: number | null) => void;
   onSdFocus?: () => void;
-  onSdFocusForceBlur?: () => void;
+  onFocusForceBlur?: () => void;
   onSdBlur?: (value: number | null) => void;
   onKeyupEnter?: (text: string) => void;
   onCleared?: () => void;

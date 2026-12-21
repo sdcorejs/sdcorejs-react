@@ -30,11 +30,11 @@ Pass `form`, `name` and `required` for registration. The field validates its acc
 | duplicate | The default warn mode validates a repeat and converts a successful result into a duplicate. Block skips the validator for repeats. Allow delegates to the application for every code. |
 | duplicateWindow | Counts each code over the previous 10,000 ms by default, including the oldest boundary. Counts are captured when the scan enters the queue. |
 | queueSize | Five scans may wait for the active check by default. Processing follows arrival order. A queue-full error reports a refused scan and removes it from duplicate counting. |
-| historySize and undoable | History stays in component memory. Zero hides it and 50 is the maximum. The small size hides history and the mode toggle. Undo removes the last eligible row and its duplicate record. The model remains unchanged. Handle onSdUndo to reverse application effects. |
+| historySize and undoable | History stays in component memory. Zero hides it and 50 is the maximum. The small size hides history and the mode toggle. Undo removes the last eligible row and its duplicate record. The model remains unchanged. Handle onUndo to reverse application effects. |
 | keepFocus and virtualKeyboard | Bind keepFocus with onKeepFocusChange or leave the mode toggle uncontrolled. Automatic refocus only happens if focus falls to the document body outside a dialog. The pin button inside the field toggles the same mode. Set virtualKeyboard to false for devices with a hardware scanner. |
 | feedback | Sound and vibration are opt-in. Browser policy and hardware availability determine whether they play. |
 
-When an accepted code changes the field, callbacks run in the order onModelChange, onSdChange, onSdScan. Repeated accepted codes still produce a scan event. Rejection and blocked duplicates also send onSdScanError. A full queue or failed validator produces an error and a history entry without a fabricated scan event. The ref provides formControl, focus, clear, openCamera, closeCamera and reValidate. Clear keeps session history. Remount the field to begin a new session.
+When an accepted code changes the field, callbacks run in the order onModelChange, onSdChange, onScan. Repeated accepted codes still produce a scan event. Rejection and blocked duplicates also send onScanError. A full queue or failed validator produces an error and a history entry without a fabricated scan event. The ref provides formControl, focus, clear, openCamera, closeCamera and reValidate. Clear keeps session history. Remount the field to begin a new session.
 
 ## Camera
 
