@@ -32,7 +32,11 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 The [0.1.0-beta.0 checkpoint](checkpoints/P09-SHOWCASE-BETA.md) covers the separately requested static site on GitHub Pages. The [deployment guide](../release.md#github-pages) describes the artifact and public checks. This is a preview of the implemented surface. P09-005 and npm publication remain open. Resume Forms from the [radio checkpoint](checkpoints/P03-RADIO-VERIFIED.md).
 
-The [public showcase](https://sdcorejs.github.io/sdcorejs-reactjs/) runs the static output of [source deef0be](https://github.com/sdcorejs/sdcorejs-reactjs/commit/deef0be64e2cdaecd0fe7f3f64ef1c6c05bcd444) on the development branch. [Pages run 50274347570](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/50274347570) deployed [24cb396](https://github.com/sdcorejs/sdcorejs-reactjs/commit/24cb396dd8e6f974967151ef7a229103409ef8a9) to the project path, as recorded in the [latest deployment checkpoint](checkpoints/P09-PAGES-VISUAL-LANGUAGE.md). The [first deployment checkpoint](checkpoints/P09-PAGES-DEPLOYED.md) records the artifact comparison and the optional public browser check.
+The [public showcase](https://sdcorejs.github.io/sdcorejs-react/) runs the static output of [source deef0be](https://github.com/sdcorejs/sdcorejs-reactjs/commit/deef0be64e2cdaecd0fe7f3f64ef1c6c05bcd444) on the development branch. [Pages run 50274347570](https://github.com/sdcorejs/sdcorejs-reactjs/actions/runs/50274347570) deployed [24cb396](https://github.com/sdcorejs/sdcorejs-reactjs/commit/24cb396dd8e6f974967151ef7a229103409ef8a9) to the project path, as recorded in the [latest deployment checkpoint](checkpoints/P09-PAGES-VISUAL-LANGUAGE.md). The [first deployment checkpoint](checkpoints/P09-PAGES-DEPLOYED.md) records the artifact comparison and the optional public browser check.
+
+## Release 1.0.0
+
+On 2026-12-21 the owner renamed the repository to `sdcorejs/sdcorejs-react` and asked to prepare CI/CD for publishing 1.0.0 on npm. The [release checkpoint](checkpoints/P09-RELEASE-1.0.0.md) records the version change, the tag-driven [Publish to npm](../../.github/workflows/publish-npm.yml) workflow and the [release guide](../release.md). Nothing is published until a maintainer pushes the tag `v1.0.0` from `main`. P09-005, the final inventory comparison, remains open, and the table, query bar and query builder still wait for the Angular version.
 
 ## Alpha history
 

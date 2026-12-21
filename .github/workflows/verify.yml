@@ -1,7 +1,7 @@
 name: Verify React
 on:
   push:
-    branches: [codex/core-react-roadmap]
+    branches: [main, codex/core-react-roadmap]
   pull_request:
   workflow_dispatch:
 
@@ -31,7 +31,7 @@ jobs:
         if: >-
           github.event_name == 'push' &&
           github.repository_id == '1220483318' &&
-          (github.repository == 'sdcorejs/sdcorejs-reactjs' || github.repository == 'sdcorejs/sdcorejs-react') &&
+          github.repository == 'sdcorejs/sdcorejs-react' &&
           contains(github.event.head_commit.message, '[check-pages]')
         env:
           SDCOREJS_PAGES_LIVE: '1'

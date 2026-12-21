@@ -1,8 +1,29 @@
 {
   "name": "@sdcorejs/react",
-  "version": "0.1.0-beta.0",
+  "version": "1.0.0",
   "description": "Typed SDCoreJS controls for React and Ant Design",
   "license": "MIT",
+  "keywords": [
+    "react",
+    "antd",
+    "ant-design",
+    "ui",
+    "components",
+    "forms",
+    "sdcorejs"
+  ],
+  "homepage": "https://sdcorejs.github.io/sdcorejs-react/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sdcorejs/sdcorejs-react.git",
+    "directory": "projects/sdcorejs-react"
+  },
+  "bugs": {
+    "url": "https://github.com/sdcorejs/sdcorejs-react/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "files": [
     "dist"

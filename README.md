@@ -2,7 +2,7 @@
 
 Core UI React using Ant Design. Thư viện `@sdcorejs/react` dùng React 19, TypeScript strict và Ant Design 6. Bố cục, API và hành vi đối chiếu với Core Angular v19. Giao diện theo ngôn ngữ thiết kế riêng của SD trên nền Ant Design, với nhãn rời phía trên ô nhập. Xem [quy ước giao diện và kiểm thử](docs/conventions/react-controls.md). Bản thử nghiệm `0.1.0-beta.0` trên nhánh `codex/core-react-roadmap` chưa phát hành lên npm.
 
-[Showcase trên GitHub Pages](https://sdcorejs.github.io/sdcorejs-reactjs/) · [Cài đặt bản beta](README.npm.md) · [Phạm vi tương thích](docs/parity/known-differences.md)
+[Showcase trên GitHub Pages](https://sdcorejs.github.io/sdcorejs-react/) · [Cài đặt từ npm](README.npm.md) · [Phạm vi tương thích](docs/parity/known-differences.md)
 
 ## Chạy thử
 
@@ -37,7 +37,7 @@ Nhấn Ctrl hoặc Command + K để tìm trang. Mỗi ví dụ import từ gói
 - [Các component và form control](docs/component-index.md) · [Dịch vụ](projects/sdcorejs-react/services/README.md) · [Quản lý khách hàng và sản phẩm](docs/architecture/business-examples.md) · [Lịch đào tạo](docs/architecture/training-form.md)
 - [Kiến trúc](docs/architecture/overview.md) · [Ánh xạ Angular sang React](docs/conventions/angular-react-mapping.md) · [Hướng dẫn đóng góp](CONTRIBUTING.md)
 - [Lộ trình](docs/roadmap/MASTER-PLAN.md) · [Đồng bộ Angular](docs/conventions/angular-sync-workflow.md) · [Khác biệt](docs/parity/known-differences.md)
-- [Khôi phục Cloud](docs/cloud-recovery.md) · [Hướng dẫn cho agent](AGENTS.md) · [Chuẩn bị phát hành](docs/release.md) · [Thay đổi](CHANGELOG.md)
+- [Khôi phục Cloud](docs/cloud-recovery.md) · [Hướng dẫn cho agent](AGENTS.md) · [Phát hành](docs/release.md) · [Thay đổi](CHANGELOG.md)
 
 Xem [báo cáo kiểm thử alpha](docs/roadmap/ALPHA-AUDIT.md) và [tiến độ từng giai đoạn](docs/roadmap/MASTER-PLAN.md).
 
