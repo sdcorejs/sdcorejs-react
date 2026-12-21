@@ -36,7 +36,7 @@ The [public showcase](https://sdcorejs.github.io/sdcorejs-react/) runs the stati
 
 ## Release 1.0.0
 
-On 2026-12-21 the owner renamed the repository to `sdcorejs/sdcorejs-react` and asked to prepare CI/CD for publishing 1.0.0 on npm. The [release checkpoint](checkpoints/P09-RELEASE-1.0.0.md) records the version change, the tag-driven [Publish to npm](../../.github/workflows/publish-npm.yml) workflow and the [release guide](../release.md). Nothing is published until a maintainer pushes the tag `v1.0.0` from `main`. P09-005, the final inventory comparison, remains open, and the table, query bar and query builder still wait for the Angular version.
+On 2026-12-21 the owner renamed the repository to `sdcorejs/sdcorejs-react` and asked to prepare CI/CD for publishing 1.0.0 on npm. The [release checkpoint](checkpoints/P09-RELEASE-1.0.0.md) records the version change, the tag-driven [Publish to npm](../../.github/workflows/publish-npm.yml) workflow and the [release guide](../release.md). The owner publishes `1.0.0-beta.0` from their own machine to create the package, then adds the trusted publisher. The workflow publishes 1.0.0 when a maintainer pushes the tag `v1.0.0` from `main`. P09-005, the final inventory comparison, remains open, and the table, query bar and query builder still wait for the Angular version.
 
 ## Alpha history
 
