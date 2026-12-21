@@ -110,11 +110,9 @@ jobs:
         with:
           name: npm-package
           path: release
+      # Trusted publishing only: npm must list this repository, publish-npm.yml and the npm environment.
       - name: Publish the verified archive
         working-directory: release
-        env:
-          # Only for the first release, before trusted publishing can be set up on npm.
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
           sha256sum --check sha256.txt
@@ -126,11 +124,6 @@ jobs:
             fi
             echo "::error::npm already has $VERSION with a different archive."
             exit 1
-          fi
-          if [ -n "$NPM_TOKEN" ]; then
-            printf '//registry.npmjs.org/:_authToken=${NPM_TOKEN}\n' > "$RUNNER_TEMP/npmrc"
-            export NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc"
-            echo "::warning::Published with the NPM_TOKEN secret. Set up trusted publishing on npm, then delete the secret and the token."
           fi
           npm publish "./$TARBALL" --access public --tag "$DIST_TAG" --provenance
       - name: Confirm the registry serves the archive

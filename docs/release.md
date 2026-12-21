@@ -1,14 +1,40 @@
 # Releases
 
-[Publish to npm](../.github/workflows/publish-npm.yml) publishes `@sdcorejs/react` when a maintainer pushes the tag `v<version>` from a commit on `main`. Version 1.0.0 is prepared in the manifests and the changelog. It is not on npm until that tag is pushed. Agents never push a release tag, publish or deploy without the owner's explicit request.
+[Publish to npm](../.github/workflows/publish-npm.yml) publishes `@sdcorejs/react` when a maintainer pushes the tag `v<version>` from a commit on `main`. It uses npm trusted publishing and never reads an npm token. Version 1.0.0 is prepared in the manifests and the changelog. Agents never push a release tag, publish or deploy without the owner's explicit request.
 
 ## Set up once, before 1.0.0
 
-1. On npm, the account that releases needs publish rights for the `@sdcorejs` scope and two-factor authentication.
-2. npm can set up trusted publishing only for a package that already exists. For the first release only, create a granular access token on npmjs.com with read and write access to `@sdcorejs/react` or the `@sdcorejs` packages and a short expiry. Allow it to publish without a one-time password if npm asks. Save it as the secret `NPM_TOKEN` of the GitHub environment `npm` (Settings → Environments → npm → Environment secrets). Never put the token in a file, a commit or a prompt.
-3. In Settings → Environments → `npm`, add required reviewers and allow only tags that match `v*`. The first run creates the environment without protection if it does not exist yet.
-4. After 1.0.0 is on npm, revoke the token on npm and delete the `NPM_TOKEN` secret. The workflow warns while it publishes with a token.
-5. Right before the next release, open the package settings on npmjs.com, Trusted publishing, GitHub Actions, and enter organization `sdcorejs`, repository `sdcorejs-react`, workflow `publish-npm.yml` and environment `npm`. Every field is case-sensitive. npm expires a new configuration that has not published within two days. Then, under Publishing access, require two-factor authentication and disallow tokens. `repository.url` in the package manifest must stay `git+https://github.com/sdcorejs/sdcorejs-react.git`.
+npm can set up trusted publishing only for a package that already exists. The first version on npm is therefore a beta that a maintainer publishes from their own machine. The workflow publishes every later version.
+
+1. The npm account needs publish rights for the `@sdcorejs` scope and two-factor authentication. Use npm 11.15 or later.
+2. Build the beta from a clean copy of the verified commit on `main`, with LF line endings as in [Development verification](#development-verification). In that copy only, set the version to `1.0.0-beta.0` in `projects/sdcorejs-react/package.json`, in the showcase dependency and in the two `package-lock.json` entries, and add a `## 1.0.0-beta.0` section to `CHANGELOG.md`. `main` keeps 1.0.0. Run `node scripts/release.mjs plan`, `npm ci`, `npm run typecheck`, `npm test`, `npm run build`, both consumer runs and `npm audit --omit=dev`, then pack as the workflow does:
+
+```sh
+mkdir release
+npm pack -w @sdcorejs/react --pack-destination release --json > release/pack.json
+node scripts/release.mjs pack release
+npm publish ./release/sdcorejs-react-1.0.0-beta.0.tgz --dry-run --access public --tag beta
+```
+
+3. Publish that archive from the same machine. npm asks for the second factor. npm 11 requires `--tag` for a prerelease. Provenance needs CI, so the beta has none:
+
+```sh
+npm login --registry https://registry.npmjs.org/
+npm publish ./release/sdcorejs-react-1.0.0-beta.0.tgz --access public --tag beta --registry https://registry.npmjs.org/
+npm view @sdcorejs/react dist-tags
+```
+
+4. Right before pushing the tag `v1.0.0`, add the trusted publisher. On npmjs.com, open the package settings, Trusted publishing, GitHub Actions, and enter organization `sdcorejs`, repository `sdcorejs-react`, workflow `publish-npm.yml` and environment `npm`, and allow `npm publish`. The same from the command line:
+
+```sh
+npm trust github @sdcorejs/react --repo sdcorejs/sdcorejs-react --file publish-npm.yml --env npm --allow-publish
+npm trust list @sdcorejs/react
+```
+
+Every field is case-sensitive. npm does not check the configuration when it is saved. A new configuration expires unless it publishes within two days. Delete an expired one and add it again. `repository.url` in the package manifest must stay `git+https://github.com/sdcorejs/sdcorejs-react.git`.
+
+5. In Settings → Environments → `npm`, add required reviewers and allow only tags that match `v*`. The first run creates the environment without protection if it does not exist yet.
+6. After the workflow has published 1.0.0, open Publishing access in the package settings and require two-factor authentication and disallow tokens. Trusted publishing keeps working. Run `npm logout` on the machine that published the beta.
 
 ## Release a version
 
@@ -68,6 +94,6 @@ After `npm run build:lib`, run `npm run test:consumer` for the locked workspace 
 
 [Verify React](../.github/workflows/verify.yml) runs on pushes to `main` and the development branch, on pull requests and on a manual dispatch. It checks out without persisted credentials, requests only contents read access, installs the lockfile and Chromium and runs `npm run verify`. Check the exact head SHA and the run conclusion under GitHub Actions.
 
-[Publish to npm](../.github/workflows/publish-npm.yml) reads the repository only while it verifies and packs. Only the publish job can request an OIDC token, and only after the `npm` environment allows it. Only the release job can write the repository, to create the GitHub release. The workflow runs only in this repository.
+[Publish to npm](../.github/workflows/publish-npm.yml) reads the repository only while it verifies and packs. Only the publish job can request an OIDC token, and only after the `npm` environment allows it. npm accepts that token only from the trusted publisher configured on the package. Only the release job can write the repository, to create the GitHub release. The workflow runs only in this repository.
 
 [Inspect release candidate](../.github/workflows/prepare-release.yml) is the earlier manual inspection. It runs the same checks for an exact commit behind the `release-review` environment and never publishes.
