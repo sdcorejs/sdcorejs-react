@@ -403,7 +403,7 @@ const pages: Page[] = [
   },
 ];
 const locales = ['vi', 'en', 'ja', 'ko', 'zh'] as const;
-const repo = 'https://github.com/sdcorejs/sdcorejs-reactjs/tree/codex/core-react-roadmap';
+const repo = 'https://github.com/sdcorejs/sdcorejs-react/tree/main';
 
 function Showcase() {
   const [hash, navigate] = useState(location.hash);

@@ -5,12 +5,11 @@ const { version } = JSON.parse(readFileSync('projects/sdcorejs-react/package.jso
   version: string;
 };
 const deployed = process.env.SDCOREJS_PAGES_LIVE === '1';
-// The repository rename changes the public project path. Keep both destinations fixed.
-const prefix =
-  process.env.GITHUB_REPOSITORY === 'sdcorejs/sdcorejs-react' ? '/sdcorejs-react/' : '/sdcorejs-reactjs/';
+// The project path of sdcorejs/sdcorejs-react on GitHub Pages.
+const prefix = '/sdcorejs-react/';
 const site = deployed ? 'https://sdcorejs.github.io' + prefix : prefix;
 
-test('GitHub Pages serves the beta guide and demos under the project path', async ({
+test('GitHub Pages serves the installation guide and demos under the project path', async ({
   page,
   request,
   isMobile,
@@ -39,7 +38,9 @@ test('GitHub Pages serves the beta guide and demos under the project path', asyn
   await expect(badge).toBeVisible();
   await expect(badge).toHaveText('v' + version);
   await expect(page.getByText(`@sdcorejs/react@${version}`, { exact: true })).toBeVisible();
-  await expect(page.locator('pre').filter({ hasText: `sdcorejs-react-${version}.tgz` })).toBeVisible();
+  await expect(
+    page.locator('pre').filter({ hasText: `npm install @sdcorejs/react@${version} antd@^6.7.4` }),
+  ).toBeVisible();
   await expect
     .poll(() => page.locator('header img').evaluate((img: HTMLImageElement) => img.naturalWidth))
     .toBeGreaterThan(0);

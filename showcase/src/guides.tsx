@@ -8,12 +8,10 @@ export function Start() {
     <>
       <h2>Cài đặt</h2>
       <p>
-        Bản thử nghiệm <code>@sdcorejs/react@{meta.version}</code> chưa phát hành trên npm. API có thể thay
-        đổi. Để dùng thử, mở thư mục gốc của nhánh <code>codex/core-react-roadmap</code> và tạo gói cục bộ.
+        Trang này minh họa <code>@sdcorejs/react@{meta.version}</code>. Trong ứng dụng React 19, cài gói từ
+        npm cùng Ant Design 6.
       </p>
-      <Snippet code={'npm ci\nnpm run build:lib\nnpm pack -w @sdcorejs/react'} />
-      <p>Chép tệp vừa tạo vào thư mục gốc của ứng dụng React 19 rồi cài cùng Ant Design 6.</p>
-      <Snippet code={`npm install antd@^6.7.4 ./sdcorejs-react-${meta.version}.tgz`} />
+      <Snippet code={`npm install @sdcorejs/react@${meta.version} antd@^6.7.4`} />
       <h2>Ví dụ đầu tiên</h2>
       <Snippet
         code={`import { SdCoreProvider, SdButton } from '@sdcorejs/react';

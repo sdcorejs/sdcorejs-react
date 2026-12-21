@@ -12,11 +12,11 @@ git fetch origin refs/heads/codex/core-react-roadmap:refs/remotes/origin/codex/c
 git branch -vv
 ```
 
-The expected origin is `https://github.com/sdcorejs/sdcorejs-reactjs.git`. Stop unrelated edits if the remote or branch is unexpected. A Cloud checkout can have a main-only refspec. The explicit fetch covers this case.
+The expected origin is `https://github.com/sdcorejs/sdcorejs-react.git`. GitHub still redirects the earlier `sdcorejs-reactjs` address. Stop unrelated edits if the remote or branch is unexpected. A Cloud checkout can have a main-only refspec. The explicit fetch covers this case.
 
 ## Repository name
 
-The intended GitHub name is `sdcorejs/sdcorejs-react`, paired with `sdcorejs/sdcorejs-angular`. Keep the package name `@sdcorejs/react`. Check `gh api repositories/1220483318 --jq .full_name` before changing the Git remote or public links. Preserve the existing Cloud mount required by the maintenance helper. After the rename, verify the new Pages project path and refresh the public links. The live check recognizes both names for this repository ID.
+The repository was renamed from `sdcorejs/sdcorejs-reactjs` to `sdcorejs/sdcorejs-react` on 2026-12-21, paired with `sdcorejs/sdcorejs-angular`. The package name stays `@sdcorejs/react`. `gh api repositories/1220483318 --jq .full_name` returns the current name. The Cloud mount stays `/workspace/sdcorejs-reactjs` because the maintenance helper requires it. The showcase moved to [sdcorejs.github.io/sdcorejs-react/](https://sdcorejs.github.io/sdcorejs-react/). GitHub does not redirect the earlier Pages path, so it returns 404.
 
 ## Switch safely
 

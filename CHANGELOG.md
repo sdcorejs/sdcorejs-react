@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 · First npm release
+
+The first version on npm. Install it with `npm install @sdcorejs/react antd@^6.7.4`. The repository is now `sdcorejs/sdcorejs-react` and the showcase is at https://sdcorejs.github.io/sdcorejs-react/. Changes since the 0.1.0-beta.0 preview follow.
 
 Changed defaults, worth a visual check in applications that use the preview:
 

@@ -1,21 +1,13 @@
 # @sdcorejs/react
 
-Thư viện React 19 và TypeScript cho ứng dụng nghiệp vụ dùng Ant Design 6. Bản `0.1.0-beta.0` đang được phát triển. API có thể thay đổi. Dùng gói tarball từ nhánh `codex/core-react-roadmap` để đánh giá.
+Thư viện React 19 và TypeScript cho ứng dụng nghiệp vụ dùng Ant Design 6.
 
 ## Cài đặt
 
-Chạy trong kho mã nguồn với Node.js 24 và npm 11.
+Trong dự án React 19 đã có `react` và `react-dom`, cài gói cùng Ant Design 6.
 
 ```sh
-npm ci
-npm run build:lib
-npm pack -w @sdcorejs/react
-```
-
-Trong dự án React 19 đã có `react` và `react-dom`, thay đường dẫn bên dưới bằng vị trí tệp vừa tạo.
-
-```sh
-npm install antd@^6.7.4 ./sdcorejs-react-0.1.0-beta.0.tgz
+npm install @sdcorejs/react antd@^6.7.4
 ```
 
 Gói ESM cung cấp khai báo TypeScript. Import CSS một lần ở đầu ứng dụng. Đặt provider tại vị trí có thể chứa phần tử div. Có thể import từ gói chính hoặc đường dẫn riêng của từng tính năng.
@@ -70,10 +62,10 @@ export function App() {
 npm install exceljs@npm:exceljs-lts@4.5.6
 ```
 
-`exceljs` còn kéo theo bản cũ của `unzipper` và `glob` mà `npm audit` cảnh báo. [Tài liệu Excel](https://github.com/sdcorejs/sdcorejs-reactjs/blob/codex/core-react-roadmap/projects/sdcorejs-react/services/excel/sd-excel.md#security-notice-for-the-excel-package) ghi cách chọn bản đã vá.
+`exceljs` còn kéo theo bản cũ của `unzipper` và `glob` mà `npm audit` cảnh báo. [Tài liệu Excel](https://github.com/sdcorejs/sdcorejs-react/blob/main/projects/sdcorejs-react/services/excel/sd-excel.md#security-notice-for-the-excel-package) ghi cách chọn bản đã vá.
 
 ## Từ Angular sang React
 
 Truyền `model` và xử lý `onModelChange` ở component cha. `onSdChange` là sự kiện nghiệp vụ riêng. Không cập nhật cùng một giá trị từ cả hai hàm. `form.reset()` đặt lại trạng thái tương tác. Ứng dụng quản lý giá trị ban đầu. Với nút, dùng `type` cho hình thức và `htmlType` cho hành vi của biểu mẫu. Với bảng, giữ tham chiếu `option` ổn định để tránh đọc lại khi render.
 
-Xem [hướng dẫn và mã ví dụ](https://github.com/sdcorejs/sdcorejs-reactjs/tree/codex/core-react-roadmap) và [các khác biệt đã biết](https://github.com/sdcorejs/sdcorejs-reactjs/blob/codex/core-react-roadmap/docs/parity/known-differences.md) trước khi tích hợp. Giấy phép MIT.
+Xem [showcase](https://sdcorejs.github.io/sdcorejs-react/), [mã nguồn](https://github.com/sdcorejs/sdcorejs-react) và [các khác biệt đã biết](https://github.com/sdcorejs/sdcorejs-react/blob/main/docs/parity/known-differences.md) trước khi tích hợp. Giấy phép MIT.
