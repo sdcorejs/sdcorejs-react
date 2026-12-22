@@ -12,7 +12,7 @@ Source [Angular v19 modal](https://github.com/sdcorejs/sdcorejs-angular/tree/085
 | enableBackdropClose, disableBackdropClose | The explicit positive flag wins. A click on the backdrop does nothing by default. Close control remains available unless hidden. |
 | disableEscapeClose | Escape closes the dialog by default, through `beforeClose`. It does nothing with `disableEscapeClose`, or with an explicit `enableBackdropClose={false}`. An Escape that a control inside has handled does not close the dialog. |
 | Accessible name | The title names the dialog. Without one the name is `ariaLabel`, or "Hộp thoại" in the language of the page. |
-| initialFocusRef | Give a dialog control focus after opening. A user's focus move inside the dialog during the transition takes precedence. |
+| initialFocusRef | Give a dialog control focus after opening. A key or a press of the user inside the dialog during the transition takes precedence. |
 | title, color, view, modalClass, width, height, autoId | The automation id is `components-modal-<autoId>`. Width maps sx, sm, md and lg to 400, 520, 720 and 960px, or takes a CSS length. A dialog never exceeds the viewport. Angular uses 40, 60 and 80vw for sm, md and lg. Bottom sheet uses a bottom drawer. Footer and body use nodes. |
 
 ```tsx

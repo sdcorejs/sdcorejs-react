@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { Modal, Drawer } from 'antd';
 import type { Color } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
@@ -52,6 +52,25 @@ export function SdModal({ ref, ...props }: SdModalProps) {
       window.removeEventListener('hashchange', close);
     };
   }, [visible, closeOnNavigation, close]);
+  const { initialFocusRef } = props;
+  /** The person already used the dialog. The focus alone does not tell: a focus trap moves it as well. */
+  const used = useRef(false);
+  useEffect(() => {
+    if (!visible || !initialFocusRef) return;
+    used.current = false;
+    const use = ({ target }: Event) => {
+      const dialog = initialFocusRef.current?.closest('[role="dialog"]');
+      // A sheet that slides in has the focus on its outer element, so a key can start there.
+      if (dialog && target instanceof Node && (dialog.contains(target) || target.contains(dialog)))
+        used.current = true;
+    };
+    window.addEventListener('keydown', use, true);
+    window.addEventListener('pointerdown', use, true);
+    return () => {
+      window.removeEventListener('keydown', use, true);
+      window.removeEventListener('pointerdown', use, true);
+    };
+  }, [visible, initialFocusRef]);
   const common = {
     open: visible,
     title: dialogLabel ? undefined : title,
@@ -62,12 +81,13 @@ export function SdModal({ ref, ...props }: SdModalProps) {
     forceRender: props.lazyLoadContent === false,
     afterOpenChange: (opened: boolean) => {
       afterOpenChange(opened);
-      const target = props.initialFocusRef?.current;
+      const target = initialFocusRef?.current;
       if (!opened || !visible || !target) return;
       const dialog = target.closest('[role="dialog"]');
       const active = target.ownerDocument.activeElement;
       // Respect a keyboard or pointer interaction during the opening animation.
-      if (dialog && (active === dialog || !dialog.contains(active))) target.focus({ preventScroll: true });
+      if (dialog && (!used.current || active === dialog || !dialog.contains(active)))
+        target.focus({ preventScroll: true });
     },
     focusable: { trap: true, focusTriggerAfterClose: true },
     rootClassName: 'sd-modal ' + names(modalClass),

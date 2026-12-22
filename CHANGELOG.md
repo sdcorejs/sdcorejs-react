@@ -66,6 +66,7 @@ Fixed:
 
 - An `isDirty` function that throws no longer breaks `useSdUnsavedChanges` or lets the page close without a question. Two calls of `confirmLeave` at the same time share one question.
 - A modal, sheet or side drawer without a title has a name for screen readers.
+- A question that opens over a form that is still sliding in focuses the safe answer. On a phone the focus went to the main one.
 - `SdSplitter` reports a layout only when it changed.
 - `SdInputNumber` blocks letters typed with AltGr or Option, and leaves keys to an input method.
 - `data-invalid` of `SdDate` and `SdDatetime` follows the visible error, as in the other fields.
