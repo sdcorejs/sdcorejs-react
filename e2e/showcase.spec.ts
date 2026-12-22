@@ -682,13 +682,13 @@ test('select footer activates with Tab and Enter, then Escape restores the field
 
 test('sort, filter and select across pages, then cascade a tree branch', async ({ page }) => {
   await page.goto('/#table');
-  const table = page.locator('.sd-table');
+  const table = page.locator('[data-autoid="components-table-customers"]');
   await expect(table.getByText('Nguyễn Hà')).toBeVisible();
   await table.getByRole('checkbox').nth(1).check();
   await table.getByRole('button', { name: 'Trang sau' }).click();
   await expect(table.getByText('An Bình')).toBeVisible();
   await table.getByRole('checkbox').nth(1).check();
-  await expect(page.locator('.feedback')).toContainText('2 / 4');
+  await expect(page.locator('.feedback').first()).toContainText('2 / 4');
   await table.getByText('Khách hàng', { exact: true }).click();
   await expect(table.getByText('An Bình')).toBeVisible();
   // A text filter applies on Enter or when the field is left, as in Angular.
@@ -1983,45 +1983,6 @@ test('calendar chips navigate months, commit in insertion order and keep protect
   await expect(stage.getByRole('group').first()).toHaveAccessibleName('7 tháng 3, 2026');
   await stage.getByRole('button', { name: 'Bỏ hết ngày' }).click();
   await expect(page.locator('.feedback')).toContainText('["2026/03/08"] · onModelChange × 3');
-  await inspect(page);
-});
-
-test('scan input keeps accepted identifiers, announces duplicate and rejected scans, and clears history on reset', async ({
-  page,
-}) => {
-  await page.goto('/#scan-input');
-  const stage = page.locator('.stage');
-  const box = stage.getByRole('textbox', { name: 'Mã kiện hàng' });
-  const table = stage.getByRole('table', { name: 'Lịch sử quét' });
-  await expect(table).toContainText('Chưa có lượt quét nào');
-  await box.fill('  0008  ');
-  await box.press('Enter');
-  await expect(box).toHaveValue('');
-  await expect(table).toContainText('Đã nhận');
-  await expect(box).toHaveAttribute('data-value', '0008');
-  await box.fill('0008');
-  await box.press('Enter');
-  await expect(stage.getByRole('alert')).toContainText('Đã quét 2 lần 0008');
-  await stage.getByRole('button', { name: 'Hoàn tác' }).click();
-  await expect(box).toBeFocused();
-  await expect(table.getByRole('row')).toHaveCount(2);
-  await box.fill('X-' + 'z'.repeat(110));
-  await box.press('Enter');
-  await expect(stage.getByRole('alert')).toContainText('Ngoài danh sách');
-  await expect(page.locator('.feedback')).toContainText('model = "0008" · onModelChange × 1');
-  await inspect(page);
-  await page.getByRole('button', { name: 'Đặt lại' }).click();
-  await expect(box).toHaveAttribute('data-empty', 'true');
-  await expect(table).toContainText('Chưa có lượt quét nào');
-  await box.fill('DRAFT');
-  await box.press('Escape');
-  await expect(box).toHaveValue('');
-  await box.press('Tab');
-  const mode = stage.getByRole('button', { name: 'Luôn sẵn sàng quét' });
-  await expect(mode).toBeFocused();
-  await mode.press('Space');
-  await expect(box).toBeFocused();
-  await expect(mode).toHaveAttribute('aria-pressed', 'true');
   await inspect(page);
 });
 

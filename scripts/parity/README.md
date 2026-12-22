@@ -28,7 +28,7 @@ node scripts/parity/side-by-side/types.mjs P05
 | File | Compares |
 | --- | --- |
 | `helpers.mjs` | Text, URL, HTML, format and read state functions with many inputs |
-| `run.mjs` | The [scenarios](side-by-side/scenarios) for requests, storage, tasks, page services, components, links, Excel files and other exports |
+| `run.mjs` | The [scenarios](side-by-side/scenarios) for requests, storage, tasks, page services, components, the table, links, Excel files and other exports |
 | `types.mjs` | The text of exported types and constants. It lists what is written in another way. Read that list yourself |
 
 `run.mjs components tabs` runs one file and the scenarios whose name contains the word. `SHOW=40` prints more differences. The run fails when an answer differs and no `accept` rule gives the reason. After a change in React repeat `npm run build:lib` and `build.mjs react`.
@@ -76,10 +76,6 @@ TZ=America/Los_Angeles node scripts/parity/compare-calendar.mjs
 ```
 
 The check compares four exported Angular type aliases against the emitted React declarations using the TypeScript printer. It reads two reviewed calendar and temporal helpers from the pinned Angular Git object. The comparison uses one date-time service implementation and tests rendered day keys under six provider settings for single values, mixed lists and reversed lists. Both slots are checked. The preview gets unique normalized keys in original order, the static view gets a chronologically sorted copy. The existing date-time service review covers the zone conversion itself. Keep the Angular revision pinned until both sources and imports have been reviewed.
-
-## Reproduce the scan comparisons
-
-Run `npm run build:lib` followed by `node scripts/parity/compare-scan.mjs` with the pinned Angular Git objects available. The [comparison](compare-scan.mjs) reads the exported declarations, format constant and default detector factory from the reviewed source. It uses in-memory detector implementations for unavailable, unsupported, partially supported, fully supported and error cases. It requests no device access. The component tests cover media lifecycle and scan ordering separately.
 
 ## Reproduce the select footer comparison
 

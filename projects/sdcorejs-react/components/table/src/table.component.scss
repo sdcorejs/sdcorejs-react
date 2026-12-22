@@ -15,7 +15,8 @@
   .ant-table {
     background: transparent;
     font-variant-numeric: tabular-nums;
-    .ant-table-thead > tr > th {
+    // A column without a title has a td here.
+    .ant-table-thead > tr > * {
       vertical-align: top;
       padding-block: 10px;
       &::before {
@@ -32,6 +33,103 @@
     .sd-table__selection {
       padding-inline: 16px 4px;
     }
+    .sd-table__index {
+      color: var(--sd-text-secondary, #475569);
+    }
+    .sd-table__details > td {
+      padding: 12px 16px;
+      background: var(--sd-surface-subtle, #f4f6f9);
+    }
+  }
+  // Two header rows: the titles of the columns line up under their groups.
+  &[data-grouped] .ant-table-thead > tr > th {
+    vertical-align: bottom;
+  }
+  &__group {
+    color: var(--sd-text-secondary, #475569);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  // The edge of a header cell. It is wider to grab than to look at.
+  &__resize {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 10px;
+    cursor: col-resize;
+    touch-action: none;
+    &::after {
+      content: '';
+      position: absolute;
+      inset-block: 8px;
+      inset-inline-end: 0;
+      width: 1px;
+      background: var(--sd-border, #e1e7ee);
+    }
+    &:hover::after,
+    &[data-active]::after {
+      inset-block: 0;
+      width: 2px;
+      background: var(--sd-primary, #1554d1);
+    }
+    @media (pointer: coarse) {
+      width: 20px;
+    }
+  }
+  &[data-resizing] {
+    cursor: col-resize;
+    user-select: none;
+  }
+  // Long text on one line
+  &__cut {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__link.ant-btn:has(&__cut) {
+    display: block;
+    max-width: 100%;
+    > span {
+      display: block;
+      min-width: 0;
+    }
+  }
+  &__more {
+    display: block;
+    > button {
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      background: none;
+      color: var(--sd-primary, #1554d1);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      &:hover {
+        text-decoration: underline;
+      }
+      &:focus-visible {
+        outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+        outline-offset: 1px;
+      }
+      @media (pointer: coarse) {
+        min-height: 40px;
+      }
+    }
+  }
+  &__expand.ant-btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border-radius: 6px;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 16px;
+    @media (pointer: coarse) {
+      width: 40px;
+      height: 40px;
+    }
   }
   &__heading {
     display: grid;
@@ -46,6 +144,23 @@
     &[data-align='right'] {
       justify-items: end;
     }
+    // The column has a width of its own, so its header gives way.
+    &[data-sized] {
+      grid-template-columns: minmax(0, 1fr);
+      .sd-table__column-filter {
+        min-width: 0;
+      }
+    }
+  }
+  &__label {
+    display: inline-block;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  [data-sized] > &__label,
+  [data-sized] > &__sort {
+    max-width: 100%;
   }
   &__sort {
     display: inline-flex;
@@ -123,8 +238,13 @@
   }
   &__commands {
     display: inline-flex;
+    align-items: center;
     gap: 16px;
     white-space: nowrap;
+    &[data-icons] {
+      gap: 2px;
+      margin-block: -4px;
+    }
   }
   &__empty {
     padding: 32px 16px;
@@ -351,5 +471,295 @@
     align-items: center;
     gap: 4px 12px;
     font-size: 13px;
+  }
+}
+
+// The setup window. Adapted from SDCoreJS Angular v19 at 085d4788d (components/config), MIT.
+.sd-table-setup {
+  min-height: 200px;
+  color: var(--sd-text, #14202e);
+  font-size: var(--sd-font-size, 14px);
+  &__panel {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    min-height: 32px;
+  }
+  &__find {
+    flex: 0 1 220px;
+    min-width: 160px;
+  }
+  &__count {
+    margin-inline-start: auto;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  &__hint {
+    display: block;
+    margin: 0;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+  }
+  &__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  // The list scrolls, not the dialog, so a drag can scroll it at its edges.
+  &__list {
+    max-height: min(400px, 50vh);
+    margin: 0;
+    padding: 0;
+    overflow: hidden auto;
+    border: 1px solid var(--sd-border, #e1e7ee);
+    border-radius: 8px;
+    list-style: none;
+  }
+  &__item {
+    & + & {
+      border-block-start: 1px solid var(--sd-border, #e1e7ee);
+    }
+    &[data-open] {
+      background: color-mix(in srgb, var(--sd-text, #14202e) 4%, transparent);
+    }
+    &[data-held] {
+      position: relative;
+      z-index: 1;
+      border-radius: 6px;
+      background: var(--sd-primary-light, #e8f0fe);
+      box-shadow: inset 0 0 0 1px var(--sd-primary, #1554d1);
+    }
+  }
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding-inline: 6px 8px;
+    .sd-checkbox__control {
+      justify-content: center;
+    }
+  }
+  &__handle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 16px;
+    cursor: grab;
+    touch-action: none;
+    &:hover:not(:disabled) {
+      color: var(--sd-text, #14202e);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: -2px;
+    }
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+    [data-held] & {
+      color: var(--sd-primary, #1554d1);
+      cursor: grabbing;
+    }
+  }
+  &__toggle {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sd-text-secondary, #475569);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    &:hover {
+      color: var(--sd-text, #14202e);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: -2px;
+    }
+  }
+  &__title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--sd-text, #14202e);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    [data-hidden] & {
+      color: var(--sd-text-secondary, #475569);
+      font-style: italic;
+    }
+  }
+  &__pin {
+    color: var(--sd-primary, #1554d1);
+  }
+  &__width {
+    flex: none;
+    min-width: 58px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+  // The fields line up with the title above them.
+  &__details {
+    display: grid;
+    gap: 12px;
+    padding: 4px 16px 14px 82px;
+    @media (max-width: 480px) {
+      padding-inline: 16px;
+    }
+  }
+  &__fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 120px);
+    align-items: start;
+    gap: 12px;
+    &[data-single] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  &__restore {
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--sd-primary, #1554d1);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: 2px;
+    }
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+  &__options {
+    border: 1px solid var(--sd-border, #e1e7ee);
+    border-radius: 8px;
+    background: var(--sd-surface, white);
+  }
+  &__option {
+    .sd-switch__row {
+      flex-direction: row-reverse;
+      justify-content: space-between;
+    }
+    padding: 8px 12px;
+    & + & {
+      border-block-start: 1px solid var(--sd-border, #e1e7ee);
+    }
+  }
+  &__modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 8px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    > legend {
+      padding: 0;
+      margin-block-end: 8px;
+      font-size: inherit;
+      font-weight: 500;
+    }
+  }
+  &__heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 500;
+  }
+  // The two answers stay on one line when the footer wraps.
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+  section > &__hint {
+    margin-block: 4px 8px;
+  }
+  &__mode {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--sd-border, #e1e7ee);
+    border-radius: 8px;
+    background: var(--sd-surface, white);
+    cursor: pointer;
+    > input {
+      flex: none;
+      width: 18px;
+      height: 18px;
+      margin: 1px 0 0;
+      accent-color: var(--sd-primary, #1554d1);
+      cursor: inherit;
+      &:focus-visible {
+        outline: none;
+      }
+    }
+    &:hover:not([data-disabled]) {
+      border-color: var(--sd-control-border, #8592a6);
+    }
+    &:has(:checked) {
+      border-color: var(--sd-primary, #1554d1);
+      background: var(--sd-primary-light, #e8f0fe);
+      box-shadow: inset 0 0 0 1px var(--sd-primary, #1554d1);
+    }
+    &:has(:focus-visible) {
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: 2px;
+    }
+    &[data-disabled] {
+      cursor: default;
+    }
+  }
+  &__mode-title {
+    display: block;
+    font-weight: 500;
+    line-height: 20px;
+    [data-disabled] & {
+      color: var(--sd-text-secondary, #475569);
+    }
+  }
+  &__blocked {
+    display: block;
+    margin-block-start: 4px;
+    font-size: 12px;
+    line-height: 18px;
   }
 }

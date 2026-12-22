@@ -293,10 +293,6 @@
       "types": "./dist/forms/chip-calendar/index.d.ts",
       "import": "./dist/forms/chip-calendar/index.js"
     },
-    "./forms/scan-input": {
-      "types": "./dist/forms/scan-input/index.d.ts",
-      "import": "./dist/forms/scan-input/index.js"
-    },
     "./forms/search-field": {
       "types": "./dist/forms/search-field/index.d.ts",
       "import": "./dist/forms/search-field/index.js"

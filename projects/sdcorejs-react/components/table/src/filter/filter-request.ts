@@ -4,7 +4,8 @@
 import { DateUtilities, FilterUtilities, NumberUtilities, Utilities } from '@sdcorejs/utils/fns';
 import type { Filter, Operator, Order, PagingReq } from '@sdcorejs/utils/models';
 import { SdDateTimeService } from '../../../../services/date-time/index.js';
-import type { SdTableColumn, SdTableFilterRequest } from '../table.types.js';
+import { leafColumns } from '../table-layout.js';
+import type { SdTableColumn, SdTableColumnNormal, SdTableFilterRequest } from '../table.types.js';
 import { cloneFilterValue, isEmptyFilterValue } from './filter-value.js';
 import type { SdTableOptionSearch, SdTableSearchFilter, SdTableSearchValue } from './filter.types.js';
 
@@ -243,7 +244,7 @@ export const isNoDataColumnOperator = (
 
 /** Built-in operator choice: only string and number columns use the chosen operator. */
 export const BUILT_IN_COLUMN_OPERATORS: Readonly<
-  Partial<Record<SdTableColumn['type'], readonly Operator[]>>
+  Partial<Record<SdTableColumnNormal['type'], readonly Operator[]>>
 > = {
   string: ['CONTAIN', 'NOT_CONTAIN', 'EQUAL', 'NOT_EQUAL', 'START_WITH', 'END_WITH', 'NULL', 'NOT_NULL'],
   number: [
@@ -257,7 +258,7 @@ export const BUILT_IN_COLUMN_OPERATORS: Readonly<
     'NOT_NULL',
   ],
 };
-const BUILT_IN_DEFAULT: Partial<Record<SdTableColumn['type'], Operator>> = {
+const BUILT_IN_DEFAULT: Partial<Record<SdTableColumnNormal['type'], Operator>> = {
   string: 'CONTAIN',
   number: 'EQUAL',
 };
@@ -267,7 +268,7 @@ const BUILT_IN_DEFAULT: Partial<Record<SdTableColumn['type'], Operator>> = {
  * built-in preselection only goes with the built-in list.
  */
 export function columnOperators(column: {
-  type: SdTableColumn['type'];
+  type: SdTableColumnNormal['type'];
   filter?: { operator?: { default?: Operator; list?: Operator[] } };
 }): { list: Operator[]; default?: Operator } {
   const declared = column.filter?.operator?.list;
@@ -291,7 +292,7 @@ export function columnOperators(column: {
   };
 }
 
-const columnOperator = <T>(column: SdTableColumn<T>, operators: Partial<Record<string, Operator>>) =>
+const columnOperator = <T>(column: SdTableColumnNormal<T>, operators: Partial<Record<string, Operator>>) =>
   operators[column.field] || column.filter?.operator?.default;
 
 /**
@@ -301,7 +302,8 @@ const columnOperator = <T>(column: SdTableColumn<T>, operators: Partial<Record<s
 export function SdConvertToPagingReq<T = unknown>(
   filterRequest: SdTableFilterRequest<T>,
   args: {
-    columns?: SdTableColumn<T>[];
+    /** Groups are allowed: their children are used. */
+    columns?: readonly SdTableColumn<T>[];
     search?: SdTableOptionSearch;
     fieldMapping?: Record<string, string>;
     orders?: Order<T>[];
@@ -314,7 +316,7 @@ export function SdConvertToPagingReq<T = unknown>(
   const orders: Order<T>[] = [...(args.orders ?? [])];
   const { rawColumnFilter, columnOperator: operators, orderBy, orderDirection } = filterRequest;
   filters.push(...searchFilterConditions(args.search, filterRequest.search, { dates, fieldMapping }));
-  for (const column of columns) {
+  for (const column of leafColumns(columns)) {
     const value = (rawColumnFilter as Record<string, unknown>)?.[column.field] as unknown;
     const field = fieldMapping?.[column.field] || column.field;
     const operator = columnOperator(column, (operators ?? {}) as Record<string, Operator>);
@@ -444,7 +446,7 @@ function matchesNumber(raw: unknown, filter: unknown, operator: Operator | undef
 /** A column filter is active: a value, or `NULL` / `NOT_NULL` on a built-in control. */
 export function hasActiveColumnFilter<T>(
   rawColumnFilter: Partial<Record<string, unknown>>,
-  columns: SdTableColumn<T>[],
+  columns: SdTableColumnNormal<T>[],
   operators: Partial<Record<string, Operator>>,
 ): boolean {
   return columns.some((column) => {
@@ -456,7 +458,7 @@ export function hasActiveColumnFilter<T>(
 /** Local filtering by the columns, with the same rules as the Angular local table. */
 export function matchesColumnFilter<T>(
   data: T,
-  columns: SdTableColumn<T>[],
+  columns: SdTableColumnNormal<T>[],
   rawColumnFilter: Partial<Record<string, unknown>>,
   operators: Partial<Record<string, Operator>>,
   dateTime?: TableFilterDateTime,

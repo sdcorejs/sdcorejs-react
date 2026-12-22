@@ -8,9 +8,16 @@ import {
 import { useSdI18n } from '../../../core/index.js';
 import { SdBadge } from '../../badge/index.js';
 import { SdButton, SdButtonItem } from '../../button/index.js';
-import { commandState } from './table-adapter.js';
-import { columnLabel, sortRequest, type TableRow } from './table-data.js';
-import type { SdTableColumn, SdTableFilterRequest, SdTableMobileText, SdTableOption } from './table.types.js';
+import { shownCommands, tableCommands, type CommandHidden } from './table-commands.js';
+import { sortRequest, type TableRow } from './table-data.js';
+import { columnLabel, leafColumns } from './table-layout.js';
+import type {
+  SdTableColumnNormal,
+  SdTableCommandNormal,
+  SdTableFilterRequest,
+  SdTableMobileText,
+  SdTableOption,
+} from './table.types.js';
 
 const phone = '(max-width: 640px)';
 function subscribe(change: () => void) {
@@ -30,15 +37,17 @@ export function usePhone() {
 /** Sorting for the card layout, which has no column headers. */
 export function TableSort<T>({
   option,
+  shown,
   request,
   update,
 }: {
   option: SdTableOption<T>;
+  shown: readonly SdTableColumnNormal<T>[];
   request: SdTableFilterRequest<T>;
   update: (next: SdTableFilterRequest<T>) => void;
 }) {
   const { t } = useSdI18n();
-  const columns = option.columns.filter((c) => c.sortable && !c.hidden && !c.invisible);
+  const columns = shown.filter((c) => c.sortable);
   if (!option.sort?.enable || !columns.length) return null;
   const current = columns.find((c) => c.field === request.orderBy);
   const ascending = request.orderDirection === 'ASC';
@@ -85,18 +94,21 @@ export function TableCards<T>({
   choice,
   selected,
   label,
+  hidden,
 }: {
   option: SdTableOption<T>;
   rows: TableRow<T>[];
-  cell: (row: TableRow<T>, column: SdTableColumn<T>) => ReactNode;
+  cell: (row: TableRow<T>, column: SdTableColumnNormal<T>) => ReactNode;
   choice?: (row: TableRow<T>, index: number) => ReactNode;
   selected: (row: TableRow<T>) => boolean;
   label: (row: TableRow<T>, index: number) => string;
+  hidden: CommandHidden<T>;
 }) {
   const { t } = useSdI18n();
   const template = option.mobile?.template;
   if (!template) return null;
-  const commands = option.command?.commands ?? option.commands ?? [];
+  const commands = tableCommands(option);
+  const columns = leafColumns(option.columns);
   return (
     <ul className="sd-table__cards">
       {rows.map((row, index) => {
@@ -105,7 +117,7 @@ export function TableCards<T>({
         function slot(text?: SdTableMobileText<T>) {
           if (text === undefined) return null;
           if (typeof text === 'object') return text.text;
-          const column = option.columns.find((c) => c.field === text);
+          const column = columns.find((c) => c.field === text);
           return column ? cell(row, column) : null;
         }
         let body: ReactNode;
@@ -127,7 +139,7 @@ export function TableCards<T>({
                     </span>
                   )}
                   {fields?.map((field) => {
-                    const column = option.columns.find((c) => c.field === field);
+                    const column = columns.find((c) => c.field === field);
                     return (
                       column && (
                         <span key={field}>
@@ -142,8 +154,12 @@ export function TableCards<T>({
             </>
           );
         }
-        const visible = commands.map((command) => ({ command, ...commandState(command, item) }));
-        const shown = visible.filter((entry) => !entry.hidden);
+        // One menu for the whole card: the commands of a group stand on their own.
+        const shown = shownCommands(commands, row, hidden).flatMap((entry) =>
+          entry.children
+            ? entry.children.map((child) => ({ ...child, disabled: child.disabled || entry.disabled }))
+            : [{ ...entry, command: entry.command as SdTableCommandNormal<T> }],
+        );
         return (
           <li key={row.key} className="sd-table__card" data-selected={context.selected}>
             {choice?.(row, index)}
@@ -154,8 +170,15 @@ export function TableCards<T>({
                 tooltip={t('core.component.table.mobile.commands-for', { row: label(row, index) })}
                 prefixIcon={<GlyphEllipsisVertical />}
               >
-                {shown.map(({ command, title, disabled }, i) => (
-                  <SdButtonItem key={i} disabled={disabled} onClick={() => command.click(item)}>
+                {shown.map(({ id, command, title, icon, disabled }) => (
+                  <SdButtonItem
+                    key={id}
+                    prefixIcon={icon}
+                    fontSet={command.fontSet}
+                    color={command.color}
+                    disabled={disabled}
+                    onClick={() => command.click(item)}
+                  >
                     {title}
                   </SdButtonItem>
                 ))}

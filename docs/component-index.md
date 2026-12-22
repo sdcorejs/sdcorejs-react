@@ -44,7 +44,6 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/forms/label` | [SdLabel](../projects/sdcorejs-react/forms/label/sd-label.md) |
 | `/forms/models` | [Controlled form state](../projects/sdcorejs-react/forms/models/sd-form-control.md) |
 | `/forms/radio` | [SdRadio](../projects/sdcorejs-react/forms/radio/sd-radio.md) |
-| `/forms/scan-input` | [SdScanInput](../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md) |
 | `/forms/search-field` | [SdSearchField](../projects/sdcorejs-react/forms/search-field/sd-search-field.md) |
 | `/forms/segmented` | [SdSegmentedComponent](../projects/sdcorejs-react/forms/segmented/sd-segmented.md) |
 | `/forms/select` | [SdSelect](../projects/sdcorejs-react/forms/select/sd-select.md), [SdSelectFooterAction](../projects/sdcorejs-react/forms/select/sd-select.md#footer-actions) |

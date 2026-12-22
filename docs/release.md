@@ -1,6 +1,6 @@
 # Releases
 
-[Publish to npm](../.github/workflows/publish-npm.yml) publishes `@sdcorejs/react` when a maintainer pushes the tag `v<version>` from a commit on `main`. It uses npm trusted publishing and never reads an npm token. Version 1.0.0 is prepared in the manifests and the changelog. Agents never push a release tag, publish or deploy without the owner's explicit request.
+[Publish to npm](../.github/workflows/publish-npm.yml) publishes `@sdcorejs/react` when a maintainer pushes the tag `v<version>` from a commit on `main`. It uses npm trusted publishing and never reads an npm token. Version 1.0.0 is prepared in the manifests and the changelog. The owner releases it after the whole roadmap is done. Until then, new work goes into its changelog section. Agents never push a release tag, publish or deploy without the owner's explicit request.
 
 ## Set up once, before 1.0.0
 

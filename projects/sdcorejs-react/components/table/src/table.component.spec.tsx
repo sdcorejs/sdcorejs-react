@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { expect, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
 import { SdTable } from './table.component.js';
-import type { SdTableOption, SdReadState } from '../index.js';
+import type { SdTableColumnNormal, SdTableOption, SdReadState } from '../index.js';
 
 type Row = { id: number; name: string };
 const rows = [
@@ -12,7 +12,7 @@ const rows = [
   { id: 1, name: 'Ana' },
   { id: 2, name: 'Mia' },
 ];
-const columns: SdTableOption<Row>['columns'] = [
+const columns: SdTableColumnNormal<Row>[] = [
   { field: 'name', type: 'string', title: 'Name', sortable: true },
 ];
 const en = { language: 'en' } as const;

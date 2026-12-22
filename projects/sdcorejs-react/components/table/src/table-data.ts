@@ -1,7 +1,7 @@
 import { NumberUtilities } from '@sdcorejs/utils/fns';
 import type { NestedKeyOf } from '@sdcorejs/utils/models';
 import type {
-  SdTableColumn,
+  SdTableColumnNormal,
   SdTableFilterRequest,
   SdTableOption,
   SdTableServerHasMoreResult,
@@ -14,12 +14,11 @@ import {
   type TableFilterDateTime,
 } from './filter/filter-request.js';
 import type { TableFilterState } from './filter/filter-fields.js';
+import { leafColumns, tableLayout } from './table-layout.js';
 
 export type TableRow<T> = { key: string; item: T; display: Map<string, string> };
 export type TablePage<T> = { rows: TableRow<T>[]; total?: number; hasMore: boolean };
-export const columnLabel = <T>({ title }: SdTableColumn<T>) =>
-  typeof title === 'string' ? title : title.title;
-export const booleanText = <T>(column: SdTableColumn<T>, value: boolean) => {
+export const booleanText = <T>(column: SdTableColumnNormal<T>, value: boolean) => {
   const option = column.type === 'boolean' ? column.option : undefined;
   return value ? option?.displayOnTrue || 'True' : option?.displayOnFalse || 'False';
 };
@@ -52,7 +51,7 @@ export async function prepareRows<T extends object>(
 ): Promise<TableRow<T>[]> {
   if (!Array.isArray(items)) throw new TypeError('Expected an array of rows.');
   const keys = new Set<string>();
-  const transforms = option.columns.filter((c) => c.transform);
+  const transforms = leafColumns(option.columns).filter((c) => c.transform);
   const rows = items.map((item) => {
     const key = keyOf(item, option.rowKey);
     if (keys.has(key)) throw new Error('Duplicate table row key.');
@@ -76,19 +75,34 @@ export async function prepareRows<T extends object>(
     );
   return rows;
 }
+/** What a table opens with, or what a link asks for. */
+export interface TableStart<T> {
+  filters: TableFilterState;
+  /** The columns on screen. Defaults to the ones of the option. */
+  columns?: SdTableColumnNormal<T>[];
+  sort?: { field: string; direction: 'asc' | 'desc' };
+  pageNumber?: number;
+  pageSize?: number;
+}
+export const defaultPageSizes: readonly number[] = [20, 50, 100, 200];
+export function initialPageSize<T>({ paginate }: SdTableOption<T>) {
+  const size = paginate?.pageSize;
+  return size && Number.isSafeInteger(size) && size > 0 ? size : 20;
+}
 /** The first request: page size, no sort, and the filter values to start with. */
 export function initialRequest<T>(
   option: SdTableOption<T>,
   filters: TableFilterState,
+  start?: Omit<TableStart<T>, 'filters'>,
 ): SdTableFilterRequest<T> {
-  const size = option.paginate?.pageSize;
   const request: SdTableFilterRequest<T> = {
-    pageSize: size && Number.isSafeInteger(size) && size > 0 ? size : 20,
-    pageNumber: 0,
-    orderBy: '',
+    pageSize: start?.pageSize ?? initialPageSize(option),
+    pageNumber: start?.pageNumber ?? 0,
+    orderBy: (start?.sort?.field ?? '') as SdTableFilterRequest<T>['orderBy'],
+    ...(start?.sort ? { orderDirection: start.sort.direction === 'desc' ? 'DESC' : 'ASC' } : {}),
     columnOperator: { ...filters.columnOperator } as SdTableFilterRequest<T>['columnOperator'],
     rawColumnFilter: { ...filters.columnFilter } as SdTableFilterRequest<T>['rawColumnFilter'],
-    visibledColumns: option.columns.filter((column) => !column.hidden && !column.invisible),
+    visibledColumns: start?.columns ?? tableLayout(option.columns).shown,
   };
   if (option.filter?.search && !option.filter.disabled)
     request.search = { term: filters.search.term, filters: { ...filters.search.filters } };
@@ -102,7 +116,7 @@ export function sortRequest<T>(
   const orderDirection = current === 'DESC' ? undefined : current === 'ASC' ? 'DESC' : 'ASC';
   return { ...request, pageNumber: 0, orderDirection, orderBy: orderDirection ? field : '' };
 }
-function sortable(value: unknown, type: SdTableColumn['type']) {
+function sortable(value: unknown, type: SdTableColumnNormal['type']) {
   if (value == null || value === '') return null;
   if (type === 'number') return NumberUtilities.parseFiniteNumber(value, { trim: true, allowBoolean: true });
   if (type === 'date' || type === 'datetime') {
@@ -120,7 +134,7 @@ export function localPage<T>(
   dateTime?: TableFilterDateTime,
 ): TablePage<T> {
   const { orderBy, orderDirection, pageNumber, pageSize } = request;
-  const columns = option.columns;
+  const columns = leafColumns(option.columns);
   const filter = option.filter?.disabled ? undefined : option.filter;
   const matchesSearch = createSearchMatcher(filter?.search, request.search, dateTime);
   const result = rows.filter(

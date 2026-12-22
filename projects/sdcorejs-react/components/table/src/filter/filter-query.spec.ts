@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import type { Filter } from '@sdcorejs/utils/models';
 import type { SdQuery, SdQueryField } from '../../../query-bar/src/query-bar.model.js';
 import { SdDateTimeService } from '../../../../services/date-time/index.js';
-import type { SdTableColumn } from '../table.types.js';
+import type { SdTableColumnNormal } from '../table.types.js';
 import { tableFilterFields, type TableFilterState } from './filter-fields.js';
 import { SdConvertToPagingReq } from './filter-request.js';
 import type { SdTableOptionFilter, SdTableOptionSearch, SdTableSearchFilter } from './filter.types.js';
@@ -129,12 +129,12 @@ const columns = [
     type: 'lazy-values',
     option: { valueField: 'id', displayField: 'name', items: () => Promise.resolve([]) },
   },
-] as SdTableColumn[];
+] as SdTableColumnNormal[];
 
 const fieldsOf = (
   overrides: {
     filter?: SdTableOptionFilter;
-    columns?: SdTableColumn[];
+    columns?: SdTableColumnNormal[];
     /** Columns the user switched off. */
     hidden?: string[];
   } = {},
@@ -195,7 +195,7 @@ const paging = (value: TableFilterState, dateTime?: SdDateTimeService) =>
       pageNumber: 0,
       pageSize: 20,
     },
-    { columns: columns as SdTableColumn[], search, dateTime },
+    { columns: columns as SdTableColumnNormal[], search, dateTime },
   ).filters;
 
 const zoned = (): SdDateTimeService => new SdDateTimeService('Asia/Ho_Chi_Minh');
@@ -330,7 +330,7 @@ describe('table-query-bar.util', () => {
           { field: 'locked', title: 'Locked', type: 'string', filter: { disabled: true } },
           { field: 'def', title: 'Def', type: 'string', filter: { filterDef: () => null } },
           { field: 'skip', title: 'Skip', type: 'string' },
-        ] as SdTableColumn[],
+        ] as SdTableColumnNormal[],
         filter: {
           search: {
             filters: [

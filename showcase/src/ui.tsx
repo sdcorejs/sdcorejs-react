@@ -95,7 +95,10 @@ export function Playground({
   code,
   onReset,
   feedback,
+  label = 'Thử trực tiếp',
 }: {
+  /** Names the region. Needed for a second playground on a page. */
+  label?: string;
   children: ReactNode;
   controls: ReactNode;
   code: string;
@@ -104,7 +107,7 @@ export function Playground({
 }) {
   const [source, setSource] = useState(false);
   return (
-    <section aria-label="Thử trực tiếp" className="playground">
+    <section aria-label={label} className="playground">
       <div className="toolbar">
         <button aria-pressed={!source} onClick={() => setSource(false)}>
           <IconEye />

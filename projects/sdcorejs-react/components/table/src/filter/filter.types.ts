@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import type { Operator } from '@sdcorejs/utils/models';
 import type { SdSearch } from '../../../../forms/models/index.js';
-import type { SdTableColumn } from '../table.types.js';
+import type { SdTableColumnNormal } from '../table.types.js';
 
 /** The value of a `values` or `lazy-values` field. */
 export type SdTableSearchSelection = string | number | boolean | (string | number)[];
@@ -133,6 +133,10 @@ export interface SdTableOptionFilterQueryBar {
 }
 
 export interface SdTableOptionFilter<T = unknown> {
+  /** Keeps the filter form and the shown fields the user chose in this browser, for every table with the same key. */
+  key?: string;
+  /** With `key`: also keeps the filter values, and opens the table with them. */
+  cacheable?: boolean;
   /** The keyword and the fields above the table. */
   search?: SdTableOptionSearch;
   /** No filter UI at all. */
@@ -140,7 +144,7 @@ export interface SdTableOptionFilter<T = unknown> {
   /** Search bar only: hides the filters under the column titles. `'auto'` hides them on 10 rows or fewer. */
   hideInlineFilter?: boolean | 'auto';
   /** The user changed the operator of a column. */
-  operatorChange?: (column?: SdTableColumn<T>, operator?: Operator) => void;
+  operatorChange?: (column?: SdTableColumnNormal<T>, operator?: Operator) => void;
   /**
    * When values start to filter, for the fields, the keyword and the column filters.
    * `'commit'` filters on a pick or Enter. `'search'` waits for Search. Phone cards always commit.
@@ -153,6 +157,11 @@ export interface SdTableOptionFilter<T = unknown> {
   onClearFilter?: () => void;
   /** @defaultValue 'search-bar' */
   mode?: 'search-bar' | 'query-bar';
+  /**
+   * Users pick the filter form in the table setup. Their choice wins over `mode`. `false` always uses `mode`.
+   * @defaultValue true
+   */
+  modeSelectable?: boolean;
   /** Only with `mode: 'query-bar'`. */
   queryBar?: SdTableOptionFilterQueryBar;
 }

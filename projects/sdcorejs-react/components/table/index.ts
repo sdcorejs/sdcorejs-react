@@ -5,6 +5,8 @@ export type {
   SdTableColumnTransformFunc,
   SdTableColumn,
   SdTableColumnNormal,
+  SdTableColumnChildren,
+  SdTableColumnTitle,
   SdTableColumnFilter,
   SdTableColumnValuesOption,
   SdTableColumnLazyValuesOption,
@@ -19,8 +21,13 @@ export type {
   SdTableAction,
   SdTableOptionSelector,
   SdTableCommandNormal,
+  SdTableCommandChildren,
   SdTableCommand,
   SdTableCommandOption,
+  SdTableOptionConfig,
+  SdTableOptionExpand,
+  SdTableOptionIndex,
+  SdTableOptionFiller,
   SdTableFilterRequest,
   SdTableServerTotalResult,
   SdTableServerHasMoreResult,
@@ -46,4 +53,6 @@ export type {
   SdTableOptionFilter,
 } from './src/filter/filter.types.js';
 export { SdConvertToPagingReq } from './src/filter/filter-request.js';
+export { sdTableQueryParams } from './src/table-url.js';
+export type { SdTableLinkState } from './src/table-url.js';
 export { SdTable } from './src/table.component.js';

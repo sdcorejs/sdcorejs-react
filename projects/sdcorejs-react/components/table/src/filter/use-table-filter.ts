@@ -1,12 +1,13 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (services/table-filter/table-filter-session.ts), MIT.
 // React keeps the typed values in state and passes every next value explicitly; there is no register.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Operator } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../../core/index.js';
 import { useOptionalSdServices } from '../../../../services/provider.js';
 import { useSdDateTime } from '../../../../services/date-time/index.js';
 import type { FilterActionsHost } from '../../../query-bar/src/filter-actions.js';
-import type { SdTableColumn, SdTableFilterRequest, SdTableOption } from '../table.types.js';
+import { leafColumns } from '../table-layout.js';
+import type { SdTableColumnNormal, SdTableFilterRequest, SdTableOption } from '../table.types.js';
 import {
   copyTableFilterField,
   copyTableFilterState,
@@ -14,6 +15,7 @@ import {
   readTableFilterField,
   readTableSavedFilter,
   runTableFilterCallbacks,
+  searchOffBar,
   sameTableFilterField,
   serializeTableSavedFilter,
   tableFilterFields,
@@ -42,7 +44,7 @@ export function tableFilterDefaults<T>(option: SdTableOption<T>): TableFilterSta
   const state: TableFilterState = { search: { term: '', filters: {} }, columnFilter: {}, columnOperator: {} };
   if (filter?.disabled) return state;
   if (filter?.search) state.search = initialSearchValue(filter.search);
-  for (const { field, filter: own } of option.columns) {
+  for (const { field, filter: own } of leafColumns(option.columns)) {
     if (own?.disabled) continue;
     if (own?.default !== undefined) state.columnFilter[field] = cloneFilterValue(own.default);
     if (own?.operator?.default) state.columnOperator[field] = own.operator.default;
@@ -50,12 +52,44 @@ export function tableFilterDefaults<T>(option: SdTableOption<T>): TableFilterSta
   return state;
 }
 
-export const tableShownColumn =
-  <T>(option: SdTableOption<T>) =>
-  (field: string) =>
-    option.columns.some((column) => column.field === field && !column.hidden && !column.invisible);
+/**
+ * The filter form on screen: phone cards have their own, then the choice of the user, then `filter.mode`. A stored
+ * query bar gives way when a required field cannot go on it: the table could never read.
+ */
+export function tableViewOf<T>(
+  { filter }: SdTableOption<T>,
+  stored: SdTableOptionFilter['mode'],
+  cards: boolean,
+): TableFilterView {
+  if (cards) return 'mobile';
+  const own = filter?.modeSelectable === false ? undefined : stored;
+  const blocked =
+    own === 'query-bar' &&
+    !!filter?.search?.filters?.some(
+      (item) =>
+        item.required && !item.hidden && !item.disabled && !!searchOffBar(item, filter.queryBar?.exclude),
+    );
+  const mode = own && !blocked ? own : filter?.mode;
+  return mode === 'query-bar' ? 'query-bar' : 'search-bar';
+}
 
-const isUnplaced = (field: TableFilterField) => !field.required && !field.appOwned && !field.placed;
+/** Every filter of the table, for one filter form and the columns on screen. */
+export const tableFieldsOf = <T>(
+  option: SdTableOption<T>,
+  view: TableFilterView,
+  shown: readonly SdTableColumnNormal<T>[],
+) =>
+  tableFilterFields({
+    filter: option.filter as SdTableOptionFilter | undefined,
+    columns: leafColumns(option.columns) as unknown as SdTableColumnNormal[],
+    view,
+    shownColumn: (field) => shown.some((column) => column.field === field),
+  });
+
+const nothing: ReadonlySet<string> = new Set();
+/** `off`: fields of `filter.search` the user just turned off in the setup. */
+const isUnplaced = (field: TableFilterField, off = nothing) =>
+  !field.required && !field.appOwned && (!field.placed || (field.kind === 'search' && off.has(field.field)));
 
 /** The part of `state` the filter form can show: filters without a place return to their default. */
 export function withoutUnplaced(
@@ -63,10 +97,11 @@ export function withoutUnplaced(
   fields: readonly TableFilterField[],
   defaults: TableFilterState,
   dates?: FilterDates,
+  off?: ReadonlySet<string>,
 ) {
   const next = copyTableFilterState(state);
   const dropped = fields.filter(
-    (field) => isUnplaced(field) && !sameTableFilterField(field, state, defaults, dates),
+    (field) => isUnplaced(field, off) && !sameTableFilterField(field, state, defaults, dates),
   );
   for (const field of dropped) copyTableFilterField(field, next, defaults);
   return { next, dropped };
@@ -88,7 +123,13 @@ function sameState(left: TableFilterState, right: TableFilterState, dates: Filte
 export interface TableFilterSessionArgs<T> {
   option: SdTableOption<T>;
   view: TableFilterView;
+  fields: readonly TableFilterField[];
+  defaults: TableFilterState;
+  /** Search fields the user turned on or off in the setup. */
+  visible: Readonly<Record<string, boolean>>;
   applied: TableFilterState;
+  /** A new object when the table starts over: the typed values follow the applied ones. */
+  origin: object;
   /** Store applied values. `read`: read data with them now. */
   write: (next: TableFilterState, read: boolean) => void;
   /** How many reads the application asked for (setFilter, reload). */
@@ -100,7 +141,17 @@ export interface TableSearchFieldView {
 }
 
 /** The filter session of one table: the typed values, and when they become the applied ones. */
-export function useTableFilter<T>({ option, view, applied, write, reads }: TableFilterSessionArgs<T>) {
+export function useTableFilter<T>({
+  option,
+  view,
+  fields,
+  defaults,
+  visible,
+  applied,
+  origin,
+  write,
+  reads,
+}: TableFilterSessionArgs<T>) {
   const { t } = useSdI18n();
   // The dropped-filters notice needs SdServicesProvider; the table works without it.
   const notify = useOptionalSdServices()?.notify;
@@ -109,18 +160,6 @@ export function useTableFilter<T>({ option, view, applied, write, reads }: Table
   const filter = option.filter;
   const search = filter?.disabled ? undefined : filter?.search;
   const keyword = !!search && !search.hideTerm;
-  const shownColumn = useMemo(() => tableShownColumn(option), [option]);
-  const fields = useMemo(
-    () =>
-      tableFilterFields({
-        filter: filter as SdTableOptionFilter | undefined,
-        columns: option.columns as unknown as SdTableColumn[],
-        view,
-        shownColumn,
-      }),
-    [filter, option.columns, view, shownColumn],
-  );
-  const defaults = useMemo(() => tableFilterDefaults(option), [option]);
 
   const [draftState, setDraftState] = useState(() => copyTableFilterState(applied));
   const draft = useRef(draftState);
@@ -129,10 +168,10 @@ export function useTableFilter<T>({ option, view, applied, write, reads }: Table
   const reported = useRef(copyTableFilterState(applied));
   const [errors, setErrorState] = useState<ReadonlySet<string>>(new Set());
   const errorsRef = useRef(errors);
-  const [optionSeen, setOptionSeen] = useState(option);
-  if (optionSeen !== option) {
+  const [started, setStarted] = useState(origin);
+  if (started !== origin) {
     // A new option forgets the values of the old one.
-    setOptionSeen(option);
+    setStarted(origin);
     const fresh = copyTableFilterState(applied);
     draft.current = fresh;
     reported.current = copyTableFilterState(applied);
@@ -173,7 +212,7 @@ export function useTableFilter<T>({ option, view, applied, write, reads }: Table
       previous,
       next: draft.current,
       operatorChange: filter?.operatorChange as
-        ((column?: SdTableColumn, operator?: Operator) => void) | undefined,
+        ((column?: SdTableColumnNormal, operator?: Operator) => void) | undefined,
       dates,
     });
     return reads() !== before;
@@ -184,7 +223,7 @@ export function useTableFilter<T>({ option, view, applied, write, reads }: Table
   const isChanged = (field: TableFilterField) =>
     !same(field, draftState, defaults) || !same(field, applied, defaults);
 
-  // Search fields of the row: every field but hidden ones. An invisible field shows while it differs from its default.
+  // Search fields of the row: every field but hidden ones. A field that is off shows while it differs from its default.
   const searchFields = fields.filter(
     (field): field is TableFilterField & { kind: 'search' } => field.kind === 'search' && !field.item.hidden,
   );
@@ -194,7 +233,7 @@ export function useTableFilter<T>({ option, view, applied, write, reads }: Table
       : searchFields.filter(
           (field) =>
             field.required ||
-            !field.item.invisible ||
+            (visible[field.field] ?? !field.item.invisible) ||
             (isChanged(field) && !(field.appOwned && !field.item.invisible)),
         );
   const row =
@@ -327,6 +366,25 @@ export function useTableFilter<T>({ option, view, applied, write, reads }: Table
 
   return {
     fields,
+    announce,
+    /**
+     * The setup changed. Conditions without a place in `next` go back to their default. `next` holds the fields as they
+     * will be, so the change needs one read.
+     */
+    settle(next: readonly TableFilterField[], off: ReadonlySet<string>) {
+      const typed = withoutUnplaced(draft.current, next, defaults, dates, off);
+      const placed = withoutUnplaced(appliedRef.current, next, defaults, dates, off);
+      const dropped = next.filter((field) => typed.dropped.includes(field) || placed.dropped.includes(field));
+      if (!dropped.length) return;
+      take(typed.next);
+      if (placed.dropped.length) commitWrite(placed.next, true);
+      announce(dropped);
+    },
+    /** Values from a link. The caller stores and reads them. */
+    restore(next: TableFilterState) {
+      take(next);
+      appliedRef.current = copyTableFilterState(next);
+    },
     draft: draftState,
     defaults,
     keyword,

@@ -2,7 +2,7 @@
 import { Utilities } from '@sdcorejs/utils/fns';
 import type { Filter, Operator } from '@sdcorejs/utils/models';
 import type { SdQuery, SdQueryField } from '../../../query-bar/src/query-bar.model.js';
-import type { SdTableColumn } from '../table.types.js';
+import type { SdTableColumnNormal } from '../table.types.js';
 import { isDefaultControlFilter, isNoDataColumnOperator } from './filter-request.js';
 import { readTableFilterField, type TableFilterField, type TableFilterState } from './filter-fields.js';
 import { isEmptyFilterValue } from './filter-value.js';
@@ -157,7 +157,7 @@ function searchShape(item: SdTableSearchFilter): BarShape | undefined {
   }
 }
 
-function columnShape(column: SdTableColumn): BarShape | undefined {
+function columnShape(column: SdTableColumnNormal): BarShape | undefined {
   const operator = column.filter?.operator;
   const enabled = !!operator?.enable;
   const list = enabled ? (operator?.list ?? []) : [];

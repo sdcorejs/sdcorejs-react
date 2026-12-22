@@ -1,6 +1,6 @@
 import type { PagingReq } from '@sdcorejs/utils/models';
 import { expect, expectTypeOf, it } from 'vitest';
-import type { SdTableColumn, SdTableOption, SdTableSearchValue } from '../index.js';
+import type { SdTableColumn, SdTableColumnNormal, SdTableOption, SdTableSearchValue } from '../index.js';
 
 type Row = { id: number; team: { name: string } };
 it('ties paths, callbacks and async paging to the row type', async () => {
@@ -21,7 +21,7 @@ it('ties paths, callbacks and async paging to the row type', async () => {
     items: rows,
     total: 1,
   });
-  expectTypeOf<'team.address'>().not.toExtend<SdTableColumn<Row>['field']>();
+  expectTypeOf<'team.address'>().not.toExtend<SdTableColumnNormal<Row>['field']>();
   expectTypeOf<() => Promise<{ items: Row[] }>>().not.toExtend<typeof server.items>();
 });
 it('types the filter option, the search value and the new column types', () => {

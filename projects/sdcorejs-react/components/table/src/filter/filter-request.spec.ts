@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import type { Filter, PagingReq } from '@sdcorejs/utils/models';
 import { SdConvertToPagingReq, initialSearchValue, isSearchValueComplete } from './filter-request.js';
 import type { SdTableOptionSearch, SdTableSearchFilter } from './filter.types.js';
-import type { SdTableColumn, SdTableFilterRequest } from '../table.types.js';
+import type { SdTableColumnNormal, SdTableFilterRequest } from '../table.types.js';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Unit tests for the pure mapper SdConvertToPagingReq(filterRequest, args) -> PagingReq.
@@ -193,7 +193,7 @@ describe('table-filter.model › SdConvertToPagingReq', () => {
   // ── column filters ───────────────────────────────────────────────────────
 
   describe('column filters', () => {
-    const col = (f: Partial<SdTableColumn>): SdTableColumn => ({ ...(f as any) });
+    const col = (f: Partial<SdTableColumnNormal>): SdTableColumnNormal => ({ ...(f as any) });
 
     // Wave 2 · G: NULL / NOT_NULL lock the default control and leave it empty, so the filter carries no data.
     it('NULL / NOT_NULL on a default control → { field, operator } without data, with or without a value', () => {

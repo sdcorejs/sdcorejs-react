@@ -2,7 +2,7 @@
 // table-filter-callbacks.util.ts, table-saved-filters/table-saved-filters.util.ts), MIT.
 import type { Operator } from '@sdcorejs/utils/models';
 import { reviveDate } from '../../../query-bar/src/saved-filters.js';
-import type { SdTableColumn } from '../table.types.js';
+import type { SdTableColumnNormal } from '../table.types.js';
 import { isNoDataColumnOperator } from './filter-request.js';
 import { isEmptyFilterValue, sameFilterValue, type FilterDates } from './filter-value.js';
 import type { SdTableOptionFilter, SdTableSearchFilter, SdTableSearchValue } from './filter.types.js';
@@ -49,15 +49,16 @@ export interface FieldBase {
 }
 export type TableFilterField =
   | (FieldBase & { kind: 'search'; item: SdTableSearchFilter })
-  | (FieldBase & { kind: 'column'; column: SdTableColumn });
+  | (FieldBase & { kind: 'column'; column: SdTableColumnNormal });
 
-export const tableColumnTitle = (column: SdTableColumn): string =>
+export const tableColumnTitle = (column: SdTableColumnNormal): string =>
   (typeof column.title === 'string' ? column.title : column.title?.title) || column.field;
 
-function searchOffBar(item: SdTableSearchFilter, exclude: ReadonlySet<string>): string | undefined {
+/** Why the query bar cannot show a field of `filter.search`. Undefined when it can. */
+export function searchOffBar(item: SdTableSearchFilter, exclude: readonly string[] = []): string | undefined {
   if (item.hidden) return 'hidden filter (its value and required check still apply)';
   if (item.type === 'custom') return 'custom filter';
-  if (exclude.has(item.field)) return 'listed in filter.queryBar.exclude';
+  if (exclude.includes(item.field)) return 'listed in filter.queryBar.exclude';
   if (
     (item.type === 'date' || item.type === 'datetime') &&
     item.defaultOperator !== 'GREATER_OR_EQUAL' &&
@@ -67,7 +68,7 @@ function searchOffBar(item: SdTableSearchFilter, exclude: ReadonlySet<string>): 
   return undefined;
 }
 
-function columnOffBar(column: SdTableColumn, exclude: ReadonlySet<string>): string | undefined {
+function columnOffBar(column: SdTableColumnNormal, exclude: ReadonlySet<string>): string | undefined {
   if (column.hidden) return 'hidden column';
   if (column.type === 'time') return 'time column';
   if (column.filter?.disabled) return 'filter.disabled';
@@ -77,13 +78,13 @@ function columnOffBar(column: SdTableColumn, exclude: ReadonlySet<string>): stri
 }
 
 /** Date filters under columns, datetime and time included, pick a day: compare by day. */
-const columnValueType = (column: SdTableColumn) =>
+const columnValueType = (column: SdTableColumnNormal) =>
   column.type === 'datetime' || column.type === 'time' ? 'date' : column.type;
 
 /** Every filter of the table: the fields of `filter.search`, then the columns. Empty with `filter.disabled`. */
 export function tableFilterFields(args: {
   filter: SdTableOptionFilter | undefined;
-  columns: readonly SdTableColumn[];
+  columns: readonly SdTableColumnNormal[];
   view: TableFilterView;
   /** A leaf column on screen. */
   shownColumn: (field: string) => boolean;
@@ -92,7 +93,7 @@ export function tableFilterFields(args: {
   if (filter?.disabled) return [];
   const exclude = new Set(filter?.queryBar?.exclude ?? []);
   const search = (filter?.search?.filters ?? []).map<TableFilterField>((item) => {
-    const offBar = searchOffBar(item, exclude);
+    const offBar = searchOffBar(item, filter?.queryBar?.exclude);
     return {
       kind: 'search',
       key: `search:${item.field}`,
@@ -188,7 +189,7 @@ export function runTableFilterCallbacks(args: {
   fields: readonly TableFilterField[];
   previous: TableFilterState;
   next: TableFilterState;
-  operatorChange?: (column?: SdTableColumn, operator?: Operator) => void;
+  operatorChange?: (column?: SdTableColumnNormal, operator?: Operator) => void;
   dates?: FilterDates;
 }): void {
   const { previous, next, dates } = args;
@@ -249,21 +250,21 @@ const isPrimitive = (value: unknown): boolean =>
   value === null || value instanceof Date || ['string', 'number', 'boolean'].includes(typeof value);
 
 /** Empty → null, Date → ISO, object keys sorted, `undefined` dropped. */
-function canonicalValue(value: unknown): unknown {
+export function canonicalFilterValue(value: unknown): unknown {
   if (value === undefined || value === null || value === '') return null;
   if (value instanceof Date) return Number.isNaN(value.getTime()) ? null : value.toJSON();
-  if (Array.isArray(value)) return value.length ? value.map((item) => canonicalValue(item)) : null;
+  if (Array.isArray(value)) return value.length ? value.map((item) => canonicalFilterValue(item)) : null;
   if (isPlainRecord(value)) {
     const entries = Object.keys(value)
       .sort()
-      .map((key) => [key, canonicalValue(value[key])] as const);
+      .map((key) => [key, canonicalFilterValue(value[key])] as const);
     if (('from' in value || 'to' in value) && entries.every(([, item]) => item === null)) return null;
     return Object.fromEntries(entries);
   }
   return value;
 }
 /** A value the record can hold: a primitive, a list of primitives, or a `{ from, to }` range of primitives. */
-function isRecordValue(value: unknown): boolean {
+export function isRecordFilterValue(value: unknown): boolean {
   if (isPrimitive(value)) return true;
   if (Array.isArray(value)) return value.every(isPrimitive);
   if (isPlainRecord(value)) {
@@ -280,8 +281,8 @@ function encodeValues(values: Record<string, unknown>, fields: readonly TableFil
   const encoded: Record<string, unknown> = {};
   for (const { field } of fields) {
     try {
-      const value = canonicalValue(values[field]);
-      if (isRecordValue(value)) encoded[field] = value;
+      const value = canonicalFilterValue(values[field]);
+      if (isRecordFilterValue(value)) encoded[field] = value;
     } catch {
       // A cyclic custom value (a tree node with `parent`) cannot be written; the other fields still are.
     }

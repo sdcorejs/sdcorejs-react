@@ -65,8 +65,6 @@ test('GitHub Pages serves the installation guide and demos under the project pat
   await expect(add).toBeEnabled();
   await expect(filter).toHaveCSS('height', height + 'px');
   await expect(add).toHaveCSS('height', height + 'px');
-  await page.goto(site + '#scan-input');
-  await expect(page.getByRole('textbox', { name: 'Mã kiện hàng' })).toBeVisible();
   await page.goto(site + '#operator');
   const field = page.locator('.stage .sd-input__field');
   await expect(field.locator('.sd-label--field label')).toHaveText('Địa chỉ');
