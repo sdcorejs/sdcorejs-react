@@ -30,6 +30,17 @@ export function sdNormalizeTime(value: unknown): string | null {
   return `${String(parsed.hour).padStart(2, '0')}:${String(parsed.minute).padStart(2, '0')}`;
 }
 
+/**
+ * Completes digits typed without `:`, which the number keyboard of a phone does not have. Four digits complete
+ * at once, `0905` → `09:05`. With `final`, three digits read as `H:mm` and one or two as a whole hour. Returns
+ * null when the text is something else or not a valid time.
+ */
+export function sdCompleteTimeDigits(text: string, final = false): string | null {
+  const digits = text.trim();
+  if (!/^\d{1,4}$/.test(digits) || (digits.length < 4 && !final)) return null;
+  return sdNormalizeTime(digits.length < 3 ? `${digits}:00` : `${digits.slice(0, -2)}:${digits.slice(-2)}`);
+}
+
 /** Returns minutes since midnight for ordering and range validation. */
 export function sdTimeToMinutes(value: unknown): number | null {
   const parsed = sdParseTime(value);

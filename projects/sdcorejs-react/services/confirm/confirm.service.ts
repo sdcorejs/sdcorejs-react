@@ -3,6 +3,7 @@ import { ValueChannel, type SdValueObserver } from '../subscription.js';
 import type {
   ConfirmField,
   ConfirmRequest,
+  SdConfirmActionsOption,
   SdConfirmDateOption,
   SdConfirmDatetimeOption,
   SdConfirmInputOption,
@@ -38,13 +39,30 @@ export class SdConfirmService {
     this.#ask<string | Date>(message, option, { kind: 'date', option });
   withDatetime = (message?: ReactNode, option: SdConfirmDatetimeOption = {}) =>
     this.#ask<string | Date>(message, option, { kind: 'datetime', option });
+  /**
+   * Ask to choose one of several actions. The answer is the `value` of that action. Put the safe action
+   * first and the main action last.
+   */
+  withActions = <TValue extends string>(
+    message: ReactNode,
+    option: SdConfirmActionsOption<TValue>,
+  ): Promise<TValue> =>
+    // Without a button the user could not close the question.
+    option.actions.length
+      ? this.#ask<TValue>(message, option, undefined, option.actions)
+      : Promise.reject(new Error('SdConfirmService.withActions needs at least one action.'));
 
   destroy() {
     for (const request of this.#requests.value) request.cancel();
     this.#requests.complete();
   }
 
-  #ask<T>(message: ReactNode, option: SdConfirmOption = {}, field?: ConfirmField): Promise<T> {
+  #ask<T>(
+    message: ReactNode,
+    option: SdConfirmOption = {},
+    field?: ConfirmField,
+    actions?: ConfirmRequest['actions'],
+  ): Promise<T> {
     return new Promise<T>((resolve, reject) => {
       // The reason is a string, as in Angular.
 
@@ -61,6 +79,7 @@ export class SdConfirmService {
         message,
         option,
         field,
+        actions,
         accept: settle((value: unknown) => resolve(value as T)),
 
         cancel: settle(() => reject('CANCEL')),

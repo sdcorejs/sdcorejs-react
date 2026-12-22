@@ -63,13 +63,16 @@ function createScope(configuration: SdServicesConfiguration = {}, outer: SdServi
   const loading = new SdLoadingService(configuration.document);
   const task = new SdTaskService(configuration.task, configuration.document);
   // One page has one set of messages and questions, so an inner provider uses those of the outer one.
-  const page = outer ?? {
+  const confirm = outer?.confirm ?? new SdConfirmService();
+  const { viewport, notify, unsavedChanges } = outer ?? {
     viewport: new SdViewportService(configuration.viewport, configuration.document),
     notify: new SdNotifyService(),
-    confirm: new SdConfirmService(),
-    unsavedChanges: new SdUnsavedChangesService(configuration.unsavedChanges, configuration.document),
+    unsavedChanges: new SdUnsavedChangesService(
+      configuration.unsavedChanges,
+      configuration.document,
+      confirm,
+    ),
   };
-  const { viewport, notify, confirm, unsavedChanges } = page;
   const fetch: SdApiFetch =
     configuration.api?.fetch ?? configuration.fetch ?? ((url, init) => globalThis.fetch(url, init));
   let translate: SdI18n['t'] = (key) => key;
@@ -124,7 +127,7 @@ export function SdServicesProvider({ configuration, children }: SdServicesProvid
   useEffect(() => scope.mount(), [scope]);
   useLayoutEffect(() => {
     scope.translate(t);
-    if (!outer) services.unsavedChanges.translate(t('core.service.unsaved-changes.message'));
+    if (!outer) services.unsavedChanges.translate((name) => t(`core.service.unsaved-changes.${name}`));
   }, [outer, scope, services, t]);
   return (
     <ServicesContext.Provider value={services}>

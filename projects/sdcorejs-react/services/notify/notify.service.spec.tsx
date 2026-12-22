@@ -102,8 +102,14 @@ it('stays with a duration of zero and returns the focus when it is closed', () =
   const action = vi.fn();
   act(() => service.info('Job ready', { duration: 0, actionLabel: 'Open', onAction: action }));
   pass(60_000);
-  fireEvent.click(screen.getByRole('button', { name: 'Open' }));
+  const open = screen.getByRole('button', { name: 'Open' });
+  fireEvent.click(open);
+  // The message fades out for a moment. Another click must not run the action again.
+  fireEvent.click(open);
   expect(action).toHaveBeenCalledTimes(1);
+  pass(200);
+  expect(toasts()).toHaveLength(0);
+  act(() => service.info('Job ready', { duration: 0 }));
   const page = screen.getByText('Page');
   act(() => page.focus());
   const close = within(toasts()[0]!).getByRole('button', { name: /close/i });

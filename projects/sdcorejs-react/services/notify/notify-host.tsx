@@ -1,16 +1,9 @@
-import {
-  Children,
-  isValidElement,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-  type ReactNode,
-} from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { themeStyle } from '../../assets/theme.js';
 import { glyph } from '../../components/icon/src/glyph.js';
 import { useSdCore, useSdI18n } from '../../core/index.js';
+import { textOf } from '../../core/text-of.js';
 import { useObserved } from '../use-observed.js';
 import type { SdToastData } from './notify.model.js';
 import type { SdNotifyService } from './notify.service.js';
@@ -22,12 +15,6 @@ const nothing = () => () => {};
 const listOf = (message: ReactNode) =>
   Array.isArray(message) ? (message as readonly ReactNode[]) : undefined;
 
-/** Plain text for the screen reader announcement. */
-function textOf(node: ReactNode): string {
-  if (typeof node === 'string' || typeof node === 'number') return String(node);
-  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
-  return Array.isArray(node) ? Children.toArray(node).map(textOf).join('') : '';
-}
 function useTitle() {
   const { t } = useSdI18n();
   return ({ type, title, message }: SdToastData) => {
@@ -66,6 +53,11 @@ function Toast({ toast, onRemove }: { toast: SdToastData; onRemove: () => void }
     const timer = setTimeout(() => remove.current(), leaveMs);
     return () => clearTimeout(timer);
   }, [closing]);
+  function leave() {
+    close(true);
+    // The button goes away. Send a keyboard user back to where they were.
+    if (before.current instanceof HTMLElement) before.current.focus();
+  }
   const list = listOf(message);
   const rest = (list?.length ?? 0) - shown;
   return (
@@ -111,21 +103,21 @@ function Toast({ toast, onRemove }: { toast: SdToastData; onRemove: () => void }
           <div>{message}</div>
         )}
         {actionLabel && (
-          <button type="button" className="sd-toast__link" onClick={() => toast.onAction?.()}>
+          <button
+            type="button"
+            className="sd-toast__link"
+            onClick={() => {
+              // The message fades out. A second click in that time must not run the action again.
+              if (closing) return;
+              leave();
+              toast.onAction?.();
+            }}
+          >
             {actionLabel}
           </button>
         )}
       </div>
-      <button
-        type="button"
-        className="sd-toast__close"
-        aria-label={t('core.notify.close')}
-        onClick={() => {
-          close(true);
-          // The button goes away. Send a keyboard user back to where they were.
-          if (before.current instanceof HTMLElement) before.current.focus();
-        }}
-      >
+      <button type="button" className="sd-toast__close" aria-label={t('core.notify.close')} onClick={leave}>
         {glyph('close')}
       </button>
     </div>

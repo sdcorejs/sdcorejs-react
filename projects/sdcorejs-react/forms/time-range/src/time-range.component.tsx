@@ -79,6 +79,11 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
   });
   const editable = !field.disabled && !field.readonly && !field.isViewed;
   const error = field.visibleErrorMessage;
+  const merge = (side: Endpoint, value: string | null): SdTimeRangeValue => ({
+    from: model?.from ?? null,
+    to: model?.to ?? null,
+    [side]: value,
+  });
   function publish(next: SdTimeRangeValue) {
     if (next.from === (model?.from ?? null) && next.to === (model?.to ?? null)) return;
     props.onModelChange?.(next);
@@ -93,7 +98,7 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
       return;
     }
     ends[side].stage();
-    publish({ from: model?.from ?? null, to: model?.to ?? null, [side]: value });
+    publish(merge(side, value));
   }
   useImperativeHandle(ref, () => ({
     formControl: field,
@@ -167,9 +172,9 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
                 error={error}
                 description={error || helperText ? id + '-note' : undefined}
                 onInput={(text) => commit(side, text)}
-                onBlur={() => {
+                onBlur={(completed) => {
                   field.markAsTouched();
-                  props.onSdBlur?.(model);
+                  props.onSdBlur?.(completed ? merge(side, completed) : model);
                 }}
               />
             </div>

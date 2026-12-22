@@ -95,16 +95,19 @@ const nothing = ({ kind, option }: ConfirmField) => (kind !== 'select' ? '' : op
 
 /** One question in a dialog or a sheet. It answers after the closing animation. */
 export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
-  const { message, option, field } = request;
+  const { message, option, field, actions } = request;
   const { t } = useSdI18n();
   const { viewport } = useSdServices();
   const [sheet] = useState(() => (option.view ? option.view === 'bottom-sheet' : viewport.value.isMobile));
   const [open, setOpen] = useState(true);
   const [value, setValue] = useState<unknown>(field?.option.defaultValue ?? null);
-  const accepted = useRef(false);
+  const accepted = useRef<{ readonly value: unknown }>(null);
   const first = useRef<HTMLElement>(null);
-  const answer = () =>
-    accepted.current ? request.accept(field ? (value ?? nothing(field)) : null) : request.cancel();
+  const answer = () => (accepted.current ? request.accept(accepted.current.value) : request.cancel());
+  function accept(value: unknown) {
+    accepted.current = { value };
+    setOpen(false);
+  }
   useEffect(() => {
     if (open) return;
     // A hidden tab does not finish the animation. The caller still gets an answer.
@@ -112,7 +115,8 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
     return () => clearTimeout(timer);
   });
   const title = option.title || t('core.confirm.title');
-  const color = option.yesButtonColor ?? 'primary';
+  const risky = actions?.find((action) => action.color === 'error' || action.color === 'warning');
+  const color = (actions ? (risky ?? actions.at(-1))?.color : option.yesButtonColor) ?? 'primary';
   const short = field ? '-short' : '';
   // A field without its own label takes the question as its name.
   const name = [message, title].find((text): text is string => typeof text === 'string' && !!text);
@@ -139,16 +143,13 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
       color={color}
       title={option.yesTitle || t(`core.confirm.yes${short}`)}
       disabled={!!field?.option.required && empty(value)}
-      onClick={() => {
-        accepted.current = true;
-        setOpen(false);
-      }}
+      onClick={() => accept(field ? (value ?? nothing(field)) : null)}
     />
   );
   const no: ReactNode = (
     <span
       key="no"
-      className="sd-confirm__no"
+      className="sd-confirm__action"
       ref={field ? undefined : focusFirst}
       // Leaving the field would show its error and move this button under the pointer.
       onMouseDown={(event) => event.preventDefault()}
@@ -163,13 +164,30 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
       />
     </span>
   );
+  const choices = actions?.map(({ value, title, color }, index) => {
+    const main = index === actions.length - 1;
+    return (
+      <span key={index} className="sd-confirm__action" ref={index ? undefined : focusFirst}>
+        <SdButton
+          autoId={'confirm-action-' + value}
+          type={main ? 'fill' : 'light'}
+          size={size}
+          block={sheet}
+          color={color ?? (main ? 'primary' : 'secondary')}
+          title={title}
+          onClick={() => accept(value)}
+        />
+      </span>
+    );
+  });
+  const buttons = choices ?? [no, yes];
   return (
     <SdModal
       open={open}
       onOpenChange={setOpen}
       onClosed={answer}
       view={sheet ? 'bottom-sheet' : 'dialog'}
-      width={option.width || '440px'}
+      width={option.width || (actions ? '480px' : '440px')}
       modalClass={sheet ? 'sd-confirm sd-confirm--sheet' : 'sd-confirm'}
       hideClose
       enableBackdropClose={option.enableBackdropClose ?? option.disableBackdropClose === false}
@@ -189,7 +207,8 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
           <span>{title}</span>
         </OverlayContent>
       }
-      footer={sheet ? [yes, no] : [no, yes]}
+      // A sheet has the main button on top.
+      footer={sheet ? [...buttons].reverse() : buttons}
     >
       {message && <div className="sd-confirm__message">{message}</div>}
       {field && (

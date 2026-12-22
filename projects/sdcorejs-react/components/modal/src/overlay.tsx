@@ -1,5 +1,5 @@
 import { useState, useRef, useLayoutEffect, useImperativeHandle, type ReactNode, type Ref } from 'react';
-import { useSdCore } from '../../../core/index.js';
+import { useSdCore, useSdI18n } from '../../../core/index.js';
 import { themeStyle } from '../../../assets/theme.js';
 
 export const drawerStyles = {
@@ -32,6 +32,8 @@ export interface OverlayProps {
   onOpenChange?: (open: boolean) => void;
   autoId?: string | null;
   title?: string | null;
+  /** Name for a screen reader when there is no title. Defaults to a translated "Dialog". */
+  ariaLabel?: string | null;
   hideClose?: boolean;
   disableBackdropClose?: boolean;
   beforeClose?: () => boolean | Promise<boolean>;
@@ -120,6 +122,24 @@ export function useVisibility({
   }
   return { visible, close, afterOpenChange };
 }
+/**
+ * Close from the close button, the backdrop or Escape. Escape can also belong to a control inside, which
+ * then prevents its default, or to a shortcut with a modifier.
+ */
+export const dismiss = (close: () => void) => (event: object) => {
+  if ('key' in event) {
+    const key = event as KeyboardEvent;
+    if (key.defaultPrevented || key.altKey || key.ctrlKey || key.metaKey || key.shiftKey) return;
+    key.preventDefault();
+  }
+  close();
+};
+/** A dialog needs a name, also without a visible title. Undefined with a title, which is then the name. */
+export function useDialogLabel(title: ReactNode, ariaLabel?: string | null) {
+  const { t } = useSdI18n();
+  const titled = typeof title === 'string' ? !!title.trim() : !!title;
+  return titled ? undefined : ariaLabel?.trim() || t('core.component.modal.label');
+}
 /** Actions of a dialog or drawer. They sit outside the content, so they need their own theme scope. */
 export function OverlayFooter({ children }: Pick<OverlayProps, 'children'>) {
   return <OverlayContent className="sd-overlay-footer">{children}</OverlayContent>;
@@ -128,10 +148,20 @@ export function OverlayContent({
   autoId,
   children,
   className = 'sd-overlay-content',
-}: Pick<OverlayProps, 'autoId' | 'children'> & { className?: string }) {
+  dialogLabel,
+}: Pick<OverlayProps, 'autoId' | 'children'> & { className?: string; dialogLabel?: string }) {
   const { theme, i18n } = useSdCore();
+  const content = useRef<HTMLDivElement>(null);
+  // Ant Design has no property for the name of a dialog.
+  useLayoutEffect(() => {
+    const dialog = dialogLabel && content.current?.closest('[role="dialog"]');
+    if (!dialog) return;
+    dialog.setAttribute('aria-label', dialogLabel);
+    return () => dialog.removeAttribute('aria-label');
+  }, [dialogLabel]);
   return (
     <div
+      ref={content}
       className={'sd-core ' + className}
       lang={i18n.locale}
       style={themeStyle(theme)}

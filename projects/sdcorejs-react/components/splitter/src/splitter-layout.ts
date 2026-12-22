@@ -27,9 +27,11 @@ export function collapse(panels: Panels, index: number): Panels {
     collapsible && !collapsed ? { collapsed: true, last: size > 0 ? size : last } : undefined,
   );
 }
+/** The size a folded panel opens with. */
+const openSize = ({ last, minSize, declared }: Panel) => (last > 0 ? last : minSize > 0 ? minSize : declared);
 export function expand(panels: Panels, index: number): Panels {
-  return change(panels, index, ({ collapsed, last, minSize, declared }) =>
-    collapsed ? { collapsed: false, size: last > 0 ? last : minSize > 0 ? minSize : declared } : undefined,
+  return change(panels, index, (panel) =>
+    panel.collapsed ? { collapsed: false, size: openSize(panel) } : undefined,
   );
 }
 export function resize(panels: Panels, index: number, size: number): Panels {
@@ -46,8 +48,29 @@ export function restore(panel: Panel, layout: SplitterLayoutState | null | undef
   if (!match || match.unit !== panel.unit || !(match.size >= 0)) return panel;
   return { ...panel, size: match.size, last: match.size || panel.last, collapsed: !!match.collapsed };
 }
+/** A folded panel reports the size it opens with, so a stored layout can open it again. */
 export function toLayout(panels: Panels): SplitterLayoutState {
-  return { v: 1, panels: panels.map(({ id, size, unit, collapsed }) => ({ id, size, unit, collapsed })) };
+  return {
+    v: 1,
+    panels: panels.map((panel) => {
+      const { id, size, unit, collapsed } = panel;
+      return { id, size: collapsed && !(size > 0) ? openSize(panel) : size, unit, collapsed };
+    }),
+  };
+}
+export function sameLayout({ panels }: SplitterLayoutState, { panels: others }: SplitterLayoutState) {
+  return (
+    panels.length === others.length &&
+    panels.every((panel, index) => {
+      const other = others[index];
+      return (
+        panel.id === other?.id &&
+        panel.size === other.size &&
+        panel.unit === other.unit &&
+        panel.collapsed === other.collapsed
+      );
+    })
+  );
 }
 
 /**

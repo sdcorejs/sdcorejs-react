@@ -2,7 +2,7 @@
 
 ## Source contract
 
-Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` in `versions/v19/projects/sdcorejs-angular/forms/textarea/src/textarea.component.{ts,html,spec.ts}`. Status is partial.
+Compared with Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144` in `versions/v19/projects/sdcorejs-angular/forms/textarea/src/textarea.component.{ts,html,spec.ts}`. Status is partial.
 
 | Angular behavior | React mapping | Check |
 | --- | --- | --- |

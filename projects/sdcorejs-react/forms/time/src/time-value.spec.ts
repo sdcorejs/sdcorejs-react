@@ -1,6 +1,12 @@
 // Adapted from SDCoreJS Angular v19 at 81176b46, MIT. See package LICENSE.
 import { expect, describe, it } from 'vitest';
-import { sdNormalizeTime, sdParseTime, sdTimeToMinutes, sdValidateTime } from './time-value.js';
+import {
+  sdCompleteTimeDigits,
+  sdNormalizeTime,
+  sdParseTime,
+  sdTimeToMinutes,
+  sdValidateTime,
+} from './time-value.js';
 
 describe('time-only value contract', () => {
   describe('parsing and normalization', () => {
@@ -50,5 +56,23 @@ describe('time-only value contract', () => {
     it('reports malformed non-empty values as time errors', () => {
       expect(sdValidateTime('25:00')).toBe('time');
     });
+  });
+});
+
+describe('digits without a colon', () => {
+  it.each([
+    ['0905', '09:05', '09:05'],
+    ['2359', '23:59', '23:59'],
+    ['930', null, '09:30'],
+    ['17', null, '17:00'],
+    ['9', null, '09:00'],
+    ['2460', null, null],
+    ['99', null, null],
+    ['09:05', null, null],
+    ['ab', null, null],
+    ['', null, null],
+  ])('completes %j to %j while typing and %j at the end', (text, typing, final) => {
+    expect(sdCompleteTimeDigits(text)).toBe(typing);
+    expect(sdCompleteTimeDigits(text, true)).toBe(final);
   });
 });

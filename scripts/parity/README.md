@@ -37,7 +37,7 @@ The tool needs a sibling Angular checkout with installed packages, or `SDCOREJS_
 
 > Remove the `node_modules` link in the work folder before you delete the folder. Otherwise the delete can follow the link into the Angular checkout. On Windows use `rmdir` for the link.
 
-The steps run in one browser on one computer. They do not cover touch, other browsers or screen readers. The display components, the modal and the side drawer have no scenario yet.
+The steps run in one browser on one computer. They do not cover touch, other browsers or screen readers. The display components, the side drawer and most form controls have no scenario yet.
 
 ## Updating a mapping
 

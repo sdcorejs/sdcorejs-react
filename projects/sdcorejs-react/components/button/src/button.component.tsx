@@ -1,5 +1,8 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { Button, Tooltip } from 'antd';
+import { useSdI18n } from '../../../core/index.js';
+import { useMedia } from '../../../core/media.js';
+import { textOf } from '../../../core/text-of.js';
 import { GlyphChevronDown, GlyphLoading } from '../../icon/src/lucide.js';
 import { ActionPanel, focusItem, splitChildren } from './button-actions.js';
 import { colors, flag, icon, indicatorText, sizes, variants } from './button-adapter.js';
@@ -8,10 +11,19 @@ import type { SdButtonProps, SdButtonType } from './button.types.js';
 interface MenuState {
   variant: SdButtonType;
   initialFocus: 'first' | 'last' | 'hover';
+  /** Opened by the mouse. It closes when the mouse leaves. */
   hover: boolean;
+  split: boolean;
 }
+/** Passing over a button, or pressing it at once, does not open the menu of its command. */
+const openMs = 200;
+/** Enough to cross the gap between the button and its menu. */
+const closeMs = 150;
 
-/** An SD command with leading-only activation, optional status and declarative menu actions. */
+/**
+ * An SD command with leading-only activation, optional status and declarative menu actions. With both
+ * `onClick` and actions, a separate arrow opens the menu.
+ */
 export function SdButton(props: SdButtonProps) {
   const { autoId, title, tooltip, prefixIcon, suffixIcon, fontSet, indicatorLabel } = props;
   const type = props.type || 'light';
@@ -20,99 +32,141 @@ export function SdButton(props: SdButtonProps) {
   const disabled = flag(props.disabled);
   const loading = flag(props.loading);
   const block = flag(props.block);
-  const hover = flag(props.openOnHover);
+  const { t } = useSdI18n();
   const { label, entries, hasActions } = splitChildren(props.children);
+  const touch = useMedia(hasActions && '(hover: none)');
   const prefix = icon(prefixIcon, fontSet);
   const suffix = icon(suffixIcon, fontSet);
   const iconOnly = !!(prefix || suffix) && !title && !label.length;
   const square = iconOnly && !(prefix && suffix);
-  const name = hasActions ? title || tooltip || undefined : iconOnly ? tooltip || undefined : undefined;
+  const menuOnly = hasActions && !props.onClick;
+  // Without a hovering pointer, the command would hide its menu.
+  const split = hasActions && !menuOnly && (touch || !flag(props.openOnHover));
+  const hover = hasActions && !split && flag(props.openOnHover);
+  const opens = hasActions && !split;
+  const name = menuOnly ? title || tooltip || undefined : iconOnly ? tooltip || undefined : undefined;
   const indicator = indicatorText(props.indicator, props.indicatorMax);
   const indicatorId = useId();
   const menuId = useId();
   const triggerId = useId();
-  const description = indicator !== null && indicatorLabel ? indicatorId : undefined;
+  const hintId = useId();
+  const described = indicator !== null && !!indicatorLabel;
+  const description = [described && indicatorId, opens && hintId].filter(Boolean).join(' ') || undefined;
   const last = useRef(-Infinity);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const host = useRef<HTMLSpanElement>(null);
+  const opener = useRef<HTMLElement>(null);
+  const inside = useRef(false);
+  /** The command ran while the mouse was on it. The menu waits until the mouse comes back. */
+  const paused = useRef(false);
   const panel = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [menu, setMenu] = useState<MenuState | null>(null);
   const actionable = hasActions && !disabled && !loading;
-  if (menu && (!actionable || menu.variant !== type || (menu.hover && !hover))) setMenu(null);
+  if (menu && (!actionable || menu.variant !== type || menu.split !== split || (menu.hover && !hover)))
+    setMenu(null);
 
-  const cancelClose = useCallback(() => clearTimeout(timer.current), []);
-  useEffect(() => cancelClose, [menu, cancelClose]);
+  const cancel = useCallback(() => clearTimeout(timer.current), []);
+  useEffect(() => cancel, [menu, cancel]);
   const dismiss = useCallback(
     (restore = false) => {
-      cancelClose();
+      cancel();
       setMenu(null);
-      if (restore) trigger.current?.focus();
+      if (restore) opener.current?.focus();
     },
-    [cancelClose],
+    [cancel],
   );
   function scheduleClose() {
-    cancelClose();
-    if (menu?.hover) timer.current = setTimeout(dismiss, 150);
+    cancel();
+    if (menu?.hover) timer.current = setTimeout(dismiss, closeMs);
   }
   function retain() {
-    cancelClose();
+    cancel();
     if (menu?.hover) setMenu({ ...menu, hover: false });
   }
+  function open(button: HTMLElement, initialFocus: MenuState['initialFocus']) {
+    cancel();
+    if (menu && panel.current) {
+      retain();
+      focusItem(panel.current, initialFocus === 'last' ? -1 : 0);
+      return;
+    }
+    opener.current = button;
+    setMenu({ variant: type, initialFocus, hover: initialFocus === 'hover', split });
+  }
+  function toggle(button: HTMLElement) {
+    if (!actionable) return;
+    // The first press on a menu that follows the mouse keeps it open.
+    if (menu && !menu.hover) dismiss(true);
+    else open(button, 'first');
+  }
+  function onKeyDown(event: KeyboardEvent<HTMLElement>) {
+    if (!actionable) return;
+    if (menu && (event.key === 'Tab' || event.key === 'Escape')) {
+      dismiss(true);
+      if (event.key === 'Escape') event.preventDefault();
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      open(event.currentTarget, event.key === 'ArrowUp' ? 'last' : 'first');
+    } else return;
+    event.stopPropagation();
+  }
+  const look = {
+    variant: variants[type],
+    color: colors[color],
+    size: sizes[size],
+    disabled,
+    'data-type': type,
+    'data-color': color,
+    'data-size': size,
+    'data-disabled': String(disabled),
+    'data-loading': String(loading),
+    'aria-disabled': disabled || loading || undefined,
+  } as const;
+  const popup = {
+    'aria-haspopup': 'menu',
+    'aria-expanded': !!menu,
+    'aria-controls': menu ? menuId : undefined,
+  } as const;
 
   const button = (
     <Button
-      ref={trigger}
+      {...look}
+      {...(opens && popup)}
       id={hasActions ? triggerId : undefined}
-      variant={variants[type]}
-      color={colors[color]}
-      size={sizes[size]}
       autoInsertSpace={false}
       icon={!iconOnly && !loading ? prefix : undefined}
-      disabled={disabled}
       block={block}
-      htmlType={hasActions ? 'button' : props.htmlType || 'button'}
+      htmlType={menuOnly ? 'button' : props.htmlType || 'button'}
       className="sd-button__trigger"
       data-autoid={autoId ? `components-button-${autoId}` : undefined}
-      data-type={type}
-      data-color={color}
-      data-size={size}
-      data-disabled={String(disabled)}
-      data-loading={String(loading)}
       data-square={String(square)}
       aria-label={name}
       aria-busy={loading || undefined}
-      aria-disabled={disabled || loading || undefined}
       aria-describedby={description}
-      aria-haspopup={hasActions ? 'menu' : undefined}
-      aria-expanded={hasActions ? !!menu : undefined}
-      aria-controls={menu ? menuId : undefined}
       onPointerEnter={(event) => {
-        if (!actionable || !hover || event.pointerType !== 'mouse') return;
-        cancelClose();
-        if (!menu) setMenu({ variant: type, initialFocus: 'hover', hover: true });
+        inside.current = true;
+        if (!actionable || !hover || event.pointerType !== 'mouse' || paused.current) return;
+        cancel();
+        if (menu) return;
+        const button = event.currentTarget;
+        if (menuOnly) open(button, 'hover');
+        else timer.current = setTimeout(() => open(button, 'hover'), openMs);
       }}
-      onPointerLeave={scheduleClose}
-      onKeyDown={(event) => {
-        if (!actionable) return;
-        if (menu && (event.key === 'Tab' || event.key === 'Escape')) {
-          dismiss(true);
-          if (event.key === 'Escape') event.preventDefault();
-        } else if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-          const end = event.key === 'ArrowUp';
-          event.preventDefault();
-          if (panel.current) focusItem(panel.current, end ? -1 : 0);
-          else setMenu({ variant: type, initialFocus: end ? 'last' : 'first', hover: false });
-        } else return;
-        event.stopPropagation();
+      onPointerLeave={() => {
+        inside.current = false;
+        paused.current = false;
+        scheduleClose();
       }}
+      onKeyDown={onKeyDown}
       onClick={(event) => {
         event.stopPropagation();
-        if (hasActions) {
+        if (menuOnly) {
           event.preventDefault();
-          if (menu) dismiss(true);
-          else setMenu({ variant: type, initialFocus: 'first', hover: false });
+          toggle(event.currentTarget);
           return;
         }
+        paused.current = inside.current;
+        if (hasActions) dismiss();
         const now = performance.now();
         if (now - last.current < 300) return;
         last.current = now;
@@ -123,19 +177,22 @@ export function SdButton(props: SdButtonProps) {
         {loading ? <GlyphLoading className="sd-button__spinner" aria-hidden="true" /> : iconOnly && prefix}
         {(title || label.length > 0) && <span className="sd-button__label">{title || label}</span>}
         {!loading && suffix}
-        {hasActions && !iconOnly && !suffix && (
+        {menuOnly && !iconOnly && !suffix && (
           <GlyphChevronDown className="sd-button__chevron" aria-hidden="true" />
         )}
       </span>
     </Button>
   );
 
+  const caption = title || textOf(label).trim() || tooltip;
   return (
     <span
+      ref={host}
       className={['sd-button', disabled && 'sd-disabled', loading && 'sd-loading', block && 'sd-block']
         .filter(Boolean)
         .join(' ')}
       data-size={size}
+      data-split={split || undefined}
       style={{ width: block ? '100%' : props.width || undefined }}
       onClickCapture={(event) => {
         if (!disabled && !loading) return;
@@ -155,6 +212,26 @@ export function SdButton(props: SdButtonProps) {
       ) : (
         button
       )}
+      {split && (
+        <Button
+          {...look}
+          {...popup}
+          htmlType="button"
+          className="sd-button__trigger sd-button__arrow"
+          data-autoid={autoId ? `components-button-${autoId}-menu` : undefined}
+          data-square="true"
+          aria-label={
+            caption ? t('core.component.button.menu-of', { label: caption }) : t('core.component.button.menu')
+          }
+          onKeyDown={onKeyDown}
+          onClick={(event) => {
+            event.stopPropagation();
+            toggle(event.currentTarget);
+          }}
+        >
+          <GlyphChevronDown aria-hidden="true" />
+        </Button>
+      )}
       {indicator !== null && (
         <span
           className={`sd-button__indicator sd-button__indicator--${indicator ? 'count' : 'dot'}`}
@@ -165,21 +242,26 @@ export function SdButton(props: SdButtonProps) {
           {indicator}
         </span>
       )}
-      {description && (
-        <span id={description} hidden>
+      {described && (
+        <span id={indicatorId} hidden>
           {indicatorLabel}
+        </span>
+      )}
+      {opens && (
+        <span id={hintId} hidden>
+          {t('core.component.button.menu-hint')}
         </span>
       )}
       {menu && (
         <ActionPanel
-          trigger={trigger}
+          owner={host}
           panel={panel}
           labelledBy={triggerId}
           id={menuId}
           initialFocus={menu.initialFocus}
           dismiss={dismiss}
           scheduleClose={scheduleClose}
-          cancelClose={cancelClose}
+          cancelClose={cancel}
           retain={retain}
         >
           {entries}

@@ -130,8 +130,11 @@ test('a dialog with unsaved changes asks before it closes and the browser asks b
   const form = page.getByRole('dialog', { name: 'Sửa khách hàng' });
   await form.getByLabel('Họ tên').fill('Nguyễn Thu Hà');
   await form.locator('.ant-modal-close').click();
-  const question = page.getByRole('dialog', { name: 'Rời khỏi biểu mẫu?' });
-  await expect(question.getByRole('radio', { name: 'Lưu rồi rời đi' })).toBeFocused();
+  const question = page.getByRole('dialog', { name: 'Rời đi khi chưa lưu?' });
+  await expect(question).toContainText('Thông tin khách hàng chưa được lưu.');
+  await expect(question.getByRole('button', { name: 'Ở lại' })).toBeFocused();
+  await rest(page);
+  expect(await violations(page)).toEqual([]);
   await question.getByRole('button', { name: 'Ở lại' }).click();
   await expect(question).toBeHidden();
   await expect(form.getByLabel('Họ tên')).toHaveValue('Nguyễn Thu Hà');
@@ -142,11 +145,21 @@ test('a dialog with unsaved changes asks before it closes and the browser asks b
   await prompt.dismiss();
   await leaving.catch(() => null);
   await form.locator('.ant-modal-close').click();
-  await question.getByText('Bỏ thay đổi').click();
-  await question.getByRole('button', { name: 'Tiếp tục' }).click();
+  await question.getByRole('button', { name: 'Bỏ thay đổi' }).click();
   await expect(form).toBeHidden();
   await expect(page.locator('.stage-inner')).toContainText('Nguyễn Hà');
   await expect(page.locator('.stage-inner')).toContainText('Đã bỏ thay đổi');
+  await button(page, 'Sửa khách hàng').click();
+  await form.getByLabel('Họ tên').fill('Nguyễn Thu Hà');
+  // Escape closes the form, so it asks as well. Escape on the question means stay.
+  await page.keyboard.press('Escape');
+  await expect(question).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(question).toBeHidden();
+  await form.locator('.ant-modal-close').click();
+  await question.getByRole('button', { name: 'Lưu và rời' }).click();
+  await expect(form).toBeHidden();
+  await expect(page.locator('.stage-inner')).toContainText('Nguyễn Thu Hà');
 });
 
 test('the breakpoint follows the window', async ({ page }) => {

@@ -108,9 +108,9 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
           error={error}
           description={error || helperText ? id + '-note' : undefined}
           onInput={commit}
-          onBlur={() => {
+          onBlur={(completed) => {
             field.markAsTouched();
-            props.onSdBlur?.(model);
+            props.onSdBlur?.(completed ?? model);
           }}
         />
       )}

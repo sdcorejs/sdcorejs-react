@@ -241,16 +241,11 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
             read(currentTarget.value, currentTarget.selectionStart);
           }}
           onKeyDown={(event) => {
-            if (
-              !editable ||
-              composing ||
-              event.nativeEvent.isComposing ||
-              event.ctrlKey ||
-              event.metaKey ||
-              event.altKey ||
-              event.key.length !== 1
-            )
-              return;
+            if (!editable || composing || event.nativeEvent.isComposing || event.keyCode === 229) return;
+            // Ctrl and Cmd are shortcuts, but AltGr also reports Ctrl and types a character.
+            if ((event.ctrlKey || event.metaKey) && !event.getModifierState('AltGraph')) return;
+            // Every other key has a longer name. An emoji is one character of two code units.
+            if ([...event.key].length !== 1) return;
             if (!adapter.permitsKey(event.currentTarget, event.key)) event.preventDefault();
           }}
           onPaste={(event) => {

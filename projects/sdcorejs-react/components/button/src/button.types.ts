@@ -5,7 +5,7 @@ import type { Color, MaterialIconFontSet } from '@sdcorejs/utils/models';
 export type SdButtonType = 'fill' | 'light' | 'outline' | 'text';
 /** Control heights default to 28, 36 and 44 pixels. */
 export type SdButtonSize = 'sm' | 'md' | 'lg';
-/** Native form behavior for buttons without menu actions. */
+/** Native form behavior of the command. */
 export type SdButtonHtmlType = 'button' | 'submit' | 'reset';
 /** Shared semantic colors plus the button-specific black role. */
 export type SdButtonColor = Color | 'black';
@@ -38,17 +38,20 @@ export interface SdButtonProps extends ActionProps {
   type?: SdButtonType | null;
   /** Defaults to md, the height of a medium editor. */
   size?: SdButtonSize | null;
-  /** Defaults to button. A trigger with actions always uses button. */
+  /** Defaults to button. A button that only opens a menu always uses button. */
   htmlType?: SdButtonHtmlType | null;
   /** Visible label with precedence over non-action children. */
   title?: string | null;
-  /** CSS width, e.g. '12rem'. */
+  /** CSS width, e.g. '12rem'. It includes the arrow of a split button. */
   width?: string | null;
   /** Fill the available width. */
   block?: Flag;
   /** Show a spinner and suppress activation without losing keyboard focus. */
   loading?: Flag;
-  /** Open the action menu on mouse entry. Touch still requires activation. */
+  /**
+   * Open the menu with the mouse. With `onClick` it waits 200 ms, a press runs the command, and a touch
+   * device gets a separate arrow.
+   */
   openOnHover?: Flag;
   /** True displays a dot. A positive integer displays a count. */
   indicator?: boolean | number | null;

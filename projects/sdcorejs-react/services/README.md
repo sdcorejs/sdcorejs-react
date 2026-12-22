@@ -1,6 +1,6 @@
 # Application services
 
-The reference is Core Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` under `versions/v19/projects/sdcorejs-angular/services/`. Each row links the equivalent React module. The graph, key, envelope, cache, storage and overlay algorithms and related tests are adapted from this MIT-licensed source (see the package LICENSE). The React implementation has no Angular runtime dependency.
+The reference is Core Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144` under `versions/v19/projects/sdcorejs-angular/services/`. Each row links the equivalent React module. The graph, key, envelope, cache, storage and overlay algorithms and related tests are adapted from this MIT-licensed source (see the package LICENSE). The React implementation has no Angular runtime dependency.
 
 | Reference source and specs | React contract | Defaults and behavior to check | Differences |
 | --- | --- | --- | --- |
@@ -13,9 +13,9 @@ The reference is Core Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` under `
 | `loading/src/loading.service.ts`, `loading-rendering.spec.ts` | [SdLoadingService](loading/sd-loading.md) | Body by default, reference-counted overlays, original aria-busy restored on final release | Explicit teardown and document, reduced-motion support |
 | `task/src/*.ts` | [SdTaskService](task/sd-task.md) | Polling, server-sent events, retries and shared owners | One snapshot per task replaces the signals |
 | `notify/src/*.ts` | [SdNotifyService](notify/sd-notify.md) | Five messages, half a second to collect errors, 3000 and 5000 ms | React nodes replace sanitized HTML |
-| `confirm/src/lib/confirm.service.ts` | [SdConfirmService](confirm/sd-confirm.md) | Six questions, rejects with `'CANCEL'` | React nodes replace HTML, sheet by window width |
+| `confirm/src/lib/confirm.service.ts` | [SdConfirmService](confirm/sd-confirm.md) | Seven questions, rejects with `'CANCEL'` | React nodes replace HTML, sheet by window width |
 | `viewport/src/*.ts` | [SdViewportService](viewport/sd-viewport.md) | Breakpoints at 0, 768 and 1024 pixels | One snapshot replaces the signals |
-| `unsaved-changes/src/*.ts` | [SdUnsavedChangesService](unsaved-changes/sd-unsaved-changes.md) | One question per scope, page guard while something changed | A hook replaces the form adapter, the router guard stays with the application |
+| `unsaved-changes/src/*.ts` | [SdUnsavedChangesService](unsaved-changes/sd-unsaved-changes.md) | One dialog per scope with stay, discard and save, page guard while something changed | A hook replaces the form adapter, the router guard stays with the application |
 
 Every service except the date-time service [ran side by side](../../../scripts/parity/README.md#compare-side-by-side) with that revision. The date-time service has its own [comparison](date-time/sd-date-time.md).
 

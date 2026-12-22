@@ -228,6 +228,78 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
       </label>
     </lib.SdModalResizable>
   ),
+  button: (p) => (
+    <>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          on('submit');
+        }}
+        onClick={() => on('bubbled')}
+      >
+        <lib.SdButton
+          title={p.title}
+          prefixIcon={p.icon}
+          tooltip={p.tooltip}
+          htmlType={p.htmlType}
+          openOnHover={p.openOnHover}
+          disabled={p.disabled}
+          loading={p.loading}
+          onClick={() => on('click')}
+        >
+          <lib.SdButtonItem title="Lưu nháp" onClick={() => on('draft')} />
+          <lib.SdButtonItem title="Lưu và in" onClick={() => on('print')} />
+        </lib.SdButton>
+      </form>
+      <button type="button">Khác</button>
+    </>
+  ),
+  menu: (p) => (
+    <>
+      <lib.SdButton title="Thêm" openOnHover={p.openOnHover}>
+        <lib.SdButtonItem title="Lưu nháp" onClick={() => on('draft')} />
+      </lib.SdButton>
+      <button type="button">Khác</button>
+    </>
+  ),
+  modal: (p) => (
+    <>
+      <button type="button" onClick={() => ref.current?.open()}>
+        Mở
+      </button>
+      <lib.SdModal
+        ref={ref as React.Ref<lib.SdModalRef>}
+        title={p.title}
+        view={p.view}
+        disableEscapeClose={p.disableEscapeClose}
+        onClosed={() => on('closed')}
+      >
+        <label>
+          Tên <input />
+        </label>
+      </lib.SdModal>
+    </>
+  ),
+  time: (p) => (
+    <>
+      <lib.SdTime
+        label="Giờ"
+        model={p.model}
+        readonly={p.readonly}
+        onModelChange={(model) => patch({ model })}
+        onSdChange={(value) => on('change', value)}
+      />
+      <button type="button">Khác</button>
+    </>
+  ),
+  number: (p) => (
+    <lib.SdInputNumber
+      label="Số"
+      model={p.model}
+      onModelChange={(model) => patch({ model })}
+      onSdChange={(value) => on('change', value)}
+    />
+  ),
   tooltip: (p) => (
     <>
       <lib.SdTooltip content={p.content} position={p.position}>

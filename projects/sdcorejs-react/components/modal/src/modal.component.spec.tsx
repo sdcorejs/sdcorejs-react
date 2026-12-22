@@ -2,8 +2,11 @@ import '@testing-library/jest-dom/vitest';
 import { ConfigProvider } from 'antd';
 import { createRef, StrictMode } from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { it, expect, vi } from 'vitest';
-import { SdModal, type SdModalRef } from '../index.js';
+import { SdCoreProvider } from '../../../core/index.js';
+import { SdModal, type SdModalProps, type SdModalRef } from '../index.js';
+import { SdSideDrawer } from '../../side-drawer/index.js';
 
 it('mounts lazily, shares a pending request and emits once after close', async () => {
   const ref = createRef<SdModalRef>(),
@@ -104,4 +107,61 @@ it('uses fixed widths by size and keeps the actions in a themed footer', async (
   expect(width()).toContain('960px');
   rerender(view('480px'));
   expect(width()).toContain('480px');
+});
+
+const still = { token: { motion: false } };
+it.each([
+  ['dialog', SdModal, {}],
+  ['bottom sheet', SdModal, { view: 'bottom-sheet' }],
+  ['side drawer', SdSideDrawer, {}],
+] as const)('always has a name and a translated close button as a %s', (_, Component, options) => {
+  const view = (props: { title?: string; ariaLabel?: string; hideClose?: boolean }) => (
+    <SdCoreProvider configuration={{ language: 'vi' }}>
+      <ConfigProvider theme={still}>
+        <Component open {...options} {...props} />
+      </ConfigProvider>
+    </SdCoreProvider>
+  );
+  const { rerender } = render(view({}));
+  const dialog = screen.getByRole('dialog');
+  expect(dialog).toHaveAccessibleName('Hộp thoại');
+  expect(screen.getByRole('button', { name: 'Đóng' })).toBeInTheDocument();
+  rerender(view({ title: '  ', ariaLabel: ' Chọn giờ giao ', hideClose: true }));
+  expect(dialog).toHaveAccessibleName('Chọn giờ giao');
+  expect(screen.queryByRole('button')).toBeNull();
+  // A visible title wins, so both users hear and see the same name.
+  rerender(view({ title: 'Giao hàng', ariaLabel: 'Chọn giờ giao' }));
+  expect(dialog).toHaveAccessibleName('Giao hàng');
+  expect(dialog).not.toHaveAttribute('aria-label');
+});
+it('closes with Escape apart from the backdrop, unless something inside used the key', async () => {
+  const user = userEvent.setup();
+  const change = vi.fn();
+  const guard = vi.fn(() => false);
+  const view = (props: Partial<SdModalProps>) => (
+    <ConfigProvider theme={still}>
+      <SdModal open title="Edit" onOpenChange={change} {...props}>
+        <input aria-label="Plain" />
+        <input aria-label="List" onKeyDown={(event) => event.preventDefault()} />
+      </SdModal>
+    </ConfigProvider>
+  );
+  const { rerender } = render(view({ beforeClose: guard }));
+  const backdrop = () => document.querySelector<HTMLElement>('.ant-modal-wrap')!;
+  await user.click(screen.getByLabelText('List'));
+  await user.keyboard('{Escape}');
+  await user.click(screen.getByLabelText('Plain'));
+  await user.keyboard('{Shift>}{Escape}{/Shift}');
+  expect(guard).not.toHaveBeenCalled();
+  await user.keyboard('{Escape}');
+  await waitFor(() => expect(guard).toHaveBeenCalledTimes(1));
+  await user.click(backdrop());
+  for (const blocked of [{ disableEscapeClose: true }, { enableBackdropClose: false }]) {
+    rerender(view(blocked));
+    await user.keyboard('{Escape}');
+  }
+  expect(change).not.toHaveBeenCalled();
+  rerender(view({ disableEscapeClose: true, enableBackdropClose: true }));
+  await user.click(backdrop());
+  expect(change).toHaveBeenCalledExactlyOnceWith(false);
 });

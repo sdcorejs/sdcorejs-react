@@ -99,6 +99,29 @@ it('drives the layout through the ref', () => {
   expect(() => ref.current?.toggle('missing')).toThrow('missing');
 });
 
+it('reports the size a folded panel opens with, and only real changes', () => {
+  const ref = createRef<SdSplitterRef>();
+  const [layout, folded] = [vi.fn(), vi.fn()];
+  render(<Layout ref={ref} onLayoutChange={layout} onCollapsedChange={folded} />);
+  const list = () => ref.current?.getLayout().panels[0];
+  act(() => ref.current?.collapse('list'));
+  expect(list()).toMatchObject({ size: 200, collapsed: true });
+  act(() => ref.current?.collapse('list'));
+  act(() => ref.current?.setLayout(ref.current.getLayout()));
+  expect([layout, folded].map((run) => run.mock.calls.length)).toEqual([1, 1]);
+  // An older stored layout can hold zero for a folded panel.
+  act(() => ref.current?.setLayout({ v: 1, panels: [{ id: 'list', size: 0, unit: 'px', collapsed: true }] }));
+  expect(list()).toMatchObject({ size: 200, collapsed: true });
+  expect(layout).toHaveBeenCalledTimes(1);
+  act(() => ref.current?.expand('list'));
+  expect(list()).toMatchObject({ size: 200, collapsed: false });
+  const handle = screen.getByRole('separator');
+  fireEvent.pointerDown(handle, { pointerId: 1, button: 0, clientX: 200 });
+  fireEvent.pointerMove(handle, { pointerId: 1, clientX: 20 });
+  fireEvent.pointerUp(handle, { pointerId: 1 });
+  expect(list()).toMatchObject({ size: 200, collapsed: true });
+});
+
 it('locks handles and leaves a controlled fold to the owner', async () => {
   const user = userEvent.setup();
   const change = vi.fn();

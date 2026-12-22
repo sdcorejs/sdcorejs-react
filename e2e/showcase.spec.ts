@@ -39,6 +39,29 @@ test('command button, live source, keyboard and busy states', async ({ page }) =
   await expect(page.locator('main>.sd-core')).toHaveAttribute('data-sd-theme', 'dark');
   await inspect(page);
 });
+test('a split button shows its whole label, runs the command and opens a menu', async ({ page }) => {
+  await page.goto('/#button');
+  const section = page.locator('section').filter({ hasText: 'Lệnh chính và menu' });
+  const result = page.locator('section').filter({ hasText: 'Menu thao tác' }).locator('.example');
+  await section.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.fonts.ready);
+  const cut = await section
+    .locator('.sd-button__label')
+    .evaluateAll((labels) => labels.filter((label) => label.scrollWidth > label.clientWidth).length);
+  expect(cut).toBe(0);
+  await section.getByRole('button', { name: 'Lưu đơn', exact: true }).first().click();
+  await expect(result).toContainText('Đã lưu đơn');
+  const arrow = section.getByRole('button', { name: 'Mở menu của Lưu đơn' }).first();
+  await arrow.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.getByRole('menuitem', { name: 'Lưu và tạo đơn mới' })).toBeFocused();
+  await inspect(page);
+  await page.keyboard.press('Escape');
+  await expect(arrow).toBeFocused();
+  await arrow.click();
+  await page.getByRole('menuitem', { name: 'Lưu và in' }).click();
+  await expect(result).toContainText('Đã lưu và in');
+});
 test('input validation, clear, parent events and runtime language', async ({ page }) => {
   await page.goto('/#input');
   const box = page.getByRole('textbox', { name: /Tên khách hàng/ });

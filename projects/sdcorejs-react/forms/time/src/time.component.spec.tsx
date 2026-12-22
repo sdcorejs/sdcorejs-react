@@ -1,6 +1,6 @@
 import type {} from '@testing-library/jest-dom/vitest';
 import { createRef, useState } from 'react';
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, createEvent, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
@@ -52,6 +52,46 @@ describe('SdTime', () => {
       'model null',
       'change null',
     ]);
+  });
+  it('completes digits typed without a colon', () => {
+    const [change, blur] = [vi.fn(), vi.fn()];
+    function Example() {
+      const [value, update] = useState<string | null | undefined>(null);
+      const receive = (next: string | null | undefined) => {
+        change(next);
+        update(next);
+      };
+      return <SdTime label="Hour" model={value} onModelChange={receive} onSdBlur={blur} />;
+    }
+    render(<Example />);
+    const box = screen.getByRole('textbox');
+    const type = (value: string, init: InputEventInit = { inputType: 'insertText' }) => {
+      const event = createEvent.input(box, { target: { value } });
+      for (const [key, detail] of Object.entries(init)) Object.defineProperty(event, key, { value: detail });
+      fireEvent(box, event);
+    };
+    type('930');
+    expect(box).toHaveValue('930');
+    type('0905');
+    expect(box).toHaveValue('09:05');
+    // Without this, Backspace could never remove the colon.
+    type('0905', { inputType: 'deleteContentBackward' });
+    expect(box).toHaveValue('0905');
+    type('0906', { inputType: 'insertCompositionText', isComposing: true });
+    expect(box).toHaveValue('0906');
+    type('930');
+    fireEvent.keyDown(box, { key: 'Enter', keyCode: 229 });
+    expect(box).toHaveValue('930');
+    fireEvent.keyDown(box, { key: 'Enter' });
+    expect(box).toHaveValue('09:30');
+    type('7');
+    fireEvent.blur(box);
+    expect(box).toHaveValue('07:00');
+    expect(blur).toHaveBeenLastCalledWith('07:00');
+    type('99');
+    fireEvent.blur(box);
+    expect(box).toHaveValue('99');
+    expect(change.mock.calls).toEqual([['09:05'], ['09:30'], ['07:00']]);
   });
   it('handles constraint failures and replaces a stale draft on external changes', () => {
     const send = vi.fn();

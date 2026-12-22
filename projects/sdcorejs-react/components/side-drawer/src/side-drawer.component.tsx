@@ -1,9 +1,12 @@
 import { Drawer } from 'antd';
+import { useSdI18n } from '../../../core/index.js';
 import {
+  dismiss,
   drawerStyles,
   names,
   OverlayContent,
   OverlayFooter,
+  useDialogLabel,
   useVisibility,
   type Classes,
   type OverlayProps,
@@ -22,13 +25,15 @@ export function SdSideDrawer({ ref, ...props }: SdSideDrawerProps) {
   const { visible, close, afterOpenChange } = useVisibility({ ref, ...props });
   const { container, drawerClass, hideClose, title, width, disableBackdropClose, footer, children, autoId } =
     props;
+  const { t } = useSdI18n();
+  const dialogLabel = useDialogLabel(title, props.ariaLabel);
   return (
     <Drawer
       open={visible}
-      onClose={close}
+      onClose={dismiss(close)}
       afterOpenChange={afterOpenChange}
-      title={title || undefined}
-      closable={hideClose ? false : { placement: 'end' }}
+      title={dialogLabel ? undefined : title}
+      closable={hideClose ? false : { placement: 'end', 'aria-label': t('core.common.close') }}
       styles={drawerStyles}
       keyboard={!disableBackdropClose}
       mask={{ closable: !disableBackdropClose }}
@@ -39,7 +44,9 @@ export function SdSideDrawer({ ref, ...props }: SdSideDrawerProps) {
       footer={footer ? <OverlayFooter>{footer}</OverlayFooter> : null}
       focusable={{ trap: !container, focusTriggerAfterClose: true }}
     >
-      <OverlayContent autoId={autoId && 'components-side-drawer-' + autoId}>{children}</OverlayContent>
+      <OverlayContent autoId={autoId && 'components-side-drawer-' + autoId} dialogLabel={dialogLabel}>
+        {children}
+      </OverlayContent>
     </Drawer>
   );
 }

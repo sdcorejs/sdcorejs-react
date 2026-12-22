@@ -1,6 +1,6 @@
 # SdTime
 
-Compared [Angular v19 forms/time](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/time) at 4aa403a1. The time value and picker adapter use the framework-independent MIT sources and test vectors. The API is a wall-clock string. No time zone or calendar date is part of the model.
+Compared [Angular v19 forms/time](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144/versions/v19/projects/sdcorejs-angular/forms/time) at 085d4788. The time value and picker adapter use the framework-independent MIT sources and test vectors. The API is a wall-clock string. No time zone or calendar date is part of the model.
 
 | Source | React contract |
 | --- | --- |
@@ -10,6 +10,8 @@ Compared [Angular v19 forms/time](https://github.com/sdcorejs/sdcorejs-angular/t
 | time.component.html and styles | The separate linked label, required mark, size and picker target match the date editor. Arrow keys step through valid minutes. Disabled, readonly and viewed policies are independent. |
 
 Use `sdValidateTime('08:17', { min: '08:02', step: 15 })` to test alignment. It returns null for a valid value. Model and picker behavior have separate verification.
+
+The number keyboard of a phone has no colon. Four digits complete while typing, `0905` → `09:05`. When the field is left or Enter is pressed, `930` becomes `09:30` and `9` becomes `09:00`. Digits that are not a time stay as typed. Deleting the colon and text from an input method are left alone. `sdCompleteTimeDigits(text, final)` does the same for your own field.
 
 ## Controlled example
 
@@ -29,6 +31,6 @@ The editor uses Ant Design Input, a visible label and an anchored panel in 24-ho
 
 ## Source review
 
-Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17. Boolean properties accept an empty string and text such as `"false"`, like an HTML attribute. `renderLabel(label)` and `renderView(value, text)` replace the Angular label and view templates of a static field. The editor publishes `data-disabled`, `data-required`, `data-invalid` and `data-error-message` for automation. `data-invalid` follows the visible error, so an untouched field is not marked as failed.
+Compared property by property with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b` on 2026-12-17, and the typed digits with `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144` on 2026-12-22. Boolean properties accept an empty string and text such as `"false"`, like an HTML attribute. `renderLabel(label)` and `renderView(value, text)` replace the Angular label and view templates of a static field. The editor publishes `data-disabled`, `data-required`, `data-invalid` and `data-error-message` for automation. `data-invalid` follows the visible error, so an untouched field is not marked as failed.
 
 The [attribute contract tests](../models/src/field-contract.spec.tsx) cover these points. The control has not been run side by side with Angular at this revision.

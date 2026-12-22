@@ -19,6 +19,7 @@ import {
   reset,
   resize,
   restore,
+  sameLayout,
   toLayout,
   type Panel,
   type Panels,
@@ -121,6 +122,8 @@ function Splitter({
   function commit(before: Panels) {
     const next = live.current;
     const layout = toLayout(next);
+    // Folding a folded panel or setting the current layout is no news.
+    if (sameLayout(layout, toLayout(before))) return layout;
     if (storageKey && storage) writeLayout(storage, storageKey, layout);
     next.forEach((panel, index) => {
       if (panel.collapsed === before[index]?.collapsed) return;

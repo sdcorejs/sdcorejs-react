@@ -237,9 +237,6 @@ export function accept(result) {
       return bare(angular) === bare(react);
     },
   );
-  result.accept('notify', 'A cleared message does not come back with the next one.', (step) =>
-    ['an empty list', 'an empty error'].includes(step),
-  );
   const messages = ['maintenance', 'blocked', 'told once', 'still offline', 'back'];
   for (const name of ['interceptors', 'offline'])
     result.accept(name, 'The message is a toast with a title, not a snack bar.', (step, angular, react) => {

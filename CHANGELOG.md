@@ -9,10 +9,18 @@ Breaking changes since `1.0.0-beta.0` on npm:
 - **Table filters**, ported from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. `filter.quickSearch` is now `filter.search` (`containFields`, `equalFields`, `placeholder`, `filters`, `hideTerm`). The loader reads the keyword from `request.search.term` instead of `request.quickSearch`. `onFilter` receives `{ searchValid }` as a second argument, and `items()` is not called while a required field is empty. A text column filter applies on Enter or when the field is left, not on every key.
 - **Icons**: `@ant-design/icons` is replaced by `lucide-react`, now a dependency. Material and Ant icon names keep working through a name map; an unknown name shows a question mark. Icons inside Ant Design's own components are unchanged.
 - **Event names** lose the `Sd` prefix: `onSdCancel` → `onCancel`, `onSdRetry` → `onRetry`, also `onSelection`, `onReadStateChange`, `onClosed`, `onFocusForceBlur`, `onScan`, `onScanError`, `onCloseError`, `onAction`, `onAdd`, `onUndo` and `onItemActivate`. Names that would clash with DOM events keep it: `onSdChange`, `onSdFocus`, `onSdBlur`, `onSdKeydown`, `onSdPaste`, `onSdCompositionStart` and `onSdCompositionEnd`.
+- **Escape closes `SdModal`** by default, through `beforeClose`, as in Angular. Set `disableEscapeClose`, or `enableBackdropClose={false}`, for a dialog that must stay.
+- **`SdButton` with both `onClick` and items** splits into a command and an arrow that opens the menu. Before, the button opened the menu and never called `onClick`. With `openOnHover` it stays one button.
+- **Leaving with unsaved changes** opens a dialog with "Stay", "Discard changes" and, when every changed part can save, "Save and leave". Before, the browser asked. `core.service.unsaved-changes.message` is now a statement without the question.
+- **The action of a message** of `SdNotifyService` closes that message.
 
 Added since `1.0.0-beta.0`:
 
 - `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.
+- `withActions` of `SdConfirmService`: a question with a button for each answer.
+- `canSave` of `useSdUnsavedChanges`, for a form that has invalid fields.
+- `SdTime` and `SdTimeRange` complete digits typed without a colon, such as `0905` and `930`. `sdCompleteTimeDigits` does the same for your own field.
+- `disableEscapeClose` and `ariaLabel` of `SdModal`, and `ariaLabel` of `SdSideDrawer`.
 - `SdQueryBar` from `@sdcorejs/react/components/query-bar` and `SdQueryBuilder` from `@sdcorejs/react/components/query-builder`.
 
 Changed defaults, worth a visual check in applications that use the preview:
@@ -56,6 +64,10 @@ Added:
 
 Fixed:
 
+- An `isDirty` function that throws no longer breaks `useSdUnsavedChanges` or lets the page close without a question. Two calls of `confirmLeave` at the same time share one question.
+- A modal, sheet or side drawer without a title has a name for screen readers.
+- `SdSplitter` reports a layout only when it changed.
+- `SdInputNumber` blocks letters typed with AltGr or Option, and leaves keys to an input method.
 - `data-invalid` of `SdDate` and `SdDatetime` follows the visible error, as in the other fields.
 - `SdRadio`, `SdCheckbox` and `SdSwitch` show no error while their own label is pressed. In a centered dialog the error moved the label and the click was lost.
 

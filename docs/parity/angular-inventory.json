@@ -1,5 +1,5 @@
 {
-  "sha": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+  "sha": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
   "canonical": "versions/v19/projects/sdcorejs-angular",
   "dependencies": {
     ".": [
@@ -123,6 +123,7 @@
       "modules/icon"
     ],
     "components/button": [
+      "i18n",
       "modules/icon"
     ],
     "components/calendar": [
@@ -276,6 +277,7 @@
       "components/editor-engine"
     ],
     "components/modal": [
+      "i18n",
       "modules/icon"
     ],
     "components/modal-resizable": [
@@ -307,7 +309,6 @@
       "forms/date",
       "forms/date-range",
       "forms/datetime",
-      "forms/directives",
       "forms/inline-text",
       "forms/input",
       "forms/input-number",
@@ -322,12 +323,14 @@
       "utilities/extensions"
     ],
     "components/query-builder": [
+      "components/button",
       "components/operator",
       "forms/date",
       "forms/datetime",
       "forms/directives",
       "forms/input",
       "forms/input-number",
+      "forms/segmented",
       "forms/select",
       "i18n",
       "modules/icon"
@@ -371,7 +374,9 @@
       "directives",
       "i18n",
       "modules/icon",
-      "services/notify"
+      "services/notify",
+      "services/query-params",
+      "services/unsaved-changes"
     ],
     "components/table": [
       "components/badge",
@@ -381,7 +386,6 @@
       "components/operator",
       "components/query-bar",
       "components/quick-action",
-      "components/section",
       "components/side-drawer",
       "directives",
       "forms/checkbox",
@@ -450,7 +454,8 @@
       "i18n",
       "modules/icon",
       "services/confirm",
-      "services/notify"
+      "services/notify",
+      "services/query-params"
     ],
     "components/window": [
       "components/button",
@@ -571,6 +576,7 @@
       "components/modal",
       "components/query-bar",
       "components/table",
+      "forms/label",
       "forms/models",
       "i18n"
     ],
@@ -785,6 +791,7 @@
       "components/table",
       "components/timeline",
       "components/view",
+      "components/view-tabs",
       "forms/directives",
       "forms/input",
       "forms/input-number",
@@ -793,6 +800,7 @@
       "forms/select",
       "forms/switch",
       "forms/textarea",
+      "i18n",
       "modules/icon",
       "modules/layout",
       "modules/permission",
@@ -858,7 +866,8 @@
     ],
     "services/task": [],
     "services/unsaved-changes": [
-      "i18n"
+      "i18n",
+      "services/confirm"
     ],
     "services/viewport": [],
     "utilities": [
@@ -928,6 +937,7 @@
     "assets/scss/core/_date-panel.scss",
     "assets/scss/core/_datetime-panel.scss",
     "assets/scss/core/_inline-edit.scss",
+    "assets/scss/core/_joined-buttons.scss",
     "assets/scss/core/_popover-panel.scss",
     "assets/scss/core/_read-state-panel.scss",
     "assets/scss/core/color.scss",
@@ -3788,6 +3798,28 @@
       "methods": []
     },
     {
+      "name": "ɵSdButtonMenu",
+      "path": "components/button/src/button-menu.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/button"
+      ]
+    },
+    {
+      "name": "ɵSdButtonMenuHandle",
+      "path": "components/button/src/button-menu.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/button"
+      ]
+    },
+    {
       "name": "SdButton",
       "path": "components/button/src/button.component.ts",
       "kind": "Component",
@@ -3903,7 +3935,9 @@
         }
       ],
       "methods": [
+        "ɵattachMenu",
         "onTriggerPointerEnter",
+        "onTriggerPointerLeave",
         "onTriggerKeydown",
         "activateItem",
         "onInternalClick"
@@ -9728,6 +9762,11 @@
           "signature": "disableBackdropClose = input<boolean, boolean | ''>(true, { transform: booleanAttribute });"
         },
         {
+          "name": "disableEscapeClose",
+          "member": "disableEscapeClose",
+          "signature": "disableEscapeClose = input<boolean, boolean | ''>(false, { transform: booleanAttribute });"
+        },
+        {
           "name": "beforeClose",
           "member": "beforeClose",
           "signature": "beforeClose = input<SdModalBeforeClose | undefined>(undefined);"
@@ -10335,7 +10374,7 @@
         {
           "name": "source",
           "member": "source",
-          "signature": "readonly source = input<PdfSource | null>(null);"
+          "signature": "readonly source = input<PdfSourceInput | null>(null);"
         },
         {
           "name": "title",
@@ -10775,6 +10814,28 @@
       ]
     },
     {
+      "name": "PdfSourceInput",
+      "path": "components/preview/src/preview-pdf/preview-pdf.types.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "components",
+        "components/preview"
+      ]
+    },
+    {
+      "name": "PdfSourceResolver",
+      "path": "components/preview/src/preview-pdf/preview-pdf.types.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "components",
+        "components/preview"
+      ]
+    },
+    {
       "name": "PdfStage",
       "path": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "kind": "TypeAlias",
@@ -11116,6 +11177,266 @@
       "methods": []
     },
     {
+      "name": "ɵSdFilterActions",
+      "path": "components/query-bar/src/components/filter-actions/filter-actions.component.ts",
+      "kind": "Component",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ],
+      "selector": "sd-filter-actions",
+      "properties": [
+        {
+          "name": "actions",
+          "member": "actions",
+          "signature": "readonly actions = input.required<ɵSdFilterActionsHost>();"
+        },
+        {
+          "name": "clearInBox",
+          "member": "clearInBox",
+          "signature": "readonly clearInBox = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "menuOnHover",
+          "member": "menuOnHover",
+          "signature": "readonly menuOnHover = input<() => boolean>(() => true);"
+        },
+        {
+          "name": "autoId",
+          "member": "autoId",
+          "signature": "readonly autoId = input<string | undefined>(undefined);"
+        },
+        {
+          "name": "menuRole",
+          "member": "menuRole",
+          "signature": "readonly menuRole = input('options');"
+        }
+      ],
+      "events": [
+        {
+          "name": "focusLost",
+          "member": "focusLost",
+          "signature": "readonly focusLost = output<void>();"
+        }
+      ],
+      "methods": [
+        "autoIdOf"
+      ]
+    },
+    {
+      "name": "ɵSdFilterActionsHost",
+      "path": "components/query-bar/src/components/filter-actions/filter-actions.model.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ]
+    },
+    {
+      "name": "ɵSdSavedFiltersSource",
+      "path": "components/query-bar/src/components/filter-actions/filter-actions.model.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ]
+    },
+    {
+      "name": "ɵSdQueryPanelButtonDirective",
+      "path": "components/query-bar/src/components/panel/query-panel-button.directive.ts",
+      "kind": "Directive",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ],
+      "selector": "sd-button[sdQueryPanelButton]",
+      "properties": [
+        {
+          "name": "sdQueryPanelButton",
+          "member": "panel",
+          "signature": "readonly panel = input.required<ɵSdQueryPanelDirective>({ alias: 'sdQueryPanelButton' });"
+        },
+        {
+          "name": "sdQueryPanelButtonHover",
+          "member": "hoverable",
+          "signature": "readonly hoverable = input<() => boolean>(() => true, { alias: 'sdQueryPanelButtonHover' });"
+        }
+      ],
+      "events": [],
+      "methods": []
+    },
+    {
+      "name": "ɵSdQueryPanelDirective",
+      "path": "components/query-bar/src/components/panel/query-panel.ts",
+      "kind": "Directive",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ],
+      "selector": "ng-template[sdQueryPanel]",
+      "properties": [
+        {
+          "name": "sdQueryPanel",
+          "member": "role",
+          "signature": "readonly role = input.required<ɵSdQueryPanelRole>({ alias: 'sdQueryPanel' });"
+        },
+        {
+          "name": "sdQueryPanelAlign",
+          "member": "align",
+          "signature": "readonly align = input<'start' | 'end'>('start', { alias: 'sdQueryPanelAlign' });"
+        },
+        {
+          "name": "sdQueryPanelControls",
+          "member": "controls",
+          "signature": "readonly controls = input<string | undefined>(undefined, { alias: 'sdQueryPanelControls' });"
+        }
+      ],
+      "events": [
+        {
+          "name": "opened",
+          "member": "opened",
+          "signature": "readonly opened = output<void>();"
+        },
+        {
+          "name": "closed",
+          "member": "closed",
+          "signature": "readonly closed = output<ɵSdQueryPanelCloseReason>();"
+        }
+      ],
+      "methods": [
+        "element",
+        "open",
+        "focusOption",
+        "close"
+      ]
+    },
+    {
+      "name": "ɵSdSavedFiltersLead",
+      "path": "components/query-bar/src/components/saved-filters-menu/saved-filters-panel.component.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ]
+    },
+    {
+      "name": "ɵSdSavedFiltersPanel",
+      "path": "components/query-bar/src/components/saved-filters-menu/saved-filters-panel.component.ts",
+      "kind": "Component",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ],
+      "selector": "sd-saved-filters-panel",
+      "properties": [
+        {
+          "name": "storageKey",
+          "member": "storageKey",
+          "signature": "readonly storageKey = input<string | undefined>(undefined);"
+        },
+        {
+          "name": "isRecord",
+          "member": "isRecord",
+          "signature": "readonly isRecord = input.required<(record: ɵSdSavedFilterRecord & Record<string, unknown>) => boolean>();"
+        },
+        {
+          "name": "content",
+          "member": "content",
+          "signature": "readonly content = input.required<() => Omit<T, 'id' | 'name'>>();"
+        },
+        {
+          "name": "canSave",
+          "member": "canSave",
+          "signature": "readonly canSave = input(true, { transform: booleanAttribute });"
+        },
+        {
+          "name": "autoId",
+          "member": "autoId",
+          "signature": "readonly autoId = input<string | undefined>(undefined);"
+        },
+        {
+          "name": "label",
+          "member": "label",
+          "signature": "readonly label = input<string | undefined>(undefined);"
+        },
+        {
+          "name": "lead",
+          "member": "lead",
+          "signature": "readonly lead = input<ɵSdSavedFiltersLead | undefined>(undefined);"
+        }
+      ],
+      "events": [
+        {
+          "name": "apply",
+          "member": "apply",
+          "signature": "readonly apply = output<T>();"
+        },
+        {
+          "name": "clear",
+          "member": "clear",
+          "signature": "readonly clear = output<void>();"
+        }
+      ],
+      "methods": [
+        "deleteLabel",
+        "autoIdOf",
+        "promptSave",
+        "pick",
+        "onClear",
+        "onSave",
+        "remove",
+        "removeAt",
+        "onKeydown"
+      ]
+    },
+    {
+      "name": "ɵsdIsSavedQuery",
+      "path": "components/query-bar/src/components/saved-filters-menu/saved-filters-storage.ts",
+      "kind": "Variable",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ]
+    },
+    {
+      "name": "ɵsdReadSavedFilters",
+      "path": "components/query-bar/src/components/saved-filters-menu/saved-filters-storage.ts",
+      "kind": "Function",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ]
+    },
+    {
+      "name": "ɵsdSavedFiltersStorageKey",
+      "path": "components/query-bar/src/components/saved-filters-menu/saved-filters-storage.ts",
+      "kind": "Variable",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "components",
+        "components/query-bar"
+      ]
+    },
+    {
       "name": "ɵSdQueryChipLabels",
       "path": "components/query-bar/src/query-bar-chip-text.ts",
       "kind": "Class",
@@ -11216,6 +11537,11 @@
           "signature": "readonly savedFiltersKey = input<string | undefined>(undefined);"
         },
         {
+          "name": "ɵactions",
+          "member": "ɵactions",
+          "signature": "readonly ɵactions = input<ɵSdFilterActionsHost | undefined>(undefined);"
+        },
+        {
           "name": "showLogicToggle",
           "member": "showLogicToggle",
           "signature": "readonly showLogicToggle = input(false, { transform: booleanAttribute });"
@@ -11280,12 +11606,17 @@
         "commitBuildValue",
         "onBuildSeamlessCommit",
         "cancelBuild",
+        "focusInput",
         "onPick",
-        "openAddList",
-        "onAddInput",
-        "onAddKeydown",
+        "openList",
+        "onInput",
+        "onInputKeydown",
+        "editTerm",
+        "removeTerm",
         "onMainClick",
-        "onMainKeydown",
+        "onPointerDown",
+        "onFocusIn",
+        "onFocusOut",
         "setFilterRange",
         "addFilter",
         "openField",
@@ -11297,8 +11628,6 @@
         "clearAll",
         "setLogic",
         "setSearch",
-        "clearSearch",
-        "onSearchEscape",
         "applySearch",
         "triggerApply",
         "openChipPopover",
@@ -11624,8 +11953,6 @@
       ],
       "methods": [
         "setGroupLogic",
-        "toggleDropdown",
-        "closeAllDropdowns",
         "addRule",
         "addGroup",
         "removeNode",
@@ -13766,21 +14093,6 @@
       "methods": []
     },
     {
-      "name": "SdTableQuickSearchRightDefDirective",
-      "path": "components/table/src/directives/sd-table-quick-search-right-def.directive.ts",
-      "kind": "Directive",
-      "strategy": "React adapter",
-      "entries": [
-        ".",
-        "components",
-        "components/table"
-      ],
-      "selector": "[sdTableQuickSearchRightDef]",
-      "properties": [],
-      "events": [],
-      "methods": []
-    },
-    {
       "name": "SdTableRowMobileDefContext",
       "path": "components/table/src/directives/sd-table-row-mobile-def.directive.ts",
       "kind": "Interface",
@@ -13809,6 +14121,21 @@
           "signature": "readonly sdTableRowMobileDef = input<SdTableOption<T> | ''>('');"
         }
       ],
+      "events": [],
+      "methods": []
+    },
+    {
+      "name": "SdTableSearchRightDefDirective",
+      "path": "components/table/src/directives/sd-table-search-right-def.directive.ts",
+      "kind": "Directive",
+      "strategy": "React adapter",
+      "entries": [
+        ".",
+        "components",
+        "components/table"
+      ],
+      "selector": "[sdTableSearchRightDef]",
+      "properties": [],
       "events": [],
       "methods": []
     },
@@ -14252,17 +14579,6 @@
       ]
     },
     {
-      "name": "SdTableExternalFilter",
-      "path": "components/table/src/services/table-filter/table-filter.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "components",
-        "components/table"
-      ]
-    },
-    {
       "name": "SdTableFilterRequest",
       "path": "components/table/src/services/table-filter/table-filter.model.ts",
       "kind": "Interface",
@@ -14286,17 +14602,6 @@
     },
     {
       "name": "SdTableOptionFilterQueryBar",
-      "path": "components/table/src/services/table-filter/table-filter.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "components",
-        "components/table"
-      ]
-    },
-    {
-      "name": "SdTableQuickFilter",
       "path": "components/table/src/services/table-filter/table-filter.model.ts",
       "kind": "Interface",
       "strategy": "Shared TypeScript candidate",
@@ -14340,8 +14645,8 @@
       ]
     },
     {
-      "name": "SdTableOptionQuickSearch",
-      "path": "components/table/src/services/table-filter/table-quick-search.model.ts",
+      "name": "SdTableOptionSearch",
+      "path": "components/table/src/services/table-filter/table-search.model.ts",
       "kind": "Interface",
       "strategy": "Shared TypeScript candidate",
       "entries": [
@@ -14351,8 +14656,8 @@
       ]
     },
     {
-      "name": "SdTableQuickSearchFilter",
-      "path": "components/table/src/services/table-filter/table-quick-search.model.ts",
+      "name": "SdTableSearchFilter",
+      "path": "components/table/src/services/table-filter/table-search.model.ts",
       "kind": "TypeAlias",
       "strategy": "Shared TypeScript candidate",
       "entries": [
@@ -14362,19 +14667,8 @@
       ]
     },
     {
-      "name": "SdTableQuickSearchFilterValue",
-      "path": "components/table/src/services/table-filter/table-quick-search.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "components",
-        "components/table"
-      ]
-    },
-    {
-      "name": "SdTableQuickSearchValue",
-      "path": "components/table/src/services/table-filter/table-quick-search.model.ts",
+      "name": "SdTableSearchValue",
+      "path": "components/table/src/services/table-filter/table-search.model.ts",
       "kind": "Interface",
       "strategy": "Shared TypeScript candidate",
       "entries": [
@@ -14432,11 +14726,18 @@
           "name": "sdReadStateChange",
           "member": "sdReadStateChange",
           "signature": "readonly sdReadStateChange = output<SdReadState>();"
+        },
+        {
+          "name": "sdDataStateAction",
+          "member": "sdDataStateAction",
+          "signature": "readonly sdDataStateAction = output<void>();"
         }
       ],
       "methods": [
         "filterTriggerLabel",
         "openQueryBarField",
+        "onQueryBarFilters",
+        "onQueryBarSearch",
         "isReorderDisabled",
         "onReorderDrop"
       ]
@@ -15504,6 +15805,11 @@
           "name": "autoId",
           "member": "autoId",
           "signature": "readonly autoId = input<string | null, string | null | undefined>(null, { transform: value => value ?? null });"
+        },
+        {
+          "name": "syncQueryParams",
+          "member": "syncQueryParams",
+          "signature": "readonly syncQueryParams = input(false, { transform: booleanAttribute });"
         }
       ],
       "events": [
@@ -20082,6 +20388,11 @@
           "signature": "disabled = input(false, { transform: booleanAttribute });"
         },
         {
+          "name": "readonly",
+          "member": "readonly",
+          "signature": "readonly = input(false, { transform: booleanAttribute });"
+        },
+        {
           "name": "viewed",
           "member": "viewed",
           "signature": "viewed = input<SdViewed, SdViewedInput>(false, { transform: sdViewedTransform });"
@@ -20421,6 +20732,17 @@
       ]
     },
     {
+      "name": "sdCompleteTimeDigits",
+      "path": "forms/time/src/time-value.ts",
+      "kind": "Function",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/time"
+      ]
+    },
+    {
       "name": "sdNormalizeTime",
       "path": "forms/time/src/time-value.ts",
       "kind": "Function",
@@ -20618,6 +20940,8 @@
         "focus",
         "clear",
         "onFocus",
+        "onInput",
+        "onEnter",
         "onBlur",
         "stepBy"
       ]
@@ -23941,6 +24265,17 @@
       ]
     },
     {
+      "name": "SdConfirmAction",
+      "path": "services/confirm/src/lib/components/dialog-confirm/dialog-confirm.component.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "services",
+        "services/confirm"
+      ]
+    },
+    {
       "name": "SdConfirmService",
       "path": "services/confirm/src/lib/confirm.service.ts",
       "kind": "Injectable",
@@ -24557,6 +24892,24 @@
       ]
     },
     {
+      "name": "ɵSD_QUERY_PARAM_SCOPE",
+      "path": "services/query-params/src/query-param-sync.ts",
+      "kind": "Variable",
+      "strategy": "Review internal",
+      "entries": [
+        "services/query-params"
+      ]
+    },
+    {
+      "name": "ɵSdQueryParamScope",
+      "path": "services/query-params/src/query-param-sync.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        "services/query-params"
+      ]
+    },
+    {
       "name": "ɵSdQueryParamState",
       "path": "services/query-params/src/query-param-sync.ts",
       "kind": "Interface",
@@ -24974,6 +25327,28 @@
       ]
     },
     {
+      "name": "ɵSdUnsavedChangesDialogText",
+      "path": "services/unsaved-changes/src/unsaved-changes.dialog.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "services",
+        "services/unsaved-changes"
+      ]
+    },
+    {
+      "name": "ɵsdAskUnsavedChanges",
+      "path": "services/unsaved-changes/src/unsaved-changes.dialog.ts",
+      "kind": "Function",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "services",
+        "services/unsaved-changes"
+      ]
+    },
+    {
       "name": "SdUnsavedChangesConfirmOptions",
       "path": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "kind": "Interface",
@@ -25066,6 +25441,28 @@
       "path": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "kind": "Interface",
       "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "services",
+        "services/unsaved-changes"
+      ]
+    },
+    {
+      "name": "ɵSD_UNSAVED_CHANGES_OWNER",
+      "path": "services/unsaved-changes/src/unsaved-changes.owner.ts",
+      "kind": "Variable",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "services",
+        "services/unsaved-changes"
+      ]
+    },
+    {
+      "name": "ɵSdUnsavedChangesOwner",
+      "path": "services/unsaved-changes/src/unsaved-changes.owner.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
       "entries": [
         ".",
         "services",

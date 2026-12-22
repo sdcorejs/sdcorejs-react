@@ -18,7 +18,7 @@ notify.info('Tệp đã sẵn sàng', { actionLabel: 'Tải xuống', onAction: 
 | --- | --- |
 | `title` | The name of the type. A list of messages adds their number. |
 | `duration` | 3000 ms for `success` and `info`, 5000 ms for `warning` and `error`. Zero keeps the message until it is closed. |
-| `actionLabel`, `onAction` | No action. The message stays after the action. Call `remove(id)` with an id from `toasts` to close it. |
+| `actionLabel`, `onAction` | No action. The message closes with the action, and one click runs it once. |
 | `iconShape` | `square` |
 
 Warnings and errors within half a second of each other become one message without repeated text. The options of the last call apply. Up to five messages show at once, and a new one replaces the oldest.
@@ -31,7 +31,7 @@ A message can be a React node. A screen reader hears only the text inside its el
 
 ## Contract
 
-Source [Angular v19 services/notify](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/services/notify).
+Source [Angular v19 services/notify](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144/versions/v19/projects/sdcorejs-angular/services/notify).
 
 | Angular | React |
 | --- | --- |
@@ -39,11 +39,10 @@ Source [Angular v19 services/notify](https://github.com/sdcorejs/sdcorejs-angula
 | `toasts` signal | `toasts` with `value` and `subscribe` |
 | `html` with a sanitized string | Pass a React node. |
 | `ToastData`, `ToastType`, `NotifyOption` | `SdToastData`, `SdToastType`, `SdNotifyOption` |
-| `clearAll` keeps the text of warnings and errors that wait, and shows it with the next one | `clearAll` and `clearByType` also drop the text that waits. |
 | `defaultShape` of the icon configuration | `iconShape` on the message |
 
 Automation ids are `services-notify-toast-<type>`, `services-notify-live-polite` and `services-notify-live-assertive`.
 
 ## Status
 
-Verified at `4aa403a1`. The [service tests](notify.service.spec.tsx) cover collecting, timing, focus, announcements and teardown. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). A screen reader has not been tested.
+Verified at `085d4788`. The [service tests](notify.service.spec.tsx) cover collecting, timing, focus, announcements and teardown. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). A screen reader has not been tested.

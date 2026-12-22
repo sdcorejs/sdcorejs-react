@@ -33,4 +33,6 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 [P08 clock comparison](checkpoints/P08-CLOCK.md) adds a reproducible comparison against three reviewed v19 value modules. Fourteen additional symbols have independently reviewed baselines. Keep the two UI entries partial.
 
+[Angular 085d4788d](checkpoints/P08-ANGULAR-085D478.md) moves the snapshot to the Angular commit of 2026-12-21 and ports its changes to the modules that React already has. The rest of the port follows [eight batches](../../.sdcorejs/plans/react/2026-12-22-remaining-port.md).
+
 [PDF catalog refresh](checkpoints/P08-PDF-CATALOGS.md) accounts for the new SdPdfTextLayer export and openInNewTab method. All five message catalogs match 1,744 entries per language. The 58 verified source revisions stay pinned.

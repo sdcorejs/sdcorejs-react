@@ -15,4 +15,4 @@ What is now in React:
 
 Not ported: the table settings modal and mode switch, `filter.key` and `cacheable` persistence, URL sync, export, tree rows, grouping, aggregates and grouped `children` columns.
 
-Next action — The owner releases 1.0.0. P06-015, P06-016 and P06-017 stay partial until the parity snapshot is refreshed to `085d4788d` and the open table features are ported.
+Next action — The parity snapshot moved to `085d4788d` in [P08-ANGULAR-085D478](P08-ANGULAR-085D478.md). P06-015, P06-016 and P06-017 stay partial until the open table features are ported.

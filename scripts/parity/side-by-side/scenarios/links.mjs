@@ -26,18 +26,6 @@ export function accept(result) {
     'The same parameters in another order.',
     (input, angular, react) => input.includes('&') && sorted(angular) === sorted(react),
   );
-  result.accept(
-    'tabAddress',
-    'A link to a disabled tab opens the first tab in React. Angular opens the disabled one.',
-    (input, angular, react) =>
-      input === 'open ?tab-don=2' && angular.startsWith('[2') && react.startsWith('[0'),
-  );
-  result.accept(
-    'anchorAddress',
-    'Angular writes the section above when it ends exactly at the top edge.',
-    (input, angular, react) =>
-      /anchor-ho-so=(bb|2)/.test(react) && (input.startsWith('click') || angular[1] === react[1]),
-  );
 }
 
 export const scenarios = {

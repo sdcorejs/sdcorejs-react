@@ -37,7 +37,7 @@
   &__field {
     margin-block-start: 12px;
   }
-  &__no {
+  &__action {
     display: inline-flex;
   }
   // There is no close button, so the title uses the whole width.
@@ -51,7 +51,7 @@
     height: auto !important;
     max-height: 90dvh;
   }
-  .sd-confirm__no {
+  .sd-confirm__action {
     display: block;
     width: 100%;
   }

@@ -1,11 +1,14 @@
 import { useEffect, type ReactNode, type RefObject } from 'react';
 import { Modal, Drawer } from 'antd';
 import type { Color } from '@sdcorejs/utils/models';
+import { useSdI18n } from '../../../core/index.js';
 import {
+  dismiss,
   drawerStyles,
   names,
   OverlayContent,
   OverlayFooter,
+  useDialogLabel,
   useVisibility,
   type Classes,
   type OverlayProps,
@@ -23,17 +26,23 @@ export interface SdModalProps extends Omit<OverlayProps, 'title'> {
   view?: 'dialog' | 'bottom-sheet' | null;
   modalClass?: Classes;
   lazyLoadContent?: boolean;
+  /** False also blocks Escape. */
   enableBackdropClose?: boolean | null;
+  /** Escape closes by default. */
+  disableEscapeClose?: boolean;
   closeOnNavigation?: boolean;
 }
 // Fixed widths keep a form readable on a wide screen. The dialog still shrinks on a narrow one.
 const widths: Record<string, string> = { sx: '400px', sm: '520px', md: '720px', lg: '960px' };
 
-/** Render a guarded modal or bottom sheet. The owner supplies a descriptive title. */
+/** Render a guarded modal or bottom sheet. */
 export function SdModal({ ref, ...props }: SdModalProps) {
   const { visible, close, afterOpenChange } = useVisibility({ ref, ...props });
   const { title, width = 'md', height, modalClass, view, footer, closeOnNavigation = true } = props;
+  const { t } = useSdI18n();
+  const dialogLabel = useDialogLabel(title, props.ariaLabel);
   const allowed = props.enableBackdropClose ?? !(props.disableBackdropClose ?? true);
+  const closeLabel = { 'aria-label': t('core.common.close') };
   useEffect(() => {
     if (!visible || !closeOnNavigation) return;
     window.addEventListener('popstate', close);
@@ -45,10 +54,10 @@ export function SdModal({ ref, ...props }: SdModalProps) {
   }, [visible, closeOnNavigation, close]);
   const common = {
     open: visible,
-    title: title || undefined,
+    title: dialogLabel ? undefined : title,
     footer: footer ? <OverlayFooter>{footer}</OverlayFooter> : null,
-    closable: !props.hideClose,
-    keyboard: allowed,
+    closable: props.hideClose ? false : closeLabel,
+    keyboard: !props.disableEscapeClose && props.enableBackdropClose !== false,
     mask: { closable: allowed },
     forceRender: props.lazyLoadContent === false,
     afterOpenChange: (opened: boolean) => {
@@ -64,7 +73,7 @@ export function SdModal({ ref, ...props }: SdModalProps) {
     rootClassName: 'sd-modal ' + names(modalClass),
   };
   const content = (
-    <OverlayContent autoId={props.autoId && 'components-modal-' + props.autoId}>
+    <OverlayContent autoId={props.autoId && 'components-modal-' + props.autoId} dialogLabel={dialogLabel}>
       {props.children}
     </OverlayContent>
   );
@@ -72,10 +81,10 @@ export function SdModal({ ref, ...props }: SdModalProps) {
     return (
       <Drawer
         {...common}
-        onClose={close}
+        onClose={dismiss(close)}
         placement="bottom"
         size={height && height !== 'auto' ? height : '70vh'}
-        closable={props.hideClose ? false : { placement: 'end' }}
+        closable={props.hideClose ? false : { placement: 'end', ...closeLabel }}
         styles={drawerStyles}
       >
         {content}
@@ -84,7 +93,7 @@ export function SdModal({ ref, ...props }: SdModalProps) {
   return (
     <Modal
       {...common}
-      onCancel={close}
+      onCancel={dismiss(close)}
       centered
       width={widths[width || 'md'] ?? width ?? undefined}
       style={{ maxWidth: 'calc(100vw - 24px)' }}

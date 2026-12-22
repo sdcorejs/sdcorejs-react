@@ -1,5 +1,7 @@
 import { VI_MESSAGES } from '../../i18n/locales/vi/index.js';
+import type { SdConfirmService } from '../confirm/confirm.service.js';
 import { ValueChannel, type SdValueObserver } from '../subscription.js';
+import { askWithBrowser, askWithDialog, type UnsavedChangesText } from './unsaved-changes.dialog.js';
 import type {
   ISdUnsavedChangesConfiguration,
   SdUnsavedChangesConfirmOptions,
@@ -18,6 +20,16 @@ interface Entry {
   destroyed: boolean;
   stop?: () => void;
 }
+interface Prompt {
+  /** What the question is about. */
+  readonly entries: readonly Entry[];
+  readonly asked: Promise<boolean>;
+  /** Entries whose save or discard has started. */
+  readonly acting: Entry[];
+  /** A callback can succeed and leave its source dirty. The same answer never runs it twice. */
+  readonly stillDirty: Set<Entry>;
+}
+const none: ReadonlySet<Entry> = new Set();
 
 function read(source: SdUnsavedChangesDirtySource) {
   if (typeof source === 'boolean') return source;
@@ -32,28 +44,34 @@ export class SdUnsavedChangesService {
   readonly #entries: Entry[] = [];
   readonly #registrations = new ValueChannel<readonly SdUnsavedChangesRegistration[]>([]);
   readonly #dirty = new ValueChannel(false);
-  readonly #prompts = new Map<unknown, Promise<boolean>>();
-  #fallback = VI_MESSAGES['core.service.unsaved-changes.message'];
+  readonly #prompts = new Map<unknown, Prompt>();
+  #text: UnsavedChangesText = (name) => VI_MESSAGES[`core.service.unsaved-changes.${name}`];
   #guarding = false;
 
-  constructor(configuration: ISdUnsavedChangesConfiguration = {}, document?: Document | null) {
+  /** Without a confirm service the browser asks. SdServicesProvider passes its own. */
+  constructor(
+    configuration: ISdUnsavedChangesConfiguration = {},
+    document?: Document | null,
+    confirm?: SdConfirmService,
+  ) {
     const page = document === undefined ? globalThis.document : document;
     const target = configuration.window === undefined ? (page?.defaultView ?? null) : configuration.window;
     this.#window = target;
     this.#message = configuration.message;
-    this.#adapter = configuration.adapter ?? {
-      confirm: ({ message }) => (target?.confirm?.(message) ? 'discard' : 'cancel'),
-    };
+    const text: UnsavedChangesText = (name) => this.#text(name);
+    const browser = askWithBrowser(target, text);
+    this.#adapter = configuration.adapter ?? (confirm ? askWithDialog(confirm, browser, text) : browser);
   }
   get registrations(): SdValueObserver<readonly SdUnsavedChangesRegistration[]> {
     return this.#registrations;
   }
+  /** Also true while a watcher fails to say whether it changed. */
   get dirty(): SdValueObserver<boolean> {
     return this.#dirty;
   }
-  /** @internal The provider keeps the default message in the current language. */
-  translate(message: string) {
-    this.#fallback = message;
+  /** @internal The provider keeps the texts in the current language. */
+  translate(text: UnsavedChangesText) {
+    this.#text = text;
   }
   /** Add a watcher. The same id in the same scope returns the registration that is already there. */
   register(watcher: SdUnsavedChangesWatcher): SdUnsavedChangesRegistration {
@@ -84,36 +102,17 @@ export class SdUnsavedChangesService {
     this.#publish();
     return entry.registration;
   }
+  /** Also true when a watcher fails to say whether it changed. */
   hasChanges(scope?: unknown): boolean {
-    return this.#changed(scope).length > 0;
+    return this.#scoped(scope).some((entry) => isChangedOr(true, entry));
   }
-  /** Ask when there are changes. True means the caller can continue. Callers of one scope share a question. */
-  confirmLeave({
-    scope,
-    reason = 'manual',
-    adapter = this.#adapter,
-  }: SdUnsavedChangesConfirmOptions = {}): Promise<boolean> {
-    const changed = this.#changed(scope);
-    if (!changed.length) return Promise.resolve(true);
-    const asked = this.#prompts.get(scope);
-    if (asked) return asked;
-    const ask = async () => {
-      try {
-        const answer = await adapter.confirm({
-          reason,
-          scope,
-          message: this.#text(changed),
-          watchers: changed.map(({ registration }) => registration),
-        });
-        if (answer === 'save') return await this.saveAll(scope);
-        return (answer === true || answer === 'discard') && (await this.discardAll(scope));
-      } catch {
-        return false;
-      }
-    };
-    const prompt = ask().finally(() => this.#prompts.delete(scope));
-    this.#prompts.set(scope, prompt);
-    return prompt;
+  /**
+   * Ask when there are changes. True means the caller can continue. Callers of one scope share a question.
+   * The answer covers only what the question was about. A part that changed meanwhile is asked about once
+   * more. A watcher that fails keeps the user on the page.
+   */
+  confirmLeave(options: SdUnsavedChangesConfirmOptions = {}): Promise<boolean> {
+    return this.#confirm(options, none, false);
   }
   /** Save in the order of registration. Stops and returns false at the first failure. */
   saveAll(scope?: unknown) {
@@ -129,6 +128,83 @@ export class SdUnsavedChangesService {
     for (const entry of [...this.#entries]) this.#remove(entry);
     this.#registrations.complete();
     this.#dirty.complete();
+    this.#prompts.clear();
+  }
+
+  #confirm(
+    options: SdUnsavedChangesConfirmOptions,
+    answered: ReadonlySet<Entry>,
+    followUp: boolean,
+  ): Promise<boolean> {
+    const { scope, reason = 'manual', adapter = this.#adapter } = options;
+    const open = this.#prompts.get(scope);
+    let entries: Entry[];
+    let canSave: boolean;
+    try {
+      entries = this.#changed(scope, answered);
+      // A running save can still fail after it cleared its source. Stay, but do not wait for it: a save
+      // that navigates would wait for itself.
+      if (!entries.length) return Promise.resolve(!open?.acting.some((entry) => !answered.has(entry)));
+      canSave = entries.every(savesChanges);
+    } catch {
+      return Promise.resolve(false);
+    }
+    if (open) {
+      // The open question does not cover all of these. Ask about the rest when its answer lets the user go.
+      if (!followUp && !entries.every((entry) => open.entries.includes(entry)))
+        return open.asked.then(
+          (leave) => leave && this.#confirm(options, new Set([...answered, ...open.stillDirty]), false),
+        );
+      return this.#askRest(open, options, answered, followUp);
+    }
+    let settle!: (leave: boolean) => void;
+    const prompt: Prompt = {
+      entries,
+      asked: new Promise((resolve) => (settle = resolve)),
+      acting: [],
+      stillDirty: new Set(),
+    };
+    // The adapter can ask again before it returns. That call has to find this question.
+    this.#prompts.set(scope, prompt);
+    const finish = (leave: boolean) => {
+      if (this.#prompts.get(scope) === prompt) this.#prompts.delete(scope);
+      settle(leave);
+    };
+    const ask = async () => {
+      const watchers = entries.map(({ registration }) => registration);
+      const message = this.#messageOf(watchers);
+      const answer = await adapter.confirm({ reason, scope, message, watchers, canSave });
+      const action = answer === true ? 'discard' : answer;
+      if (action !== 'save' && action !== 'discard') return false;
+      const changed = entries.filter(isChanged);
+      if (action === 'save' && !(canSave && changed.every(savesChanges))) return false;
+      prompt.acting.push(...changed);
+      for (const entry of changed) {
+        // Saving one part can change what the next one can do.
+        if (action === 'save' && !entry.destroyed && !savesChanges(entry)) return false;
+        if (!(await this.#run(entry, action))) return false;
+        if (isChanged(entry)) prompt.stillDirty.add(entry);
+      }
+      return true;
+    };
+    void ask().then(finish, () => finish(false));
+    return this.#askRest(prompt, options, answered, followUp);
+  }
+  /** Ask once about what changed while the question was open. After that, stay when something is left. */
+  async #askRest(
+    prompt: Prompt,
+    options: SdUnsavedChangesConfirmOptions,
+    answered: ReadonlySet<Entry>,
+    followUp: boolean,
+  ): Promise<boolean> {
+    if (!(await prompt.asked)) return false;
+    const done = new Set([...answered, ...prompt.stillDirty]);
+    if (!followUp) return this.#confirm(options, done, true);
+    try {
+      return !this.#changed(options.scope, done).length;
+    } catch {
+      return false;
+    }
   }
 
   #registration(watcher: SdUnsavedChangesWatcher, entry: () => Entry): SdUnsavedChangesRegistration {
@@ -169,13 +245,15 @@ export class SdUnsavedChangesService {
     this.#registrations.next(this.#entries.map(({ registration }) => registration));
     this.#update();
   }
-  #changed(scope?: unknown) {
-    return this.#entries.filter(
-      (entry) => (scope === undefined || Object.is(entry.watcher.scope, scope)) && isChanged(entry),
-    );
+  #scoped(scope?: unknown) {
+    return this.#entries.filter(({ watcher }) => scope === undefined || Object.is(watcher.scope, scope));
   }
-  #text(entries: readonly Entry[]) {
-    return entries.find(({ watcher }) => watcher.message)?.watcher.message ?? this.#message ?? this.#fallback;
+  /** Throws when one of these watchers cannot say whether it changed. */
+  #changed(scope?: unknown, answered = none) {
+    return this.#scoped(scope).filter((entry) => !answered.has(entry) && isChanged(entry));
+  }
+  #messageOf(watchers: readonly SdUnsavedChangesRegistration[]) {
+    return watchers.find(({ message }) => message)?.message ?? this.#message ?? this.#text('message');
   }
   #update() {
     const dirty = this.hasChanges();
@@ -188,11 +266,11 @@ export class SdUnsavedChangesService {
     else this.#window?.removeEventListener('beforeunload', this.#onLeave);
   }
   readonly #onLeave = (event: BeforeUnloadEvent) => {
-    const changed = this.#changed();
-    if (!changed.length) return;
+    if (!this.hasChanges()) return;
     event.preventDefault();
+    const changed = this.#entries.filter((entry) => isChangedOr(false, entry));
     // Older browsers need the return value. All of them show their own text.
-    event.returnValue = this.#text(changed);
+    event.returnValue = this.#messageOf(changed.map(({ registration }) => registration));
   };
   async #runAll(action: Action, scope?: unknown) {
     for (const entry of this.#changed(scope)) if (!(await this.#run(entry, action))) return false;
@@ -215,6 +293,18 @@ export class SdUnsavedChangesService {
 
 function isChanged({ watcher, override, destroyed }: Entry) {
   return !destroyed && (override ?? read(watcher.isDirty));
+}
+/** Nobody knows what a failing watcher holds. Protecting the page counts it as changed. */
+function isChangedOr(unknown: boolean, entry: Entry) {
+  try {
+    return isChanged(entry);
+  } catch {
+    return unknown;
+  }
+}
+/** Without a callback, `save` only notes that nothing changed. Never offer that as saving. */
+function savesChanges({ watcher }: Entry) {
+  return !!watcher.save && watcher.canSave !== false;
 }
 function clean(watcher: SdUnsavedChangesWatcher) {
   try {
