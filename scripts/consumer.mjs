@@ -159,14 +159,6 @@ try {
  export const Search=<SdSearchField model="HQ" ariaLabel="Find" size={searchSize} clearable onCleared={()=>undefined} onModelChange={next=>next.toLowerCase()}/>
  // @ts-expect-error unsupported search height
  export const invalidSearch=<SdSearchField model="HQ" ariaLabel="Find" size="lg"/>
- import {SdScanDecoderContext, SdScanInput, SD_SCAN_FORMATS, type SdScanValidator, type SdScanDecoder} from '@sdcorejs/react/forms/scan-input'
- const checkCode:SdScanValidator=async (code,ctx)=>({status:code && !ctx.signal.aborted?'accepted':'rejected',message:String(ctx.count)})
- const scanner:SdScanDecoder={isSupported:async()=>true, detect:async()=>[{rawValue:'A',format:'qr_code'}]}
- export const Scan = <SdScanDecoderContext value={scanner}><SdScanInput validate={checkCode} onScan={event=>event.at.getTime()} formats={SD_SCAN_FORMATS}/></SdScanDecoderContext>
- // @ts-expect-error unsupported decoder format
- export const badFormat = <SdScanInput formats={['QR']}/>
- // @ts-expect-error validator returns a typed decision
- export const badDecision = <SdScanInput validate={async()=>true}/>
  import {SdChipCalendar, type SdChipCalendarModel, type SdChipCalendarRemovable} from '@sdcorejs/react/forms/chip-calendar'
  const sessions:SdChipCalendarModel = [new Date(0), 0, '2026/03/07']
  const canRemove: SdChipCalendarRemovable = day=>day!=='2026/03/07'
@@ -438,7 +430,6 @@ try {
  assert.match(renderToString(h(root.SdAnchor,null,h(root.SdAnchorItem,{title:'Contact'},'Phone'))),/Phone/)
  assert.equal(renderToString(h(root.SdWindow,{title:'Order',open:true},'Body')),'')
  assert.match(renderToString(h(root.SdSearchField,{model:'ABC',ariaLabel:'Find'})),/value="ABC"/)
- assert.match(renderToString(h(root.SdScanInput,{model:'0004',label:'Parcel'})),/data-value="0004"/)
  assert.match(renderToString(h(root.SdChipCalendar,{viewed:true,model:['2026/03/11','2026/03/07']})),/07.03.2026, 11.03.2026/)
  const labels=renderToString(h(root.SdCoreProvider,{configuration:{language:'en'}},h(root.SdChipCalendar,{viewed:true,displayFormat:"EEE, d MMM yyyy",model:['2026/03/07']})))
  assert.match(labels,/Sat, 7 Mar 2026/)

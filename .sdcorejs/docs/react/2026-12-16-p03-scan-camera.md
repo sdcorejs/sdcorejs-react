@@ -29,7 +29,7 @@ The scan module, camera tests, scan guide, e2e/scan-input.spec.ts, angular parit
 
 ## Architecture decisions
 
-Compared the unchanged v19 scan module between 81176b46ae4ce4642163adc8b62b9a67483c4be8 and 4aa403a16790db3d544f3b005d49a7f01788a25b. See the [source and behavior matrix](../../../projects/sdcorejs-react/forms/scan-input/sd-scan-input.md#camera-and-keyboard-checks). Probe failures report unsupported. Permission errors originate in device access. Foreground checks take precedence over a late background answer. An early close restores the ref target even if a dialog has yet to appear. Native entry avoids automatic capitalization and correction. Ant buttons retain their own hover and pressed appearance.
+Compared the unchanged v19 scan module between 81176b46ae4ce4642163adc8b62b9a67483c4be8 and 4aa403a16790db3d544f3b005d49a7f01788a25b. See the [source and behavior matrix](https://github.com/sdcorejs/sdcorejs-react/blob/782ef04/projects/sdcorejs-react/forms/scan-input/sd-scan-input.md#camera-and-keyboard-checks). Probe failures report unsupported. Permission errors originate in device access. Foreground checks take precedence over a late background answer. An early close restores the ref target even if a dialog has yet to appear. Native entry avoids automatic capitalization and correction. Ant buttons retain their own hover and pressed appearance.
 
 ## Verification
 

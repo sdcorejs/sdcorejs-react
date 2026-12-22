@@ -1986,45 +1986,6 @@ test('calendar chips navigate months, commit in insertion order and keep protect
   await inspect(page);
 });
 
-test('scan input keeps accepted identifiers, announces duplicate and rejected scans, and clears history on reset', async ({
-  page,
-}) => {
-  await page.goto('/#scan-input');
-  const stage = page.locator('.stage');
-  const box = stage.getByRole('textbox', { name: 'Mã kiện hàng' });
-  const table = stage.getByRole('table', { name: 'Lịch sử quét' });
-  await expect(table).toContainText('Chưa có lượt quét nào');
-  await box.fill('  0008  ');
-  await box.press('Enter');
-  await expect(box).toHaveValue('');
-  await expect(table).toContainText('Đã nhận');
-  await expect(box).toHaveAttribute('data-value', '0008');
-  await box.fill('0008');
-  await box.press('Enter');
-  await expect(stage.getByRole('alert')).toContainText('Đã quét 2 lần 0008');
-  await stage.getByRole('button', { name: 'Hoàn tác' }).click();
-  await expect(box).toBeFocused();
-  await expect(table.getByRole('row')).toHaveCount(2);
-  await box.fill('X-' + 'z'.repeat(110));
-  await box.press('Enter');
-  await expect(stage.getByRole('alert')).toContainText('Ngoài danh sách');
-  await expect(page.locator('.feedback')).toContainText('model = "0008" · onModelChange × 1');
-  await inspect(page);
-  await page.getByRole('button', { name: 'Đặt lại' }).click();
-  await expect(box).toHaveAttribute('data-empty', 'true');
-  await expect(table).toContainText('Chưa có lượt quét nào');
-  await box.fill('DRAFT');
-  await box.press('Escape');
-  await expect(box).toHaveValue('');
-  await box.press('Tab');
-  const mode = stage.getByRole('button', { name: 'Luôn sẵn sàng quét' });
-  await expect(mode).toBeFocused();
-  await mode.press('Space');
-  await expect(box).toBeFocused();
-  await expect(mode).toHaveAttribute('aria-pressed', 'true');
-  await inspect(page);
-});
-
 test('search field routes icon focus, keyboard clear and touch sizing', async ({ page, isMobile }) => {
   await page.goto('/#search-field');
   const frame = page.locator('.stage .sd-search-field');

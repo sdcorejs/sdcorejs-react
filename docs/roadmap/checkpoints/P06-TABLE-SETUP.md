@@ -18,6 +18,6 @@ What is now in `SdTable`, described in [sd-table.md](../../../projects/sdcorejs-
 
 Not in this batch: tree, group and aggregate rows and reordering of rows (1B), export and the phone sheet (1C). `useBadge`, `copiable`, `htmlTemplate` of commands and `SD_TABLE_CONFIGURATION` are not in the plan by name. The owner can add them to 1B or 1C.
 
-The batch adds features, so it belongs to a version after 1.0.0.
+The batch belongs to 1.0.0, which the owner releases after the whole roadmap is done (decision of 2026-12-22).
 
 Next action — The owner reviews and merges. Then batch 1B.

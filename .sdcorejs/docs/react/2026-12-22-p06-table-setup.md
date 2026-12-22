@@ -62,6 +62,13 @@ The comparison compares behavior, not pixels.
 - The table page of the showcase had two regions with the same name.
 - Details that arrived after the user had turned the page closed the rows opened on the new page.
 
+## Decisions after the pull request was opened
+
+- `forms/scan-input` is removed from React on the owner's decision: the component, its entry point, texts, showcase page, tests and comparison script. Its 19 rows in the parity manifest are Angular-only. The check of an icon button under the mouse now uses the command menu of the table.
+- Version 1.0.0 is released after the whole roadmap is done. The "Unreleased" part of the changelog moved into its section.
+
+Checked again after the removal: typecheck, lint, format, build, offline and live parity and the packed package pass. All 1,204 Vitest tests in 123 files pass. In the browser 234 checks pass and 2 are skipped.
+
 ## Not in this batch
 
 Tree, group and aggregate rows and reordering of rows are batch 1B. Export and the phone sheet are batch 1C. `useBadge`, `copiable`, `htmlTemplate` of commands and `SD_TABLE_CONFIGURATION` stay open.

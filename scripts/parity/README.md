@@ -77,10 +77,6 @@ TZ=America/Los_Angeles node scripts/parity/compare-calendar.mjs
 
 The check compares four exported Angular type aliases against the emitted React declarations using the TypeScript printer. It reads two reviewed calendar and temporal helpers from the pinned Angular Git object. The comparison uses one date-time service implementation and tests rendered day keys under six provider settings for single values, mixed lists and reversed lists. Both slots are checked. The preview gets unique normalized keys in original order, the static view gets a chronologically sorted copy. The existing date-time service review covers the zone conversion itself. Keep the Angular revision pinned until both sources and imports have been reviewed.
 
-## Reproduce the scan comparisons
-
-Run `npm run build:lib` followed by `node scripts/parity/compare-scan.mjs` with the pinned Angular Git objects available. The [comparison](compare-scan.mjs) reads the exported declarations, format constant and default detector factory from the reviewed source. It uses in-memory detector implementations for unavailable, unsupported, partially supported, fully supported and error cases. It requests no device access. The component tests cover media lifecycle and scan ordering separately.
-
 ## Reproduce the select footer comparison
 
 Run `npm run build:lib` and `node scripts/parity/compare-select-footer.mjs`. The [script](compare-select-footer.mjs) reads the three footer types from a pinned Git object and compares them with the built public declarations in a strict in-memory TypeScript program. It then extracts only the reviewed preset method from the same revision. Compare server-rendered output for 108 combinations of search text, result lists, selected items and visibility modes. Run `npm run parity:verify -- SdSelectFooterActionDirective` for user callbacks, asynchronous decisions and stale results.

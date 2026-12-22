@@ -92,15 +92,15 @@ for (const mode of ['light', 'dark']) {
         property: 'backgroundColor',
       },
       {
-        path: 'scan-input',
-        name: 'Luôn sẵn sàng quét',
-        selector: '.sd-scan-input__bar button',
+        path: 'table',
+        name: 'Thao tác khác',
+        selector: '.sd-table button[aria-haspopup]',
         property: 'backgroundColor',
       },
     ] as const) {
       test(`${action.name} keeps visible hover and pressed states with readable text`, async ({ page }) => {
         await page.goto('/#' + action.path);
-        const button = page.getByRole('button', { name: action.name });
+        const button = page.getByRole('button', { name: action.name }).first();
         await expect(button).toBeEnabled();
         const color = () =>
           button.evaluate(async (el, property) => {

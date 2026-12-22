@@ -36,7 +36,7 @@ The owner can move batch 3 before batch 2, and batches 5 and 6 to any place.
 1. Work on `codex/core-react-roadmap`. One pull request per batch at least; batch 1 has three. The owner decides each merge and every release.
 2. Name the Angular commit in the header of each ported file, in the checkpoint and in `docs/angular-parity.md`.
 3. Write tests with the code. Compare with Angular side by side where a scenario can run. Take screenshots on desktop and phone, light and dark.
-4. Batch 0 belongs to 1.0.0 (1.0.1 when 1.0.0 is released first). Later batches add minor versions.
+4. All batches belong to 1.0.0. The owner decided on 2026-12-22, after batch 1A, to release it when the whole roadmap is done. Before that, only batch 0 was meant for 1.0.0.
 
 ## Technical direction
 

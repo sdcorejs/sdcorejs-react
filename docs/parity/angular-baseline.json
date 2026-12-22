@@ -12825,12 +12825,13 @@
       "name": "SdScanInput",
       "angularPath": "forms/scan-input/src/scan-input.component.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
+      "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "implementedProperties": [
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "implementedProperties": [],
+      "missingProperties": [
         "autoId",
         "name",
         "form",
@@ -12859,8 +12860,8 @@
         "undoable",
         "feedback"
       ],
-      "missingProperties": [],
-      "implementedEvents": [
+      "implementedEvents": [],
+      "missingEvents": [
         "modelChange",
         "keepFocusChange",
         "sdChange",
@@ -12870,269 +12871,262 @@
         "sdScanError",
         "sdUndo"
       ],
-      "missingEvents": [],
       "knownDifferences": [
-        "React controls the last accepted code. The scan buffer is local. Static label, responsive dialog, no flash animation. No physical device verification yet."
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
       ],
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx",
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ]
+      "verification": []
     },
     {
       "name": "SD_SCAN_DECODER",
       "angularPath": "forms/scan-input/src/scan-input.decoder.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
+      "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "reactName": "SdScanDecoderContext",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
-      "verification": [
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ],
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
       "knownDifferences": [
-        "React context supplies the decoder to descendants. A field can override the context."
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
       ]
     },
     {
       "name": "sdBarcodeDetectorScanDecoder",
       "angularPath": "forms/scan-input/src/scan-input.decoder.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SD_SCAN_FORMATS",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanCameraMode",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanContext",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanDecoder",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanDetection",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanDuplicateMode",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanError",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanErrorReason",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanEvent",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanFeedback",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanFormat",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.camera.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanInputSize",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanResult",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanSource",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanTerminator",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdScanValidator",
       "angularPath": "forms/scan-input/src/scan-input.model.ts",
       "task": "P03-021",
-      "reactPath": "forms/scan-input",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
-      "implementationStatus": "Verified",
-      "verification": [
-        "forms/scan-input/src/scan-input.component.spec.tsx"
-      ],
-      "apiParity": "Verified",
-      "behaviorParity": "Verified",
-      "knownDifferences": []
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "verification": [],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ]
     },
     {
       "name": "SdSegmentedComponent",
