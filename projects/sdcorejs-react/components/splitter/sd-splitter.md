@@ -15,6 +15,8 @@ import { SdSplitter, SdSplitterPanel } from '@sdcorejs/react/components/splitter
 
 A panel uses pixels or a share of the free space. `minSize` and `maxSize` use the unit of the panel.
 
+`onLayoutChange` reports a layout once, and only when it differs from the last one. A closed panel reports the size it opens with, also when a drag closed it.
+
 `storageKey` keeps the layout in the storage of the nearest `SdServicesProvider` and throws without one. Give each panel a `panelId` so a stored layout still fits after the panels change.
 
 ## Keyboard
@@ -23,7 +25,7 @@ Focus the handle and use the arrow keys to move it by `keyboardStep` pixels. Ent
 
 ## Contract
 
-Source [Angular v19 splitter](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/components/splitter).
+Source [Angular v19 splitter](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144/versions/v19/projects/sdcorejs-angular/components/splitter).
 
 | Angular | React |
 | --- | --- |

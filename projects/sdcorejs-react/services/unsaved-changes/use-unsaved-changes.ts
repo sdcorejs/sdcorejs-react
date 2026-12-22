@@ -28,6 +28,9 @@ export function useSdUnsavedChanges(options: SdUnsavedChangesHookOptions): SdUns
       get save() {
         return latest.current.save;
       },
+      get canSave() {
+        return latest.current.canSave;
+      },
       get reset() {
         return latest.current.reset;
       },

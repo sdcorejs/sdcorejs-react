@@ -130,8 +130,11 @@ test('a dialog with unsaved changes asks before it closes and the browser asks b
   const form = page.getByRole('dialog', { name: 'Sửa khách hàng' });
   await form.getByLabel('Họ tên').fill('Nguyễn Thu Hà');
   await form.locator('.ant-modal-close').click();
-  const question = page.getByRole('dialog', { name: 'Rời khỏi biểu mẫu?' });
-  await expect(question.getByRole('radio', { name: 'Lưu rồi rời đi' })).toBeFocused();
+  const question = page.getByRole('dialog', { name: 'Rời đi khi chưa lưu?' });
+  await expect(question).toContainText('Thông tin khách hàng chưa được lưu.');
+  await expect(question.getByRole('button', { name: 'Ở lại' })).toBeFocused();
+  await rest(page);
+  expect(await violations(page)).toEqual([]);
   await question.getByRole('button', { name: 'Ở lại' }).click();
   await expect(question).toBeHidden();
   await expect(form.getByLabel('Họ tên')).toHaveValue('Nguyễn Thu Hà');
@@ -142,11 +145,58 @@ test('a dialog with unsaved changes asks before it closes and the browser asks b
   await prompt.dismiss();
   await leaving.catch(() => null);
   await form.locator('.ant-modal-close').click();
-  await question.getByText('Bỏ thay đổi').click();
-  await question.getByRole('button', { name: 'Tiếp tục' }).click();
+  await question.getByRole('button', { name: 'Bỏ thay đổi' }).click();
   await expect(form).toBeHidden();
   await expect(page.locator('.stage-inner')).toContainText('Nguyễn Hà');
   await expect(page.locator('.stage-inner')).toContainText('Đã bỏ thay đổi');
+  await button(page, 'Sửa khách hàng').click();
+  await form.getByLabel('Họ tên').fill('Nguyễn Thu Hà');
+  // Escape closes the form, so it asks as well. Escape on the question means stay.
+  await page.keyboard.press('Escape');
+  await expect(question).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(question).toBeHidden();
+  await form.locator('.ant-modal-close').click();
+  await question.getByRole('button', { name: 'Lưu và rời' }).click();
+  await expect(form).toBeHidden();
+  await expect(page.locator('.stage-inner')).toContainText('Nguyễn Thu Hà');
+});
+
+test('a question focuses the safe answer over a form that still opens', async ({ page }) => {
+  await open(page, 'unsaved-changes');
+  // The steps run in the page, because the opening animation is shorter than a few round trips.
+  await page.evaluate(async () => {
+    const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    const buttons = [...document.querySelectorAll<HTMLElement>('.stage-inner button')];
+    buttons.find((node) => node.textContent.includes('Sửa khách hàng'))!.click();
+    const field = () => document.querySelector<HTMLInputElement>('.ant-modal input');
+    while (!field()) await wait(5);
+    const input = field()!;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'Hà');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    await wait(50);
+    document.querySelector<HTMLElement>('.ant-modal-close')!.click();
+  });
+  const question = page.getByRole('dialog', { name: 'Rời đi khi chưa lưu?' });
+  await expect(question).toBeVisible();
+  await rest(page);
+  await expect(question.getByRole('button', { name: 'Ở lại' })).toBeFocused();
+});
+
+test('a question keeps the focus where Tab moved it while it opens', async ({ page, isMobile }) => {
+  await open(page, 'unsaved-changes');
+  await button(page, 'Sửa khách hàng').click();
+  const form = page.getByRole('dialog', { name: 'Sửa khách hàng' });
+  await form.getByLabel('Họ tên').fill('Nguyễn Thu Hà');
+  await rest(page);
+  await form.locator('.ant-modal-close').click();
+  const question = page.getByRole('dialog', { name: 'Rời đi khi chưa lưu?' });
+  await expect(question).toBeVisible();
+  await page.keyboard.press('Tab');
+  await rest(page);
+  // A sheet stacks the answers with the main one on top.
+  const next = isMobile ? 'Lưu và rời' : 'Bỏ thay đổi';
+  await expect(question.getByRole('button', { name: next })).toBeFocused();
 });
 
 test('the breakpoint follows the window', async ({ page }) => {

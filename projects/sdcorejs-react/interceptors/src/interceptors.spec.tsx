@@ -109,11 +109,14 @@ describe('SdNoInternetInterceptor', () => {
     expect(fetch).toHaveBeenCalledWith(probeUrl, expect.objectContaining({ cache: 'no-store' }));
     expect(toasts()).toHaveLength(1);
     expect(toasts()[0]).toHaveTextContent('No network connection. Waiting for connection...');
-    fireEvent.click(screen.getByRole('button', { name: 'Reload page' }));
-    expect(reload).toHaveBeenCalledOnce();
     await pass(9000);
     expect(probes()).toBe(4);
     expect(toasts()).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Reload page' }));
+    expect(reload).toHaveBeenCalledOnce();
+    // The action closes its message. An application that does not reload still hears about the connection.
+    await pass(200);
+    expect(toasts()).toHaveLength(0);
     speak('vi');
     // Any answer proves a connection, a missing file too.
     fetch.mockImplementation(online);

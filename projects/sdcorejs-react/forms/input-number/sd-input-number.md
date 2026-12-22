@@ -2,7 +2,7 @@
 
 ## Source contract
 
-Compared with Angular `4aa403a16790db3d544f3b005d49a7f01788a25b`, `versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.ts`, its template, component spec and paste spec. Verified for the contract and comparison scope below.
+Compared with Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`, `versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.ts`, its template, component spec and paste spec. Verified for the contract and comparison scope below.
 
 | Angular behavior | React mapping | Check |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ The [numeric pattern](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a1
 
 | Operation | Expected behavior |
 | --- | --- |
-| Type or replace part of a number | Evaluate the proposed text against the configured sign, grouping and fractional limit before inserting a printable key. Automatic grouping may shift when a digit is added. Preserve native navigation, shortcuts and composition. |
+| Type or replace part of a number | Evaluate the proposed text against the configured sign, grouping and fractional limit before inserting a printable key. Automatic grouping may shift when a digit is added. Preserve native navigation, shortcuts and composition. A character typed with AltGr or Option is checked like any other. |
 | Paste | Ungroup the prefix and suffix, normalize either grouping format, then truncate excess fractional digits. A rejected paste keeps the selection and value. |
 | Compose | Keep partial text local. Commit the final parse once. A change to the parent model, format, precision, sign or editability retires the draft. An obsolete composition end cannot overwrite a newer parent value. |
 | Enter and blur | Enter reports the current display text. Blur reports the numeric model. A trailing separator is removed without a duplicate numeric change. |

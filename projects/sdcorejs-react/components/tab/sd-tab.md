@@ -29,7 +29,7 @@ Arrow keys move the focus and follow the reading direction. Home and End go to t
 
 ## Contract
 
-Source [Angular v19 tab](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/components/tab).
+Source [Angular v19 tab](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144/versions/v19/projects/sdcorejs-angular/components/tab).
 
 | Angular | React |
 | --- | --- |

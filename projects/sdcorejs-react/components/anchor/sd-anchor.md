@@ -19,7 +19,7 @@ The list hides below the tablet breakpoint. Set `hideNavOnMobile={false}` to kee
 
 ## Contract
 
-Source [Angular v19 anchor](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/components/anchor).
+Source [Angular v19 anchor](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144/versions/v19/projects/sdcorejs-angular/components/anchor).
 
 | Angular | React |
 | --- | --- |
@@ -31,4 +31,4 @@ Source [Angular v19 anchor](https://github.com/sdcorejs/sdcorejs-angular/tree/4a
 
 ## Status
 
-Verified at `4aa403a1`. The [component tests](src/anchor.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). Firefox, Safari, phones and screen readers have not been tested.
+Verified at `085d4788`. The [component tests](src/anchor.component.spec.tsx) and the [browser checks](../../../../e2e/structure.spec.ts) cover the behavior. The [same steps](../../../../scripts/parity/README.md#compare-side-by-side) gave the same result in Angular, apart from the [known differences](../../../../docs/parity/known-differences.md#found-side-by-side). Firefox, Safari, phones and screen readers have not been tested.

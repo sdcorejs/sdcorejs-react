@@ -132,7 +132,7 @@ function Questions() {
   return (
     <Playground
       feedback={answer}
-      code={`const { confirm, withInput } = useSdConfirm();
+      code={`const { confirm, withActions } = useSdConfirm();
 
 try {
   await confirm('Không thể khôi phục đơn hàng sau khi xóa.', {
@@ -143,7 +143,17 @@ try {
   await remove();
 } catch {
   // Người dùng đã hủy.
-}`}
+}
+
+// Trả về value của nút được bấm.
+const choice = await withActions('Đơn còn thiếu địa chỉ giao.', {
+  title: 'Lưu đơn DH-1042?',
+  actions: [
+    { value: 'back', title: 'Sửa tiếp' },
+    { value: 'draft', title: 'Lưu nháp' },
+    { value: 'save', title: 'Vẫn lưu' },
+  ],
+});`}
       onReset={() => {
         report('');
         place('theo màn hình');
@@ -184,6 +194,22 @@ try {
                 yesTitle: 'Từ chối',
                 noTitle: 'Hủy bỏ',
                 yesButtonColor: 'warning',
+              }),
+            )
+          }
+        />
+        <SdButton
+          title="Ba lựa chọn"
+          onClick={() =>
+            void show(
+              ask.withActions('Đơn còn thiếu địa chỉ giao.', {
+                ...option,
+                title: 'Lưu đơn DH-1042?',
+                actions: [
+                  { value: 'back', title: 'Sửa tiếp' },
+                  { value: 'draft', title: 'Lưu nháp' },
+                  { value: 'save', title: 'Vẫn lưu' },
+                ],
               }),
             )
           }
@@ -297,7 +323,7 @@ function Customer({ own }: { own: boolean }) {
   );
 }
 export function UnsavedChangesDemo() {
-  const [own, replace] = useState(true);
+  const [own, replace] = useState(false);
   const [version, restart] = useState(0);
   return (
     <SdServicesProvider>
@@ -313,15 +339,15 @@ export function UnsavedChangesDemo() {
 <SdModal title="Sửa khách hàng"
   beforeClose={createSdUnsavedChangesCloseGuard(unsaved${own ? ', { adapter }' : ''})}>…</SdModal>`}
         onReset={() => {
-          replace(true);
+          replace(false);
           restart(version + 1);
         }}
         controls={
           <>
             <Toggle label="Dùng câu hỏi riêng" value={own} set={replace} />
             <p className="note">
-              Sửa một ô rồi đóng hộp thoại. Khi chưa lưu, trình duyệt cũng hỏi trước lúc đóng hoặc tải lại
-              trang.
+              Sửa một ô rồi đóng hộp thoại. Nút lưu chỉ có khi form khai báo save. Khi chưa lưu, trình duyệt
+              cũng hỏi trước lúc đóng hoặc tải lại trang.
             </p>
           </>
         }

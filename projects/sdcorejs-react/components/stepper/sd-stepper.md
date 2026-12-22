@@ -24,7 +24,7 @@ Visited bodies stay mounted, so a draft survives going back. On a narrow screen 
 
 ## Contract
 
-Source [Angular v19 stepper](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/components/stepper).
+Source [Angular v19 stepper](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144/versions/v19/projects/sdcorejs-angular/components/stepper).
 
 | Angular | React |
 | --- | --- |

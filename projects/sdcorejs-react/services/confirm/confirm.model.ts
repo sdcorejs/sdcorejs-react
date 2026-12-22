@@ -24,6 +24,22 @@ export interface SdConfirmOption {
   /** Cancel on Back, Forward and a hash change. Defaults to true. Turn it off in a navigation guard. */
   closeOnNavigation?: boolean;
 }
+/** One button of `withActions`. */
+export interface SdConfirmAction<TValue extends string = string> {
+  /** The answer of the promise when the user picks this action. */
+  readonly value: TValue;
+  readonly title: string;
+  /** Defaults to primary for the last action and secondary for the others. */
+  readonly color?: Color;
+}
+/** Dialog width defaults to 480 pixels. */
+export interface SdConfirmActionsOption<TValue extends string = string> extends Omit<
+  SdConfirmOption,
+  'yesTitle' | 'noTitle' | 'yesButtonColor' | 'noButtonColor'
+> {
+  /** The first action has the focus, so make it the safe one. The last action is the main one. */
+  readonly actions: readonly SdConfirmAction<TValue>[];
+}
 export interface SdConfirmInputOption extends SdConfirmOption {
   label?: string;
   placeholder?: string;
@@ -73,6 +89,8 @@ export interface ConfirmRequest {
   readonly message: ReactNode;
   readonly option: SdConfirmOption;
   readonly field?: ConfirmField;
+  /** Replace the two buttons. */
+  readonly actions?: readonly SdConfirmAction[];
   accept(value: unknown): void;
   cancel(): void;
   /** The question could not be shown. */

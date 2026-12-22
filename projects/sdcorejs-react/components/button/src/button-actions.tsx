@@ -109,10 +109,10 @@ function enabledItems(panel: HTMLElement) {
   return Array.from(panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
 }
 
-function positionPanel(trigger: HTMLElement, panel: HTMLElement) {
-  const rect = trigger.getBoundingClientRect();
+function positionPanel(owner: HTMLElement, panel: HTMLElement) {
+  const rect = owner.getBoundingClientRect();
   const { width, height } = panel.getBoundingClientRect();
-  // Share the trigger's start edge. Near the far viewport edge, share its end edge instead.
+  // Share the start edge of the button, also when its arrow opened the menu. Near the far viewport edge, share its end edge instead.
   const start = rect.left + width <= window.innerWidth - 8;
   const x = start ? rect.left : rect.right - width;
   const y = rect.bottom + 4;
@@ -124,7 +124,8 @@ function positionPanel(trigger: HTMLElement, panel: HTMLElement) {
 interface ActionPanelProps {
   id: string;
   labelledBy: string;
-  trigger: RefObject<HTMLButtonElement | null>;
+  /** The whole button. A press on either of its parts is not a press outside. */
+  owner: RefObject<HTMLElement | null>;
   panel: RefObject<HTMLDivElement | null>;
   initialFocus: 'first' | 'last' | 'hover';
   dismiss: (restore?: boolean) => void;
@@ -137,7 +138,7 @@ interface ActionPanelProps {
 export function ActionPanel({
   id,
   labelledBy,
-  trigger,
+  owner,
   panel,
   initialFocus,
   dismiss,
@@ -148,7 +149,7 @@ export function ActionPanel({
 }: ActionPanelProps) {
   const focused = useRef<HTMLElement | null>(null);
   useLayoutEffect(() => {
-    const button = trigger.current;
+    const button = owner.current;
     const menu = panel.current;
     if (!menu || !button) return;
     // Top-layer placement preserves the owner's theme and avoids overflow clipping.
@@ -175,7 +176,7 @@ export function ActionPanel({
       document.removeEventListener('click', outside, true);
       menu.hidePopover?.();
     };
-  }, [trigger, panel, initialFocus, dismiss]);
+  }, [owner, panel, initialFocus, dismiss]);
 
   useLayoutEffect(() => {
     const previous = focused.current;

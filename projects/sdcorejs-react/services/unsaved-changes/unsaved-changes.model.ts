@@ -14,6 +14,8 @@ export interface SdUnsavedChangesWatcher {
   readonly isDirty: SdUnsavedChangesDirtySource;
   readonly message?: string;
   readonly save?: () => SdUnsavedChangesMaybeAsync<void | boolean>;
+  /** Set false while `save` cannot run, such as with invalid fields. Defaults to true with `save`. */
+  readonly canSave?: boolean;
   readonly reset?: () => SdUnsavedChangesMaybeAsync<void | boolean>;
   readonly discard?: () => SdUnsavedChangesMaybeAsync<void | boolean>;
   readonly cleanup?: () => void;
@@ -38,6 +40,8 @@ export interface SdUnsavedChangesPromptContext {
   readonly scope?: unknown;
   readonly message: string;
   readonly watchers: readonly SdUnsavedChangesRegistration[];
+  /** Every changed watcher can save. Otherwise the answer `'save'` keeps the user on the page. */
+  readonly canSave: boolean;
 }
 /** Ask the user. True means discard and false means cancel. */
 export interface SdUnsavedChangesConfirmationAdapter {
@@ -58,7 +62,7 @@ export interface SdUnsavedChangesWindow {
   confirm?(message?: string): boolean;
 }
 export interface ISdUnsavedChangesConfiguration {
-  /** Defaults to the question of the browser, where OK discards the changes. */
+  /** Defaults to the dialog of SdConfirmService. */
   readonly adapter?: SdUnsavedChangesConfirmationAdapter;
   /** Defaults to the window of the provider document. */
   readonly window?: SdUnsavedChangesWindow | null;

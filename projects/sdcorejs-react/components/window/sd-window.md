@@ -21,7 +21,7 @@ Escape does nothing by default, because a window often holds a draft. Pass `disa
 
 ## Contract
 
-Source [Angular v19 window](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/components/window).
+Source [Angular v19 window](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144/versions/v19/projects/sdcorejs-angular/components/window).
 
 | Angular | React |
 | --- | --- |

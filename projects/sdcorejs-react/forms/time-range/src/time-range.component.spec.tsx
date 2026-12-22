@@ -6,6 +6,16 @@ import { useSdForm } from '../../models/index.js';
 import { SdTimeRange, type SdTimeRangeModelValue, type SdTimeRangeRef } from '../index.js';
 
 describe('SdTimeRange', () => {
+  it('completes digits without a colon in both ends', () => {
+    const [change, blur] = [vi.fn(), vi.fn()];
+    render(<SdTimeRange model={{ from: '08:00', to: null }} onModelChange={change} onSdBlur={blur} />);
+    const to = screen.getByRole('textbox', { name: 'Đến' });
+    fireEvent.change(to, { target: { value: '17' } });
+    expect(change).not.toHaveBeenCalled();
+    fireEvent.blur(to);
+    expect(change).toHaveBeenCalledExactlyOnceWith({ from: '08:00', to: '17:00' });
+    expect(blur).toHaveBeenCalledExactlyOnceWith({ from: '08:00', to: '17:00' });
+  });
   it('registers one field, keeps a draft across edits to its peer and clears once', () => {
     const { result } = renderHook(() => useSdForm());
     const form = result.current;

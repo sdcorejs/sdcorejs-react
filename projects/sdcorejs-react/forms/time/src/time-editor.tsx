@@ -6,7 +6,7 @@ import { useSdI18n } from '../../../core/index.js';
 import { inputSizes } from '../../input/src/input.adapter.js';
 import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { ISdFormConfiguration, SdCustomValidator, SdForm, SdViewedInput } from '../../models/index.js';
-import { sdTimeToMinutes, sdNormalizeTime } from './time-value.js';
+import { sdCompleteTimeDigits, sdTimeToMinutes, sdNormalizeTime } from './time-value.js';
 import { TimePanel } from './time-panel.js';
 
 export interface TimeProps<M> extends ISdFormConfiguration {
@@ -70,7 +70,8 @@ interface EditorProps extends Pick<
   inline: boolean;
   ref?: Ref<EditorRef>;
   onInput: (value: string) => void;
-  onBlur: () => void;
+  /** Receives the time when leaving the field completed it. The model follows with the next render. */
+  onBlur: (completed: string | null) => void;
 }
 export function TimeEditor({
   ref,
@@ -104,6 +105,12 @@ export function TimeEditor({
   const canEdit = !disabled && !readonly;
   const first = sdTimeToMinutes(min) ?? 0;
   const last = sdTimeToMinutes(max) ?? 1439;
+  /** The user is done, so fewer digits are a time as well. */
+  function complete() {
+    const next = canEdit ? sdCompleteTimeDigits(value, true) : null;
+    if (next) onInput(next);
+    return next;
+  }
   const picker = t('core.form.time.open-picker');
   function open() {
     if (!canEdit) return;
@@ -140,12 +147,20 @@ export function TimeEditor({
         aria-invalid={!!error}
         aria-describedby={description}
         onChange={(e) => {
-          if (canEdit) onInput(e.target.value);
+          if (!canEdit) return;
+          const text = e.target.value;
+          const { inputType, isComposing } = e.nativeEvent as InputEvent;
+          // Four digits remain after someone deletes the colon. Completing them would bring it back.
+          const typed = !isComposing && (!inputType || inputType.startsWith('insert'));
+          onInput((typed && sdCompleteTimeDigits(text)) || text);
         }}
         onFocus={onSdFocus}
-        onBlur={onBlur}
+        onBlur={() => onBlur(complete())}
         onKeyDown={(e) => {
-          if (!canEdit || e.nativeEvent.isComposing) return;
+          // Some browsers report the keys of an input method only with this code.
+          if (!canEdit || e.nativeEvent.isComposing || e.keyCode === 229) return;
+          // Enter submits a form without leaving the field.
+          if (e.key === 'Enter') complete();
           if (e.altKey && e.key === 'ArrowDown') {
             e.preventDefault();
             open();

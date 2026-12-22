@@ -688,6 +688,232 @@ export const scenarios = {
     }
   },
 
+  async confirmActions({ page, step, aria, wait, ask, focus }) {
+    const actions = [
+      { value: 'back', title: 'Sửa tiếp' },
+      { value: 'draft', title: 'Lưu nháp', color: 'warning' },
+      { value: 'save', title: 'Vẫn lưu' },
+    ];
+    const dialog = page.locator('[role=alertdialog], [role=dialog]');
+    for (const [name, more] of [
+      ['locked', {}],
+      ['free', { title: 'Lưu đơn?', enableBackdropClose: true }],
+      ['sheet', { view: 'bottom-sheet' }],
+    ]) {
+      for (const pick of ['Escape', ...actions.map(({ title }) => title)]) {
+        const answer = ask('withActions', 'Đơn còn thiếu địa chỉ.', { ...more, actions });
+        await wait(900);
+        if (pick === 'Escape') {
+          await step(name, [await aria('[role=alertdialog], [role=dialog]'), await focus()]);
+          await page.keyboard.press('Escape');
+          await wait(900);
+          await step(name + ', Escape', [await answer(), await dialog.count()]);
+          if (await dialog.count()) await dialog.getByRole('button').first().click();
+        } else await dialog.getByRole('button', { name: pick }).click();
+        await wait(900);
+        await step(name + ', ' + pick, [await answer(), await dialog.count()]);
+      }
+    }
+  },
+
+  /** The question of the page for unsaved changes, without an own adapter. */
+  async leave({ page, step, aria, wait, focus }) {
+    const dialog = page.locator('[role=alertdialog], [role=dialog]');
+    const start = (parts) =>
+      page.evaluate((parts) => {
+        const { sd } = window;
+        window.log = [];
+        window.answer = 'waiting';
+        window.forms?.forEach((form) => form.destroy());
+        window.forms = parts.map(({ id, saves, ...more }) =>
+          sd.unsaved.register({
+            id,
+            isDirty: true,
+            discard: () => void window.log.push('discard ' + id),
+            ...(saves && { save: async () => void window.log.push('save ' + id) }),
+            ...more,
+          }),
+        );
+        sd.unsaved.confirmLeave().then(
+          (value) => (window.answer = value),
+          (error) => (window.answer = String(error)),
+        );
+      }, parts);
+    const state = () => page.evaluate(() => [window.answer, window.log, window.sd.unsaved.hasChanges()]);
+    for (const [name, parts, picks] of [
+      ['can save', [{ id: 'a', saves: true }], ['Ở lại', 'Bỏ thay đổi', 'Lưu và rời', 'Escape']],
+      ['cannot save', [{ id: 'a', message: 'Chưa lưu đơn.' }], ['Ở lại', 'Bỏ thay đổi']],
+      ['one of two can save', [{ id: 'a', saves: true }, { id: 'b' }], ['Bỏ thay đổi']],
+      ['not now', [{ id: 'a', saves: true, canSave: false }], ['Escape']],
+    ]) {
+      for (const pick of picks) {
+        await start(parts);
+        await wait(900);
+        if (pick === picks[0])
+          await step(name, [await aria('[role=alertdialog], [role=dialog]'), await focus()]);
+        if (pick === 'Escape') await page.keyboard.press('Escape');
+        else await dialog.getByRole('button', { name: pick }).click();
+        await wait(900);
+        await step(name + ', ' + pick, [await state(), await dialog.count()]);
+      }
+    }
+  },
+
+  async button({ page, step, show, patch, wait, events, focus }) {
+    const buttons = page.locator('#stage form').getByRole('button');
+    const menu = page.getByRole('menu');
+    const look = () =>
+      buttons.evaluateAll((all) =>
+        all.map((one) => [
+          one.getAttribute('aria-label') ??
+            one.textContent.replace(/keyboard_arrow_down|expand_more|save/g, '').trim(),
+          ...['type', 'aria-haspopup', 'aria-expanded'].map((name) => one.getAttribute(name)),
+          one.disabled,
+        ]),
+      );
+    const state = async () => [await menu.count(), await events()];
+    await show('button', { title: 'Lưu', htmlType: 'submit' });
+    await step('split', look());
+    await buttons.first().click();
+    await wait(400);
+    await step('command', state());
+    await buttons.nth(1).click();
+    await wait(400);
+    await step('arrow', [await state(), await look(), await focus()]);
+    await buttons.first().click();
+    await wait(400);
+    await step('command closes the menu', state());
+    await buttons.nth(1).focus();
+    await page.keyboard.press('ArrowUp');
+    await wait(400);
+    await step('ArrowUp', [await state(), await focus()]);
+    await page.keyboard.press('Enter');
+    await wait(400);
+    await step('item', [await state(), await focus()]);
+    await patch({ loading: true });
+    await buttons.nth(1).click({ force: true });
+    await wait(400);
+    await step('loading', state());
+    await patch({ loading: false, disabled: true });
+    await step('disabled', look());
+    await show('button', { icon: 'save', tooltip: 'Lưu' });
+    await step('an icon', look());
+    await show('button', { title: 'Lưu', openOnHover: true });
+    await step('hover', look());
+    await buttons.first().hover();
+    await wait(100);
+    await step('after 100 ms', state());
+    await wait(400);
+    await step('after 500 ms', state());
+    await buttons.first().click();
+    await wait(600);
+    await step('a press', state());
+    await page.mouse.move(900, 700);
+    await wait(500);
+    await buttons.first().hover();
+    await wait(500);
+    await step('again', state());
+    await page.mouse.move(900, 700);
+    await wait(600);
+    await step('left', state());
+    await buttons.first().focus();
+    await page.keyboard.press('ArrowDown');
+    await wait(400);
+    await step('ArrowDown', [await state(), await focus()]);
+  },
+
+  async menu({ page, step, show, wait, events, focus }) {
+    const button = page.getByRole('button', { name: /Thêm/ });
+    const state = async () => [await page.getByRole('menu').count(), await events(), await focus()];
+    for (const openOnHover of [false, true]) {
+      await show('menu', { openOnHover });
+      await page.getByRole('button', { name: 'Khác' }).hover();
+      await wait(300);
+      for (const press of ['first press', 'second press']) {
+        await button.click();
+        await wait(500);
+        await step((openOnHover ? 'hover, ' : '') + press, state());
+      }
+    }
+  },
+
+  async modal({ page, step, show, wait, events, focus }) {
+    const dialog = page.getByRole('dialog');
+    for (const props of [
+      { title: 'Đơn' },
+      {},
+      { view: 'bottom-sheet' },
+      { title: 'Đơn', disableEscapeClose: true },
+    ]) {
+      const name = JSON.stringify(props);
+      await show('modal', props);
+      await page.getByRole('button', { name: 'Mở' }).click();
+      await wait(600);
+      await step(name + ' open', [
+        await dialog.count(),
+        await page.getByRole('dialog', { name: props.title ?? 'Hộp thoại' }).count(),
+      ]);
+      await page.keyboard.press('Escape');
+      await wait(700);
+      await step(name + ' Escape', [await dialog.count(), await events(), await focus()]);
+      if (await dialog.count()) await dialog.getByRole('button', { name: 'Đóng' }).click();
+      await wait(700);
+    }
+  },
+
+  async time({ page, step, show, wait, events }) {
+    const box = page.getByRole('textbox', { name: 'Giờ' });
+    const state = async () => [await box.inputValue(), await events()];
+    for (const [text, ...keys] of [
+      ['0905'],
+      ['930', 'Enter'],
+      ['930', 'Tab'],
+      ['7', 'Tab'],
+      ['17', 'Tab'],
+      ['99', 'Tab'],
+      ['2460', 'Tab'],
+      ['0905', 'ArrowLeft', 'ArrowLeft', 'Backspace'],
+    ]) {
+      await show('time', { model: null });
+      await box.click();
+      await page.keyboard.type(text);
+      await step(text, state());
+      for (const key of keys) await page.keyboard.press(key);
+      await wait(100);
+      if (keys.length) await step([text, ...keys].join(' '), state());
+    }
+  },
+
+  async number({ page, step, show, events }) {
+    const box = page.getByRole('textbox', { name: 'Số' });
+    await show('number', { model: 12 });
+    await box.click();
+    const blocked = (init) =>
+      box.evaluate((node, init) => {
+        node.setSelectionRange(node.value.length, node.value.length);
+        return !node.dispatchEvent(
+          new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init }),
+        );
+      }, init);
+    for (const init of [
+      { key: 'a' },
+      { key: '3' },
+      { key: '¡', altKey: true },
+      { key: '😀' },
+      { key: 'q', ctrlKey: true, altKey: true, modifierAltGraph: true },
+      { key: 'c', metaKey: true },
+      { key: 'z', ctrlKey: true },
+      { key: 'Enter' },
+      { key: 'Escape' },
+      { key: 'F5' },
+      { key: 'k', isComposing: true },
+      { key: 'k', keyCode: 229 },
+    ])
+      await step(JSON.stringify(init), blocked(init));
+    await page.keyboard.type('3a4');
+    await step('typed', [await box.inputValue(), await events()]);
+  },
+
   async tooltip({ page, step, show, wait }) {
     const button = page.getByRole('button', { name: 'Nút' });
     const bubble = page.getByRole('tooltip');
@@ -811,21 +1037,23 @@ export function accept(result) {
     (input, a, r) =>
       a.includes('42.4%') && same(outline(JSON.parse(a.replace('42.4%', '42%'))), outline(JSON.parse(r))),
   );
-  result.accept(
-    'confirm',
+  all(
+    ['confirm', 'confirmActions', 'leave'],
     'Angular marks the title as a heading. React uses it, or the question, to name the dialog and its field.',
     parts((a, r) => same(outline(a).map(titled), outline(r).map(titled))),
   );
   result.accept(
     'window',
-    'The loading status says in the language of the user what is loading. In Angular it is always "Loading".',
+    'A status says in the language of the user what is loading. Angular hides its loading layer.',
     parts(
       (a, r, input) =>
-        input === 'loading' &&
-        a[1] === r[1] &&
-        /status "Loading"/.test(a[0]) &&
-        /status: Đang tải/.test(r[0]),
+        input === 'loading' && a[1] === r[1] && a[0] === r[0].replace(/ *- status: Đang tải.*\n/, ''),
     ),
+  );
+  result.accept(
+    'modal',
+    'React names a dialog without a title. Angular leaves it unnamed.',
+    (input, a, r) => !input.includes('"title"') && a === '[1,0]' && r === '[1,1]',
   );
   result.accept(
     'breadcrumb',
@@ -835,17 +1063,7 @@ export function accept(result) {
   result.accept(
     'anchor',
     'React lists the sections as buttons in a navigation. Angular uses plain elements with a tab stop.',
-    (input) => input === 'start',
-  );
-  result.accept(
-    'splitter',
-    'Angular reports the layout again when nothing changed.',
-    parts((a, r, input) => /^collapse/.test(input) && near(sizes(a), sizes(r)) && events(r).length === 0),
-  );
-  result.accept(
-    'splitter',
-    'After a panel snapped shut React reports the size it opens with. Angular reports 0.',
-    parts((a, r, input) => input === 'snaps shut' && near(sizes(a), sizes(r))),
+    (input, a, r) => input === 'start' || a.replace('"div ', '"button ') === r,
   );
   result.accept(
     'sectionItem',
@@ -897,29 +1115,8 @@ export function accept(result) {
   );
   result.accept(
     'steps',
-    'React shows the errorMessage. The Angular input has no effect.',
-    (input, a, r) => input === 'states' && r.includes('Sai') && !a.includes('Sai'),
-  );
-  result.accept(
-    'steps',
     'A vertical React stepper is a list of buttons that open a region. Left and right do nothing there.',
     (input) => input.startsWith('vertical'),
-  );
-  result.accept(
-    'stepsLinear',
-    'Angular refuses the step and still tells the owner that it was selected.',
-    parts((a, r, input) => input.startsWith('goTo') && a[0] === r[0] && r[1].length === 0),
-  );
-
-  result.accept(
-    'anchor',
-    'Angular marks the section above when it ends exactly at the top edge.',
-    (input) => input === 'click',
-  );
-  result.accept(
-    'href',
-    'The Angular router gets a fragment, a script or a mail address as part of the path.',
-    (input, a, r) => input.startsWith('click') && /%23|javascript:/.test(a) && !/%23|javascript:/.test(r),
   );
   result.accept(
     'href',

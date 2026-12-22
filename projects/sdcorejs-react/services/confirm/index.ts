@@ -1,4 +1,6 @@
 export type {
+  SdConfirmAction,
+  SdConfirmActionsOption,
   SdConfirmDateOption,
   SdConfirmDatetimeOption,
   SdConfirmInputOption,

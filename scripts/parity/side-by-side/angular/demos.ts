@@ -2,7 +2,9 @@
 import { Component, signal, viewChild } from '@angular/core';
 import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
 import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
+import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
 import { SdJobProgress } from '@sdcorejs/angular/components/job-progress';
+import { SdModal } from '@sdcorejs/angular/components/modal';
 import { SdQuickAction } from '@sdcorejs/angular/components/quick-action';
 import { SdSection, SdSectionItem } from '@sdcorejs/angular/components/section';
 import { SdSplitterComponent, SdSplitterPanelComponent } from '@sdcorejs/angular/components/splitter';
@@ -18,6 +20,8 @@ import {
   SdScrollDirective,
   SdTooltipDirective,
 } from '@sdcorejs/angular/directives';
+import { SdInputNumber } from '@sdcorejs/angular/forms/input-number';
+import { SdTime } from '@sdcorejs/angular/forms/time';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -28,11 +32,15 @@ type Props = Record<string, any>;
     SdAnchor,
     SdAnchorItem,
     SdBreadcrumb,
+    SdButton,
+    SdButtonItem,
     SdDesktopDirective,
     SdHoverCopyDirective,
     SdHrefDirective,
+    SdInputNumber,
     SdJobProgress,
     SdMobileDirective,
+    SdModal,
     SdQuickAction,
     SdScrollDirective,
     SdSection,
@@ -43,6 +51,7 @@ type Props = Record<string, any>;
     SdStepper,
     SdTab,
     SdTabGroup,
+    SdTime,
     SdTooltipDirective,
     SdView,
     SdWindow,
@@ -242,6 +251,54 @@ type Props = Record<string, any>;
         <sd-modal-resizable #ref [title]="p['title']" (sdClosed)="on('closed')">
           <label>Tên <input /></label>
         </sd-modal-resizable>
+      }
+      @case ('button') {
+        <form (submit)="on('submit'); $event.preventDefault()" (click)="on('bubbled')">
+          <sd-button
+            [title]="p['title']"
+            [prefixIcon]="p['icon']"
+            [tooltip]="p['tooltip']"
+            [htmlType]="p['htmlType']"
+            [openOnHover]="p['openOnHover'] ?? false"
+            [disabled]="p['disabled'] ?? false"
+            [loading]="p['loading'] ?? false"
+            (click)="on('click')"
+          >
+            <sd-button-item title="Lưu nháp" (click)="on('draft')" />
+            <sd-button-item title="Lưu và in" (click)="on('print')" />
+          </sd-button>
+        </form>
+        <button type="button">Khác</button>
+      }
+      @case ('menu') {
+        <sd-button title="Thêm" [openOnHover]="p['openOnHover'] ?? false">
+          <sd-button-item title="Lưu nháp" (click)="on('draft')" />
+        </sd-button>
+        <button type="button">Khác</button>
+      }
+      @case ('modal') {
+        <button type="button" (click)="modal.open()">Mở</button>
+        <sd-modal
+          #modal
+          [title]="p['title']"
+          [view]="p['view'] ?? 'dialog'"
+          [disableEscapeClose]="p['disableEscapeClose'] ?? false"
+          (sdClosed)="on('closed')"
+        >
+          <label>Tên <input /></label>
+        </sd-modal>
+      }
+      @case ('time') {
+        <sd-time
+          label="Giờ"
+          [model]="p['model']"
+          (sdChange)="on('change', $event)"
+          [readonly]="p['readonly'] ?? false"
+        />
+        <button type="button">Khác</button>
+      }
+      @case ('number') {
+        <sd-input-number label="Số" [model]="p['model']" (sdChange)="on('change', $event)" />
       }
       @case ('tooltip') {
         <button type="button" [sdTooltip]="p['content']" [sdTooltipPosition]="p['position'] ?? 'bottom'">

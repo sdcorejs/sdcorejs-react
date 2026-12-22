@@ -164,3 +164,18 @@ it('ignores intermediate native composing input after parent replacement', () =>
   expect(box()).toHaveValue('42');
   expect(change).not.toHaveBeenCalled();
 });
+
+it.each([
+  [{ key: 'a' }, false],
+  [{ key: '¡', altKey: true }, false],
+  [{ key: '😀' }, false],
+  [{ key: 'q', ctrlKey: true, altKey: true, modifierAltGraph: true }, false],
+  [{ key: 'c', metaKey: true }, true],
+  [{ key: 'z', ctrlKey: true }, true],
+  [{ key: 'Enter' }, true],
+  [{ key: 'Escape' }, true],
+  [{ key: 'k', keyCode: 229 }, true],
+])('filters characters and leaves other keys alone: %o', (init, allowed) => {
+  render(<Editor label="Price" model={12} />);
+  expect(fireEvent.keyDown(box(), init)).toBe(allowed);
+});

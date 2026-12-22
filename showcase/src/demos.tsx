@@ -144,6 +144,32 @@ export function ButtonDemo() {
           <span>{command}</span>
         </div>
       </section>
+      <section>
+        <h2>Lệnh chính và menu</h2>
+        <p>
+          Có cả <code>onClick</code> và mục con thì nút chia đôi: phần chính chạy lệnh, mũi tên mở menu. Với{' '}
+          <code>openOnHover</code>, menu mở khi rê chuột và nút không có mũi tên.
+        </p>
+        <div className="example">
+          {(['fill', 'outline', 'light'] as const).map((type) => (
+            <SdButton
+              key={type}
+              type={type}
+              color="primary"
+              title="Lưu đơn"
+              onClick={() => selectCommand('Đã lưu đơn')}
+            >
+              <SdButtonItem onClick={() => selectCommand('Đã lưu và tạo đơn mới')}>
+                Lưu và tạo đơn mới
+              </SdButtonItem>
+              <SdButtonItem onClick={() => selectCommand('Đã lưu và in')}>Lưu và in</SdButtonItem>
+            </SdButton>
+          ))}
+          <SdButton title="Gửi duyệt" openOnHover onClick={() => selectCommand('Đã gửi duyệt')}>
+            <SdButtonItem onClick={() => selectCommand('Đã gửi kèm ghi chú')}>Gửi kèm ghi chú</SdButtonItem>
+          </SdButton>
+        </div>
+      </section>
       <Reference name="SdButton" path="components/button">
         <h2>Hành vi</h2>
         <p>

@@ -1,5 +1,5 @@
 {
-  "inventorySha": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+  "inventorySha": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
   "items": [
     {
       "name": "SdAiChat",
@@ -476,7 +476,7 @@
       "angularPath": "components/anchor/src/components/anchor-item/anchor-item.component.ts",
       "task": "P04-004",
       "reactPath": "components/anchor",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -503,7 +503,7 @@
       "angularPath": "components/anchor/src/components/anchor/anchor.component.ts",
       "task": "P04-004",
       "reactPath": "components/anchor",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -521,8 +521,7 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "Sections register themselves. Each click jumps at once, without the 200 ms delay.",
-        "A click marks the clicked section. Angular can mark the one above it, also in the address."
+        "Sections register themselves. Each click jumps at once, without the 200 ms delay."
       ],
       "verification": [
         "components/anchor/src/anchor.component.spec.tsx"
@@ -1807,7 +1806,7 @@
       "knownDifferences": [
         "The owner navigates. Command arrays in url and items from route data are not available.",
         "Items from the route data of the Angular router are not available.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
@@ -1824,7 +1823,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "url takes text only. The command arrays of the Angular router are not available. icon takes a node.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
@@ -1852,7 +1851,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "The function gets no route, and an RxJS observable is not accepted. A promise is.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
@@ -1974,7 +1973,8 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React children and icon nodes. Common icon names only. Native top-layer menu."
+        "React children and icon nodes. Common icon names only. Native top-layer menu.",
+        "The command, the split button and its menu were run side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/button/src/button-actions.spec.tsx",
@@ -2047,6 +2047,28 @@
       "behaviorParity": "Partial",
       "knownDifferences": [
         "React children and icon nodes. Common icon names only. Native top-layer menu."
+      ]
+    },
+    {
+      "name": "ɵSdButtonMenu",
+      "angularPath": "components/button/src/button-menu.ts",
+      "task": "P04-009",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SdButton owns its menu. No other component opens it."
+      ]
+    },
+    {
+      "name": "ɵSdButtonMenuHandle",
+      "angularPath": "components/button/src/button-menu.ts",
+      "task": "P04-009",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SdButton owns its menu. No other component opens it."
       ]
     },
     {
@@ -5887,7 +5909,8 @@
         "enableBackdropClose",
         "disableBackdropClose",
         "beforeClose",
-        "closeOnNavigation"
+        "closeOnNavigation",
+        "disableEscapeClose"
       ],
       "missingProperties": [],
       "implementedEvents": [
@@ -5896,7 +5919,8 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "A dialog without a title has a name. Angular leaves it unnamed.",
+        "See module contract. Opening, naming and Escape were run side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/modal/src/modal.component.spec.tsx"
@@ -6510,6 +6534,22 @@
       "implementationStatus": "Planned"
     },
     {
+      "name": "PdfSourceInput",
+      "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
+      "task": "P07-031",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Planned"
+    },
+    {
+      "name": "PdfSourceResolver",
+      "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
+      "task": "P07-031",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Planned"
+    },
+    {
       "name": "SdPreviewVideo",
       "angularPath": "components/preview/src/preview-video/preview-video.component.ts",
       "task": "P07-031",
@@ -6733,7 +6773,8 @@
         "savedFiltersKey",
         "showLogicToggle",
         "showClearAll",
-        "showOperatorOnChip"
+        "showOperatorOnChip",
+        "ɵactions"
       ],
       "implementedEvents": [],
       "missingEvents": [
@@ -7074,6 +7115,173 @@
       ],
       "knownDifferences": [
         "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
+    },
+    {
+      "name": "ɵSdFilterActions",
+      "angularPath": "components/query-bar/src/components/filter-actions/filter-actions.component.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "implementedProperties": [],
+      "missingProperties": [
+        "actions",
+        "clearInBox",
+        "menuOnHover",
+        "autoId",
+        "menuRole"
+      ],
+      "implementedEvents": [],
+      "missingEvents": [
+        "focusLost"
+      ],
+      "verification": []
+    },
+    {
+      "name": "ɵSdFilterActionsHost",
+      "angularPath": "components/query-bar/src/components/filter-actions/filter-actions.model.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ]
+    },
+    {
+      "name": "ɵSdSavedFiltersSource",
+      "angularPath": "components/query-bar/src/components/filter-actions/filter-actions.model.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ]
+    },
+    {
+      "name": "ɵSdQueryPanelButtonDirective",
+      "angularPath": "components/query-bar/src/components/panel/query-panel-button.directive.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "implementedProperties": [],
+      "missingProperties": [
+        "sdQueryPanelButton",
+        "sdQueryPanelButtonHover"
+      ],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "verification": []
+    },
+    {
+      "name": "ɵSdQueryPanelDirective",
+      "angularPath": "components/query-bar/src/components/panel/query-panel.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "implementedProperties": [],
+      "missingProperties": [
+        "sdQueryPanel",
+        "sdQueryPanelAlign",
+        "sdQueryPanelControls"
+      ],
+      "implementedEvents": [],
+      "missingEvents": [
+        "opened",
+        "closed"
+      ],
+      "verification": []
+    },
+    {
+      "name": "ɵSdSavedFiltersLead",
+      "angularPath": "components/query-bar/src/components/saved-filters-menu/saved-filters-panel.component.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ]
+    },
+    {
+      "name": "ɵSdSavedFiltersPanel",
+      "angularPath": "components/query-bar/src/components/saved-filters-menu/saved-filters-panel.component.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ],
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "implementedProperties": [],
+      "missingProperties": [
+        "storageKey",
+        "isRecord",
+        "content",
+        "canSave",
+        "autoId",
+        "label",
+        "lead"
+      ],
+      "implementedEvents": [],
+      "missingEvents": [
+        "apply",
+        "clear"
+      ],
+      "verification": []
+    },
+    {
+      "name": "ɵsdIsSavedQuery",
+      "angularPath": "components/query-bar/src/components/saved-filters-menu/saved-filters-storage.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ]
+    },
+    {
+      "name": "ɵsdReadSavedFilters",
+      "angularPath": "components/query-bar/src/components/saved-filters-menu/saved-filters-storage.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
+      ]
+    },
+    {
+      "name": "ɵsdSavedFiltersStorageKey",
+      "angularPath": "components/query-bar/src/components/saved-filters-menu/saved-filters-storage.ts",
+      "task": "P06-015",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private part of the Angular query bar and table. React shares its own filter controls."
       ]
     },
     {
@@ -8264,6 +8472,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
+        "A drawer without a title has a name. Angular leaves it unnamed.",
         "See module contract. Full Angular behavior remains under review."
       ],
       "verification": [
@@ -8307,7 +8516,7 @@
       "angularPath": "components/splitter/src/splitter-panel/splitter-panel.component.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8362,8 +8571,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "Exported as SdSplitter. Spread an option object as properties.",
-        "A layout that did not change is not reported again. After a panel snaps shut the reported size is the one it opens with.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "onCollapsedChange comes before the layout, and onResizeEnd is the last event of a drag.",
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
@@ -8387,7 +8596,7 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8402,7 +8611,7 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8417,7 +8626,7 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8432,7 +8641,7 @@
       "angularPath": "components/splitter/src/splitter.models.ts",
       "task": "P04-021",
       "reactPath": "components/splitter",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8447,7 +8656,7 @@
       "angularPath": "components/stepper/src/step.component.ts",
       "task": "P04-022",
       "reactPath": "components/stepper",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8478,7 +8687,7 @@
       "angularPath": "components/stepper/src/step.component.ts",
       "task": "P04-022",
       "reactPath": "components/stepper",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8516,8 +8725,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "Material animation and ripple settings are not available. reset keeps the form values.",
-        "A step that linear refuses does not change selectedIndex.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "A vertical stepper is a list of buttons. goTo tells the new index last.",
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/stepper/src/stepper.component.spec.tsx"
@@ -8611,7 +8820,7 @@
       "angularPath": "components/tab/src/tab-group.component.ts",
       "task": "P04-023",
       "reactPath": "components/tab",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8656,8 +8865,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "Material animation, ripple and height settings are not available. The owner removes a closed tab.",
-        "A link to a disabled tab opens the first tab. The arrow keys skip a disabled tab. Only the selected content is mounted unless preserveContent is set.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "The arrow keys skip a disabled tab. Only the selected content is mounted unless preserveContent is set.",
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/tab/src/tab.component.spec.tsx"
@@ -8679,7 +8888,7 @@
       "angularPath": "components/tab/src/tab.component.ts",
       "task": "P04-023",
       "reactPath": "components/tab",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8711,7 +8920,7 @@
       "angularPath": "components/tab/src/tab.component.ts",
       "task": "P04-023",
       "reactPath": "components/tab",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -8850,22 +9059,6 @@
     {
       "name": "SdTableGroupDefDirective",
       "angularPath": "components/table/src/directives/sd-table-group-def.directive.ts",
-      "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [],
-      "implementedEvents": [],
-      "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
-    },
-    {
-      "name": "SdTableQuickSearchRightDefDirective",
-      "angularPath": "components/table/src/directives/sd-table-quick-search-right-def.directive.ts",
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
@@ -9306,14 +9499,6 @@
       ]
     },
     {
-      "name": "SdTableExternalFilter",
-      "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
-      "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
-    },
-    {
       "name": "SdTableFilterRequest",
       "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
       "task": "P06-017",
@@ -9367,14 +9552,6 @@
       ]
     },
     {
-      "name": "SdTableQuickFilter",
-      "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
-      "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
-    },
-    {
       "name": "TableFilterConfiguration",
       "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
       "task": "P06-017",
@@ -9393,38 +9570,6 @@
     {
       "name": "TableFilterValue",
       "angularPath": "components/table/src/services/table-filter/table-filter.model.ts",
-      "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
-    },
-    {
-      "name": "SdTableOptionQuickSearch",
-      "angularPath": "components/table/src/services/table-filter/table-quick-search.model.ts",
-      "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
-    },
-    {
-      "name": "SdTableQuickSearchFilter",
-      "angularPath": "components/table/src/services/table-filter/table-quick-search.model.ts",
-      "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
-    },
-    {
-      "name": "SdTableQuickSearchFilterValue",
-      "angularPath": "components/table/src/services/table-filter/table-quick-search.model.ts",
-      "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
-    },
-    {
-      "name": "SdTableQuickSearchValue",
-      "angularPath": "components/table/src/services/table-filter/table-quick-search.model.ts",
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
@@ -9458,7 +9603,9 @@
       "implementedEvents": [
         "sdReadStateChange"
       ],
-      "missingEvents": [],
+      "missingEvents": [
+        "sdDataStateAction"
+      ],
       "knownDifferences": [
         "Filters follow Angular 085d4788d: search bar, query bar, applyOn, required fields, saved filters and the new column filter types. Settings modal, filter.key, cacheable, URL sync (syncQueryParams), export, tree and grouped columns are not ported.",
         "Lucide icons replace Material icons."
@@ -9489,6 +9636,65 @@
       "missingEvents": [],
       "knownDifferences": [],
       "verification": []
+    },
+    {
+      "name": "SdTableSearchRightDefDirective",
+      "angularPath": "components/table/src/directives/sd-table-search-right-def.directive.ts",
+      "task": "P06-017",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Planned",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "knownDifferences": [],
+      "verification": []
+    },
+    {
+      "name": "SdTableOptionSearch",
+      "angularPath": "components/table/src/services/table-filter/table-search.model.ts",
+      "task": "P06-017",
+      "reactPath": "components/table",
+      "angularBaseline": null,
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/filter/filter-request.spec.ts",
+        "components/table/src/table-query-bar.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
+    },
+    {
+      "name": "SdTableSearchFilter",
+      "angularPath": "components/table/src/services/table-filter/table-search.model.ts",
+      "task": "P06-017",
+      "reactPath": "components/table",
+      "angularBaseline": null,
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/filter/filter-fields.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
+    },
+    {
+      "name": "SdTableSearchValue",
+      "angularPath": "components/table/src/services/table-filter/table-search.model.ts",
+      "task": "P06-017",
+      "reactPath": "components/table",
+      "angularBaseline": null,
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/table/src/filter/filter-request.spec.ts"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "SdTimeline",
@@ -10266,7 +10472,8 @@
         "density",
         "controls",
         "ariaLabel",
-        "autoId"
+        "autoId",
+        "syncQueryParams"
       ],
       "implementedEvents": [],
       "missingEvents": [
@@ -10470,7 +10677,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Deprecated alias of SdWindow with its own automation and translation keys.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/window/src/window.component.spec.tsx"
@@ -10506,7 +10713,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "editable is not available. Angular never reads it. An unmount does not report sdClosed.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/window/src/window.component.spec.tsx"
@@ -10517,7 +10724,7 @@
       "angularPath": "components/window/src/window.component.ts",
       "task": "P04-027",
       "reactPath": "components/window",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10597,7 +10804,7 @@
       "angularPath": "directives/src/sd-desktop.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10618,7 +10825,7 @@
       "angularPath": "directives/src/sd-hover-copy.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10647,7 +10854,7 @@
       "angularPath": "directives/src/sd-href.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10660,7 +10867,7 @@
       "knownDifferences": [
         "SdHref is a component around the content, because React has no attribute directives. The address is the url property.",
         "An internal address goes to onNavigate, because the library has no router. Ctrl, Cmd, Shift and Alt clicks stay with the browser.",
-        "A fragment, a mail address and a script are never passed to the router. An unsafe address has no link."
+        "An unsafe address has no link."
       ],
       "verification": [
         "directives/src/directives.spec.tsx"
@@ -10675,7 +10882,7 @@
       "angularPath": "directives/src/sd-mobile.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10696,7 +10903,7 @@
       "angularPath": "directives/src/sd-scroll.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10718,7 +10925,7 @@
       "angularPath": "directives/src/sd-tooltip.directive.ts",
       "task": "P05-005",
       "reactPath": "directives",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -11596,7 +11803,7 @@
       "angularPath": "forms/input-number/src/input-number.component.ts",
       "task": "P03-017",
       "reactPath": "forms/input-number",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -13261,7 +13468,8 @@
         "appearance",
         "floatLabel",
         "labelPlacement",
-        "model"
+        "model",
+        "readonly"
       ],
       "missingProperties": [],
       "implementedEvents": [
@@ -13420,7 +13628,7 @@
       "angularPath": "forms/time/src/time-picker.adapter.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-picker.adapter.spec.ts"
@@ -13434,7 +13642,7 @@
       "angularPath": "forms/time/src/time-picker.adapter.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-picker.adapter.spec.ts"
@@ -13448,7 +13656,7 @@
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-value.spec.ts"
@@ -13462,7 +13670,7 @@
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-value.spec.ts"
@@ -13476,7 +13684,7 @@
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-value.spec.ts"
@@ -13490,7 +13698,7 @@
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-value.spec.ts"
@@ -13504,7 +13712,7 @@
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-value.spec.ts"
@@ -13518,7 +13726,7 @@
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-value.spec.ts"
@@ -13532,10 +13740,25 @@
       "angularPath": "forms/time/src/time-value.ts",
       "task": "P03-026",
       "reactPath": "forms/time",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "forms/time/src/time-value.spec.ts"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
+    },
+    {
+      "name": "sdCompleteTimeDigits",
+      "angularPath": "forms/time/src/time-value.ts",
+      "task": "P03-026",
+      "reactPath": "forms/time",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/time/src/time-value.spec.ts",
+        "forms/time/src/time.component.spec.tsx"
       ],
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -13584,7 +13807,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The panel with hour and minute lists replaces the CDK spinner.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Typed digits were run side by side with Angular at 085d4788. The rest was compared with the source."
       ],
       "verification": [
         "forms/time/src/time-picker.adapter.spec.ts",
@@ -15917,7 +16140,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ]
     },
     {
@@ -15994,7 +16217,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ]
     },
     {
@@ -16011,7 +16234,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ]
     },
     {
@@ -16028,7 +16251,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ]
     },
     {
@@ -16045,7 +16268,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ]
     },
     {
@@ -16062,7 +16285,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ]
     },
     {
@@ -16099,7 +16322,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available. cancelAll and destroy are added.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "services/api/api.service.spec.ts"
@@ -16342,7 +16565,7 @@
       "angularPath": "services/confirm/src/lib/confirm.service.ts",
       "task": "P05-012",
       "reactPath": "services/confirm",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16352,11 +16575,26 @@
       "missingEvents": [],
       "knownDifferences": [
         "Title and message are React nodes in place of HTML. The sheet depends on the window width in place of the device.",
-        "The dialog is named by its title or question. An optional question without an answer returns an empty value."
+        "The dialog is named by its title or question. An optional question without an answer returns an empty value.",
+        "The buttons of withActions have automation ids."
       ],
       "verification": [
         "services/confirm/confirm.service.spec.tsx"
       ]
+    },
+    {
+      "name": "SdConfirmAction",
+      "angularPath": "services/confirm/src/lib/components/dialog-confirm/dialog-confirm.component.ts",
+      "task": "P05-012",
+      "reactPath": "services/confirm",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "services/confirm/confirm.service.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdDateTimeService",
@@ -16406,7 +16644,7 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16421,7 +16659,7 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16436,7 +16674,7 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16451,7 +16689,7 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16466,7 +16704,7 @@
       "angularPath": "services/excel/src/lib/excel.model.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16483,7 +16721,7 @@
       "angularPath": "services/excel/src/lib/excel.service.ts",
       "task": "P05-014",
       "reactPath": "services/excel",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16539,7 +16777,7 @@
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16555,7 +16793,7 @@
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16571,7 +16809,7 @@
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16585,7 +16823,7 @@
       "angularPath": "services/notify/src/notify.service.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16594,8 +16832,7 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "Messages are React nodes in place of sanitized HTML. Clearing also drops warnings and errors that are still being collected.",
-        "A cleared message does not come back with the next one."
+        "Messages are React nodes in place of sanitized HTML."
       ],
       "verification": [
         "services/notify/notify.service.spec.tsx"
@@ -17316,11 +17553,33 @@
       ]
     },
     {
+      "name": "ɵSD_QUERY_PARAM_SCOPE",
+      "angularPath": "services/query-params/src/query-param-sync.ts",
+      "task": "P05-018",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The application owns the address. The components with synced state take an adapter."
+      ]
+    },
+    {
+      "name": "ɵSdQueryParamScope",
+      "angularPath": "services/query-params/src/query-param-sync.ts",
+      "task": "P05-018",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The application owns the address. The components with synced state take an adapter."
+      ]
+    },
+    {
       "name": "ISdStorageConfiguration",
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
@@ -17356,7 +17615,7 @@
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
@@ -17372,7 +17631,7 @@
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
@@ -17386,7 +17645,7 @@
       "angularPath": "services/storage/src/storage.model.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "verification": [
         "services/storage/storage.service.spec.ts"
@@ -17402,7 +17661,7 @@
       "angularPath": "services/storage/src/storage.service.ts",
       "task": "P05-019",
       "reactPath": "services/storage",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17742,7 +18001,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.adapters.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17778,7 +18037,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17792,7 +18051,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17806,7 +18065,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17820,7 +18079,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17836,7 +18095,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17850,7 +18109,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17864,7 +18123,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17878,7 +18137,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17895,7 +18154,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.model.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17909,7 +18168,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.service.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17918,7 +18177,8 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "Observers replace the signals. The provider destroys the service."
+        "Observers replace the signals. The provider destroys the service.",
+        "A part whose isDirty throws counts as changed. Two calls at the same time always share one question."
       ],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
@@ -17951,13 +18211,57 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.tokens.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
       "knownDifferences": [],
       "verification": [
         "services/unsaved-changes/unsaved-changes.service.spec.tsx"
+      ]
+    },
+    {
+      "name": "ɵSdUnsavedChangesDialogText",
+      "angularPath": "services/unsaved-changes/src/unsaved-changes.dialog.ts",
+      "task": "P05-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "A private function of the service. The texts come from the provider."
+      ]
+    },
+    {
+      "name": "ɵsdAskUnsavedChanges",
+      "angularPath": "services/unsaved-changes/src/unsaved-changes.dialog.ts",
+      "task": "P05-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "A private function of the service. The texts come from the provider."
+      ]
+    },
+    {
+      "name": "ɵSD_UNSAVED_CHANGES_OWNER",
+      "angularPath": "services/unsaved-changes/src/unsaved-changes.owner.ts",
+      "task": "P05-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The service has one scope per page. React has no owner to inject."
+      ]
+    },
+    {
+      "name": "ɵSdUnsavedChangesOwner",
+      "angularPath": "services/unsaved-changes/src/unsaved-changes.owner.ts",
+      "task": "P05-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The service has one scope per page. React has no owner to inject."
       ]
     },
     {
@@ -18524,7 +18828,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "The list has the tokens of the React stylesheet, which has no ramps from 50 to 950.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "utilities/theme/src/theme-tokens.spec.tsx"
@@ -18541,7 +18845,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "The names follow the React list.",
-        "Behavior compared side by side with Angular at 4aa403a1."
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "utilities/theme/src/theme-tokens.spec.tsx"

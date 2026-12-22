@@ -1,10 +1,10 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-/** Follow a media query. The server and browsers without matchMedia report false. */
-export function useMedia(query: string): boolean {
+/** Follow a media query. False skips it. The server and browsers without matchMedia report false. */
+export function useMedia(query: string | false): boolean {
   const subscribe = useCallback(
     (notify: () => void) => {
-      const media = window.matchMedia?.(query);
+      const media = query ? window.matchMedia?.(query) : undefined;
       media?.addEventListener('change', notify);
       return () => media?.removeEventListener('change', notify);
     },
@@ -12,7 +12,7 @@ export function useMedia(query: string): boolean {
   );
   return useSyncExternalStore(
     subscribe,
-    () => window.matchMedia?.(query).matches ?? false,
+    () => !!query && (window.matchMedia?.(query).matches ?? false),
     () => false,
   );
 }

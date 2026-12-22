@@ -178,3 +178,49 @@ it('rejects after it was destroyed', async () => {
   await expect(open).rejects.toBe('CANCEL');
   await expect(service.confirm('Two')).rejects.toBe('CANCEL');
 });
+
+it('offers several actions, with the safe one first and the main one last', async () => {
+  const user = userEvent.setup();
+  const actions = [
+    { value: 'stay', title: 'Stay' },
+    { value: 'discard', title: 'Discard', color: 'warning' },
+    { value: 'save', title: 'Save' },
+  ] as const;
+  const { ask, service } = setup();
+  const first = await ask(({ withActions }) => withActions('Not saved', { title: 'Leave?', actions }));
+  const buttons = within(first.dialog).getAllByRole('button');
+  expect(buttons.map(({ textContent }) => textContent)).toEqual(['Stay', 'Discard', 'Save']);
+  expect(buttons.map(({ dataset }) => [dataset.type, dataset.color, dataset.autoid])).toEqual([
+    ['light', 'secondary', 'components-button-confirm-action-stay'],
+    ['light', 'warning', 'components-button-confirm-action-discard'],
+    ['fill', 'primary', 'components-button-confirm-action-save'],
+  ]);
+  // The icon warns about the risky action, not the main one.
+  expect(first.dialog.querySelector('[data-tone]')).toHaveAttribute('data-tone', 'warning');
+  await waitFor(() => expect(buttons[0]).toHaveFocus());
+  await user.click(buttons[1]!);
+  await waitFor(() => expect(first.answer).toHaveBeenCalledWith('discard'));
+  const second = await ask(({ withActions }) =>
+    withActions('Not saved', { actions, enableBackdropClose: true }),
+  );
+  await waitFor(() => expect(second.dialog).toContainElement(document.activeElement as HTMLElement));
+  await user.keyboard('{Escape}');
+  await waitFor(() => expect(second.refusal).toHaveBeenCalledWith('CANCEL'));
+  await expect(service.withActions('Nothing', { actions: [] })).rejects.toThrow(/at least one action/);
+  expect(screen.queryByRole('dialog')).toBeNull();
+}, 60_000);
+
+it('puts the main action on top of a sheet and keeps the focus on the safe one', async () => {
+  const { ask } = setup({ width: 390 });
+  const { dialog } = await ask(({ withActions }) =>
+    withActions('Not saved', {
+      actions: [
+        { value: 'stay', title: 'Stay' },
+        { value: 'save', title: 'Save' },
+      ],
+    }),
+  );
+  const buttons = within(dialog).getAllByRole('button');
+  expect(buttons.map(({ textContent }) => textContent)).toEqual(['Save', 'Stay']);
+  await waitFor(() => expect(buttons[1]).toHaveFocus());
+}, 60_000);
