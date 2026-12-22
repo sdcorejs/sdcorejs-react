@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { SdQueryBar, type SdQueryBarRef } from '../../query-bar/src/query-bar.component.js';
 import type { SdQuery } from '../../query-bar/src/query-bar.model.js';
-import type { SdTableOption } from './table.types.js';
+import type { SdTableColumnNormal, SdTableOption } from './table.types.js';
 import {
   editTableFilterByQuery,
   tableFilterToQuery,
@@ -11,12 +11,13 @@ import {
   tableShownQueryFields,
   type TableQueryContext,
 } from './filter/filter-query.js';
-import { tableShownColumn, type TableFilterSession } from './filter/use-table-filter.js';
+import type { TableFilterSession } from './filter/use-table-filter.js';
 
 /** The query bar context of a table: fields, sources and the chip keys of header icons. */
 export function useTableQueryContext<T>(
   option: SdTableOption<T>,
   session: TableFilterSession,
+  shown: readonly SdTableColumnNormal<T>[],
 ): TableQueryContext {
   const { t } = useSdI18n();
   const filters = t('core.component.table.query-bar.filters');
@@ -26,11 +27,11 @@ export function useTableQueryContext<T>(
       tableQueryFields({
         filters: session.fields,
         search: session.search,
-        shownColumn: tableShownColumn(option),
+        shownColumn: (field) => shown.some((column) => column.field === field),
         queryBar: option.filter?.queryBar,
         labels: { filters, columns },
       }),
-    [session.fields, session.search, option, filters, columns],
+    [session.fields, session.search, option, shown, filters, columns],
   );
 }
 

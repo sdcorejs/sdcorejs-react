@@ -6,6 +6,7 @@ import {
   type SdTableOption,
   type SdTreeComponentOption,
 } from '@sdcorejs/react';
+import { OrdersDemo } from './orders';
 import { Playground, Reference, Toggle } from './ui';
 
 const customers = [
@@ -147,6 +148,7 @@ export const Customers = () => <SdTable option={option} />;`;
           <SdTable key={revision} option={option} autoId="customers" />
         </div>
       </Playground>
+      <OrdersDemo />
       <Reference name="SdTable" path="components/table">
         <p className="note">
           Giữ tham chiếu <code>option</code> ổn định giữa các lần render. Với <code>type="server"</code>, hàm

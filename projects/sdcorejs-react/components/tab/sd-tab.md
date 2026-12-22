@@ -21,7 +21,7 @@ Only the selected body is mounted. Set `preserveContent` to keep visited bodies 
 
 ## Links
 
-With `syncQueryParams` the selected tab is written to `tab-<autoId>` in the address. Opening or reloading that link selects the tab. The current history entry is replaced, so Back still leaves the page.
+With `syncQueryParams` the selected tab is written to `tab-<autoId>` in the address. Opening or reloading that link selects the tab. The current history entry is replaced, so Back still leaves the page. To let the router of the application own the address, use [`SdNavigationProvider`](../table/sd-table.md#state-in-the-address).
 
 ## Keyboard
 

@@ -932,3 +932,16 @@ body {
   border: 1px solid var(--line);
   border-radius: 12px;
 }
+.order-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: 0;
+  dt {
+    color: var(--sd-text-secondary);
+    font-size: 13px;
+  }
+  dd {
+    margin: 0;
+  }
+}

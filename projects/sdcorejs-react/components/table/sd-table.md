@@ -7,13 +7,15 @@ Compared with `sd-table` in `versions/v19/projects/sdcorejs-angular/components/t
 | Source | React boundary and behavior | Checks or open work |
 | --- | --- | --- |
 | `table.component.ts`, `models/table-option.model.ts` | Required `option: SdTableOption<T>`. Local `items()` returns rows synchronously or asynchronously. Server `items(request, pagingReq)` returns a page. `autoId` scopes the host. | Load once per source, ignore old responses, reset on replacement. |
-| `models/table-column.model.ts`, `directives/sd-table-{cell,title}-def.directive.ts` | Typed nested fields. Header and cell `templateRef` become render functions. Transform is separate from raw values. | Check zero, false, missing, custom headers and cells. Lookup, badges and grouped headers remain open. |
+| `models/table-column.model.ts`, `directives/sd-table-{cell,title}-def.directive.ts` | Typed nested fields. Header and cell `templateRef` become render functions. Transform is separate from raw values. | Check zero, false, missing, custom headers and cells. [Grouped columns](#grouped-columns) follow `085d4788d`. Badges and copy buttons remain open. |
+| `services/config.service.ts`, `components/config/`, `directives/sd-column-resize.directive.ts` | [Setup by users](#setup-by-users): a window for columns and filters, and widths by dragging. Stored per `key`. | Compared side by side with `085d4788d`. |
+| `services/table-query-params/` | [State in the address](#state-in-the-address): `syncQueryParams` and `sdTableQueryParams`. Same format as Angular. | Compared side by side with `085d4788d`. |
 | `configurations/table.configuration.ts`, `services/table-local/`, `table.component.html` | Filter first, stable sort with empty values last, slice last. Both `sort.enable` and `sortable` required. Default size 20, choices 20/50/100/200. | Verify page reset and input immutability. |
 | `services/table-filter/`, `services/table-query-bar/`, `services/table-saved-filters/` | Server `onFilter(request, { searchValid })` prepares a request before the loader. Page numbers start at zero. SD orders use ASC/DESC. Default operators follow Angular. | [Filters](#filters) were ported again at `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. |
 | `services/table-paging/unknown-total.util.ts` | Explicit `paginate.total: 'unknown'` requires `hasMore`. Discard lookahead, stop on empty. | Check malformed results and avoid inferred totals. |
 | `models/table-item.model.ts`, `services/table-selection/` | Primitive `rowKey` field or row object identity. `selector.visible` opts in. Checkbox or single radio. `onSelect(row, selected)` and `onSelectAll(selected)` are separate. | Verify disabled rows, defaults, preservation across pages and fresh objects. |
 | `table.component.read-state.spec.ts`, `../../utilities/read-state/` | `onReadStateChange` reports TABLE snapshots. Only errors carry the original exception. Hide stale rows after failure. `hideReadError` suppresses the error UI. | Retry replays the failed snapshot. Verify race and unmount cleanup. |
-| `models/table-command.model.ts`, `table.component.scss` | Command callbacks receive row data. Ant Table owns layout, with SD buttons, fields and pager controls. | Horizontal overflow on small screens unless [phone cards](#phone-cards) are configured. Resizing, persisted settings, grouping, editing, exporting and tree rows remain open. |
+| `models/table-command.model.ts`, `table.component.scss` | [Commands](#commands) with icons and menus, and [details below a row](#details-below-a-row). Callbacks receive row data. Ant Table owns layout, with SD buttons, fields and pager controls. | Horizontal overflow on small screens unless [phone cards](#phone-cards) are configured. Row groups, tree rows, aggregates, reordering of rows and export remain open. |
 
 The public models use React render types and `@sdcorejs/utils/models`. Private processing receives immutable inputs and creates the SD request and local page. The request hook owns loading, failure and invalidation. The adapter renders a controlled Ant Design 6 Table without a second sort or pagination pass. Applications own the loader and row persistence.
 
@@ -107,6 +109,128 @@ const option: SdTableOption<Order> = {
 
 **From code.** `ref.setFilter({ search, columnFilter, columnOperator })` replaces the values and reads. `ref.clearFilter()` brings back the defaults. `reload()` applies what the user typed first.
 
+**Kept between visits.** `filter.key` keeps the filter form and the shown fields the user chose. With `filter.cacheable` it also keeps the values, and the table opens with them.
+
+### Setup by users
+
+```tsx
+const option: SdTableOption<Order> = {
+  key: 'orders', // keeps the setup in this browser
+  config: { visible: true, resizable: true, onResize: (field, width) => track(field, width) },
+  filler: { enabled: true },
+  filter: { key: 'orders', cacheable: true, search },
+  columns: [
+    { field: 'code', type: 'string', title: 'Code', width: '110px', minWidth: '80px', fixed: true },
+    { field: 'note', type: 'string', title: 'Note', width: '200px', cell: { truncate: { enable: true } } },
+    { field: 'city', type: 'string', title: 'City', invisible: true },
+  ],
+  …
+};
+```
+
+`config.visible` adds a setup button below the table. A dot on the button says that the user changed something. The window has these parts:
+
+- **Columns.** Show, hide and reorder columns. Give a column another title, a width, keep it in place while the table scrolls, or cut its text. Drag the handle, or focus it, press Space and use the arrow keys. Escape puts the column back.
+- **Filters**, when the table has any. Pick the search bar or the query bar and the fields to show. `filter.modeSelectable: false` removes that choice.
+- **Restore defaults** applies to both parts. It asks first when the page has `SdServicesProvider`.
+
+Nothing changes until the user presses Apply. A field that the user hides loses its value, and the table reads again. A form that cannot hold a required field is not offered.
+
+`config.resizable` lets users drag the edge of a column header, also without the window. `minWidth` and `maxWidth` in px limit both ways. Set `filler` as well: the empty column takes the space left over, so dragging one column does not change the others.
+
+| Option | Where the choice lives |
+| --- | --- |
+| `key` | Columns, in this browser, for every table with that key |
+| no `key` | Columns, for this table until the browser session ends |
+| `filter.key` | Filter form and shown fields, in this browser |
+| `filter.cacheable` | Filter values too. Needs `filter.key` |
+
+`hidden` removes a column for good. `invisible` hides it until the user shows it. The setup keeps only what the user changed. A new title or width in the option, or another language, still reaches a column the user left alone. A column added to the option later goes last.
+
+### Grouped columns
+
+```tsx
+{
+  type: 'children',
+  field: 'value', // a name for the group, not a field of the row
+  title: 'Order value',
+  children: [
+    { field: 'quantity', type: 'number', title: 'Quantity' },
+    { field: 'total', type: 'number', title: 'Total', sortable: true },
+  ],
+}
+```
+
+Sorting and filtering belong to the children. In the setup window the group moves, hides and gets a new title as one. `request.visibledColumns` lists the children, not the group.
+
+### Details below a row
+
+```tsx
+expand: {
+  onExpand: (order) => api.lines(order.id), // optional
+  templateRef: ({ item, data }) => <OrderLines order={item} lines={data as Line[]} />,
+  disabled: (order) => !order.lineCount,
+  multiple: true,
+}
+```
+
+A row opens after the promise of `onExpand` settles, and stays closed with a message when it fails. By default opening a row closes the other one. `always` shows the details of every row without a button and does not call `onExpand`. The buttons for details and icon commands stay in view while a wide table scrolls. On a phone they scroll with the row, to leave room for the data. Phone cards do not show details yet.
+
+### Row numbers
+
+`index: { enabled: true }` adds a column that counts over all pages. `title` defaults to `#` and `width` to 50px.
+
+### Commands
+
+```tsx
+commands: [
+  { title: 'Edit', icon: 'edit', click: edit },
+  {
+    title: 'More', // three dots without an icon
+    children: [
+      { title: 'Print', icon: 'print', click: print },
+      { title: 'Cancel', color: 'error', disabled: (order) => order.sent, hidden: (order) => api.isLocked(order.id), click: cancel },
+    ],
+  },
+]
+```
+
+A command with an icon is an icon button with its title as tooltip and accessible name. Without an icon it is a text link. `title`, `icon`, `disabled` and `hidden` can be functions of the row. A promise from `hidden` keeps the command out until it settles, and is asked once for each row that is read. A menu disappears when all its commands are hidden. `command: { align: 'left', commands }` moves the column to the start.
+
+### State in the address
+
+```tsx
+<SdTable option={option} autoId="orders" syncQueryParams />
+```
+
+The keyword, filters, sorting, page and page size are written to `table-<autoId>` in the address, as JSON with only what differs from the defaults. Opening or reloading the link shows the same view. The current history entry is replaced, so Back still leaves the page. The table ignores unknown fields, sizes that are not in `paginate.pages`, and text it cannot read. A link wins over kept filter values.
+
+Build a link to a table on another page:
+
+```tsx
+const query = new URLSearchParams(
+  sdTableQueryParams('orders', { columnFilter: { status: ['new'] }, sort: { field: 'total', direction: 'desc' } }),
+);
+<a href={'/orders?' + query}>New orders</a>
+```
+
+An address is not private. Do not turn this on for a table whose filters hold personal data.
+
+Without further setup the table uses the browser history and follows Back and Forward. To let a router own the address, put `SdNavigationProvider` around the application. `SdTabGroup` and `SdAnchor` use it too.
+
+```tsx
+// React Router
+function Navigation({ children }: { children: ReactNode }) {
+  const { search, hash } = useLocation();
+  const navigate = useNavigate();
+  return (
+    <SdNavigationProvider search={search} onReplace={(next) => navigate({ search: next, hash }, { replace: true })}>
+      {children}
+    </SdNavigationProvider>
+  );
+}
+```
+
 ### Actions for selected rows
 
 ```tsx
@@ -142,16 +266,27 @@ A slot takes a column field, rendered as in the table, or `{ text }`. Pass a fun
 
 ### Current differences
 
-The adapter supports synchronous text commands and explicitly fixed or hidden columns. It uses locale-aware number formatting, a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. Numbers align to the right unless the column sets `align`. A readable title is required for commands. Raw HTML rendering is excluded. Pass a cell render function for custom content.
+The adapter uses locale-aware number formatting, a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. Numbers align to the right unless the column sets `align`. A readable title is required for commands. Raw HTML rendering is excluded. Pass a cell render function for custom content.
+
+Where React differs from Angular `085d4788d` on purpose:
+
+- Commands stand at the end of the row by default. Angular puts them at the start.
+- The filler column stands before the detail and command columns.
+- Filters of grouped columns stand under the titles of the children.
+- Users can also resize the columns of a group, and the widths are kept.
+- A stored setup survives a change of the option. Angular drops it when a column of the option changes, even its title.
+- A new title or another order of columns does not read again. Angular reads once.
+- A row that cannot be opened has a disabled button. In Angular the button does nothing.
+- A width in the setup window takes px or another CSS unit. Other text clears it.
+- A query bar kept from an earlier visit gives way to the search bar when a required field cannot be shown in it.
 
 Not ported from Angular `085d4788d`:
 
-- The settings modal (`modeSelectable`, choosing visible filters).
-- `filter.key` and `cacheable` (filters kept between visits), and URL synchronization.
-- Grouped `children` columns, export, tree, group and aggregate rows.
-- The phone bottom sheet: phones use the query bar.
-- `cacheValues` of `values` loaders.
+- Export, and tree, group and aggregate rows. Reordering of rows.
+- The phone bottom sheet: phones use the query bar. Phone cards have no details below a row and no setup window.
+- `cacheValues` of `values` loaders, `SD_TABLE_CONFIGURATION`, `useBadge`, `copiable`, and `htmlTemplate` of commands.
+- Reading a setup that the Angular table stored before version 3.14.
 
 The inline chip editor edits text and number fields; other types use the popover. Default icons are Lucide (`lucide-react`), where Angular defaults to Material.
 
-See `src/table.types.spec.ts`, `src/table-data.spec.ts`, `src/filter/*.spec.ts`, `src/table.component.spec.tsx`, `src/table-query-bar.spec.tsx` and `src/table-cards.spec.tsx` for executable examples.
+See `src/table.types.spec.ts`, `src/table-data.spec.ts`, `src/table-layout.spec.ts`, `src/table-setup.spec.tsx`, `src/table-columns.spec.tsx`, `src/table-sync.spec.tsx`, `src/table-url.spec.ts`, `src/filter/*.spec.ts`, `src/table.component.spec.tsx`, `src/table-query-bar.spec.tsx` and `src/table-cards.spec.tsx` for executable examples.

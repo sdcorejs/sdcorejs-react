@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useContext, useEffect, useLayoutEffect, useReducer, useRef } from 'react';
+import { QueryContext, type QueryStore } from './navigation.js';
 
 export interface QueryParamState {
   /** Parameter name. Undefined turns the binding off. */
@@ -9,19 +10,22 @@ export interface QueryParamState {
   ready?: boolean;
   /** Changes when a missing target may have appeared. */
   version?: unknown;
-  /** Return 'later' for a valid value whose target is not on the page yet. It stays in the URL. */
+  /**
+   * Return 'later' for a valid value whose target is not on the page yet. It stays in the URL. After any other value the
+   * URL follows the state again, so a value that changes nothing is replaced.
+   */
   apply: (value: string) => 'later' | void;
 }
 
-const read = (name: string) => new URLSearchParams(window.location.search).get(name);
+export const readQueryParam = (store: QueryStore, name: string) => new URLSearchParams(store.get()).get(name);
 
-function write(name: string, value: string | null) {
-  if (read(name) === value) return;
-  const url = new URL(window.location.href);
-  if (value === null) url.searchParams.delete(name);
-  else url.searchParams.set(name, value);
-  // Keep the router state of the entry. Only the query changes, and Back does not step through it.
-  window.history.replaceState(window.history.state, '', url);
+function write(store: QueryStore, name: string, value: string | null) {
+  const params = new URLSearchParams(store.get());
+  if (params.get(name) === value) return;
+  if (value === null) params.delete(name);
+  else params.set(name, value);
+  const search = params.toString();
+  store.set(search && '?' + search);
 }
 
 /**
@@ -29,10 +33,13 @@ function write(name: string, value: string | null) {
  * page opens and on Back or Forward. After that the state wins.
  */
 export function useQueryParamState({ name, value, ready = true, version, apply }: QueryParamState) {
+  const store = useContext(QueryContext);
   const latest = useRef({ value, apply });
   useLayoutEffect(() => {
     latest.current = { value, apply };
   });
+  // Write after the applied value is in the state. Writing at once would remove the parameter for a moment.
+  const [applied, settle] = useReducer((count: number) => count + 1, 0);
   const opened = useRef<string>(undefined);
   const waiting = useRef<{ value: string | null }>(undefined);
   useEffect(() => {
@@ -41,24 +48,22 @@ export function useQueryParamState({ name, value, ready = true, version, apply }
     const retry = waiting.current?.value === value && !!waiting.current;
     opened.current = name;
     waiting.current = undefined;
-    const target = read(name);
+    const target = readQueryParam(store, name);
     if ((first || retry) && target !== null && target !== value) {
-      if (latest.current.apply(target) === 'later') {
-        waiting.current = { value };
-        return;
-      }
+      if (latest.current.apply(target) === 'later') waiting.current = { value };
+      else settle();
+      return;
     }
-    write(name, value);
-  }, [name, value, ready, version]);
+    write(store, name, value);
+  }, [store, name, value, ready, version, applied]);
   useEffect(() => {
     if (!name || !ready) return;
     const follow = () => {
-      const target = read(name);
+      const target = readQueryParam(store, name);
       const current = latest.current;
-      if (target !== null && target !== current.value) current.apply(target);
-      else write(name, current.value);
+      if (target === null || target === current.value) write(store, name, current.value);
+      else if (current.apply(target) !== 'later') settle();
     };
-    window.addEventListener('popstate', follow);
-    return () => window.removeEventListener('popstate', follow);
-  }, [name, ready]);
+    return store.subscribe(follow);
+  }, [store, name, ready]);
 }

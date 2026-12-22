@@ -1,5 +1,5 @@
 // One demo per component. The React page has the same demos with the same names, properties and events.
-import { Component, signal, viewChild } from '@angular/core';
+import { Component, computed, signal, viewChild } from '@angular/core';
 import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
 import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
 import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
@@ -10,6 +10,7 @@ import { SdSection, SdSectionItem } from '@sdcorejs/angular/components/section';
 import { SdSplitterComponent, SdSplitterPanelComponent } from '@sdcorejs/angular/components/splitter';
 import { SdStep, SdStepper } from '@sdcorejs/angular/components/stepper';
 import { SdTab, SdTabGroup } from '@sdcorejs/angular/components/tab';
+import { SdTable, SdTableExpandDefDirective } from '@sdcorejs/angular/components/table';
 import { SdView } from '@sdcorejs/angular/components/view';
 import { SdWindow } from '@sdcorejs/angular/components/window';
 import {
@@ -22,6 +23,7 @@ import {
 } from '@sdcorejs/angular/directives';
 import { SdInputNumber } from '@sdcorejs/angular/forms/input-number';
 import { SdTime } from '@sdcorejs/angular/forms/time';
+import { tableOption } from './table-option';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -51,6 +53,8 @@ type Props = Record<string, any>;
     SdStepper,
     SdTab,
     SdTabGroup,
+    SdTable,
+    SdTableExpandDefDirective,
     SdTime,
     SdTooltipDirective,
     SdView,
@@ -300,6 +304,13 @@ type Props = Record<string, any>;
       @case ('number') {
         <sd-input-number label="Số" [model]="p['model']" (sdChange)="on('change', $event)" />
       }
+      @case ('table') {
+        <sd-table [option]="$any(table())" autoId="demo" [syncQueryParams]="p['sync'] ?? false">
+          <ng-template sdTableExpandDef let-item="item">
+            <p>{{ item.data.code }}: {{ item.meta.expand?.data }}</p>
+          </ng-template>
+        </sd-table>
+      }
       @case ('tooltip') {
         <button type="button" [sdTooltip]="p['content']" [sdTooltipPosition]="p['position'] ?? 'bottom'">
           Nút
@@ -329,6 +340,9 @@ export class Demo {
   readonly props = signal<Props>({});
   readonly ref = viewChild<Props>('ref');
   readonly events: unknown[] = [];
+  readonly table = computed(() =>
+    tableOption(this.props()['option'] ?? {}, (name, value) => this.on(name, value)),
+  );
 
   on(name: string, value?: unknown) {
     this.events.push(value === undefined ? name : [name, value]);

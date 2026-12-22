@@ -1,6 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSdDateTime } from '../../../services/date-time/index.js';
-import type { SdReadState, SdTableFilterRequest, SdTableOption, SdTableProps } from './table.types.js';
+import type {
+  SdReadState,
+  SdTableColumnNormal,
+  SdTableFilterRequest,
+  SdTableOption,
+  SdTableProps,
+} from './table.types.js';
 import {
   createRowKey,
   initialRequest,
@@ -8,11 +14,11 @@ import {
   prepareRows,
   serverPage,
   type TablePage,
+  type TableStart,
 } from './table-data.js';
 import { isSearchValueComplete, SdConvertToPagingReq } from './filter/filter-request.js';
 import { cloneFilterValue } from './filter/filter-value.js';
 import type { TableFilterState } from './filter/filter-fields.js';
-import { tableFilterDefaults } from './filter/use-table-filter.js';
 
 function copyRequest<T>(request: SdTableFilterRequest<T>): SdTableFilterRequest<T> {
   return {
@@ -23,10 +29,13 @@ function copyRequest<T>(request: SdTableFilterRequest<T>): SdTableFilterRequest<
     visibledColumns: request.visibledColumns?.map((c) => ({ ...c })),
   };
 }
-function begin<T>(option: SdTableOption<T>) {
-  const request = initialRequest(option, tableFilterDefaults(option));
+function begin<T, S extends TableStart<T>>(option: SdTableOption<T>, ready: boolean, start: S) {
+  const request = initialRequest(option, start.filters, start);
   return {
     option,
+    ready,
+    /** What the table opened with. A new object each time it starts over. */
+    origin: start,
     /** Applied values: what the controls, export and `getFilterRequest()` see. */
     request,
     /** The values of the last read. A filter stored without a read changes `request` only. */
@@ -49,10 +58,18 @@ type Result<T> = {
 };
 const loading: SdReadState = { operation: 'TABLE', status: 'loading' };
 
-export function useTableData<T extends object>({ option, onReadStateChange }: SdTableProps<T>) {
+/**
+ * Reads the rows. `start` gives the values to open with, for a new `option` too. Nothing is read before `ready`, when
+ * the setup and the address of the browser are known.
+ */
+export function useTableData<T extends object, S extends TableStart<T>>(
+  { option, onReadStateChange }: SdTableProps<T>,
+  ready: boolean,
+  start: () => S,
+) {
   const dateTime = useSdDateTime();
-  const [query, setQuery] = useState(() => begin(option));
-  if (query.option !== option) setQuery(begin(option));
+  const [query, setQuery] = useState(() => begin(option, ready, start()));
+  if (query.option !== option || query.ready !== ready) setQuery(begin(option, ready, start()));
   const [keyOf] = useState(createRowKey);
   const [result, setResult] = useState<Result<T>>();
   const reads = useRef(0);
@@ -68,6 +85,7 @@ export function useTableData<T extends object>({ option, onReadStateChange }: Sd
     [option, remote, revision, retry],
   );
   useEffect(() => {
+    if (!ready) return;
     let active = true;
     async function run() {
       if (!active) return;
@@ -115,7 +133,7 @@ export function useTableData<T extends object>({ option, onReadStateChange }: Sd
     return () => {
       active = false;
     };
-  }, [load, option, remote, retry, keyOf, search, dateTime]);
+  }, [load, ready, option, remote, retry, keyOf, search, dateTime]);
 
   const current = result?.load === load ? result : undefined;
   const page = useMemo(() => {
@@ -144,6 +162,28 @@ export function useTableData<T extends object>({ option, onReadStateChange }: Sd
       return readNow ? { ...state, request, read: request, retry: undefined } : { ...state, request };
     });
   }
+  /** Filters, sorting and page of a link. Reads once. */
+  function open(next: TableStart<T>) {
+    reads.current++;
+    setQuery((state) => {
+      const request = initialRequest(option, next.filters, {
+        ...next,
+        columns: state.request.visibledColumns,
+      });
+      return { ...state, request, read: request, retry: undefined };
+    });
+  }
+  /** Other columns are on screen. The server is asked again only when the list of fields changed. */
+  function show(columns: SdTableColumnNormal<T>[]) {
+    setQuery((state) => {
+      const before = new Set(state.read.visibledColumns?.map((column) => column.field));
+      const same = before.size === columns.length && columns.every((column) => before.has(column.field));
+      const request = { ...state.request, visibledColumns: columns };
+      return same
+        ? { ...state, request }
+        : { ...state, request, read: { ...state.read, visibledColumns: columns }, retry: undefined };
+    });
+  }
   function reload(first = false) {
     reads.current++;
     setQuery((state) => {
@@ -159,7 +199,10 @@ export function useTableData<T extends object>({ option, onReadStateChange }: Sd
     page,
     request,
     read,
+    origin: query.origin,
     update,
+    open,
+    show,
     writeFilter,
     reads: () => reads.current,
     readState: current?.state ?? loading,

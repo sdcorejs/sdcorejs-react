@@ -28,7 +28,7 @@ node scripts/parity/side-by-side/types.mjs P05
 | File | Compares |
 | --- | --- |
 | `helpers.mjs` | Text, URL, HTML, format and read state functions with many inputs |
-| `run.mjs` | The [scenarios](side-by-side/scenarios) for requests, storage, tasks, page services, components, links, Excel files and other exports |
+| `run.mjs` | The [scenarios](side-by-side/scenarios) for requests, storage, tasks, page services, components, the table, links, Excel files and other exports |
 | `types.mjs` | The text of exported types and constants. It lists what is written in another way. Read that list yourself |
 
 `run.mjs components tabs` runs one file and the scenarios whose name contains the word. `SHOW=40` prints more differences. The run fails when an answer differs and no `accept` rule gives the reason. After a change in React repeat `npm run build:lib` and `build.mjs react`.

@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import type { SdTableColumn } from '../table.types.js';
+import type { SdTableColumnNormal } from '../table.types.js';
 import type { SdTableOptionFilter } from './filter.types.js';
 import {
   isTableSavedFilter,
@@ -29,7 +29,7 @@ const columns = [
     filter: { operator: { enable: true, default: 'CONTAIN', list: ['CONTAIN', 'EQUAL'] } },
   },
   { field: 'total', title: 'Total', type: 'number' },
-] as SdTableColumn[];
+] as SdTableColumnNormal[];
 const fields = tableFilterFields({ filter, columns, view: 'search-bar', shownColumn: () => true });
 const scope = { fields, term: true };
 const defaults: TableFilterState = {

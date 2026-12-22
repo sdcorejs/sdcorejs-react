@@ -1,8 +1,17 @@
-import { Button, type TableColumnType } from 'antd';
+import type { CSSProperties } from 'react';
+import { Button, type TableColumnGroupType, type TableColumnType } from 'antd';
 import { GlyphArrowDown, GlyphArrowUp, GlyphFunnel, GlyphFunnelFilled } from '../../icon/src/lucide.js';
 import type { SdI18n } from '../../../core/index.js';
-import { booleanText, columnLabel, fieldValue, sortRequest, type TableRow } from './table-data.js';
-import type { SdTableColumn, SdTableCommand, SdTableFilterRequest, SdTableOption } from './table.types.js';
+import { booleanText, fieldValue, sortRequest, type TableRow } from './table-data.js';
+import type {
+  SdTableColumn,
+  SdTableColumnNormal,
+  SdTableFilterRequest,
+  SdTableOption,
+} from './table.types.js';
+import { CutText } from './table-cell.js';
+import { HeaderOnly, ResizeHandle, widthVariable } from './table-heading.js';
+import { columnLabel, leafColumns, type TableLayout } from './table-layout.js';
 import { ColumnFilterControl } from './filter/filter-controls.js';
 import { hasActiveColumnFilter } from './filter/filter-request.js';
 import type { TableFilterSession } from './filter/use-table-filter.js';
@@ -16,7 +25,7 @@ export interface CellContext {
 
 function display<T>(
   row: TableRow<T>,
-  column: SdTableColumn<T>,
+  column: SdTableColumnNormal<T>,
   value: unknown,
   number: Intl.NumberFormat,
   context?: CellContext,
@@ -50,12 +59,20 @@ function display<T>(
 /** One renderer for the cells of the table and the slots of a phone card. */
 export function cellRenderer<T>({ locale }: SdI18n, autoId: string, context?: CellContext) {
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 20 });
-  return (row: TableRow<T>, column: SdTableColumn<T>) => {
+  return (row: TableRow<T>, column: SdTableColumnNormal<T>, truncate = false) => {
     const item = row.item;
     if (column.cell?.templateRef) return column.cell.templateRef({ item, column, autoId });
     const value = fieldValue(item, column.field);
-    const content = display(row, column, value, number, context);
+    const text = display(row, column, value, number, context);
     const tooltip = column.tooltip?.(value, item);
+    const content =
+      truncate && text ? (
+        <CutText type={column.cell?.truncate?.type} silent={!!tooltip}>
+          {text}
+        </CutText>
+      ) : (
+        text
+      );
     return column.click ? (
       <Button
         type="link"
@@ -71,14 +88,6 @@ export function cellRenderer<T>({ locale }: SdI18n, autoId: string, context?: Ce
   };
 }
 
-export function commandState<T>({ hidden, disabled, title }: SdTableCommand<T>, item: T) {
-  return {
-    hidden: typeof hidden === 'function' ? hidden(item) : hidden,
-    disabled: typeof disabled === 'function' ? disabled(item) : disabled,
-    title: typeof title === 'function' ? title(item) : title,
-  };
-}
-
 /** Header filters: controls under the titles (search bar), or an icon that opens the chip (query bar). */
 export interface HeaderFilters {
   session: TableFilterSession;
@@ -90,23 +99,30 @@ export interface HeaderFilters {
   openField?: (key: string) => void;
 }
 
-export function tableColumns<T>(
-  option: SdTableOption<T>,
-  request: SdTableFilterRequest<T>,
-  update: (next: SdTableFilterRequest<T>) => void,
-  i18n: SdI18n,
-  autoId: string,
-  total?: number,
-  filters?: HeaderFilters,
-  context?: CellContext,
-) {
+export interface TableColumnsArgs<T> {
+  option: SdTableOption<T>;
+  layout: TableLayout<T>;
+  request: SdTableFilterRequest<T>;
+  update: (next: SdTableFilterRequest<T>) => void;
+  i18n: SdI18n;
+  autoId: string;
+  total?: number;
+  filters: HeaderFilters;
+  context: CellContext;
+  /** Stores the width a user dragged. Without it the columns have no handle. */
+  onResize?: (field: string, width: string) => void;
+}
+type Column<T> = TableColumnType<TableRow<T>>;
+
+/** The data columns of the table, with their headers, filters and groups. */
+export function dataColumns<T>(args: TableColumnsArgs<T>): (Column<T> | TableColumnGroupType<TableRow<T>>)[] {
+  const { option, layout, request, update, i18n, autoId, total, filters, context, onResize } = args;
   const { t } = i18n;
   const cell = cellRenderer<T>(i18n, autoId, context);
-  const columns: TableColumnType<TableRow<T>>[] = [];
-  const session = filters?.session;
+  const { session } = filters;
+  const leaves = leafColumns(option.columns);
   const showFilter =
-    !!session &&
-    filters?.view === 'search-bar' &&
+    filters.view === 'search-bar' &&
     !option.filter?.disabled &&
     option.filter?.hideInlineFilter !== true &&
     !(
@@ -115,100 +131,113 @@ export function tableColumns<T>(
       total <= 10 &&
       !hasActiveColumnFilter(
         session.draft.columnFilter,
-        option.columns as unknown as SdTableColumn[],
+        leaves as unknown as SdTableColumnNormal[],
         session.draft.columnOperator,
       )
     );
-  const showIcon = !!session && filters?.view === 'query-bar' && !option.filter?.disabled;
-  for (const column of option.columns) {
-    if (column.hidden || column.invisible) continue;
-    const { field, title } = column;
+  const showIcon = filters.view === 'query-bar' && !option.filter?.disabled;
+  const sized = !!option.config?.visible || !!option.config?.resizable;
+  const header = (column: SdTableColumn<T>) =>
+    typeof column.title === 'object' && column.title.templateRef
+      ? column.title.templateRef({ column })
+      : columnLabel(column);
+  const leaf = (column: SdTableColumnNormal<T>): Column<T> => {
+    const { field } = column;
     const label = columnLabel(column);
-    const header = typeof title === 'object' && title.templateRef ? title.templateRef({ column }) : label;
     const align = column.align ?? (column.type === 'number' ? 'right' : 'left');
     const sortable = option.sort?.enable && column.sortable;
     const direction = request.orderBy === field ? request.orderDirection : undefined;
     const ariaSort = direction === 'ASC' ? 'ascending' : direction === 'DESC' ? 'descending' : 'none';
     const filterLabel = t('core.component.table.filter-by', { title: label });
-    const chipKey = showIcon ? filters?.columnKeys?.get(field) : undefined;
-    const filtering = !!chipKey && !!filters?.activeKeys?.has(chipKey);
-    columns.push({
+    const chipKey = showIcon ? filters.columnKeys?.get(field) : undefined;
+    const filtering = !!chipKey && !!filters.activeKeys?.has(chipKey);
+    const truncate = !!column.cell?.truncate?.enable;
+    const variable = widthVariable(leaves.findIndex((item) => item.field === field));
+    // A width the user sets is exact: the content of the column gives way, and a crowded table scrolls.
+    const exact = sized || (truncate && !!column.width);
+    const limits: CSSProperties = exact
+      ? {
+          boxSizing: 'border-box',
+          minWidth: `var(${variable}${column.minWidth ? ', ' + column.minWidth : ''})`,
+          maxWidth: `var(${variable}${truncate ? ', 240px' : column.maxWidth ? ', ' + column.maxWidth : ''})`,
+        }
+      : { minWidth: column.minWidth, maxWidth: column.maxWidth ?? (truncate ? '240px' : undefined) };
+    return {
       key: 'field:' + field,
-      width: column.width,
+      width: sized ? `var(${variable})` : column.width,
       align,
       fixed: column.fixed ? 'start' : undefined,
-      onHeaderCell: () => ({ 'aria-sort': sortable ? ariaSort : undefined }),
+      onHeaderCell: () => ({ 'aria-sort': sortable ? ariaSort : undefined, style: limits }),
+      onCell: () => ({
+        style: exact && column.width && !truncate ? { ...limits, overflowWrap: 'anywhere' } : limits,
+      }),
       title: (
-        <div className="sd-table__heading" data-align={align}>
-          {sortable ? (
-            <button
-              type="button"
-              className="sd-table__sort"
-              data-direction={direction}
-              onClick={() => update(sortRequest(request, field))}
-            >
-              {header}
-              {direction === 'DESC' ? (
-                <GlyphArrowDown aria-hidden="true" />
-              ) : (
-                <GlyphArrowUp aria-hidden="true" />
-              )}
-            </button>
-          ) : (
-            header
-          )}
-          {chipKey && (
-            <button
-              type="button"
-              className="sd-table__filter-trigger"
-              aria-label={filterLabel}
-              aria-haspopup="dialog"
-              data-active={filtering || undefined}
-              data-autoid={autoId ? autoId + '-filter-' + field : undefined}
-              onClick={() => filters?.openField?.(chipKey)}
-            >
-              {filtering ? <GlyphFunnelFilled aria-hidden="true" /> : <GlyphFunnel aria-hidden="true" />}
-            </button>
-          )}
-          {showFilter && session && !column.filter?.disabled && !column.hidden && (
-            <ColumnFilterControl
-              session={session}
-              column={column as unknown as SdTableColumn}
-              autoId={autoId ? autoId + '-filter-' + field : undefined}
+        <HeaderOnly>
+          <div className="sd-table__heading" data-align={align} data-sized={exact || undefined}>
+            {sortable ? (
+              <button
+                type="button"
+                className="sd-table__sort"
+                data-direction={direction}
+                onClick={() => update(sortRequest(request, field))}
+              >
+                <span className="sd-table__label">{header(column)}</span>
+                {direction === 'DESC' ? (
+                  <GlyphArrowDown aria-hidden="true" />
+                ) : (
+                  <GlyphArrowUp aria-hidden="true" />
+                )}
+              </button>
+            ) : (
+              <span className="sd-table__label">{header(column)}</span>
+            )}
+            {chipKey && (
+              <button
+                type="button"
+                className="sd-table__filter-trigger"
+                aria-label={filterLabel}
+                aria-haspopup="dialog"
+                data-active={filtering || undefined}
+                data-autoid={autoId ? autoId + '-filter-trigger-' + field : undefined}
+                onClick={() => filters.openField?.(chipKey)}
+              >
+                {filtering ? <GlyphFunnelFilled aria-hidden="true" /> : <GlyphFunnel aria-hidden="true" />}
+              </button>
+            )}
+            {showFilter && !column.filter?.disabled && (
+              <ColumnFilterControl
+                session={session}
+                column={column as unknown as SdTableColumnNormal}
+                autoId={autoId ? autoId + '-inline-' + field : undefined}
+              />
+            )}
+          </div>
+          {onResize && (
+            <ResizeHandle
+              variable={variable}
+              min={column.minWidth}
+              max={column.maxWidth}
+              onResize={(next) => onResize(field, next)}
             />
           )}
-        </div>
+        </HeaderOnly>
       ),
-      render: (_, row) => cell(row, column),
-    });
-  }
-  const commands = option.command?.commands ?? option.commands;
-  if (commands?.length) {
-    const actions: TableColumnType<TableRow<T>> = {
-      key: 'commands',
-      title: t('core.component.table.mobile.tools'),
-      render: (_, { item }) => (
-        <span className="sd-table__commands">
-          {commands.map((command, i) => {
-            const { hidden, disabled, title } = commandState(command, item);
-            if (hidden) return null;
-            return (
-              <Button
-                key={i}
-                type="link"
-                className="sd-table__link"
-                disabled={disabled}
-                onClick={() => command.click(item)}
-              >
-                {title}
-              </Button>
-            );
-          })}
-        </span>
-      ),
+      render: (_, row) => cell(row, column, truncate),
     };
-    if (option.command?.align === 'left') columns.unshift(actions);
-    else columns.push(actions);
-  }
-  return columns;
+  };
+  return layout.headers.map((column) =>
+    column.type === 'children'
+      ? {
+          key: 'group:' + column.field,
+          align: 'center',
+          title: (
+            <HeaderOnly>
+              <span className="sd-table__group">{header(column)}</span>
+            </HeaderOnly>
+          ),
+          fixed: column.fixed ? 'start' : undefined,
+          children: column.children.map(leaf),
+        }
+      : leaf(column),
+  );
 }

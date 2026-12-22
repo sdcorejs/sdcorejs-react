@@ -682,13 +682,13 @@ test('select footer activates with Tab and Enter, then Escape restores the field
 
 test('sort, filter and select across pages, then cascade a tree branch', async ({ page }) => {
   await page.goto('/#table');
-  const table = page.locator('.sd-table');
+  const table = page.locator('[data-autoid="components-table-customers"]');
   await expect(table.getByText('Nguyễn Hà')).toBeVisible();
   await table.getByRole('checkbox').nth(1).check();
   await table.getByRole('button', { name: 'Trang sau' }).click();
   await expect(table.getByText('An Bình')).toBeVisible();
   await table.getByRole('checkbox').nth(1).check();
-  await expect(page.locator('.feedback')).toContainText('2 / 4');
+  await expect(page.locator('.feedback').first()).toContainText('2 / 4');
   await table.getByText('Khách hàng', { exact: true }).click();
   await expect(table.getByText('An Bình')).toBeVisible();
   // A text filter applies on Enter or when the field is left, as in Angular.

@@ -8,23 +8,27 @@ import {
 } from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import type { SdTableFilterRequest, SdTableOptionPaginate } from './table.types.js';
-import type { TablePage } from './table-data.js';
+import { defaultPageSizes, type TablePage } from './table-data.js';
 
 export function TablePager<T>({
   page,
   request,
   update,
   option,
+  actions,
 }: {
   page?: TablePage<T>;
   request: SdTableFilterRequest<T>;
   option?: SdTableOptionPaginate;
   update: (next: SdTableFilterRequest<T>) => void;
+  /** Table actions before the pages. They stay when there is one page. */
+  actions?: ReactNode;
 }) {
   const { t } = useSdI18n();
   const { pageSize, pageNumber } = request;
-  if (option?.hidden || !page || (pageNumber === 0 && !page.hasMore)) return null;
-  const sizes = [...new Set([pageSize, ...(option?.pages ?? [20, 50, 100, 200])])]
+  if (option?.hidden || !page || (pageNumber === 0 && !page.hasMore))
+    return actions ? <div className="sd-table__pager">{actions}</div> : null;
+  const sizes = [...new Set([pageSize, ...(option?.pages ?? defaultPageSizes)])]
     .filter((n) => n > 0 && Number.isSafeInteger(n))
     .sort((a, b) => a - b);
   const last = page.total === undefined ? undefined : Math.max(0, Math.ceil(page.total / pageSize) - 1);
@@ -35,6 +39,7 @@ export function TablePager<T>({
   );
   return (
     <div className="sd-table__pager">
+      {actions}
       <span className="sd-table__range" aria-live="polite">
         {page.rows.length ? start + 1 : 0}–{start + page.rows.length}
         {page.total !== undefined && ' / ' + page.total}

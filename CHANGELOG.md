@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+Added to `SdTable`, ported from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. See [sd-table.md](projects/sdcorejs-react/components/table/sd-table.md).
+
+- **Setup by users** (`config.visible`): a window to show, hide, reorder, rename, fix and shorten columns, set their width, and pick the filter form and its fields. `key` keeps the choices in this browser.
+- **Resizing** (`config.resizable`, `config.onResize`, `minWidth`, `maxWidth`) and `filler`, an empty column that takes the space left over.
+- **Grouped columns** (`type: 'children'`), **details below a row** (`expand`), **row numbers** (`index`) and `cell.truncate`.
+- **Commands** with icons, menus (`children`), and `title`, `icon`, `disabled` and `hidden` as functions of the row.
+- **State in the address** (`syncQueryParams`), and `sdTableQueryParams` to build a link to a table.
+- **Kept filters**: `filter.key` and `filter.cacheable`.
+- `SdNavigationProvider` from `@sdcorejs/react/core` connects `syncQueryParams` of tables, tabs and anchors to the router of the application.
+
+Changed:
+
+- `data-autoid` of a filter under a column title is `…-inline-<field>`, and of the filter icon `…-filter-trigger-<field>`, as in Angular. Both were `…-filter-<field>`. Update tests that use them.
+- `SdTableColumn` can be a group now. Use `SdTableColumnNormal` where your code reads `cell`, `width` or `filter` of a column.
+
 ## 1.0.0 · First npm release
 
 The first version on npm. Install it with `npm install @sdcorejs/react antd@^6.7.4`. The repository is now `sdcorejs/sdcorejs-react` and the showcase is at https://sdcorejs.github.io/sdcorejs-react/. Changes since the 0.1.0-beta.0 preview follow.

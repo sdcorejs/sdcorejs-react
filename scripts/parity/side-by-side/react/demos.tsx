@@ -1,6 +1,7 @@
 // One demo per component. The Angular page has the same demos with the same names, properties and events.
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import * as lib from '@sdcorejs/react';
+import { tableOption } from '../angular/table-option.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -26,6 +27,20 @@ const change = (name: string) => (value: unknown) => {
 const navigate = (url: string) => history.pushState(null, '', url);
 const layout = ({ panels }: lib.SplitterLayoutState) =>
   panels.map(({ id, size, unit, collapsed }) => [id, Math.round(size * 1000) / 1000, unit, collapsed]);
+
+function Table({ option: own, sync }: Props) {
+  const option = useMemo(() => {
+    const built = tableOption(own ?? {}, on);
+    if (built.expand)
+      built.expand.templateRef = ({ item, data }: Props) => (
+        <p>
+          {item.code}: {data}
+        </p>
+      );
+    return built as unknown as lib.SdTableOption<Props>;
+  }, [own]);
+  return <lib.SdTable option={option} autoId="demo" syncQueryParams={sync} />;
+}
 
 const demos: Record<string, (props: Props) => React.ReactNode> = {
   view: (p) => <lib.SdView label={p.label} value={p.value} display={p.display} hyperlink={p.hyperlink} />,
@@ -300,6 +315,7 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
       onSdChange={(value) => on('change', value)}
     />
   ),
+  table: (p) => <Table {...p} />,
   tooltip: (p) => (
     <>
       <lib.SdTooltip content={p.content} position={p.position}>

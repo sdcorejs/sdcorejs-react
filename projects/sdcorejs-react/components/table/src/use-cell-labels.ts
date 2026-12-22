@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import { fieldValue } from './filter/filter-request.js';
-import type { SdTableColumn } from './table.types.js';
+import type { SdTableColumnNormal } from './table.types.js';
 import type { CellLabels } from './table-adapter.js';
 
 /**
  * Labels of `values` cells whose items come from a loader (called once), and of `lazy-values` cells through
  * `views` (called for values not known yet).
  */
-export function useCellLabels<T>(columns: readonly SdTableColumn<T>[], items: readonly T[]): CellLabels {
+export function useCellLabels<T>(
+  columns: readonly SdTableColumnNormal<T>[],
+  items: readonly T[],
+): CellLabels {
   const [labels, setLabels] = useState<CellLabels>(new Map());
   const requested = useRef(new Set<string>());
   const known = useRef(labels);

@@ -12,7 +12,7 @@ import { SdSelect } from '../../../../forms/select/index.js';
 import { useValueItems } from '../../../query-bar/src/chip-editor.js';
 import { FilterActions } from '../../../query-bar/src/filter-actions.js';
 import type { SdQueryField } from '../../../query-bar/src/query-bar.model.js';
-import type { SdTableColumn } from '../table.types.js';
+import type { SdTableColumnNormal } from '../table.types.js';
 import { columnOperators, isDefaultControlFilter } from './filter-request.js';
 import { readTableFilterField, tableColumnTitle, type TableFilterField } from './filter-fields.js';
 import type { SdTableSearchFilter } from './filter.types.js';
@@ -217,7 +217,7 @@ export function ColumnFilterControl({
   autoId,
 }: {
   session: TableFilterSession;
-  column: SdTableColumn;
+  column: SdTableColumnNormal;
   autoId?: string;
 }) {
   const { t } = useSdI18n();

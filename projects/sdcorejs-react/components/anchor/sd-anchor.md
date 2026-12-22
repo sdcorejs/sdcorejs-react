@@ -13,7 +13,7 @@ import { SdAnchor, SdAnchorItem } from '@sdcorejs/react/components/anchor';
 
 The component is the scrolling area. Give its parent a height. An `SdAnchorItem` can sit inside your own components.
 
-With `syncQueryParams` the current section is written to `anchor-<autoId>` in the address. Set `itemKey` so a link still points to the same section after the order changes.
+With `syncQueryParams` the current section is written to `anchor-<autoId>` in the address. Set `itemKey` so a link still points to the same section after the order changes. To let the router of the application own the address, use [`SdNavigationProvider`](../table/sd-table.md#state-in-the-address).
 
 The list hides below the tablet breakpoint. Set `hideNavOnMobile={false}` to keep it. While the list is hidden, the area itself takes the focus, so the keyboard can scroll it. A jump is instant when the system asks for reduced motion.
 
