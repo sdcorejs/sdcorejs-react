@@ -45,6 +45,15 @@ Added to `SdTree` since `1.0.0-beta.0`, ported from the same commit. See [sd-tre
 - **Commands** in a menu per row, and **actions** in a bar for the selected items.
 - `ref.reveal` opens the way to an item, also when `tree.onResolvePath` has to find it. `expand`, `collapse`, `reloadNode` and `focusNode` are new too.
 
+Files and documents, ported from the same commit:
+
+- [`SdUploadFile`](projects/sdcorejs-react/components/upload-file/sd-upload-file.md) for images and documents, with limits, another order, a viewer and a line form for table cells. `SdUploadFileProvider` tells the fields how to send, read and save files.
+- [`SdImportExcel`](projects/sdcorejs-react/components/import-excel/sd-import-excel.md): a dialog that reads an Excel file, shows the rows with errors and gives the right ones to the application. It needs the optional package `exceljs`.
+- [`SdPreviewImage`, `SdPreviewVideo` and `SdPreviewPdf`](projects/sdcorejs-react/components/preview/sd-preview.md). The PDF viewer has search, an outline, selectable text and printing. It needs the optional package `pdfjs-dist` 6.5.
+- [`SdFileExplorer`](projects/sdcorejs-react/components/file-explorer/sd-file-explorer.md): folders and files of any storage, with a tree, search, preview, upload, download, share links and moving.
+- [`SdEntityPicker`](projects/sdcorejs-react/forms/entity-picker/sd-entity-picker.md): a field for one or several entities, picked from a table with search.
+- [`SdAuditDiff`](projects/sdcorejs-react/components/audit-diff/sd-audit-diff.md): the changes between two versions of an object. `sdBuildAuditDiff` gives them as data.
+
 Also added since `1.0.0-beta.0`:
 
 - `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.

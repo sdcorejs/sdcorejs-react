@@ -348,6 +348,13 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 310px;
   }
+  .playbody.wide {
+    grid-template-columns: minmax(0, 1fr);
+    .panel {
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+  }
   .stage {
     display: grid;
     grid-template-rows: 1fr auto;

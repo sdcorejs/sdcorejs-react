@@ -349,6 +349,82 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
   ),
   table: (p) => <Table {...p} />,
   tree: (p) => <Tree {...p} />,
+  auditDiff: (p) => <lib.SdAuditDiff before={p.before} after={p.after} options={p.options} mode={p.mode} />,
+  importExcel: (p) => (
+    <lib.SdImportExcel
+      ref={ref as React.Ref<lib.SdImportExcelRef>}
+      option={p.option}
+      onClosed={() => on('closed')}
+    />
+  ),
+  previewImage: (p) => (
+    <lib.SdPreviewImage
+      ref={ref as React.Ref<lib.SdPreviewImageRef>}
+      items={p.items}
+      startIndex={p.startIndex}
+      loop={p.loop}
+      zoomable={p.zoomable}
+      onActiveIndexChange={(index) => on('index', index)}
+      onDownload={({ index, item }) => on('download', [index, item.name])}
+      onImageError={({ index }) => on('error', index)}
+    />
+  ),
+  uploadFile: (p) => (
+    <lib.SdUploadFile
+      ref={ref as React.Ref<lib.SdUploadFileRef>}
+      label="Tệp"
+      type={p.type}
+      max={p.max}
+      maxSize={p.maxSize}
+      maxWidth={p.maxWidth}
+      extensions={p.extensions}
+      required={p.required}
+      disabled={p.disabled}
+      upload={p.upload}
+      details={p.details}
+      download={p.download}
+      args={p.args}
+      model={p.model}
+      onModelChange={change('model')}
+      onFilesChanged={(files) =>
+        on(
+          'files',
+          files.map((file) => (file instanceof File ? 'file ' + file.name : file)),
+        )
+      }
+    />
+  ),
+  fileExplorer: (p) => (
+    <div style={{ width: p.width, height: 700 }}>
+      <lib.SdFileExplorer
+        ref={ref as React.Ref<lib.SdFileExplorerRef>}
+        option={p.option}
+        onOpen={({ item, path }) => on('open', [item.id, path.map(({ id }) => id)])}
+      />
+    </div>
+  ),
+  entityPicker: (p) => (
+    <lib.SdEntityPicker
+      ref={ref as React.Ref<lib.SdEntityPickerRef<Record<string, unknown>>>}
+      label="Nhân viên"
+      valueField="id"
+      displayField="name"
+      onAdd={() => on('add')}
+      provider={p.provider}
+      columns={p.columns}
+      pageSize={2}
+      multiple={p.multiple}
+      required={p.required}
+      readonly={p.readonly}
+      disabled={p.disabled}
+      viewed={p.viewed}
+      disabledEntity={p.disabledEntity}
+      model={p.model}
+      onModelChange={change('model')}
+      onSdChange={(value) => on('change', value)}
+      onLoadError={(error) => on('failed', (error as Error).message)}
+    />
+  ),
   tooltip: (p) => (
     <>
       <lib.SdTooltip content={p.content} position={p.position}>

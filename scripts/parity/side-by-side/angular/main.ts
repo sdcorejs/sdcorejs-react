@@ -12,6 +12,8 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { firstValueFrom, take, type Observable } from 'rxjs';
 import { provideSdCore } from '@sdcorejs/angular/core';
+import { sdBuildAuditDiff } from '@sdcorejs/angular/components/audit-diff';
+import { normalizePickerKeys } from '@sdcorejs/angular/forms/entity-picker';
 import { SdGlobalErrorHandler } from '@sdcorejs/angular/handlers';
 import { SdNoInternetInterceptor, SdUnauthorizedInterceptor } from '@sdcorejs/angular/interceptors';
 import { SdAuthService } from '@sdcorejs/angular/modules/auth';
@@ -108,6 +110,7 @@ void bootstrapApplication(App, {
       ...{ adaptLegacySdCacheCallbacks, SD_CACHE_DEFAULT_MAX_MEMORY_ENTRIES },
       ...{ SD_VIEWPORT_DEFAULT_BREAKPOINTS, sdNormalizeViewportBreakpoints },
       ...{ createSdUnsavedChangesCloseGuard, sdSerializeDataValue },
+      ...{ normalizePickerKeys, sdBuildAuditDiff },
       api: app.injector.get(SdApiService),
       cache: app.injector.get(SdCacheService),
       confirm: app.injector.get(SdConfirmService),

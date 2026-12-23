@@ -1,0 +1,811 @@
+@mixin ring {
+  &:focus-visible {
+    outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+    outline-offset: 2px;
+  }
+}
+// A bare button. Each part below gives it its own look.
+@mixin plain {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  @include ring;
+}
+.sd-upload-file {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--sd-text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+  &__counter,
+  &__rules,
+  &__meta,
+  &__none {
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  &__counter {
+    font-variant-numeric: tabular-nums;
+  }
+  &__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  &__error {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--sd-error-dark);
+    font-size: 13px;
+    line-height: 20px;
+    &[data-hidden] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  // Images
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 10px;
+    // Room for the round buttons on the corners.
+    padding: 8px 8px 4px 0;
+  }
+  &[data-align='center'] &__grid {
+    justify-content: center;
+  }
+  &__add {
+    @include plain;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: 1px dashed var(--sd-border-strong);
+    border-radius: var(--sd-control-radius);
+    color: var(--sd-primary);
+    transition:
+      background-color 120ms ease-out,
+      border-color 120ms ease-out;
+    &:hover {
+      border-color: var(--sd-primary);
+      background: var(--sd-primary-light);
+    }
+    &[data-kind='tile'] {
+      flex-direction: column;
+      gap: 4px;
+      width: var(--tile-width);
+      height: var(--tile-height);
+      padding: 4px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 500;
+      .anticon {
+        font-size: 20px;
+      }
+    }
+    &[data-kind='zone'] {
+      gap: 10px;
+      min-height: 56px;
+      margin-block-start: 4px;
+      padding: 12px 16px;
+      .anticon {
+        font-size: 20px;
+      }
+      strong {
+        font-weight: 500;
+      }
+    }
+    &[data-kind='inline'] {
+      width: 32px;
+      height: 32px;
+      border-style: solid;
+      border-color: var(--sd-border);
+    }
+  }
+  &__hint {
+    color: var(--sd-text-secondary);
+  }
+  &[data-over] &__add {
+    border-style: solid;
+    border-color: var(--sd-primary);
+    background: var(--sd-primary-light);
+  }
+  &[data-invalid] &__add {
+    border-color: var(--sd-error);
+  }
+  &__tile {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--tile-width);
+    height: var(--tile-height);
+    border-radius: var(--sd-control-radius);
+  }
+  &__open {
+    @include plain;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: inherit;
+    background: var(--sd-surface-muted);
+    // A white picture still has an edge.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sd-text) 12%, transparent);
+      pointer-events: none;
+      transition: background-color 120ms ease-out;
+    }
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    > .anticon {
+      color: var(--sd-text-secondary);
+      font-size: 22px;
+    }
+  }
+  &__tile:hover &__open::after {
+    background: rgb(0 0 0 / 16%);
+  }
+  &__tile[data-state='failed'] &__open {
+    flex-direction: column;
+    gap: 2px;
+    padding: 4px;
+    background: var(--sd-error-light);
+    color: var(--sd-error-dark);
+    > .anticon {
+      color: inherit;
+      font-size: 18px;
+    }
+  }
+  &__reason {
+    display: -webkit-box;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 13px;
+    font-weight: 500;
+    text-align: center;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  &__rest {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgb(20 21 24 / 62%);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  &__busy {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--sd-surface) 62%, transparent);
+    color: var(--sd-primary);
+    font-size: 20px;
+    pointer-events: none;
+  }
+  &__remove,
+  &__grip,
+  &__action {
+    @include plain;
+    display: grid;
+    flex: none;
+    place-items: center;
+    color: var(--sd-text-secondary);
+  }
+  &__tile &__remove,
+  &__tile &__grip {
+    position: absolute;
+    inset-block-start: -8px;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--sd-border);
+    border-radius: 50%;
+    background: var(--sd-surface);
+    font-size: 12px;
+  }
+  &__tile &__remove {
+    inset-inline-end: -8px;
+  }
+  &__tile &__grip {
+    inset-inline-start: -8px;
+  }
+  // The buttons of a tile come with the mouse or the focus. A finger has no hover, so there they always show.
+  @media (hover: hover) {
+    &__tile:not(:hover, :focus-within, [data-state='failed']) &__remove,
+    &__tile:not(:hover, :focus-within) &__grip {
+      opacity: 0;
+    }
+  }
+  @media (pointer: coarse) {
+    &__remove,
+    &__grip {
+      position: relative;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -9px;
+      }
+    }
+    // Inside of the tile they stay clear of the next one.
+    &__tile &__remove,
+    &__tile &__grip {
+      inset-block-start: 4px;
+      width: 24px;
+      height: 24px;
+    }
+    &__tile &__remove {
+      inset-inline-end: 4px;
+    }
+    &__tile &__grip {
+      inset-inline-start: 4px;
+    }
+  }
+  &__remove:hover {
+    border-color: var(--sd-error);
+    color: var(--sd-error-dark);
+  }
+  &__grip {
+    cursor: grab;
+    touch-action: none;
+  }
+  [data-held] {
+    opacity: 0.72;
+    outline: 1px dashed var(--sd-primary);
+    outline-offset: 2px;
+    cursor: grabbing;
+  }
+
+  // Documents
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-block-start: 4px;
+  }
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 6px 8px 6px 12px;
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-control-radius);
+    background: var(--sd-surface);
+    > .anticon {
+      color: var(--sd-error-dark);
+      font-size: 20px;
+    }
+    &[data-state='failed'] {
+      border-color: color-mix(in srgb, var(--sd-error) 45%, var(--sd-border));
+      .sd-upload-file__meta {
+        color: var(--sd-error-dark);
+      }
+    }
+  }
+  &__row &__remove,
+  &__action {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--sd-control-radius);
+    font-size: 16px;
+    &:hover {
+      background: var(--sd-surface-muted);
+    }
+  }
+  &__row &__grip {
+    width: 20px;
+    height: 32px;
+    margin-inline: -6px -4px;
+    border-radius: 4px;
+    font-size: 16px;
+  }
+  &__text {
+    flex: 1;
+    min-width: 0;
+  }
+  &__name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__row button#{&}__name {
+    @include plain;
+    display: block;
+    max-width: 100%;
+    text-align: start;
+    &:hover {
+      color: var(--sd-primary);
+      text-decoration: underline;
+    }
+  }
+  &__meta {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  &__icon {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    color: var(--sd-text-secondary);
+    font-size: 22px;
+    &[data-group='pdf'] {
+      color: #c5362b;
+    }
+    &[data-group='word'] {
+      color: #2b67c9;
+    }
+    &[data-group='excel'] {
+      color: #1c7f4b;
+    }
+    &[data-group='slides'] {
+      color: #c4571b;
+    }
+    &[data-group='image'],
+    &[data-group='video'],
+    &[data-group='audio'] {
+      color: #7c4dbd;
+    }
+    &[data-group='archive'] {
+      color: #8a6d1d;
+    }
+  }
+
+  // One line, for a table cell
+  &[data-variant='inline'] {
+    position: relative;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+  }
+  &__chip {
+    position: relative;
+    display: flex;
+    flex: 0 1 auto;
+    align-items: center;
+    min-width: 0;
+    max-width: 180px;
+    height: 32px;
+    box-sizing: border-box;
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-control-radius);
+    background: var(--sd-surface);
+    .sd-upload-file__open {
+      flex: 1;
+      gap: 6px;
+      min-width: 0;
+      padding-inline: 8px;
+      background: none;
+      &::after {
+        content: none;
+      }
+      > .anticon {
+        font-size: 16px;
+      }
+    }
+    .sd-upload-file__icon {
+      font-size: 16px;
+    }
+    .sd-upload-file__remove {
+      width: 24px;
+      height: 30px;
+      border-radius: inherit;
+      font-size: 14px;
+    }
+    &[data-image] {
+      flex: none;
+      .sd-upload-file__open {
+        width: 30px;
+        padding: 0;
+      }
+    }
+    &[data-state='failed'] {
+      border-color: var(--sd-error);
+      background: var(--sd-error-light);
+      color: var(--sd-error-dark);
+      .anticon {
+        color: inherit;
+      }
+    }
+  }
+  &__more {
+    @include plain;
+    flex: none;
+    min-width: 32px;
+    height: 32px;
+    padding-inline: 6px;
+    border-radius: var(--sd-control-radius);
+    background: var(--sd-surface-muted);
+    color: var(--sd-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+// The colors of the file types lose their contrast on a dark ground.
+[data-sd-theme='dark'] .sd-upload-file__icon,
+.sd-file-viewer .sd-upload-file__icon {
+  &[data-group='pdf'] {
+    color: #ff9c92;
+  }
+  &[data-group='word'] {
+    color: #9cc3ff;
+  }
+  &[data-group='excel'] {
+    color: #82d8a8;
+  }
+  &[data-group='slides'] {
+    color: #ffb183;
+  }
+  &[data-group='image'],
+  &[data-group='video'],
+  &[data-group='audio'] {
+    color: #cdb1ff;
+  }
+  &[data-group='archive'] {
+    color: #e2c66d;
+  }
+}
+
+// The viewer is dark in both themes: a photo stands out best there.
+.sd-file-viewer {
+  --ground: #141518;
+  --bar: #1c1e22;
+  --line: rgb(255 255 255 / 12%);
+  --ink: #f1f2f4;
+  --quiet: #b4b7bd;
+  --accent: #8ab8ff;
+  .ant-modal-container {
+    height: calc(100dvh - 48px);
+    max-height: none;
+    background: var(--ground);
+    color: var(--ink);
+  }
+  .ant-modal-body,
+  .sd-overlay-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    color: inherit;
+  }
+  &__frame {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    font-family: var(--sd-font-family);
+    font-size: 14px;
+    line-height: 20px;
+    button {
+      @include plain;
+      &:focus-visible {
+        outline-color: var(--accent);
+      }
+      &:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+    }
+    .sd-upload-file__icon {
+      color: var(--quiet);
+    }
+  }
+  &__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: 8px 12px 8px 16px;
+    border-block-end: 1px solid var(--line);
+    background: var(--bar);
+  }
+  &__title {
+    flex: 1;
+    min-width: 0;
+    strong,
+    span {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    strong {
+      font-weight: 500;
+    }
+    span {
+      color: var(--quiet);
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+  &__position {
+    color: var(--quiet);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  &__zoom,
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding-inline-start: 8px;
+    border-inline-start: 1px solid var(--line);
+  }
+  &__frame &__button {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--sd-control-radius);
+    font-size: 18px;
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 12%);
+    }
+  }
+  &__frame &__percent {
+    min-width: 52px;
+    height: 36px;
+    border-radius: var(--sd-control-radius);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+  }
+  &__stage {
+    position: relative;
+    display: grid;
+    flex: 1;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    min-height: 0;
+    overflow: hidden;
+    outline: none;
+    touch-action: pan-y;
+    user-select: none;
+    &[data-zoomed] {
+      cursor: grab;
+      touch-action: none;
+      &:active {
+        cursor: grabbing;
+      }
+    }
+    img,
+    iframe {
+      grid-area: 1 / 1;
+    }
+    img {
+      max-width: calc(100% - 144px);
+      max-height: calc(100% - 48px);
+      object-fit: contain;
+      pointer-events: none;
+      &[data-loading] {
+        opacity: 0;
+      }
+    }
+    iframe {
+      width: calc(100% - 144px);
+      height: 100%;
+      border: 0;
+      background: #fff;
+    }
+  }
+  &__stage:not(:active) img {
+    transition: transform 160ms ease;
+  }
+  &__state,
+  &__loading {
+    grid-area: 1 / 1;
+    z-index: 1;
+  }
+  &__loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    background: var(--bar);
+    animation: sd-file-viewer-late 1ms linear 200ms backwards;
+  }
+  &__state {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    max-width: 420px;
+    padding: 24px 72px;
+    color: var(--quiet);
+    text-align: center;
+    overflow-wrap: anywhere;
+    > .anticon,
+    .sd-upload-file__icon {
+      font-size: 40px;
+    }
+    strong {
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+    }
+  }
+  &__choices {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-block-start: 8px;
+  }
+  &__frame &__choices button {
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--sd-control-radius);
+    color: var(--ink);
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+    }
+  }
+  &__frame &__step {
+    position: absolute;
+    inset-block-start: calc(50% - 22px);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgb(28 30 34 / 82%);
+    font-size: 22px;
+    &:hover:not(:disabled) {
+      background: #34373d;
+    }
+    &[data-step='prev'] {
+      inset-inline-start: 14px;
+    }
+    &[data-step='next'] {
+      inset-inline-end: 14px;
+    }
+  }
+  &__strip {
+    position: relative;
+    display: flex;
+    flex: none;
+    gap: 8px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    border-block-start: 1px solid var(--line);
+    background: var(--bar);
+    > button {
+      display: grid;
+      flex: none;
+      place-items: center;
+      width: 56px;
+      height: 56px;
+      overflow: hidden;
+      border-radius: var(--sd-control-radius);
+      background: rgb(255 255 255 / 8%);
+      opacity: 0.72;
+      &:first-child {
+        margin-inline-start: auto;
+      }
+      &:last-child {
+        margin-inline-end: auto;
+      }
+      &:hover {
+        opacity: 1;
+      }
+      &[aria-current] {
+        opacity: 1;
+        box-shadow: inset 0 0 0 2px var(--accent);
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      &[aria-current] img {
+        padding: 3px;
+        box-sizing: border-box;
+        border-radius: inherit;
+      }
+    }
+  }
+}
+@keyframes sd-file-viewer-late {
+  from {
+    opacity: 0;
+  }
+}
+@media (max-width: 700px) {
+  .sd-file-viewer {
+    .ant-modal {
+      width: 100vw !important;
+      max-width: 100vw !important;
+      margin: 0;
+    }
+    .ant-modal-container {
+      height: 100dvh;
+      border-radius: 0;
+    }
+    &__bar {
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px;
+    }
+    // The name keeps the first line.
+    &__zoom {
+      order: 1;
+      flex-basis: 100%;
+      justify-content: center;
+      border: 0;
+    }
+    &__frame &__button,
+    &__frame &__percent {
+      min-width: 44px;
+      height: 44px;
+    }
+    &__stage {
+      img {
+        max-width: 100%;
+        max-height: 100%;
+      }
+      iframe {
+        width: 100%;
+      }
+    }
+    &__frame &__step {
+      inset-block-start: auto;
+      inset-block-end: 14px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-file-viewer__stage img {
+    transition: none !important;
+  }
+}

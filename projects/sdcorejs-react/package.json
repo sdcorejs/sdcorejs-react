@@ -281,6 +281,10 @@
       "types": "./dist/forms/inline-text/index.d.ts",
       "import": "./dist/forms/inline-text/index.js"
     },
+    "./forms/entity-picker": {
+      "types": "./dist/forms/entity-picker/index.d.ts",
+      "import": "./dist/forms/entity-picker/index.js"
+    },
     "./forms/tree-select": {
       "types": "./dist/forms/tree-select/index.d.ts",
       "import": "./dist/forms/tree-select/index.js"
@@ -341,6 +345,26 @@
       "types": "./dist/components/modal-resizable/index.d.ts",
       "import": "./dist/components/modal-resizable/index.js"
     },
+    "./components/audit-diff": {
+      "types": "./dist/components/audit-diff/index.d.ts",
+      "import": "./dist/components/audit-diff/index.js"
+    },
+    "./components/import-excel": {
+      "types": "./dist/components/import-excel/index.d.ts",
+      "import": "./dist/components/import-excel/index.js"
+    },
+    "./components/file-explorer": {
+      "types": "./dist/components/file-explorer/index.d.ts",
+      "import": "./dist/components/file-explorer/index.js"
+    },
+    "./components/preview": {
+      "types": "./dist/components/preview/index.d.ts",
+      "import": "./dist/components/preview/index.js"
+    },
+    "./components/upload-file": {
+      "types": "./dist/components/upload-file/index.d.ts",
+      "import": "./dist/components/upload-file/index.js"
+    },
     "./services/task": {
       "types": "./dist/services/task/index.d.ts",
       "import": "./dist/services/task/index.js"
@@ -365,11 +389,15 @@
   "peerDependencies": {
     "antd": "^6.7.4",
     "exceljs": "^4.4.0",
+    "pdfjs-dist": "^6.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "peerDependenciesMeta": {
     "exceljs": {
+      "optional": true
+    },
+    "pdfjs-dist": {
       "optional": true
     }
   },
