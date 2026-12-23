@@ -10,14 +10,31 @@ import type {
 import {
   createSearchMatcher,
   fieldValue,
+  hasActiveColumnFilter,
   matchesColumnFilter,
   type TableFilterDateTime,
 } from './filter/filter-request.js';
 import type { TableFilterState } from './filter/filter-fields.js';
 import { leafColumns, tableLayout } from './table-layout.js';
 
-export type TableRow<T> = { key: string; item: T; display: Map<string, string> };
-export type TablePage<T> = { rows: TableRow<T>[]; total?: number; hasMore: boolean };
+export type TableRow<T> = {
+  key: string;
+  item: T;
+  display: Map<string, string>;
+  /** The rows below a tree row that came with it. */
+  children?: TableRow<T>[];
+};
+export type TablePage<T> = {
+  rows: TableRow<T>[];
+  total?: number;
+  hasMore: boolean;
+  /** Every local row that passes the filter, on all pages. */
+  filtered?: TableRow<T>[];
+  /** A filter is on in a static tree: the row passes it, or a row below. */
+  keep?: (row: TableRow<T>) => boolean;
+  /** A required field is empty, so there was no read. */
+  unread?: boolean;
+};
 export const booleanText = <T>(column: SdTableColumnNormal<T>, value: boolean) => {
   const option = column.type === 'boolean' ? column.option : undefined;
   return value ? option?.displayOnTrue || 'True' : option?.displayOnFalse || 'False';
@@ -44,28 +61,55 @@ export function createRowKey() {
   };
 }
 
+/** The children in the data of a tree row. */
+function childItems<T extends object>(item: T, { tree }: SdTableOption<T>): T[] {
+  if (!tree) return [];
+  const value = fieldValue(item, (tree.loadType === 'static' && tree.childrenKey) || 'children');
+  return Array.isArray(value) ? value.filter((child) => !!child && typeof child === 'object') : [];
+}
+
 export async function prepareRows<T extends object>(
   items: T[],
   option: SdTableOption<T>,
   keyOf: ReturnType<typeof createRowKey>,
 ): Promise<TableRow<T>[]> {
   if (!Array.isArray(items)) throw new TypeError('Expected an array of rows.');
-  const keys = new Set<string>();
+  const known = new Map<string, TableRow<T>>();
   const transforms = leafColumns(option.columns).filter((c) => c.transform);
+  const add = (key: string, item: T) => {
+    const row: TableRow<T> = { key, item, display: new Map() };
+    known.set(key, row);
+    return row;
+  };
   const rows = items.map((item) => {
     const key = keyOf(item, option.rowKey);
-    if (keys.has(key)) throw new Error('Duplicate table row key.');
-    keys.add(key);
-    return { key, item, display: new Map<string, string>() };
+    if (known.has(key)) throw new Error('Duplicate table row key.');
+    return add(key, item);
   });
+  // A child that hangs in two places is one row, also in a circle.
+  const descend = (row: TableRow<T>) => {
+    const children = childItems(row.item, option);
+    if (!children.length) return;
+    row.children = children.map((item) => {
+      const key = keyOf(item, option.rowKey);
+      const old = known.get(key);
+      if (old) return old;
+      const child = add(key, item);
+      descend(child);
+      return child;
+    });
+  };
+  rows.forEach(descend);
   if (transforms.length)
     await Promise.all(
-      rows.map((row) =>
+      [...known.values()].map((row) =>
         Promise.all(
           transforms.map(async (column) => {
             try {
-              const value = await column.transform?.(fieldValue(row.item, column.field), row.item);
-              if (value !== undefined) row.display.set(column.field, value);
+              row.display.set(
+                column.field,
+                await column.transform!(fieldValue(row.item, column.field), row.item),
+              );
             } catch {
               /* A failed cell transform falls back to the raw value. */
             }
@@ -126,7 +170,19 @@ function sortable(value: unknown, type: SdTableColumnNormal['type']) {
   if (Array.isArray(value)) return value.join(', ');
   return String(value);
 }
-/** Filter, sort and slice a local collection with the same rules as the server request. */
+/** The row matches, or a row below it. */
+function subtreeMatcher<T>(matches: (row: TableRow<T>) => boolean) {
+  const known = new Map<TableRow<T>, boolean>();
+  return function keep(row: TableRow<T>): boolean {
+    const answer = known.get(row);
+    if (answer !== undefined) return answer;
+    known.set(row, false);
+    const result = matches(row) || !!row.children?.some((child) => keep(child));
+    known.set(row, result);
+    return result;
+  };
+}
+/** Filter, sort and slice a local collection with the same rules as the server request. Only the roots of a tree sort. */
 export function localPage<T>(
   rows: TableRow<T>[],
   option: SdTableOption<T>,
@@ -137,11 +193,15 @@ export function localPage<T>(
   const columns = leafColumns(option.columns);
   const filter = option.filter?.disabled ? undefined : option.filter;
   const matchesSearch = createSearchMatcher(filter?.search, request.search, dateTime);
-  const result = rows.filter(
-    (row) =>
-      matchesColumnFilter(row.item, columns, request.rawColumnFilter, request.columnOperator, dateTime) &&
-      (!matchesSearch || matchesSearch(row.item)),
-  );
+  const matches = (row: TableRow<T>) =>
+    matchesColumnFilter(row.item, columns, request.rawColumnFilter, request.columnOperator, dateTime) &&
+    (!matchesSearch || matchesSearch(row.item));
+  const keep =
+    option.tree?.loadType === 'static' &&
+    (matchesSearch || hasActiveColumnFilter(request.rawColumnFilter, columns, request.columnOperator))
+      ? subtreeMatcher(matches)
+      : undefined;
+  const result = rows.filter((row) => (keep ?? matches)(row));
   const column = columns.find((c) => c.field === orderBy);
   if (column && orderDirection) {
     const values = new Map(
@@ -161,6 +221,8 @@ export function localPage<T>(
     rows: result.slice(start, start + pageSize),
     total: result.length,
     hasMore: start + pageSize < result.length,
+    filtered: result,
+    keep,
   };
 }
 export function serverPage<T>(

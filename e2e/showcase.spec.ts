@@ -706,8 +706,8 @@ test('sort, filter and select across pages, then cascade a tree branch', async (
   await page.goto('/#tree');
   const root = page.getByRole('checkbox', { name: 'Việt Nam' });
   await root.click();
-  await expect(page.locator('.feedback')).toContainText('HAN');
-  await expect(page.getByRole('checkbox', { name: 'Huế' })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('.feedback').first()).toContainText('HAN');
+  await expect(page.getByRole('checkbox', { name: 'Huế' })).toBeChecked();
   await inspect(page);
 });
 
@@ -1633,20 +1633,20 @@ test('tree select preserves pending choices across filters and cancels without e
   const sales = dialog.getByRole('checkbox', { name: 'Kinh doanh' });
   const south = dialog.getByRole('checkbox', { name: 'Miền Nam' });
   await sales.click();
-  await expect(south).toHaveAttribute('aria-checked', 'true');
+  await expect(south).toBeChecked();
   const search = dialog.getByRole('textbox', { name: 'Tìm kiếm cây' });
   await search.fill('trung');
   await expect(south).toHaveCount(0);
-  await expect(dialog.getByRole('checkbox', { name: 'Miền Trung' })).toHaveAttribute('aria-checked', 'true');
+  await expect(dialog.getByRole('checkbox', { name: 'Miền Trung' })).toBeChecked();
   await inspect(page);
   await dialog.getByRole('button', { name: 'Xóa nội dung tìm kiếm' }).click();
   await expect(search).toHaveValue('');
-  await expect(south).toHaveAttribute('aria-checked', 'true');
+  await expect(south).toBeChecked();
   await search.press('Escape');
   await expect(field).toBeFocused();
   await expect(feedback).toContainText('onModelChange × 0');
   await field.press('Enter');
-  await expect(south).toHaveAttribute('aria-checked', 'false');
+  await expect(south).not.toBeChecked();
   await sales.click();
   await dialog.getByRole('button', { name: 'Áp dụng' }).click();
   await expect(field).toBeFocused();

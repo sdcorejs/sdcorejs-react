@@ -93,6 +93,7 @@ const bare = (tree) =>
 /** Run a scenario with Playwright. */
 export async function drive(page, scenario) {
   page.setDefaultTimeout(4000);
+  page.setDefaultNavigationTimeout(20_000);
   const steps = [];
   const labels = new Map();
   const send = async (method, name, props = {}, data = {}) => {

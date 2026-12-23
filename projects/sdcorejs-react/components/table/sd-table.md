@@ -7,15 +7,16 @@ Compared with `sd-table` in `versions/v19/projects/sdcorejs-angular/components/t
 | Source | React boundary and behavior | Checks or open work |
 | --- | --- | --- |
 | `table.component.ts`, `models/table-option.model.ts` | Required `option: SdTableOption<T>`. Local `items()` returns rows synchronously or asynchronously. Server `items(request, pagingReq)` returns a page. `autoId` scopes the host. | Load once per source, ignore old responses, reset on replacement. |
-| `models/table-column.model.ts`, `directives/sd-table-{cell,title}-def.directive.ts` | Typed nested fields. Header and cell `templateRef` become render functions. Transform is separate from raw values. | Check zero, false, missing, custom headers and cells. [Grouped columns](#grouped-columns) follow `085d4788d`. Badges and copy buttons remain open. |
+| `models/table-column.model.ts`, `directives/sd-table-{cell,title}-def.directive.ts` | Typed nested fields. Header and cell `templateRef` become render functions. Transform is separate from raw values. | Check zero, false, missing, custom headers and cells. [Grouped columns](#grouped-columns) and [badges, copy buttons and HTML](#badges-copy-buttons-and-html) follow `085d4788d`. |
 | `services/config.service.ts`, `components/config/`, `directives/sd-column-resize.directive.ts` | [Setup by users](#setup-by-users): a window for columns and filters, and widths by dragging. Stored per `key`. | Compared side by side with `085d4788d`. |
 | `services/table-query-params/` | [State in the address](#state-in-the-address): `syncQueryParams` and `sdTableQueryParams`. Same format as Angular. | Compared side by side with `085d4788d`. |
-| `configurations/table.configuration.ts`, `services/table-local/`, `table.component.html` | Filter first, stable sort with empty values last, slice last. Both `sort.enable` and `sortable` required. Default size 20, choices 20/50/100/200. | Verify page reset and input immutability. |
+| `configurations/table.configuration.ts`, `services/table-local/`, `table.component.html` | Filter first, stable sort with empty values last, slice last. Both `sort.enable` and `sortable` required. Default size 20, choices 20/50/100/200. | Verify page reset and input immutability. [Defaults for every table](#defaults-for-every-table) follow `085d4788d`. |
+| `services/tree.util.ts`, `services/table-aggregate.util.ts`, `services/table-reorder/`, `pipes/sd-{group,tree,aggregate-rows}.pipe.ts` | [Tree rows](#tree-rows), [row groups](#row-groups), [totals](#totals) and [another order of rows](#another-order-of-rows). | Compared side by side with `085d4788d`. |
 | `services/table-filter/`, `services/table-query-bar/`, `services/table-saved-filters/` | Server `onFilter(request, { searchValid })` prepares a request before the loader. Page numbers start at zero. SD orders use ASC/DESC. Default operators follow Angular. | [Filters](#filters) were ported again at `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. |
 | `services/table-paging/unknown-total.util.ts` | Explicit `paginate.total: 'unknown'` requires `hasMore`. Discard lookahead, stop on empty. | Check malformed results and avoid inferred totals. |
 | `models/table-item.model.ts`, `services/table-selection/` | Primitive `rowKey` field or row object identity. `selector.visible` opts in. Checkbox or single radio. `onSelect(row, selected)` and `onSelectAll(selected)` are separate. | Verify disabled rows, defaults, preservation across pages and fresh objects. |
 | `table.component.read-state.spec.ts`, `../../utilities/read-state/` | `onReadStateChange` reports TABLE snapshots. Only errors carry the original exception. Hide stale rows after failure. `hideReadError` suppresses the error UI. | Retry replays the failed snapshot. Verify race and unmount cleanup. |
-| `models/table-command.model.ts`, `table.component.scss` | [Commands](#commands) with icons and menus, and [details below a row](#details-below-a-row). Callbacks receive row data. Ant Table owns layout, with SD buttons, fields and pager controls. | Horizontal overflow on small screens unless [phone cards](#phone-cards) are configured. Row groups, tree rows, aggregates, reordering of rows and export remain open. |
+| `models/table-command.model.ts`, `table.component.scss` | [Commands](#commands) with icons and menus, and [details below a row](#details-below-a-row). Callbacks receive row data. Ant Table owns layout, with SD buttons, fields and pager controls. | Horizontal overflow on small screens unless [phone cards](#phone-cards) are configured. Export remains open. |
 
 The public models use React render types and `@sdcorejs/utils/models`. Private processing receives immutable inputs and creates the SD request and local page. The request hook owns loading, failure and invalidation. The adapter renders a controlled Ant Design 6 Table without a second sort or pagination pass. Applications own the loader and row persistence.
 
@@ -163,6 +164,26 @@ Nothing changes until the user presses Apply. A field that the user hides loses 
 
 Sorting and filtering belong to the children. In the setup window the group moves, hides and gets a new title as one. `request.visibledColumns` lists the children, not the group.
 
+### Badges, copy buttons and HTML
+
+```tsx
+{
+  field: 'status', type: 'values', title: 'Status',
+  option: { items: states, valueField: 'id', displayField: 'name' },
+  useBadge: (value, order, items) => ({ color: items.find((state) => state.id === value)?.color as Color }),
+  cell: { copiable: true },
+}
+```
+
+- `useBadge` shows the text of the cell in a round badge. `title` replaces the text, `type`, `icon`, `label` and `tooltip` work as in `SdBadge`. An empty cell without `title` has no badge and shows `--`. Return `undefined` for plain text. `items` are the items of a `values` column. They are empty until a loader has answered.
+- Boolean columns have a green or red badge without `useBadge`.
+- `click` makes the badge a button. The `tooltip` of the column wins over the one of the badge.
+- `transform` shows its text without a badge.
+- `cell.copiable` offers a button that copies the value of the field, not the text of the cell: `1234.5`, not `1,234.5`.
+- `htmlTemplate` of a column, or of a command in a menu, returns HTML. Scripts, event handlers, styles and unsafe addresses are removed. Prefer `cell.templateRef`.
+
+When one of these callbacks throws, the cell shows its plain text and the console names the column once.
+
 ### Details below a row
 
 ```tsx
@@ -176,9 +197,83 @@ expand: {
 
 A row opens after the promise of `onExpand` settles, and stays closed with a message when it fails. By default opening a row closes the other one. `always` shows the details of every row without a button and does not call `onExpand`. The buttons for details and icon commands stay in view while a wide table scrolls. On a phone they scroll with the row, to leave room for the data. Phone cards do not show details yet.
 
+### Tree rows
+
+```tsx
+const option: SdTableOption<Item> = {
+  type: 'local', rowKey: 'code', items: () => plan, columns,
+  tree: { loadType: 'static', childrenKey: 'children', defaultExpanded: 1 },
+};
+// or read the children when their row opens
+tree: { loadType: 'lazy', onExpandChildren: (item) => api.children(item.id), hasChildren: (item) => item.childCount > 0 }
+```
+
+- The button stands in the number column, or in the first column without row numbers. Numbers read `2`, `2.1`, `2.1.1`.
+- Only the roots are paged and sorted. Children keep the order of the data.
+- A filter on a static local tree also looks at the children. It shows the way to them, open, and brings the tree back as it was when the filter goes. A server table and a lazy tree filter the roots.
+- `defaultExpanded: true` opens every row, a number the levels above it. `maxDepth` is the deepest level that shows.
+- Lazy children are read once and kept until the table reads its rows again. A failed read closes the row again and goes to the console. An empty answer makes the row a leaf. The row itself is not changed.
+- Each row is selected on its own. A row in a closed branch stays selected.
+
+### Row groups
+
+```tsx
+group: { fields: ['team'], collapsible: true, selectable: (rows) => rows.length > 1 }
+```
+
+Rows of the page with the same values stand together under a heading, in the order in which each group first appears. The heading shows the values as their columns do, and the number of rows. `templateRef(context)` renders another heading, with `data`, `values`, `isExpanded`, `isSelected`, `indeterminate`, `toggleExpand` and `toggleSelect`. With a multiple selection the heading has a checkbox for its rows. `tree` and `group` do not go together: the tree wins.
+
+### Totals
+
+```tsx
+columns: [
+  { field: 'name', type: 'string', title: 'Item', aggregate: { templateRef: ({ kind }) => (kind === 'total' ? 'Total' : 'Subtotal') } },
+  { field: 'cost', type: 'number', title: 'Cost', aggregate: 'SUM' },
+  { field: 'due', type: 'date', title: 'Due', aggregate: (items) => earliest(items) },
+],
+aggregate: { scope: 'filtered', group: true, tree: { items: 'leaves', subtotal: true } },
+```
+
+A column with `aggregate` adds a total row. Number columns take `SUM`, `AVERAGE`, `COUNT`, `MIN` and `MAX`, dates `COUNT`, `MIN` and `MAX`, other columns `COUNT`. A function calculates from the raw rows. `templateRef` renders the result.
+
+- `scope: 'page'` (default) takes the rows of this page, `'filtered'` every row that passes the filter. A server table knows only its page: an operation then shows `--` and the console says why. A function still runs, with `isComplete: false`.
+- `group` adds a subtotal below each open group, `tree.subtotal` below the children of each open row.
+- `tree.items` picks what counts in a tree: the `leaves` (default), the `roots`, or `all` rows. Leaves that were not read yet show `--`.
+- Empty values, and text that is not a number, are left out. An average of nothing shows `--`.
+- On a phone each total has the title of its column.
+
+### Another order of rows
+
+```tsx
+rowReorder: { enabled: true, onChange: (rows, moved, from, to) => api.saveOrder(rows.map((row) => row.id)) }
+```
+
+Each row gets a handle. Drag it, or focus it, press Space, use the arrow keys and press Space again. Escape puts the row back. `onChange` runs once when the row is put down in another place. The new order wins over the sort until the next sort, filter or read. A row stays in its group, and a tree row moves with everything below it. Only roots have a handle. `disabled` gives a row a handle that cannot be used. The table keeps the order while it is open. Save it in `onChange`.
+
 ### Row numbers
 
 `index: { enabled: true }` adds a column that counts over all pages. `title` defaults to `#` and `width` to 50px.
+
+### Defaults for every table
+
+```tsx
+import { SD_TABLE_CONFIGURATION } from '@sdcorejs/react/components/table';
+
+<SD_TABLE_CONFIGURATION.Provider
+  value={[
+    {
+      paginate: { pageSize: 50, pages: [50, 100] },
+      filter: { mode: 'query-bar', operator: { list: { string: ['CONTAIN', 'EQUAL'] } } },
+      images: { dataEmpty: '/empty.svg' },
+    },
+    { key: 'legacy', filter: { operator: { list: { string: ['EQUAL'] } } } },
+  ]}
+>
+  <App />
+</SD_TABLE_CONFIGURATION.Provider>
+```
+
+What a table sets itself wins, field by field. Lists are replaced as a whole. `option.configurationKey: 'legacy'` puts the entry with that `key` over the one without a key. An unknown key uses the one without a key, and two entries with the same key are an error. `filter.operator` is for columns with `filter.operator.enable`: an empty list takes the choice away from that type. `images` stand above the message of a table without rows. An inline `value` is fine: the table reads again only when its content changes.
 
 ### Commands
 
@@ -266,7 +361,7 @@ A slot takes a column field, rendered as in the table, or `{ text }`. Pass a fun
 
 ### Current differences
 
-The adapter uses locale-aware number formatting, a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. Numbers align to the right unless the column sets `align`. A readable title is required for commands. Raw HTML rendering is excluded. Pass a cell render function for custom content.
+The adapter uses locale-aware number formatting, a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. Numbers align to the right unless the column sets `align`. A readable title is required for commands. Pass a cell render function for custom content.
 
 Where React differs from Angular `085d4788d` on purpose:
 
@@ -277,16 +372,26 @@ Where React differs from Angular `085d4788d` on purpose:
 - A stored setup survives a change of the option. Angular drops it when a column of the option changes, even its title.
 - A new title or another order of columns does not read again. Angular reads once.
 - A row that cannot be opened has a disabled button. In Angular the button does nothing.
+- A dragged row moves inside its group. Angular counts the headings as rows, so there another row moves, or none.
 - A width in the setup window takes px or another CSS unit. Other text clears it.
 - A query bar kept from an earlier visit gives way to the search bar when a required field cannot be shown in it.
+- Row numbers of a tree count on over the pages, and closing a group does not change them.
+- A lazy tree keeps its children in the table. Angular writes them into `children` of the row.
+- A row that hangs in two places of a tree shows once, also in a circle.
+- A row at `maxDepth` has no button.
+- The heading of a group shows its values as the columns do. Angular shows them as JSON. `group.selectable` works; Angular never reads it. The context has `data`, without `items`.
+- Callbacks of the selection also get selected rows in closed branches.
+- Rows can be moved with the keyboard, and `onChange` counts positions over open and closed groups alike.
+- Totals follow the language of the interface, with at most two decimals. `$implicit` of the aggregate context is not there: use `value`.
+- The copy button also offers zero and nested fields, and stands on the left in a column aligned to the right.
 
 Not ported from Angular `085d4788d`:
 
-- Export, and tree, group and aggregate rows. Reordering of rows.
+- Export.
 - The phone bottom sheet: phones use the query bar. Phone cards have no details below a row and no setup window.
-- `cacheValues` of `values` loaders, `SD_TABLE_CONFIGURATION`, `useBadge`, `copiable`, and `htmlTemplate` of commands.
+- `cacheValues` of `values` loaders, `option.loading` and `option.reload`, `style` (`rowCss`, `shadow`, `maxHeight`, `minHeight`) and footer templates. `loading` and `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION` go with them.
 - Reading a setup that the Angular table stored before version 3.14.
 
 The inline chip editor edits text and number fields; other types use the popover. Default icons are Lucide (`lucide-react`), where Angular defaults to Material.
 
-See `src/table.types.spec.ts`, `src/table-data.spec.ts`, `src/table-layout.spec.ts`, `src/table-setup.spec.tsx`, `src/table-columns.spec.tsx`, `src/table-sync.spec.tsx`, `src/table-url.spec.ts`, `src/filter/*.spec.ts`, `src/table.component.spec.tsx`, `src/table-query-bar.spec.tsx` and `src/table-cards.spec.tsx` for executable examples.
+See `src/table.types.spec.ts`, `src/table-data.spec.ts`, `src/table-layout.spec.ts`, `src/table-setup.spec.tsx`, `src/table-columns.spec.tsx`, `src/table-sync.spec.tsx`, `src/table-url.spec.ts`, `src/filter/*.spec.ts`, `src/table.component.spec.tsx`, `src/table-query-bar.spec.tsx`, `src/table-tree.spec.tsx`, `src/table-groups.spec.tsx`, `src/table-row-order.spec.tsx`, `src/table-content.spec.tsx`, `src/table.configuration.spec.tsx` and `src/table-cards.spec.tsx` for executable examples.

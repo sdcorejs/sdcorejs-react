@@ -7,6 +7,8 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type ReactNode,
+  type RefObject,
 } from 'react';
 import { Table, type TableProps } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
@@ -16,7 +18,7 @@ import { fieldFlag } from '../../../forms/models/src/field-flag.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { SdButton } from '../../button/index.js';
 import { GlyphSettings } from '../../icon/src/lucide.js';
-import type { SdTableProps } from './table.types.js';
+import type { SdTableGroupDefContext, SdTableProps } from './table.types.js';
 import {
   defaultPageSizes,
   fieldValue,
@@ -24,7 +26,14 @@ import {
   type TableRow,
   type TableStart,
 } from './table-data.js';
-import { cellRenderer, dataColumns, type CellContext } from './table-adapter.js';
+import {
+  aggregateFormat,
+  cellNumber,
+  cellRenderer,
+  cellText,
+  dataColumns,
+  type CellContext,
+} from './table-adapter.js';
 import {
   hasIconCommands,
   RowCommands,
@@ -33,17 +42,29 @@ import {
   useCommandHidden,
 } from './table-commands.js';
 import { HeaderCell, HeaderOnly, widthVariable } from './table-heading.js';
+import {
+  GroupHeading,
+  lineColumns,
+  TotalRow,
+  TreeCell,
+  type RowColumn,
+  type RowColumnGroup,
+} from './table-line-cells.js';
+import type { GroupLine, RowGroup, RowLine, TableLine } from './table-lines.js';
 import { columnWidths, hasCustomSetup, leafColumns, tableLayout, withColumnWidth } from './table-layout.js';
 import { TableSetup, tableFilterSetup, type TableSetupChange } from './table-setup.js';
 import { parseTableUrl, serializeTableUrl, tableUrlContext } from './table-url.js';
 import { TableCards, TableSort, usePhone } from './table-cards.js';
 import { TablePager } from './table-pager.js';
 import { TableQueryBar, useTableQueryContext } from './table-query-bar.js';
+import { useRowOrder } from './use-row-order.js';
 import { useTableData } from './use-table-data.js';
 import { useTableExpand } from './use-table-expand.js';
+import { useTableLines } from './use-table-lines.js';
 import { useTableSelection } from './use-table-selection.js';
 import { useBrowserReady, useTableStore } from './use-table-store.js';
 import { useCellLabels } from './use-cell-labels.js';
+import { useConfiguredOption } from './table.configuration.js';
 import { TableSearchBar } from './filter/filter-controls.js';
 import {
   isTableFilterFieldActive,
@@ -71,8 +92,10 @@ interface Opening<T> extends TableStart<T> {
 }
 
 /** Displays a local collection or a single remotely processed page of rows. */
-export function SdTable<T extends object>(props: SdTableProps<T>) {
-  const { option, ref, hideReadError } = props;
+export function SdTable<T extends object>(given: SdTableProps<T>) {
+  const { option, images } = useConfiguredOption(given.option);
+  const props = { ...given, option };
+  const { ref, hideReadError } = props;
   const autoId = props.autoId ? 'components-table-' + props.autoId : '';
   const i18n = useSdI18n();
   const { t } = i18n;
@@ -214,41 +237,118 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
     [],
   );
   const hintId = autoId ? autoId + '-required' : undefined;
-  function rowLabel(row: TableRow<T>, index: number) {
+  const { rows, lines, tree, groups, total, toggleGroup } = useTableLines({
+    option,
+    page,
+    view: data.view,
+    source: data.source,
+    offset,
+    columns: layout.shown,
+    dateTime,
+    prepare: data.prepare,
+  });
+  const numbers = new Map(lines.flatMap((line) => (line.kind === 'row' ? [[line.key, line.number]] : [])));
+  function rowLabel(row: TableRow<T>) {
     const label = option.mobile?.rowLabel?.(row.item);
     if (label) return label;
     const key = cards && option.rowKey ? fieldValue(row.item, option.rowKey) : undefined;
     return typeof key === 'string' && key
       ? key
-      : t('core.component.table.mobile.row', { index: offset + index + 1 });
+      : t('core.component.table.mobile.row', { index: numbers.get(row.key) ?? '' });
   }
-  const selection = useTableSelection(option, page, rowLabel);
+  const selection = useTableSelection({
+    option,
+    view: data.view,
+    rows,
+    shown: tree ? lines.flatMap((line) => (line.kind === 'row' ? [line.row] : [])) : rows,
+    label: rowLabel,
+  });
   const { selectedItems } = selection;
-  const pageRows = page?.rows;
-  const rows = useMemo(() => pageRows ?? [], [pageRows]);
-  const items = useMemo(() => rows.map((row) => row.item), [rows]);
-  const labels = useCellLabels(leaves, items);
+  const known = useCellLabels(
+    leaves,
+    useMemo(() => rows.map((row) => row.item), [rows]),
+  );
   const cellContext: CellContext = {
     toFormat: (value, format) => dateTime.toFormat(value as Date, format),
-    labels,
+    ...known,
   };
+  const format = aggregateFormat<T>(i18n, cellContext);
+  const list = useRef<HTMLElement>(null);
+  const order = useRowOrder({
+    option,
+    rows: page?.rows ?? [],
+    groups,
+    list,
+    label: rowLabel,
+    autoId,
+    reorder: data.reorder,
+  });
+  const treeControls = tree && {
+    autoId,
+    loading: ({ row }: { row: TableRow<T> }) => tree.loading(row),
+    toggle: ({ row, open }: { row: TableRow<T>; open: boolean }) => void tree.toggle(row, !open),
+  };
+  /** The values of a group, as their columns show them. */
+  function groupLabel({ values, rows: [first] }: RowGroup<T>) {
+    const texts = Object.entries(values).map(([field, value]) => {
+      const column = leaves.find((leaf) => leaf.field === field);
+      return column && first
+        ? cellText(first, column, value, cellNumber(i18n.locale), cellContext)
+        : typeof value === 'object'
+          ? ''
+          : String(value ?? '');
+    });
+    return texts.filter(Boolean).join(', ') || '—';
+  }
+  function heading({ group, open }: GroupLine<T>) {
+    const label = groupLabel(group);
+    const state = selection.stateOf(group.rows);
+    const context: SdTableGroupDefContext<T> = {
+      data: group.rows.map((row) => row.item),
+      key: group.key,
+      values: group.values,
+      isExpanded: open,
+      isSelected: state.all,
+      indeterminate: state.some,
+      toggleExpand: () => {
+        if (option.group?.collapsible) toggleGroup(group.key);
+      },
+      toggleSelect: () => selection.changeAll?.(group.rows),
+    };
+    const check = option.group?.selectable?.(context.data) === false ? null : selection.group;
+    return (
+      <GroupHeading
+        option={option}
+        context={context}
+        label={label}
+        check={check?.(group.rows, label)}
+        autoId={autoId}
+      />
+    );
+  }
   const activeKeys = queryBar ? tableActiveQueryKeys(session.draft, queryContext) : undefined;
   const hidden = useCommandHidden<T>();
   const expand = useTableExpand(option, rows, rowLabel, autoId);
   // Tools that stay in view at both ends would leave no room for the data on a phone.
   const end = phone ? undefined : ('end' as const);
-  type Columns = NonNullable<TableProps<TableRow<T>>['columns']>;
-  function tableColumns(): Columns {
+  const treeCell = (line: RowLine<T>, content: ReactNode) =>
+    treeControls && (
+      <TreeCell line={line} tree={treeControls} label={rowLabel(line.row)}>
+        {content}
+      </TreeCell>
+    );
+  type Columns = NonNullable<TableProps<TableLine<T>>['columns']>;
+  function rowColumns(): (RowColumn<T> | RowColumnGroup<T>)[] {
     const pinned = layout.shown.some((column) => column.fixed);
     // The columns before the data stay in place with it.
     const lead = pinned ? ('start' as const) : undefined;
     const commands = tableCommands(option);
     const left = option.command?.align === 'left';
-    const tools: Columns[number] = {
+    const tools: RowColumn<T> = {
       key: 'commands',
       title: t('core.component.table.mobile.tools'),
       fixed: left ? lead : hasIconCommands(commands) ? end : undefined,
-      render: (_, row) => (
+      render: (_, { row }) => (
         <RowCommands
           row={row}
           commands={shownCommands(commands, row, hidden)}
@@ -258,6 +358,18 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
     };
     const { index } = option;
     return [
+      ...(order
+        ? [
+            {
+              key: 'reorder',
+              title: '',
+              width: 40,
+              fixed: lead,
+              className: 'sd-table__reorder',
+              render: (_: unknown, line: RowLine<T>) => order.handle(line),
+            },
+          ]
+        : []),
       ...(selection.column
         ? [
             {
@@ -274,10 +386,11 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
               key: 'index',
               title: index.title ?? '#',
               width: index.width ?? '50px',
-              align: 'right' as const,
+              align: treeControls ? ('left' as const) : ('right' as const),
               fixed: lead,
               className: 'sd-table__index',
-              render: (_: unknown, __: TableRow<T>, position: number) => offset + position + 1,
+              render: (_: unknown, line: RowLine<T>) =>
+                treeControls ? treeCell(line, line.number) : line.number,
             },
           ]
         : []),
@@ -298,13 +411,15 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
         },
         context: cellContext,
         onResize: option.config?.resizable ? resize : undefined,
+        lead: treeControls && !index?.enabled ? treeCell : undefined,
       }),
       ...(option.filler?.enabled ? [{ key: 'filler', title: '', className: 'sd-table__filler' }] : []),
       ...(expand.column ? [{ ...expand.column, fixed: end }] : []),
       ...(commands.length && !left ? [tools] : []),
     ];
   }
-  const columns = cards ? [] : tableColumns();
+  const ownColumns = cards ? [] : rowColumns();
+  const columns: Columns = lineColumns(ownColumns, heading, format);
   // Fixed columns need the measured widths of a scrolling table. The content still wraps as without it.
   const scrolls = columns.some((column) => column.fixed);
   const sized = !!option.config?.visible || !!option.config?.resizable;
@@ -316,7 +431,7 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
     ),
   ) as CSSProperties;
   useImperativeHandle(ref, () => ({
-    dataItems: items,
+    dataItems: page?.rows.map((row) => row.item) ?? [],
     selectedItems,
     readState,
     getFilterRequest: copy,
@@ -346,6 +461,7 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
   const requiredHint = required.length
     ? t('core.component.query-bar.required', { label: required.join(', ') })
     : '';
+  const picture = requiredHint ? images?.filterRequired : filtered ? images?.filterEmpty : images?.dataEmpty;
   const message = busy ? (
     <span role="status">{t('core.component.data-state.loading.title')}</span>
   ) : failed ? (
@@ -355,14 +471,19 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
         <SdButton size="sm" type="outline" title={t('core.common.retry')} onClick={retryRead} />
       </div>
     )
-  ) : requiredHint ? (
-    <span role="status" id={hintId} className="sd-table__required-hint">
-      {requiredHint}
-    </span>
   ) : (
-    <span role="status">
-      {t(filtered ? 'core.component.table.no-results' : 'core.component.table.no-data')}
-    </span>
+    <>
+      {picture && <img className="sd-table__picture" src={picture} alt="" />}
+      {requiredHint ? (
+        <span role="status" id={hintId} className="sd-table__required-hint">
+          {requiredHint}
+        </span>
+      ) : (
+        <span role="status">
+          {t(filtered ? 'core.component.table.no-results' : 'core.component.table.no-data')}
+        </span>
+      )}
+    </>
   );
   const { selector } = option;
   const actions = selector?.actions?.filter((action) => !action.hidden) ?? [];
@@ -377,7 +498,8 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
       aria-busy={busy}
       data-cards={cards}
       data-grouped={layout.grouped || undefined}
-      style={widths}
+      data-reorderable={!!order || undefined}
+      style={tree ? { ...widths, ...({ '--sd-table-indent': tree.indent + 'px' } as CSSProperties) } : widths}
     >
       {filterOn && view === 'search-bar' && session.row && (
         <TableSearchBar session={session} autoId={autoId} />
@@ -425,35 +547,63 @@ export function SdTable<T extends object>(props: SdTableProps<T>) {
         </div>
       )}
       {cards ? (
-        rows.length ? (
+        lines.length ? (
           <TableCards
             option={option}
-            rows={rows}
+            lines={lines}
+            list={list as RefObject<HTMLUListElement | null>}
             cell={cellRenderer<T>(i18n, autoId, cellContext)}
             choice={selection.choice}
             selected={selection.has}
             label={rowLabel}
             hidden={hidden}
+            tree={treeControls}
+            heading={heading}
+            handle={order?.handle}
+            held={order?.held}
+            total={total}
+            format={format}
           />
         ) : (
           <div className="sd-table__empty">{message}</div>
         )
       ) : (
-        <div className="sd-table__scroll">
+        <div className="sd-table__scroll" ref={list as RefObject<HTMLDivElement | null>}>
           <Table
             columns={columns}
             components={headerCell}
             expandable={expand.expandable}
             scroll={scrolls ? { x: '100%' } : undefined}
             tableLayout="auto"
-            dataSource={rows}
+            dataSource={lines}
             pagination={false}
             rowKey="key"
             size="small"
-            rowClassName={(row) => (selection.has(row) ? 'sd-table__row--selected' : '')}
+            rowClassName={(line) =>
+              line.kind !== 'row'
+                ? 'sd-table__row--' + line.kind
+                : selection.has(line.row)
+                  ? 'sd-table__row--selected'
+                  : ''
+            }
+            onRow={(line) => {
+              if (line.kind !== 'row') return {};
+              const attributes: Record<string, unknown> = {
+                'data-level': tree && line.level,
+                'data-reorder': order && !line.level ? line.key : undefined,
+                'data-held': order?.held === line.key || undefined,
+              };
+              return attributes;
+            }}
+            summary={total && (() => <TotalRow columns={ownColumns} cells={total} format={format} />)}
             locale={{ emptyText: <div className="sd-table__empty">{message}</div> }}
           />
         </div>
+      )}
+      {order && (
+        <span className="sd-table__live" role="status">
+          {order.message}
+        </span>
       )}
       <TablePager
         option={option.paginate}

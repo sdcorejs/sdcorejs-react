@@ -24,7 +24,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdModal](../../projects/sdcorejs-react/components/modal/sd-modal.md) maps its named widths to fixed pixels in place of viewport percentages. The footer of the modal and drawer aligns its actions to the right and offers a slot for an action on the other side.
 
-[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. Export, tree, group and aggregate rows and reordering of rows are not ported. Phone cards need an explicit `mobile.template`. Angular derives them from the columns.
+[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. A dragged row moves inside its group. Angular counts the group headings as rows, so there another row moves, or none. Export is not ported yet. Phone cards need an explicit `mobile.template`. Angular derives them from the columns.
 
 ## Layout and progress
 
@@ -89,6 +89,10 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 ## Inline editors
 
 [SdInlineText](../../projects/sdcorejs-react/forms/inline-text/sd-inline-text.md) accepts a React control snapshot in place of the Angular form subscription. It localizes its clear action, supports keyboard activation with focus restoration and ignores Enter while composing. A disabled owner locks the editor. Its native input is shared with SdInput, which keeps the suffix slot in inline mode. The inline clear action emits an empty string. The standard clear action and ref method keep null.
+
+## Tree
+
+[SdTree](../../projects/sdcorejs-react/components/tree/sd-tree.md#differences-from-angular-085d4788d) uses render functions for rows and for the empty state. A press on a row without `navigation` selects its item. The deprecated `selectionActionViews` and `errorMessage` are left out.
 
 ## Tree selection
 

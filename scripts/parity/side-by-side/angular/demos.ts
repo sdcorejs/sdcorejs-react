@@ -11,6 +11,7 @@ import { SdSplitterComponent, SdSplitterPanelComponent } from '@sdcorejs/angular
 import { SdStep, SdStepper } from '@sdcorejs/angular/components/stepper';
 import { SdTab, SdTabGroup } from '@sdcorejs/angular/components/tab';
 import { SdTable, SdTableExpandDefDirective } from '@sdcorejs/angular/components/table';
+import { SdTree } from '@sdcorejs/angular/components/tree';
 import { SdView } from '@sdcorejs/angular/components/view';
 import { SdWindow } from '@sdcorejs/angular/components/window';
 import {
@@ -24,6 +25,7 @@ import {
 import { SdInputNumber } from '@sdcorejs/angular/forms/input-number';
 import { SdTime } from '@sdcorejs/angular/forms/time';
 import { tableOption } from './table-option';
+import { treeOption } from './tree-option';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -57,6 +59,7 @@ type Props = Record<string, any>;
     SdTableExpandDefDirective,
     SdTime,
     SdTooltipDirective,
+    SdTree,
     SdView,
     SdWindow,
   ],
@@ -311,6 +314,9 @@ type Props = Record<string, any>;
           </ng-template>
         </sd-table>
       }
+      @case ('tree') {
+        <sd-tree #ref [option]="$any(tree())" />
+      }
       @case ('tooltip') {
         <button type="button" [sdTooltip]="p['content']" [sdTooltipPosition]="p['position'] ?? 'bottom'">
           Nút
@@ -342,6 +348,10 @@ export class Demo {
   readonly events: unknown[] = [];
   readonly table = computed(() =>
     tableOption(this.props()['option'] ?? {}, (name, value) => this.on(name, value)),
+  );
+
+  readonly tree = computed(() =>
+    treeOption(this.props()['option'] ?? {}, (name, value) => this.on(name, value)),
   );
 
   on(name: string, value?: unknown) {

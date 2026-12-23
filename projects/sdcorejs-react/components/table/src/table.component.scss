@@ -40,6 +40,147 @@
       padding: 12px 16px;
       background: var(--sd-surface-subtle, #f4f6f9);
     }
+    // The roots of a tree stand out, and the levels below get darker again step by step.
+    .ant-table-tbody > tr {
+      &[data-level='0'] > td {
+        font-weight: 500;
+      }
+      &[data-level='0']:not(.sd-table__row--selected, :hover) > td {
+        background: color-mix(in srgb, var(--sd-surface-subtle, #f4f6f9) 45%, var(--sd-surface, white));
+      }
+      &[data-level='2']:not(.sd-table__row--selected, :hover) > td {
+        background: color-mix(in srgb, var(--sd-surface-subtle, #f4f6f9) 30%, var(--sd-surface, white));
+      }
+      &[data-level='3']:not(.sd-table__row--selected, :hover) > td {
+        background: color-mix(in srgb, var(--sd-surface-subtle, #f4f6f9) 60%, var(--sd-surface, white));
+      }
+      &[data-held] > td {
+        background: var(--sd-primary-light, #e8f0fe);
+      }
+      &.sd-table__row--group > td {
+        padding-block: 6px;
+        background: var(--sd-surface-subtle, #f4f6f9);
+        border-block: 1px solid var(--sd-border, #e1e7ee);
+      }
+      &.sd-table__row--subtotal > td {
+        border-block-start: 1px solid var(--sd-border, #e1e7ee);
+      }
+    }
+    .sd-table__row--subtotal > td,
+    .sd-table__total > td {
+      background: color-mix(in srgb, var(--sd-surface-subtle, #f4f6f9) 60%, var(--sd-surface, white));
+      font-weight: 500;
+    }
+    .sd-table__total > td {
+      border-block: 1px solid var(--sd-border, #e1e7ee);
+      border-block-end: 0;
+    }
+    .sd-table__reorder {
+      padding-inline: 8px 0;
+    }
+  }
+  // Row groups: the checkbox stands under the checkboxes of the rows.
+  &__group-row {
+    position: sticky;
+    inset-inline-start: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 28px;
+  }
+  &__group-count {
+    color: var(--sd-text-secondary, #475569);
+  }
+  .sd-table__group-cell.ant-table-cell {
+    padding-inline-start: 16px;
+  }
+  &[data-reorderable] .sd-table__group-cell.ant-table-cell {
+    padding-inline-start: 56px;
+  }
+  // Tree rows: the indent, a slot for the button and the content
+  &__tree {
+    display: flex;
+    align-items: flex-start;
+    padding-inline-start: calc(var(--sd-table-level) * var(--sd-table-indent, 20px));
+  }
+  &__tree-content {
+    flex: 1;
+    min-width: 0;
+  }
+  &__index &__tree-content {
+    white-space: nowrap;
+  }
+  &__tree-slot {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-block: -1px;
+    margin-inline-end: 4px;
+  }
+  &__tree-toggle,
+  &__handle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 16px;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: -1px;
+    }
+    &:disabled {
+      cursor: default;
+    }
+    @media (pointer: coarse) {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  @media (pointer: coarse) {
+    &__tree-slot {
+      width: 40px;
+      height: 40px;
+      margin-block: -9px;
+    }
+  }
+  &__handle {
+    margin-block: -2px;
+    touch-action: none;
+    &:not(:disabled) {
+      cursor: grab;
+    }
+    &:disabled {
+      opacity: 0.4;
+    }
+    [data-held] & {
+      color: var(--sd-primary, #1554d1);
+      cursor: grabbing;
+    }
+  }
+  &__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   // Two header rows: the titles of the columns line up under their groups.
   &[data-grouped] .ant-table-thead > tr > th {
@@ -81,6 +222,38 @@
     user-select: none;
   }
   // Long text on one line
+  // HTML of the application: no room of its own, so rows keep their height.
+  &__html {
+    overflow-wrap: anywhere;
+    > :first-child {
+      margin-block-start: 0;
+    }
+    > :last-child {
+      margin-block-end: 0;
+    }
+    &--link {
+      cursor: pointer;
+      &:focus-visible {
+        outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+        outline-offset: 1px;
+      }
+    }
+  }
+  // Numbers end at the right edge, so their copy button stands on the other side.
+  .sd-table__copy--end {
+    > .sd-hover-copy__button {
+      inset-inline: 4px auto;
+    }
+    @media (hover: none) {
+      padding-inline: 32px 0;
+    }
+  }
+  &__picture {
+    display: block;
+    max-width: min(240px, 100%);
+    max-height: 160px;
+    margin: 0 auto 12px;
+  }
   &__cut {
     display: block;
     overflow: hidden;
@@ -152,7 +325,7 @@
       }
     }
   }
-  &__label {
+  [data-sized] &__label {
     display: inline-block;
     min-width: 0;
     overflow: hidden;
@@ -431,7 +604,11 @@
     & + & {
       border-block-start: 1px solid var(--sd-border, #e1e7ee);
     }
-    &[data-selected='true'] {
+    &[data-level] {
+      padding-inline-start: calc(8px + var(--sd-table-level) * 16px);
+    }
+    &[data-selected='true'],
+    &[data-held] {
       background: var(--sd-primary-light, #e8f0fe);
     }
     > .ant-checkbox-wrapper,
@@ -439,6 +616,24 @@
       min-width: 24px;
       min-height: 24px;
     }
+  }
+  &__card-group {
+    padding: 8px 16px;
+    border-block: 1px solid var(--sd-border, #e1e7ee);
+    background: var(--sd-surface-subtle, #f4f6f9);
+    &:first-child {
+      border-block-start: 0;
+    }
+  }
+  &__card-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 12px 16px;
+    border-block-start: 1px solid var(--sd-border, #e1e7ee);
+    background: color-mix(in srgb, var(--sd-surface-subtle, #f4f6f9) 60%, var(--sd-surface, white));
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
   }
   &__card-body {
     flex: 1;
