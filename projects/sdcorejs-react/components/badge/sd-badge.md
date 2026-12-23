@@ -15,4 +15,4 @@ import { SdBadge } from '@sdcorejs/react/components/badge';
 <SdBadge type="round" title={120} tooltip="Unread" />
 ```
 
-Ant Design handles tooltips and common glyphs. For other names, load a Material font in the application and pass its `fontSet`. Lucide registration and exact Material geometry remain open. See [picker](sd-badge-picker.md).
+`icon` takes a Material or Lucide name. For a name outside the built-in set, register the icon in [SdIconProvider](../../modules/icon/sd-icon.md#provider), or load a Material font and pass its `fontSet`. See [picker](sd-badge-picker.md).

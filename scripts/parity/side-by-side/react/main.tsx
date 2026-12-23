@@ -1,5 +1,5 @@
 // One page with the React library. It offers the same `window.sd` as the Angular page next to it.
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import * as lib from '@sdcorejs/react';
@@ -42,7 +42,11 @@ let format: lib.SdFormat;
 const read = (value: unknown) =>
   typeof value === 'object' && value && 'subscribe' in value && 'value' in value ? value.value : value;
 
+let page = new lib.SdPermissionService({ loadPermissions: () => [] });
+let replace: (service: lib.SdPermissionService) => void = () => {};
+
 function App() {
+  const [permission, setPermission] = useState(page);
   const current = lib.useSdFormat();
   const all = lib.useSdServices();
   const handler = lib.useSdGlobalErrorHandler();
@@ -54,11 +58,14 @@ function App() {
       ...{ api, cache, confirm, excel, loading, notify, storage, task, unsaved, handler },
       viewport: () => viewport.value,
     });
+    replace = setPermission;
     document.documentElement.dataset.ready = 'true';
   }, [current, all, handler]);
   return (
     <main id="stage">
-      <Demo />
+      <lib.SdPermissionProvider service={permission}>
+        <Demo />
+      </lib.SdPermissionProvider>
     </main>
   );
 }
@@ -67,6 +74,26 @@ Object.assign(window, {
   sd: {
     ...lib,
     ...{ events, ref: demoRef, show, patch },
+    permission: (configuration: lib.ISdPermissionConfiguration) => {
+      const service = new lib.SdPermissionService(configuration);
+      return Object.assign(service, { page: service.canActivateChild });
+    },
+    pagePermission: (configuration: lib.ISdPermissionConfiguration) => {
+      page = new lib.SdPermissionService(configuration);
+      replace(page);
+      return page;
+    },
+    auth: (configuration: lib.ISdAuthConfiguration) => {
+      const service = new lib.SdAuthService(configuration);
+      service.connect();
+      const { signout, changePassword, onSignout } = service;
+      return {
+        ...{ signout, changePassword, onSignout },
+        user: () => service.authInfo.value,
+        auth: (url: string) => service.canActivate('auth', url),
+        portal: (url: string) => service.canActivate('portal', url),
+      };
+    },
     read,
     watch: (source: lib.SdValueObserver<unknown>, listen: (value: unknown) => void) =>
       source.subscribe(listen),

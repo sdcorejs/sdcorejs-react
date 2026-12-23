@@ -1,0 +1,35 @@
+.sd-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--sd-icon-size);
+  height: var(--sd-icon-size);
+  color: inherit;
+  font-size: var(--sd-icon-size);
+  line-height: 1;
+  vertical-align: middle;
+  @each $color in primary, secondary, info, success, warning, error {
+    &[data-color='#{$color}'] {
+      color: var(--sd-#{$color});
+    }
+  }
+  // Text contrast: the plain secondary and warning colors are backgrounds.
+  &[data-color='secondary'] {
+    color: var(--sd-text-secondary);
+  }
+  &[data-color='warning'] {
+    color: var(--sd-warning-dark);
+  }
+  svg {
+    display: block;
+  }
+  // The class of the font sets 24px. The size comes from the icon.
+  .sd-icon__font {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+    font-size: inherit;
+    line-height: 1;
+  }
+}

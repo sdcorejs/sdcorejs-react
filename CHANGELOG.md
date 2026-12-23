@@ -54,6 +54,15 @@ Files and documents, ported from the same commit:
 - [`SdEntityPicker`](projects/sdcorejs-react/forms/entity-picker/sd-entity-picker.md): a field for one or several entities, picked from a table with search.
 - [`SdAuditDiff`](projects/sdcorejs-react/components/audit-diff/sd-audit-diff.md): the changes between two versions of an object. `sdBuildAuditDiff` gives them as data.
 
+Sign-in, permissions and saved views, ported from the same commit:
+
+- [`SdPermissionProvider`, `SdPermission` and `SdPermissionGuard`](projects/sdcorejs-react/modules/permission/sd-permission.md) show parts and pages by the permission codes of the user, from one or several sources.
+- [`SdAuthProvider`, `SdAuthGuard` and `SdPortalGuard`](projects/sdcorejs-react/modules/auth/sd-auth.md) connect the sign-in of the application.
+- [`SdKeycloakProvider` and `SdKeycloakInterceptor`](projects/sdcorejs-react/modules/keycloak/sd-keycloak.md) sign in with Keycloak and send the token to chosen addresses. They need the optional package `keycloak-js` 26.
+- [`SdIcon` and `SdIconProvider`](projects/sdcorejs-react/modules/icon/sd-icon.md): icons by name, your own Lucide icons, other names, sizes and lines for the whole application.
+- [`SdViewTabs`](projects/sdcorejs-react/components/view-tabs/sd-view-tabs.md): saved views above a list, with counts. Users save, rename, share and delete their own.
+- [`SdAutoidInspector`](projects/sdcorejs-react/components/autoid-inspector/sd-autoid-inspector.md) lists the test IDs of a page, finds missing and repeated ones and exports them for test authors.
+
 Also added since `1.0.0-beta.0`:
 
 - `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.

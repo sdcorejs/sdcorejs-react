@@ -2,6 +2,7 @@
 import { Component, computed, signal, viewChild } from '@angular/core';
 import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
 import { SdAuditDiff } from '@sdcorejs/angular/components/audit-diff';
+import { SdAutoidInspector } from '@sdcorejs/angular/components/autoid-inspector';
 import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
 import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
 import { SdImportExcel } from '@sdcorejs/angular/components/import-excel';
@@ -24,6 +25,7 @@ import { SdTree } from '@sdcorejs/angular/components/tree';
 import { SdFileExplorer, type SdFileExplorerOpenEvent } from '@sdcorejs/angular/components/file-explorer';
 import { SdUploadFile } from '@sdcorejs/angular/components/upload-file';
 import { SdView } from '@sdcorejs/angular/components/view';
+import { SdViewTabs } from '@sdcorejs/angular/components/view-tabs';
 import { SdWindow } from '@sdcorejs/angular/components/window';
 import {
   SdDesktopDirective,
@@ -35,7 +37,10 @@ import {
 } from '@sdcorejs/angular/directives';
 import { SdEntityPicker } from '@sdcorejs/angular/forms/entity-picker';
 import { SdInputNumber } from '@sdcorejs/angular/forms/input-number';
+import { SdIcon } from '@sdcorejs/angular/modules/icon';
+import { SdPermissionDirective } from '@sdcorejs/angular/modules/permission';
 import { SdTime } from '@sdcorejs/angular/forms/time';
+import { SdSafeHtmlPipe } from '@sdcorejs/angular/pipes';
 import { tableOption } from './table-option';
 import { treeOption } from './tree-option';
 
@@ -48,6 +53,7 @@ type Props = Record<string, any>;
     SdAnchor,
     SdAnchorItem,
     SdAuditDiff,
+    SdAutoidInspector,
     SdBreadcrumb,
     SdButton,
     SdButtonItem,
@@ -55,13 +61,16 @@ type Props = Record<string, any>;
     SdEntityPicker,
     SdHoverCopyDirective,
     SdHrefDirective,
+    SdIcon,
     SdImportExcel,
     SdInputNumber,
     SdJobProgress,
     SdMobileDirective,
     SdModal,
+    SdPermissionDirective,
     SdPreviewImage,
     SdQuickAction,
+    SdSafeHtmlPipe,
     SdScrollDirective,
     SdSection,
     SdSectionItem,
@@ -82,6 +91,7 @@ type Props = Record<string, any>;
     SdFileExplorer,
     SdUploadFile,
     SdView,
+    SdViewTabs,
     SdWindow,
   ],
   template: `
@@ -442,6 +452,45 @@ type Props = Record<string, any>;
       }
       @case ('href') {
         <a [sdHref]="p['url']">Liên kết</a>
+      }
+      @case ('permission') {
+        <span *sdPermission="p['code']; key: p['source']">Được phép</span>
+      }
+      @case ('icon') {
+        <sd-icon
+          [name]="p['name']"
+          [size]="p['size']"
+          [color]="p['color']"
+          [ariaLabel]="p['ariaLabel'] ?? null"
+          fontSet="lucide"
+        />
+      }
+      @case ('viewTabs') {
+        <sd-view-tabs
+          #ref
+          autoId="demo"
+          ariaLabel="Đơn hàng"
+          controls="list"
+          [views]="p['views']"
+          [selectedId]="p['selectedId'] ?? null"
+          [current]="p['current'] ?? null"
+          [counts]="p['counts']"
+          [count]="p['count']"
+          [storeKey]="p['storeKey']"
+          [store]="p['store']"
+          [shareScopes]="p['shareScopes'] ?? []"
+          [maxVisible]="p['maxVisible'] ?? 6"
+          (selectedIdChange)="change('selectedId', $event)"
+          (sdChange)="on('opened', $event.id)"
+          (sdSaved)="on('saved', $event)"
+          (sdRemoved)="on('removed', $event)"
+          (sdStoreError)="on('failed', [$event.action, $any($event.error).message])"
+        />
+        <div id="list">Danh sách</div>
+      }
+      @case ('inspector') {
+        <div [innerHTML]="p['html'] | sdSafeHtml: true"></div>
+        <sd-autoid-inspector #ref [config]="p['config']" [disabled]="p['disabled'] ?? false" />
       }
       @case ('device') {
         <span *sdDesktop>Máy bàn</span>
