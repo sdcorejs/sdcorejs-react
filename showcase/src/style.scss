@@ -839,6 +839,54 @@ body {
 .demo-grid {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
+.stage-inner > .tabs-demo {
+  height: 420px;
+  border: 1px solid var(--sd-border);
+  border-radius: 10px;
+  background: var(--sd-surface);
+  overflow: hidden;
+}
+.tabs-page {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 16px;
+    margin: 0;
+  }
+  dt {
+    color: var(--sd-text-secondary);
+  }
+  dd {
+    margin: 0;
+  }
+}
+.tabs-orders {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 88px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--sd-border);
+  }
+  b {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+.tabs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 .icon-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));

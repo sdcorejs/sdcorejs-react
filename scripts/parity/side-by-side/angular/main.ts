@@ -64,7 +64,7 @@ import * as extensions from '@sdcorejs/angular/utilities/extensions';
 import { combineReadStates } from '@sdcorejs/angular/utilities/read-state';
 import { SD_COLOR_TOKENS, readSdTokens } from '@sdcorejs/angular/utilities/theme';
 
-import { Demo } from './demos';
+import { Demo, TabPage } from './demos';
 
 const query = new URLSearchParams(location.search);
 /** Configuration that a scenario sets before the page loads. */
@@ -100,7 +100,10 @@ void bootstrapApplication(App, {
     { provide: SD_CACHE_CONFIGURATION, useValue: setup['cache'] ?? {} },
     { provide: SD_STORAGE_CONFIGURATION, useValue: setup['storage'] ?? {} },
     SdGlobalErrorHandler,
-    provideRouter([{ path: '**', children: [] }]),
+    provideRouter([
+      { path: 'tab/:name', component: TabPage },
+      { path: '**', children: [] },
+    ]),
     icons.provideSdIcon({
       defaultFontSet: 'material-icons-outlined',
       lucideIcons: [...icons.SD_DATA_TYPE_LUCIDE_ICONS, LucideCheck, LucideTrash2, LucideX],

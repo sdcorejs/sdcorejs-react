@@ -58,7 +58,7 @@ const initial: InspectorState = {
   filter: '',
   issuesOnly: false,
   toast: '',
-  scope: { roots: [], tabName: '', path: '' },
+  scope: { roots: [], tabName: '', otherTabs: 0, path: '' },
   scan: noScan,
   audit: auditAutoids([]),
   collapsed: new Set(),

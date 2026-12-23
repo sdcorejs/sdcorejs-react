@@ -200,6 +200,11 @@
       flex: 1;
     }
   }
+  &__other-tabs {
+    flex: none;
+    color: var(--sd-text-secondary);
+    font-size: 11.5px;
+  }
   &__context-main,
   &__group-name,
   &__step-detail {

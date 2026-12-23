@@ -61,6 +61,7 @@ Sign-in, permissions and saved views, ported from the same commit:
 - [`SdKeycloakProvider` and `SdKeycloakInterceptor`](projects/sdcorejs-react/modules/keycloak/sd-keycloak.md) sign in with Keycloak and send the token to chosen addresses. They need the optional package `keycloak-js` 26.
 - [`SdIcon` and `SdIconProvider`](projects/sdcorejs-react/modules/icon/sd-icon.md): icons by name, your own Lucide icons, other names, sizes and lines for the whole application.
 - [`SdViewTabs`](projects/sdcorejs-react/components/view-tabs/sd-view-tabs.md): saved views above a list, with counts. Users save, rename, share and delete their own.
+- [`SdTabRouterOutlet`](projects/sdcorejs-react/components/tab-router/sd-tab-router.md) opens every page in a tab of its own and keeps its state. It works with any router. `useSdTab` names a tab, and unsaved changes are asked about before it closes.
 - [`SdAutoidInspector`](projects/sdcorejs-react/components/autoid-inspector/sd-autoid-inspector.md) lists the test IDs of a page, finds missing and repeated ones and exports them for test authors.
 
 Also added since `1.0.0-beta.0`:

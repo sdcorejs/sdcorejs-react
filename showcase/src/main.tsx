@@ -127,6 +127,14 @@ const pages: Page[] = [
     example: lazy(() => import('./structure').then((m) => ({ default: m.TabDemo }))),
   },
   {
+    path: 'tab-router',
+    name: 'SdTabRouterOutlet',
+    group: 'Thành phần',
+    icon: IconLayoutGrid,
+    description: 'Mở mỗi trang trong một tab và giữ nguyên nội dung khi chuyển qua lại.',
+    example: lazy(() => import('./tabs').then((m) => ({ default: m.TabRouterPage }))),
+  },
+  {
     path: 'stepper',
     name: 'SdStepper',
     group: 'Thành phần',

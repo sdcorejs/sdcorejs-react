@@ -16,10 +16,17 @@ const OVERLAY = [
   '.sd-notify',
 ].join(',');
 const TITLE = '.ant-modal-title, .ant-drawer-title';
+const PANE = '.sd-tab-router__pane';
+/** Pages of the tab router that wait in the background. */
+const WAITING = PANE + '[data-active="false"]';
 
 export interface AutoidScope {
   roots: readonly AutoidScanRoot[];
   tabName: string;
+  /** Icon of the open tab. */
+  tabIcon?: string;
+  /** Open tabs whose pages are left out. */
+  otherTabs: number;
   path: string;
 }
 
@@ -57,7 +64,10 @@ function idOf(el: HTMLElement): number {
 /** The parts of the page to scan, the newest layer first. */
 export function resolveScope(config: SdAutoidInspectorConfiguration, doc: Document): AutoidScope {
   const overlays = layers(doc);
-  const page = config.root ?? doc.body;
+  const pane = doc.querySelector<HTMLElement>(PANE + '[data-active="true"]');
+  const outlet = pane?.closest<HTMLElement>('.sd-tab-router');
+  const tab = pane && doc.getElementById(pane.getAttribute('aria-labelledby') ?? '');
+  const page = pane ?? config.root ?? doc.body;
   const roots: AutoidScanRoot[] = [];
   if (config.includeOverlays ?? true) {
     for (const el of overlays.filter(isOpen).reverse()) {
@@ -73,16 +83,26 @@ export function resolveScope(config: SdAutoidInspectorConfiguration, doc: Docume
   roots.push({
     el: page,
     region: { id: `page:${idOf(page)}`, kind: 'page', title: 'Trang' },
-    excluded: overlays.filter((other) => !other.contains(page)),
+    excluded: [
+      ...overlays.filter((other) => !other.contains(page)),
+      // A page can hold tabs of its own.
+      ...page.querySelectorAll<HTMLElement>(WAITING),
+    ],
   });
   if (config.includeShell && page !== doc.body) {
     roots.push({
       el: doc.body,
       region: { id: 'shell', kind: 'shell', title: 'Khung app' },
-      excluded: [...overlays, page],
+      excluded: [...overlays, outlet ?? page],
     });
   }
-  return { roots, tabName: doc.title || 'Trang', path: doc.location.pathname + doc.location.search };
+  return {
+    roots,
+    tabName: tab?.querySelector('.sd-tab-router__name')?.textContent || doc.title || 'Trang',
+    tabIcon: tab?.querySelector<HTMLElement>('[data-icon]')?.dataset['icon'],
+    otherTabs: outlet?.querySelectorAll(WAITING).length ?? 0,
+    path: doc.location.pathname + doc.location.search,
+  };
 }
 
 /** Tell when a layer opens or closes, and when the application moves to another address. */

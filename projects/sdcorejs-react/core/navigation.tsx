@@ -26,7 +26,7 @@ export const QueryContext = createContext<QueryStore>(browser);
 const normal = (search: string) => new URLSearchParams(search).toString();
 
 /** A store for a query string the application owns. A router reports back every change it is asked for. */
-function createStore(initial: string) {
+export function createQueryStore(initial: string) {
   let current = initial;
   let replace: ((search: string) => void) | undefined;
   let sent: string[] = [];
@@ -74,7 +74,7 @@ export interface SdNavigationProviderProps {
  * follow Back and Forward but not an address the router changes.
  */
 export function SdNavigationProvider({ search, onReplace, children }: SdNavigationProviderProps) {
-  const [{ store, receive, connect }] = useState(() => createStore(search));
+  const [{ store, receive, connect }] = useState(() => createQueryStore(search));
   useLayoutEffect(() => connect(onReplace), [connect, onReplace]);
   useLayoutEffect(() => receive(search), [receive, search]);
   return <QueryContext.Provider value={store}>{children}</QueryContext.Provider>;

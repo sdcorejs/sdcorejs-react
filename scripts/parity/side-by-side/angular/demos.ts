@@ -1,5 +1,7 @@
 // One demo per component. The React page has the same demos with the same names, properties and events.
-import { Component, computed, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal, viewChild, type OnDestroy } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
 import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
 import { SdAuditDiff } from '@sdcorejs/angular/components/audit-diff';
 import { SdAutoidInspector } from '@sdcorejs/angular/components/autoid-inspector';
@@ -21,6 +23,11 @@ import {
   SdTableExpandDefDirective,
   SdTableSearchRightDefDirective,
 } from '@sdcorejs/angular/components/table';
+import {
+  SD_TAB,
+  SdTabRouterOutletComponent,
+  SdTabRouterService,
+} from '@sdcorejs/angular/components/tab-router';
 import { SdTree } from '@sdcorejs/angular/components/tree';
 import { SdFileExplorer, type SdFileExplorerOpenEvent } from '@sdcorejs/angular/components/file-explorer';
 import { SdUploadFile } from '@sdcorejs/angular/components/upload-file';
@@ -46,6 +53,44 @@ import { treeOption } from './tree-option';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
+
+/** What the pages of the tabs tell the scenario. */
+const pages: { on: (name: string, value: unknown) => void; refuse: Set<string> } = {
+  on: () => {},
+  refuse: new Set(),
+};
+
+@Component({
+  selector: 'parity-tab-page',
+  template: `<div style="height: 1000px">
+    Trang {{ name }} {{ query() }} <input [attr.aria-label]="'Chữ ' + name" />
+  </div>`,
+})
+export class TabPage implements OnDestroy {
+  readonly #route = inject(ActivatedRoute);
+  readonly name = String(this.#route.snapshot.params['name']);
+  readonly params = toSignal(this.#route.queryParams);
+  readonly query = computed(() => String(this.params()?.['q'] ?? ''));
+  readonly tab = inject(SD_TAB, { optional: true });
+  constructor() {
+    pages.on('created', this.name);
+    const { name, tab } = this;
+    if (!tab) return;
+    tab.tabInfoChanges.next({
+      name: 'Tab ' + name,
+      icon: name === 'a' ? 'home' : undefined,
+      dirty: name === 'dirty',
+      tooltip: name === 'b' ? 'Gợi ý' : undefined,
+    });
+    tab.beforeClose = () => {
+      pages.on('asked', name);
+      return Promise.resolve(!pages.refuse.has(name));
+    };
+  }
+  ngOnDestroy() {
+    pages.on('destroyed', this.name);
+  }
+}
 
 @Component({
   selector: 'parity-demo',
@@ -87,6 +132,7 @@ type Props = Record<string, any>;
     SdTableSearchRightDefDirective,
     SdTime,
     SdTooltipDirective,
+    SdTabRouterOutletComponent,
     SdTree,
     SdFileExplorer,
     SdUploadFile,
@@ -488,6 +534,13 @@ type Props = Record<string, any>;
         />
         <div id="list">Danh sách</div>
       }
+      @case ('tabRouter') {
+        <sd-tab-router-outlet
+          style="height: 300px"
+          [disabled]="p['disabled'] ?? false"
+          [syncBrowserTitle]="p['title'] ?? false"
+        />
+      }
       @case ('inspector') {
         <div [innerHTML]="p['html'] | sdSafeHtml: true"></div>
         <sd-autoid-inspector #ref [config]="p['config']" [disabled]="p['disabled'] ?? false" />
@@ -509,6 +562,22 @@ export class Demo {
   readonly props = signal<Props>({});
   readonly ref = viewChild<Props>('ref');
   readonly events: unknown[] = [];
+  readonly #router = inject(Router);
+  readonly #tabs = inject(SdTabRouterService);
+  /** Drives the tabs, and says where the router is. */
+  readonly tabs = {
+    go: (url: string, state?: Props) =>
+      this.#router.navigateByUrl(url, { state, onSameUrlNavigation: state ? 'reload' : 'ignore' }),
+    url: () => this.#router.url,
+    refuse: (names: string[]) => (pages.refuse = new Set(names)),
+    current: () => this.#tabs.currentTab?.url ?? null,
+    closeOthers: () => this.#tabs.closeOthers(this.#tabs.currentTab!),
+  };
+
+  constructor() {
+    pages.on = (name, value) => this.on(name, value);
+    Object.assign(window, { tabs: this.tabs });
+  }
   readonly table = computed(() =>
     tableOption(this.props()['option'] ?? {}, (name, value) => this.on(name, value)),
   );

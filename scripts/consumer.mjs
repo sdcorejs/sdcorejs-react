@@ -226,6 +226,7 @@ try {
  import { SdKeycloakInterceptor, SdKeycloakProvider, SdKeycloakService, type ISdKeycloakConfiguration } from '@sdcorejs/react/modules/keycloak'
  import { SdViewTabs, sdLocalViewStore, type SdViewTab, type SdViewTabsRef } from '@sdcorejs/react/components/view-tabs'
  import { SdAutoidInspector } from '@sdcorejs/react/components/autoid-inspector'
+ import { SdTabRouterOutlet, SdTabRouterService, useSdTab, type SdTabNavigateOptions } from '@sdcorejs/react/components/tab-router'
  import { SdAuditDiff, sdBuildAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff'
  import { SdImportExcel, type SdImportExcelOption, type SdImportExcelRef } from '@sdcorejs/react/components/import-excel'
  import { SdUploadFile, SdUploadFileProvider, type ISdUploadFileConfiguration, type SdUploadFileRef } from '@sdcorejs/react/components/upload-file'
@@ -243,6 +244,12 @@ try {
  // @ts-expect-error a missing nested path is not a field of the entity
  export const badOwner = <SdEntityPicker<Person,number> displayField="team.code" />
  const audit: SdAuditDiffOptions = {fields:[{path:'a',label:'A'}]}
+ const openTabs = new SdTabRouterService()
+ const Detail = () => {const tab = useSdTab({name:'DH-1042',dirty:false,beforeClose:async()=>true});return <button onClick={()=>void tab?.close()}>{tab?.active?'Open':'Hidden'}</button>}
+ const move = (url:string,{replace,state}:SdTabNavigateOptions) => {url.concat(String(replace),String(state))}
+ export const Pages = () => <SdTabRouterOutlet url="/orders/1042" navigationKey="1" onNavigate={move} info={{name:'Order'}} service={openTabs} syncBrowserTitle><Detail/></SdTabRouterOutlet>
+ // @ts-expect-error the outlet has to know how to navigate
+ export const badPages = <SdTabRouterOutlet url="/" />
  type Order = {status:string}
  const codes: ISdPermissionConfiguration = {loadPermissions:async()=>['ORDER_VIEW'],onForbiden:()=>{}}
  const login: ISdAuthConfiguration = {action:{signout:()=>{}},guard:{auth:url=>url.length>0,authInfo:()=>({username:'an'})}}

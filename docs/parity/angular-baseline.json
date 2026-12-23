@@ -9343,20 +9343,28 @@
       "name": "SdTabRouterOutletComponent",
       "angularPath": "components/tab-router/src/components/tab-router-outlet/tab-router-outlet.component.ts",
       "task": "P04-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/tab-router",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "disabled",
         "syncBrowserTitle"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "The component knows no router. The props url, navigationKey, state and onNavigate connect it.",
+        "The pages stay in place in the document when the tabs move, so they keep their scroll position.",
+        "A dragged tab moves to its new place at once. Angular shows a floating copy.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/tab-router/src/tab-router.component.spec.tsx"
+      ],
+      "reactName": "SdTabRouterOutlet"
     },
     {
       "name": "SdTabComponent",
@@ -9364,7 +9372,10 @@
       "task": "P04-024",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The decorator is the info prop of the outlet. A page can also name its tab with useSdTab."
+      ]
     },
     {
       "name": "SdTabComponentArgs",
@@ -9372,7 +9383,10 @@
       "task": "P04-024",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The decorator is the info prop of the outlet. A page can also name its tab with useSdTab."
+      ]
     },
     {
       "name": "SdTabComponentBuilder",
@@ -9380,7 +9394,10 @@
       "task": "P04-024",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The decorator is the info prop of the outlet. A page can also name its tab with useSdTab."
+      ]
     },
     {
       "name": "SD_TAB",
@@ -9388,39 +9405,60 @@
       "task": "P04-024",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The injection token is the useSdTab hook."
+      ]
     },
     {
       "name": "SdTabInfo",
       "angularPath": "components/tab-router/src/models/tab-router.model.ts",
       "task": "P04-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/tab-router",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/tab-router/src/tab-router.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTabRouterTab",
       "angularPath": "components/tab-router/src/models/tab-router.model.ts",
       "task": "P04-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/tab-router",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/tab-router/src/tab-router.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdTabRouterService",
       "angularPath": "components/tab-router/src/services/tab-router.service.ts",
       "task": "P04-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "reactPath": "components/tab-router",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "close and closeOthers return a promise. Events and actions are the subscribe method of the tab list.",
+        "A page with unsaved changes and without beforeClose is asked about before it closes.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/tab-router/src/tab-router.component.spec.tsx"
+      ]
     },
     {
       "name": "SdTabClosedEvent",

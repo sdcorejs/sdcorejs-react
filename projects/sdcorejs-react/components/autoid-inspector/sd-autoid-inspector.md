@@ -48,6 +48,6 @@ Source [Angular v19 inspector](https://github.com/sdcorejs/sdcorejs-angular/tree
 | A field that shows its value as text is reported | It is not. It cannot have an ID. |
 | A button in a table marks the whole table | It marks the button. |
 | The export contains typed passwords | It does not. |
-| Tabs of the tab router | Follow with the tab router. |
+| The open tab of the tab router | The same. Its page is scanned, whatever `root` says. |
 
 The [tests](src/autoid-inspector.component.spec.tsx) cover scanning, choosing, bundles and exports.
