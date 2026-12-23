@@ -16,6 +16,8 @@ function tools({ page, step, events, wait, show }) {
             'button, sd-button, .sd-tree__commands, mat-icon, sd-icon, svg',
           ))
             node.remove();
+          // React writes a space before the count, Angular only a gap.
+          copy.querySelector('.sd-tree__count')?.prepend(' ');
           const state = ['expanded', 'selected', 'checked'].map((name) => row.getAttribute('aria-' + name));
           return [
             row.getAttribute('aria-level'),
