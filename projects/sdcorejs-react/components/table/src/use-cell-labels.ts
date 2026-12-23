@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { fieldValue } from './filter/filter-request.js';
 import type { SdTableColumnNormal } from './table.types.js';
-import type { CellLabels } from './table-adapter.js';
+import type { CellContext, CellLabels } from './table-adapter.js';
 
 /**
  * Labels of `values` cells whose items come from a loader (called once), and of `lazy-values` cells through
- * `views` (called for values not known yet).
+ * `views` (called for values not known yet). `lists` holds what the loaders returned.
  */
 export function useCellLabels<T>(
   columns: readonly SdTableColumnNormal<T>[],
   items: readonly T[],
-): CellLabels {
+): Pick<CellContext, 'labels' | 'lists'> {
   const [labels, setLabels] = useState<CellLabels>(new Map());
+  const [lists, setLists] = useState<NonNullable<CellContext['lists']>>(new Map());
   const requested = useRef(new Set<string>());
   const known = useRef(labels);
   useEffect(() => {
@@ -37,7 +38,11 @@ export function useCellLabels<T>(
         const { items: load, valueField, displayField } = column.option;
         Promise.resolve()
           .then(() => load())
-          .then((list) => store(column.field, list, valueField, displayField))
+          .then((list) => {
+            store(column.field, list, valueField, displayField);
+            if (active && Array.isArray(list))
+              setLists((current) => new Map(current).set(column.field, list as Record<string, unknown>[]));
+          })
           .catch(() => undefined);
       } else if (column.type === 'lazy-values' && column.option.views) {
         const { views, valueField, displayField } = column.option;
@@ -64,5 +69,5 @@ export function useCellLabels<T>(
       active = false;
     };
   }, [columns, items]);
-  return labels;
+  return { labels, lists };
 }

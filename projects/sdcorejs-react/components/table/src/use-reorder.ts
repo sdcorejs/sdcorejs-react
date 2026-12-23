@@ -9,8 +9,15 @@ interface Held {
   /** The order to go back to. */
   before: readonly string[];
 }
-/** Distance from the edge of the list where a drag scrolls it. */
+/** Distance from the edge of the scroll area where a drag scrolls it. */
 const edge = 28;
+/** The nearest area around the list that has something to scroll, or the page. */
+function scrollArea(list: HTMLElement): Element {
+  for (let area: HTMLElement | null = list; area; area = area.parentElement)
+    if (area.scrollHeight > area.clientHeight && /auto|scroll/.test(getComputedStyle(area).overflowY))
+      return area;
+  return document.scrollingElement ?? document.documentElement;
+}
 
 /**
  * Reorder the rows of a list with the pointer or the keyboard. The rows move while the handle is held. Escape puts them
@@ -21,42 +28,50 @@ export function useReorder({
   keys,
   label,
   order,
+  onDrop,
 }: {
   list: RefObject<HTMLElement | null>;
-  keys: readonly string[];
+  /** The rows in their order. A function gives the rows that the held one can move between. */
+  keys: readonly string[] | ((key: string) => readonly string[]);
   label: (key: string) => string;
   /** Show the rows in this order. */
   order: (keys: readonly string[]) => void;
+  /** The row was put down. `before` is the order at the start. */
+  onDrop?: (key: string, before: readonly string[]) => void;
 }) {
   const { t } = useSdI18n();
   const [held, setHeld] = useState<Held>();
   const [message, setMessage] = useState('');
-  const latest = useRef({ keys, order });
+  const keysOf = (key: string) => (typeof keys === 'function' ? keys(key) : keys);
+  /** Moves can follow each other before the next render, so `moved` holds the order meanwhile. */
+  const latest = useRef({ keysOf, order, moved: undefined as readonly string[] | undefined });
   useEffect(() => {
-    latest.current = { keys, order };
+    latest.current = { keysOf, order, moved: undefined };
   });
+  const orderOf = (key: string) => latest.current.moved ?? latest.current.keysOf(key);
   const say = (kind: 'picked' | 'moved' | 'dropped', key: string, index: number) =>
     setMessage(
       t(`core.component.table.config.reorder-${kind}`, {
         title: label(key),
         index: index + 1,
-        total: keys.length,
+        total: keysOf(key).length,
       }),
     );
   function move(key: string, to: number) {
-    const current = latest.current.keys;
+    const current = orderOf(key);
     const from = current.indexOf(key);
     if (from < 0 || to < 0 || to >= current.length || from === to) return false;
     const next = current.filter((item) => item !== key);
     next.splice(to, 0, key);
-    latest.current.keys = next;
+    latest.current.moved = next;
     latest.current.order(next);
     return true;
   }
   function drop() {
     if (!held) return;
-    say('dropped', held.key, latest.current.keys.indexOf(held.key));
+    say('dropped', held.key, orderOf(held.key).indexOf(held.key));
     setHeld(undefined);
+    onDrop?.(held.key, held.before);
   }
   function cancel() {
     if (!held) return;
@@ -76,22 +91,28 @@ export function useReorder({
     const root = list.current;
     if (!dragged || !root) return;
     let frame = 0;
+    const area = scrollArea(root);
     /** The place of the pointer among the other rows. */
     const place = () => {
       let to = 0;
+      const others = new Set(latest.current.keysOf(dragged));
+      others.delete(dragged);
       for (const row of root.querySelectorAll<HTMLElement>('[data-reorder]')) {
-        if (row.dataset.reorder === dragged) continue;
+        if (!others.has(row.dataset.reorder!)) continue;
         const { top, height } = row.getBoundingClientRect();
         if (y.current > top + height / 2) to++;
       }
       end.current.move(dragged, to);
     };
     const scroll = () => {
-      const { top, bottom } = root.getBoundingClientRect();
+      const box = area.getBoundingClientRect();
+      const whole = area === document.scrollingElement;
+      const top = whole ? 0 : Math.max(0, box.top);
+      const bottom = whole ? window.innerHeight : Math.min(window.innerHeight, box.bottom);
       const by = y.current < top + edge ? -6 : y.current > bottom - edge ? 6 : 0;
-      const before = root.scrollTop;
-      if (by) root.scrollTop += by;
-      if (root.scrollTop !== before) place();
+      const before = area.scrollTop;
+      if (by) area.scrollTop += by;
+      if (area.scrollTop !== before) place();
       frame = requestAnimationFrame(scroll);
     };
     // The handle moves in the document with its row, which ends a pointer capture. The window hears every event.
@@ -136,7 +157,7 @@ export function useReorder({
         event.currentTarget.focus();
         y.current = event.clientY;
         pointer.current = event.pointerId;
-        setHeld({ key, by: 'pointer', before: keys });
+        setHeld({ key, by: 'pointer', before: keysOf(key) });
       },
       onKeyDown(event: KeyboardEvent<HTMLElement>) {
         const mine = held?.key === key && held.by === 'keyboard';
@@ -144,12 +165,12 @@ export function useReorder({
           event.preventDefault();
           if (mine) drop();
           else if (!held) {
-            setHeld({ key, by: 'keyboard', before: keys });
-            say('picked', key, keys.indexOf(key));
+            setHeld({ key, by: 'keyboard', before: keysOf(key) });
+            say('picked', key, keysOf(key).indexOf(key));
           }
         } else if (mine && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
           event.preventDefault();
-          const to = keys.indexOf(key) + (event.key === 'ArrowUp' ? -1 : 1);
+          const to = orderOf(key).indexOf(key) + (event.key === 'ArrowUp' ? -1 : 1);
           if (move(key, to)) say('moved', key, to);
         } else if (mine && event.key === 'Escape') {
           // Escape puts the row back. The dialog stays open.

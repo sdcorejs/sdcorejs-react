@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react';
-import { Button, type TableColumnGroupType, type TableColumnType } from 'antd';
+import type { CSSProperties, ReactNode } from 'react';
+import { Button } from 'antd';
 import { GlyphArrowDown, GlyphArrowUp, GlyphFunnel, GlyphFunnelFilled } from '../../icon/src/lucide.js';
 import type { SdI18n } from '../../../core/index.js';
 import { booleanText, fieldValue, sortRequest, type TableRow } from './table-data.js';
@@ -9,8 +9,12 @@ import type {
   SdTableFilterRequest,
   SdTableOption,
 } from './table.types.js';
+import { SdBadge } from '../../badge/index.js';
 import { CutText } from './table-cell.js';
+import { attempt, cellBadge, CopyCell, isTrue, SafeHtml } from './table-cell-content.js';
 import { HeaderOnly, ResizeHandle, widthVariable } from './table-heading.js';
+import type { AggregateFormat, RowColumn, RowColumnGroup } from './table-line-cells.js';
+import type { RowLine } from './table-lines.js';
 import { columnLabel, leafColumns, type TableLayout } from './table-layout.js';
 import { ColumnFilterControl } from './filter/filter-controls.js';
 import { hasActiveColumnFilter } from './filter/filter-request.js';
@@ -21,9 +25,27 @@ export type CellLabels = ReadonlyMap<string, ReadonlyMap<unknown, string>>;
 export interface CellContext {
   toFormat: (value: unknown, format: string) => string;
   labels?: CellLabels;
+  /** The items a `values` column loaded, by field. */
+  lists?: ReadonlyMap<string, readonly Record<string, unknown>[]>;
 }
 
-function display<T>(
+const formats = { date: 'dd/MM/yyyy', time: 'HH:mm:ss', datetime: 'dd/MM/yyyy HH:mm:ss' };
+export const cellNumber = (locale: string) => new Intl.NumberFormat(locale, { maximumFractionDigits: 20 });
+/** Results look like the cells above them. A calculated number has at most two decimals. */
+export function aggregateFormat<T>({ locale }: SdI18n, context: CellContext): AggregateFormat<T> {
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const count = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+  return (value, column, counts) => {
+    if (value === null || value === undefined) return '--';
+    if (typeof value === 'number') return (counts ? count : number).format(value);
+    if (value instanceof Date)
+      return context.toFormat(value, column.type === 'datetime' ? formats.datetime : formats.date) || '--';
+    return String(value);
+  };
+}
+
+/** The text of a cell, without its template. */
+export function cellText<T>(
   row: TableRow<T>,
   column: SdTableColumnNormal<T>,
   value: unknown,
@@ -32,13 +54,10 @@ function display<T>(
 ) {
   if (row.display.has(column.field)) return row.display.get(column.field);
   if (value == null || value === '') return '';
-  if (column.type === 'boolean')
-    return booleanText(column, value === true || value === 1 || value === 'true');
+  if (column.type === 'boolean') return booleanText(column, isTrue(value));
   if (column.type === 'number' && typeof value === 'number') return number.format(value);
   if (context && (column.type === 'date' || column.type === 'datetime' || column.type === 'time')) {
-    const format =
-      column.type === 'date' ? 'dd/MM/yyyy' : column.type === 'time' ? 'HH:mm:ss' : 'dd/MM/yyyy HH:mm:ss';
-    return context.toFormat(value, format) || String(value);
+    return context.toFormat(value, formats[column.type]) || String(value);
   }
   if (column.type === 'values' || column.type === 'lazy-values') {
     const own = context?.labels?.get(column.field);
@@ -58,32 +77,62 @@ function display<T>(
 
 /** One renderer for the cells of the table and the slots of a phone card. */
 export function cellRenderer<T>({ locale }: SdI18n, autoId: string, context?: CellContext) {
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 20 });
-  return (row: TableRow<T>, column: SdTableColumnNormal<T>, truncate = false) => {
+  const number = cellNumber(locale);
+  function content(row: TableRow<T>, column: SdTableColumnNormal<T>, value: unknown, truncate: boolean) {
     const item = row.item;
     if (column.cell?.templateRef) return column.cell.templateRef({ item, column, autoId });
-    const value = fieldValue(item, column.field);
-    const text = display(row, column, value, number, context);
-    const tooltip = column.tooltip?.(value, item);
-    const content =
+    const { htmlTemplate } = column;
+    const click = column.click && (() => column.click?.(value, item));
+    const tooltip = attempt(column, () => column.tooltip?.(value, item)) || undefined;
+    const html = htmlTemplate && attempt(column, () => htmlTemplate(value, item));
+    if (html !== undefined) {
+      const safe = <SafeHtml html={html} onClick={click} title={tooltip} />;
+      return truncate && html ? (
+        <CutText type={column.cell?.truncate?.type} silent={!!tooltip}>
+          {safe}
+        </CutText>
+      ) : (
+        safe
+      );
+    }
+    const own = row.display.has(column.field);
+    const text = cellText(row, column, value, number, context);
+    if (!column.transform) {
+      const items =
+        column.type !== 'values'
+          ? []
+          : Array.isArray(column.option.items)
+            ? column.option.items
+            : (context?.lists?.get(column.field) ?? []);
+      const badge = cellBadge(column, value, item, text, items);
+      if (badge) return <SdBadge {...badge} tooltip={tooltip ?? badge.tooltip} onClick={click} />;
+    }
+    const shown =
       truncate && text ? (
         <CutText type={column.cell?.truncate?.type} silent={!!tooltip}>
           {text}
         </CutText>
       ) : (
-        text
+        // What `transform` returns stays as it is, also nothing.
+        text || (own ? text : '--')
       );
-    return column.click ? (
-      <Button
-        type="link"
-        className="sd-table__link"
-        title={tooltip}
-        onClick={() => column.click?.(value, item)}
-      >
-        {content}
+    return click ? (
+      <Button type="link" className="sd-table__link" title={tooltip} onClick={click}>
+        {shown}
       </Button>
     ) : (
-      <span title={tooltip}>{content}</span>
+      <span title={tooltip}>{shown}</span>
+    );
+  }
+  return (row: TableRow<T>, column: SdTableColumnNormal<T>, truncate = false) => {
+    const value = fieldValue(row.item, column.field);
+    const cell = content(row, column, value, truncate);
+    if (!column.cell?.copiable) return cell;
+    const end = (column.align ?? (column.type === 'number' ? 'right' : 'left')) === 'right';
+    return (
+      <CopyCell value={value} end={end}>
+        {cell}
+      </CopyCell>
     );
   };
 }
@@ -111,12 +160,13 @@ export interface TableColumnsArgs<T> {
   context: CellContext;
   /** Stores the width a user dragged. Without it the columns have no handle. */
   onResize?: (field: string, width: string) => void;
+  /** Goes around the content of the first column. */
+  lead?: (line: RowLine<T>, content: ReactNode) => ReactNode;
 }
-type Column<T> = TableColumnType<TableRow<T>>;
 
 /** The data columns of the table, with their headers, filters and groups. */
-export function dataColumns<T>(args: TableColumnsArgs<T>): (Column<T> | TableColumnGroupType<TableRow<T>>)[] {
-  const { option, layout, request, update, i18n, autoId, total, filters, context, onResize } = args;
+export function dataColumns<T>(args: TableColumnsArgs<T>): (RowColumn<T> | RowColumnGroup<T>)[] {
+  const { option, layout, request, update, i18n, autoId, total, filters, context, onResize, lead } = args;
   const { t } = i18n;
   const cell = cellRenderer<T>(i18n, autoId, context);
   const { session } = filters;
@@ -141,7 +191,7 @@ export function dataColumns<T>(args: TableColumnsArgs<T>): (Column<T> | TableCol
     typeof column.title === 'object' && column.title.templateRef
       ? column.title.templateRef({ column })
       : columnLabel(column);
-  const leaf = (column: SdTableColumnNormal<T>): Column<T> => {
+  const leaf = (column: SdTableColumnNormal<T>): RowColumn<T> => {
     const { field } = column;
     const label = columnLabel(column);
     const align = column.align ?? (column.type === 'number' ? 'right' : 'left');
@@ -222,7 +272,10 @@ export function dataColumns<T>(args: TableColumnsArgs<T>): (Column<T> | TableCol
           )}
         </HeaderOnly>
       ),
-      render: (_, row) => cell(row, column, truncate),
+      render: (_, line) => {
+        const content = cell(line.row, column, truncate);
+        return lead && field === layout.shown[0]?.field ? lead(line, content) : content;
+      },
     };
   };
   return layout.headers.map((column) =>

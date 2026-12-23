@@ -3,6 +3,7 @@ import { useReducer, useState, type ReactNode } from 'react';
 import { Button } from 'antd';
 import { GlyphEllipsisVertical } from '../../icon/src/lucide.js';
 import { SdButton, SdButtonItem } from '../../button/index.js';
+import { SafeHtml } from './table-cell-content.js';
 import type { TableRow } from './table-data.js';
 import type { SdTableCommand, SdTableCommandNormal, SdTableOption } from './table.types.js';
 
@@ -71,6 +72,34 @@ export function shownCommands<T>(
   });
 }
 
+/** A command in a menu. The button finds its actions by element type, so this is not a component. */
+export function commandItem<T>(
+  {
+    id,
+    command,
+    title,
+    icon,
+    disabled,
+  }: Omit<ShownCommand<T>, 'command'> & { command: SdTableCommandNormal<T> },
+  item: T,
+  autoId?: string,
+) {
+  const html = command.htmlTemplate?.(item);
+  return (
+    <SdButtonItem
+      key={id}
+      prefixIcon={html ? undefined : icon}
+      fontSet={command.fontSet}
+      color={command.color}
+      disabled={disabled}
+      autoId={autoId}
+      onClick={() => command.click(item)}
+    >
+      {html ? <SafeHtml html={html} /> : title}
+    </SdButtonItem>
+  );
+}
+
 /** The command cell: icons and menus, or text links for commands without an icon. */
 export function RowCommands<T>({
   commands,
@@ -99,19 +128,7 @@ export function RowCommands<T>({
               disabled={disabled}
               autoId={key(id)}
             >
-              {children.map((child) => (
-                <SdButtonItem
-                  key={child.id}
-                  prefixIcon={child.icon}
-                  fontSet={child.command.fontSet}
-                  color={child.command.color}
-                  disabled={child.disabled}
-                  autoId={key(child.id)}
-                  onClick={() => child.command.click(row.item)}
-                >
-                  {child.title}
-                </SdButtonItem>
-              ))}
+              {children.map((child) => commandItem(child, row.item, key(child.id)))}
             </SdButton>
           );
         const { color, fontSet, click } = command as SdTableCommandNormal<T>;

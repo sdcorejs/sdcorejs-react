@@ -2,6 +2,7 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import * as lib from '@sdcorejs/react';
 import { tableOption } from '../angular/table-option.js';
+import { treeOption } from '../angular/tree-option.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -40,6 +41,14 @@ function Table({ option: own, sync }: Props) {
     return built as unknown as lib.SdTableOption<Props>;
   }, [own]);
   return <lib.SdTable option={option} autoId="demo" syncQueryParams={sync} />;
+}
+
+function Tree({ option: own }: Props) {
+  const option = useMemo(
+    () => treeOption(own ?? {}, on) as unknown as lib.SdTreeComponentOption<Props>,
+    [own],
+  );
+  return <lib.SdTree option={option} ref={ref as unknown as React.Ref<lib.SdTreeRef>} />;
 }
 
 const demos: Record<string, (props: Props) => React.ReactNode> = {
@@ -316,6 +325,7 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
     />
   ),
   table: (p) => <Table {...p} />,
+  tree: (p) => <Tree {...p} />,
   tooltip: (p) => (
     <>
       <lib.SdTooltip content={p.content} position={p.position}>

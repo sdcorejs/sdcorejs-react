@@ -1,4 +1,4 @@
-import { useSyncExternalStore, type ReactNode } from 'react';
+import { useSyncExternalStore, type CSSProperties, type ReactNode, type Ref } from 'react';
 import {
   GlyphArrowDown,
   GlyphArrowUp,
@@ -8,9 +8,12 @@ import {
 import { useSdI18n } from '../../../core/index.js';
 import { SdBadge } from '../../badge/index.js';
 import { SdButton, SdButtonItem } from '../../button/index.js';
-import { shownCommands, tableCommands, type CommandHidden } from './table-commands.js';
+import { commandItem, shownCommands, tableCommands, type CommandHidden } from './table-commands.js';
+import type { AggregateCells } from './table-aggregate.js';
 import { sortRequest, type TableRow } from './table-data.js';
 import { columnLabel, leafColumns } from './table-layout.js';
+import { AggregateBlock, TreeToggle, type AggregateFormat, type TreeControls } from './table-line-cells.js';
+import type { GroupLine, RowLine, TableLine } from './table-lines.js';
 import type {
   SdTableColumnNormal,
   SdTableCommandNormal,
@@ -89,30 +92,61 @@ export function TableSort<T>({
 
 export function TableCards<T>({
   option,
-  rows,
+  lines,
+  list,
   cell,
   choice,
   selected,
   label,
   hidden,
+  tree,
+  heading,
+  handle,
+  held,
+  total,
+  format,
 }: {
   option: SdTableOption<T>;
-  rows: TableRow<T>[];
+  lines: readonly TableLine<T>[];
+  list?: Ref<HTMLUListElement>;
   cell: (row: TableRow<T>, column: SdTableColumnNormal<T>) => ReactNode;
-  choice?: (row: TableRow<T>, index: number) => ReactNode;
+  choice?: (row: TableRow<T>) => ReactNode;
   selected: (row: TableRow<T>) => boolean;
-  label: (row: TableRow<T>, index: number) => string;
+  label: (row: TableRow<T>) => string;
   hidden: CommandHidden<T>;
+  tree?: TreeControls<T>;
+  heading: (line: GroupLine<T>) => ReactNode;
+  /** The handle to drag a card. */
+  handle?: (line: RowLine<T>) => ReactNode;
+  held?: string;
+  total?: AggregateCells<T>;
+  format: AggregateFormat<T>;
 }) {
   const { t } = useSdI18n();
   const template = option.mobile?.template;
   if (!template) return null;
   const commands = tableCommands(option);
   const columns = leafColumns(option.columns);
-  return (
-    <ul className="sd-table__cards">
-      {rows.map((row, index) => {
+  const level = (value: number) => ({ '--sd-table-level': Math.min(value, 5) }) as CSSProperties;
+  const data = lines.filter((line) => line.kind === 'row');
+  const cards = (
+    <ul className="sd-table__cards" ref={list}>
+      {lines.map((line) => {
+        if (line.kind === 'group')
+          return (
+            <li key={line.key} className="sd-table__card-group">
+              {heading(line)}
+            </li>
+          );
+        if (line.kind === 'subtotal')
+          return (
+            <li key={line.key} className="sd-table__card-summary" style={level(line.level)}>
+              <AggregateBlock cells={line.cells} format={format} />
+            </li>
+          );
+        const { row } = line;
         const { item } = row;
+        const index = data.indexOf(line);
         const context = { index, selected: selected(row) };
         function slot(text?: SdTableMobileText<T>) {
           if (text === undefined) return null;
@@ -127,7 +161,7 @@ export function TableCards<T>({
           body = (
             <>
               <div className="sd-table__card-line">
-                <strong>{slot(title) ?? label(row, index)}</strong>
+                <strong>{slot(title) ?? label(row)}</strong>
                 {highlight && <strong className="sd-table__card-highlight">{slot(highlight)}</strong>}
               </div>
               {subtitle && <div className="sd-table__card-subtitle">{slot(subtitle)}</div>}
@@ -161,32 +195,51 @@ export function TableCards<T>({
             : [{ ...entry, command: entry.command as SdTableCommandNormal<T> }],
         );
         return (
-          <li key={row.key} className="sd-table__card" data-selected={context.selected}>
-            {choice?.(row, index)}
-            <div className="sd-table__card-body">{body}</div>
+          <li
+            key={row.key}
+            className="sd-table__card"
+            data-selected={context.selected}
+            data-level={tree && line.level}
+            data-reorder={handle && !line.level ? row.key : undefined}
+            data-held={held === row.key || undefined}
+            style={level(line.level)}
+          >
+            {handle?.(line)}
+            {tree && (
+              <span className="sd-table__tree-slot">
+                <TreeToggle line={line} tree={tree} label={label(row)} />
+              </span>
+            )}
+            {choice?.(row)}
+            <div className="sd-table__card-body">
+              {tree && option.index?.enabled && <span className="sd-table__card-label">{line.number}</span>}
+              {body}
+            </div>
             {shown.length > 0 && (
               <SdButton
                 type="text"
-                tooltip={t('core.component.table.mobile.commands-for', { row: label(row, index) })}
+                tooltip={t('core.component.table.mobile.commands-for', { row: label(row) })}
                 prefixIcon={<GlyphEllipsisVertical />}
               >
-                {shown.map(({ id, command, title, icon, disabled }) => (
-                  <SdButtonItem
-                    key={id}
-                    prefixIcon={icon}
-                    fontSet={command.fontSet}
-                    color={command.color}
-                    disabled={disabled}
-                    onClick={() => command.click(item)}
-                  >
-                    {title}
-                  </SdButtonItem>
-                ))}
+                {shown.map((entry) => commandItem(entry, item))}
               </SdButton>
             )}
           </li>
         );
       })}
     </ul>
+  );
+  if (!total) return cards;
+  return (
+    <>
+      {cards}
+      <div
+        className="sd-table__card-summary"
+        role="region"
+        aria-label={t('core.component.table.mobile.summary')}
+      >
+        <AggregateBlock cells={total} format={format} />
+      </div>
+    </>
   );
 }

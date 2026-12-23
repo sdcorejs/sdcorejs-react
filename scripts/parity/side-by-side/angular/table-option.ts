@@ -18,6 +18,34 @@ const rows = Array.from({ length: 25 }, (_, index) => ({
   note: 'Ghi chú ' + (index + 1),
 }));
 
+const part = (id: number, price: number | null, children?: Plain[]) => ({
+  id,
+  code: 'DH-' + id,
+  customer: ['An', 'Bình', 'Chi'][id % 3],
+  price,
+  quantity: id % 4,
+  state: states[id % 2]!.id,
+  done: id % 3 ? id % 2 === 0 : null,
+  day: `2026-0${(id % 9) + 1}-15`,
+  ...(children ? { children } : {}),
+});
+/** Rows below rows. Every price differs, so a total tells which rows it took. */
+const branches = () => [
+  part(1, 100, [part(11, 10), part(12, 20, [part(121, 1.5), part(122, null)])]),
+  part(2, 1000),
+  part(3, 10_000, [part(31, 300)]),
+];
+const flat = () => [
+  part(1, 5),
+  part(2, 7.25),
+  part(3, null),
+  part(4, 40),
+  part(5, 1),
+  part(6, 60),
+  part(7, 2),
+];
+const local: Record<string, () => Plain[]> = { local: () => rows, tree: branches, flat };
+
 /** What the loader is asked for, without what the two sides write in another way. */
 function asked(request: Plain, paging: Plain) {
   const { rawColumnFilter, columnOperator, search, orderBy, orderDirection, pageNumber, pageSize } = request;
@@ -44,7 +72,7 @@ function asked(request: Plain, paging: Plain) {
 export function tableOption({ kind = 'server', columns = {}, ...more }: Plain, on: Tell): Plain {
   const own = (field: string, column: Plain) => ({ field, ...column, ...columns[field] });
   const option: Plain = {
-    type: kind,
+    type: local[kind] ? 'local' : 'server',
     sort: { enable: true },
     paginate: { pageSize: 5, pages: [5, 10] },
     columns: [
@@ -67,14 +95,16 @@ export function tableOption({ kind = 'server', columns = {}, ...more }: Plain, o
       own('note', { type: 'string', title: 'Ghi chú', width: '160px', invisible: true }),
     ],
     ...more,
-    items:
-      kind === 'local'
-        ? () => rows
-        : async (request: Plain, paging: Plain) => {
-            on('items', asked(request, paging));
-            const start = request['pageNumber'] * request['pageSize'];
-            return { items: rows.slice(start, start + request['pageSize']), total: rows.length };
-          },
+    items: local[kind]
+      ? (() => {
+          const items = local[kind]();
+          return () => items;
+        })()
+      : async (request: Plain, paging: Plain) => {
+          on('items', asked(request, paging));
+          const start = request['pageNumber'] * request['pageSize'];
+          return { items: rows.slice(start, start + request['pageSize']), total: rows.length };
+        },
   };
   if (more['expand'])
     option['expand'] = {
@@ -86,6 +116,72 @@ export function tableOption({ kind = 'server', columns = {}, ...more }: Plain, o
         return 'chi tiết ' + row['id'];
       },
     };
+  if (more['tree']?.loadType === 'lazy')
+    option['tree'] = {
+      ...more['tree'],
+      hasChildren: (row: Plain) => row['id'] !== 2,
+      onExpandChildren: async (row: Plain) => {
+        on('children', row['id']);
+        await new Promise((done) => setTimeout(done, 20));
+        return row['id'] === 1 ? [part(11, 10), part(12, 20)] : [];
+      },
+    };
+  if (more['selector']) {
+    const ids = (items?: Plain[]) => (items ?? []).map((item) => item['id']);
+    option['selector'] = {
+      ...more['selector'],
+      disabled: (row?: Plain) => row?.['id'] === 4,
+      onSelect: (row: Plain, items: Plain[]) => on('select', [row['id'], ids(items)]),
+      onSelectAll: (items: Plain[]) => on('select all', ids(items)),
+    };
+  }
+  if (more['rowReorder'])
+    option['rowReorder'] = {
+      ...more['rowReorder'],
+      disabled: (row: Plain) => row['id'] === 5,
+      onChange: (items: Plain[], moved: Plain, from: number, to: number) =>
+        on('order', [items.map((item) => item['id']), moved['id'], from, to]),
+    };
+  if (more['content']) {
+    const colors: Plain = { new: 'primary', sent: 'success' };
+    option['columns'] = [
+      {
+        field: 'code',
+        type: 'string',
+        title: 'Mã đơn',
+        useBadge: (value: string) => ({
+          type: 'tag',
+          color: 'warning',
+          title: value === 'DH-2' ? 'Hai' : '',
+        }),
+        click: (value: string) => on('click', value),
+      },
+      {
+        field: 'state',
+        type: 'values',
+        title: 'Trạng thái',
+        option: { items: states, valueField: 'id', displayField: 'name' },
+        useBadge: (value: string, _: Plain, items: Plain[]) => ({
+          color: colors[value],
+          label: String(items.length),
+        }),
+      },
+      {
+        field: 'done',
+        type: 'boolean',
+        title: 'Xong',
+        option: { displayOnTrue: 'Có', displayOnFalse: 'Chưa' },
+      },
+      {
+        field: 'customer',
+        type: 'string',
+        title: 'Khách hàng',
+        htmlTemplate: (value: string) => `<b onclick="x()">${value}</b><script>y()</script>`,
+      },
+      { field: 'quantity', type: 'number', title: 'Số lượng', transform: (value: number) => value + ' kiện' },
+      { field: 'price', type: 'number', title: 'Đơn giá', cell: { copiable: true } },
+    ];
+  }
   if (more['config'])
     option['config'] = {
       ...more['config'],

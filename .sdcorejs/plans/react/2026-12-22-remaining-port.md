@@ -21,7 +21,7 @@ The parity manifest lists 913 planned symbols at `5cafdcd`, about 106,000 lines 
 | 0 | Fix the faults of Angular issues 213, 214 and 216 in React. Compare the five Angular commits `4aa403a16..085d4788d` with the ported modules. Refresh the parity snapshot | P08 | small | – |
 | 1A | Table: column settings, saved configuration and filters, URL sync, grouped columns, expand, index column, action menus | P06-017 | 15,300 for batch 1 | 0 |
 | 1B | Table: tree rows, grouping, aggregates, row reorder. The open parts of `SdTree` | P06-017, P06-018 | | 1A |
-| 1C | Table: Excel and CSV export, phone layout | P06-017 | | 1A |
+| 1C | Table: Excel and CSV export, phone layout, `loading`, `reload`, `style`, footer templates | P06-017 | | 1A |
 | 2 | Upload file, import Excel, audit diff, entity picker, preview, file explorer | P06-012, 013, 014, 019, 020, P07-031 | 15,900 | 1 |
 | 3 | Permission, auth, Keycloak, icon, layout, tab router, view tabs, auto id inspector | P07-036, 038, 039, 040, 042, P04-005, 024, 026 | 16,400 | 1 |
 | 4 | Code editor, generic form, API contract builder, generic module | P07-017, 021, 025, 037 | 22,100 | 2, 3 |
@@ -42,4 +42,4 @@ The owner can move batch 3 before batch 2, and batches 5 and 6 to any place.
 
 - The library has no router dependency. The application passes a navigation adapter, as with `SdHref`.
 - `tiptap`, `pdfjs-dist`, `prismjs` and `keycloak-js` become optional peer dependencies with their own entry points, as with `exceljs`.
-- Drag and drop: try `@dnd-kit/core` with React 19 in batch 1B before it is added.
+- Drag and drop: `@dnd-kit/core` 6.3.1 was tried with React 19 in batch 1B. It works, but the table does not need it, so it is not added. Batch 5 decides for dragging between lists. See the [execution record](../../docs/react/2026-12-23-p06-table-rows.md).

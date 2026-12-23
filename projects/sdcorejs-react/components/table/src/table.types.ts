@@ -10,6 +10,7 @@ import type {
 import type { SdBadgeData } from '../../badge/index.js';
 import type { SdButtonProps, SdButtonType } from '../../button/index.js';
 import type { SdReadState } from '../../../utilities/read-state/index.js';
+import type { SdTableColumnAggregate, SdTableOptionAggregate } from './table-aggregate.types.js';
 
 export type { SdReadOperation, SdReadState, SdReadStatus } from '../../../utilities/read-state/index.js';
 
@@ -76,6 +77,8 @@ export type SdTableColumnNormal<T = unknown> = {
      * shows all of it on hover, `'more'` adds a button. Users can turn it on and off in the table setup.
      */
     truncate?: { enable?: boolean; type?: 'tooltip' | 'more' };
+    /** Offers a button that copies the value of the field, not its text. */
+    copiable?: boolean;
   };
   /** A CSS width. Users can change it in the table setup, and by dragging with `config.resizable`. */
   width?: string;
@@ -93,15 +96,40 @@ export type SdTableColumnNormal<T = unknown> = {
   align?: 'left' | 'right';
   sortable?: boolean;
   transform?: SdTableColumnTransformFunc<T>;
+  /**
+   * HTML for the cell, instead of `transform` and `useBadge`. Scripts, event handlers, styles and unsafe addresses are
+   * removed. Prefer `cell.templateRef`.
+   */
+  htmlTemplate?: (value: unknown, rowData: T) => string;
+  /**
+   * Shows the value as a badge, round unless `type` says otherwise. `title` replaces the text of the cell; an empty cell
+   * without `title` has no badge. `items` are the items of a `values` column, once they are loaded. Boolean columns
+   * have a green or red badge without it. Not used with `transform`.
+   */
+  useBadge?: (
+    value: unknown,
+    rowData: T,
+    items: readonly Record<string, unknown>[],
+  ) => SdBadgeData | undefined;
   tooltip?: (value: unknown, rowData: T) => string;
   click?: (value: unknown, rowData: T) => void;
   filter?: SdTableColumnFilter<T>;
 } & (
-  | { type: 'string' | 'number' }
-  | { type: 'boolean'; option?: { displayOnTrue?: string; displayOnFalse?: string } }
-  | { type: 'date' | 'datetime' | 'time' }
-  | { type: 'values'; option: SdTableColumnValuesOption }
-  | { type: 'lazy-values'; option: SdTableColumnLazyValuesOption }
+  | { type: 'string'; aggregate?: SdTableColumnAggregate<T, 'COUNT'> }
+  | { type: 'number'; aggregate?: SdTableColumnAggregate<T> }
+  | {
+      type: 'boolean';
+      option?: { displayOnTrue?: string; displayOnFalse?: string };
+      aggregate?: SdTableColumnAggregate<T, 'COUNT'>;
+    }
+  | { type: 'date' | 'datetime'; aggregate?: SdTableColumnAggregate<T, 'COUNT' | 'MIN' | 'MAX'> }
+  | { type: 'time'; aggregate?: SdTableColumnAggregate<T, 'COUNT'> }
+  | { type: 'values'; option: SdTableColumnValuesOption; aggregate?: SdTableColumnAggregate<T, 'COUNT'> }
+  | {
+      type: 'lazy-values';
+      option: SdTableColumnLazyValuesOption;
+      aggregate?: SdTableColumnAggregate<T, 'COUNT'>;
+    }
 );
 /** Columns under one shared header. The group has no value of its own: filter and sort its children. */
 export interface SdTableColumnChildren<T = unknown> {
@@ -170,6 +198,8 @@ export interface SdTableCommandNormal<T = unknown> extends CommandBase<T> {
   /** Defaults to secondary for an icon and to primary for a text link. */
   color?: Color;
   click: (row: T) => void;
+  /** HTML instead of the icon and the title, in a menu only. Cleaned like `htmlTemplate` of a column. */
+  htmlTemplate?: (row: T) => string;
 }
 /** Opens a menu of commands. The icon defaults to three dots. The menu is gone when nothing in it is left. */
 export interface SdTableCommandChildren<T = unknown> extends CommandBase<T> {
@@ -202,6 +232,69 @@ export interface SdTableOptionExpand<T = unknown> {
   multiple?: boolean;
   /** Every row is open and there is no button. */
   always?: boolean;
+}
+/** Children are in the data of each row. */
+export interface TableOptionTreeStatic<T = unknown> {
+  loadType: 'static';
+  /** The field with the children. Defaults to `children`. */
+  childrenKey?: NestedKeyOf<T> | 'children';
+  /** The deepest level that shows. Roots are level 0. */
+  maxDepth?: number;
+  /** `true` opens every row, a number the levels above it. Defaults to closed. */
+  defaultExpanded?: boolean | number;
+  /** Indent of each level in px. Defaults to 20. */
+  indentSize?: number;
+}
+/** Children are read when their row opens for the first time. */
+export interface TableOptionTreeLazy<T = unknown> {
+  loadType: 'lazy';
+  maxDepth?: number;
+  /** The table keeps the answer until it reads its rows again, and does not write it into the row. */
+  onExpandChildren: (rowData: T) => Promise<T[]>;
+  /** Without it every row has a button until it was opened. A row with `children` in its data needs no read. */
+  hasChildren?: (rowData: T) => boolean;
+  indentSize?: number;
+}
+/**
+ * Rows below rows. Only the roots are paged, sorted and dragged. A filter on a static local tree also finds children: it
+ * shows the way to them. Does not go together with `group`.
+ */
+export type SdTableOptionTree<T = unknown> = TableOptionTreeStatic<T> | TableOptionTreeLazy<T>;
+
+export interface SdTableGroupDefContext<T = unknown> {
+  /** The rows of the group on this page. */
+  data: T[];
+  key: string;
+  /** The values of `group.fields`. */
+  values: Record<string, unknown>;
+  isExpanded: boolean;
+  isSelected: boolean;
+  /** Some rows are selected. */
+  indeterminate: boolean;
+  toggleExpand: () => void;
+  toggleSelect: () => void;
+}
+/** Rows of the page with the same values stand together under a heading. */
+export interface SdTableOptionGroup<T = unknown> {
+  /** Rows with the same values in all of these fields form a group. */
+  fields: NestedKeyOf<T>[];
+  /** Users can close a group. */
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
+  /** The heading has a checkbox. Defaults to every group. */
+  selectable?: (children: T[]) => boolean;
+  /** The heading. Defaults to the values and the number of rows. Replaces Angular's sdTableGroupDef template. */
+  templateRef?: (context: SdTableGroupDefContext<T>) => ReactNode;
+}
+/** Users drag rows into another order, or move them with the arrow keys. */
+export interface SdTableOptionRowReorder<T = unknown> {
+  enabled?: boolean;
+  /** The row was put down in another place. `newRows` are the rows of the page in their new order. */
+  onChange?: (newRows: T[], movedItem: T, fromIndex: number, toIndex: number) => void;
+  /** Icon name or node of the handle. */
+  icon?: ReactNode;
+  /** The row has no handle to drag. */
+  disabled?: (row: T, index: number) => boolean;
 }
 /** A column with the position of each row, counted over all pages. */
 export interface SdTableOptionIndex {
@@ -266,6 +359,8 @@ export interface SdTableOptionMobile<T = unknown> {
     | false;
 }
 interface TableBase<T> {
+  /** Picks the entry of `SD_TABLE_CONFIGURATION` with this `key`. */
+  configurationKey?: string;
   /**
    * Keeps the column setup of the user in this browser, for every table with the same key. Without it the setup lasts
    * for the browser session.
@@ -276,6 +371,11 @@ interface TableBase<T> {
   config?: SdTableOptionConfig;
   index?: SdTableOptionIndex;
   expand?: SdTableOptionExpand<T>;
+  tree?: SdTableOptionTree<T>;
+  group?: SdTableOptionGroup<T>;
+  /** Which rows the totals take, and where subtotals show. The calculation is on the columns. */
+  aggregate?: SdTableOptionAggregate;
+  rowReorder?: SdTableOptionRowReorder<T>;
   filler?: SdTableOptionFiller;
   sort?: SdTableOptionSort;
   paginate?: SdTableOptionPaginate;

@@ -32,7 +32,9 @@ The [comparison checkpoint](checkpoints/P05-COMPARISON.md) ran the components an
 
 The [filter checkpoint](checkpoints/P06-FILTERS.md) ported the table filters, `SdQueryBar` and `SdQueryBuilder` from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. P06-015 and P06-016 stay partial.
 
-The [table setup checkpoint](checkpoints/P06-TABLE-SETUP.md) added the setup window, kept filters, resizing, grouped columns, details below a row, commands and URL sync. P06-017 stays partial: tree, group and aggregate rows, reordering of rows, export and the phone sheet are open.
+The [table setup checkpoint](checkpoints/P06-TABLE-SETUP.md) added the setup window, kept filters, resizing, grouped columns, details below a row, commands and URL sync.
+
+The [table rows checkpoint](checkpoints/P06-TABLE-ROWS.md) added tree rows, groups, totals, reordering of rows, badges and shared defaults to the table, and navigation, search, menus and actions to `SdTree`. P06-017 stays partial: export, the phone sheet and a few smaller options are open. P06-018 stays partial until the owner accepts its review.
 
 See the [alpha audit](ALPHA-AUDIT.md) for checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence. Verified components are SdAnchor, SdAnchorItem, SdJobProgress, SdQuickAction, SdSectionItem, SdSplitterPanel, SdStep, SdTab, SdView, SdChip, SdChipCalendar, SdCheckbox, SdDate, SdDateRange, SdDatetime, SdInput, SdInputColor, SdInputNumber, SdLabel, SdInlineText, SdRadio and SdSearchField. Their parent controls retain separate statuses. The manifest has 252 verified symbols. They include services and helpers from the comparison, 22 shared form contracts, three select footer types, the thirteen form components, the HEX color pattern, the date range value type, the search size type, four calendar chip types, the tree key normalizer, two inline types, the date-time service, 11 mask exports and 15 utility and clock contracts.
 

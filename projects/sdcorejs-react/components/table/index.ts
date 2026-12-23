@@ -26,6 +26,12 @@ export type {
   SdTableCommandOption,
   SdTableOptionConfig,
   SdTableOptionExpand,
+  SdTableOptionTree,
+  TableOptionTreeStatic,
+  TableOptionTreeLazy,
+  SdTableOptionGroup,
+  SdTableGroupDefContext,
+  SdTableOptionRowReorder,
   SdTableOptionIndex,
   SdTableOptionFiller,
   SdTableFilterRequest,
@@ -35,6 +41,17 @@ export type {
   SdTableRef,
   SdTableProps,
 } from './src/table.types.js';
+export type {
+  SdTableAggregateOperation,
+  SdTableAggregateResult,
+  SdTableAggregateGroup,
+  SdTableAggregateContext,
+  SdTableAggregateTemplateContext,
+  SdTableAggregateCallback,
+  SdTableAggregateDefinition,
+  SdTableColumnAggregate,
+  SdTableOptionAggregate,
+} from './src/table-aggregate.types.js';
 export type {
   SdTableSearchSelection,
   SdTableFilterDefContext,
@@ -52,6 +69,8 @@ export type {
   SdTableOptionFilterQueryBar,
   SdTableOptionFilter,
 } from './src/filter/filter.types.js';
+export { SD_TABLE_CONFIGURATION } from './src/table.configuration.js';
+export type { ISdTableConfiguration } from './src/table.configuration.js';
 export { SdConvertToPagingReq } from './src/filter/filter-request.js';
 export { sdTableQueryParams } from './src/table-url.js';
 export type { SdTableLinkState } from './src/table-url.js';

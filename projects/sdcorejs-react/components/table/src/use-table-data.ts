@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import type {
   SdReadState,
@@ -14,6 +14,7 @@ import {
   prepareRows,
   serverPage,
   type TablePage,
+  type TableRow,
   type TableStart,
 } from './table-data.js';
 import { isSearchValueComplete, SdConvertToPagingReq } from './filter/filter-request.js';
@@ -49,6 +50,15 @@ type Load<T> = {
   revision: number;
   request?: SdTableFilterRequest<T>;
   retry?: SdTableFilterRequest<T>;
+};
+/** The rows in the order the user dragged them into. */
+type Moved<T> = {
+  result: Result<T>;
+  /** All rows of the read. A local table keeps this order on the other pages too. */
+  source: TableRow<T>[];
+  /** The page that was reordered. Its order wins over the sort until the next filter, sort or page. */
+  read: SdTableFilterRequest<T>;
+  rows: TableRow<T>[];
 };
 type Result<T> = {
   load: Load<T>;
@@ -100,7 +110,7 @@ export function useTableData<T extends object, S extends TableStart<T>>(
           if (!retry) option.onFilter?.(copyRequest(snapshot), { searchValid });
           if (!searchValid) {
             // A required field is empty: no read, and the table asks for the field.
-            page = { rows: [], total: 0, hasMore: false };
+            page = { rows: [], total: 0, hasMore: false, unread: true };
           } else {
             const response = await option.items(
               copyRequest(snapshot),
@@ -136,12 +146,30 @@ export function useTableData<T extends object, S extends TableStart<T>>(
   }, [load, ready, option, remote, retry, keyOf, search, dateTime]);
 
   const current = result?.load === load ? result : undefined;
-  const page = useMemo(() => {
-    if (!current?.page) return;
+  const [moved, setMoved] = useState<Moved<T>>();
+  const order = current && moved?.result === current ? moved : undefined;
+  const source = order?.source ?? current?.page?.rows;
+  const plain = useMemo((): TablePage<T> | undefined => {
+    if (!current?.page || !source) return;
     if (option.type !== 'local') return current.page;
-    if (!isSearchValueComplete(search, read.search)) return { rows: [], total: 0, hasMore: false };
-    return localPage(current.page.rows, option, read, dateTime);
-  }, [current, option, read, search, dateTime]);
+    if (!isSearchValueComplete(search, read.search))
+      return { rows: [], total: 0, hasMore: false, unread: true };
+    return localPage(source, option, read, dateTime);
+  }, [current, source, option, read, search, dateTime]);
+  const own = order?.read === read ? order.rows : undefined;
+  const page = useMemo(() => (plain && own ? { ...plain, rows: own } : plain), [plain, own]);
+  /** Stays the same while the user only moves rows. */
+  const view = useMemo(() => ({ current, read }), [current, read]);
+  /** Show the rows of the page in another order. A local table swaps their places among all its rows as well. */
+  function reorder(rows: TableRow<T>[]) {
+    if (!current || !source || !page) return;
+    const next = [...source];
+    page.rows.forEach((row, index) => {
+      next[source.indexOf(row)] = rows[index]!;
+    });
+    setMoved({ result: current, source: next, read, rows });
+  }
+  const prepare = useCallback((items: T[]) => prepareRows(items, option, keyOf), [option, keyOf]);
   /** Page and sort changes read at once. */
   function update(next: SdTableFilterRequest<T>) {
     reads.current++;
@@ -197,6 +225,11 @@ export function useTableData<T extends object, S extends TableStart<T>>(
   }
   return {
     page,
+    view,
+    /** The read the rows come from. */
+    source: current,
+    prepare,
+    reorder,
     request,
     read,
     origin: query.origin,

@@ -6,6 +6,8 @@ import {
   type SdTableOption,
   type SdTreeComponentOption,
 } from '@sdcorejs/react';
+import { BudgetDemo } from './budget';
+import { LibraryDemo } from './folders';
 import { OrdersDemo } from './orders';
 import { Playground, Reference, Toggle } from './ui';
 
@@ -149,6 +151,7 @@ export const Customers = () => <SdTable option={option} />;`;
         </div>
       </Playground>
       <OrdersDemo />
+      <BudgetDemo />
       <Reference name="SdTable" path="components/table">
         <p className="note">
           Giữ tham chiếu <code>option</code> ổn định giữa các lần render. Với <code>type="server"</code>, hàm
@@ -221,6 +224,7 @@ export const Places = () => <SdTree option={option} />;`;
           <SdTree key={revision} option={option} onSelectedItemsChange={select} />
         </div>
       </Playground>
+      <LibraryDemo />
       <Reference name="SdTree" path="components/tree">
         <p className="note">
           Dữ liệu tĩnh dùng <code>children</code>. Với <code>loadType="lazy"</code>, trả về các nút con trong{' '}

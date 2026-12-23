@@ -1,87 +1,129 @@
 import { useState } from 'react';
-import { Checkbox, Radio, type TableColumnType } from 'antd';
+import { Checkbox, Radio } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
-import type { TablePage, TableRow } from './table-data.js';
+import type { TableRow } from './table-data.js';
+import type { RowColumn } from './table-line-cells.js';
 import type { SdTableOption } from './table.types.js';
 
-function reconcile<T>(option: SdTableOption<T>, page?: TablePage<T>, previous?: Map<string, T>) {
+function reconcile<T>(
+  option: SdTableOption<T>,
+  view: unknown,
+  rows: readonly TableRow<T>[],
+  previous?: Map<string, T>,
+) {
   const selector = option.selector;
   const values = new Map(selector?.preserveSelection ? previous : undefined);
-  for (const { key, item } of page?.rows ?? []) {
+  for (const { key, item } of rows) {
     if (values.has(key) || ((!selector?.single || !values.size) && selector?.defaultSelected?.(item)))
       values.set(key, item);
   }
-  return { option, page, values };
+  return { option, view, values };
 }
-export function useTableSelection<T>(
-  option: SdTableOption<T>,
-  page: TablePage<T> | undefined,
-  label: (row: TableRow<T>, index: number) => string,
-) {
+export function useTableSelection<T>({
+  option,
+  view,
+  rows,
+  shown,
+  label,
+}: {
+  option: SdTableOption<T>;
+  /** Changes with the filter, the page, the sort and each read: the selection starts over. */
+  view: unknown;
+  /** Every row the page knows. */
+  rows: readonly TableRow<T>[];
+  /** The rows on screen, for the checkbox in the header. */
+  shown: readonly TableRow<T>[];
+  label: (row: TableRow<T>) => string;
+}) {
   const { t } = useSdI18n();
-  const [selection, setSelection] = useState(() => reconcile(option, page));
-  if (selection.page !== page || selection.option !== option)
-    setSelection(reconcile(option, page, selection.option === option ? selection.values : undefined));
+  const [selection, setSelection] = useState(() => reconcile(option, view, rows));
+  if (selection.view !== view || selection.option !== option)
+    setSelection(reconcile(option, view, rows, selection.option === option ? selection.values : undefined));
   const { values } = selection;
   const selectedItems = [...values.values()];
   const selector = option.selector;
-  const rows = page?.rows ?? [];
   const disabled = new Set(
     rows.filter((row) => selector?.disabled?.(row.item, selectedItems)).map((row) => row.key),
   );
-  const enabled = rows.filter((row) => !disabled.has(row.key));
-  const all = enabled.length > 0 && enabled.every((row) => values.has(row.key));
-
-  function change(row?: TableRow<T>) {
-    const next = new Map(selector?.single ? undefined : values);
-    const targets = row ? [row] : enabled;
-    for (const target of targets) {
-      if (!selector?.single && (row ? values.has(target.key) : all)) next.delete(target.key);
-      else next.set(target.key, target.item);
-    }
+  /** How much of a set of rows is selected. */
+  function stateOf(targets: readonly TableRow<T>[]) {
+    const enabled = targets.filter((row) => !disabled.has(row.key));
+    const count = enabled.filter((row) => values.has(row.key)).length;
+    const all = count > 0 && count === enabled.length;
+    return { enabled, all, some: count > 0 && !all };
+  }
+  function store(next: Map<string, T>) {
     setSelection({ ...selection, values: next });
-    const items = selector?.preserveSelection
+    return selector?.preserveSelection
       ? [...next.values()]
-      : rows.filter((r) => next.has(r.key)).map((r) => r.item);
-    if (row) selector?.onSelect?.(row.item, items);
-    else selector?.onSelectAll?.(items);
+      : rows.filter((row) => next.has(row.key)).map((row) => row.item);
+  }
+  function change(row: TableRow<T>) {
+    const next = new Map(selector?.single ? undefined : values);
+    if (!selector?.single && values.has(row.key)) next.delete(row.key);
+    else next.set(row.key, row.item);
+    const items = store(next);
+    selector?.onSelect?.(row.item, items);
+  }
+  function changeAll(targets: readonly TableRow<T>[]) {
+    const { enabled, all } = stateOf(targets);
+    if (!enabled.length) return;
+    const next = new Map(values);
+    for (const { key, item } of enabled) {
+      if (all) next.delete(key);
+      else next.set(key, item);
+    }
+    const items = store(next);
+    selector?.onSelectAll?.(items);
   }
   function clear() {
     setSelection({ ...selection, values: new Map() });
     selector?.onSelectAll?.([]);
   }
   const visible = !!selector?.visible;
-  const toggle = visible && !selector?.single && (
-    <Checkbox
-      aria-label={t('core.component.table.mobile.select-page')}
-      checked={all}
-      disabled={!enabled.length}
-      indeterminate={!all && enabled.some((r) => values.has(r.key))}
-      onChange={() => change()}
-    />
-  );
+  const several = visible && !selector?.single;
+  const box = (targets: readonly TableRow<T>[], name: string) => {
+    const { enabled, all, some } = stateOf(targets);
+    return (
+      <Checkbox
+        aria-label={name}
+        checked={all}
+        disabled={!enabled.length}
+        indeterminate={some}
+        onChange={() => changeAll(targets)}
+      />
+    );
+  };
+  const all = several ? box(shown, t('core.component.table.mobile.select-page')) : null;
   const Choice = selector?.single ? Radio : Checkbox;
-  const choice = (row: TableRow<T>, index: number) => (
+  const choice = (row: TableRow<T>) => (
     <Choice
-      aria-label={t('core.component.table.mobile.select-row', { row: label(row, index) })}
+      aria-label={t('core.component.table.mobile.select-row', { row: label(row) })}
       checked={values.has(row.key)}
       disabled={disabled.has(row.key)}
       onChange={() => change(row)}
     />
   );
-  const column: TableColumnType<TableRow<T>> = {
+  const column: RowColumn<T> = {
     key: 'selection',
     width: 44,
     className: 'sd-table__selection',
-    title: toggle || null,
-    render: (_, row, index) => choice(row, index),
+    title: all,
+    render: (_, { row }) => choice(row),
   };
   return {
     selectedItems,
     clear,
     has: (row: TableRow<T>) => values.has(row.key),
-    all: toggle || null,
+    all,
     choice: visible ? choice : undefined,
     column: visible ? column : undefined,
+    stateOf,
+    changeAll: several ? changeAll : undefined,
+    /** The checkbox of a row group. */
+    group: several
+      ? (targets: readonly TableRow<T>[], group: string) =>
+          box(targets, t('core.component.table.select-group', { group }))
+      : undefined,
   };
 }

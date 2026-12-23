@@ -59,6 +59,35 @@ function tools({ page, step, events, wait }) {
               .join(' | '),
           ),
       ),
+    /**
+     * Every line of the table: rows, group headings, subtotals and the total, without buttons and icons. Angular
+     * writes numbers in English on this page and React in Vietnamese, so numbers lose their separators.
+     */
+    lines: () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('#stage tbody tr, #stage tfoot tr')]
+          .filter((row) => row.getBoundingClientRect().height > 0)
+          .map((row) =>
+            [...row.querySelectorAll('td')]
+              .map((cell) => {
+                const copy = cell.cloneNode(true);
+                for (const node of copy.querySelectorAll('button, mat-icon, sd-icon, svg, input'))
+                  node.remove();
+                return copy.textContent
+                  .replace(/\s+/g, ' ')
+                  .replace(/(\d)[.,](?=\d)/g, '$1')
+                  .trim();
+              })
+              .filter(Boolean)
+              .join(' | '),
+          )
+          .filter(Boolean),
+      ),
+    /** The checkboxes of the lines: true, false, or "mixed". */
+    checks: () =>
+      page
+        .locator('#stage tbody input[type=checkbox]')
+        .evaluateAll((all) => all.map((box) => (box.indeterminate ? 'mixed' : box.checked))),
     /** Requests and address after a change. */
     after: async (label) => {
       await settled();
@@ -426,6 +455,200 @@ export const scenarios = {
     }
   },
 
+  async tree(all) {
+    const { page, step, show, events } = all;
+    const { visit, settled, lines, fill, checks } = tools(all);
+    const toggle = async (id) => {
+      const button = page.locator(
+        `[data-autoid$="-tree-toggle-${id}"], [data-autoid$="-tree-toggle-key:${id}"]`,
+      );
+      if (!(await button.count())) return 'no button';
+      await button.first().click();
+      await settled();
+      return lines();
+    };
+    const columns = { price: { aggregate: 'SUM' }, customer: { filter: {} } };
+    const base = { kind: 'tree', rowKey: 'id', columns, filter: { hideInlineFilter: true } };
+    const deep = (tree) => ({ ...base, tree: { loadType: 'static', ...tree } });
+    await visit(show, { option: { ...deep({}), index: { enabled: true }, selector: { visible: true } } });
+    await step('closed', lines());
+    for (const id of [1, 12, 2, 1, 1]) await step('press ' + id, toggle(id));
+    await events();
+    await page.locator('#stage tbody input[type=checkbox]').nth(1).click({ force: true });
+    await step('a child is selected', [await checks(), await events()]);
+    await page.locator('#stage tbody input[type=checkbox]').first().click({ force: true });
+    await step('its parent too', [await checks(), await events()]);
+    for (const tree of [
+      { defaultExpanded: true },
+      { defaultExpanded: 1 },
+      { defaultExpanded: true, maxDepth: 1 },
+    ]) {
+      await visit(show, { option: deep(tree) });
+      await step(JSON.stringify(tree), lines());
+    }
+    for (const items of ['roots', 'leaves', 'all']) {
+      const aggregate = { tree: { items, subtotal: true } };
+      await visit(show, { option: { ...deep({ defaultExpanded: true }), aggregate } });
+      await step('totals of ' + items, lines());
+    }
+    await visit(show, { option: { ...deep({}), filter: filter({ search: { containFields: ['code'] } }) } });
+    const word = page.locator('#stage input[type=text], #stage input:not([type])').first();
+    await word.fill('DH-121');
+    await word.press('Enter');
+    await settled();
+    await step('a filter finds a child', lines());
+    await word.fill('');
+    await word.press('Enter');
+    await settled();
+    await step('without the filter', lines());
+    await visit(show, { option: { ...base, tree: { loadType: 'lazy' } } });
+    await events();
+    await step('lazy', lines());
+    for (const id of [1, 1, 1, 2, 3, 11]) await step('lazy ' + id, [await toggle(id), await events()]);
+    void fill;
+  },
+
+  async rowGroups(all) {
+    const { page, step, show, events } = all;
+    const { visit, settled, lines, checks } = tools(all);
+    const columns = { price: { aggregate: 'SUM' }, quantity: { aggregate: 'AVERAGE' } };
+    const base = {
+      kind: 'flat',
+      rowKey: 'id',
+      columns,
+      filter: { hideInlineFilter: true },
+      paginate: { pageSize: 7 },
+    };
+    /** The two pages write a heading in another way: keep the rows and results. */
+    const rest = async () =>
+      (await lines()).map((line) =>
+        /^DH-|^[\d,. |-]+$/.test(line.replace(/^\d+ \| /, '')) ? line : 'heading',
+      );
+    await visit(show, {
+      option: { ...base, group: { fields: ['customer'], collapsible: true }, aggregate: { group: true } },
+    });
+    await step('open', rest());
+    await step(
+      'the headings',
+      (await lines()).filter((line) => !/^DH-/.test(line)),
+    );
+    const toggle = (row) => page.locator('[data-autoid*="-group-toggle-"]').nth(row);
+    await toggle(0).click();
+    await settled();
+    await step('the first closed', rest());
+    await toggle(0).click();
+    await settled();
+    await step('open again', rest());
+    await visit(show, {
+      option: { ...base, group: { fields: ['customer', 'state'] }, selector: { visible: true } },
+    });
+    await step('two fields', rest());
+    await events();
+    for (const row of [0, 1, 0]) {
+      await page.locator('#stage tbody input[type=checkbox]').nth(row).click({ force: true });
+      await settled();
+      await step('check ' + row, [await checks(), await events()]);
+    }
+    await visit(show, {
+      option: { ...base, group: { fields: ['customer'], collapsible: true, defaultCollapsed: true } },
+    });
+    await step('closed at first', rest());
+  },
+
+  async totals(all) {
+    const { page, step, show } = all;
+    const { visit, settled, lines } = tools(all);
+    const next = async () => {
+      await page.getByRole('button', { name: /Trang sau|Trang tiếp|Trang kế/ }).click();
+      await settled();
+      return (await lines()).at(-1);
+    };
+    for (const operation of ['SUM', 'AVERAGE', 'COUNT', 'MIN', 'MAX'])
+      for (const scope of ['page', 'filtered']) {
+        const columns = { price: { aggregate: operation }, state: { aggregate: 'COUNT' } };
+        const option = { kind: 'flat', columns, aggregate: { scope }, filter: { hideInlineFilter: true } };
+        await visit(show, { option });
+        await step(operation + ' ' + scope, [(await lines()).at(-1), await next()]);
+      }
+    await visit(show, { option: { columns: { price: { aggregate: 'SUM', hidden: true } } } });
+    await step('the column is hidden', (await lines()).at(-1));
+    // Both say in the console that a server table does not have every row.
+    await page.addInitScript(() => {
+      console.error = (...parts) => (window.said = /filtered/.test(parts.join(' ')));
+    });
+    await visit(show, {
+      option: { columns: { price: { aggregate: 'SUM' } }, aggregate: { scope: 'filtered' } },
+    });
+    await step('filtered on a server table', [
+      (await lines()).at(-1),
+      await page.evaluate(() => window.said),
+    ]);
+  },
+
+  async rowOrder(all) {
+    const { page, step, show, events } = all;
+    const { visit, settled, lines } = tools(all);
+    const base = {
+      kind: 'flat',
+      rowKey: 'id',
+      rowReorder: { enabled: true },
+      filter: { hideInlineFilter: true },
+    };
+    const drag = async (code, to) => {
+      const row = (name) => page.locator('#stage tbody tr').filter({ hasText: name });
+      const from = await row(code).locator('.sd-reorder-cell sd-icon, .sd-table__handle').boundingBox();
+      const target = await row(to).boundingBox();
+      const down = target.y > from.y;
+      await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(from.x + 8, from.y + (down ? 12 : -12), { steps: 4 });
+      await page.mouse.move(from.x + 8, target.y + target.height * (down ? 0.8 : 0.2), { steps: 12 });
+      await settled();
+      await page.mouse.up();
+      await settled();
+      return [await lines(), await events()];
+    };
+    await visit(show, { option: { ...base, paginate: { pageSize: 5, pages: [5] } } });
+    await events();
+    await step('down', drag('DH-1', 'DH-3'));
+    await step('up', drag('DH-4', 'DH-2'));
+    await step('to its own place', drag('DH-2', 'DH-2'));
+    await step('a fixed row', drag('DH-5', 'DH-2'));
+    await visit(show, { option: { ...base, paginate: { pageSize: 7 }, group: { fields: ['customer'] } } });
+    await events();
+    const inGroup = async (...args) => {
+      const [all, seen] = await drag(...args);
+      return [all.filter((line) => line.startsWith('DH-')), seen];
+    };
+    await step('inside a group', inGroup('DH-1', 'DH-4'));
+    await step('into another group', inGroup('DH-2', 'DH-6'));
+  },
+
+  async content(all) {
+    const { page, step, show, events } = all;
+    const { visit, lines } = tools(all);
+    await visit(show, { option: { kind: 'flat', content: true, columns: {}, paginate: { pageSize: 4 } } });
+    await step('the text', lines());
+    await step(
+      'the badges',
+      page.locator('#stage tbody .sd-badge, #stage tbody sd-badge').evaluateAll((all) =>
+        all.map((badge) => {
+          const names = [badge, ...badge.querySelectorAll('*')].map(
+            (node) => node.dataset.color ?? node.className,
+          );
+          return names.join(' ').match(/primary|success|warning|error/)?.[0];
+        }),
+      ),
+    );
+    await step(
+      'the HTML',
+      page.locator('#stage tbody b').evaluateAll((all) => all.map((node) => node.outerHTML)),
+    );
+    await events();
+    await page.locator('#stage tbody').getByRole('button', { name: 'Hai' }).click();
+    await step('a click', events());
+  },
+
   async details(all) {
     const { page, step, show, events } = all;
     const { visit, settled } = tools(all);
@@ -483,6 +706,22 @@ export function accept(result) {
       without(react) === angular ||
       (input === 'Đơn giá by 30' && angular === '[110,[]]' && react.startsWith('[140,')) ||
       (input === 'a column of a group' && angular === '110' && react === '140'),
+  );
+  result.accept(
+    'rowGroups',
+    'A heading of React shows the values as their columns do, and the number of rows. Angular shows JSON.',
+    (input, angular, react) =>
+      input === 'the headings' &&
+      angular.replace(/\{ \\"customer\\": \\"(.+?)\\" \}/g, '$1') === react.replace(/ \(\d\)/g, ''),
+  );
+  result.accept(
+    'rowOrder',
+    'Angular counts the headings of groups as rows, so another row than the dragged one moves, or none.',
+    (input, angular, react) => {
+      const [, [[, [, moved, from, to]]]] = JSON.parse(react);
+      const place = { 'inside a group': [1, 0, 1], 'into another group': [2, 3, 4] }[input];
+      return JSON.stringify([moved, from, to]) === JSON.stringify(place);
+    },
   );
   result.accept(
     'stored',

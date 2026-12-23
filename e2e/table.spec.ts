@@ -122,3 +122,75 @@ test('a dragged column keeps its width and leaves the others alone', async ({ pa
   await page.reload();
   await expect.poll(() => width('Khách hàng')).toBe(Math.round(box.width) + 40);
 });
+
+async function budget(page: Page, mode: string) {
+  await page.goto('/#table');
+  const table = page.locator('[data-autoid="components-table-budget"]');
+  await page.getByRole('radio', { name: mode }).click();
+  await expect(table.getByText('Tiệc trà').first()).toBeVisible();
+  await table.scrollIntoViewIfNeeded();
+  return table;
+}
+
+test('tree rows open, keep their totals and select on their own', async ({ page, isMobile }) => {
+  const table = await budget(page, 'Dòng cây');
+  await page.getByRole('switch', { name: 'Chọn dòng' }).click();
+  await expect(table.getByText('Loa và bàn trộn')).toHaveCount(0);
+  await table
+    .getByRole('button', { name: /Mở rộng|Xem dòng con|Mở/ })
+    .first()
+    .click();
+  await inspect(page);
+  // The total counts the leaves, so opening a row does not change it.
+  await expect(table.getByText(/134[.]300[.]000/).first()).toBeVisible();
+  await table.getByRole('checkbox', { name: /Ấn phẩm in/ }).check();
+  await expect(table.getByRole('checkbox', { name: /Truyền thông/ })).not.toBeChecked();
+  if (!isMobile) await expect(table.getByRole('table')).toBeVisible();
+});
+
+test('a group selects its rows, closes and keeps its subtotal out of the way', async ({ page }) => {
+  const table = await budget(page, 'Gom nhóm');
+  await page.getByRole('switch', { name: 'Chọn dòng' }).click();
+  await table
+    .getByRole('checkbox', { name: /Nội dung/ })
+    .first()
+    .check();
+  await expect(table.getByRole('checkbox', { name: /Quay phim/ })).toBeChecked();
+  await expect(table.getByRole('checkbox', { name: /Tiệc trà/ })).not.toBeChecked();
+  await inspect(page);
+  await table
+    .getByRole('button', { name: /Nội dung/ })
+    .first()
+    .click();
+  await expect(table.getByText('Quay phim')).toHaveCount(0);
+  await expect(table.getByText('Tiệc trà').first()).toBeVisible();
+});
+
+test('rows move with the pointer and with the keyboard', async ({ page }) => {
+  const table = await budget(page, 'Đổi thứ tự');
+  const handle = (name: string) => table.getByRole('button', { name: new RegExp('^Kéo.*: ' + name) });
+  const keys = () =>
+    table
+      .locator('[data-reorder]')
+      .evaluateAll((all) => all.map((row) => row.getAttribute('data-reorder')!.slice(4)));
+  await expect.poll(keys).toEqual(['A1', 'A2.1', 'A2.2', 'B1', 'B2', 'C', 'D']);
+  await handle('Khung và sàn').focus();
+  for (const key of ['Space', 'ArrowDown', 'ArrowDown', 'Escape']) await page.keyboard.press(key);
+  await expect.poll(keys).toEqual(['A1', 'A2.1', 'A2.2', 'B1', 'B2', 'C', 'D']);
+  for (const key of ['Space', 'ArrowDown', 'Space']) await page.keyboard.press(key);
+  await expect.poll(keys).toEqual(['A2.1', 'A1', 'A2.2', 'B1', 'B2', 'C', 'D']);
+  await expect(handle('Khung và sàn')).toBeFocused();
+  await expect(page.getByText('Khung và sàn: vị trí 1 → 2')).toBeVisible();
+
+  const grip = handle('Đèn');
+  await grip.scrollIntoViewIfNeeded();
+  const from = (await grip.boundingBox())!;
+  const to = (await handle('Khung và sàn').boundingBox())!;
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(from.x + from.width / 2, to.y - 4, { steps: 8 });
+  await expect(table.locator('[data-held]')).toHaveCount(1);
+  await page.mouse.up();
+  expect((await keys()).indexOf('A2.2')).toBeLessThan((await keys()).indexOf('A1'));
+  await inspect(page);
+});

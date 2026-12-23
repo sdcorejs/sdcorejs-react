@@ -1,10 +1,12 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/table.component.ts, onExpand), MIT.
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Button, type TableColumnType } from 'antd';
+import { Button } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { useOptionalSdServices } from '../../../services/provider.js';
 import { GlyphChevronDown, GlyphChevronUp } from '../../icon/src/lucide.js';
 import type { TableRow } from './table-data.js';
+import type { RowColumn } from './table-line-cells.js';
+import type { TableLine } from './table-lines.js';
 import type { SdTableOption } from './table.types.js';
 
 type Opened<T> = ReadonlyMap<TableRow<T>, { loading: boolean; data?: unknown }>;
@@ -16,7 +18,7 @@ type Opened<T> = ReadonlyMap<TableRow<T>, { loading: boolean; data?: unknown }>;
 export function useTableExpand<T>(
   { expand, type }: SdTableOption<T>,
   rows: readonly TableRow<T>[],
-  label: (row: TableRow<T>, index: number) => string,
+  label: (row: TableRow<T>) => string,
   autoId: string,
 ) {
   const { t } = useSdI18n();
@@ -71,15 +73,15 @@ export function useTableExpand<T>(
 
   if (!expand) return {};
   const shown = rows.filter((row) => expand.always || opened.get(row)?.loading === false);
-  const column: TableColumnType<TableRow<T>> = {
+  const column: RowColumn<T> = {
     key: 'expand',
     width: 48,
     title: '',
     align: 'center',
-    render: (_, row, index) => {
+    render: (_, { row }) => {
       const state = opened.get(row);
       const open = !!state && !state.loading;
-      const name = t('core.component.table.mobile.expand-row', { row: label(row, index) });
+      const name = t('core.component.table.mobile.expand-row', { row: label(row) });
       return (
         <Button
           type="text"
@@ -103,8 +105,10 @@ export function useTableExpand<T>(
       expandedRowKeys: shown.map((row) => row.key),
       expandedRowClassName: () => 'sd-table__details',
       // Ant Design keeps the row of closed details. The template never runs without its data.
-      expandedRowRender: (row: TableRow<T>) =>
-        shown.includes(row) ? expand.templateRef({ item: row.item, data: opened.get(row)?.data }) : null,
+      expandedRowRender: (line: TableLine<T>) =>
+        line.kind === 'row' && shown.includes(line.row)
+          ? expand.templateRef({ item: line.row.item, data: opened.get(line.row)?.data })
+          : null,
     },
   };
 }

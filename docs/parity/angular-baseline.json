@@ -8949,17 +8949,35 @@
       "name": "ISdTableConfiguration",
       "angularPath": "components/table/src/configurations/table.configuration.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.configuration.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "A React context replaces the injection token. loading and mobile.autoTemplate are not ported."
+      ]
     },
     {
       "name": "SD_TABLE_CONFIGURATION",
       "angularPath": "components/table/src/configurations/table.configuration.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.configuration.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "A React context replaces the injection token. loading and mobile.autoTemplate are not ported."
+      ]
     },
     {
       "name": "SdTableCellDefDirective",
@@ -9054,9 +9072,17 @@
       "name": "SdTableGroupDefContext",
       "angularPath": "components/table/src/directives/sd-table-group-def.directive.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTableGroupDefDirective",
@@ -9064,14 +9090,16 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React passes group.templateRef in the option."
+      ],
       "verification": []
     },
     {
@@ -9122,73 +9150,163 @@
       "name": "SdTableAggregateCallback",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableAggregateContext",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableAggregateDefinition",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableAggregateGroup",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableAggregateOperation",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableAggregateResult",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableAggregateTemplateContext",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableColumnAggregate",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableOptionAggregate",
       "angularPath": "components/table/src/models/table-aggregate.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-groups.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "templateRef is a render function."
+      ]
     },
     {
       "name": "SdTableColumn",
@@ -9198,12 +9316,14 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/table/src/table.types.spec.ts"
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-columns.spec.tsx",
+        "components/table/src/table-content.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -9248,12 +9368,14 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/table/src/table.types.spec.ts"
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-columns.spec.tsx",
+        "components/table/src/table-content.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -9264,12 +9386,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/table/src/table.types.spec.ts"
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-content.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -9289,13 +9412,14 @@
       "implementationStatus": "Partial",
       "verification": [
         "components/table/src/table.types.spec.ts",
-        "components/table/src/table-columns.spec.tsx"
+        "components/table/src/table-columns.spec.tsx",
+        "components/table/src/table-content.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
         "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
-        "Commands stand at the end of the row by default. htmlTemplate is not ported."
+        "Commands stand at the end of the row by default."
       ]
     },
     {
@@ -9307,7 +9431,8 @@
       "implementationStatus": "Partial",
       "verification": [
         "components/table/src/table.types.spec.ts",
-        "components/table/src/table-columns.spec.tsx"
+        "components/table/src/table-columns.spec.tsx",
+        "components/table/src/table-content.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
@@ -9325,13 +9450,14 @@
       "implementationStatus": "Partial",
       "verification": [
         "components/table/src/table.types.spec.ts",
-        "components/table/src/table-columns.spec.tsx"
+        "components/table/src/table-columns.spec.tsx",
+        "components/table/src/table-content.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
         "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
-        "Commands stand at the end of the row by default. htmlTemplate is not ported."
+        "Commands stand at the end of the row by default."
       ]
     },
     {
@@ -9343,13 +9469,14 @@
       "implementationStatus": "Partial",
       "verification": [
         "components/table/src/table.types.spec.ts",
-        "components/table/src/table-columns.spec.tsx"
+        "components/table/src/table-columns.spec.tsx",
+        "components/table/src/table-content.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
         "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
-        "Commands stand at the end of the row by default. htmlTemplate is not ported."
+        "Commands stand at the end of the row by default."
       ]
     },
     {
@@ -9358,7 +9485,10 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular wraps each row with its display state. React callbacks get the row itself, and templates get the state in their context."
+      ]
     },
     {
       "name": "SdTableItem",
@@ -9366,7 +9496,10 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular wraps each row with its display state. React callbacks get the row itself, and templates get the state in their context."
+      ]
     },
     {
       "name": "SdTableMeta",
@@ -9374,7 +9507,10 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular wraps each row with its display state. React callbacks get the row itself, and templates get the state in their context."
+      ]
     },
     {
       "name": "SdTableMobileCardData",
@@ -9444,25 +9580,52 @@
       "name": "SdTableOptionTree",
       "angularPath": "components/table/src/models/table-option-tree.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-tree.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "TableOptionTreeLazy",
       "angularPath": "components/table/src/models/table-option-tree.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-tree.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "TableOptionTreeStatic",
       "angularPath": "components/table/src/models/table-option-tree.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-tree.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTableOption",
@@ -9472,12 +9635,16 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/table/src/table.types.spec.ts"
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-tree.spec.tsx",
+        "components/table/src/table-groups.spec.tsx",
+        "components/table/src/table-row-order.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "export, loading, reload, style and footer templates are not ported."
       ]
     },
     {
@@ -9640,8 +9807,8 @@
         "sdDataStateAction"
       ],
       "knownDifferences": [
-        "Follows Angular 085d4788d for filters, the setup window, kept filters, resizing, grouped columns, details below a row, row numbers, commands and syncQueryParams. Export, tree, group and aggregate rows, reordering of rows and the phone sheet are not ported.",
-        "Commands stand at the end of the row by default. A stored setup survives a change of the option.",
+        "Follows Angular 085d4788d for filters, the setup window, kept filters, resizing, grouped columns, details below a row, row numbers, commands, syncQueryParams, tree rows, groups, totals, reordering of rows, badges, copy buttons and HTML cells. Export, the phone sheet, option.loading, option.reload, option.style and footer templates are not ported.",
+        "Commands stand at the end of the row by default. A stored setup survives a change of the option. A dragged row moves inside its group.",
         "Lucide icons replace Material icons."
       ],
       "verification": [
@@ -9657,7 +9824,12 @@
         "components/table/src/table-setup.spec.tsx",
         "components/table/src/table-columns.spec.tsx",
         "components/table/src/table-sync.spec.tsx",
-        "components/table/src/table-url.spec.ts"
+        "components/table/src/table-url.spec.ts",
+        "components/table/src/table-tree.spec.tsx",
+        "components/table/src/table-groups.spec.tsx",
+        "components/table/src/table-row-order.spec.tsx",
+        "components/table/src/table-content.spec.tsx",
+        "components/table/src/table.configuration.spec.tsx"
       ]
     },
     {
@@ -9896,14 +10068,16 @@
       "task": "P06-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React passes emptyTemplate."
+      ],
       "verification": []
     },
     {
@@ -9912,14 +10086,16 @@
       "task": "P06-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React passes itemTemplate."
+      ],
       "verification": []
     },
     {
@@ -9941,30 +10117,30 @@
         "showLines",
         "selector",
         "itemTemplate",
-        "expandedIds"
-      ],
-      "missingProperties": [
+        "expandedIds",
         "commands",
         "activeId"
       ],
+      "missingProperties": [],
       "implementedEvents": [
         "selectedItemsChange",
         "selectChange",
         "expandChange",
         "collapseChange",
         "loadError",
-        "expandedIdsChange"
-      ],
-      "missingEvents": [
+        "expandedIdsChange",
         "activeIdChange",
         "activeChange"
       ],
+      "missingEvents": [],
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "A press on a row without navigation selects its item. Templates are render functions. The deprecated selectionActionViews and errorMessage are left out."
       ],
       "verification": [
         "components/tree/src/tree.component.spec.tsx",
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ]
     },
     {
@@ -9973,7 +10149,10 @@
       "task": "P06-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Prepared values of the Angular template. React computes them while it renders, and the ids for tests are the same."
+      ]
     },
     {
       "name": "SdTreeNodeAutoIds",
@@ -9981,7 +10160,10 @@
       "task": "P06-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Prepared values of the Angular template. React computes them while it renders, and the ids for tests are the same."
+      ]
     },
     {
       "name": "SdTreeSelectionActionView",
@@ -9989,7 +10171,10 @@
       "task": "P06-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Type of the deprecated selectionActionViews, which React leaves out."
+      ]
     },
     {
       "name": "SdTreeViewCommand",
@@ -9997,7 +10182,10 @@
       "task": "P06-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Prepared values of the Angular template. React computes them while it renders, and the ids for tests are the same."
+      ]
     },
     {
       "name": "SdTreeViewNode",
@@ -10005,7 +10193,10 @@
       "task": "P06-018",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Prepared values of the Angular template. React computes them while it renders, and the ids for tests are the same."
+      ]
     },
     {
       "name": "SdTreeBaseOption",
@@ -10015,21 +10206,31 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
       "name": "SdTreeCommand",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTreeComponentOption",
@@ -10039,12 +10240,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10055,12 +10257,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10083,9 +10286,18 @@
       "name": "SdTreeEmptyContext",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTreeItem",
@@ -10095,12 +10307,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10111,12 +10324,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10207,12 +10421,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10223,12 +10438,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10271,12 +10487,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10287,21 +10504,31 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
       "name": "SdTreeSelectionAction",
       "angularPath": "components/tree/src/tree.model.ts",
       "task": "P06-018",
-      "reactPath": null,
+      "reactPath": "components/tree",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTreeSelectionEvent",
@@ -10327,12 +10554,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10343,12 +10571,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -10359,12 +10588,13 @@
       "angularBaseline": null,
       "implementationStatus": "Partial",
       "verification": [
-        "components/tree/src/tree.types.spec.ts"
+        "components/tree/src/tree.types.spec.ts",
+        "components/tree/src/tree.navigation.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "See module contract. Full Angular behavior remains under review."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {

@@ -15,6 +15,7 @@ Breaking changes since `1.0.0-beta.0` on npm:
 - **The action of a message** of `SdNotifyService` closes that message.
 - **`SdScanInput` is removed**, with the entry point `@sdcorejs/react/forms/scan-input`, `SdScanDecoderContext`, its types and the `core.component.scan-input.*` texts. The library has no replacement.
 - **Table**: `data-autoid` of a filter under a column title is `…-inline-<field>`, and of the filter icon `…-filter-trigger-<field>`, as in Angular. Both were `…-filter-<field>`. Update tests that use them. `SdTableColumn` can be a group now. Use `SdTableColumnNormal` where your code reads `cell`, `width` or `filter` of a column.
+- **Table cells**: an empty cell shows `--`, and a boolean column a green or red badge, as in Angular.
 
 Added to `SdTable` since `1.0.0-beta.0`, ported from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. See [sd-table.md](projects/sdcorejs-react/components/table/sd-table.md).
 
@@ -24,7 +25,19 @@ Added to `SdTable` since `1.0.0-beta.0`, ported from Angular `085d4788dc6f7ca8f9
 - **Commands** with icons, menus (`children`), and `title`, `icon`, `disabled` and `hidden` as functions of the row.
 - **State in the address** (`syncQueryParams`), and `sdTableQueryParams` to build a link to a table.
 - **Kept filters**: `filter.key` and `filter.cacheable`.
+- **Tree rows** (`tree`), read at once or when a row opens, and **groups of rows** (`group`) that close and select together.
+- **Totals** (`aggregate` of a column and of the table) of the page or of every filtered row, with subtotals of groups and branches.
+- **Another order of rows** (`rowReorder`), with the mouse or the keyboard.
+- **Badges** (`useBadge`), **copy buttons** (`cell.copiable`) and **HTML** (`htmlTemplate`) in cells and command menus.
+- `SD_TABLE_CONFIGURATION` sets the defaults of every table below it. `configurationKey` picks a named set.
 - `SdNavigationProvider` from `@sdcorejs/react/core` connects `syncQueryParams` of tables, tabs and anchors to the router of the application.
+
+Added to `SdTree` since `1.0.0-beta.0`, ported from the same commit. See [sd-tree.md](projects/sdcorejs-react/components/tree/sd-tree.md).
+
+- **Navigation** (`navigation`, `activeId`, `onActivate`): a press or Enter opens an item. The arrow keys, Home and End move between rows.
+- **Search** in the loaded items (`ref.filter`) or on the server (`tree.onSearch`), with marked matches.
+- **Commands** in a menu per row, and **actions** in a bar for the selected items.
+- `ref.reveal` opens the way to an item, also when `tree.onResolvePath` has to find it. `expand`, `collapse`, `reloadNode` and `focusNode` are new too.
 
 Also added since `1.0.0-beta.0`:
 
