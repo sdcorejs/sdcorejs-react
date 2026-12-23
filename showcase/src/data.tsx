@@ -8,6 +8,7 @@ import {
 } from '@sdcorejs/react';
 import { BudgetDemo } from './budget';
 import { LibraryDemo } from './folders';
+import { DeliveriesDemo } from './deliveries';
 import { OrdersDemo } from './orders';
 import { Playground, Reference, Toggle } from './ui';
 
@@ -152,6 +153,7 @@ export const Customers = () => <SdTable option={option} />;`;
       </Playground>
       <OrdersDemo />
       <BudgetDemo />
+      <DeliveriesDemo />
       <Reference name="SdTable" path="components/table">
         <p className="note">
           Giữ tham chiếu <code>option</code> ổn định giữa các lần render. Với <code>type="server"</code>, hàm

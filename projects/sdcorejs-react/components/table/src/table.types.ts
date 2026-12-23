@@ -1,4 +1,4 @@
-import type { ReactNode, Ref } from 'react';
+import type { CSSProperties, ReactNode, Ref } from 'react';
 import type { Color, NestedKeyOf, Operator, Order, PagingReq } from '@sdcorejs/utils/models';
 import type { SdSearch } from '../../../forms/models/index.js';
 import type { FieldFlag } from '../../../forms/models/src/field-flag.js';
@@ -9,8 +9,10 @@ import type {
 } from './filter/filter.types.js';
 import type { SdBadgeData } from '../../badge/index.js';
 import type { SdButtonProps, SdButtonType } from '../../button/index.js';
+import type { SdDataStateTemplateContext } from '../../data-state/index.js';
 import type { SdReadState } from '../../../utilities/read-state/index.js';
 import type { SdTableColumnAggregate, SdTableOptionAggregate } from './table-aggregate.types.js';
+import type { SdTableOptionExport } from './table-export.types.js';
 
 export type { SdReadOperation, SdReadState, SdReadStatus } from '../../../utilities/read-state/index.js';
 
@@ -114,6 +116,17 @@ export type SdTableColumnNormal<T = unknown> = {
   tooltip?: (value: unknown, rowData: T) => string;
   click?: (value: unknown, rowData: T) => void;
   filter?: SdTableColumnFilter<T>;
+  export?: {
+    /** Leaves the column out of the file. */
+    disabled?: boolean;
+    /** A line below the title in an Excel file. */
+    description?: string;
+  };
+  /**
+   * The cell below the column, at the end of the table. `items` are the rows of the page. Replaces Angular's
+   * sdTableFooterDef template. For totals prefer `aggregate`.
+   */
+  footer?: (context: { items: T[]; column: SdTableColumnNormal<T> }) => ReactNode;
 } & (
   | { type: 'string'; aggregate?: SdTableColumnAggregate<T, 'COUNT'> }
   | { type: 'number'; aggregate?: SdTableColumnAggregate<T> }
@@ -142,6 +155,8 @@ export interface SdTableColumnChildren<T = unknown> {
   invisible?: boolean;
   /** Fixes every column of the group. */
   fixed?: boolean;
+  /** Leaves the columns of the group out of the file. */
+  export?: { disabled?: boolean };
 }
 export type SdTableColumn<T = unknown> = SdTableColumnNormal<T> | SdTableColumnChildren<T>;
 export interface SdTableOptionPaginate {
@@ -210,6 +225,8 @@ export interface SdTableCommandOption<T = unknown> {
   /** Side of the command column. Defaults to right. */
   align?: 'left' | 'right';
   commands?: SdTableCommand<T>[];
+  /** Content of the header above the commands, such as a button that adds a row. Not on phone cards. */
+  header?: () => ReactNode;
 }
 /** What users can change on the table. */
 export interface SdTableOptionConfig {
@@ -309,6 +326,39 @@ export interface SdTableOptionFiller {
   enabled?: boolean;
 }
 
+/** What shows while the table reads. Values that make no sense count as not set. */
+export interface SdTableOptionLoading {
+  /** Grey shapes in place of the rows while there are none. Defaults to true. `false` shows a text. */
+  skeleton?: boolean;
+  /** 1 to 20. Defaults to 5, or as many as fit in `style.maxHeight`. */
+  skeletonRows?: number;
+  /** Rows on screen stay during a read. After this many ms a bar tells that it is not done. Defaults to 300. */
+  showDelay?: number;
+  /** The bar stays for this many ms at least, so it does not flash. Defaults to 400. */
+  minDuration?: number;
+  /** Rows look faded while the bar shows. Defaults to true. */
+  dim?: boolean;
+}
+export interface SdTableOptionReload<T = unknown> {
+  /** Shows the reload button below the table. On phone cards users pull the list down instead. */
+  visible?: boolean;
+  /** Other rows are on screen. `RELOAD`: they were read again; `PAGING`: another page, sort or filter. */
+  onReload?: (items: T[], args: { fromSource: 'PAGING' | 'RELOAD' }) => void;
+}
+export interface SdTableOptionStyle<T = unknown> {
+  /** CSS height of the scrolling part. The header, the totals and the footer stay in view. */
+  maxHeight?: string;
+  minHeight?: string;
+  /** Style of a row or phone card. `index` counts the rows of the page, also the ones below a tree row. */
+  rowCss?: (row: T, index: number, state: SdTableRowState) => CSSProperties | undefined;
+}
+export interface SdTableRowState {
+  /** 0 without a tree. */
+  level: number;
+  hasChildren: boolean;
+  isExpanded: boolean;
+}
+
 /** Zero-based SD filter snapshot of the applied values. Fields without a value can be omitted. */
 export interface SdTableFilterRequest<T = unknown> {
   /** The applied keyword and fields of `filter.search`; absent without `filter.search`. */
@@ -336,10 +386,12 @@ export interface SdTableMobileCardData<T> {
   title: SdTableMobileText<T>;
   subtitle?: SdTableMobileText<T>;
   badge?: NestedKeyOf<T> | SdBadgeData;
-  /** The value that matters most, beside the title. */
+  /** The value that matters most: the first field, in bold. */
   highlight?: NestedKeyOf<T>;
   /** Further values, each with its column title. */
   fields?: NestedKeyOf<T>[];
+  /** Fields before the button "more fields". Defaults to 4, with `highlight` as the first. */
+  maxFields?: number;
 }
 export interface SdTableMobileDataContext {
   /** Zero-based position on the current page. */
@@ -350,8 +402,9 @@ export interface SdTableOptionMobile<T = unknown> {
   /** Names the row in the labels of its checkbox and command menu. */
   rowLabel?: (row: T) => string;
   /**
-   * Shows rows as cards on a phone. Supply slots through `data`, or render the whole card body.
-   * Without it, the phone keeps the table and scrolls it sideways.
+   * Shows rows as cards on a phone. Supply slots through `data`, or render the whole card body. Without it, and with
+   * `false`, the phone keeps the table and scrolls it sideways. `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION`
+   * makes cards from the columns for tables without it.
    */
   template?:
     | { layout?: 'card'; data: (row: T, context: SdTableMobileDataContext) => SdTableMobileCardData<T> }
@@ -384,6 +437,10 @@ interface TableBase<T> {
   commands?: SdTableCommand<T>[];
   command?: SdTableCommandOption<T>;
   mobile?: SdTableOptionMobile<T>;
+  export?: SdTableOptionExport<T>;
+  loading?: SdTableOptionLoading;
+  reload?: SdTableOptionReload<T>;
+  style?: SdTableOptionStyle<T>;
 }
 /** Use a stable option and rowKey across page changes. */
 export type SdTableOption<T = unknown> = TableBase<T> &
@@ -417,6 +474,14 @@ export interface SdTableRef<T = unknown> {
     columnFilter?: Record<string, unknown>;
     search?: Partial<SdTableSearchValue>;
   }) => void;
+  /**
+   * Save every row that passes the filter as an Excel or CSV file. `columns` picks columns by `field`. Resolves when the
+   * download starts, and rejects when the rows cannot be read.
+   */
+  exportExcel: (columns?: readonly { field: string }[]) => Promise<void>;
+  exportCSV: (columns?: readonly { field: string }[]) => Promise<void>;
+  /** Runs `onExport` of a custom export. */
+  exportCustom: () => Promise<void>;
 }
 export interface SdTableProps<T extends object> {
   option: SdTableOption<T>;
@@ -428,5 +493,14 @@ export interface SdTableProps<T extends object> {
   syncQueryParams?: FieldFlag;
   hideReadError?: boolean;
   onReadStateChange?: (state: SdReadState) => void;
+  /** Content at the end of the search bar or the query bar. It shows only together with that bar. */
+  searchRight?: ReactNode;
+  /**
+   * Draws the place of the rows after a failed read, or when there are none. The `state` is `error` or `empty`.
+   * The hint for a required filter stays.
+   */
+  renderState?: (context: SdDataStateTemplateContext) => ReactNode;
+  /** `action()` of `renderState` was called. */
+  onDataStateAction?: () => void;
   ref?: Ref<SdTableRef<T>>;
 }

@@ -18,6 +18,7 @@ it('only requests clear and never replaces a controlled query itself', async () 
   await user.click(clear);
   expect(onCleared).toHaveBeenCalledOnce();
   expect(screen.getByRole('textbox')).toHaveValue('HQ');
+  expect(screen.getByRole('textbox')).toHaveFocus();
   expect(change).not.toHaveBeenCalled();
   rerender(<SdSearchField {...attrs} model="" />);
   expect(screen.queryByRole('button')).toBeNull();

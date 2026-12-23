@@ -68,8 +68,12 @@ function asked(request: Plain, paging: Plain) {
   };
 }
 
-/** `more` holds what a scenario sets on top. */
-export function tableOption({ kind = 'server', columns = {}, ...more }: Plain, on: Tell): Plain {
+/** `answers`: what the first reads give, `fail` or `empty`. `more` holds what a scenario sets on top. */
+export function tableOption(
+  { kind = 'server', columns = {}, slow = 0, answers = [], ...more }: Plain,
+  on: Tell,
+): Plain {
+  let reads = 0;
   const own = (field: string, column: Plain) => ({ field, ...column, ...columns[field] });
   const option: Plain = {
     type: local[kind] ? 'local' : 'server',
@@ -102,6 +106,10 @@ export function tableOption({ kind = 'server', columns = {}, ...more }: Plain, o
         })()
       : async (request: Plain, paging: Plain) => {
           on('items', asked(request, paging));
+          if (slow) await new Promise((done) => setTimeout(done, slow));
+          const answer = answers[reads++];
+          if (answer === 'fail') throw new Error('offline');
+          if (answer === 'empty') return { items: [], total: 0 };
           const start = request['pageNumber'] * request['pageSize'];
           return { items: rows.slice(start, start + request['pageSize']), total: rows.length };
         },
@@ -182,6 +190,48 @@ export function tableOption({ kind = 'server', columns = {}, ...more }: Plain, o
       { field: 'price', type: 'number', title: 'Đơn giá', cell: { copiable: true } },
     ];
   }
+  if (more['export'])
+    option['export'] = {
+      ...more['export'],
+      ...(more['export'].type === 'custom' && {
+        onExport: async (request: Plain) =>
+          on('export', [request['pageNumber'], request['pageSize'], request['rawColumnFilter']]),
+      }),
+      ...(more['export'].mapped && {
+        mapping: (items: Plain[]) => {
+          on('mapping', items.length);
+          return items.map((item) => ({ ...item, note: 'Riêng ' + item['id'] }));
+        },
+        columns: [{ field: 'note', title: 'Ghi chú riêng', transform: (value: string) => value + '!' }],
+      }),
+    };
+  if (more['reload'])
+    option['reload'] = {
+      ...more['reload'],
+      onReload: (items: Plain[], args?: Plain) => on('reload', [items.length, args?.['fromSource'] ?? null]),
+    };
+  if (more['style']?.rows)
+    option['style'] = {
+      ...more['style'],
+      rowCss: (row: Plain, index: number, state?: Plain) => ({
+        color: row['id'] % 2 ? 'rgb(1, 2, 3)' : `rgb(${index}, ${state?.['level'] ?? 0}, 9)`,
+      }),
+    };
+  if (more['mobile']?.card)
+    option['mobile'] = {
+      ...more['mobile'],
+      rowLabel: (row: Plain) => row['code'],
+      template: {
+        data: (row: Plain) => ({
+          title: 'code',
+          subtitle: { text: 'Khách ' + row['customer'] },
+          badge: { title: 'Nhãn ' + row['id'], color: 'info' },
+          highlight: 'price',
+          fields: ['quantity', 'state', 'note', 'customer'],
+          ...more['mobile'].card,
+        }),
+      },
+    };
   if (more['config'])
     option['config'] = {
       ...more['config'],

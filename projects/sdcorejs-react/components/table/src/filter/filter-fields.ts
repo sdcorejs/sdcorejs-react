@@ -91,9 +91,11 @@ export function tableFilterFields(args: {
 }): TableFilterField[] {
   const { filter, view } = args;
   if (filter?.disabled) return [];
-  const exclude = new Set(filter?.queryBar?.exclude ?? []);
+  // The sheets of a phone have room for every filter.
+  const bar = view === 'mobile' ? undefined : filter?.queryBar;
+  const exclude = new Set(bar?.exclude ?? []);
   const search = (filter?.search?.filters ?? []).map<TableFilterField>((item) => {
-    const offBar = searchOffBar(item, filter?.queryBar?.exclude);
+    const offBar = searchOffBar(item, bar?.exclude);
     return {
       kind: 'search',
       key: `search:${item.field}`,

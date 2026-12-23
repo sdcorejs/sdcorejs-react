@@ -16,7 +16,10 @@ Compared with `sd-table` in `versions/v19/projects/sdcorejs-angular/components/t
 | `services/table-paging/unknown-total.util.ts` | Explicit `paginate.total: 'unknown'` requires `hasMore`. Discard lookahead, stop on empty. | Check malformed results and avoid inferred totals. |
 | `models/table-item.model.ts`, `services/table-selection/` | Primitive `rowKey` field or row object identity. `selector.visible` opts in. Checkbox or single radio. `onSelect(row, selected)` and `onSelectAll(selected)` are separate. | Verify disabled rows, defaults, preservation across pages and fresh objects. |
 | `table.component.read-state.spec.ts`, `../../utilities/read-state/` | `onReadStateChange` reports TABLE snapshots. Only errors carry the original exception. Hide stale rows after failure. `hideReadError` suppresses the error UI. | Retry replays the failed snapshot. Verify race and unmount cleanup. |
-| `models/table-command.model.ts`, `table.component.scss` | [Commands](#commands) with icons and menus, and [details below a row](#details-below-a-row). Callbacks receive row data. Ant Table owns layout, with SD buttons, fields and pager controls. | Horizontal overflow on small screens unless [phone cards](#phone-cards) are configured. Export remains open. |
+| `services/table-export/`, `models/table-option-export.model.ts` | [Export](#export): Excel and CSV of every filtered row, or an export of the application. Numbers and dates stay numbers and dates in Excel. | Files compared side by side with `085d4788d`, cell by cell. |
+| `services/table-loading/`, `models/table-option-{loading,reload,style}.model.ts` | [Loading, reload and height](#loading-reload-and-height). | Compared side by side with `085d4788d`. |
+| `components/mobile-*`, `services/mobile/` | [Phone cards](#phone-cards) with sheets from the bottom. | Compared side by side with `085d4788d`. |
+| `models/table-command.model.ts`, `table.component.scss` | [Commands](#commands) with icons and menus, and [details below a row](#details-below-a-row). Callbacks receive row data. Ant Table owns layout, with SD buttons, fields and pager controls. | Horizontal overflow on small screens unless [phone cards](#phone-cards) are configured. [Export](#export) follows `085d4788d`. |
 
 The public models use React render types and `@sdcorejs/utils/models`. Private processing receives immutable inputs and creates the SD request and local page. The request hook owns loading, failure and invalidation. The adapter renders a controlled Ant Design 6 Table without a second sort or pagination pass. Applications own the loader and row persistence.
 
@@ -49,7 +52,7 @@ export function People() {
 
 Keep the option stable across renders. A new option starts a new read and resets sort, paging and selection. Supply a unique primitive `rowKey` for pages that return fresh row objects. Use `type: 'server'` and supply `items: async (filter, paging) => …` returning `{items, total}` or set `paginate.total` to `'unknown'` and return `{items, hasMore}`. Sort and filter before slicing on the server. Neither source mutates input rows. A duplicate key, malformed result or rejected read surfaces as a retryable error.
 
-The `SdTableRef<Person>` exposes the page's `dataItems`, `selectedItems`, `readState`, `getFilterRequest()`, `clearFilter()`, `setFilter(value?)`, `reload()`, `reloadFirstPage()` and `retryRead()`. Reload methods schedule a React update and return void. Use `onReadStateChange` for accepted results.
+The `SdTableRef<Person>` exposes the page's `dataItems`, `selectedItems`, `readState`, `getFilterRequest()`, `clearFilter()`, `setFilter(value?)`, `reload()`, `reloadFirstPage()`, `retryRead()`, `exportExcel(columns?)`, `exportCSV(columns?)` and `exportCustom()`. Reload methods schedule a React update and return void. Use `onReadStateChange` for accepted results.
 
 ### Filters
 
@@ -88,7 +91,7 @@ const option: SdTableOption<Order> = {
 
 - `applyOn: 'commit'` (default) applies a pick, Enter, or leaving a text field. Leaving a text field stores the value without reading.
 - `applyOn: 'search'` waits for the Search button or Enter in the keyword.
-- A search bar with no row of fields, and phone cards, always use `'commit'`.
+- A search bar with no row of fields always uses `'commit'`. The filter sheet of phone cards has its own Apply button.
 
 **Fields.**
 
@@ -195,7 +198,7 @@ expand: {
 }
 ```
 
-A row opens after the promise of `onExpand` settles, and stays closed with a message when it fails. By default opening a row closes the other one. `always` shows the details of every row without a button and does not call `onExpand`. The buttons for details and icon commands stay in view while a wide table scrolls. On a phone they scroll with the row, to leave room for the data. Phone cards do not show details yet.
+A row opens after the promise of `onExpand` settles, and stays closed with a message when it fails. By default opening a row closes the other one. `always` shows the details of every row without a button and does not call `onExpand`. The buttons for details and icon commands stay in view while a wide table scrolls. On a phone they scroll with the row, to leave room for the data. [Phone cards](#phone-cards) show them inside the card.
 
 ### Tree rows
 
@@ -242,6 +245,52 @@ A column with `aggregate` adds a total row. Number columns take `SUM`, `AVERAGE`
 - Empty values, and text that is not a number, are left out. An average of nothing shows `--`.
 - On a phone each total has the title of its column.
 
+`footer({ items, column })` of a column draws a cell below the totals, with the rows of the page.
+
+### Export
+
+```tsx
+const option: SdTableOption<Order> = {
+  type: 'server', rowKey: 'id', items: (request) => api.orders(request), columns,
+  export: {
+    visible: 'ALL', // or 'EXCEL', 'CSV'
+    fileName: 'Orders',
+    max: 50_000,
+    maxItemsPerRequest: 1000,
+    batch: 2, // requests at the same time
+    mapping: (orders) => api.addNames(orders), // optional, for each batch
+    columns: [{ field: 'phone', title: 'Phone' }], // only in the file
+  },
+};
+```
+
+- The file has every row that passes the filter, not only the page. A server table reads them page by page with the same `items`, or with `export.items`. Without a total it reads until the source ends.
+- The columns are the ones on screen, in the order and with the titles of the user. `export: { disabled: true }` keeps a column out, and `export.description` adds a line below its title in Excel.
+- `transform(value, row, { isExport: true })` can give the file another value. Values without it stay numbers and dates in Excel. CSV writes dates as `yyyy/MM/dd`.
+- More rows than `max` write no file and tell the user. Messages need `SdServicesProvider`.
+- `sheets` adds sheets to the Excel file.
+- `export: { type: 'custom', onExport: (request) => … }` hands the filter to the application.
+- `ref.exportExcel(columns?)`, `ref.exportCSV(columns?)` and `ref.exportCustom()` start an export without the button. They reject when it fails. A second export waits for nothing: it is ignored while one runs.
+
+Excel files need the optional package `exceljs`. It loads with the first export.
+
+### Loading, reload and height
+
+```tsx
+loading: { skeleton: true, skeletonRows: 5, showDelay: 300, minDuration: 400, dim: true },
+reload: { visible: true, onReload: (items, { fromSource }) => track(fromSource) },
+style: {
+  maxHeight: '60vh',
+  rowCss: (order, index, { level }) => (order.late ? { background: 'var(--sd-warning-light)' } : undefined),
+},
+```
+
+- Before the first rows, grey shapes stand in their place. After that the last rows stay until the next ones are here. A bar shows when that takes longer than `showDelay` ms, and then for at least `minDuration` ms. `dim` makes the old rows paler.
+- An error or an empty answer takes the old rows away.
+- `reload.visible` adds a button below the table. It applies what the user typed, then reads. On a phone the user pulls the cards down. `onReload` runs after each read, with `RELOAD`, or `PAGING` for another page, sort or filter.
+- With `maxHeight` the rows scroll between the header and the totals. `minHeight` keeps room for few rows.
+- `rowCss` returns the style of a row or card. Use a solid background: pinned cells take it too.
+
 ### Another order of rows
 
 ```tsx
@@ -249,6 +298,24 @@ rowReorder: { enabled: true, onChange: (rows, moved, from, to) => api.saveOrder(
 ```
 
 Each row gets a handle. Drag it, or focus it, press Space, use the arrow keys and press Space again. Escape puts the row back. `onChange` runs once when the row is put down in another place. The new order wins over the sort until the next sort, filter or read. A row stays in its group, and a tree row moves with everything below it. Only roots have a handle. `disabled` gives a row a handle that cannot be used. The table keeps the order while it is open. Save it in `onChange`.
+
+### Your own content
+
+```tsx
+<SdTable
+  option={{ ...option, command: { commands, header: () => <SdButton title="Add" onClick={add} /> } }}
+  searchRight={<SdCheckbox label="Only mine" model={mine} onSdChange={setMine} />}
+  renderState={({ state, retry, action }) =>
+    state === 'error' ? <Failed onRetry={retry} /> : <NoOrders onCreate={action} />
+  }
+  onDataStateAction={create}
+/>
+```
+
+- `searchRight` stands at the end of the search bar or the query bar, and only together with that bar.
+- `command.header` stands above the commands of the rows.
+- `renderState` takes the place of the rows after a failed read, or when there are none. The hint for a required filter stays, and `hideReadError` also hides an error drawn by you.
+- Content above the table is content before `<SdTable>`. Angular has the slot `sdTableTop` for it.
 
 ### Row numbers
 
@@ -265,6 +332,8 @@ import { SD_TABLE_CONFIGURATION } from '@sdcorejs/react/components/table';
       paginate: { pageSize: 50, pages: [50, 100] },
       filter: { mode: 'query-bar', operator: { list: { string: ['CONTAIN', 'EQUAL'] } } },
       images: { dataEmpty: '/empty.svg' },
+      loading: { showDelay: 500 },
+      mobile: { autoTemplate: true }, // cards on phones for every table
     },
     { key: 'legacy', filter: { operator: { list: { string: ['EQUAL'] } } } },
   ]}
@@ -340,7 +409,7 @@ The bar appears while something is selected. Without `actions` or `message` the 
 
 ### Phone cards
 
-Below 640 px, a table with `mobile.template` shows each row as a card. Filters move to the query bar and apply on commit. Sorting moves to a menu and row commands move behind one button.
+Below 640 px, a table with `mobile.template` shows each row as a card.
 
 ```tsx
 mobile: {
@@ -349,15 +418,26 @@ mobile: {
     data: (item) => ({
       title: 'name',
       subtitle: { text: item.code },
-      highlight: 'total',
       badge: { title: item.active ? 'Active' : 'Closed', color: item.active ? 'success' : 'secondary' },
-      fields: ['city'],
+      highlight: 'total', // the first field, in bold
+      fields: ['city', 'due'],
+      maxFields: 4, // the others open with a button
     }),
   },
 }
 ```
 
-A slot takes a column field, rendered as in the table, or `{ text }`. Pass a function as `template` to render the card body yourself. `rowLabel` names the row for its checkbox and command menu in every layout.
+- A slot takes a column field, drawn as in the table, or `{ text }`. Hidden columns work too. A field without a column loses its place, and the console says so once.
+- Pass a function as `template` to render the card body yourself.
+- `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION` makes cards from the columns on screen for tables without a template: the `rowKey` as title, a badge, a text, then the rest. `template: false` keeps the table.
+- `rowLabel` names the row for its checkbox and commands in every layout.
+
+Filters, sorting, tools and row commands open as sheets from the bottom. Back closes a sheet, also one step inside the filters. A table inside a dialog leaves the browser history alone.
+
+- **Filters.** A row of chips shows what filters. The first chip opens all fields, another one its own field. Nothing applies before the user presses Apply. `filter.queryBar` does not matter here. Required choices stand above the chips.
+- **Selection.** After the first checkbox, a tap on a card selects it. The bar with the actions stays at the bottom of the screen. Without a selection, a tap opens the commands of the row.
+- **Tools.** Files and the setup window, without its filter part.
+- Details open inside the card, with the button "Details".
 
 ### Current differences
 
@@ -383,15 +463,21 @@ Where React differs from Angular `085d4788d` on purpose:
 - Callbacks of the selection also get selected rows in closed branches.
 - Rows can be moved with the keyboard, and `onChange` counts positions over open and closed groups alike.
 - Totals follow the language of the interface, with at most two decimals. `$implicit` of the aggregate context is not there: use `value`.
+- Export writes `transform` of `export.columns` always. Angular needs `type: 'default'` for it. A custom export may return nothing; Angular needs a promise.
+- `exportExcel()` and `exportCSV()` reject when they fail. Angular shows a message and resolves.
+- `rowCss` gets the index of the row. Angular leaves it out.
+- `onReload` always tells its source, and the table does not wait for its promise.
+- A command of a card closes its sheet first and runs then, so a dialog it opens gets the focus. Angular keeps the sheet until the promise of the command settles.
+- A card has no tab stop of its own. Its checkbox and the command button do the same.
+- On a phone a screen reader does not reach the page behind an open sheet.
 - The copy button also offers zero and nested fields, and stands on the left in a column aligned to the right.
 
 Not ported from Angular `085d4788d`:
 
-- Export.
-- The phone bottom sheet: phones use the query bar. Phone cards have no details below a row and no setup window.
-- `cacheValues` of `values` loaders, `option.loading` and `option.reload`, `style` (`rowCss`, `shadow`, `maxHeight`, `minHeight`) and footer templates. `loading` and `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION` go with them.
+- `style.shadow`, `export.key`, `export.enableUpload` and `SdPopupExport`: Angular declares them and never reads them.
+- `SD_TABLE_LAYOUT`, with which a page layout gives its tables a height. It comes with the layout module.
 - Reading a setup that the Angular table stored before version 3.14.
 
 The inline chip editor edits text and number fields; other types use the popover. Default icons are Lucide (`lucide-react`), where Angular defaults to Material.
 
-See `src/table.types.spec.ts`, `src/table-data.spec.ts`, `src/table-layout.spec.ts`, `src/table-setup.spec.tsx`, `src/table-columns.spec.tsx`, `src/table-sync.spec.tsx`, `src/table-url.spec.ts`, `src/filter/*.spec.ts`, `src/table.component.spec.tsx`, `src/table-query-bar.spec.tsx`, `src/table-tree.spec.tsx`, `src/table-groups.spec.tsx`, `src/table-row-order.spec.tsx`, `src/table-content.spec.tsx`, `src/table.configuration.spec.tsx` and `src/table-cards.spec.tsx` for executable examples.
+See `src/table.types.spec.ts`, `src/table-data.spec.ts`, `src/table-layout.spec.ts`, `src/table-setup.spec.tsx`, `src/table-columns.spec.tsx`, `src/table-sync.spec.tsx`, `src/table-url.spec.ts`, `src/filter/*.spec.ts`, `src/table.component.spec.tsx`, `src/table-query-bar.spec.tsx`, `src/table-tree.spec.tsx`, `src/table-groups.spec.tsx`, `src/table-row-order.spec.tsx`, `src/table-content.spec.tsx`, `src/table-export.spec.ts`, `src/table-files.spec.tsx`, `src/table-loading.spec.tsx`, `src/table.configuration.spec.tsx` and `src/table-cards.spec.tsx` for executable examples.

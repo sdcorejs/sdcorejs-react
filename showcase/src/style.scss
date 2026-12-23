@@ -316,7 +316,8 @@ body {
   .palette {
     border: 1px solid var(--line);
     border-radius: 13px;
-    overflow: hidden;
+    // Not hidden: a bar inside an example can stick to the screen.
+    overflow: clip;
   }
   .playground {
     box-shadow: 0 3px 10px #17356606;

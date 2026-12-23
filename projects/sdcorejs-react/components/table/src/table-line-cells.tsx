@@ -7,6 +7,7 @@ import type { AggregateCell, AggregateCells } from './table-aggregate.js';
 import type { SdTableAggregateResult } from './table-aggregate.types.js';
 import { columnLabel } from './table-layout.js';
 import type { GroupLine, RowLine, TableLine } from './table-lines.js';
+import { SkeletonCell } from './table-loading.js';
 import type { SdTableColumnNormal, SdTableGroupDefContext, SdTableOption } from './table.types.js';
 
 /** A column that draws rows of data only. */
@@ -22,6 +23,8 @@ export function lineColumns<T>(
   columns: readonly (RowColumn<T> | RowColumnGroup<T>)[],
   heading: (line: GroupLine<T>) => ReactNode,
   format: AggregateFormat<T>,
+  /** The columns with data on screen. */
+  shown: readonly SdTableColumnNormal<T>[],
 ): (Column<T> | ColumnGroup<T>)[] {
   const count = columns.reduce((sum, column) => sum + ('children' in column ? column.children.length : 1), 0);
   let first = true;
@@ -40,6 +43,17 @@ export function lineColumns<T>(
       render: (value, line, index) => {
         if (line.kind === 'row') return render?.(value, line, index) as ReactNode;
         if (line.kind === 'group') return lead ? heading(line) : null;
+        if (line.kind === 'skeleton') {
+          const position = shown.findIndex((item) => item.field === field);
+          return (
+            <SkeletonCell
+              name={String(column.key)}
+              column={shown[position]}
+              row={line.index}
+              position={position}
+            />
+          );
+        }
         return <Aggregate cell={line.cells.get(field)} format={format} />;
       },
     };
@@ -87,6 +101,32 @@ export function TotalRow<T>({
           <Aggregate cell={cells.get(fieldOf(column.key))} format={format} />
         </Table.Summary.Cell>
       ))}
+    </Table.Summary.Row>
+  );
+}
+/** `footer` of the columns, below the totals. */
+export function FooterRow<T>({
+  columns,
+  shown,
+  items,
+}: {
+  columns: readonly (RowColumn<T> | RowColumnGroup<T>)[];
+  shown: readonly SdTableColumnNormal<T>[];
+  items: T[];
+}) {
+  const leaves = columns.flatMap((column) =>
+    'children' in column ? (column.children as RowColumn<T>[]) : [column],
+  );
+  return (
+    <Table.Summary.Row className="sd-table__footer">
+      {leaves.map((leaf, index) => {
+        const column = shown.find((item) => item.field === fieldOf(leaf.key));
+        return (
+          <Table.Summary.Cell key={leaf.key} index={index} align={leaf.align}>
+            {column?.footer?.({ items, column })}
+          </Table.Summary.Cell>
+        );
+      })}
     </Table.Summary.Row>
   );
 }

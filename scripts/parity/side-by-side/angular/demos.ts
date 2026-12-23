@@ -10,7 +10,13 @@ import { SdSection, SdSectionItem } from '@sdcorejs/angular/components/section';
 import { SdSplitterComponent, SdSplitterPanelComponent } from '@sdcorejs/angular/components/splitter';
 import { SdStep, SdStepper } from '@sdcorejs/angular/components/stepper';
 import { SdTab, SdTabGroup } from '@sdcorejs/angular/components/tab';
-import { SdTable, SdTableExpandDefDirective } from '@sdcorejs/angular/components/table';
+import { SdDataStateTemplateDirective } from '@sdcorejs/angular/components/data-state';
+import {
+  SdTable,
+  SdTableCommandHeaderDefDirective,
+  SdTableExpandDefDirective,
+  SdTableSearchRightDefDirective,
+} from '@sdcorejs/angular/components/table';
 import { SdTree } from '@sdcorejs/angular/components/tree';
 import { SdView } from '@sdcorejs/angular/components/view';
 import { SdWindow } from '@sdcorejs/angular/components/window';
@@ -55,8 +61,11 @@ type Props = Record<string, any>;
     SdStepper,
     SdTab,
     SdTabGroup,
+    SdDataStateTemplateDirective,
     SdTable,
+    SdTableCommandHeaderDefDirective,
     SdTableExpandDefDirective,
+    SdTableSearchRightDefDirective,
     SdTime,
     SdTooltipDirective,
     SdTree,
@@ -308,7 +317,25 @@ type Props = Record<string, any>;
         <sd-input-number label="Số" [model]="p['model']" (sdChange)="on('change', $event)" />
       }
       @case ('table') {
-        <sd-table [option]="$any(table())" autoId="demo" [syncQueryParams]="p['sync'] ?? false">
+        <sd-table
+          [option]="$any(table())"
+          autoId="demo"
+          [syncQueryParams]="p['sync'] ?? false"
+          (sdDataStateAction)="on('state action')"
+        >
+          @if (p['slots']) {
+            <ng-template sdTableSearchRightDef>
+              <button type="button" (click)="on('mine')">Của tôi</button>
+            </ng-template>
+            <ng-template sdTableCommandHeaderDef>
+              <button type="button" (click)="on('add')">Thêm dòng</button>
+            </ng-template>
+            <ng-template sdDataStateTemplate let-state let-retry="retry" let-action="action">
+              <p id="own-state">{{ state }}</p>
+              <button type="button" (click)="retry()">Đọc lại</button>
+              <button type="button" (click)="action()">Tạo đơn</button>
+            </ng-template>
+          }
           <ng-template sdTableExpandDef let-item="item">
             <p>{{ item.data.code }}: {{ item.meta.expand?.data }}</p>
           </ng-template>

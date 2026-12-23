@@ -16,6 +16,9 @@ export function TablePager<T>({
   update,
   option,
   actions,
+  offset,
+  busy,
+  phone,
 }: {
   page?: TablePage<T>;
   request: SdTableFilterRequest<T>;
@@ -23,17 +26,25 @@ export function TablePager<T>({
   update: (next: SdTableFilterRequest<T>) => void;
   /** Table actions before the pages. They stay when there is one page. */
   actions?: ReactNode;
+  /** Rows before the ones on screen. */
+  offset: number;
+  /** The rows of `request` are not here yet. `page` is the one before. */
+  busy: boolean;
+  /** Only what fits: the range and a step back and forth. */
+  phone?: boolean;
 }) {
   const { t } = useSdI18n();
   const { pageSize, pageNumber } = request;
-  if (option?.hidden || !page || (pageNumber === 0 && !page.hasMore))
+  if (option?.hidden || !page || (!pageNumber && !offset && !page.hasMore))
     return actions ? <div className="sd-table__pager">{actions}</div> : null;
   const sizes = [...new Set([pageSize, ...(option?.pages ?? defaultPageSizes)])]
     .filter((n) => n > 0 && Number.isSafeInteger(n))
     .sort((a, b) => a - b);
   const last = page.total === undefined ? undefined : Math.max(0, Math.ceil(page.total / pageSize) - 1);
   const jump = (index: number) => update({ ...request, pageNumber: index });
-  const start = pageSize * pageNumber;
+  // Without a total nobody knows whether there is a page after the one that is being read.
+  const more = busy ? last !== undefined && pageNumber < last : page.hasMore;
+  const ends = option?.showFirstLastButtons && !phone;
   const step = (label: string, icon: ReactNode, index: number, disabled: boolean) => (
     <Button icon={icon} disabled={disabled} onClick={() => jump(index)} aria-label={label} title={label} />
   );
@@ -41,10 +52,10 @@ export function TablePager<T>({
     <div className="sd-table__pager">
       {actions}
       <span className="sd-table__range" aria-live="polite">
-        {page.rows.length ? start + 1 : 0}–{start + page.rows.length}
+        {page.rows.length ? offset + 1 : 0}–{offset + page.rows.length}
         {page.total !== undefined && ' / ' + page.total}
       </span>
-      {!option?.hidePageSize && (
+      {!option?.hidePageSize && !phone && (
         <label>
           {t('core.component.table.paginator.items-per-page')}{' '}
           <select
@@ -61,8 +72,7 @@ export function TablePager<T>({
         </label>
       )}
       <span className="sd-table__steps">
-        {option?.showFirstLastButtons &&
-          step(t('core.component.table.paginator.first-page'), <GlyphChevronsLeft />, 0, !pageNumber)}
+        {ends && step(t('core.component.table.paginator.first-page'), <GlyphChevronsLeft />, 0, !pageNumber)}
         {step(
           t('core.component.table.paginator.previous-page'),
           <GlyphChevronLeft />,
@@ -73,15 +83,10 @@ export function TablePager<T>({
           {pageNumber + 1}
           {last !== undefined && ' / ' + (last + 1)}
         </span>
-        {step(
-          t('core.component.table.paginator.next-page'),
-          <GlyphChevronRight />,
-          pageNumber + 1,
-          !page.hasMore,
-        )}
-        {option?.showFirstLastButtons &&
+        {step(t('core.component.table.paginator.next-page'), <GlyphChevronRight />, pageNumber + 1, !more)}
+        {ends &&
           last !== undefined &&
-          step(t('core.component.table.paginator.last-page'), <GlyphChevronsRight />, last, !page.hasMore)}
+          step(t('core.component.table.paginator.last-page'), <GlyphChevronsRight />, last, !more)}
       </span>
     </div>
   );
