@@ -38,6 +38,33 @@ A provider with a `configuration` prop takes the place of each `provideSd…` fu
 
 `SdTabRouterOutlet` knows no router. The application passes the address and a function to go elsewhere. The guide has a recipe for React Router, which has not run with a real router yet. A page in the background keeps its own address and query, while the Angular router tells every page the query of the open one. A page with unsaved changes is asked about before its tab closes. See the [guide](../../projects/sdcorejs-react/components/tab-router/sd-tab-router.md#contract).
 
+## Layout
+
+[SdLayout](../../projects/sdcorejs-react/modules/layout/sd-layout.md) takes the page as its children, and gets its router from `SdNavigationProvider`. The sidebars, the account menu and the context switcher are not exported.
+
+In every version:
+
+- The page scrolls inside the layout, and the print shows the page alone. In Angular the window scrolls, except in version 1.
+- Pins and recent pages stay when the menu shrinks. Angular deletes those of missing entries, also while the permissions are still loading.
+- The logo link has the name of the application. A press outside or Escape closes a panel, without a "Close menu" button. Escape returns the focus to the button that opened it. Every search has a button to clear it.
+- A group without an id, a title or an icon keeps the same id at each visit. Angular makes a new one.
+- When two entries have one id, the first one counts everywhere. Angular takes the last one for the bar of version 2.
+- A panel follows its button in the order of Tab.
+
+By version:
+
+| Version | React | Angular |
+| --- | --- | --- |
+| 1 | Says which module is open to a screen reader. On a phone the card of the open page is open, and every level can be reached. | A phone shows two levels. |
+| 1 | On a page outside the menu a phone shows the name of the application. | It shows the last module. |
+| 2 | With `hover-lock` a preview closes when the pointer goes from the rail straight to the page. | It stays open. |
+| 3 | The rail marks the open page and its group. The results of a search take the place of pins and recent pages. | It marks nothing, and shows the results below them. |
+| 4 | The bar of a phone shows the picture of the user. | It shows initials. |
+
+[SdPage](../../projects/sdcorejs-react/modules/layout/sd-page.md) puts 16px between two sections. A long page without a control can be scrolled with the keyboard. [SdPageList](../../projects/sdcorejs-react/modules/layout/sd-page-list.md) takes the page of a record as `child`.
+
+The versions 1 to 3 have other heights of rows, by up to 8 pixels. The positions in version 4 are the same.
+
 ## Layout and progress
 
 The owner of a React application navigates. [SdBreadcrumb](../../projects/sdcorejs-react/components/breadcrumb/sd-breadcrumb.md) takes addresses as text and does not read route data. [SdTabGroup](../../projects/sdcorejs-react/components/tab/sd-tab.md) and [SdStepper](../../projects/sdcorejs-react/components/stepper/sd-stepper.md) have no Material animation or ripple settings. The owner removes a closed tab and resets the form of a stepper. [SdWindow](../../projects/sdcorejs-react/components/window/sd-window.md) does not report `sdClosed` when it is unmounted and has no `editable` property, which Angular never reads. [SdAnchorItem](../../projects/sdcorejs-react/components/anchor/sd-anchor.md) uses `itemKey` in place of `key`. [SdTaskService](../../projects/sdcorejs-react/services/task/sd-task.md) publishes one snapshot per task in place of separate signals.

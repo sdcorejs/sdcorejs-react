@@ -1,7 +1,7 @@
 // One demo per component. The React page has the same demos with the same names, properties and events.
 import { Component, computed, inject, signal, viewChild, type OnDestroy } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
 import { SdAuditDiff } from '@sdcorejs/angular/components/audit-diff';
 import { SdAutoidInspector } from '@sdcorejs/angular/components/autoid-inspector';
@@ -45,9 +45,11 @@ import {
 import { SdEntityPicker } from '@sdcorejs/angular/forms/entity-picker';
 import { SdInputNumber } from '@sdcorejs/angular/forms/input-number';
 import { SdIcon } from '@sdcorejs/angular/modules/icon';
+import { SdLayoutComponent, SdPageComponent, SdPageList } from '@sdcorejs/angular/modules/layout';
 import { SdPermissionDirective } from '@sdcorejs/angular/modules/permission';
 import { SdTime } from '@sdcorejs/angular/forms/time';
 import { SdSafeHtmlPipe } from '@sdcorejs/angular/pipes';
+import { filter, map } from 'rxjs';
 import { tableOption } from './table-option';
 import { treeOption } from './tree-option';
 
@@ -92,9 +94,26 @@ export class TabPage implements OnDestroy {
   }
 }
 
+/** The page of one record of the list. */
+@Component({
+  selector: 'parity-order-page',
+  imports: [SdPageComponent],
+  template: `<sd-page-detail [title]="'Đơn ' + id" backLink="/orders"
+    ><input aria-label="Tên"
+  /></sd-page-detail>`,
+  styles: ':host { display: block; height: 100% }',
+})
+export class OrderPage {
+  readonly id = String(inject(ActivatedRoute).snapshot.params['id']);
+}
+
 @Component({
   selector: 'parity-demo',
   imports: [
+    RouterOutlet,
+    SdLayoutComponent,
+    SdPageComponent,
+    SdPageList,
     SdAnchor,
     SdAnchorItem,
     SdAuditDiff,
@@ -143,6 +162,62 @@ export class TabPage implements OnDestroy {
   template: `
     @let p = props();
     @switch (demo()) {
+      @case ('layout') {
+        <sd-layout [menus]="p['menus']">
+          <div style="padding: 16px">
+            <b id="where">{{ url() }}</b> <input aria-label="Ghi chú" />
+            <div [style.height.px]="p['height'] ?? 0"></div>
+          </div>
+        </sd-layout>
+      }
+      @case ('outlet') {
+        <div style="height: 700px"><router-outlet /></div>
+      }
+      @case ('sdPage') {
+        <div [style.height.px]="p['height'] ?? 500">
+          <sd-page
+            [title]="p['title']"
+            [description]="p['description']"
+            [noHeader]="p['noHeader']"
+            [backLink]="p['backLink']"
+            [badges]="p['badges']"
+            [width]="p['width']"
+            [aside]="p['aside']"
+            [toc]="p['toc']"
+          >
+            <button headerRight type="button">Lưu</button>
+            <div sdSubheader style="height: 40px">Thanh phụ</div>
+            @for (section of p['sections']; track $index) {
+              <sd-section [title]="section"
+                ><div style="height: 300px">Phần {{ $index + 1 }}</div></sd-section
+              >
+            }
+            @if (p['aside']) {
+              <div sdAside style="height: 120px">Cột phụ</div>
+            }
+            @if (p['footer']) {
+              <button sdFooterRight type="button">Tiếp</button>
+            }
+          </sd-page>
+        </div>
+      }
+      @case ('sdPageForm') {
+        <div style="height: 500px"><sd-page-form title="Tạo đơn">Biểu mẫu</sd-page-form></div>
+      }
+      @case ('sdPageList') {
+        <div [style.height.px]="p['height'] ?? 700">
+          <sd-page-list
+            title="Đơn hàng"
+            description="Đơn bán lẻ"
+            [detail]="p['detail'] ?? 'page'"
+            [autoCompact]="p['autoCompact'] ?? true"
+          >
+            <button headerRight type="button" (click)="tabs.go('/order/7')">Mở đơn 7</button>
+            <div style="height: 60px">Tóm tắt</div>
+            <sd-table [option]="table()" autoId="demo" />
+          </sd-page-list>
+        </div>
+      }
       @case ('view') {
         <sd-view
           [label]="p['label']"
@@ -578,6 +653,13 @@ export class Demo {
     pages.on = (name, value) => this.on(name, value);
     Object.assign(window, { tabs: this.tabs });
   }
+  readonly url = toSignal(
+    this.#router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.#router.url),
+    ),
+    { initialValue: this.#router.url },
+  );
   readonly table = computed(() =>
     tableOption(this.props()['option'] ?? {}, (name, value) => this.on(name, value)),
   );

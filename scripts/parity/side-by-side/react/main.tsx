@@ -6,7 +6,7 @@ import * as lib from '@sdcorejs/react';
 import { SdExcelService } from '@sdcorejs/react/services/excel';
 import '@sdcorejs/react/assets/css/sd-core.css';
 
-import { Demo, demoRef, events, patch, show } from './demos';
+import { currentLayout, Demo, demoRef, events, pageLayout, patch, show } from './demos';
 
 const query = new URLSearchParams(location.search);
 /** Configuration that a scenario sets before the page loads. */
@@ -82,6 +82,21 @@ Object.assign(window, {
       page = new lib.SdPermissionService(configuration);
       replace(page);
       return page;
+    },
+    pageLayout,
+    layoutService: () => {
+      const service = currentLayout();
+      return {
+        sidebar: (value: lib.ISdSidebarConfiguration) => service.setSidebar(value),
+        userInfo: (value: lib.SdLayoutUserInfo) => service.setUserInfo(value),
+        clear: () => service.storage.clear(),
+        context: () => service.context.getCurrentContext(),
+      };
+    },
+    layout: {
+      ...lib,
+      filter: (menus: lib.SdLayoutMenu[], allowed: string[]) =>
+        lib.filterLayoutMenus(menus, (code) => allowed.includes(code as string)),
     },
     auth: (configuration: lib.ISdAuthConfiguration) => {
       const service = new lib.SdAuthService(configuration);

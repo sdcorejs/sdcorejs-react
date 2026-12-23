@@ -775,6 +775,14 @@
       margin-block: -8px;
     }
   }
+  // A table gets this from Ant Design, a list of cards does not.
+  &__card a:not([class*='sd-button']) {
+    color: var(--sd-primary, #1551d1);
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
   &__card-group {
     padding: 8px 16px;
     border-block: 1px solid var(--sd-border, #e1e7ee);
@@ -977,8 +985,8 @@
     pointer-events: none;
   }
 
-  // `style.maxHeight`: the rows scroll, the header and the totals stay.
-  &[data-height] {
+  // `style.maxHeight` or the main table of a page: the rows scroll, the header and the totals stay.
+  &:is([data-height], [data-fill]) {
     > .sd-table__scroll {
       overflow: visible;
     }
@@ -1006,6 +1014,39 @@
     }
     &:has(.sd-table__row--skeleton) .ant-table-content {
       overflow: hidden !important;
+    }
+  }
+  // The main table of a page takes the height the page has left. Its rows keep room for the header and five lines.
+  // With less room the page scrolls.
+  &[data-fill] {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    min-height: var(--sd-table-fill-min, 0);
+    > * {
+      flex: none;
+    }
+    > .sd-table__scroll {
+      display: flex;
+      flex: 1 1 0;
+      min-height: var(--sd-table-fill-rows, 0);
+    }
+    .ant-table-wrapper,
+    .ant-table-wrapper :is(.ant-spin, .ant-spin-nested-loading, .ant-spin-container),
+    .ant-table,
+    .ant-table-container {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+    }
+    .ant-table-content {
+      flex: 1 1 0;
+    }
+    > .sd-table__pager {
+      min-height: 48px;
+      box-sizing: border-box;
     }
   }
   // `rowCss` of the application goes on the row. The cells have a color of their own.

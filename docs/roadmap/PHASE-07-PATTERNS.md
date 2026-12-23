@@ -49,7 +49,7 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-037 — Port and verify modules/generic
 - P07-038 — Port and verify modules/icon
 - P07-039 — Port and verify modules/keycloak
-- P07-040 — Port and verify modules/layout
+- P07-040 — Port and verify modules/layout. Done with the [layout module checkpoint](checkpoints/P07-LAYOUT.md)
 - P07-041 — Port and verify modules/pattern
 - P07-042 — Port and verify modules/permission
 

@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { useState } from 'react';
+import { StrictMode, useState } from 'react';
 import { ConfigProvider } from 'antd';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -89,6 +89,17 @@ it('opens the default view once and tells the application', async () => {
   rerender(<Page views={[...system]} controls="table" />);
   await settle();
   expect(changes()).toEqual(['pending']);
+});
+
+it('tells the application once in StrictMode', async () => {
+  render(
+    <StrictMode>
+      <Page views={system} />
+    </StrictMode>,
+  );
+  await waitFor(() => expect(onSdChange).toHaveBeenCalled());
+  await act(async () => {});
+  expect(onSdChange).toHaveBeenCalledOnce();
 });
 
 it('prefers the default of the user, then the first view that opens', async () => {

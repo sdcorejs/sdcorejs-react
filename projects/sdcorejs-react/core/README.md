@@ -53,10 +53,37 @@ export function Example() {
 - `useSdI18n()` exposes `language`, `locale`, `availableLanguages`, `messages` and `t(key, params?)`. Use `isI18nKey` to validate dynamic IDs. Interpolation preserves unknown placeholders and inserts parameter values as text. Return a synchronous dictionary from `configuration.language` to layer translations over Vietnamese. Keep the function pure because React may invoke it repeatedly.
 - Replace the configuration object when settings change. Nested providers inherit omitted values, merge explicit token overrides and merge translations by language and key. Changing the mode replaces the underlying palette. Check contrast when inheriting brand colors across modes.
 
+## Navigation
+
+`SdNavigationProvider` connects the library to the router of the application. The library does not depend on one. With it, links and menus open pages without loading them again, and components with `syncQueryParams` write to the address through the router.
+
+```tsx
+import { SdNavigationProvider } from '@sdcorejs/react/core';
+
+// React Router
+function Navigation({ children }: { children: ReactNode }) {
+  const { pathname, search, hash } = useLocation();
+  return (
+    <SdNavigationProvider url={pathname + search + hash} onNavigate={useNavigate()}>
+      {children}
+    </SdNavigationProvider>
+  );
+}
+```
+
+| Prop | Meaning |
+| --- | --- |
+| `url` | The current address: path, query and fragment |
+| `onNavigate(url, { replace, state })` | Go to an address of the application |
+| `createHref(url)` | The address that a link shows, for a router below a base path or in the fragment. Keep the function outside the component or in a `useCallback`. |
+| `search`, `onReplace(search)` | The query alone. Pass only these two when the router should not open links. |
+
+Without the provider a link loads its page, and `syncQueryParams` uses the browser history. It follows Back and Forward, but not an address that a router changes.
+
 ## Differences and verification
 
 React owns neither storage nor a global injector. The host selects the language and must provide the same settings for SSR and hydration. There is no automatic storage read, reload or missing-key warning. Five eager catalogs trade bundle size for synchronous rendering. Lazy loaders, retry and Angular transfer state remain outside this provider. A failing custom factory logs a warning and falls back to Vietnamese. The time zone is validated when resolving the provider, earlier than Angular's date service.
 
 The SCSS covers foundation roles and dimensions. No global reset, Material overrides, bundled fonts, automatic system mode or named Sass presets are installed. Portals mounted outside the wrapper need their own CSS variable scope.
 
-See [provider tests](provider.spec.tsx) and [catalog tests](../i18n/i18n.spec.tsx). Run `npm test -- projects/sdcorejs-react/core projects/sdcorejs-react/i18n` from the workspace root. Integration status and open gaps belong to the project parity tracker.
+See [provider tests](provider.spec.tsx), [navigation tests](navigation.spec.tsx) and [catalog tests](../i18n/i18n.spec.tsx). Run `npm test -- projects/sdcorejs-react/core projects/sdcorejs-react/i18n` from the workspace root. Integration status and open gaps belong to the project parity tracker.

@@ -1,0 +1,247 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/layout/components/page), MIT.
+.sd-page {
+  // One centered column with 24px at both sides. The header parts and the footer use the same sides, so they line up.
+  --sd-page-gutter: max(24px, calc((100% - var(--sd-page-column-max)) / 2 + 24px));
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  background: var(--sd-page-bg, var(--sd-surface-muted));
+  color: var(--sd-text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  &[data-width='wide'] {
+    --sd-page-column-max: 1200px;
+  }
+  &[data-width='medium'] {
+    --sd-page-column-max: 960px;
+  }
+  &[data-width='narrow'] {
+    --sd-page-column-max: 720px;
+  }
+
+  &__header {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    background: var(--sd-surface);
+    border-block-end: 1px solid var(--sd-page-divider, var(--sd-border));
+  }
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    box-sizing: border-box;
+    padding: 16px;
+  }
+  &__left {
+    display: flex;
+    min-width: 0;
+    // With a back link or a badge the title is cut instead of pushing the actions away.
+    &[data-lead='true'] {
+      align-items: center;
+      gap: 12px;
+      .sd-page__title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+    }
+  }
+  &__right {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 100%;
+  }
+  &__titles {
+    min-width: 0;
+  }
+  &__title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    > .sd-badge {
+      flex: none;
+    }
+    // On a phone the badges go below the title, so that a number in it stays readable.
+    @media (max-width: 767.98px) {
+      flex-wrap: wrap;
+      row-gap: 4px;
+    }
+  }
+  &__title {
+    min-width: 0;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  &__description {
+    margin-block-start: 4px;
+    color: var(--sd-text-secondary);
+    overflow-wrap: anywhere;
+  }
+  &__back {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--sd-page-back-fg, var(--sd-text-secondary));
+    text-decoration: none;
+    .sd-glyph {
+      font-size: 20px;
+    }
+    &:hover {
+      background: var(--sd-page-back-hover-bg, var(--sd-surface-muted));
+      color: var(--sd-text);
+    }
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+    }
+    @media (pointer: coarse) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+  &__subheader {
+    border-block-start: 1px solid var(--sd-page-divider, var(--sd-border));
+  }
+
+  &__area {
+    display: flex;
+    flex: 1 1 0;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, currentcolor);
+      outline-offset: -2px;
+    }
+    // The page moves to the section of the address by itself while the content above it loads.
+    &[data-linked] {
+      overflow-anchor: none;
+    }
+  }
+  &__content {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+  }
+  &__content > .sd-section + .sd-section {
+    margin-block-start: 16px;
+  }
+  &:is([data-width='wide'], [data-width='medium'], [data-width='narrow']) {
+    > .sd-page__area {
+      padding: 16px var(--sd-page-gutter);
+    }
+    > .sd-page__header > .sd-page__subheader,
+    > .sd-page__footer {
+      padding-inline: var(--sd-page-gutter);
+    }
+  }
+
+  &__aside,
+  &__toc {
+    position: sticky;
+    inset-block-start: 0;
+    flex: 0 0 320px;
+    align-self: flex-start;
+    box-sizing: border-box;
+    width: 320px;
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  &__area:has(> :is(.sd-page__aside, .sd-page__toc)) {
+    gap: 16px;
+  }
+  @media (min-width: 1200px) {
+    &[data-aside='start'] > .sd-page__area > :is(.sd-page__aside, .sd-page__toc) {
+      order: -1;
+    }
+  }
+  &__toc {
+    display: flex;
+    flex-direction: column;
+  }
+  &__toc-item {
+    box-sizing: border-box;
+    padding: 8px 16px;
+    border: 0;
+    border-inline-start: 2px solid var(--sd-border);
+    background: transparent;
+    color: var(--sd-text-secondary);
+    font: inherit;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    &:hover {
+      color: var(--sd-text);
+    }
+    &[aria-current] {
+      border-inline-start-color: var(--sd-primary);
+      color: var(--sd-primary);
+      font-weight: 600;
+    }
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: -2px;
+    }
+  }
+  @media (max-width: 1199.98px) {
+    // Under a form a table of contents helps nobody.
+    &__toc {
+      display: none;
+    }
+    &__area:has(> .sd-page__aside) {
+      flex-direction: column;
+      > .sd-page__content {
+        flex: none;
+        height: auto;
+      }
+    }
+    &__aside {
+      position: static;
+      flex: none;
+      align-self: stretch;
+      width: auto;
+      max-height: none;
+      overflow-y: visible;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-block-start: 1px solid var(--sd-page-divider, var(--sd-border));
+    background: var(--sd-surface);
+  }
+  &__footer-left,
+  &__footer-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  &__footer-right {
+    margin-inline-start: auto;
+  }
+}

@@ -1,0 +1,187 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/layout/modules and assets/images), MIT.
+.sd-layout-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  max-width: 348px;
+  min-height: 100%;
+  margin-inline: auto;
+  padding: 24px;
+  text-align: center;
+  &__title {
+    margin-block-start: 24px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+  &__text {
+    margin-block: 4px 16px;
+    color: var(--sd-text-secondary);
+  }
+}
+.sd-layout-picture {
+  max-width: 100%;
+  &__back {
+    fill: color-mix(in srgb, var(--sd-text) 5%, transparent);
+  }
+  &__shadow {
+    fill: color-mix(in srgb, var(--sd-text) 5%, transparent);
+  }
+  &__shape {
+    fill: color-mix(in srgb, var(--sd-text) 12%, var(--sd-surface));
+    stroke: var(--sd-text-secondary);
+  }
+  &__paper {
+    fill: var(--sd-surface);
+    stroke: var(--sd-text-secondary);
+  }
+  &__line {
+    stroke: var(--sd-text-secondary);
+  }
+  &__dot {
+    fill: color-mix(in srgb, var(--sd-text) 25%, transparent);
+  }
+}
+
+.sd-layout-home-page {
+  --_tint: color-mix(in srgb, var(--sd-primary) 12%, var(--sd-surface));
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      color-mix(in srgb, var(--sd-primary) 14%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 85% 75%,
+      color-mix(in srgb, var(--sd-primary) 10%, transparent),
+      transparent 55%
+    );
+  &__grid {
+    display: grid;
+    grid-template:
+      'hero hero data reports' minmax(140px, 1fr)
+      'hero hero users workflow' minmax(140px, 1fr)
+      'audit audit integration integration' minmax(140px, 1fr) / repeat(4, 1fr);
+    gap: 16px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1128px;
+    padding: 32px 24px;
+  }
+  &__hero,
+  &__card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    border: 1px solid var(--sd-border);
+    border-radius: 20px;
+    background: var(--sd-surface);
+  }
+  &__hero {
+    grid-area: hero;
+    background: radial-gradient(circle at 30% 30%, var(--_tint), var(--sd-surface) 60%);
+  }
+  &__core,
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--_tint);
+    color: var(--sd-primary);
+  }
+  &__core {
+    width: 140px;
+    height: 140px;
+    // Three rings around the middle.
+    box-shadow:
+      0 0 0 34px color-mix(in srgb, var(--sd-primary) 5%, transparent),
+      0 0 0 35px color-mix(in srgb, var(--sd-primary) 18%, transparent),
+      0 0 60px color-mix(in srgb, var(--sd-primary) 30%, transparent);
+    > .sd-glyph {
+      font-size: 64px;
+    }
+  }
+  &__icon {
+    flex: none;
+    width: 56px;
+    height: 56px;
+    > .sd-glyph {
+      font-size: 26px;
+    }
+  }
+  &__card {
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 16px;
+    font-weight: 500;
+    text-align: center;
+    @each $area in data, reports, users, workflow, audit, integration {
+      &[data-area='#{$area}'] {
+        grid-area: #{$area};
+      }
+    }
+    &:is([data-area='audit'], [data-area='integration']) {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 18px;
+      padding-inline: 24px;
+      font-size: 16px;
+      text-align: start;
+    }
+  }
+  @container (max-width: 800px) {
+    &__grid {
+      grid-template:
+        'hero hero data' minmax(120px, 1fr)
+        'hero hero reports' minmax(120px, 1fr)
+        'users workflow audit' minmax(120px, 1fr)
+        'integration integration integration' minmax(120px, 1fr) / repeat(3, 1fr);
+    }
+    &__card[data-area='audit'] {
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+      padding-inline: 16px;
+      font-size: 14px;
+      text-align: center;
+    }
+  }
+  @container (max-width: 560px) {
+    &__grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 12px;
+    }
+    &__hero {
+      min-height: 220px;
+    }
+    &__core {
+      width: 100px;
+      height: 100px;
+      > .sd-glyph {
+        font-size: 48px;
+      }
+    }
+    &__card.sd-layout-home-page__card {
+      flex-direction: row;
+      justify-content: flex-start;
+      gap: 16px;
+      padding: 14px 20px;
+      font-size: 14px;
+      text-align: start;
+    }
+  }
+}
