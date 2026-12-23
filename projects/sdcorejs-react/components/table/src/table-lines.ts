@@ -33,8 +33,17 @@ export interface SubtotalLine<T> {
   level: number;
   cells: AggregateCells<T>;
 }
+/** A place for a row that is not here yet. */
+export interface SkeletonLine {
+  kind: 'skeleton';
+  key: string;
+  index: number;
+}
 /** What the table draws, one below the other. */
-export type TableLine<T> = RowLine<T> | GroupLine<T> | SubtotalLine<T>;
+export type TableLine<T> = RowLine<T> | GroupLine<T> | SubtotalLine<T> | SkeletonLine;
+
+export const skeletonLines = (count: number): SkeletonLine[] =>
+  Array.from({ length: count }, (_, index) => ({ kind: 'skeleton', key: 'skeleton:' + index, index }));
 
 /** Groups in the order of their first row. */
 export function groupRows<T>(rows: readonly TableRow<T>[], fields: readonly string[]): RowGroup<T>[] {

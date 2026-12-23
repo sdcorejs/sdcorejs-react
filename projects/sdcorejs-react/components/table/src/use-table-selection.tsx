@@ -117,6 +117,10 @@ export function useTableSelection<T>({
     has: (row: TableRow<T>) => values.has(row.key),
     all,
     choice: visible ? choice : undefined,
+    /** A tap on a phone card. */
+    toggle: (row: TableRow<T>) => {
+      if (visible && !disabled.has(row.key) && !(selector?.single && values.has(row.key))) change(row);
+    },
     column: visible ? column : undefined,
     stateOf,
     changeAll: several ? changeAll : undefined,
