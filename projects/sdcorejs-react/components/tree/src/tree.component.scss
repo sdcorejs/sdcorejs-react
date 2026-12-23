@@ -1,23 +1,310 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/tree/src/tree.component.scss), MIT.
 .sd-tree {
+  --sd-tree-row-height: 44px;
+  --sd-tree-control-size: 28px;
+  --sd-tree-indent-size: 20px;
+  // Rows start with this much space above their first line.
+  --sd-tree-pad: calc((var(--sd-tree-row-height) - var(--sd-tree-control-size)) / 2);
   max-width: 100%;
-  overflow: auto;
-  .ant-tree {
-    background: transparent;
-    .ant-tree-treenode {
-      align-items: center;
-      margin-block-end: 0;
-      padding-block-end: 2px;
+  color: var(--sd-text, #14202e);
+  font-family: var(--sd-font-family, inherit);
+  font-size: var(--sd-font-size, 14px);
+  line-height: 20px;
+
+  &__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // Controls line up with the first line of the label, not with the middle of a long one.
+  &__row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    box-sizing: border-box;
+    min-height: var(--sd-tree-row-height);
+    padding-block: var(--sd-tree-pad);
+    padding-inline: calc(4px + var(--sd-tree-level) * var(--sd-tree-indent-size)) 4px;
+    border-radius: 8px;
+    &[data-press] {
+      cursor: pointer;
     }
-    .ant-tree-title {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, var(--sd-text, #14202e) 4%, transparent);
+      }
+    }
+    &[data-selected],
+    &[data-active] {
+      background: var(--sd-primary-light, #e8f0fe);
+    }
+    // Rows next to each other read as one block.
+    &[data-selected]:has(+ [data-selected]) {
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+    }
+    &[data-selected] + [data-selected] {
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
+    }
+    &:focus-visible {
+      z-index: 1;
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: -2px;
     }
   }
-  .sd-tree__count {
-    margin-inline-start: 4px;
-    font-size: 13px;
-    color: var(--sd-text-secondary);
+
+  &__toggle {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--sd-tree-control-size);
+    height: var(--sd-tree-control-size);
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 16px;
+    cursor: pointer;
+    &:disabled {
+      cursor: default;
+    }
+    @media (hover: hover) {
+      &:is(button):hover:not(:disabled) {
+        background: color-mix(in srgb, currentColor 10%, transparent);
+      }
+    }
+  }
+  &__check.ant-checkbox-wrapper,
+  &__check.ant-radio-wrapper {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--sd-tree-control-size);
+    height: var(--sd-tree-control-size);
+    margin: 0 4px 0 0;
+  }
+  &__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    height: var(--sd-tree-control-size);
+    margin-inline: 2px 8px;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 18px;
+    [data-active] > &,
+    [data-selected] > & {
+      color: var(--sd-primary, #1554d1);
+    }
+  }
+  &__content {
+    flex: 1;
+    min-width: 0;
+    min-height: var(--sd-tree-control-size);
+    box-sizing: border-box;
+    padding-block: 4px;
+    overflow-wrap: anywhere;
+    &:not([data-custom]) {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+  }
+  &__label {
+    [data-branch] > &__content > & {
+      font-weight: 600;
+    }
+    [data-muted] > &__content > & {
+      color: var(--sd-text-secondary, #475569);
+    }
+  }
+  &__count {
+    flex: none;
+    padding-block: 6px 0;
+    padding-inline-start: 8px;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 12px;
+    line-height: 16px;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  // The menu keeps its place while it is out of sight, so the count does not jump.
+  &__commands {
+    flex: none;
+    margin-inline-start: 8px;
+    // A touch button is as high as the row.
+    @media (pointer: coarse) {
+      margin-block: calc(-1 * var(--sd-tree-pad));
+    }
+    @media (hover: hover) and (pointer: fine) {
+      opacity: 0;
+      transition: opacity 120ms ease;
+      .sd-tree__row:hover > &,
+      .sd-tree__row:focus-within > &,
+      .sd-tree__row[data-active] > &,
+      &:has([aria-expanded='true']) {
+        opacity: 1;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &__commands {
+      transition: none;
+    }
+  }
+
+  // The lines of a branch run through the middle of its toggle.
+  &__lines {
+    position: absolute;
+    inset: 0;
+    color: var(--sd-border, #e1e7ee);
+    pointer-events: none;
+  }
+  &__line {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(
+      4px + var(--sd-tree-line-level) * var(--sd-tree-indent-size) + var(--sd-tree-control-size) / 2
+    );
+    border-inline-start: 1px solid currentColor;
+    &[data-branch]::after {
+      content: '';
+      position: absolute;
+      inset-block-start: calc(var(--sd-tree-pad) + var(--sd-tree-control-size) / 2);
+      width: max(0px, calc(var(--sd-tree-indent-size) - 8px));
+      border-block-start: 1px solid currentColor;
+    }
+    &[data-last] {
+      inset-block-end: auto;
+      height: calc(var(--sd-tree-pad) + var(--sd-tree-control-size) / 2);
+      &::after {
+        inset-block-start: 100%;
+      }
+    }
+    &[data-children] {
+      inset-block-start: calc(var(--sd-tree-pad) + var(--sd-tree-control-size));
+    }
+  }
+
+  // Loading, failed or empty
+  &__state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-height: 120px;
+    padding: 16px;
+    color: var(--sd-text-secondary, #475569);
+    text-align: center;
+    overflow-wrap: anywhere;
+    > .anticon {
+      font-size: 24px;
+    }
+    &[data-error] {
+      flex-direction: column;
+      color: var(--sd-text, #14202e);
+      > .anticon {
+        color: var(--sd-error, #d92d20);
+      }
+    }
+  }
+
+  // Selected items. The surface below hides the rows that scroll under the bar.
+  &__bar {
+    container: sd-tree-bar / inline-size;
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
+    padding-block: 8px;
+    background: var(--sd-surface, white);
+  }
+  &__bar-frame {
+    display: flex;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 9px 12px;
+    border: 1px solid var(--sd-border, #e1e7ee);
+    border-radius: 10px;
+  }
+  &__bar-message {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  &__bar-icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--sd-primary-light, #e8f0fe);
+    color: var(--sd-primary, #1554d1);
+    font-size: 18px;
+  }
+  &__bar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  &__bar-clear {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-inline-start: -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--sd-text-secondary, #475569);
+    font-size: 18px;
+    cursor: pointer;
+    &:hover {
+      background: color-mix(in srgb, currentColor 10%, transparent);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: -2px;
+    }
+  }
+  @container sd-tree-bar (max-width: 599px) {
+    &__bar-frame {
+      flex-wrap: wrap;
+    }
+    &__bar-actions {
+      order: 1;
+      flex: 1 1 100%;
+      gap: 6px;
+      > .sd-button {
+        flex: 1 1 auto;
+        > .ant-btn {
+          width: 100%;
+        }
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    --sd-tree-row-height: 44px;
+    &__bar-clear {
+      width: 40px;
+      height: 40px;
+    }
   }
 }

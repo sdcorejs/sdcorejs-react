@@ -1,4 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type {
   SdTreeDataSource,
   SdTreeItem,
@@ -16,6 +17,9 @@ function start<T>(source: SdTreeDataSource<SdTreeItem<T>>) {
     branches: new Map<string, Branch<T>>(),
   };
 }
+interface Read<T> {
+  task?: Promise<SdTreeItem<T>[] | undefined>;
+}
 /** A replacement source owns a fresh cache and invalidates pending root and child reads. */
 export function useTreeSource<T>(
   items: SdTreeDataSource<SdTreeItem<T>>,
@@ -27,14 +31,14 @@ export function useTreeSource<T>(
   const source = useMemo(() => ({ items, loader, revision }), [items, loader, revision]);
   const [data, setData] = useState(() => ({ ...start(items), source }));
   if (data.source !== source) setData({ ...start(items), source });
-  const pending = useRef(new Set<string>());
+  const pending = useRef(new Map<string, Read<T>>());
   const report = useRef(onError);
   useLayoutEffect(() => {
     report.current = onError;
   }, [onError]);
   useLayoutEffect(() => {
     let active = true;
-    pending.current = new Set();
+    pending.current = new Map();
     if (typeof source.items === 'function') {
       const read = source.items;
       void Promise.resolve().then(async () => {
@@ -52,31 +56,48 @@ export function useTreeSource<T>(
     }
     return () => {
       active = false;
-      pending.current = new Set();
+      pending.current = new Map();
     };
   }, [source]);
-  async function load(node: SdTreeNode<T>) {
-    const batch = pending.current;
+  /**
+   * Read the children of a lazy item. A second call joins a read that runs, unless `again` asks for a new one. The tree on
+   * screen has the children when the promise settles. Undefined after a failure or when the source was replaced.
+   */
+  function load(node: SdTreeNode<T>, again = false): Promise<SdTreeItem<T>[] | undefined> {
+    const reads = pending.current;
     const item = node.treeItem;
-    if (!loader || !isLazy(item) || !node.hasChildren || batch.has(node.id)) return;
-    batch.add(node.id);
+    if (!loader || !isLazy(item)) return Promise.resolve(undefined);
+    const running = reads.get(node.id);
+    if (running?.task && !again) return running.task;
+    const own: Read<T> = {};
+    reads.set(node.id, own);
+    const outdated = () => pending.current !== reads || reads.get(node.id) !== own;
+    /** Children that were read before stay until there are new ones. */
     function publish(branch: Branch<T>) {
-      setData((previous) => ({ ...previous, branches: new Map(previous.branches).set(node.id, branch) }));
+      setData((previous) => {
+        const known = previous.branches.get(node.id)?.items;
+        const next = known ? { items: known, ...branch } : branch;
+        return { ...previous, branches: new Map(previous.branches).set(node.id, next) };
+      });
     }
-    publish({ loading: true });
-    try {
-      const children = await loader(item);
-      if (!Array.isArray(children)) throw new TypeError('Expected child items.');
-      if (pending.current !== batch) return;
-      publish({ items: children });
-      return children;
-    } catch (error) {
-      if (pending.current !== batch) return;
-      publish({ error });
-      report.current?.({ item: node.data, error });
-    } finally {
-      batch.delete(node.id);
+    async function read(load: NonNullable<typeof loader>, lazy: SdTreeItemLazy<T>) {
+      publish({ loading: true });
+      try {
+        const children = await load(lazy);
+        if (!Array.isArray(children)) throw new TypeError('Expected child items.');
+        if (outdated()) return;
+        flushSync(() => publish({ items: children }));
+        return children;
+      } catch (error) {
+        if (outdated()) return;
+        flushSync(() => publish({ error }));
+        report.current?.({ item: node.data, error });
+      } finally {
+        if (reads.get(node.id) === own) reads.delete(node.id);
+      }
     }
+    own.task = read(loader, item);
+    return own.task;
   }
   return { data, load, reload: () => setRevision((n) => n + 1) };
 }

@@ -64,6 +64,7 @@
     min-width: 0;
   }
   &__body .sd-tree {
+    --sd-tree-row-height: 36px;
     overflow: auto;
     max-height: min(36dvh, 280px);
     min-height: 64px;

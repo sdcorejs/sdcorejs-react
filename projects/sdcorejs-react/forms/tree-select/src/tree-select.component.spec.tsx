@@ -89,8 +89,8 @@ it('preserves hidden keys and excludes disabled descendants when filtering and a
   act(() => ref.current?.open());
   const boxes = await screen.findAllByRole('checkbox');
   fireEvent.click(boxes[0]!);
-  expect(boxes[1]).toHaveAttribute('aria-checked', 'true');
-  expect(boxes[2]).toHaveAttribute('aria-disabled', 'true');
+  expect(boxes[1]).toBeChecked();
+  expect(boxes[2]).toBeDisabled();
   act(() => ref.current?.filter('river'));
   await waitFor(() => expect(screen.queryByText('Locked')).toBeNull());
   act(() => ref.current?.applySelection());
@@ -184,12 +184,12 @@ it('reports root and lazy failures, retries, resolves labels and keeps a missing
   act(() => ref.current?.open());
   fireEvent.click(await screen.findByRole('button', { name: 'North' }));
   const retry = await screen.findByLabelText('Retry loading tree item');
-  expect(screen.getByRole('checkbox')).toHaveAttribute('aria-checked', 'false');
+  expect(screen.getByRole('checkbox')).not.toBeChecked();
   expect(error).toHaveBeenLastCalledWith({ item: root.data, error: failure });
   fireEvent.click(retry);
   await screen.findByText('River');
   const inputs = screen.getAllByRole('checkbox');
-  expect(inputs[1]).toHaveAttribute('aria-checked', 'true');
+  expect(inputs[1]).toBeChecked();
   fireEvent.click(inputs[0]!);
   act(() => ref.current?.applySelection());
   expect(change).toHaveBeenCalledExactlyOnceWith([77, 0, 1]);

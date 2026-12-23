@@ -53,7 +53,10 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
   const search = useRef<HTMLInputElement>(null);
   const source = useTreeSource<T>(items, tree, props.onLoadError);
   const { data } = source;
-  const loaded = useLoadedEntities(data, tree);
+  // Items chosen from a search on the server are not in the loaded tree, but the field shows their labels.
+  const [chosen, setChosen] = useState<T[]>(empty);
+  const entities = useLoadedEntities(data, tree);
+  const loaded = useMemo(() => [...entities, ...chosen], [entities, chosen]);
   const keys = normalizeTreeSelectKeys<TKey>(model, multiple);
   const field = useSdFormControl<SdTreeSelectModel<TKey>>({
     ...props,
@@ -284,19 +287,20 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
                 disabled: props.disabledNode,
               }}
               matchesSelection={(item) => active.some((key) => compareWith(keyOf(item), key))}
-              onSelectChange={(event) => {
+              onChoose={(event, known) => {
                 const next = multiple
-                  ? mergeTreeKeys(active, loaded.map(keyOf), event.selectedItems.map(keyOf), compareWith)
+                  ? mergeTreeKeys(active, known.map(keyOf), event.selectedItems.map(keyOf), compareWith)
                   : event.selected
                     ? [keyOf(event.item)]
                     : [];
+                setChosen(event.selectedItems.filter((item) => !entities.includes(item)));
                 setDraft({ ...draft, keys: next });
               }}
             />
           </div>
           <div className="sd-popup__footer">
             <output className="sd-popup__spacer">
-              {t('core.form.select.selectAllCount', { selected: active.length, total: loaded.length })}
+              {t('core.form.select.selectAllCount', { selected: active.length, total: entities.length })}
             </output>
             <SdButton
               size="sm"

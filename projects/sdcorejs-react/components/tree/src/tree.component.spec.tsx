@@ -27,11 +27,11 @@ it('expands a static level, cascades around disabled nodes and filters loaded la
   );
   fireEvent.click(screen.getAllByRole('checkbox')[0]!);
   expect(events).toEqual(['items', 'r,c', 'select', 'event']);
-  expect(screen.getAllByRole('checkbox')[1]).toHaveAttribute('aria-checked', 'true');
-  expect(screen.getAllByRole('checkbox')[2]).toHaveAttribute('aria-disabled', 'true');
+  expect(screen.getAllByRole('checkbox')[1]).toBeChecked();
+  expect(screen.getAllByRole('checkbox')[2]).toBeDisabled();
   act(() => ref.current?.filter('dien'));
   await waitFor(() => expect(screen.queryByText('Locked')).toBeNull());
-  expect(screen.getByText('Điện thoại')).toBeInTheDocument();
+  expect(screen.getByRole('treeitem', { name: 'Điện thoại' })).toBeInTheDocument();
 });
 it('deduplicates lazy requests, reports a failure and retries before expansion', async () => {
   const error = new Error('private');
