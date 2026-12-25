@@ -311,6 +311,10 @@ try {
  const entries: SdTimelineItem[] = [{id:'1',at:'2026-11-08T03:20:00Z',actor:{name:'An'},content:{layout:'change',data:{title:'edited',changes:[{label:'L',from:null,to:{badge:{title:'x'}}}]}}}]
  const entryPages: SdTimelineOption = {loadMore:'auto',dataSource:{onLoad:async({cursor,signal})=>{signal.throwIfAborted();return {items:entries,nextCursor:cursor}}}}
  export const History = () => <><SdTimeline items={entries} size="sm" /><SdTimeline ref={(r:SdTimelineRef|null)=>{r?.reload()}} option={entryPages} renderActions={({id})=><b>{id}</b>} /></>
+ import { SdPatternProvider, SdPatternRoutes, type SdPatternConfiguration, type SdPatternFailure } from '@sdcorejs/react/modules/pattern'
+ const patterns: SdPatternConfiguration = {latencyMs:0,storage:'none',forbiddenUrl:'/403'}
+ const failed = ({kind,retry}: SdPatternFailure) => <button onClick={retry}>{kind}</button>
+ export const Patterns = () => <SdPatternProvider configuration={patterns}><SdPatternRoutes basePath="/pattern" renderFailure={failed} /></SdPatternProvider>
  interface Staff extends SdOrgChartItem { phone: string; children?: Staff[] }
  const staff: Staff[] = [{id:1,title:'A',phone:'1',children:[{id:2,title:'B',phone:'2'}]}]
  export const Staffs = () => <SdOrgChart<Staff> items={staff} itemTemplate={({item,depth})=><b>{item.phone}{depth}</b>} />

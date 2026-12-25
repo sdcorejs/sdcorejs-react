@@ -179,8 +179,10 @@ export class PageToc implements SdSectionRegistry {
       this.#clicked = null;
       clearTimeout(this.#timer);
     }
-    // At the end of the page the last section is being read, also when it never reaches the top.
-    if (area.scrollTop + area.clientHeight >= area.scrollHeight - 1) return this.#mark(items.length - 1);
+    // At the end of the page the last section is being read, also when it never reaches the top. A page that shows
+    // everything at once has no end to scroll to.
+    if (area.scrollTop > 0 && area.scrollTop + area.clientHeight >= area.scrollHeight - 1)
+      return this.#mark(items.length - 1);
     const top = area.getBoundingClientRect().top + TOLERANCE;
     let reading = 0;
     for (const [index, { element }] of items.entries())

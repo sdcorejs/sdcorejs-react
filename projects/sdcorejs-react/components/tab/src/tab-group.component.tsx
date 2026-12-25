@@ -155,6 +155,8 @@ export function SdTabGroup({
     list.current?.querySelectorAll<HTMLElement>('[role="tab"]')[target]?.focus();
   }
 
+  // Tabs that only choose something shown elsewhere have no panel.
+  const filled = ({ children: content }: SdTabProps) => content != null && typeof content !== 'boolean';
   const tabId = (key: string) => id + key + '-tab';
   const panelId = (key: string) => id + key + '-panel';
   const closable = tabs.some((tab) => fieldFlag(tab.props.closable));
@@ -190,7 +192,7 @@ export function SdTabGroup({
               className="sd-tab__trigger"
               aria-label={tab.ariaLabel || undefined}
               aria-selected={selected}
-              aria-controls={mounted(key) ? panelId(key) : undefined}
+              aria-controls={mounted(key) && filled(tab) ? panelId(key) : undefined}
               aria-keyshortcuts={fieldFlag(tab.closable) ? 'Delete' : undefined}
               disabled={disabled}
               tabIndex={key === stop ? 0 : -1}
@@ -245,7 +247,7 @@ export function SdTabGroup({
   const body = (
     <div className={'sd-tab-group__body ' + (bodyClass ?? '')} style={bodyStyle ?? undefined}>
       {tabs.map(({ key, props: tab }, i) =>
-        mounted(key) ? (
+        mounted(key) && filled(tab) ? (
           <div
             key={key}
             role="tabpanel"

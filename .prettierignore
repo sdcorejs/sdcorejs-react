@@ -6,3 +6,4 @@ coverage
 *.md
 docs/parity/*.json
 package-lock.json
+*.generated.ts

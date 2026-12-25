@@ -21,9 +21,11 @@
   &__header,
   &__footer {
     display: flex;
+    // Actions that leave less than 120px for the title get a line of their own.
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 4px 16px;
     min-height: 52px;
     box-sizing: border-box;
     padding: 8px var(--inline);
@@ -39,10 +41,11 @@
     min-width: 0;
   }
   &__left {
-    flex: 1 1 auto;
+    flex: 1 1 min(120px, 100%);
   }
   &__right {
     flex: 0 0 auto;
+    max-width: 100%;
     gap: 8px;
     margin-inline-start: auto;
   }

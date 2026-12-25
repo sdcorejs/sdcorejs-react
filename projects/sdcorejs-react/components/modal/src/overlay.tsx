@@ -144,6 +144,10 @@ export function useDialogLabel(title: ReactNode, ariaLabel?: string | null) {
 export function OverlayFooter({ children }: Pick<OverlayProps, 'children'>) {
   return <OverlayContent className="sd-overlay-footer">{children}</OverlayContent>;
 }
+/** Own content in the header of a drawer. It sits outside the content as well. */
+export function OverlayHeader({ children }: Pick<OverlayProps, 'children'>) {
+  return <OverlayContent className="sd-overlay-header">{children}</OverlayContent>;
+}
 export function OverlayContent({
   autoId,
   children,

@@ -22,6 +22,7 @@ import {
   IconLightbulb,
   IconMapPin,
   IconMenu,
+  IconMonitor,
   IconMoon,
   IconNetwork,
   IconPenLine,
@@ -452,6 +453,14 @@ const pages: Page[] = [
     icon: IconLayoutGrid,
     description: 'Danh sách, biểu mẫu, nhập Excel và màn cấu hình của một dữ liệu, dựng từ schema.',
     example: lazy(() => import('./screens').then((m) => ({ default: m.ScreensPage }))),
+  },
+  {
+    path: 'pattern',
+    name: 'SdPattern',
+    group: 'Màn hình mẫu',
+    icon: IconMonitor,
+    description: 'Mười một màn hoàn chỉnh trên dữ liệu mẫu, kèm tài liệu và code để chép.',
+    example: lazy(() => import('./patterns').then((m) => ({ default: m.PatternPage }))),
   },
   {
     path: 'calendar',
@@ -889,12 +898,14 @@ function Showcase() {
     </div>
   );
 }
-/** Samples without the documentation around them: `#office` and `#workshop`. */
+/** Samples without the documentation around them: `#office`, `#workshop` and `#samples/pattern`. */
 const windows = {
   office: lazy(() => import('./layout')),
   workshop: lazy(() => import('./screens')),
+  samples: lazy(() => import('./patterns')),
 };
-const windowOf = () => /^#(office|workshop)\b/.exec(location.hash)?.[1] as keyof typeof windows | undefined;
+const windowOf = () =>
+  /^#(office|workshop|samples)\b/.exec(location.hash)?.[1] as keyof typeof windows | undefined;
 function Window() {
   const [name, show] = useState(windowOf);
   useEffect(() => {

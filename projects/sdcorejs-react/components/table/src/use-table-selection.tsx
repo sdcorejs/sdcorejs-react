@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Checkbox, Radio } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
-import type { TableRow } from './table-data.js';
+import { dataKey, type TableRow } from './table-data.js';
 import type { RowColumn } from './table-line-cells.js';
 import type { SdTableOption } from './table.types.js';
 
@@ -76,6 +76,23 @@ export function useTableSelection<T>({
     const items = store(next);
     selector?.onSelectAll?.(items);
   }
+  /** From code: no event, because the caller knows. */
+  function select(items: readonly T[], selected: boolean) {
+    setSelection((current) => {
+      const next = new Map(current.values);
+      for (const item of items) {
+        const known = rows.find((row) => row.item === item)?.key ?? dataKey(item, option.rowKey);
+        const key = known ?? [...next].find(([, value]) => value === item)?.[0];
+        if (!key) continue;
+        if (!selected) next.delete(key);
+        else if (selector?.preserveSelection || rows.some((row) => row.key === key)) {
+          if (selector?.single) next.clear();
+          next.set(key, item);
+        }
+      }
+      return { ...current, values: next };
+    });
+  }
   function clear() {
     setSelection({ ...selection, values: new Map() });
     selector?.onSelectAll?.([]);
@@ -113,6 +130,7 @@ export function useTableSelection<T>({
   };
   return {
     selectedItems,
+    select,
     clear,
     has: (row: TableRow<T>) => values.has(row.key),
     all,

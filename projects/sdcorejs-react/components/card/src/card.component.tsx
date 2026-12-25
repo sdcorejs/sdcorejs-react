@@ -23,6 +23,8 @@ import {
   GlyphUsers,
 } from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
+import { useCreateHref, useNavigate } from '../../../core/navigation.js';
+import { plainClick } from '../../../directives/src/href.js';
 import { SdBadge, type SdBadgeData } from '../../badge/index.js';
 import { SdAvatar } from '../../avatar/index.js';
 import { GroupContext, SD_CARD_CONFIGURATION, SD_CARD_LAYOUT } from './card-group.component.js';
@@ -171,19 +173,20 @@ function useContent(
           <>
             <div>
               {label} {!sm && icon(name)}
-            </div>
+            </div>{' '}
             <strong className="sd-card__value" title={unavailable ? undefined : stat.full}>
               {unavailable ? '—' : stat.display}
             </strong>
             {!sm && !unavailable && (
               <>
+                {' '}
                 {delta && (
                   <span className="sd-card__delta" data-tone={stat.tone}>
                     {stat.direction === 'flat'
                       ? change
                       : (stat.direction === 'up' ? '↑ ' : '↓ ') + stat.change}
                   </span>
-                )}
+                )}{' '}
                 {context && (
                   <small style={{ color: contextColor ? `var(--sd-${contextColor}-dark)` : undefined }}>
                     {context}
@@ -196,6 +199,22 @@ function useContent(
       };
     }
   }
+}
+
+/** A `link` belongs to the application, so its router opens it. A `href` is left to the browser. */
+function useCardLink(enabled: boolean, props: Pick<SdCardProps, 'link' | 'queryParams' | 'href'>) {
+  const navigate = useNavigate();
+  const createHref = useCreateHref();
+  const address = enabled ? cardHref(props) : undefined;
+  const inside = props.link != null && address != null;
+  return {
+    href: inside ? createHref(address) : address,
+    open(event: MouseActivation) {
+      if (!inside || !navigate || event.nativeEvent.defaultPrevented || !plainClick(event)) return;
+      event.preventDefault();
+      navigate(address);
+    },
+  };
 }
 
 /** Render projected content or one of the five built-in layouts. */
@@ -225,6 +244,7 @@ export function SdCard<T = unknown>(props: SdCardProps<T>) {
   const node = useRef<HTMLElement>(null),
     last = useRef(-Infinity);
   const link = mode === 'link' && !failed;
+  const { href, open } = useCardLink(link, props);
   const register = group?.register;
   const id = useId();
   useLayoutEffect(() => {
@@ -278,6 +298,7 @@ export function SdCard<T = unknown>(props: SdCardProps<T>) {
       else setLocal(!local);
     }
     if (selectable || link) onClick?.(e.nativeEvent);
+    open(e);
   }
   return (
     <div
@@ -304,7 +325,7 @@ export function SdCard<T = unknown>(props: SdCardProps<T>) {
           }}
           className="sd-card__body"
           aria-label={label}
-          href={inert ? undefined : cardHref(props)}
+          href={inert ? undefined : href}
           target={target}
           rel={target === '_blank' ? 'noopener noreferrer' : undefined}
           aria-disabled={inert || undefined}

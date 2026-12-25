@@ -18413,7 +18413,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React refreshes viewedText for every controlled value. A cached v19 read can keep the old label until the list changes. Group blur touches once on exit. React uses native navigation, a safe hyperlink fallback and a controlled snapshot.",
+        "React refreshes viewedText for every controlled value. A cached v19 read can keep the old label until the list changes. Group blur touches once on exit. An unsafe address is shown as text, and React uses a controlled snapshot.",
         "The label in view mode looks like the label of a text field."
       ],
       "verification": [
@@ -22736,25 +22736,73 @@
       "name": "SdPatternConfiguration",
       "angularPath": "modules/pattern/configurations/pattern.configuration.ts",
       "task": "P07-041",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/pattern",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
+        "mockApi",
+        "apiBaseUrl",
+        "latencyMs",
+        "storage",
+        "forbiddenUrl"
+      ],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "knownDifferences": [
+        "Without forbiddenUrl a message takes the place of the screen."
+      ],
+      "verification": [
+        "modules/pattern/src/configurations/pattern.provider.spec.tsx"
+      ],
+      "reactSubpathOnly": true
     },
     {
       "name": "provideSdPatterns",
       "angularPath": "modules/pattern/configurations/provide-sd-patterns.ts",
       "task": "P07-041",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/pattern",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "knownDifferences": [
+        "A component around the screens in place of a list of providers."
+      ],
+      "verification": [
+        "modules/pattern/src/configurations/pattern.provider.spec.tsx"
+      ],
+      "reactSubpathOnly": true,
+      "reactName": "SdPatternProvider"
     },
     {
       "name": "SD_PATTERN_ROUTES",
       "angularPath": "modules/pattern/routes.ts",
       "task": "P07-041",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/pattern",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "knownDifferences": [
+        "A component with basePath in place of routes for a router. The title of the browser belongs to the application.",
+        "renderFailure draws a screen that cannot open."
+      ],
+      "verification": [
+        "modules/pattern/src/pattern-routes.spec.tsx"
+      ],
+      "reactSubpathOnly": true,
+      "reactName": "SdPatternRoutes"
     },
     {
       "name": "ISdPermissionConfiguration",

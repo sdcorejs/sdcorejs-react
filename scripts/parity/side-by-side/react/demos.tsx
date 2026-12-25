@@ -1,6 +1,11 @@
 // One demo per component. The Angular page has the same demos with the same names, properties and events.
 import { createContext, use, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import * as lib from '@sdcorejs/react';
+import {
+  SdPatternProvider,
+  SdPatternRoutes,
+  type SdPatternConfiguration,
+} from '@sdcorejs/react/modules/pattern';
 import { formOption } from '../angular/form-option.js';
 import { genericOption } from '../angular/generic-option.js';
 import * as planning from '../angular/planning-option.js';
@@ -32,6 +37,7 @@ const change = (name: string) => (value: unknown) => {
 const navigate = (url: string) => history.pushState(null, '', url);
 const forms = formOption(on) as unknown as lib.SdFormGenericConfig;
 export const generic = genericOption(on);
+const patterns: SdPatternConfiguration = { latencyMs: 0, storage: 'none' };
 const genericScreens = { adapters: [generic.adapter as unknown as lib.SdGenericAdapter] };
 const genericEntities = generic.entities as unknown as lib.SdGenericEntityConfiguration[];
 const none = {};
@@ -960,6 +966,11 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
         return (
           <div style={{ height: 700 }}>
             {Page && <Page />}
+            {/^\/pattern(?=[/?#]|$)/.test(url) && (
+              <SdPatternProvider configuration={patterns}>
+                <SdPatternRoutes basePath="/pattern" />
+              </SdPatternProvider>
+            )}
             {url.startsWith('/generic/') && (
               <lib.SdGenericProvider configuration={genericScreens} entities={genericEntities}>
                 <lib.SdGenericRoutes />
