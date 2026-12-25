@@ -11,10 +11,28 @@ const entry = Object.fromEntries(
       return [path, path + '.ts'];
     }),
 );
+/**
+ * Takes the names of an optional package out of the whole module. An application without the package still builds: Vite
+ * puts an empty module in its place, and a single name that is not in there would be an error.
+ */
+function optionalNames(code: string) {
+  let count = 0;
+  return code.replace(
+    /^import \{ ([^}]+) \} from ("@tiptap\/[^"]+");$/gm,
+    (_, names: string, source: string) => {
+      const module = `tiptap_${count++}`;
+      return `import * as ${module} from ${source}; const { ${names.replaceAll(' as ', ': ')} } = ${module};`;
+    },
+  );
+}
 /** Pages an application copies to its public folder. */
 const pages = 'modules/keycloak/htmls';
 export default defineConfig({
   plugins: [
+    {
+      name: 'sd-optional-names',
+      renderChunk: (code) => ({ code: optionalNames(code), map: null }),
+    },
     {
       name: 'sd-pages',
       generateBundle() {
@@ -34,7 +52,7 @@ export default defineConfig({
     minify: false,
     rolldownOptions: {
       external:
-        /^(react(-dom)?|antd|lucide-react|@sdcorejs\/utils|exceljs|keycloak-js|pdfjs-dist|prismjs)(\/|$)/,
+        /^(react(-dom)?|antd|lucide-react|@sdcorejs\/utils|@tiptap|exceljs|keycloak-js|pdfjs-dist|prismjs)(\/|$)/,
       output: { chunkFileNames: 'shared/[name]-[hash].js' },
     },
   },

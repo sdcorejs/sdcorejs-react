@@ -1,0 +1,59 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/editor-engine/src/surface/editor-surface.component.scss), MIT.
+@use './editor-content';
+
+.sd-editor-surface {
+  width: 100%;
+  min-width: 0;
+  container: sd-editor / inline-size;
+}
+
+.sd-editor-surface__box {
+  border: 1px solid var(--sd-border);
+  border-radius: 4px;
+  background: var(--sd-surface);
+  color: var(--sd-text);
+
+  // Around the tools too, as one field. A tool with the focus has its own ring.
+  &:has(.sd-editor-surface__host:focus-within) {
+    outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color);
+  }
+}
+
+.sd-editor-surface__host {
+  box-sizing: border-box;
+}
+
+// The text as it is written, until the editor is there.
+.sd-editor-surface__source {
+  box-sizing: border-box;
+  padding: 12px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.sd-editor-surface__warning,
+.sd-editor-surface__failure {
+  padding: 8px 12px;
+  border-top: 1px solid var(--sd-border);
+  overflow-wrap: anywhere;
+}
+
+.sd-editor-surface__warning {
+  background: var(--sd-status-warning-bg);
+  color: var(--sd-status-warning-fg);
+
+  summary {
+    cursor: pointer;
+  }
+}
+
+.sd-editor-surface__failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--sd-status-error-bg);
+  color: var(--sd-status-error-fg);
+}

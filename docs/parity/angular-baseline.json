@@ -5,13 +5,12 @@
       "name": "SdAiChat",
       "angularPath": "components/ai-chat/src/ai-chat.component.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "layout",
         "profile",
         "context",
@@ -24,8 +23,8 @@
         "currentUser",
         "pageActions"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "tierChange",
         "collapsedChange",
         "openChange",
@@ -38,8 +37,18 @@
         "expand",
         "retryConnect"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Texts follow the language of SdCoreProvider and the configured shortcut.",
+        "On a phone the page layout has buttons for the history and for a new conversation.",
+        "Folding the panel moves the focus to the button that opens it.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ]
     },
     {
       "name": "SdAiBlockDirective",
@@ -47,7 +56,7 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -56,7 +65,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "blocks of SdAiChat takes one render function per kind of block."
+      ],
       "verification": []
     },
     {
@@ -65,14 +76,16 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "composerTools of SdAiChat takes the controls."
+      ],
       "verification": []
     },
     {
@@ -81,7 +94,7 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -92,7 +105,9 @@
       "missingEvents": [
         "sdAiDraftUndo"
       ],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The component SdAiDraftField marks a field with used and onUndo."
+      ],
       "verification": []
     },
     {
@@ -101,31 +116,57 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "renderMessageActions of SdAiChat takes the controls."
+      ],
       "verification": []
     },
     {
       "name": "SD_AI_CHAT_EN",
       "angularPath": "components/ai-chat/src/ai-chat.en.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "DEFAULT_AI_CHAT_CONFIG",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_AI_CHAT_ADAPTER",
@@ -133,7 +174,10 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "adapter of SdAiChatProvider replaces the token."
+      ]
     },
     {
       "name": "SD_AI_CHAT_CONFIG",
@@ -141,7 +185,10 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "configuration of SdAiChatProvider replaces the token."
+      ]
     },
     {
       "name": "SD_AI_CHAT_I18N",
@@ -149,303 +196,750 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "labels of SdAiChatProvider replaces the token."
+      ]
     },
     {
       "name": "SD_AI_PRESET",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiAnswer",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiApplyResult",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiAsk",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiAttachment",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiAuthor",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiCapability",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiCapabilityMap",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiChange",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiChangeResult",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiChatAdapter",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiChatConfig",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiContext",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiFeedback",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiLayout",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiLimit",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiLimitActionEvent",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiMentionItem",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiMentionResult",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiMessage",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiNotice",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiPageActions",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiPart",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiPin",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiProfile",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiProposal",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiProposalEvent",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiProposalState",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiQuestion",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiRequest",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiSession",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiSessionSummary",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiSource",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiStreamEvent",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiStreamStatus",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiTier",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAiUploadEvent",
       "angularPath": "components/ai-chat/src/ai-chat.models.ts",
       "task": "P07-016",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/ai-chat",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/ai-chat/src/ai-chat.channel.spec.ts",
+        "components/ai-chat/src/ai-chat.component.spec.tsx",
+        "components/ai-chat/src/ai-chat.markdown.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "provideSdAiChatI18n",
@@ -453,7 +947,10 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "labels of SdAiChatProvider replaces the function."
+      ]
     },
     {
       "name": "SdAiChatStore",
@@ -461,14 +958,16 @@
       "task": "P07-016",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "SdAiChatProvider keeps the conversations."
+      ],
       "verification": []
     },
     {
@@ -2671,13 +3170,12 @@
       "name": "SdBarcode",
       "angularPath": "components/barcode/src/barcode.component.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "value",
         "format",
         "height",
@@ -2687,76 +3185,179 @@
         "ariaLabel",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ]
     },
     {
       "name": "SD_BARCODE_ENCODER",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBarcodeEncodeOptions",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBarcodeEncoder",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBarcodeError",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBarcodeErrorReason",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBarcodeFormat",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBarcodeMatrix",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBarcodeQrErrorCorrection",
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/barcode",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/barcode/src/barcode.code128.spec.ts",
+        "components/barcode/src/barcode.component.spec.tsx",
+        "components/barcode/src/barcode.ean13.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdBreadcrumb",
@@ -4943,14 +5544,16 @@
       "task": "P07-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "It loads the old styles of CKEditor. In React the styles of the editors come with sd-core.css."
+      ],
       "verification": []
     },
     {
@@ -5556,77 +6159,211 @@
       "name": "SdEditorEngineOptions",
       "angularPath": "components/editor-engine/src/engine/editor-engine.models.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "reactSubpathOnly": true
     },
     {
       "name": "SdEditorImageAttributes",
       "angularPath": "components/editor-engine/src/engine/editor-engine.models.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "reactSubpathOnly": true
     },
     {
       "name": "SdEditorImportDiagnostic",
       "angularPath": "components/editor-engine/src/engine/editor-engine.models.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "reactSubpathOnly": true
     },
     {
       "name": "SdEditorImportError",
       "angularPath": "components/editor-engine/src/engine/editor-engine.models.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdEditorMentionFeed",
       "angularPath": "components/editor-engine/src/engine/editor-engine.models.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "reactSubpathOnly": true
     },
     {
       "name": "SdEditorMentionItem",
       "angularPath": "components/editor-engine/src/engine/editor-engine.models.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "reactSubpathOnly": true
     },
     {
       "name": "SdEditorSourceChangeReason",
       "angularPath": "components/editor-engine/src/engine/editor-engine.models.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "reactSubpathOnly": true
     },
     {
       "name": "SdEditorEngine",
       "angularPath": "components/editor-engine/src/engine/editor-engine.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "reactSubpathOnly": true
     },
     {
       "name": "SdEditorSurface",
       "angularPath": "components/editor-engine/src/surface/editor-surface.component.ts",
       "task": "P07-024",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/editor-engine",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "content",
         "format",
         "variant",
@@ -5643,8 +6380,8 @@
         "invalid",
         "id"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "engineReady",
         "change",
         "focus",
@@ -5656,16 +6393,39 @@
         "mentionSelected",
         "filesSelected"
       ],
+      "missingEvents": [],
       "knownDifferences": [],
-      "verification": []
+      "verification": [
+        "components/editor-engine/src/engine/editor-engine.spec.ts",
+        "components/editor-engine/src/engine/html-tokens.spec.ts",
+        "components/editor-engine/src/engine/mention-place.spec.ts",
+        "components/editor-engine/src/surface/edit-cadence.spec.ts",
+        "components/editor-engine/src/surface/editor-surface.component.spec.tsx",
+        "components/editor-engine/src/surface/use-source.spec.ts",
+        "components/editor-engine/src/toolbar/editor-toolbar.component.spec.tsx"
+      ],
+      "reactSubpathOnly": true
     },
     {
       "name": "ISdEditorConfiguration",
       "angularPath": "components/editor/src/configurations/editor.configuration.ts",
       "task": "P07-023",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor/src/editor-uploads.spec.ts",
+        "components/editor/src/editor.component.spec.tsx",
+        "components/editor/src/image-rules.spec.ts",
+        "components/editor/src/text-length.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_EDITOR_CONFIGURATION",
@@ -5673,35 +6433,63 @@
       "task": "P07-023",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SdEditorProvider replaces the token."
+      ]
     },
     {
       "name": "SdEditorUploadFileDetail",
       "angularPath": "components/editor/src/configurations/editor.configuration.ts",
       "task": "P07-023",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor/src/editor-uploads.spec.ts",
+        "components/editor/src/editor.component.spec.tsx",
+        "components/editor/src/image-rules.spec.ts",
+        "components/editor/src/text-length.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdEditorUploadFileFuncUpload",
       "angularPath": "components/editor/src/configurations/editor.configuration.ts",
       "task": "P07-023",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor/src/editor-uploads.spec.ts",
+        "components/editor/src/editor.component.spec.tsx",
+        "components/editor/src/image-rules.spec.ts",
+        "components/editor/src/text-length.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdEditor",
       "angularPath": "components/editor/src/editor.component.ts",
       "task": "P07-023",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "option",
         "height",
         "maxHeight",
@@ -5721,16 +6509,30 @@
         "name",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdBlur",
         "sdFocus",
         "sdImportWarning"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "configurationKey replaces key.",
+        "An edit marks the field as dirty.",
+        "upload() before the editor has loaded answers with the value.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/editor/src/editor-uploads.spec.ts",
+        "components/editor/src/editor.component.spec.tsx",
+        "components/editor/src/image-rules.spec.ts",
+        "components/editor/src/text-length.spec.ts"
+      ],
+      "reactProperties": {
+        "key": "configurationKey"
+      }
     },
     {
       "name": "EditorOption",
@@ -5738,31 +6540,73 @@
       "task": "P07-023",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The old name of the option of CKEditor, for the change from CKEditor in Angular only."
+      ]
     },
     {
       "name": "SdEditorOption",
       "angularPath": "components/editor/src/models/editor.model.ts",
       "task": "P07-023",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor/src/editor-uploads.spec.ts",
+        "components/editor/src/editor.component.spec.tsx",
+        "components/editor/src/image-rules.spec.ts",
+        "components/editor/src/text-length.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdEditorImageConfig",
       "angularPath": "components/editor/src/models/image-upload.plugin.model.ts",
       "task": "P07-023",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor/src/editor-uploads.spec.ts",
+        "components/editor/src/editor.component.spec.tsx",
+        "components/editor/src/image-rules.spec.ts",
+        "components/editor/src/text-length.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdEditorImageUploadValidation",
       "angularPath": "components/editor/src/models/image-upload.plugin.model.ts",
       "task": "P07-023",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/editor/src/editor-uploads.spec.ts",
+        "components/editor/src/editor.component.spec.tsx",
+        "components/editor/src/image-rules.spec.ts",
+        "components/editor/src/text-length.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerColumnContext",
@@ -7677,142 +8521,363 @@
       "name": "SdImageEditor",
       "angularPath": "components/image-editor/src/image-editor.component.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "source",
         "option"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "failed"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "onStateChange and state of the ref replace the signals.",
+        "headingLevel sets the level of the headings.",
+        "Escape gives up a drag.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ]
     },
     {
       "name": "SdImageEditorAspectRatio",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorEdits",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorError",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorErrorCode",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorFormat",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorLimits",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorOption",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorOrientation",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorOutputOption",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorRect",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorResult",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorRotation",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorSize",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorSourceInfo",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImageEditorStatus",
       "angularPath": "components/image-editor/src/image-editor.model.ts",
       "task": "P07-026",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/image-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/image-editor/src/image-editor.component.spec.tsx",
+        "components/image-editor/src/image-editor.export.spec.ts",
+        "components/image-editor/src/image-editor.geometry.spec.ts",
+        "components/image-editor/src/image-editor.source.spec.ts",
+        "components/image-editor/src/image-editor.state.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdImportExcel",
@@ -8920,27 +9985,37 @@
       "name": "SdMiniEditor",
       "angularPath": "components/mini-editor/src/mini-editor.component.ts",
       "task": "P07-029",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/mini-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "option",
         "value",
         "disabled"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "valueChange",
         "contentChange",
         "blur",
         "focus",
         "importWarning"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "onValueChange stands for valueChange and contentChange, which always come together.",
+        "The list of names stands inside the editor.",
+        "getContent() before the editor has loaded answers with the value.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/mini-editor/src/mini-editor.component.spec.tsx"
+      ],
+      "reactProperties": {
+        "contentChange": "onValueChange"
+      }
     },
     {
       "name": "MentionFeedObjectItem",
@@ -8948,7 +10023,10 @@
       "task": "P07-029",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The old name of SdEditorMentionItem from CKEditor."
+      ]
     },
     {
       "name": "SdMiniEditorConfig",
@@ -8956,39 +10034,82 @@
       "task": "P07-029",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The old name of the options from CKEditor."
+      ]
     },
     {
       "name": "SdMiniEditorMentionConfig",
       "angularPath": "components/mini-editor/src/mini-editor.model.ts",
       "task": "P07-029",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/mini-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/mini-editor/src/mini-editor.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMiniEditorMentionItem",
       "angularPath": "components/mini-editor/src/mini-editor.model.ts",
       "task": "P07-029",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/mini-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/mini-editor/src/mini-editor.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMiniEditorOption",
       "angularPath": "components/mini-editor/src/mini-editor.model.ts",
       "task": "P07-029",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/mini-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/mini-editor/src/mini-editor.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMiniEditorOutputFormat",
       "angularPath": "components/mini-editor/src/mini-editor.model.ts",
       "task": "P07-029",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/mini-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/mini-editor/src/mini-editor.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdModal",
@@ -9928,29 +11049,50 @@
       "name": "SD_PRINT_SHEET_ADAPTER",
       "angularPath": "components/print-sheet/src/print-sheet.adapter.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintSheetAdapter",
       "angularPath": "components/print-sheet/src/print-sheet.adapter.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintSheet",
       "angularPath": "components/print-sheet/src/print-sheet.component.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "paper",
         "papers",
         "orientation",
@@ -9964,8 +11106,8 @@
         "hideToolbar",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "paperChange",
         "copiesChange",
         "startAtChange",
@@ -9973,80 +11115,187 @@
         "sdAfterPrint",
         "sdError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Messages for developers are warnings.",
+        "An emptied field for the copies shows the last number again when it is left.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ]
     },
     {
       "name": "SD_PAPERS",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPaper",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPaperGrid",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPaperId",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintSheetError",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintSheetOrientation",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintSheetPreview",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintSheetProgress",
       "angularPath": "components/print-sheet/src/print-sheet.model.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintLabelContext",
       "angularPath": "components/print-sheet/src/print-sheet.templates.ts",
       "task": "P07-032",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/print-sheet",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/print-sheet/src/print-sheet.component.spec.tsx",
+        "components/print-sheet/src/print-sheet.layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPrintLabelDirective",
@@ -10054,7 +11303,7 @@
       "task": "P07-032",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -10063,7 +11312,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "renderLabel of SdPrintSheet takes the template."
+      ],
       "verification": []
     },
     {

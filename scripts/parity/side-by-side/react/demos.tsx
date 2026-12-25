@@ -6,6 +6,7 @@ import { genericOption } from '../angular/generic-option.js';
 import * as planning from '../angular/planning-option.js';
 import { tableOption } from '../angular/table-option.js';
 import { treeOption } from '../angular/tree-option.js';
+import { labels, writingOption } from '../angular/writing-option.js';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -35,6 +36,12 @@ const genericScreens = { adapters: [generic.adapter as unknown as lib.SdGenericA
 const genericEntities = generic.entities as unknown as lib.SdGenericEntityConfiguration[];
 const none = {};
 const option = planning.planningOption(on);
+const writing = writingOption(on, (run) => ({
+  subscribe(listener: Parameters<typeof run>[0]) {
+    const stop = run(listener);
+    return { unsubscribe: stop };
+  },
+}));
 const noColumns: readonly string[] = [];
 const said = (name: string) => (value: unknown) => on(name, planning.plain(value));
 const layout = ({ panels }: lib.SplitterLayoutState) =>
@@ -513,6 +520,155 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
         onValidChange={(valid) => on('valid', valid)}
       />
     </lib.SD_API_CONTRACT_CONFIGURATION>
+  ),
+  barcode: (p) => (
+    <div style={{ width: p.width ?? 500 }}>
+      <lib.SD_BARCODE_ENCODER value={writing.qr}>
+        <lib.SdBarcode
+          autoId="b"
+          value={p.value}
+          format={p.format}
+          height={p.height}
+          moduleWidth={p.moduleWidth}
+          showText={p.showText}
+          errorCorrection={p.errorCorrection}
+          ariaLabel={p.ariaLabel}
+          onError={(error) => on('error', [error.value, error.format, error.reason, error.message])}
+        />
+      </lib.SD_BARCODE_ENCODER>
+    </div>
+  ),
+  printSheet: (p) => {
+    const common = {
+      autoId: 'p',
+      style: { height: '100%' },
+      paper: p.paper ?? 'A4',
+      onPaperChange: change('paper'),
+      papers: p.papers,
+      orientation: p.orientation,
+      margin: p.margin,
+      copies: p.copies ?? 1,
+      onCopiesChange: change('copies'),
+      startAt: p.startAt ?? 0,
+      onStartAtChange: change('startAt'),
+      ready: p.ready,
+      progress: p.progress,
+      preview: p.preview,
+      hideToolbar: p.hideToolbar,
+      onBeforePrint: () => on('beforePrint'),
+      onAfterPrint: () => on('afterPrint'),
+      onError: ({ index, message }: lib.SdPrintSheetError) => on('error', [index, message]),
+    };
+    return (
+      <div style={{ width: p.width ?? 1000, height: 600 }}>
+        <lib.SD_PRINT_SHEET_ADAPTER value={writing.printer}>
+          {p.labels ? (
+            <lib.SdPrintSheet
+              ref={ref as never}
+              {...common}
+              items={labels}
+              renderLabel={({ item, index, copy, fail }) => (
+                <div>
+                  <b>{item.name}</b> {`${index}/${copy}`}
+                  <lib.SdBarcode
+                    value={p.broken === index ? 'ệ' : item.code}
+                    height={30}
+                    onError={({ message }) => fail(message)}
+                  />
+                </div>
+              )}
+            />
+          ) : (
+            <lib.SdPrintSheet ref={ref as never} {...common}>
+              <h3 style={{ margin: '0 0 8px', font: '700 20px/24px sans-serif' }}>Phiếu thu</h3>
+              <div style={{ height: (p.long ?? 60) + 'mm' }}>Đã nhận 1.250.000 ₫</div>
+            </lib.SdPrintSheet>
+          )}
+        </lib.SD_PRINT_SHEET_ADAPTER>
+      </div>
+    );
+  },
+  editor: (p) => (
+    <div style={{ width: p.width ?? 900 }}>
+      <lib.SdEditor
+        ref={ref as never}
+        autoId="e"
+        label={p.label ?? 'Mô tả'}
+        helperText={p.helperText}
+        placeholder={p.placeholder}
+        model={p.model ?? ''}
+        onModelChange={change('model')}
+        onSdChange={(value) => on('sdChange', value)}
+        onImportWarning={said('warning')}
+        option={writing.editor(p.settings)}
+        required={p.required}
+        disabled={p.disabled}
+        readonly={p.readonly}
+        maxlength={p.maxlength}
+        hideInlineError={p.hideInlineError}
+        inlineError={p.inlineError}
+        height={p.height}
+        maxHeight={p.maxHeight}
+      />
+    </div>
+  ),
+  miniEditor: (p) => (
+    <div style={{ width: p.width ?? 600 }}>
+      <lib.SdMiniEditor
+        ref={ref as never}
+        option={writing.mini(p.settings)}
+        value={p.value ?? ''}
+        onValueChange={change('value')}
+        onImportWarning={said('warning')}
+        disabled={p.disabled}
+      />
+    </div>
+  ),
+  imageEditor: (p) => (
+    <div style={{ width: p.width ?? 1000, height: p.height ?? 640 }}>
+      <lib.SdImageEditor
+        ref={ref as never}
+        source={writing.picture(p.source)}
+        option={p.option}
+        onFailed={(error) => on('failed', [error.code, error.stage, error.message])}
+      />
+    </div>
+  ),
+  aiChat: (p) => (
+    <div style={{ display: 'flex', width: p.width ?? 900, height: p.height ?? 640 }}>
+      <div style={{ flex: 1 }}>
+        <input aria-label="Ô của trang" />
+      </div>
+      <lib.SdAiChatProvider adapter={writing.adapter as never}>
+        <lib.SdAiChat
+          ref={ref as never}
+          profile={(p.profile ?? writing.assistant) as never}
+          layout={p.layout}
+          context={p.context}
+          sessionKey={p.sessionKey}
+          tier={p.tier}
+          onTierChange={change('tier')}
+          collapsed={p.collapsed}
+          onCollapsedChange={change('collapsed')}
+          open={p.open ?? false}
+          onOpenChange={change('open')}
+          notice={p.notice}
+          placeholder={p.placeholder}
+          currentUser={p.currentUser}
+          onApply={(event) => writing.complete(event, p.applied)}
+          onUndo={(event) => writing.complete(event, p.undone)}
+          onReveal={({ key }) => on('reveal', key)}
+          onSourceClick={({ source }) => on('source', source.n)}
+          onLimitAction={(event) => {
+            on('limitAction', event.actionId);
+            event.complete(p.granted ?? true);
+          }}
+          onFeedback={({ value, reason }) => on('feedback', [value, reason ?? null])}
+          onExpand={({ from }) => on('expand', from)}
+          onRetryConnect={() => on('retryConnect')}
+        />
+      </lib.SdAiChatProvider>
+    </div>
   ),
   timeline: (p) => (
     <div style={{ width: p.width ?? 700 }}>

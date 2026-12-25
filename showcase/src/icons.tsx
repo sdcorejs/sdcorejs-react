@@ -1,7 +1,9 @@
 // Showcase icons: Lucide, the default icon set of SDCoreJS React.
 import {
   ArrowRight,
+  Barcode,
   Book,
+  Bot,
   Calendar,
   CalendarRange,
   Check,
@@ -13,6 +15,7 @@ import {
   GitBranch,
   Globe,
   History,
+  Image,
   Kanban,
   LayoutGrid,
   Lightbulb,
@@ -20,6 +23,8 @@ import {
   Menu,
   Moon,
   Network,
+  PenLine,
+  Printer,
   RefreshCw,
   Search,
   SlidersVertical,
@@ -43,7 +48,9 @@ const icon = (Glyph: LucideIcon, name: string) =>
   };
 
 export const IconArrowRight = icon(ArrowRight, 'arrow-right');
+export const IconBarcode = icon(Barcode, 'barcode');
 export const IconBook = icon(Book, 'book');
+export const IconBot = icon(Bot, 'bot');
 export const IconCalendar = icon(Calendar, 'calendar');
 export const IconCalendarRange = icon(CalendarRange, 'calendar-range');
 export const IconCheck = icon(Check, 'check');
@@ -55,6 +62,7 @@ export const IconEye = icon(Eye, 'eye');
 export const IconGitBranch = icon(GitBranch, 'git-branch');
 export const IconGlobe = icon(Globe, 'globe');
 export const IconHistory = icon(History, 'history');
+export const IconImage = icon(Image, 'image');
 export const IconKanban = icon(Kanban, 'kanban');
 export const IconLayoutGrid = icon(LayoutGrid, 'layout-grid');
 export const IconLightbulb = icon(Lightbulb, 'lightbulb');
@@ -62,6 +70,8 @@ export const IconMapPin = icon(MapPin, 'map-pin');
 export const IconMenu = icon(Menu, 'menu');
 export const IconMoon = icon(Moon, 'moon');
 export const IconNetwork = icon(Network, 'network');
+export const IconPenLine = icon(PenLine, 'pen-line');
+export const IconPrinter = icon(Printer, 'printer');
 export const IconRefreshCw = icon(RefreshCw, 'refresh-cw');
 export const IconSearch = icon(Search, 'search');
 export const IconSlidersVertical = icon(SlidersVertical, 'sliders-vertical');

@@ -389,6 +389,34 @@
       "types": "./dist/components/kanban/index.d.ts",
       "import": "./dist/components/kanban/index.js"
     },
+    "./components/barcode": {
+      "types": "./dist/components/barcode/index.d.ts",
+      "import": "./dist/components/barcode/index.js"
+    },
+    "./components/print-sheet": {
+      "types": "./dist/components/print-sheet/index.d.ts",
+      "import": "./dist/components/print-sheet/index.js"
+    },
+    "./components/editor": {
+      "types": "./dist/components/editor/index.d.ts",
+      "import": "./dist/components/editor/index.js"
+    },
+    "./components/mini-editor": {
+      "types": "./dist/components/mini-editor/index.d.ts",
+      "import": "./dist/components/mini-editor/index.js"
+    },
+    "./components/editor-engine": {
+      "types": "./dist/components/editor-engine/index.d.ts",
+      "import": "./dist/components/editor-engine/index.js"
+    },
+    "./components/image-editor": {
+      "types": "./dist/components/image-editor/index.d.ts",
+      "import": "./dist/components/image-editor/index.js"
+    },
+    "./components/ai-chat": {
+      "types": "./dist/components/ai-chat/index.d.ts",
+      "import": "./dist/components/ai-chat/index.js"
+    },
     "./components/import-excel": {
       "types": "./dist/components/import-excel/index.d.ts",
       "import": "./dist/components/import-excel/index.js"
@@ -463,6 +491,18 @@
     }
   },
   "peerDependencies": {
+    "@tiptap/core": "^3.31.4",
+    "@tiptap/extension-image": "^3.31.4",
+    "@tiptap/extension-subscript": "^3.31.4",
+    "@tiptap/extension-superscript": "^3.31.4",
+    "@tiptap/extension-table": "^3.31.4",
+    "@tiptap/extension-text-align": "^3.31.4",
+    "@tiptap/extension-text-style": "^3.31.4",
+    "@tiptap/extensions": "^3.31.4",
+    "@tiptap/markdown": "^3.31.4",
+    "@tiptap/pm": "^3.31.4",
+    "@tiptap/starter-kit": "^3.31.4",
+    "@tiptap/suggestion": "^3.31.4",
     "antd": "^6.7.4",
     "exceljs": "^4.4.0",
     "keycloak-js": "^26.0.0",
@@ -472,6 +512,42 @@
     "react-dom": "^19.0.0"
   },
   "peerDependenciesMeta": {
+    "@tiptap/core": {
+      "optional": true
+    },
+    "@tiptap/extension-image": {
+      "optional": true
+    },
+    "@tiptap/extension-subscript": {
+      "optional": true
+    },
+    "@tiptap/extension-superscript": {
+      "optional": true
+    },
+    "@tiptap/extension-table": {
+      "optional": true
+    },
+    "@tiptap/extension-text-align": {
+      "optional": true
+    },
+    "@tiptap/extension-text-style": {
+      "optional": true
+    },
+    "@tiptap/extensions": {
+      "optional": true
+    },
+    "@tiptap/markdown": {
+      "optional": true
+    },
+    "@tiptap/pm": {
+      "optional": true
+    },
+    "@tiptap/starter-kit": {
+      "optional": true
+    },
+    "@tiptap/suggestion": {
+      "optional": true
+    },
     "exceljs": {
       "optional": true
     },
