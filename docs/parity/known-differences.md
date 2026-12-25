@@ -96,6 +96,38 @@ The label of `SdRadio`, `SdCheckbox` and `SdSwitch` in view mode looks like the 
 - Save uploads the files that were picked in a `file` property. Angular leaves them out.
 - After a page form closes, the heading of the list gets the focus only when nothing else has it.
 
+## Planning
+
+In all of these a screen reader hears the same words in both versions. Angular puts the full name of an event or a card in `aria-label`. React writes it as hidden words, so the name also holds what is on screen.
+
+[SdCalendar](../../projects/sdcorejs-react/components/calendar/sd-calendar.md) and [SdScheduler](../../projects/sdcorejs-react/components/scheduler/sd-scheduler.md):
+
+- The name of a day in the month also reads the events that stand in it, and a row of the list also reads the content of `renderAgendaItem`.
+- The title has two lines on a phone when it is too long for one. Angular cuts it.
+- The rows of the scheduler reach over the whole week or month on a narrow screen.
+- New resources are never reported as missing while they come in.
+
+[SdDispatchBoard](../../projects/sdcorejs-react/components/dispatch-board/sd-dispatch-board.md):
+
+- Dates are written in the language of the user. Angular writes the day before the month in every language.
+- The focus goes to the card of a job that came back to the queue.
+- Escape while placing a job does not close a dialog around the board.
+- A job that was placed again after a failure is on the scheduler at once.
+- `headingLevel` sets the level of the headings, as in SdKanban. Angular always uses level 3.
+
+[SdKanban](../../projects/sdcorejs-react/components/kanban/sd-kanban.md):
+
+- A new `items` array only counts when a card has another place. In Angular every new array replaces the cards.
+- A dragged card stays pale in its old place, and a line shows the new one. In Angular the other cards make room.
+- A drop on a column that does not take the card is said aloud. Angular has the words for it, but keeps the message before it.
+
+[SdTimeline](../../projects/sdcorejs-react/components/timeline/sd-timeline.md):
+
+- A list that loads by itself is an ordinary list. Angular gives it the role `feed`, but not the keys that belong to it.
+- Numbers of a change keep up to six decimals. Angular rounds them to whole numbers, so `1.2 → 1.4` shows as `1 → 1`.
+
+[SdOrgChart](../../projects/sdcorejs-react/components/org-chart/sd-org-chart.md) is a list inside a list. Angular gives it the role `tree` without the keys that belong to it, and names its buttons in English only. `ariaLabel` names the chart. The cards are smaller, part of the new design.
+
 ## Layout and progress
 
 The owner of a React application navigates. [SdBreadcrumb](../../projects/sdcorejs-react/components/breadcrumb/sd-breadcrumb.md) takes addresses as text and does not read route data. [SdTabGroup](../../projects/sdcorejs-react/components/tab/sd-tab.md) and [SdStepper](../../projects/sdcorejs-react/components/stepper/sd-stepper.md) have no Material animation or ripple settings. The owner removes a closed tab and resets the form of a stepper. [SdWindow](../../projects/sdcorejs-react/components/window/sd-window.md) does not report `sdClosed` when it is unmounted and has no `editable` property, which Angular never reads. [SdAnchorItem](../../projects/sdcorejs-react/components/anchor/sd-anchor.md) uses `itemKey` in place of `key`. [SdTaskService](../../projects/sdcorejs-react/services/task/sd-task.md) publishes one snapshot per task in place of separate signals.
@@ -129,6 +161,10 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 | SdConfirmService | The title or the question names the dialog. Each button of `withActions` has an automation id | The title is a heading. Those buttons have no id |
 | SdUnsavedChangesService | A part whose `isDirty` throws counts as changed. Two calls at the same time always share one question | The error reaches the caller ([issue 213](https://github.com/sdcorejs/sdcorejs-angular/issues/213)). An own adapter can be asked twice ([issue 214](https://github.com/sdcorejs/sdcorejs-angular/issues/214)) |
 | SdApiService | Requests that are equal on the wire are sent once. URL parameters and views of a buffer are sent as such | Compared before they are written. Sent as JSON |
+| SdTimeline | `1.350.000,5`, with an icon between the old and the new value | `1.350.001`, with an arrow as text |
+| SdCalendar | The name of a day in the month also reads its events | It counts them |
+| SdDispatchBoard | `onAssigned` comes before the scheduler loads again. The focus goes to a job that came back | `assigned` comes after that load has begun. The focus stays on the old block |
+| SdKanban, SdScheduler | The search field is 28 pixels high, so the columns stand 4 pixels higher. The line under the hours takes one pixel | |
 | SdExcelService | One message for every file that cannot be read | The message of the zip reader |
 | SdGenericRoutes | An address without permission stays and shows a "forbidden" state. After an import only the refused rows are listed | The navigation is cancelled. Every row stays listed |
 | Object functions | Null is accepted. `__proto__` is refused with an error | Null throws. `__proto__` is skipped |

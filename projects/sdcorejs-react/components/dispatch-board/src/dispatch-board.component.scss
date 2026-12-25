@@ -1,0 +1,528 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/dispatch-board/src/dispatch-board.component.scss), MIT.
+@mixin ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@mixin focus-ring {
+  outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+  outline-offset: 2px;
+}
+
+@mixin button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    color: var(--sd-disabled-text);
+    cursor: not-allowed;
+  }
+}
+
+.sd-dispatch-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  color: var(--sd-text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: start;
+
+  > .sd-inform {
+    flex: none;
+  }
+
+  .sd-glyph {
+    display: block;
+    flex: none;
+  }
+}
+
+.sd-dispatch-board__text-button {
+  @include button;
+
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--sd-link);
+  font-weight: 500;
+}
+
+.sd-dispatch-board__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// The queue beside the scheduler, or above it where there is no room for a column.
+
+.sd-dispatch-board__main {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: var(--sd-dispatch-queue-width) minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  min-height: 320px;
+
+  [data-compact] > & {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 0;
+  }
+}
+
+.sd-dispatch-board__toggle {
+  @include button;
+
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--sd-control-height-coarse);
+  padding-inline: 12px;
+  border: 1px solid var(--sd-border);
+  border-radius: 8px;
+  background: var(--sd-surface-subtle);
+  font-weight: 500;
+
+  .sd-glyph {
+    font-size: 18px;
+  }
+}
+
+.sd-dispatch-board__queue {
+  display: flex;
+  flex-direction: column;
+  // The scheduler gives the height. The queue scrolls inside it.
+  contain: size;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--sd-border);
+  border-radius: var(--sd-panel-radius);
+  background: var(--sd-surface-subtle);
+
+  &[hidden] {
+    display: none;
+  }
+
+  [data-compact] & {
+    flex: 0 1 auto;
+    contain: none;
+    min-height: min(240px, 45vh);
+    max-height: min(60vh, 420px);
+  }
+}
+
+.sd-dispatch-board__queue-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 8px;
+}
+
+.sd-dispatch-board__queue-title {
+  @include ellipsis;
+
+  font-weight: var(--sd-font-weight-semibold);
+}
+
+.sd-dispatch-board__search {
+  flex: none;
+  padding: 0 12px 8px;
+
+  .sd-search-field {
+    width: 100%;
+  }
+}
+
+.sd-dispatch-board__queue-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 8px 12px;
+  overscroll-behavior: contain;
+
+  .sd-data-state {
+    padding-block: 8px;
+  }
+}
+
+.sd-dispatch-board__note {
+  margin: 12px 4px;
+  color: var(--sd-text-secondary);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.sd-dispatch-board__more {
+  @include button;
+
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  margin-block-start: 8px;
+  border: 1px dashed var(--sd-border);
+  border-radius: 8px;
+  color: var(--sd-link);
+  font-size: 13px;
+  font-weight: 500;
+
+  &:hover:not(:disabled) {
+    border-color: var(--sd-primary);
+  }
+}
+
+.sd-dispatch-board__more-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--sd-error-light);
+  color: var(--sd-error-dark);
+  font-size: 13px;
+}
+
+// The cards.
+
+.sd-dispatch-board__jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sd-dispatch-board__job {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-height: 56px;
+  border: 1px solid var(--sd-border);
+  border-radius: 8px;
+  background: var(--sd-surface);
+  // There can be hundreds of them.
+  contain: content;
+  transition: border-color 120ms ease;
+
+  &:hover {
+    border-color: var(--sd-border-strong);
+  }
+
+  &:has(.sd-dispatch-board__job-main:focus-visible) {
+    @include focus-ring;
+  }
+
+  &[data-placing] {
+    border-color: var(--sd-primary);
+    background: color-mix(in srgb, var(--sd-primary-light) 55%, var(--sd-surface));
+    box-shadow: inset 0 0 0 1px var(--sd-primary);
+  }
+
+  &[data-locked] {
+    border-style: dashed;
+    background: color-mix(in srgb, var(--sd-surface-muted) 50%, var(--sd-surface));
+    color: var(--sd-text-secondary);
+  }
+
+  [data-compact] & {
+    min-height: 44px;
+  }
+
+  .sd-card-menu {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding-inline-end: 4px;
+  }
+}
+
+.sd-dispatch-board__job-main {
+  @include button;
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 8px 4px 8px 12px;
+  border-radius: 8px;
+  text-align: start;
+
+  [dir='rtl'] & {
+    padding: 8px 12px 8px 4px;
+  }
+
+  // The card has the ring.
+  &:focus-visible {
+    outline: none;
+  }
+
+  &[aria-disabled='true'] {
+    cursor: default;
+  }
+
+  [data-compact] & {
+    padding-block: 4px;
+  }
+}
+
+.sd-dispatch-board__job-line,
+.sd-dispatch-board__job-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sd-dispatch-board__job-title {
+  @include ellipsis;
+
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.sd-dispatch-board__job-meta {
+  color: var(--sd-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.sd-dispatch-board__job-description {
+  @include ellipsis;
+
+  min-width: 0;
+}
+
+.sd-dispatch-board__job-lock {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  color: var(--sd-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+// The heading of a row: the resource, and below it why it refuses a job or how much it has to do.
+
+.sd-dispatch-board__schedule {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+
+  [data-compact] & {
+    min-height: 360px;
+  }
+
+  [data-queue-open] & {
+    min-height: 240px;
+  }
+
+  // Without a job in hand, an empty hour offers nothing.
+  .sd-dispatch-board:not([data-placing]) & [data-track] {
+    cursor: auto;
+  }
+
+  .sd-dispatch-board[data-placing] & [role='row']:has([data-refused]) > [data-track] {
+    cursor: not-allowed;
+  }
+
+  .sd-dispatch-board[data-busy] & [data-track] {
+    cursor: progress;
+  }
+}
+
+.sd-dispatch-board__resource {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sd-dispatch-board__resource-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+
+  > .sd-avatar {
+    flex: none;
+  }
+}
+
+.sd-dispatch-board__resource-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--sd-text) 6%, var(--sd-surface));
+  color: var(--sd-text-secondary);
+  font-size: 16px;
+}
+
+.sd-dispatch-board__resource-title {
+  @include ellipsis;
+
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.sd-dispatch-board__resource-description {
+  @include ellipsis;
+
+  flex: 1 1 0;
+  min-width: 0;
+  color: var(--sd-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+
+  &::before {
+    content: '· ';
+  }
+}
+
+.sd-dispatch-board__sync {
+  flex: none;
+  color: var(--sd-primary);
+  font-size: 14px;
+  animation: sd-dispatch-board-turn 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes sd-dispatch-board-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sd-dispatch-board__capacity,
+.sd-dispatch-board__refused {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.sd-dispatch-board__capacity {
+  --sd-dispatch-board-fill: var(--sd-dispatch-capacity-fill, var(--sd-primary));
+
+  color: var(--sd-text-secondary);
+
+  &[data-level='near'] {
+    --sd-dispatch-board-fill: var(--sd-warning-dark);
+  }
+
+  &[data-level='over'] {
+    --sd-dispatch-board-fill: var(--sd-error-dark);
+  }
+}
+
+.sd-dispatch-board__capacity-track {
+  display: block;
+  flex: 0 0 48px;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sd-dispatch-capacity-track, color-mix(in srgb, var(--sd-text) 14%, var(--sd-surface)));
+
+  [data-compact] & {
+    flex-basis: 32px;
+  }
+}
+
+.sd-dispatch-board__capacity-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sd-dispatch-board-fill);
+}
+
+.sd-dispatch-board__capacity-text,
+.sd-dispatch-board__refused-text {
+  @include ellipsis;
+
+  min-width: 0;
+}
+
+[data-level='near'],
+[data-level='over'] {
+  .sd-dispatch-board__capacity-level {
+    color: var(--sd-dispatch-board-fill);
+    font-weight: 500;
+  }
+}
+
+.sd-dispatch-board__refused {
+  color: var(--sd-error-dark);
+
+  .sd-glyph {
+    font-size: 14px;
+  }
+}
+
+@media (forced-colors: active) {
+  .sd-dispatch-board__job {
+    border-color: CanvasText;
+
+    &[data-placing] {
+      border-color: Highlight;
+      box-shadow: inset 0 0 0 2px Highlight;
+    }
+  }
+
+  .sd-dispatch-board__capacity-track {
+    border: 1px solid CanvasText;
+  }
+
+  .sd-dispatch-board__capacity-fill {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

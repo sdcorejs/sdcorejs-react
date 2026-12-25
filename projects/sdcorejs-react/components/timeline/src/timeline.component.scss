@@ -1,0 +1,333 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/timeline), MIT.
+@mixin ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sd-timeline {
+  --_marker: 32px;
+  --_gap: 12px;
+  --_space: 16px;
+  // Puts the first line at the middle of the marker.
+  --_offset: 6px;
+
+  position: relative;
+  min-width: 0;
+  color: var(--sd-text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  &[data-size='sm'] {
+    --_marker: 24px;
+    --_gap: 10px;
+    --_space: 12px;
+    --_offset: 3px;
+
+    font-size: 13px;
+    line-height: 18px;
+  }
+  // The focus comes here from a button that went away.
+  &:focus {
+    outline: none;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  &__day {
+    padding: 8px 0 8px calc(var(--_marker) + var(--_gap));
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  &__item {
+    position: relative;
+    padding-bottom: var(--_space);
+    // From the marker down to the next one.
+    &:not(:last-child)::before {
+      position: absolute;
+      top: calc(var(--_marker) + 4px);
+      bottom: 4px;
+      inset-inline-start: calc(var(--_marker) / 2 - 0.5px);
+      width: 1px;
+      background: var(--sd-timeline-line, var(--sd-border));
+      content: '';
+    }
+  }
+  &__entry,
+  &__skeleton {
+    display: grid;
+    grid-template-columns: var(--_marker) minmax(0, 1fr);
+    gap: var(--_gap);
+  }
+  &__entry {
+    border-radius: 4px;
+    &:focus {
+      outline: none;
+    }
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+    }
+  }
+  &__marker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--_marker);
+    height: var(--_marker);
+    color: var(--sd-text-secondary);
+    font-size: calc(var(--_marker) / 2);
+    border-radius: 50%;
+    &[data-color] {
+      background: var(--sd-surface-muted);
+    }
+    @each $name in 'primary', 'secondary', 'info', 'success', 'warning', 'error' {
+      &[data-color='#{$name}'] {
+        color: var(--sd-#{$name}-dark);
+        background: var(--sd-#{$name}-light);
+      }
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding-top: var(--_offset);
+  }
+  &__head,
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 6px;
+    min-width: 0;
+    color: var(--sd-text-secondary);
+    > * {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+  &__meta {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  &__title {
+    color: var(--sd-text);
+    font-weight: 500;
+  }
+  &__time {
+    font-variant-numeric: tabular-nums;
+  }
+  // It always takes its room, so the line never jumps.
+  &__actions {
+    display: inline-flex;
+    align-items: center;
+    margin: -4px 0;
+    margin-inline-start: auto;
+    opacity: 0;
+    @media (pointer: coarse) {
+      opacity: 1;
+    }
+  }
+  &__item:hover &__actions,
+  &__actions:focus-within {
+    opacity: 1;
+  }
+
+  // What people wrote has a frame. What the system noted has none.
+  &__comment {
+    padding: 8px 12px;
+    background: var(--sd-surface-muted);
+    border-radius: 8px;
+  }
+  &[data-size='sm'] &__comment {
+    padding: 6px 10px;
+  }
+  &__text {
+    white-space: pre-line;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    &[data-open='false'] {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+    }
+  }
+
+  &__changes {
+    display: grid;
+    grid-template-columns: fit-content(160px) minmax(0, 1fr);
+    gap: 4px 12px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    dt {
+      @include ellipsis;
+      color: var(--sd-text-secondary);
+      font-weight: inherit;
+    }
+    dd {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      margin: 0;
+    }
+    .sd-glyph {
+      flex: none;
+      color: var(--sd-text-secondary);
+    }
+  }
+  &__change {
+    display: contents;
+  }
+  &__value {
+    @include ellipsis;
+    min-width: 0;
+  }
+  del,
+  &__none {
+    color: var(--sd-text-secondary);
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    min-height: 32px;
+    margin: -6px 0;
+    padding: 0;
+    color: var(--sd-link);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: start;
+    background: none;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: -2px;
+    }
+    &[aria-disabled='true'] {
+      color: var(--sd-text-secondary);
+      text-decoration: none;
+      cursor: default;
+    }
+    @media (pointer: coarse) {
+      min-height: 44px;
+      margin: -12px 0;
+    }
+  }
+  &__more {
+    padding-top: 8px;
+  }
+  &__failed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 8px 12px;
+    color: var(--sd-error-dark);
+    font-size: 13px;
+    background: var(--sd-error-light);
+    border-radius: 8px;
+    > .sd-glyph {
+      font-size: 18px;
+    }
+    > .sd-timeline__link {
+      margin-inline-start: auto;
+    }
+  }
+
+  &__state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 152px;
+    color: var(--sd-text-secondary);
+    text-align: center;
+    > .sd-glyph {
+      font-size: 28px;
+    }
+    &[data-error] > .sd-glyph {
+      color: var(--sd-error-dark);
+    }
+  }
+
+  &__skeleton {
+    padding-bottom: var(--_space);
+  }
+  &__skeleton-marker {
+    height: var(--_marker);
+    background: var(--sd-surface-muted);
+    border-radius: 50%;
+  }
+  &__skeleton-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: var(--_offset);
+  }
+  &__skeleton-bar {
+    height: 10px;
+    background: var(--sd-surface-muted);
+    border-radius: 4px;
+  }
+  &__progress {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    overflow: hidden;
+    background: var(--sd-primary-light);
+    &::after {
+      position: absolute;
+      inset-block: 0;
+      left: -40%;
+      width: 40%;
+      background: var(--sd-primary);
+      animation: sd-timeline-progress 1.2s ease-in-out infinite;
+      content: '';
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        left: 0;
+        width: 100%;
+        animation: none;
+      }
+    }
+  }
+
+  @media print {
+    &__link,
+    &__actions {
+      display: none;
+    }
+    &__text[data-open='false'] {
+      display: block;
+      -webkit-line-clamp: unset;
+    }
+  }
+}
+@keyframes sd-timeline-progress {
+  to {
+    left: 100%;
+  }
+}

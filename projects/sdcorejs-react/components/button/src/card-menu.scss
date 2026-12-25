@@ -1,0 +1,37 @@
+// The "⋯" of a card.
+.sd-card-menu__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sd-control-height-sm);
+  height: var(--sd-control-height-sm);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sd-text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover:not(:disabled),
+  &[aria-expanded='true'] {
+    background: color-mix(in srgb, var(--sd-text) 8%, transparent);
+    color: var(--sd-text);
+  }
+
+  &:focus-visible {
+    outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    color: var(--sd-disabled-text);
+    cursor: not-allowed;
+  }
+
+  @media (pointer: coarse) {
+    width: var(--sd-control-height-coarse);
+    height: var(--sd-control-height-coarse);
+  }
+}

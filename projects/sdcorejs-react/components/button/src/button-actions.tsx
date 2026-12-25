@@ -180,9 +180,11 @@ export function ActionPanel({
 
   useLayoutEffect(() => {
     const previous = focused.current;
-    if (panel.current && previous && (!previous.isConnected || previous.matches(':disabled'))) {
-      focusItem(panel.current, 0);
-    }
+    const menu = panel.current;
+    if (!menu || !previous) return;
+    // The menu itself has the focus as long as nothing in it can be chosen.
+    const waited = previous === menu && document.activeElement === menu;
+    if (waited || !previous.isConnected || previous.matches(':disabled')) focusItem(menu, 0);
   });
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {

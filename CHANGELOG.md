@@ -77,6 +77,16 @@ Builders, ported from the same commit:
 - [`SdFormBuilder` and `SdFormRender`](projects/sdcorejs-react/components/form-generic/sd-form-generic.md): an author puts a form together, and the application stores it as JSON and shows it to fill in or to read. With pages, conditions, lists of the application, checks and buttons.
 - [`SdGenericRoutes`](projects/sdcorejs-react/modules/generic/sd-generic.md): list, detail, create, update, Excel import and configuration screens for any entity, from the schema of the backend. The application writes one adapter for each backend. Import it from `@sdcorejs/react/modules/generic` or the package root.
 
+Planning, ported from the same commit:
+
+- [`SdCalendar`](projects/sdcorejs-react/components/calendar/sd-calendar.md): events by month, week, day or as an agenda. Users draw, move and stretch them with the mouse, a finger or the keyboard, and the application accepts or refuses each change. Repeated events, holidays, working hours and time zones are included.
+- [`SdScheduler`](projects/sdcorejs-react/components/scheduler/sd-scheduler.md): rooms, vehicles or people in rows, and their events along a day, a week or a month, or one cell per day as in a time sheet.
+- [`SdDispatchBoard`](projects/sdcorejs-react/components/dispatch-board/sd-dispatch-board.md): jobs that wait beside the scheduler of those who take them, with suggestions and the load of each resource.
+- [`SdKanban`](projects/sdcorejs-react/components/kanban/sd-kanban.md): cards in columns by status, from the application or in pages from a backend.
+- [`SdTimeline`](projects/sdcorejs-react/components/timeline/sd-timeline.md): what happened to a record, by day, with comments and changes of fields.
+- [`SdOrgChart`](projects/sdcorejs-react/components/org-chart/sd-org-chart.md): a tree of cards from the top down, with branches that close.
+- [`SdMapPanel`](projects/sdcorejs-react/components/map-panel/sd-map-panel.md): a list in step with a map. The application brings the map engine through an adapter.
+
 Also added since `1.0.0-beta.0`:
 
 - `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.

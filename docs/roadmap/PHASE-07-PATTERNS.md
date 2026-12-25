@@ -28,22 +28,22 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-016 — Port and verify components/ai-chat
 - P07-017 — Port and verify components/api-contract-builder. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
 - P07-018 — Port and verify components/barcode
-- P07-019 — Port and verify components/calendar
+- P07-019 — Port and verify components/calendar. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
 - P07-020 — Port and verify components/ckeditor-styles
 - P07-021 — Port and verify components/code-editor. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
-- P07-022 — Port and verify components/dispatch-board
+- P07-022 — Port and verify components/dispatch-board. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
 - P07-023 — Port and verify components/editor
 - P07-024 — Port and verify components/editor-engine
 - P07-025 — Port and verify components/form-generic. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
 - P07-026 — Port and verify components/image-editor
-- P07-027 — Port and verify components/kanban
-- P07-028 — Port and verify components/map-panel
+- P07-027 — Port and verify components/kanban. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
+- P07-028 — Port and verify components/map-panel. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
 - P07-029 — Port and verify components/mini-editor
-- P07-030 — Port and verify components/org-chart
+- P07-030 — Port and verify components/org-chart. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
 - P07-031 — Port and verify components/preview
 - P07-032 — Port and verify components/print-sheet
-- P07-033 — Port and verify components/scheduler
-- P07-034 — Port and verify components/timeline
+- P07-033 — Port and verify components/scheduler. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
+- P07-034 — Port and verify components/timeline. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
 - P07-035 — Port and verify modules
 - P07-036 — Port and verify modules/auth
 - P07-037 — Port and verify modules/generic. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)

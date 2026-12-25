@@ -3,6 +3,7 @@ import { createContext, use, useEffect, useMemo, useState, useSyncExternalStore 
 import * as lib from '@sdcorejs/react';
 import { formOption } from '../angular/form-option.js';
 import { genericOption } from '../angular/generic-option.js';
+import * as planning from '../angular/planning-option.js';
 import { tableOption } from '../angular/table-option.js';
 import { treeOption } from '../angular/tree-option.js';
 
@@ -33,6 +34,9 @@ export const generic = genericOption(on);
 const genericScreens = { adapters: [generic.adapter as unknown as lib.SdGenericAdapter] };
 const genericEntities = generic.entities as unknown as lib.SdGenericEntityConfiguration[];
 const none = {};
+const option = planning.planningOption(on);
+const noColumns: readonly string[] = [];
+const said = (name: string) => (value: unknown) => on(name, planning.plain(value));
 const layout = ({ panels }: lib.SplitterLayoutState) =>
   panels.map(({ id, size, unit, collapsed }) => [id, Math.round(size * 1000) / 1000, unit, collapsed]);
 
@@ -509,6 +513,147 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
         onValidChange={(valid) => on('valid', valid)}
       />
     </lib.SD_API_CONTRACT_CONFIGURATION>
+  ),
+  timeline: (p) => (
+    <div style={{ width: p.width ?? 700 }}>
+      <lib.SdTimeline
+        ref={ref as never}
+        autoId="t"
+        {...(p.settings
+          ? { option: option('timeline', p.settings) }
+          : { items: (p.items ?? planning.entries) as never })}
+        groupBy={p.groupBy}
+        size={p.size}
+        headingLevel={p.headingLevel}
+        emptyText={p.emptyText}
+        onLoadError={() => on('loadError')}
+      />
+    </div>
+  ),
+  orgChart: (p) => (
+    <div style={{ width: p.width ?? 1200 }}>
+      <lib.SdOrgChart autoId="o" items={p.items ?? planning.people} collapsible={p.collapsible} />
+    </div>
+  ),
+  mapPanel: (p) => (
+    <div style={{ width: p.width ?? 1100, height: 520 }}>
+      <lib.SdMapPanel
+        ref={ref as never}
+        autoId="m"
+        items={(p.items ?? planning.spots) as never}
+        layers={p.layers}
+        adapter={option('map', p.settings)}
+        mapState={p.mapState}
+        staleAfter={p.staleAfter}
+        density={p.density}
+        selectedId={p.selectedId ?? null}
+        onSelectedIdChange={change('selectedId')}
+        onSelect={({ item, source }) => on('select', [item.id, source])}
+        onMapError={() => on('mapError')}
+      />
+    </div>
+  ),
+  calendar: (p) => (
+    <div style={{ width: p.width ?? 1180, height: p.height ?? 700 }}>
+      <lib.SdCalendar
+        ref={ref as never}
+        autoId="c"
+        option={option('calendar', p.settings)}
+        view={p.view ?? 'week'}
+        onViewChange={change('view')}
+        date={p.date ?? '2026/11/09'}
+        onDateChange={change('date')}
+        selectedId={p.selectedId ?? null}
+        onSelectedIdChange={change('selectedId')}
+        hideWeekends={p.hideWeekends}
+        holidays={p.holidays}
+        minDate={p.minDate}
+        maxDate={p.maxDate}
+        step={p.step}
+        disabled={p.disabled}
+        readonly={p.readonly}
+        transform={p.transform}
+        onSelect={({ id }) => on('select', id)}
+        onRangeChange={said('range')}
+        onMove={said('moved')}
+        onMoveError={({ reason }) => on('moveError', reason)}
+        onLoadError={() => on('loadError')}
+      />
+    </div>
+  ),
+  scheduler: (p) => (
+    <div style={{ width: p.width ?? 1180, height: p.height ?? 500 }}>
+      <lib.SdScheduler
+        ref={ref as never}
+        autoId="s"
+        option={option('scheduler', p.settings)}
+        resources={(p.resources ?? planning.rooms) as never}
+        resourceLabel={p.resourceLabel}
+        view={p.view ?? 'day'}
+        onViewChange={change('view')}
+        date={p.date ?? '2026/11/09'}
+        onDateChange={change('date')}
+        selectedId={p.selectedId ?? null}
+        onSelectedIdChange={change('selectedId')}
+        hideWeekends={p.hideWeekends}
+        disabled={p.disabled}
+        readonly={p.readonly}
+        onSelect={({ id }) => on('select', id)}
+        onRangeChange={said('range')}
+        onMove={said('moved')}
+        onMoveError={({ reason }) => on('moveError', reason)}
+        onLoadError={() => on('loadError')}
+        onCellSelect={({ resource, date, events: found }) => on('cell', [resource.id, date, found.length])}
+        renderCell={p.cells ? ({ events: found, off }) => (off ? 'nghỉ' : found.length) : undefined}
+      />
+    </div>
+  ),
+  dispatchBoard: (p) => (
+    <div style={{ width: p.width ?? 1180, height: p.height ?? 520 }}>
+      <lib.SdDispatchBoard
+        ref={ref as never}
+        autoId="d"
+        resources={planning.trucks}
+        queue={(p.queue ?? planning.jobs) as never}
+        option={option('dispatch', p.settings)}
+        date={p.date ?? '2026/11/09'}
+        onDateChange={change('date')}
+        disabled={p.disabled}
+        readonly={p.readonly}
+        hideCapacity={p.hideCapacity}
+        onSelect={({ kind, item }) => on('select', [kind, item.id])}
+        onPlacementChange={(job) => on('placing', job?.id ?? null)}
+        onAssigned={({ job, resourceId, start, end }) => on('assigned', [job.id, resourceId, start, end])}
+        onAssignError={({ job, reason }) => on('assignError', [job.id, reason])}
+        onUnassigned={({ event }) => on('unassigned', event.id)}
+        onLoadError={({ source }) => on('loadError', source)}
+      />
+    </div>
+  ),
+  kanban: (p) => (
+    <div style={{ width: p.width ?? 1180 }}>
+      <lib.SdKanban
+        ref={ref as never}
+        autoId="k"
+        columns={(p.columns ?? planning.columns) as never}
+        items={p.settings?.remote ? undefined : (p.items ?? planning.cards)}
+        option={option('kanban', p.settings)}
+        keyword={p.keyword ?? ''}
+        onKeywordChange={change('keyword')}
+        searchable={p.searchable}
+        collapsible={p.collapsible}
+        collapsedColumns={p.collapsedColumns ?? noColumns}
+        onCollapsedColumnsChange={change('collapsedColumns')}
+        selectedId={p.selectedId ?? null}
+        onSelectedIdChange={change('selectedId')}
+        disabled={p.disabled}
+        readonly={p.readonly}
+        onSelect={({ id }) => on('select', id)}
+        onMove={said('moved')}
+        onMoveError={({ reason }) => on('moveError', reason)}
+        onLoadError={({ columnId }) => on('loadError', columnId)}
+      />
+    </div>
   ),
   auditDiff: (p) => <lib.SdAuditDiff before={p.before} after={p.after} options={p.options} mode={p.mode} />,
   importExcel: (p) => (
