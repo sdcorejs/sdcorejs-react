@@ -354,6 +354,46 @@ const pages: Page[] = [
     example: lazy(() => import('./files').then((m) => ({ default: m.AuditPage }))),
   },
   {
+    path: 'code-editor',
+    name: 'SdCodeEditor',
+    group: 'Công cụ dựng',
+    icon: IconCode,
+    description: 'Xem và sửa một đoạn mã ngắn, có màu theo ngôn ngữ.',
+    example: lazy(() => import('./contracts').then((m) => ({ default: m.CodePage }))),
+  },
+  {
+    path: 'api-contract-builder',
+    name: 'SdApiContractBuilder',
+    group: 'Công cụ dựng',
+    icon: IconSlidersVertical,
+    description: 'Mô tả một API: đầu vào, request, response và kết quả trả cho màn hình.',
+    example: lazy(() => import('./contracts').then((m) => ({ default: m.ContractPage }))),
+  },
+  {
+    path: 'form-builder',
+    name: 'SdFormBuilder',
+    group: 'Công cụ dựng',
+    icon: IconLayoutGrid,
+    description: 'Dựng một biểu mẫu bằng cách kéo thả, kết quả là một schema dạng JSON.',
+    example: lazy(() => import('./generic').then((m) => ({ default: m.BuilderPage }))),
+  },
+  {
+    path: 'form-render',
+    name: 'SdFormRender',
+    group: 'Công cụ dựng',
+    icon: IconSquarePen,
+    description: 'Hiện biểu mẫu từ schema: bước, điều kiện, kiểm tra và nút gửi.',
+    example: lazy(() => import('./generic').then((m) => ({ default: m.RenderPage }))),
+  },
+  {
+    path: 'generic',
+    name: 'SdGeneric',
+    group: 'Công cụ dựng',
+    icon: IconLayoutGrid,
+    description: 'Danh sách, biểu mẫu, nhập Excel và màn cấu hình của một dữ liệu, dựng từ schema.',
+    example: lazy(() => import('./screens').then((m) => ({ default: m.ScreensPage }))),
+  },
+  {
     path: 'permission',
     name: 'SdPermission',
     group: 'Đăng nhập và quyền',
@@ -733,19 +773,24 @@ function Showcase() {
     </div>
   );
 }
-const OfficeWindow = lazy(() => import('./layout'));
-/** `#office` shows the sample application without the documentation around it. */
+/** Samples without the documentation around them: `#office` and `#workshop`. */
+const windows = {
+  office: lazy(() => import('./layout')),
+  workshop: lazy(() => import('./screens')),
+};
+const windowOf = () => /^#(office|workshop)\b/.exec(location.hash)?.[1] as keyof typeof windows | undefined;
 function Window() {
-  const [office, show] = useState(() => location.hash.startsWith('#office'));
+  const [name, show] = useState(windowOf);
   useEffect(() => {
-    const follow = () => show(location.hash.startsWith('#office'));
+    const follow = () => show(windowOf());
     window.addEventListener('hashchange', follow);
     return () => window.removeEventListener('hashchange', follow);
   }, []);
-  if (!office) return <Showcase />;
+  const Sample = name && windows[name];
+  if (!Sample) return <Showcase />;
   return (
     <Suspense fallback={<p role="status">Đang tải…</p>}>
-      <OfficeWindow />
+      <Sample />
     </Suspense>
   );
 }

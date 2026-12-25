@@ -349,6 +349,18 @@
       "types": "./dist/components/audit-diff/index.d.ts",
       "import": "./dist/components/audit-diff/index.js"
     },
+    "./components/code-editor": {
+      "types": "./dist/components/code-editor/index.d.ts",
+      "import": "./dist/components/code-editor/index.js"
+    },
+    "./components/api-contract-builder": {
+      "types": "./dist/components/api-contract-builder/index.d.ts",
+      "import": "./dist/components/api-contract-builder/index.js"
+    },
+    "./components/form-generic": {
+      "types": "./dist/components/form-generic/index.d.ts",
+      "import": "./dist/components/form-generic/index.js"
+    },
     "./components/import-excel": {
       "types": "./dist/components/import-excel/index.d.ts",
       "import": "./dist/components/import-excel/index.js"
@@ -376,6 +388,10 @@
     "./components/view-tabs": {
       "types": "./dist/components/view-tabs/index.d.ts",
       "import": "./dist/components/view-tabs/index.js"
+    },
+    "./modules/generic": {
+      "types": "./dist/modules/generic/index.d.ts",
+      "import": "./dist/modules/generic/index.js"
     },
     "./modules/icon": {
       "types": "./dist/modules/icon/index.d.ts",
@@ -423,6 +439,7 @@
     "exceljs": "^4.4.0",
     "keycloak-js": "^26.0.0",
     "pdfjs-dist": "^6.5.0",
+    "prismjs": "^1.30.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -434,6 +451,9 @@
       "optional": true
     },
     "pdfjs-dist": {
+      "optional": true
+    },
+    "prismjs": {
       "optional": true
     }
   },

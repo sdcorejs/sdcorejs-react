@@ -65,6 +65,37 @@ By version:
 
 The versions 1 to 3 have other heights of rows, by up to 8 pixels. The positions in version 4 are the same.
 
+## Builders
+
+[SdCodeEditor](../../projects/sdcorejs-react/components/code-editor/sd-code-editor.md) loads the optional package `prismjs` and shows code without colors when it is missing. Read-only code can be scrolled with the keyboard and is read by a screen reader. A model that becomes empty always clears the editor.
+
+[SdApiContractBuilder](../../projects/sdcorejs-react/components/api-contract-builder/sd-api-contract-builder.md):
+
+- The type, label, description and time format of a field inside another field change that field. Angular writes them over a copy of the outer field.
+- A status code that is not a number keeps its text while it is typed. Angular shows `NaN`.
+- Text that is not valid JSON makes the contract invalid until the author leaves the review step. In Angular it stays invalid.
+- Problems are buttons only while the contract can be edited.
+
+[SdFormRender and SdFormBuilder](../../projects/sdcorejs-react/components/form-generic/sd-form-generic.md):
+
+- A field that nobody typed in adds nothing to the value. Angular writes an empty text or `null` when such a field loses the focus or becomes required.
+- When linear steps let the owner open a page, the owner hears nothing more. Angular first reports the old page.
+- `upload()` also returns the value with the results.
+- Headings are `role="heading"` with their level. The description of a page is not linked to the page for a screen reader.
+- The settings of the builder show an error as text below the field.
+- Entries of a page that are no elements, such as `null`, are left out when the builder writes the schema. The Angular builder fails on them.
+
+The label of `SdRadio`, `SdCheckbox` and `SdSwitch` in view mode looks like the label of a text field. Angular draws it smaller and gray, so a form that is only read has two kinds of labels.
+
+[SdGenericRoutes](../../projects/sdcorejs-react/modules/generic/sd-generic.md):
+
+- `SdGenericRoutes` shows the screen for the current address. There is no list of routes for a router, and `SdGenericProvider` takes the place of `provideSdGeneric` and `provideSdGenericEntity`.
+- Adapters are objects. Angular also takes classes.
+- A screen without permission shows that at its own address. Angular cancels the navigation.
+- The permissions are loaded when they are missing. Angular expects that another part has loaded them.
+- Save uploads the files that were picked in a `file` property. Angular leaves them out.
+- After a page form closes, the heading of the list gets the focus only when nothing else has it.
+
 ## Layout and progress
 
 The owner of a React application navigates. [SdBreadcrumb](../../projects/sdcorejs-react/components/breadcrumb/sd-breadcrumb.md) takes addresses as text and does not read route data. [SdTabGroup](../../projects/sdcorejs-react/components/tab/sd-tab.md) and [SdStepper](../../projects/sdcorejs-react/components/stepper/sd-stepper.md) have no Material animation or ripple settings. The owner removes a closed tab and resets the form of a stepper. [SdWindow](../../projects/sdcorejs-react/components/window/sd-window.md) does not report `sdClosed` when it is unmounted and has no `editable` property, which Angular never reads. [SdAnchorItem](../../projects/sdcorejs-react/components/anchor/sd-anchor.md) uses `itemKey` in place of `key`. [SdTaskService](../../projects/sdcorejs-react/services/task/sd-task.md) publishes one snapshot per task in place of separate signals.
@@ -99,6 +130,7 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 | SdUnsavedChangesService | A part whose `isDirty` throws counts as changed. Two calls at the same time always share one question | The error reaches the caller ([issue 213](https://github.com/sdcorejs/sdcorejs-angular/issues/213)). An own adapter can be asked twice ([issue 214](https://github.com/sdcorejs/sdcorejs-angular/issues/214)) |
 | SdApiService | Requests that are equal on the wire are sent once. URL parameters and views of a buffer are sent as such | Compared before they are written. Sent as JSON |
 | SdExcelService | One message for every file that cannot be read | The message of the zip reader |
+| SdGenericRoutes | An address without permission stays and shows a "forbidden" state. After an import only the refused rows are listed | The navigation is cancelled. Every row stays listed |
 | Object functions | Null is accepted. `__proto__` is refused with an error | Null throws. `__proto__` is skipped |
 
 ## Field labels

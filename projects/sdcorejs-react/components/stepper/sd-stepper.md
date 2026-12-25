@@ -20,7 +20,7 @@ With `linear` a step opens only when each step before it is visited and valid, o
 
 `next()`, `previous()` and `goTo(index)` follow these rules. A controlled `selectedIndex` does not. `reset()` returns to the first step and forgets the visited ones. It does not clear your form.
 
-Visited bodies stay mounted, so a draft survives going back. On a narrow screen the horizontal list scrolls and keeps the current step visible.
+Visited bodies stay mounted, so a draft survives going back. Set `eager` to mount every body at once, so that a form over several steps can check all its fields. On a narrow screen the horizontal list scrolls and keeps the current step visible.
 
 ## Contract
 
@@ -34,6 +34,7 @@ Source [Angular v19 stepper](https://github.com/sdcorejs/sdcorejs-angular/tree/0
 | `SdStep` with `label`, `icon`, `optional`, `editable`, `state`, `errorMessage`, `(selectChange)` | Same names, with `onSelectChange`. |
 | `stepControl` as an `AbstractControl` | An object with `invalid` and `pending`, such as the result of `useSdForm`. |
 | Reset of the Angular controls in `reset()` | The owner resets its form. |
+| – | `eager` |
 | `animationDuration`, `disableRipple` | Not ported. They configure Angular Material. |
 
 The label position applies to the horizontal layout. A vertical stepper is a list of buttons that open their own region, in place of the tab roles.

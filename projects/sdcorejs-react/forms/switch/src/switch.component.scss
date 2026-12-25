@@ -26,8 +26,13 @@
       min-height: var(--sd-control-height-coarse, 44px);
     }
   }
+  // The same as the label of a text field, since both stand beside each other in a form that is only read.
   .sd-view-label {
-    color: var(--sd-text-secondary);
+    margin-bottom: 10px;
+    color: var(--sd-text, #14202e);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
   }
   &__error,
   &__row label span {

@@ -180,15 +180,11 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
               }}
               onKeyDown={(event) => navigate(event, item)}
             >
-              {renderItem ? (
-                renderItem({ $implicit: item, item, selected: checked })
-              ) : (
-                <>
-                  {item.prefixIcon && icon(item.prefixIcon)}
-                  {!item.iconOnly && <span data-text={item.label}>{item.label}</span>}
-                  {item.suffixIcon && icon(item.suffixIcon)}
-                </>
-              )}
+              {/* Ant Design puts a fragment into one box, and then the space between its parts is gone. */}
+              {renderItem?.({ $implicit: item, item, selected: checked })}
+              {!renderItem && item.prefixIcon && icon(item.prefixIcon)}
+              {!renderItem && !item.iconOnly && <span data-text={item.label}>{item.label}</span>}
+              {!renderItem && item.suffixIcon && icon(item.suffixIcon)}
             </Button>
           );
         })}

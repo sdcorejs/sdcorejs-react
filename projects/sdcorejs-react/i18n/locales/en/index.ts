@@ -459,6 +459,9 @@ export const EN_MESSAGES = Object.freeze({
   // ---- Component: code-editor ----
   'core.component.code-editor.copied': 'Copied!',
   'core.component.code-editor.copy': 'Copy code',
+  'core.component.code-editor.viewed': 'read only',
+  'core.component.code-editor.editing': 'editing',
+  'core.component.code-editor.circular': 'Cannot show this value: it refers to itself',
 
   // ---- Component: import-excel ----
   'core.component.import-excel.choose-hint': 'Choose an .xlsx template file with up to {limit} rows.',
@@ -892,6 +895,7 @@ export const EN_MESSAGES = Object.freeze({
   'core.component.api-contract-builder.mapping.sensitive': 'sensitive',
   'core.component.api-contract-builder.drawer.add-title': 'Add field',
   'core.component.api-contract-builder.drawer.edit-title': 'Edit field',
+  'core.component.api-contract-builder.drawer.fields': 'Fields inside',
   'core.component.api-contract-builder.drawer.save': 'Save',
   'core.component.api-contract-builder.drawer.cancel': 'Cancel',
   'core.component.api-contract-builder.drawer.discard-confirm': 'Discard unsaved changes?',

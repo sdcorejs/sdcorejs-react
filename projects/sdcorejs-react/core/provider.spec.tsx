@@ -136,6 +136,36 @@ describe('SdCoreProvider', () => {
     expect(root.dataset.sdTheme).toBe('light');
   });
 
+  it('keeps its snapshot while a configuration written inline says the same', () => {
+    const seen = new Set<unknown>();
+    function Seen() {
+      seen.add(useSdCore());
+      return null;
+    }
+    const page = (primary: string) => (
+      <SdCoreProvider
+        configuration={{
+          language: 'en',
+          tokens: { primary },
+          translations: { en: { 'core.common.close': 'Shut' } },
+        }}
+      >
+        <Seen />
+      </SdCoreProvider>
+    );
+    const view = render(page('#112233'));
+    view.rerender(page('#112233'));
+    expect(seen.size).toBe(1);
+    view.rerender(page('#445566'));
+    expect(seen.size).toBe(2);
+    view.rerender(
+      <SdCoreProvider configuration={{ language: 'en' }}>
+        <Seen />
+      </SdCoreProvider>,
+    );
+    expect(seen.size).toBe(3);
+  });
+
   it('exposes the same snapshots via useSdCore and individual hooks', () => {
     function Snapshot() {
       const core = useSdCore();

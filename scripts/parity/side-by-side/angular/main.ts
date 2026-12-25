@@ -13,7 +13,9 @@ import { provideRouter } from '@angular/router';
 import { LucideCheck, LucideTrash2, LucideX } from '@lucide/angular';
 import { firstValueFrom, take, type Observable } from 'rxjs';
 import { provideSdCore } from '@sdcorejs/angular/core';
+import * as contracts from '@sdcorejs/angular/components/api-contract-builder';
 import { sdBuildAuditDiff } from '@sdcorejs/angular/components/audit-diff';
+import * as forms from '@sdcorejs/angular/components/form-generic';
 import {
   sdLocalViewStore,
   sdViewQueryEquals,
@@ -28,6 +30,12 @@ import {
   SdAuthService,
   SdPortalGuard,
 } from '@sdcorejs/angular/modules/auth';
+import {
+  provideSdGeneric,
+  provideSdGenericEntity,
+  sdGenericRoutes,
+  validateSdGenericSchema,
+} from '@sdcorejs/angular/modules/generic';
 import * as icons from '@sdcorejs/angular/modules/icon';
 import {
   SD_PERMISSION_CONFIGURATION,
@@ -66,6 +74,8 @@ import { combineReadStates } from '@sdcorejs/angular/utilities/read-state';
 import { SD_COLOR_TOKENS, readSdTokens } from '@sdcorejs/angular/utilities/theme';
 
 import { Demo, OrderPage, TabPage } from './demos';
+import { formOption } from './form-option';
+import { genericOption } from './generic-option';
 
 const query = new URLSearchParams(location.search);
 /** Configuration that a scenario sets before the page loads. */
@@ -79,6 +89,9 @@ const interceptors = setup['interceptors']
   : [];
 
 let permissions: unknown = { loadPermissions: () => [] };
+/** The demo says what a form loads. It exists once the application runs. */
+let tell: (name: string, value: unknown) => void = () => undefined;
+const generic = genericOption((name, value) => tell(name, value));
 let layout: { configuration?: unknown; runtime?: unknown; namespace?: unknown } = {};
 
 @Component({
@@ -105,6 +118,8 @@ void bootstrapApplication(App, {
       useFactory: () => layout.runtime ?? layoutModule.createSdLayoutContextBrowserRuntime(window),
     },
     { provide: layoutModule.SD_LAYOUT_STORAGE_NAMESPACE, useFactory: () => layout.namespace },
+    contracts.provideSdApiContract(contracts.SD_API_CONTRACT_SAMPLE_ENVIRONMENT),
+    forms.provideSdFormGeneric(formOption((name, value) => tell(name, value)) as never),
     { provide: SD_CACHE_CONFIGURATION, useValue: setup['cache'] ?? {} },
     { provide: SD_STORAGE_CONFIGURATION, useValue: setup['storage'] ?? {} },
     SdGlobalErrorHandler,
@@ -117,6 +132,14 @@ void bootstrapApplication(App, {
       },
       { path: 'lost', loadChildren: () => layoutModule.NotFoundModule },
       { path: 'home', loadChildren: () => layoutModule.HomeModule },
+      {
+        path: '',
+        providers: [
+          provideSdGeneric({ adapters: [generic.adapter] } as never),
+          ...generic.entities.map((entity) => provideSdGenericEntity(entity as never)),
+        ],
+        children: sdGenericRoutes(),
+      },
       { path: '**', children: [] },
     ]),
     icons.provideSdIcon({
@@ -142,6 +165,7 @@ void bootstrapApplication(App, {
   const sanitizer = app.injector.get(DomSanitizer);
 
   const demo = (app.components[0]!.instance as App).demo();
+  tell = (name, value) => demo.on(name, value);
   const viewport = app.injector.get(SdViewportService);
   const read = (value: unknown) => (typeof value === 'function' ? value() : value);
   Object.assign(window, {
@@ -152,7 +176,10 @@ void bootstrapApplication(App, {
       ...{ adaptLegacySdCacheCallbacks, SD_CACHE_DEFAULT_MAX_MEMORY_ENTRIES },
       ...{ SD_VIEWPORT_DEFAULT_BREAKPOINTS, sdNormalizeViewportBreakpoints },
       ...{ createSdUnsavedChangesCloseGuard, sdSerializeDataValue },
-      ...{ normalizePickerKeys, sdBuildAuditDiff },
+      ...contracts,
+      ...{ normalizePickerKeys, sdBuildAuditDiff, validateSdGenericSchema },
+      generic: generic.set,
+      SD_FORM_GENERIC_BREAKPOINTS: forms.SD_FORM_GENERIC_BREAKPOINTS,
       ...{ sdLocalViewStore, sdViewQueryEquals, sdViewsFromSavedFilters },
       ...{ SD_PERMISSION_PUBLIC, SD_DATA_TYPE_ICON: icons.SD_DATA_TYPE_ICON },
       ...{ SD_DATA_TYPE_LABEL_KEY: icons.SD_DATA_TYPE_LABEL_KEY, sdDataTypeIcon: icons.sdDataTypeIcon },

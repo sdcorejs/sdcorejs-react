@@ -229,6 +229,10 @@ try {
  import { SdTabRouterOutlet, SdTabRouterService, useSdTab, type SdTabNavigateOptions } from '@sdcorejs/react/components/tab-router'
  import { SdNavigationProvider } from '@sdcorejs/react/core'
  import { SdLayout, SdLayoutProvider, SdLayoutService, SdPageForm, SdPageList, SdPageListMain, filterLayoutMenus, useSdLayout, useSdPageList, type ISdLayoutConfiguration, type SdLayoutMenu } from '@sdcorejs/react/modules/layout'
+ import { SdCodeEditor, type CodeLanguage } from '@sdcorejs/react/components/code-editor'
+ import { SD_API_CONTRACT_CONFIGURATION, SdApiContractBuilder, sdApiContractSearchSample, serializeSdApiContract, validateSdApiContract, type SdApiContract, type SdApiContractConfiguration } from '@sdcorejs/react/components/api-contract-builder'
+ import { SD_FORM_GENERIC_CONFIGURATION, SdFormBuilder, SdFormRender, useSdFormRenderService, type SdFormGenericConfig, type SdFormGenericSchema, type SdFormRenderRef } from '@sdcorejs/react/components/form-generic'
+ import { SdGenericProvider, SdGenericRoutes, sdGenericUrl, validateSdGenericSchema, type SdGenericAdapter, type SdGenericEntityConfiguration, type SdGenericSchema } from '@sdcorejs/react/modules/generic'
  import { SdAuditDiff, sdBuildAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff'
  import { SdImportExcel, type SdImportExcelOption, type SdImportExcelRef } from '@sdcorejs/react/components/import-excel'
  import { SdUploadFile, SdUploadFileProvider, type ISdUploadFileConfiguration, type SdUploadFileRef } from '@sdcorejs/react/components/upload-file'
@@ -274,6 +278,29 @@ try {
  export const Orders = () => <SdKeycloakProvider service={sso} configuration={realm} loading="…"><SdAuthProvider configuration={login}><SdPermissionProvider configuration={codes}><SdAuthGuard fallback="Sign in"><SdPermission permission={['ORDER_VIEW']} fallback="No"><Who/><SdIcon name="plus" size="lg" ariaLabel="Add"/><SdViewTabs<Order> ref={(r:SdViewTabsRef|null)=>{r?.refreshCounts()}} ariaLabel="Orders" storeKey="orders" store={saved} views={orders} count={async(view,signal)=>{signal.throwIfAborted();return view.label.length}} onSdChange={view=>view.query}/><SdAutoidInspector disabled/></SdPermission></SdAuthGuard></SdPermissionProvider></SdAuthProvider></SdKeycloakProvider>
  // @ts-expect-error a source of permissions has to load them
  export const badCodes: ISdPermissionConfiguration = {onForbiden:()=>{}}
+ const css: CodeLanguage = 'css'
+ export const Code = () => <SdCodeEditor language={css} model="a {}" viewed onModelChange={value=>{String(value)}} />
+ const formSchema: SdFormGenericSchema = {navigation:{type:'steps',linear:true},pages:[{id:'p',elements:[{id:'a',key:'a',type:'textfield',subtype:'email',label:'A',layout:{span:{desktop:6}}},{id:'g',type:'group',label:'G',elements:[{id:'b',type:'button',label:'B',action:'submit'}]}]}]}
+ const formParts: SdFormGenericConfig = {catalogs:[{id:'c',label:'C',load:async({region})=>[{value:String(region),label:'x'}]}],validators:[{id:'v',label:'V',validate:value=>value['a']?null:'no'}]}
+ export const FormOfSchema = () => <SD_FORM_GENERIC_CONFIGURATION value={formParts}><SdFormRender ref={(r:SdFormRenderRef|null)=>{void r?.submit().then(({valid})=>valid)}} schema={formSchema} value={{a:'x'}} onValueChange={value=>{Object.keys(value)}} onAction={({action,messages})=>{action.concat(messages?.error[0]??'')}} /><SdFormBuilder schema={formSchema} onSchemaChange={next=>next.pages.length} /></SD_FORM_GENERIC_CONFIGURATION>
+ export const useFormTexts = () => useSdFormRenderService().viewEntities(formSchema,[{a:1}])
+ // @ts-expect-error a button of a form submits, resets or has a name of its own
+ export const badForm: SdFormGenericSchema = {pages:[{id:'p',elements:[{id:'b',type:'button',label:'B',action:'send'}]}]}
+ const orderSchema: SdGenericSchema = {version:1,module:'tms',entity:'order',general:{label:'Order',properties:[{key:'code',label:'Code',dataType:'string',format:'email',validation:{required:true}},{key:'customer',label:'Customer',dataType:'relation',relation:{entity:'customer',displayField:'name'}}]},list:{columns:[{key:'code',width:120}],pageSize:20}}
+ const tms: SdGenericAdapter = {module:'tms',schema:async()=>orderSchema,query:async(entity,{pageNumber})=>({items:[{entity,pageNumber}],total:1}),detail:async(_,id)=>({id}),create:async(_,data)=>data,update:async(_,id,data)=>({id,...data}),delete:async()=>{},display:({schema,action})=>schema.general.properties.length>5&&action!=='detail'?'page':'side-drawer'}
+ const generic = {adapters:[tms]}
+ const entities: SdGenericEntityConfiguration[] = [{module:'tms',entity:'order',hooks:{beforeSave:({data,action})=>({...data,action})},rowCommands:[{id:'a',label:'A',visible:({row})=>row?.['code']==='x',run:({reload})=>reload()}],hiddenDefaults:['import']}]
+ export const GenericScreens = () => <SdGenericProvider configuration={generic} entities={entities}><SdGenericRoutes basePath="/tms" forbidden={<b>no</b>} /><a href={sdGenericUrl({module:'tms',entity:'order',action:'create'},'/tms')}>new</a></SdGenericProvider>
+ export const genericProblems = validateSdGenericSchema(orderSchema,orderSchema).map(({severity,path})=>severity+path)
+ // @ts-expect-error a property needs a known type
+ export const badProperty: SdGenericSchema = {version:1,module:'m',entity:'e',general:{label:'x',properties:[{key:'a',label:'A',dataType:'color'}]}}
+ const apiVariables: SdApiContractConfiguration = {env:{token:{type:'string',sensitive:true}}}
+ const apiContract: SdApiContract = sdApiContractSearchSample()
+ export const problems = validateSdApiContract(apiContract,apiVariables).map(({severity,path})=>severity+path)
+ export const contractText: string = serializeSdApiContract(apiContract)
+ export const Contract = () => <SD_API_CONTRACT_CONFIGURATION value={apiVariables}><SdApiContractBuilder model={apiContract} onModelChange={next=>next.req.url.trim()} onValidChange={valid=>{if(valid)return}} /></SD_API_CONTRACT_CONFIGURATION>
+ // @ts-expect-error a variable has a type of a single value
+ export const badVariables: SdApiContractConfiguration = {env:{token:{type:'object'}}}
  export const Changes = () => <SdAuditDiff before={{a:1}} after={{a:2}} options={audit} />
  export const changed: number = sdBuildAuditDiff({a:1},{a:2},audit).length
  const intake: SdImportExcelOption<{code:string}> = {columns:[{type:'string',field:'code',title:'Code'}],accept:rows=>{rows[0]?.code.trim()}}

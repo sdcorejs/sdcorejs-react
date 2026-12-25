@@ -11,7 +11,7 @@ import { SdSection, SdSectionItem } from '@sdcorejs/react/components/section';
 </SdSection>;
 ```
 
-A press on the header folds the body. Buttons, links and fields in the header keep their own click. The fold button is the keyboard control. A folded body is not mounted, so its local state is lost. Keep drafts in the owner.
+A press on the header folds the body. Buttons, links and fields in the header keep their own click. The fold button is the keyboard control. A folded body is not mounted, so its local state is lost. Keep drafts in the owner, or set `preserveContent` to hide the body in place of removing it. The fields in it then stay in their form.
 
 [SdPage](../../modules/layout/sd-page.md#table-of-contents) with `toc` lists the sections that have a title. Give a section an `id` to link to it.
 
@@ -26,6 +26,7 @@ Source [Angular v19 section](https://github.com/sdcorejs/sdcorejs-angular/tree/4
 | `toggleCollapse()` | Same method on the ref. |
 | `sdHeaderLeft`, `sdHeaderRight`, `sdFooterLeft`, `sdFooterRight` slots | `headerLeft`, `headerRight`, `footerLeft`, `footerRight` |
 | `SdSectionItem` with `label`, `labelWidth` and a label slot | Same names, with `itemLeft` for the slot. |
+| Projected content stays alive when folded | `preserveContent` |
 | `SD_SECTION_REGISTRY` | The context of the same name |
 
 ## Status

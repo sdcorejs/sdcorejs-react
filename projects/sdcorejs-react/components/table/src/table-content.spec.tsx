@@ -1,10 +1,11 @@
 import '@testing-library/jest-dom/vitest';
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { BrowserUtilities } from '@sdcorejs/utils/fns';
+import { createRef } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
 import { SdTable } from './table.component.js';
-import type { SdTableColumn, SdTableOption } from '../index.js';
+import type { SdTableColumn, SdTableOption, SdTableRef } from '../index.js';
 
 type Job = {
   id: number;
@@ -183,4 +184,44 @@ it('shows HTML of a command in a menu instead of its icon and title', async () =
   expect(item.closest('button')!.querySelector('svg')).toBeNull();
   fireEvent.click(item);
   expect(click).toHaveBeenCalledWith(jobs[1]);
+});
+it('asks for the names of lazy values once for each load, and again for those without an answer', async () => {
+  const views = vi.fn(async (values: unknown[]) =>
+    values.filter((value) => value !== 'lost').map((value) => ({ id: value, name: 'Name of ' + value })),
+  );
+  let load = 0;
+  const items = () => {
+    load += 1;
+    return [
+      { id: 1, status: 'run' },
+      { id: 2, status: 'lost' },
+      ...(load > 1 ? [{ id: 3, status: 'stop' }] : []),
+    ];
+  };
+  const ref = createRef<SdTableRef<Job>>();
+  const option = {
+    type: 'local',
+    rowKey: 'id',
+    columns: [
+      {
+        type: 'lazy-values',
+        field: 'status',
+        title: 'Status',
+        option: { views, items: async () => [], valueField: 'id', displayField: 'name' },
+      },
+    ],
+    items,
+  } as unknown as SdTableOption<Job>;
+  render(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <SdTable ref={ref} option={option} />
+    </SdCoreProvider>,
+  );
+  await screen.findByText('Name of run');
+  expect(cells().map((cell) => cell.textContent)).toEqual(['Name of run', 'lost']);
+  expect(views.mock.calls).toEqual([[['run', 'lost']]]);
+  await act(async () => ref.current!.reload());
+  await screen.findByText('Name of stop');
+  expect(views.mock.calls).toEqual([[['run', 'lost']], [['lost', 'stop']]]);
+  expect(cells().map((cell) => cell.textContent)).toEqual(['Name of run', 'lost', 'Name of stop']);
 });

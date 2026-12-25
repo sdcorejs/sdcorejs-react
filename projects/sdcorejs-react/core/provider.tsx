@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { ConfigProvider } from 'antd';
 import { isValidTimeZone } from '@sdcorejs/utils/fns';
 import { SD_THEME_TOKENS, themeStyle, type SdTheme } from '../assets/theme.js';
@@ -70,13 +70,36 @@ function resolveCore(parent: SdCore, input: ISdCoreConfiguration = {}): SdCore {
   return Object.freeze({ configuration, theme, i18n });
 }
 
+const isPlain = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+function isSame(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true;
+  if (!isPlain(a) || !isPlain(b)) return false;
+  const keys = Object.keys(a);
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) => Object.hasOwn(b, key) && isSame(a[key], b[key]))
+  );
+}
+/**
+ * The same object as long as the settings are the same. A configuration written inline in JSX would otherwise bring
+ * a new translator with each render, and start everything again that depends on it, such as a table.
+ */
+function useSettings(next: ISdCoreConfiguration | undefined) {
+  const [settings, setSettings] = useState(next);
+  if (isSame(settings, next)) return settings;
+  setSettings(next);
+  return next;
+}
+
 /**
  * Scope Core settings and Ant Design to a subtree. Change settings by replacing configuration.
  * @throws RangeError for a time zone unsupported by the current runtime.
  */
 export function SdCoreProvider({ configuration, children }: SdCoreProviderProps) {
   const parent = useSdCore();
-  const core = useMemo(() => resolveCore(parent, configuration), [parent, configuration]);
+  const settings = useSettings(configuration);
+  const core = useMemo(() => resolveCore(parent, settings), [parent, settings]);
   const theme = useMemo(() => antTheme(core.theme), [core]);
   return (
     <CoreContext.Provider value={core}>
