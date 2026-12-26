@@ -361,7 +361,8 @@ describe('the viewer', () => {
     expect(within(dialog).getByRole('button', { name: 'Previous file' })).toBeDisabled();
     fireEvent.load(image);
     await user.click(within(dialog).getByRole('button', { name: 'Zoom in' }));
-    expect(within(dialog).getByRole('button', { name: /^110%/ })).toBeVisible();
+    // The dialog fades in.
+    await waitFor(() => expect(within(dialog).getByRole('button', { name: /^110%/ })).toBeVisible());
     fireEvent.keyDown(image, { key: 'ArrowRight' });
     dialog = await screen.findByRole('dialog', { name: 'b.pdf' });
     expect(dialog.querySelector('iframe')).toHaveAttribute('src', list[1]);

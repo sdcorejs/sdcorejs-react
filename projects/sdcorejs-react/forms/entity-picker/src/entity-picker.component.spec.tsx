@@ -357,7 +357,8 @@ it('compares keys and reads names as it is told, and needs no columns', async ()
   const user = userEvent.setup();
   await user.click(field());
   expect(await box('Dr. Bo')).toBeChecked();
-  expect(screen.getByRole('columnheader', { name: 'Value' })).toBeVisible();
+  // The dialog fades in.
+  await waitFor(() => expect(screen.getByRole('columnheader', { name: 'Value' })).toBeVisible());
   await user.click(await box('Dr. Cy'));
   await user.click(apply());
   await closed();

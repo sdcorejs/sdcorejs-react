@@ -71,7 +71,8 @@ it('reads a file, hands the rows over once and says so', async () => {
   expect(screen.queryByRole('table')).toBeNull();
   picks({ code: 'A', amount: '2', tags: 'x; y' }, { code: 'B', amount: null });
   await user.click(choose());
-  expect(await screen.findByText('orders.xlsx')).toBeVisible();
+  // The dialog fades in.
+  await waitFor(() => expect(screen.getByText('orders.xlsx')).toBeVisible());
   expect(shown()).toEqual(['3', '4']);
   await user.click(screen.getByText('2 tags'));
   expect(screen.getByText('y')).toBeVisible();
@@ -101,7 +102,9 @@ it('blocks a file with errors and shows every message', async () => {
   await screen.findByRole('table');
   expect(filter(/^All 3/)).toHaveAttribute('aria-pressed', 'true');
   expect(save()).toBeDisabled();
-  expect(screen.getByText(/1 .*row/i, { selector: '.sd-import-excel__error' })).toBeVisible();
+  await waitFor(() =>
+    expect(screen.getByText(/1 .*row/i, { selector: '.sd-import-excel__error' })).toBeVisible(),
+  );
   await user.click(filter(/^Errors 1/));
   expect(shown()).toEqual(['4']);
   await user.click(screen.getByText('[Code]', { selector: 'summary strong' }));
@@ -201,7 +204,7 @@ it('saves the rows on show as they were, with their messages', async () => {
   await user.click(choose());
   await screen.findByRole('table');
   // The cell shows what the file has.
-  expect(screen.getByText('many')).toBeVisible();
+  await waitFor(() => expect(screen.getByText('many')).toBeVisible());
   await user.click(screen.getByRole('button', { name: 'Download' }));
   await waitFor(() => expect(excel.export).toHaveBeenCalledOnce());
   const { items } = excel.export.mock.calls[0]![0] as Saved;
@@ -219,6 +222,6 @@ it('shows the text of the application for a value', async () => {
   });
   picks({ code: 'A', amount: 1 });
   await user.click(choose());
-  expect(await screen.findByText('A!', { selector: 'i' })).toBeVisible();
+  await waitFor(() => expect(screen.getByText('A!', { selector: 'i' })).toBeVisible());
   expect(await screen.findByText('A late')).toBeVisible();
 });

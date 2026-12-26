@@ -421,7 +421,7 @@ describe('sharing', () => {
     vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('no'));
     await user.click(screen.getByRole('button', { name: 'Share Plan.docx' }));
     await user.click(await screen.findByRole('button', { name: 'Copy link' }));
-    expect(await screen.findByText(/Press Ctrl\+C/)).toBeVisible();
+    await waitFor(() => expect(screen.getByText(/Press Ctrl\+C/)).toBeVisible());
     expect(screen.getByLabelText('Share link')).toHaveFocus();
   });
 
