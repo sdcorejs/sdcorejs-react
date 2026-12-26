@@ -1255,39 +1255,59 @@
       "name": "SdAuditDiff",
       "angularPath": "components/audit-diff/src/audit-diff.component.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "before",
         "after",
         "options",
         "mode",
         "ariaLabel"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "The scrolling table is a stop for the keyboard and has the name of the comparison.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ]
     },
     {
       "name": "SdAuditDiffMode",
       "angularPath": "components/audit-diff/src/audit-diff.component.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffValueTemplateContext",
       "angularPath": "components/audit-diff/src/audit-diff.component.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffValueTemplateDirective",
@@ -1295,79 +1315,137 @@
       "task": "P06-012",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular template injection is replaced by renderValue on SdAuditDiff."
+      ],
       "verification": []
     },
     {
       "name": "SdAuditDiffArrayKey",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffField",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffFormatContext",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffKind",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffOptions",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffRow",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiffSide",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "sdBuildAuditDiff",
       "angularPath": "components/audit-diff/src/audit-diff.engine.ts",
       "task": "P06-012",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/audit-diff",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/audit-diff/src/audit-diff.engine.spec.ts",
+        "components/audit-diff/src/audit-diff.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdAutoidInspector",
@@ -4032,9 +4110,15 @@
       "name": "SdFileExplorerColumnContext",
       "angularPath": "components/file-explorer/src/file-explorer-column.directive.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerColumnDef",
@@ -4042,7 +4126,7 @@
       "task": "P06-013",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -4054,284 +4138,485 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular template injection is replaced by the columns prop, with render for each column."
+      ],
       "verification": []
     },
     {
       "name": "SdFileExplorer",
       "angularPath": "components/file-explorer/src/file-explorer.component.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "option"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "open"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "A new list function does not start over, because an option is often new after every render. Another key does.",
+        "The dialogs are SdModal and cover the page. Angular draws them inside the explorer.",
+        "Dragging works on a page without HTTPS. The focus stays in the list after a folder opens.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ]
     },
     {
       "name": "SdFileExplorerAction",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerActionAppearance",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerActionGroup",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerActionGroupDefinition",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerActionLeaf",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerActionLeafDefinition",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerCapabilities",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerCommand",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerConfig",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerCreateFolderArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerDataSourceOption",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerDownloadArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerItem",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerItemKind",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerListArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerMoveRequest",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerOpenEvent",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerOption",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerPreviewArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerPreviewSource",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerProgressReporter",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerSearchArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerSelectionAction",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerSelector",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerShareArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerState",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerTransfer",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerTransferArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerTransferDirection",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerTransferStatus",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerUploadArgs",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFileExplorerView",
       "angularPath": "components/file-explorer/src/file-explorer.model.ts",
       "task": "P06-013",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/file-explorer",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/file-explorer/src/file-explorer.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdFormBuilder",
@@ -5151,133 +5436,238 @@
       "name": "SdImportExcel",
       "angularPath": "components/import-excel/src/import-excel.component.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "option"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdClosed"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Rows are checked once each, and the messages of accept show at their rows. pattern, minDate, maxDate and radio are checked. Angular ignores them.",
+        "Dates without a format are read as dd/MM/yyyy. See the module contract for the rest.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ]
     },
     {
       "name": "SdImportExcelItem",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdImportExcelOption",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdImportExcelSheet",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdImportExcelValidation",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelBaseColumn",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumn",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnBool",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnDate",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnDateTime",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnNumber",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnString",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnStringArray",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnTime",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadExcelColumnValues",
       "angularPath": "components/import-excel/src/import-excel.model.ts",
       "task": "P06-014",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/import-excel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/import-excel/src/import-excel.check.spec.ts",
+        "components/import-excel/src/import-excel.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInformActionDirective",
@@ -6171,13 +6561,12 @@
       "name": "SdPreviewImage",
       "angularPath": "components/preview/src/preview-image/preview-image.component.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "autoId",
         "items",
         "title",
@@ -6189,31 +6578,51 @@
         "startIndex",
         "theme"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "close",
+      "missingProperties": [],
+      "implementedEvents": [
         "activeIndexChange",
         "download",
         "imageError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "close"
+      ],
+      "knownDifferences": [
+        "Nothing closes the viewer, so there is no close event.",
+        "A swipe changes the image and two fingers zoom.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/preview/src/preview.component.spec.tsx"
+      ]
     },
     {
       "name": "NormalizedImage",
       "angularPath": "components/preview/src/preview-image/preview-image.types.ts",
       "task": "P07-031",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/preview",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/preview/src/preview.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "PreviewItem",
       "angularPath": "components/preview/src/preview-image/preview-image.types.ts",
       "task": "P07-031",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/preview",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/preview/src/preview.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "PreviewStage",
@@ -6221,23 +6630,38 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The state of loading is private to the component."
+      ]
     },
     {
       "name": "PreviewTheme",
       "angularPath": "components/preview/src/preview-image/preview-image.types.ts",
       "task": "P07-031",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/preview",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/preview/src/preview.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "ThumbnailPosition",
       "angularPath": "components/preview/src/preview-image/preview-image.types.ts",
       "task": "P07-031",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/preview",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/preview/src/preview.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_PDF_BROWSER_ADAPTER",
@@ -6245,7 +6669,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfBrowserAdapter",
@@ -6253,7 +6680,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfIntersectionEntry",
@@ -6261,19 +6691,21 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPreviewPdf",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.component.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "autoId",
         "source",
         "title",
@@ -6288,9 +6720,8 @@
         "httpHeaders",
         "theme"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "close",
+      "missingProperties": [],
+      "implementedEvents": [
         "loaded",
         "pageChange",
         "zoomChange",
@@ -6298,8 +6729,17 @@
         "loadError",
         "searchChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "close"
+      ],
+      "knownDifferences": [
+        "PDF.js 6 is an optional package, and the application gives the address of the worker.",
+        "Nothing closes the viewer, so there is no close event. The viewer does not take the focus on its own.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ]
     },
     {
       "name": "SD_PDFJS_LIB",
@@ -6307,7 +6747,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfDestination",
@@ -6315,7 +6758,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfDocumentProxy",
@@ -6323,7 +6769,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfDocumentSpec",
@@ -6331,7 +6780,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfJsLib",
@@ -6339,7 +6791,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfLoadingTask",
@@ -6347,7 +6802,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfPageProxy",
@@ -6355,7 +6813,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfRawOutlineItem",
@@ -6363,7 +6824,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfReference",
@@ -6371,7 +6835,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfRenderTask",
@@ -6379,7 +6846,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfTextContent",
@@ -6387,7 +6857,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfTextItem",
@@ -6395,7 +6868,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfTextLayer",
@@ -6403,7 +6879,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfViewport",
@@ -6411,7 +6890,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SD_PDF_PRINT_ADAPTER",
@@ -6419,7 +6901,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfPrintAdapter",
@@ -6427,7 +6912,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "SdPdfPrintJob",
@@ -6435,55 +6923,94 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The adapters for PDF.js, the browser and printing are replaced by SD_PREVIEW_PDF_CONFIGURATION. The types of PDF.js come from pdfjs-dist."
+      ]
     },
     {
       "name": "PdfErrorEvent",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfErrorReason",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfLoadEvent",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfMeta",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfOutlineItem",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfScrollMode",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfSearchResult",
@@ -6491,7 +7018,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private state of the component. onSearchChange tells the term, the number of matches and the active one."
+      ]
     },
     {
       "name": "PdfSearchState",
@@ -6499,23 +7029,38 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private state of the component. onSearchChange tells the term, the number of matches and the active one."
+      ]
     },
     {
       "name": "PdfSidebarMode",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfSource",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfStage",
@@ -6523,15 +7068,24 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Private state of the component. onSearchChange tells the term, the number of matches and the active one."
+      ]
     },
     {
       "name": "PdfZoomMode",
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.types.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "verification": [
+        "components/preview/src/pdf/preview-pdf.component.spec.tsx"
+      ],
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "knownDifferences": []
     },
     {
       "name": "PdfSourceInput",
@@ -6539,7 +7093,10 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "A changing source is a loader with a key, PdfSourceLoader."
+      ]
     },
     {
       "name": "PdfSourceResolver",
@@ -6547,40 +7104,54 @@
       "task": "P07-031",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "A changing source is a loader with a key, PdfSourceLoader."
+      ]
     },
     {
       "name": "SdPreviewVideo",
       "angularPath": "components/preview/src/preview-video/preview-video.component.ts",
       "task": "P07-031",
-      "reactPath": null,
+      "reactPath": "components/preview",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "implementedProperties": [
         "source",
         "poster",
         "fileName",
         "downloadable",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "download",
         "loadError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Tells whether the browser cannot play the format or the file did not arrive.",
+        "Compared with the Angular source. No side-by-side run with Angular yet."
+      ],
+      "verification": [
+        "components/preview/src/preview.component.spec.tsx"
+      ]
     },
     {
       "name": "SdPreviewVideoStatus",
       "angularPath": "components/preview/src/preview-video/preview-video.component.ts",
       "task": "P07-031",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/preview",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/preview/src/preview.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_PRINT_SHEET_ADAPTER",
@@ -10739,9 +11310,15 @@
       "name": "ISdUploadFileConfiguration",
       "angularPath": "components/upload-file/src/configurations/upload-file.configuration.ts",
       "task": "P06-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/upload-file",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/upload-file/src/upload-file.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SD_UPLOAD_FILE_CONFIGURATION",
@@ -10749,51 +11326,77 @@
       "task": "P06-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SdUploadFileProvider gives one or several configurations to the fields below it."
+      ]
     },
     {
       "name": "SdUploadFileDetail",
       "angularPath": "components/upload-file/src/configurations/upload-file.configuration.ts",
       "task": "P06-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/upload-file",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/upload-file/src/upload-file.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadFileFuncDetails",
       "angularPath": "components/upload-file/src/configurations/upload-file.configuration.ts",
       "task": "P06-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/upload-file",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/upload-file/src/upload-file.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadFileFuncDownload",
       "angularPath": "components/upload-file/src/configurations/upload-file.configuration.ts",
       "task": "P06-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/upload-file",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/upload-file/src/upload-file.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadFileFuncUpload",
       "angularPath": "components/upload-file/src/configurations/upload-file.configuration.ts",
       "task": "P06-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/upload-file",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/upload-file/src/upload-file.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdUploadFile",
       "angularPath": "components/upload-file/src/upload-file.component.ts",
       "task": "P06-019",
-      "reactPath": null,
+      "reactPath": "components/upload-file",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "autoId",
         "args",
         "label",
@@ -10822,22 +11425,40 @@
         "disabled",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "loaded",
+      "missingProperties": [],
+      "implementedEvents": [
         "filesChanged",
         "modelChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [
+        "loaded"
+      ],
+      "knownDifferences": [
+        "key is configurationKey, because React reserves key. Angular declares loaded and never emits it.",
+        "An id without details keeps its place, and a broken image is refused.",
+        "onFilesChanged tells changes only. Angular also emits at the start, for a refused file and twice after a removal.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/upload-file/src/upload-file.component.spec.tsx"
+      ],
+      "reactProperties": {
+        "key": "configurationKey"
+      }
     },
     {
       "name": "SdUploadFileFailure",
       "angularPath": "components/upload-file/src/upload-file.component.ts",
       "task": "P06-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/upload-file",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "components/upload-file/src/upload-file.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdViewTabs",
@@ -11918,13 +12539,12 @@
       "name": "SdEntityPicker",
       "angularPath": "forms/entity-picker/src/entity-picker.component.ts",
       "task": "P06-020",
-      "reactPath": null,
+      "reactPath": "forms/entity-picker",
       "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "autoId",
         "name",
         "form",
@@ -11949,26 +12569,41 @@
         "disabled",
         "readonly",
         "viewed",
-        "addable",
         "model"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [
+        "addable"
+      ],
+      "implementedEvents": [
         "modelChange",
         "sdChange",
         "sdAdd",
         "loadError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "onAdd shows the button, so there is no addable. Lucide icons replace Material icons.",
+        "hydrate gets only unknown keys, and the table still works when it fails.",
+        "A pick that was cancelled is gone when the dialog opens again. Angular still shows it.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "forms/entity-picker/src/entity-picker.component.spec.tsx"
+      ]
     },
     {
       "name": "SdEntityPickerDataProvider",
       "angularPath": "forms/entity-picker/src/entity-picker.component.ts",
       "task": "P06-020",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/entity-picker",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/entity-picker/src/entity-picker.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdEntityPickerDetailTemplateDirective",
@@ -11976,39 +12611,59 @@
       "task": "P06-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular template injection is replaced by renderDetail, renderRow and renderSelected on SdEntityPicker."
+      ],
       "verification": []
     },
     {
       "name": "SdEntityPickerModel",
       "angularPath": "forms/entity-picker/src/entity-picker.component.ts",
       "task": "P06-020",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/entity-picker",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/entity-picker/src/entity-picker.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdEntityPickerPage",
       "angularPath": "forms/entity-picker/src/entity-picker.component.ts",
       "task": "P06-020",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/entity-picker",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/entity-picker/src/entity-picker.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdEntityPickerRequest",
       "angularPath": "forms/entity-picker/src/entity-picker.component.ts",
       "task": "P06-020",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/entity-picker",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/entity-picker/src/entity-picker.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdEntityPickerRowTemplateContext",
@@ -12016,7 +12671,10 @@
       "task": "P06-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "renderRow gets the entity itself."
+      ]
     },
     {
       "name": "SdEntityPickerRowTemplateDirective",
@@ -12024,23 +12682,31 @@
       "task": "P06-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular template injection is replaced by renderDetail, renderRow and renderSelected on SdEntityPicker."
+      ],
       "verification": []
     },
     {
       "name": "SdEntityPickerSelectedTemplateContext",
       "angularPath": "forms/entity-picker/src/entity-picker.component.ts",
       "task": "P06-020",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/entity-picker",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/entity-picker/src/entity-picker.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdEntityPickerSelectedTemplateDirective",
@@ -12048,23 +12714,31 @@
       "task": "P06-020",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Angular template injection is replaced by renderDetail, renderRow and renderSelected on SdEntityPicker."
+      ],
       "verification": []
     },
     {
       "name": "normalizePickerKeys",
       "angularPath": "forms/entity-picker/src/entity-picker.component.ts",
       "task": "P06-020",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "forms/entity-picker",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "verification": [
+        "forms/entity-picker/src/entity-picker.component.spec.tsx"
+      ],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "knownDifferences": []
     },
     {
       "name": "SdInlineText",

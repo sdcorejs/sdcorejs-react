@@ -219,6 +219,33 @@ try {
  import { SdQueryBar, type SdQuery, type SdQueryField } from '@sdcorejs/react/components/query-bar'
  import { SdQueryBuilder, filterToTokens, filterToTree, treeToFilter, type SdQueryBuilderField } from '@sdcorejs/react/components/query-builder'
  import { SdTree } from '@sdcorejs/react/components/tree'
+ import { SdEntityPicker, normalizePickerKeys, type SdEntityPickerDataProvider, type SdEntityPickerModel, type SdEntityPickerRef } from '@sdcorejs/react/forms/entity-picker'
+ import { SdAuditDiff, sdBuildAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff'
+ import { SdImportExcel, type SdImportExcelOption, type SdImportExcelRef } from '@sdcorejs/react/components/import-excel'
+ import { SdUploadFile, SdUploadFileProvider, type ISdUploadFileConfiguration, type SdUploadFileRef } from '@sdcorejs/react/components/upload-file'
+ import { SD_PREVIEW_PDF_CONFIGURATION, SdPreviewImage, SdPreviewPdf, SdPreviewVideo, type PdfSource, type SdPreviewPdfRef } from '@sdcorejs/react/components/preview'
+ import { SdFileExplorer, type SdFileExplorerOption, type SdFileExplorerRef } from '@sdcorejs/react/components/file-explorer'
+ type Doc = {locked:boolean}
+ const docs: SdFileExplorerOption<Doc> = {list:async({parentId,signal})=>{signal.throwIfAborted();return [{id:'a',parentId,name:'a.pdf',kind:'file',data:{locked:true}}]},fileCommands:[{title:'Lock',disabled:item=>!!item.data?.locked,onClick:item=>{item.name.trim()}}]}
+ export const Docs = () => <SdFileExplorer ref={(r:SdFileExplorerRef<Doc>|null)=>{r?.transfers.length}} option={docs} columns={[{id:'l',title:'Lock',render:({data})=>data?.locked?'Yes':'No'}]} onOpen={({item,path})=>{path.concat(item)}} />
+ // @ts-expect-error an action either runs or opens a menu
+ export const badDocs: SdFileExplorerOption = {list:()=>[],fileCommands:[{title:'x',onClick:()=>{},children:[]}]}
+ type Person = {id:number, team:{name:string}}
+ const people: SdEntityPickerDataProvider<Person,number> = {load:async({query,signal})=>{signal.throwIfAborted();return {items:[{id:query.filters.length,team:{name:''}}],total:1}},hydrate:keys=>keys.map(id=>({id,team:{name:''}}))}
+ const chosen: SdEntityPickerModel<number> = [1]
+ export const Owner = () => <SdEntityPicker<Person,number> ref={(r:SdEntityPickerRef<Person,number>|null)=>{r?.open()}} multiple provider={people} model={chosen} valueField="id" displayField="team.name" columns={[{type:'string',field:'team.name',title:'Team'}]} onModelChange={v=>normalizePickerKeys(v,true).map(k=>k.toFixed())} />
+ // @ts-expect-error a missing nested path is not a field of the entity
+ export const badOwner = <SdEntityPicker<Person,number> displayField="team.code" />
+ const audit: SdAuditDiffOptions = {fields:[{path:'a',label:'A'}]}
+ export const Changes = () => <SdAuditDiff before={{a:1}} after={{a:2}} options={audit} />
+ export const changed: number = sdBuildAuditDiff({a:1},{a:2},audit).length
+ const intake: SdImportExcelOption<{code:string}> = {columns:[{type:'string',field:'code',title:'Code'}],accept:rows=>{rows[0]?.code.trim()}}
+ export const Intake = () => <SdImportExcel ref={(r:SdImportExcelRef|null)=>{r?.open()}} option={intake} />
+ const store: ISdUploadFileConfiguration = {upload:async files=>files.map(f=>f.name)}
+ export const Papers = () => <SdUploadFileProvider configuration={store}><SdUploadFile ref={(r:SdUploadFileRef|null)=>{void r?.upload().then(ids=>ids.length)}} model={['1']} onModelChange={ids=>ids.length} /></SdUploadFileProvider>
+ const scan: PdfSource = new Uint8Array([1])
+ const pdfFiles = {workerSrc:'/pdf.worker.mjs'}
+ export const Scan = () => <SD_PREVIEW_PDF_CONFIGURATION value={pdfFiles}><SdPreviewPdf ref={(r:SdPreviewPdfRef|null)=>{r?.goToPage(2)}} source={scan} onPageChange={n=>n.toFixed()} /><SdPreviewImage items={['/a.png']} loop={false} /><SdPreviewVideo source="/a.mp4" /></SD_PREVIEW_PDF_CONFIGURATION>
  import { SdModal } from '@sdcorejs/react/components/modal'
  import { SdSideDrawer } from '@sdcorejs/react/components/side-drawer'
  import { SdDateTimeService, useSdDateTime } from '@sdcorejs/react/services/date-time'

@@ -9,6 +9,8 @@ interface Held {
   /** The order to go back to. */
   before: readonly string[];
 }
+/** Pixels the mouse moves before a press on a tile becomes a drag. */
+const slack = 6;
 /** Distance from the edge of the scroll area where a drag scrolls it. */
 const edge = 28;
 /** The nearest area around the list that has something to scroll, or the page. */
@@ -20,8 +22,8 @@ function scrollArea(list: HTMLElement): Element {
 }
 
 /**
- * Reorder the rows of a list with the pointer or the keyboard. The rows move while the handle is held. Escape puts them
- * back. Every row has `data-reorder` with its key.
+ * Reorder the rows of a list, or the tiles of a grid, with the pointer or the keyboard. They move while the handle is
+ * held. Escape puts them back. Every one has `data-reorder` with its key.
  */
 export function useReorder({
   list,
@@ -29,6 +31,8 @@ export function useReorder({
   label,
   order,
   onDrop,
+  onCancel,
+  grid,
 }: {
   list: RefObject<HTMLElement | null>;
   /** The rows in their order. A function gives the rows that the held one can move between. */
@@ -36,8 +40,12 @@ export function useReorder({
   label: (key: string) => string;
   /** Show the rows in this order. */
   order: (keys: readonly string[]) => void;
-  /** The row was put down. `before` is the order at the start. */
-  onDrop?: (key: string, before: readonly string[]) => void;
+  /** The row was put down. `before` is the order at the start, `after` the one at the end. */
+  onDrop?: (key: string, before: readonly string[], after: readonly string[]) => void;
+  /** The rows are back at the start. */
+  onCancel?: () => void;
+  /** Tiles that wrap: they follow each other from left to right, then down. */
+  grid?: boolean;
 }) {
   const { t } = useSdI18n();
   const [held, setHeld] = useState<Held>();
@@ -69,15 +77,17 @@ export function useReorder({
   }
   function drop() {
     if (!held) return;
-    say('dropped', held.key, orderOf(held.key).indexOf(held.key));
+    const after = orderOf(held.key);
+    say('dropped', held.key, after.indexOf(held.key));
     setHeld(undefined);
-    onDrop?.(held.key, held.before);
+    onDrop?.(held.key, held.before, after);
   }
   function cancel() {
     if (!held) return;
     latest.current.order(held.before);
     setMessage(t('core.component.table.config.reorder-cancelled'));
     setHeld(undefined);
+    onCancel?.();
   }
   const end = useRef({ drop, cancel, move });
   useEffect(() => {
@@ -85,8 +95,17 @@ export function useReorder({
   });
 
   const dragged = held?.by === 'pointer' ? held.key : undefined;
+  const x = useRef(0);
   const y = useRef(0);
   const pointer = useRef(0);
+  /** The press on a handle. The tile around it hears it too. */
+  const onHandle = useRef<Event>(undefined);
+  function hold(key: string, event: { clientX: number; clientY: number; pointerId: number }) {
+    x.current = event.clientX;
+    y.current = event.clientY;
+    pointer.current = event.pointerId;
+    setHeld({ key, by: 'pointer', before: keysOf(key) });
+  }
   useEffect(() => {
     const root = list.current;
     if (!dragged || !root) return;
@@ -99,8 +118,11 @@ export function useReorder({
       others.delete(dragged);
       for (const row of root.querySelectorAll<HTMLElement>('[data-reorder]')) {
         if (!others.has(row.dataset.reorder!)) continue;
-        const { top, height } = row.getBoundingClientRect();
-        if (y.current > top + height / 2) to++;
+        const { top, bottom, left, height, width } = row.getBoundingClientRect();
+        const passed = grid
+          ? y.current > bottom || (y.current >= top && x.current > left + width / 2)
+          : y.current > top + height / 2;
+        if (passed) to++;
       }
       end.current.move(dragged, to);
     };
@@ -118,6 +140,7 @@ export function useReorder({
     // The handle moves in the document with its row, which ends a pointer capture. The window hears every event.
     const follow = (event: globalThis.PointerEvent) => {
       if (event.pointerId !== pointer.current) return;
+      x.current = event.clientX;
       y.current = event.clientY;
       place();
     };
@@ -144,20 +167,51 @@ export function useReorder({
       window.removeEventListener('keydown', key, true);
       cancelAnimationFrame(frame);
     };
-  }, [dragged, list]);
+  }, [dragged, list, grid]);
 
   return {
     held: held?.key,
     /** For a live region inside the dialog. */
     message,
+    /** Lets the mouse drag the whole tile. A finger scrolls the page there and uses the handle. */
+    surface: (key: string) => ({
+      onPointerDown(event: PointerEvent<HTMLElement>) {
+        if (event.button !== 0 || event.pointerType !== 'mouse' || onHandle.current === event.nativeEvent)
+          return;
+        const { clientX, clientY } = event;
+        const follow = (moved: globalThis.PointerEvent) => {
+          if (Math.hypot(moved.clientX - clientX, moved.clientY - clientY) < slack) return;
+          end();
+          hold(key, moved);
+          // The release of the mouse is not a click on the tile.
+          const block = (click: MouseEvent) => {
+            click.preventDefault();
+            click.stopPropagation();
+          };
+          window.addEventListener('click', block, true);
+          window.addEventListener(
+            'pointerup',
+            () => setTimeout(() => window.removeEventListener('click', block, true)),
+            { once: true },
+          );
+        };
+        const end = () => {
+          window.removeEventListener('pointermove', follow);
+          window.removeEventListener('pointerup', end);
+          window.removeEventListener('pointercancel', end);
+        };
+        window.addEventListener('pointermove', follow);
+        window.addEventListener('pointerup', end);
+        window.addEventListener('pointercancel', end);
+      },
+    }),
     handle: (key: string) => ({
       onPointerDown(event: PointerEvent<HTMLElement>) {
+        onHandle.current = event.nativeEvent;
         if (event.button !== 0 || held) return;
         // Safari does not focus a button on press, and the keys belong to the handle.
         event.currentTarget.focus();
-        y.current = event.clientY;
-        pointer.current = event.pointerId;
-        setHeld({ key, by: 'pointer', before: keysOf(key) });
+        hold(key, event);
       },
       onKeyDown(event: KeyboardEvent<HTMLElement>) {
         const mine = held?.key === key && held.by === 'keyboard';
@@ -168,9 +222,9 @@ export function useReorder({
             setHeld({ key, by: 'keyboard', before: keysOf(key) });
             say('picked', key, keysOf(key).indexOf(key));
           }
-        } else if (mine && (event.key === 'ArrowUp' || event.key === 'ArrowDown')) {
+        } else if (mine && (grid ? /^Arrow/ : /^Arrow(Up|Down)$/).test(event.key)) {
           event.preventDefault();
-          const to = orderOf(key).indexOf(key) + (event.key === 'ArrowUp' ? -1 : 1);
+          const to = orderOf(key).indexOf(key) + (/Up|Left/.test(event.key) ? -1 : 1);
           if (move(key, to)) say('moved', key, to);
         } else if (mine && event.key === 'Escape') {
           // Escape puts the row back. The dialog stays open.

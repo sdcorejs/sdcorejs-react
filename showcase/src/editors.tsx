@@ -13,6 +13,7 @@ import {
   SdAutocomplete,
   SdSelect,
   SdTreeSelect,
+  type SdEntityPickerModel,
   type SdTreeSelectModel,
   SdInputColor,
   SdInputNumber,
@@ -31,6 +32,7 @@ import {
 } from '@sdcorejs/react';
 import { departments } from './departments';
 import { field } from './fields';
+import { staffCode, StaffPicker } from './staff';
 const cities = [
   { id: 0, name: 'Đà Nẵng' },
   { id: 1, name: 'Hà Nội' },
@@ -767,6 +769,15 @@ export const editors = [
       />
     ),
     'SdTreeSelectModel<number>',
+  ),
+  field<SdEntityPickerModel<number>>(
+    'entity-picker',
+    'SdEntityPicker',
+    'Tìm và chọn nhiều nhân viên trong bảng. Lựa chọn ở các trang khác được giữ lại, và chỉ ghi vào ô khi bấm Áp dụng.',
+    [102, 115],
+    staffCode,
+    (p) => <StaffPicker {...p} />,
+    'SdEntityPickerModel<number>',
   ),
   field<SdSelectValue>(
     'select',

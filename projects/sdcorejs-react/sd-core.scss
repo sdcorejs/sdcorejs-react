@@ -28,6 +28,7 @@
 @use './forms/datetime/src/datetime-clock';
 @use './forms/inline-text/src/inline-text.component';
 @use './forms/tree-select/src/tree-select.component';
+@use './forms/entity-picker/src/entity-picker.component';
 @use './forms/chip/src/chip.component';
 @use './forms/chip-calendar/src/chip-calendar.component';
 @use './forms/search-field/src/search-field.component';
@@ -41,6 +42,13 @@
 @use './components/quick-action/src/quick-action.component';
 @use './components/job-progress/src/job-progress.component';
 @use './components/window/src/window.component';
+@use './components/audit-diff/src/audit-diff.component';
+@use './components/import-excel/src/import-excel.component';
+@use './components/file-explorer/src/file-explorer.component';
+@use './components/preview/src/preview-image.component';
+@use './components/preview/src/pdf/preview-pdf.component';
+@use './components/preview/src/preview-video.component';
+@use './components/upload-file/src/upload-file.component';
 @use './services/notify/notify';
 @use './services/confirm/confirm';
 @use './directives/src/directives';

@@ -1,10 +1,13 @@
 // One demo per component. The React page has the same demos with the same names, properties and events.
 import { Component, computed, signal, viewChild } from '@angular/core';
 import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
+import { SdAuditDiff } from '@sdcorejs/angular/components/audit-diff';
 import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
 import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
+import { SdImportExcel } from '@sdcorejs/angular/components/import-excel';
 import { SdJobProgress } from '@sdcorejs/angular/components/job-progress';
 import { SdModal } from '@sdcorejs/angular/components/modal';
+import { SdPreviewImage } from '@sdcorejs/angular/components/preview';
 import { SdQuickAction } from '@sdcorejs/angular/components/quick-action';
 import { SdSection, SdSectionItem } from '@sdcorejs/angular/components/section';
 import { SdSplitterComponent, SdSplitterPanelComponent } from '@sdcorejs/angular/components/splitter';
@@ -18,6 +21,8 @@ import {
   SdTableSearchRightDefDirective,
 } from '@sdcorejs/angular/components/table';
 import { SdTree } from '@sdcorejs/angular/components/tree';
+import { SdFileExplorer, type SdFileExplorerOpenEvent } from '@sdcorejs/angular/components/file-explorer';
+import { SdUploadFile } from '@sdcorejs/angular/components/upload-file';
 import { SdView } from '@sdcorejs/angular/components/view';
 import { SdWindow } from '@sdcorejs/angular/components/window';
 import {
@@ -28,6 +33,7 @@ import {
   SdScrollDirective,
   SdTooltipDirective,
 } from '@sdcorejs/angular/directives';
+import { SdEntityPicker } from '@sdcorejs/angular/forms/entity-picker';
 import { SdInputNumber } from '@sdcorejs/angular/forms/input-number';
 import { SdTime } from '@sdcorejs/angular/forms/time';
 import { tableOption } from './table-option';
@@ -41,16 +47,20 @@ type Props = Record<string, any>;
   imports: [
     SdAnchor,
     SdAnchorItem,
+    SdAuditDiff,
     SdBreadcrumb,
     SdButton,
     SdButtonItem,
     SdDesktopDirective,
+    SdEntityPicker,
     SdHoverCopyDirective,
     SdHrefDirective,
+    SdImportExcel,
     SdInputNumber,
     SdJobProgress,
     SdMobileDirective,
     SdModal,
+    SdPreviewImage,
     SdQuickAction,
     SdScrollDirective,
     SdSection,
@@ -69,6 +79,8 @@ type Props = Record<string, any>;
     SdTime,
     SdTooltipDirective,
     SdTree,
+    SdFileExplorer,
+    SdUploadFile,
     SdView,
     SdWindow,
   ],
@@ -344,6 +356,81 @@ type Props = Record<string, any>;
       @case ('tree') {
         <sd-tree #ref [option]="$any(tree())" />
       }
+      @case ('auditDiff') {
+        <sd-audit-diff
+          [before]="p['before']"
+          [after]="p['after']"
+          [options]="p['options'] ?? {}"
+          [mode]="p['mode'] ?? 'table'"
+        />
+      }
+      @case ('importExcel') {
+        <sd-import-excel #ref [option]="$any(p['option'])" (sdClosed)="on('closed')" />
+      }
+      @case ('previewImage') {
+        <sd-preview-image
+          #ref
+          [items]="p['items']"
+          [startIndex]="p['startIndex'] ?? 0"
+          [loop]="p['loop'] ?? true"
+          [zoomable]="p['zoomable'] ?? true"
+          (activeIndexChange)="on('index', $event)"
+          (download)="on('download', [$event.index, $event.item.name])"
+          (imageError)="on('error', $event.index)"
+        />
+      }
+      @case ('uploadFile') {
+        <sd-upload-file
+          #ref
+          label="Tệp"
+          [type]="p['type']"
+          [max]="p['max']"
+          [maxSize]="p['maxSize']"
+          [maxWidth]="p['maxWidth']"
+          [extensions]="p['extensions']"
+          [required]="p['required']"
+          [disabled]="p['disabled']"
+          [upload]="p['upload']"
+          [details]="p['details']"
+          [download]="p['download']"
+          [args]="p['args']"
+          [model]="p['model'] ?? []"
+          (modelChange)="change('model', $event)"
+          (filesChanged)="on('files', names($event))"
+        />
+      }
+      @case ('fileExplorer') {
+        <div style="height: 700px" [style.width.px]="p['width']">
+          <sd-file-explorer
+            #ref
+            [option]="p['option']"
+            (open)="on('open', [$event.item.id, pathOf($event)])"
+          />
+        </div>
+      }
+      @case ('entityPicker') {
+        <sd-entity-picker
+          #ref
+          label="Nhân viên"
+          valueField="id"
+          displayField="name"
+          addable
+          [provider]="$any(p['provider'])"
+          [columns]="p['columns']"
+          [pageSize]="2"
+          [multiple]="p['multiple']"
+          [required]="p['required']"
+          [readonly]="p['readonly']"
+          [disabled]="p['disabled']"
+          [viewed]="p['viewed']"
+          [disabledEntity]="p['disabledEntity']"
+          [model]="p['model']"
+          (modelChange)="change('model', $event)"
+          (sdChange)="on('change', $event)"
+          (sdAdd)="on('add')"
+          (loadError)="on('failed', $any($event).message)"
+        />
+      }
       @case ('tooltip') {
         <button type="button" [sdTooltip]="p['content']" [sdTooltipPosition]="p['position'] ?? 'bottom'">
           Nút
@@ -383,6 +470,12 @@ export class Demo {
 
   on(name: string, value?: unknown) {
     this.events.push(value === undefined ? name : [name, value]);
+  }
+  pathOf({ path }: SdFileExplorerOpenEvent) {
+    return path.map(({ id }) => id);
+  }
+  names(files: (File | string)[]) {
+    return files.map((file) => (typeof file === 'string' ? file : 'file ' + file.name));
   }
   change(name: string, value: unknown) {
     this.on(name, value);

@@ -1,0 +1,37 @@
+.sd-preview-video {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  color: var(--sd-text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  &__stage {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 160px;
+    overflow: hidden;
+    border-radius: var(--sd-panel-radius);
+    background: var(--sd-surface-muted);
+  }
+  video {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    background: #000;
+    &[hidden] {
+      display: none;
+    }
+  }
+  &__error {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 24px 16px;
+    text-align: center;
+  }
+}

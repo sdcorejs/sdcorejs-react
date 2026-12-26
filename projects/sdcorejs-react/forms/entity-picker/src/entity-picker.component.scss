@@ -1,0 +1,149 @@
+.sd-entity-picker {
+  &__control {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: var(--sd-input-height);
+    border: 1px solid var(--sd-control-border, #a3adbd);
+    border-radius: var(--sd-control-radius, 8px);
+    background: var(--sd-surface, #fff);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+    &[data-appearance='fill'] {
+      border-color: transparent;
+      background: var(--sd-surface-muted, #ebeff4);
+    }
+    &[data-appearance='inline'] {
+      border-color: transparent;
+      background: none;
+    }
+    &:hover {
+      border-color: var(--sd-control-border-hover, #64748b);
+    }
+    // One indicator for the whole field. The clear button draws its own.
+    &:has(.sd-entity-picker__trigger:focus) {
+      border-color: var(--sd-control-border-focus, #1554d1);
+      box-shadow: var(--sd-control-ring, 0 0 0 3px rgb(21 84 209 / 20%));
+    }
+    &[data-invalid='true'] {
+      border-color: var(--sd-error, #b42318);
+      &:has(.sd-entity-picker__trigger:focus) {
+        box-shadow: var(--sd-control-ring-error-focus, 0 0 0 3px rgb(180 35 24 / 32%));
+      }
+    }
+    &[data-disabled='true'] {
+      border-color: var(--sd-control-border-disabled, var(--sd-border));
+      background: var(--sd-control-bg-disabled, var(--sd-surface-muted));
+    }
+    .sd-input__clear {
+      margin-inline-end: 4px;
+    }
+  }
+  &__trigger {
+    all: unset;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: calc(var(--sd-input-height) - 2px);
+    padding: 4px 10px;
+    font: inherit;
+    line-height: 20px;
+    cursor: pointer;
+    &:disabled {
+      color: var(--sd-text-disabled, var(--sd-text-secondary));
+      cursor: not-allowed;
+    }
+    &[aria-readonly='true'] {
+      cursor: default;
+    }
+  }
+  [data-size='sm'] &__trigger {
+    padding-inline: 8px;
+  }
+  &__value,
+  &__placeholder {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  &__placeholder,
+  &__icon {
+    color: var(--sd-text-secondary, #475569);
+  }
+  &__icon {
+    display: inline-flex;
+    flex: none;
+    margin-inline-start: auto;
+    font-size: 16px;
+  }
+  &__chips {
+    display: flex;
+    flex: 1;
+    gap: 4px;
+    min-width: 0;
+    margin-inline-start: -4px;
+    overflow: hidden;
+  }
+  &__chip {
+    box-sizing: border-box;
+    min-width: 28px;
+    max-width: 160px;
+    height: 24px;
+    padding: 2px 8px;
+    overflow: hidden;
+    border-radius: var(--sd-radius-6, 6px);
+    background: var(--sd-secondary-light, #ebeff4);
+    color: var(--sd-text, #14202e);
+    font-size: 13px;
+    line-height: 20px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    &--more {
+      flex: none;
+      color: var(--sd-text-secondary, #475569);
+    }
+  }
+  [data-size='sm'] &__chip {
+    height: 20px;
+    padding-block: 0;
+  }
+
+  // In the dialog
+  &__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 12px;
+    min-height: min(420px, 50dvh);
+  }
+  &__table tr:has(> .sd-table__selection input:enabled) {
+    cursor: pointer;
+  }
+  &__detail {
+    padding-block-start: 12px;
+    border-block-start: 1px solid var(--sd-border);
+  }
+  &__start {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  &__count {
+    color: var(--sd-text-secondary);
+    font-size: 13px;
+    line-height: 20px;
+  }
+  @media (pointer: coarse) {
+    &__trigger {
+      min-height: calc(max(var(--sd-input-height), var(--sd-control-height-coarse, 44px)) - 2px);
+      font-size: 16px;
+    }
+  }
+}

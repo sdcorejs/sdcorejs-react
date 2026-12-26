@@ -95,6 +95,7 @@ export function Playground({
   code,
   onReset,
   feedback,
+  wide,
   label = 'Thử trực tiếp',
 }: {
   /** Names the region. Needed for a second playground on a page. */
@@ -104,6 +105,8 @@ export function Playground({
   code: string;
   onReset: () => void;
   feedback?: ReactNode;
+  /** The controls are below the example, which gets the whole width. */
+  wide?: boolean;
 }) {
   const [source, setSource] = useState(false);
   return (
@@ -128,7 +131,7 @@ export function Playground({
           Đặt lại
         </button>
       </div>
-      <div className="playbody">
+      <div className={wide ? 'playbody wide' : 'playbody'}>
         {source ? (
           <Snippet code={code} />
         ) : (

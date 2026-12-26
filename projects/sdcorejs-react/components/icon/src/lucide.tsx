@@ -42,12 +42,16 @@ import {
   Eye,
   EyeOff,
   File,
+  FileArchive,
+  FileHeadphone,
   FileImage,
+  FilePlay,
   FileSpreadsheet,
   FileText,
   FileType,
   Flag,
   Folder,
+  FolderInput,
   FolderOpen,
   Funnel,
   GitBranch,
@@ -58,6 +62,8 @@ import {
   House,
   IdCard,
   Image,
+  ImageOff,
+  ImagePlus,
   Inbox,
   Info,
   Landmark,
@@ -71,9 +77,11 @@ import {
   LogIn,
   LogOut,
   Mail,
+  Maximize,
   Megaphone,
   Menu,
   MessageSquare,
+  Minimize,
   Minus,
   Moon,
   Package,
@@ -82,10 +90,13 @@ import {
   Phone,
   Pin,
   Plus,
+  Presentation,
   Printer,
   RefreshCw,
   RotateCcw,
+  RotateCw,
   Save,
+  Scan,
   Search,
   Send,
   Settings,
@@ -213,12 +224,16 @@ export const GlyphExternalLink = /*#__PURE__*/ sdGlyph(ExternalLink, 'external-l
 export const GlyphEye = /*#__PURE__*/ sdGlyph(Eye, 'eye');
 export const GlyphEyeOff = /*#__PURE__*/ sdGlyph(EyeOff, 'eye-off');
 export const GlyphFile = /*#__PURE__*/ sdGlyph(File, 'file');
+export const GlyphFileArchive = /*#__PURE__*/ sdGlyph(FileArchive, 'file-archive');
+export const GlyphFileAudio = /*#__PURE__*/ sdGlyph(FileHeadphone, 'file-headphone');
 export const GlyphFileImage = /*#__PURE__*/ sdGlyph(FileImage, 'file-image');
+export const GlyphFileVideo = /*#__PURE__*/ sdGlyph(FilePlay, 'file-play');
 export const GlyphFileSpreadsheet = /*#__PURE__*/ sdGlyph(FileSpreadsheet, 'file-spreadsheet');
 export const GlyphFileText = /*#__PURE__*/ sdGlyph(FileText, 'file-text');
 export const GlyphFileType = /*#__PURE__*/ sdGlyph(FileType, 'file-type');
 export const GlyphFlag = /*#__PURE__*/ sdGlyph(Flag, 'flag');
 export const GlyphFolder = /*#__PURE__*/ sdGlyph(Folder, 'folder');
+export const GlyphFolderInput = /*#__PURE__*/ sdGlyph(FolderInput, 'folder-input');
 export const GlyphFolderOpen = /*#__PURE__*/ sdGlyph(FolderOpen, 'folder-open');
 export const GlyphFunnel = /*#__PURE__*/ sdGlyph(Funnel, 'funnel');
 export const GlyphFunnelFilled = /*#__PURE__*/ sdGlyph(Funnel, 'funnel', { filled: true });
@@ -230,6 +245,11 @@ export const GlyphHourglass = /*#__PURE__*/ sdGlyph(Hourglass, 'hourglass');
 export const GlyphHouse = /*#__PURE__*/ sdGlyph(House, 'house');
 export const GlyphIdCard = /*#__PURE__*/ sdGlyph(IdCard, 'id-card');
 export const GlyphImage = /*#__PURE__*/ sdGlyph(Image, 'image');
+export const GlyphImageOff = /*#__PURE__*/ sdGlyph(ImageOff, 'image-off');
+export const GlyphImagePlus = /*#__PURE__*/ sdGlyph(ImagePlus, 'image-plus');
+export const GlyphMaximize = /*#__PURE__*/ sdGlyph(Maximize, 'maximize');
+export const GlyphMinimize = /*#__PURE__*/ sdGlyph(Minimize, 'minimize');
+export const GlyphPresentation = /*#__PURE__*/ sdGlyph(Presentation, 'presentation');
 export const GlyphInbox = /*#__PURE__*/ sdGlyph(Inbox, 'inbox');
 export const GlyphInfo = /*#__PURE__*/ sdGlyph(Info, 'info');
 export const GlyphLandmark = /*#__PURE__*/ sdGlyph(Landmark, 'landmark');
@@ -258,6 +278,8 @@ export const GlyphPlus = /*#__PURE__*/ sdGlyph(Plus, 'plus');
 export const GlyphPrinter = /*#__PURE__*/ sdGlyph(Printer, 'printer');
 export const GlyphRefreshCw = /*#__PURE__*/ sdGlyph(RefreshCw, 'refresh-cw');
 export const GlyphRotateCcw = /*#__PURE__*/ sdGlyph(RotateCcw, 'rotate-ccw');
+export const GlyphRotateCw = /*#__PURE__*/ sdGlyph(RotateCw, 'rotate-cw');
+export const GlyphScan = /*#__PURE__*/ sdGlyph(Scan, 'scan');
 export const GlyphSave = /*#__PURE__*/ sdGlyph(Save, 'save');
 export const GlyphSearch = /*#__PURE__*/ sdGlyph(Search, 'search');
 export const GlyphSend = /*#__PURE__*/ sdGlyph(Send, 'send');
