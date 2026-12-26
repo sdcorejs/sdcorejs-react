@@ -24,7 +24,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdModal](../../projects/sdcorejs-react/components/modal/sd-modal.md) maps its named widths to fixed pixels in place of viewport percentages. The footer of the modal and drawer aligns its actions to the right and offers a slot for an action on the other side.
 
-[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. A dragged row moves inside its group. Angular counts the group headings as rows, so there another row moves, or none. Export is not ported yet. Phone cards need an explicit `mobile.template`. Angular derives them from the columns.
+[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. A dragged row moves inside its group. Angular counts the group headings as rows, so there another row moves, or none. A command of a phone card closes its sheet before it runs, and a card has no tab stop of its own. Exports reject when they fail. Phone cards need `mobile.template`, or `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION`, as in Angular.
 
 ## Layout and progress
 

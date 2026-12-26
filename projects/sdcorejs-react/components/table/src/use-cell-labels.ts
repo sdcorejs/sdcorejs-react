@@ -3,6 +3,50 @@ import { fieldValue } from './filter/filter-request.js';
 import type { SdTableColumnNormal } from './table.types.js';
 import type { CellContext, CellLabels } from './table-adapter.js';
 
+/** The single values in the cells of a column. */
+const cellValues = (items: readonly unknown[], field: string) => [
+  ...new Set(
+    items.flatMap((item) => {
+      const value = fieldValue(item, field);
+      return (Array.isArray(value) ? value : [value]).filter(
+        (entry) => entry !== null && entry !== undefined && entry !== '' && typeof entry !== 'object',
+      );
+    }),
+  ),
+];
+/** `known` with the labels these rows need as well. A value without an answer stays as it is. */
+export async function readLabels<T>(
+  columns: readonly SdTableColumnNormal<T>[],
+  items: readonly T[],
+  known: CellLabels = new Map(),
+): Promise<CellLabels> {
+  const next = new Map(known);
+  await Promise.all(
+    columns.map(async (column) => {
+      if (column.transform || (column.type !== 'values' && column.type !== 'lazy-values')) return;
+      const own = next.get(column.field);
+      const missing = cellValues(items, column.field).filter((value) => !own?.has(value));
+      const load =
+        column.type === 'lazy-values'
+          ? column.option.views
+          : typeof column.option.items === 'function'
+            ? column.option.items
+            : undefined;
+      if (!missing.length || !load) return;
+      try {
+        const { valueField, displayField } = column.option;
+        const labels = new Map(own ?? []);
+        for (const item of await load(missing))
+          labels.set(fieldValue(item, valueField), String(fieldValue(item, displayField) ?? ''));
+        next.set(column.field, labels);
+      } catch {
+        /* The values themselves are in the file. */
+      }
+    }),
+  );
+  return next;
+}
+
 /**
  * Labels of `values` cells whose items come from a loader (called once), and of `lazy-values` cells through
  * `views` (called for values not known yet). `lists` holds what the loaders returned.
@@ -47,16 +91,9 @@ export function useCellLabels<T>(
       } else if (column.type === 'lazy-values' && column.option.views) {
         const { views, valueField, displayField } = column.option;
         const own = known.current.get(column.field);
-        const values = [
-          ...new Set(
-            items.flatMap((item) => {
-              const value = fieldValue(item, column.field);
-              return (Array.isArray(value) ? value : [value]).filter(
-                (entry) => entry !== null && entry !== undefined && entry !== '' && typeof entry !== 'object',
-              );
-            }),
-          ),
-        ].filter((value) => !own?.has(value) && !requested.current.has(column.field + '|' + String(value)));
+        const values = cellValues(items, column.field).filter(
+          (value) => !own?.has(value) && !requested.current.has(column.field + '|' + String(value)),
+        );
         if (!values.length) continue;
         for (const value of values) requested.current.add(column.field + '|' + String(value));
         Promise.resolve()

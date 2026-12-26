@@ -985,8 +985,10 @@ export const scenarios = {
       );
       // These leave the page.
       if (/^mailto|^\/\//.test(url)) continue;
-      const popup = page.waitForEvent('popup', { timeout: 1500 }).then(
-        (other) => (other.close(), 'new tab'),
+      // A busy computer opens a tab late, and the tab would count for the next address.
+      const timeout = url?.startsWith('https') ? 20000 : 1500;
+      const popup = page.waitForEvent('popup', { timeout }).then(
+        (other) => other.close().then(() => 'new tab'),
         () => 'no tab',
       );
       await link.click();

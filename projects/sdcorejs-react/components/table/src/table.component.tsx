@@ -17,7 +17,8 @@ import { readQueryParam, useQueryParamState } from '../../../core/query-param.js
 import { fieldFlag } from '../../../forms/models/src/field-flag.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { SdButton } from '../../button/index.js';
-import { GlyphSettings } from '../../icon/src/lucide.js';
+import { SdDataState } from '../../data-state/index.js';
+import { GlyphRefreshCw, GlyphSettings } from '../../icon/src/lucide.js';
 import type { SdTableGroupDefContext, SdTableProps } from './table.types.js';
 import {
   defaultPageSizes,
@@ -43,6 +44,7 @@ import {
 } from './table-commands.js';
 import { HeaderCell, HeaderOnly, widthVariable } from './table-heading.js';
 import {
+  FooterRow,
   GroupHeading,
   lineColumns,
   TotalRow,
@@ -50,16 +52,22 @@ import {
   type RowColumn,
   type RowColumnGroup,
 } from './table-line-cells.js';
-import type { GroupLine, RowGroup, RowLine, TableLine } from './table-lines.js';
+import { skeletonLines, type GroupLine, type RowGroup, type RowLine, type TableLine } from './table-lines.js';
+import { SkeletonCards, skeletonRows, useLoadingView } from './table-loading.js';
 import { columnWidths, hasCustomSetup, leafColumns, tableLayout, withColumnWidth } from './table-layout.js';
 import { TableSetup, tableFilterSetup, type TableSetupChange } from './table-setup.js';
 import { parseTableUrl, serializeTableUrl, tableUrlContext } from './table-url.js';
-import { TableCards, TableSort, usePhone } from './table-cards.js';
+import { cardTemplate } from './mobile-card.js';
+import { CardFooter, CardTotals, TableCards, usePhone } from './table-cards.js';
+import { MobileFilterChips } from './table-mobile-filter.js';
+import { canSortCards, MobileSort, MobileTools } from './table-mobile-tools.js';
+import { PullRefresh } from './table-pull-refresh.js';
 import { TablePager } from './table-pager.js';
 import { TableQueryBar, useTableQueryContext } from './table-query-bar.js';
 import { useRowOrder } from './use-row-order.js';
 import { useTableData } from './use-table-data.js';
 import { useTableExpand } from './use-table-expand.js';
+import { ExportButton, useTableExport } from './use-table-export.js';
 import { useTableLines } from './use-table-lines.js';
 import { useTableSelection } from './use-table-selection.js';
 import { useBrowserReady, useTableStore } from './use-table-store.js';
@@ -74,6 +82,7 @@ import {
 } from './filter/filter-fields.js';
 import { tableActiveQueryKeys } from './filter/filter-query.js';
 import { isEmptyFilterValue } from './filter/filter-value.js';
+import { mobileFilterItems } from './filter/mobile-filter.js';
 import {
   filterStateOf,
   tableFieldsOf,
@@ -93,9 +102,9 @@ interface Opening<T> extends TableStart<T> {
 
 /** Displays a local collection or a single remotely processed page of rows. */
 export function SdTable<T extends object>(given: SdTableProps<T>) {
-  const { option, images } = useConfiguredOption(given.option);
+  const { option, images, loading, autoTemplate } = useConfiguredOption(given.option);
   const props = { ...given, option };
-  const { ref, hideReadError } = props;
+  const { ref, hideReadError, searchRight, renderState, onDataStateAction } = props;
   const autoId = props.autoId ? 'components-table-' + props.autoId : '';
   const i18n = useSdI18n();
   const { t } = i18n;
@@ -103,12 +112,15 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
   const ready = useBrowserReady();
   const store = useTableStore(option, autoId, ready);
   const phone = usePhone();
-  const cards = phone && !!option.mobile?.template;
+  const template = cardTemplate(option, autoTemplate);
+  const cards = phone && !!template;
+  const host = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   // Columns filter without a `filter` option; only `filter.disabled` turns filtering off.
   const filterOn = !option.filter?.disabled;
   const leaves = leafColumns(option.columns);
   const layout = useMemo(() => tableLayout(option.columns, store.setup), [option.columns, store.setup]);
-  // Phone cards have no header, so their filters live in the query bar and every edit applies.
+  // Phone cards have no header, so their filters live in sheets and every edit applies.
   const view = tableViewOf(option, store.filter.mode, cards);
   const fields = useMemo(() => tableFieldsOf(option, view, layout.shown), [option, view, layout]);
   const defaults = useMemo(() => tableFilterDefaults(option), [option]);
@@ -139,14 +151,15 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
   }
   const data = useTableData(props, ready, start);
   const { page, request, read, update, readState, copy, retryRead, origin } = data;
-  const offset = request.pageNumber * request.pageSize;
+  const { offset } = data;
+  const applied = useMemo(() => filterStateOf(request), [request]);
   const session = useTableFilter({
     option,
     view,
     fields,
     defaults,
     visible: store.filter.visible,
-    applied: useMemo(() => filterStateOf(request), [request]),
+    applied,
     origin,
     write: (next, readNow) => {
       data.writeFilter(next, readNow);
@@ -227,9 +240,9 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     option.config?.onResize?.(field, width, columnWidths(shown));
   }
 
-  const queryContext = useTableQueryContext(option, session, layout.shown);
+  const queryContext = useTableQueryContext(option, session, layout.shown, cards);
   const queryBar =
-    filterOn && view !== 'search-bar' && (queryContext.fields.length > 0 || queryContext.search);
+    filterOn && view === 'query-bar' && (queryContext.fields.length > 0 || queryContext.search);
   // A header icon asks the query bar to open the chip of its column.
   const [openRequest, setOpenRequest] = useState<{ key: string; count: number }>();
   const openField = useCallback(
@@ -326,6 +339,14 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
       />
     );
   }
+  const files = useTableExport({
+    option,
+    shown: layout.shown,
+    rows: data.rows,
+    total: page?.total,
+    copy,
+    labels: known.labels,
+  });
   const activeKeys = queryBar ? tableActiveQueryKeys(session.draft, queryContext) : undefined;
   const hidden = useCommandHidden<T>();
   const expand = useTableExpand(option, rows, rowLabel, autoId);
@@ -346,7 +367,15 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     const left = option.command?.align === 'left';
     const tools: RowColumn<T> = {
       key: 'commands',
-      title: t('core.component.table.mobile.tools'),
+      title: option.command?.header ? (
+        <>
+          <span className="sd-table__live">{t('core.component.table.mobile.tools')}</span>
+          {option.command.header()}
+        </>
+      ) : (
+        t('core.component.table.mobile.tools')
+      ),
+      className: 'sd-table__tools-cell',
       fixed: left ? lead : hasIconCommands(commands) ? end : undefined,
       render: (_, { row }) => (
         <RowCommands
@@ -419,7 +448,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     ];
   }
   const ownColumns = cards ? [] : rowColumns();
-  const columns: Columns = lineColumns(ownColumns, heading, format);
+  const columns: Columns = lineColumns(ownColumns, heading, format, layout.shown);
   // Fixed columns need the measured widths of a scrolling table. The content still wraps as without it.
   const scrolls = columns.some((column) => column.fixed);
   const sized = !!option.config?.visible || !!option.config?.resizable;
@@ -446,8 +475,39 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     },
     clearFilter: session.reset,
     setFilter: session.set,
+    exportExcel: (columns) => files.exportFile('excel', columns),
+    exportCSV: (columns) => files.exportFile('csv', columns),
+    exportCustom: files.exportCustom,
   }));
   const busy = readState.status === 'loading';
+  const { view: layer, told } = useLoadingView(busy, rows.length > 0, loading);
+  // The user asks for the rows of what is typed, also when it waits for the Search button.
+  function reload() {
+    session.flush(true);
+    data.reload('filtered');
+  }
+  const items = page?.rows.map((row) => row.item) ?? [];
+  const reported = useRef<{ option: object; view: object; revision?: number }>(undefined);
+  useEffect(() => {
+    const before = reported.current;
+    if (busy || !page || before?.view === data.view) return;
+    reported.current = { option, view: data.view, revision: data.revision };
+    const same = before?.option === option && before.revision === data.revision;
+    option.reload?.onReload?.(items, { fromSource: same ? 'PAGING' : 'RELOAD' });
+  });
+  const dataLines = lines.filter((line) => line.kind === 'row');
+  function rowStyle(line: RowLine<T>) {
+    try {
+      return option.style?.rowCss?.(line.row.item, dataLines.indexOf(line), {
+        level: line.level,
+        hasChildren: line.branch,
+        isExpanded: line.open,
+      });
+    } catch (error) {
+      console.error(error);
+      return undefined;
+    }
+  }
   const failed = readState.status === 'error';
   const readFilter = filterStateOf(read);
   const filtered =
@@ -462,8 +522,26 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     ? t('core.component.query-bar.required', { label: required.join(', ') })
     : '';
   const picture = requiredHint ? images?.filterRequired : filtered ? images?.filterEmpty : images?.dataEmpty;
+  // The message in place of the rows tells it already.
+  const live =
+    told === 'loading'
+      ? busy && layer === 'none'
+        ? ''
+        : t('core.component.table.loading')
+      : told === 'loaded' && items.length > 0
+        ? items.length === 1
+          ? t('core.component.table.loaded-one')
+          : t('core.component.table.loaded', { count: items.length })
+        : '';
   const message = busy ? (
     <span role="status">{t('core.component.data-state.loading.title')}</span>
+  ) : renderState && !(failed ? hideReadError : requiredHint) ? (
+    <SdDataState
+      state={failed ? 'error' : 'empty'}
+      renderState={renderState}
+      onRetry={failed ? retryRead : reload}
+      onAction={onDataStateAction}
+    />
   ) : failed ? (
     hideReadError ? null : (
       <div role="alert" className="sd-table__message">
@@ -487,22 +565,92 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
   );
   const { selector } = option;
   const actions = selector?.actions?.filter((action) => !action.hidden) ?? [];
-  const bulk = selectedItems.length > 0 && (actions.length > 0 || !!selector?.message);
-  const count = t('core.component.table.mobile.selected', { count: selectedItems.length });
+  const selecting = !!selector?.visible && selectedItems.length > 0;
+  const bulk = selecting && (cards || actions.length > 0 || !!selector.message);
+  const here = rows.filter(selection.has).length;
+  const count = t(
+    cards && here < selectedItems.length
+      ? 'core.component.table.mobile.selected-across-pages'
+      : 'core.component.table.mobile.selected',
+    { count: selectedItems.length, here },
+  );
   const summary =
     typeof selector?.message === 'function' ? selector.message(selectedItems) : selector?.message || count;
+  const bulkBar = bulk && (
+    <div className="sd-table__bulk" role="group" aria-label={count}>
+      {cards && selection.all}
+      <strong role="status">{summary}</strong>
+      {actions.map((action, index) => (
+        <SdButton
+          key={index}
+          size="sm"
+          type={action.type ?? 'text'}
+          color={action.color ?? 'primary'}
+          title={action.title}
+          tooltip={action.tooltip}
+          prefixIcon={action.icon}
+          onClick={() => action.click(selectedItems)}
+        />
+      ))}
+      <span className="sd-table__bulk-clear">
+        <SdButton
+          size="sm"
+          type="text"
+          title={t('core.component.table.mobile.clear-field')}
+          onClick={selection.clear}
+        />
+      </span>
+    </div>
+  );
+  const openSetup = () => setSetupWindow(({ count }) => ({ open: true, count: count + 1 }));
+  const customSetup = hasCustomSetup(option, store.setup, store.filter);
+  const exportable = items.length > 0 && files.tools.length > 0;
+  const reloadable = !!option.reload?.visible;
+  // Without rows a sum would be a wrong number, not a missing one.
+  const footers = layer === 'skeleton' ? [] : layout.shown.filter((column) => column.footer);
+  const { maxHeight, minHeight } = option.style ?? {};
+  const skeleton = layer === 'skeleton';
+  const cardFilters =
+    cards && filterOn
+      ? mobileFilterItems(fields, queryContext, applied, layout.shown, session.rowFields)
+      : [];
+  const sort = (chip: boolean) =>
+    canSortCards(option) && (
+      <MobileSort
+        option={option}
+        shown={layout.shown}
+        request={request}
+        update={update}
+        owner={host}
+        autoId={autoId}
+        chip={chip}
+      />
+    );
+  const styles: Record<string, string | undefined> = {
+    ...(widths as Record<string, string>),
+    ...(tree && { '--sd-table-indent': tree.indent + 'px' }),
+    ...(maxHeight && { '--sd-table-max-height': maxHeight }),
+    ...(minHeight && { '--sd-table-min-height': minHeight }),
+  };
   return (
     <div
+      ref={host}
       className="sd-table"
       data-autoid={autoId || undefined}
       aria-busy={busy}
       data-cards={cards}
       data-grouped={layout.grouped || undefined}
       data-reorderable={!!order || undefined}
-      style={tree ? { ...widths, ...({ '--sd-table-indent': tree.indent + 'px' } as CSSProperties) } : widths}
+      data-height={!!(maxHeight || minHeight) || undefined}
+      data-refreshing={layer === 'refresh' || undefined}
+      data-dim={(layer === 'refresh' && loading.dim) || undefined}
+      style={styles as CSSProperties}
     >
+      <span className="sd-table__live" role="status">
+        {live}
+      </span>
       {filterOn && view === 'search-bar' && session.row && (
-        <TableSearchBar session={session} autoId={autoId} />
+        <TableSearchBar session={session} autoId={autoId} end={searchRight} />
       )}
       {queryBar && (
         <TableQueryBar
@@ -510,63 +658,89 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
           session={session}
           context={queryContext}
           autoId={autoId}
-          mobile={view === 'mobile'}
           hintId={requiredHint ? hintId : undefined}
           openRequest={openRequest}
+          end={searchRight}
         />
       )}
       {cards && (
-        <div className="sd-table__sortbar">
-          {selection.all}
-          <TableSort option={option} shown={layout.shown} request={request} update={update} />
-        </div>
-      )}
-      {bulk && (
-        <div className="sd-table__bulk" role="group" aria-label={count}>
-          <strong role="status">{summary}</strong>
-          {actions.map((action, index) => (
-            <SdButton
-              key={index}
-              size="sm"
-              type={action.type ?? 'text'}
-              color={action.color ?? 'primary'}
-              title={action.title}
-              tooltip={action.tooltip}
-              prefixIcon={action.icon}
-              onClick={() => action.click(selectedItems)}
-            />
-          ))}
-          <span className="sd-table__bulk-clear">
-            <SdButton
-              size="sm"
-              type="text"
-              title={t('core.component.table.mobile.clear-field')}
-              onClick={selection.clear}
-            />
-          </span>
-        </div>
-      )}
-      {cards ? (
-        lines.length ? (
-          <TableCards
-            option={option}
-            lines={lines}
-            list={list as RefObject<HTMLUListElement | null>}
-            cell={cellRenderer<T>(i18n, autoId, cellContext)}
-            choice={selection.choice}
-            selected={selection.has}
-            label={rowLabel}
-            hidden={hidden}
-            tree={treeControls}
-            heading={heading}
-            handle={order?.handle}
-            held={order?.held}
-            total={total}
-            format={format}
+        <div className="sd-table__top">
+          {filterOn &&
+            !!session.search &&
+            (session.keyword || session.rowFields.length > 0 || !!searchRight) && (
+              <TableSearchBar session={session} autoId={autoId} mobile end={searchRight} />
+            )}
+          {/* A finger pulls the list. A keyboard needs a button. */}
+          {reloadable && (
+            <span className="sd-table__top-button sd-table__top-button--reload">
+              <SdButton
+                type="text"
+                tooltip={t('core.component.table.reload')}
+                prefixIcon={<GlyphRefreshCw />}
+                autoId={autoId && autoId + '-mobile-reload'}
+                onClick={reload}
+              />
+            </span>
+          )}
+          {!cardFilters.length && sort(false)}
+          <MobileTools
+            files={files}
+            exportable={exportable}
+            setup={option.config?.visible ? { custom: customSetup, open: openSetup } : undefined}
+            owner={host}
+            autoId={autoId}
           />
-        ) : (
-          <div className="sd-table__empty">{message}</div>
-        )
+        </div>
+      )}
+      {cardFilters.length > 0 && (
+        <MobileFilterChips
+          session={session}
+          context={queryContext}
+          items={cardFilters}
+          applied={applied}
+          owner={host}
+          autoId={autoId}
+          sort={sort(true)}
+        />
+      )}
+      {!cards && bulkBar}
+      {cards ? (
+        <div className="sd-table__scroll" ref={scroller}>
+          {reloadable && <PullRefresh target={scroller} busy={busy} onRefresh={reload} />}
+          <div className="sd-table__progress" aria-hidden="true" />
+          {lines.length ? (
+            <TableCards
+              option={option}
+              template={template}
+              shown={layout.shown}
+              lines={lines}
+              owner={host}
+              list={list as RefObject<HTMLUListElement | null>}
+              autoId={autoId}
+              cell={cellRenderer<T>(i18n, autoId, cellContext)}
+              choice={selection.choice}
+              selected={selection.has}
+              selecting={selecting}
+              select={selection.choice && selection.toggle}
+              label={rowLabel}
+              hidden={hidden}
+              onError={files.fail}
+              details={expand.details}
+              tree={treeControls}
+              heading={heading}
+              handle={order?.handle}
+              held={order?.held}
+              rowStyle={option.style?.rowCss && rowStyle}
+              format={format}
+            />
+          ) : skeleton ? (
+            <SkeletonCards count={Math.min(3, loading.skeletonRows ?? 3)} />
+          ) : (
+            <div className="sd-table__empty">{message}</div>
+          )}
+          {total && <CardTotals cells={total} format={format} />}
+          {footers.length > 0 && <CardFooter columns={footers} items={items} />}
+        </div>
       ) : (
         <div className="sd-table__scroll" ref={list as RefObject<HTMLDivElement | null>}>
           <Table
@@ -575,7 +749,9 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
             expandable={expand.expandable}
             scroll={scrolls ? { x: '100%' } : undefined}
             tableLayout="auto"
-            dataSource={lines}
+            dataSource={
+              skeleton ? skeletonLines(skeletonRows(loading, request.pageSize, !!maxHeight)) : lines
+            }
             pagination={false}
             rowKey="key"
             size="small"
@@ -587,15 +763,30 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
                   : ''
             }
             onRow={(line) => {
+              if (line.kind === 'skeleton') return { 'aria-hidden': true };
               if (line.kind !== 'row') return {};
+              const style = option.style?.rowCss && rowStyle(line);
               const attributes: Record<string, unknown> = {
+                style,
+                'data-tinted': !!(style?.background || style?.backgroundColor) || undefined,
                 'data-level': tree && line.level,
                 'data-reorder': order && !line.level ? line.key : undefined,
                 'data-held': order?.held === line.key || undefined,
               };
               return attributes;
             }}
-            summary={total && (() => <TotalRow columns={ownColumns} cells={total} format={format} />)}
+            summary={
+              total || footers.length
+                ? () => (
+                    <>
+                      {total && <TotalRow columns={ownColumns} cells={total} format={format} />}
+                      {footers.length > 0 && (
+                        <FooterRow columns={ownColumns} shown={layout.shown} items={items} />
+                      )}
+                    </>
+                  )
+                : undefined
+            }
             locale={{ emptyText: <div className="sd-table__empty">{message}</div> }}
           />
         </div>
@@ -605,33 +796,53 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
           {order.message}
         </span>
       )}
+      {cards && bulkBar}
       <TablePager
         option={option.paginate}
         page={page}
         request={request}
         update={update}
+        offset={offset}
+        busy={busy}
+        phone={cards}
         actions={
-          option.config?.visible && !cards ? (
-            <SdButton
-              type="text"
-              size="sm"
-              title={t('core.component.table.setup-short')}
-              prefixIcon={<GlyphSettings />}
-              indicator={hasCustomSetup(option, store.setup, store.filter)}
-              indicatorLabel={t('core.component.table.config.customized')}
-              autoId={autoId && autoId + '-config'}
-              onClick={() => setSetupWindow(({ count }) => ({ open: true, count: count + 1 }))}
-            />
+          !cards && (reloadable || exportable || option.config?.visible) ? (
+            <span className="sd-table__tools">
+              {reloadable && (
+                <SdButton
+                  type="text"
+                  size="sm"
+                  title={t('core.component.table.reload')}
+                  prefixIcon={<GlyphRefreshCw />}
+                  autoId={autoId && autoId + '-reload'}
+                  onClick={reload}
+                />
+              )}
+              {exportable && <ExportButton files={files} autoId={autoId} />}
+              {option.config?.visible && (
+                <SdButton
+                  type="text"
+                  size="sm"
+                  title={t('core.component.table.setup-short')}
+                  prefixIcon={<GlyphSettings />}
+                  indicator={customSetup}
+                  indicatorLabel={t('core.component.table.config.customized')}
+                  autoId={autoId && autoId + '-config'}
+                  onClick={openSetup}
+                />
+              )}
+            </span>
           ) : undefined
         }
       />
-      {setupWindow.count > 0 && !cards && (
+      {setupWindow.count > 0 && (
         <TableSetup
           key={setupWindow.count}
           option={option}
           setup={store.setup}
           filter={store.filter}
-          filterSetup={tableFilterSetup(option, fields)}
+          // A phone has one filter form, with every field.
+          filterSetup={cards ? undefined : tableFilterSetup(option, fields)}
           autoId={autoId}
           open={setupWindow.open}
           onOpenChange={(open) => setSetupWindow((current) => ({ ...current, open }))}

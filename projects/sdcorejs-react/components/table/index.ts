@@ -34,6 +34,10 @@ export type {
   SdTableOptionRowReorder,
   SdTableOptionIndex,
   SdTableOptionFiller,
+  SdTableOptionLoading,
+  SdTableOptionReload,
+  SdTableOptionStyle,
+  SdTableRowState,
   SdTableFilterRequest,
   SdTableServerTotalResult,
   SdTableServerHasMoreResult,
@@ -41,6 +45,12 @@ export type {
   SdTableRef,
   SdTableProps,
 } from './src/table.types.js';
+export type {
+  SdTableExportColumn,
+  SdTableOptionExport,
+  SdTableOptionExportCustom,
+  SdTableOptionExportDefault,
+} from './src/table-export.types.js';
 export type {
   SdTableAggregateOperation,
   SdTableAggregateResult,

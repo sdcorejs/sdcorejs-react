@@ -1,5 +1,5 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (components/table query-bar form), MIT.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { SdQueryBar, type SdQueryBarRef } from '../../query-bar/src/query-bar.component.js';
 import type { SdQuery } from '../../query-bar/src/query-bar.model.js';
@@ -18,6 +18,8 @@ export function useTableQueryContext<T>(
   option: SdTableOption<T>,
   session: TableFilterSession,
   shown: readonly SdTableColumnNormal<T>[],
+  /** The sheets of a phone show every filter, whatever the option says about the bar. */
+  mobile: boolean,
 ): TableQueryContext {
   const { t } = useSdI18n();
   const filters = t('core.component.table.query-bar.filters');
@@ -28,10 +30,10 @@ export function useTableQueryContext<T>(
         filters: session.fields,
         search: session.search,
         shownColumn: (field) => shown.some((column) => column.field === field),
-        queryBar: option.filter?.queryBar,
+        queryBar: mobile ? undefined : option.filter?.queryBar,
         labels: { filters, columns },
       }),
-    [session.fields, session.search, option, shown, filters, columns],
+    [session.fields, session.search, option, shown, mobile, filters, columns],
   );
 }
 
@@ -40,11 +42,11 @@ export interface TableQueryBarProps<T> {
   session: TableFilterSession;
   context: TableQueryContext;
   autoId: string;
-  /** Phone cards: every edit applies, no saved filters. */
-  mobile: boolean;
   hintId?: string;
   /** Opens the chip of a field; a new object opens it again. */
   openRequest?: { key: string; count: number };
+  /** Content of the application after the buttons. */
+  end?: ReactNode;
 }
 
 /** Every field and filterable column as a condition on one input. It edits the session of the table. */
@@ -53,9 +55,9 @@ export function TableQueryBar<T>({
   session,
   context,
   autoId,
-  mobile,
   hintId,
   openRequest,
+  end,
 }: TableQueryBarProps<T>) {
   const bar = useRef<SdQueryBarRef>(null);
   useEffect(() => {
@@ -87,11 +89,12 @@ export function TableQueryBar<T>({
     },
   };
   return (
-    <div className="sd-table__query-bar" data-mobile={mobile || undefined}>
+    <div className="sd-table__query-bar">
       <SdQueryBar
         ref={bar}
         query={query}
         host={host}
+        end={end && <div className="sd-table__search-right">{end}</div>}
         option={{
           autoId: autoId ? autoId + '-query-bar' : undefined,
           fields,

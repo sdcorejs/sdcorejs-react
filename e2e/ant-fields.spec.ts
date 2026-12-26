@@ -46,8 +46,9 @@ for (const mode of ['light', 'dark']) {
       for (const path of ['customers', 'products']) {
         await page.goto('/#' + path);
         const demo = page.locator('.record-demo');
-        const query = demo.getByRole('combobox', { name: 'Tìm theo tên hoặc mã' });
-        const control = demo.locator('.sd-query-bar__box');
+        // A phone has a search field and a filter sheet in place of the query bar.
+        const query = demo.getByRole(isMobile ? 'textbox' : 'combobox', { name: 'Tìm theo tên hoặc mã' });
+        const control = demo.locator(isMobile ? '.sd-search-field' : '.sd-query-bar__box');
         const add = demo.getByRole('button', { name: /^Thêm (khách hàng|sản phẩm)$/ });
         await expect(add).toBeEnabled();
         // The web font can change text widths when it arrives.

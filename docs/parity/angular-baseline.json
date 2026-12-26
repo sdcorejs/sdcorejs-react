@@ -8955,11 +8955,13 @@
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "verification": [
-        "components/table/src/table.configuration.spec.tsx"
+        "components/table/src/table.configuration.spec.tsx",
+        "components/table/src/table-loading.spec.tsx",
+        "components/table/src/table-cards.spec.tsx"
       ],
       "knownDifferences": [
         "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
-        "A React context replaces the injection token. loading and mobile.autoTemplate are not ported."
+        "A React context replaces the injection token."
       ]
     },
     {
@@ -8972,11 +8974,13 @@
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "verification": [
-        "components/table/src/table.configuration.spec.tsx"
+        "components/table/src/table.configuration.spec.tsx",
+        "components/table/src/table-loading.spec.tsx",
+        "components/table/src/table-cards.spec.tsx"
       ],
       "knownDifferences": [
         "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
-        "A React context replaces the injection token. loading and mobile.autoTemplate are not ported."
+        "A React context replaces the injection token."
       ]
     },
     {
@@ -8985,7 +8989,7 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -8994,7 +8998,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React takes cell.templateRef of the column."
+      ],
       "verification": []
     },
     {
@@ -9003,14 +9009,16 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React takes command.header of the option."
+      ],
       "verification": []
     },
     {
@@ -9037,7 +9045,7 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -9047,7 +9055,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React takes filter.filterDef of the column or of a search field."
+      ],
       "verification": []
     },
     {
@@ -9056,7 +9066,7 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -9065,7 +9075,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React takes footer of the column."
+      ],
       "verification": []
     },
     {
@@ -9108,7 +9120,13 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableOptionMobile and SdTableMobileCardData check it."
+      ]
     },
     {
       "name": "SdTableRowMobileDefDirective",
@@ -9116,7 +9134,7 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -9125,7 +9143,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React takes mobile.template of the option."
+      ],
       "verification": []
     },
     {
@@ -9134,7 +9154,7 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -9143,7 +9163,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React takes title.templateRef of the column."
+      ],
       "verification": []
     },
     {
@@ -9332,7 +9354,13 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableColumnNormal checks it."
+      ]
     },
     {
       "name": "SdTableColumnChildren",
@@ -9358,7 +9386,13 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableColumnNormal checks it."
+      ]
     },
     {
       "name": "SdTableColumnNormal",
@@ -9401,7 +9435,13 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableColumnNormal checks it."
+      ]
     },
     {
       "name": "SdTableCommand",
@@ -9516,9 +9556,19 @@
       "name": "SdTableMobileCardData",
       "angularPath": "components/table/src/models/table-mobile.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-cards.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "Part of SdTableOptionMobile in React."
+      ]
     },
     {
       "name": "SdTableMobileData",
@@ -9526,15 +9576,31 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableOptionMobile and SdTableMobileCardData check it."
+      ]
     },
     {
       "name": "SdTableMobileDataContext",
       "angularPath": "components/table/src/models/table-mobile.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-cards.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "Part of SdTableOptionMobile in React."
+      ]
     },
     {
       "name": "SdTableMobileDataFn",
@@ -9542,7 +9608,13 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableOptionMobile and SdTableMobileCardData check it."
+      ]
     },
     {
       "name": "SdTableMobileField",
@@ -9550,7 +9622,13 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableOptionMobile and SdTableMobileCardData check it."
+      ]
     },
     {
       "name": "SdTableMobileTemplate",
@@ -9558,23 +9636,48 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "verification": [],
+      "knownDifferences": [
+        "React has no name of its own for this shape. SdTableOptionMobile and SdTableMobileCardData check it."
+      ]
     },
     {
       "name": "SdTableMobileText",
       "angularPath": "components/table/src/models/table-mobile.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-cards.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
+        "Part of SdTableOptionMobile in React."
+      ]
     },
     {
       "name": "SdTableOptionLoading",
       "angularPath": "components/table/src/models/table-option-loading.model.ts",
       "task": "P06-017",
-      "reactPath": null,
+      "reactPath": "components/table",
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Partial",
+      "apiParity": "Partial",
+      "behaviorParity": "Partial",
+      "verification": [
+        "components/table/src/table.types.spec.ts",
+        "components/table/src/table-loading.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
+      ]
     },
     {
       "name": "SdTableOptionTree",
@@ -9638,13 +9741,16 @@
         "components/table/src/table.types.spec.ts",
         "components/table/src/table-tree.spec.tsx",
         "components/table/src/table-groups.spec.tsx",
-        "components/table/src/table-row-order.spec.tsx"
+        "components/table/src/table-row-order.spec.tsx",
+        "components/table/src/table-files.spec.tsx",
+        "components/table/src/table-loading.spec.tsx",
+        "components/table/src/table-cards.spec.tsx",
+        "components/table/src/table-slots.spec.tsx"
       ],
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract.",
-        "export, loading, reload, style and footer templates are not ported."
+        "Ported at Angular 085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144; see the module contract."
       ]
     },
     {
@@ -9709,7 +9815,7 @@
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "Search bar, query bar, applyOn, required fields and saved filters follow Angular 085d4788d. Settings modal, filter.key, cacheable and URL sync are not ported."
+        "Search bar, query bar, applyOn, required fields and saved filters follow Angular 085d4788d.."
       ]
     },
     {
@@ -9728,7 +9834,7 @@
       "apiParity": "Partial",
       "behaviorParity": "Partial",
       "knownDifferences": [
-        "Search bar, query bar, applyOn, required fields and saved filters follow Angular 085d4788d. Settings modal, filter.key, cacheable and URL sync are not ported."
+        "Search bar, query bar, applyOn, required fields and saved filters follow Angular 085d4788d.."
       ]
     },
     {
@@ -9752,7 +9858,10 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal types of the filter session of Angular. React keeps its own."
+      ]
     },
     {
       "name": "TableFilterRegister",
@@ -9760,7 +9869,10 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal types of the filter session of Angular. React keeps its own."
+      ]
     },
     {
       "name": "TableFilterValue",
@@ -9768,7 +9880,10 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal types of the filter session of Angular. React keeps its own."
+      ]
     },
     {
       "name": "sdTableQueryParams",
@@ -9801,13 +9916,12 @@
       ],
       "missingProperties": [],
       "implementedEvents": [
-        "sdReadStateChange"
-      ],
-      "missingEvents": [
+        "sdReadStateChange",
         "sdDataStateAction"
       ],
+      "missingEvents": [],
       "knownDifferences": [
-        "Follows Angular 085d4788d for filters, the setup window, kept filters, resizing, grouped columns, details below a row, row numbers, commands, syncQueryParams, tree rows, groups, totals, reordering of rows, badges, copy buttons and HTML cells. Export, the phone sheet, option.loading, option.reload, option.style and footer templates are not ported.",
+        "Follows Angular 085d4788d, with export, the phone sheets, loading, reload, style and the content slots. SD_TABLE_LAYOUT waits for the layout module.",
         "Commands stand at the end of the row by default. A stored setup survives a change of the option. A dragged row moves inside its group.",
         "Lucide icons replace Material icons."
       ],
@@ -9829,7 +9943,11 @@
         "components/table/src/table-groups.spec.tsx",
         "components/table/src/table-row-order.spec.tsx",
         "components/table/src/table-content.spec.tsx",
-        "components/table/src/table.configuration.spec.tsx"
+        "components/table/src/table.configuration.spec.tsx",
+        "components/table/src/table-export.spec.ts",
+        "components/table/src/table-files.spec.tsx",
+        "components/table/src/table-loading.spec.tsx",
+        "components/table/src/table-slots.spec.tsx"
       ]
     },
     {
@@ -9838,14 +9956,16 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Adapts the Material paginator. React uses its own pager with the same texts."
+      ],
       "verification": []
     },
     {
@@ -9854,14 +9974,16 @@
       "task": "P06-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Template injection is Angular-specific. React takes the prop searchRight."
+      ],
       "verification": []
     },
     {

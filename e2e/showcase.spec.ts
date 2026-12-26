@@ -1005,7 +1005,7 @@ test('overlays retain focus on a veto and restore the invoker after close', asyn
 for (const product of [false, true]) {
   const entity = product ? 'sản phẩm' : 'khách hàng';
   const path = product ? 'products' : 'customers';
-  test('local record workflow ' + path, async ({ page }) => {
+  test('local record workflow ' + path, async ({ page, isMobile }) => {
     test.setTimeout(75000);
     await page.goto('/#' + path);
     const demo = page.locator('.record-demo');
@@ -1023,22 +1023,33 @@ for (const product of [false, true]) {
     const rows = table.locator('.row-open');
     await expect(rows).not.toHaveCount(0);
     const total = await rows.count();
-    const query = demo.getByRole('combobox', { name: 'Tìm theo tên hoặc mã' });
-    await query.click();
-    await page.getByRole('option', { name: 'Trạng thái' }).click();
-    await dialog.getByRole('button', { name: 'Ngừng', exact: true }).click();
+    const query = demo.getByRole(isMobile ? 'textbox' : 'combobox', { name: 'Tìm theo tên hoặc mã' });
+    if (isMobile) {
+      await demo.getByRole('button', { name: 'Trạng thái' }).click();
+      await dialog.getByText('Ngừng', { exact: true }).click();
+      await dialog.getByRole('button', { name: 'Áp dụng' }).click();
+    } else {
+      await query.click();
+      await page.getByRole('option', { name: 'Trạng thái' }).click();
+      await dialog.getByRole('button', { name: 'Ngừng', exact: true }).click();
+    }
     await expect(dialog).toHaveCount(0);
-    await expect(demo.getByRole('button', { name: 'Trạng thái Ngừng' })).toBeVisible();
+    const chip = demo.getByRole('button', { name: /^Trạng thái:? Ngừng$/ });
+    await expect(chip).toBeVisible();
     await expect(rows).not.toHaveCount(total);
     await inspect(page);
-    await demo.getByRole('button', { name: 'Xoá bộ lọc Trạng thái' }).click();
+    if (isMobile) {
+      await chip.click();
+      await dialog.getByRole('button', { name: 'Bỏ chọn' }).click();
+      await dialog.getByRole('button', { name: 'Áp dụng' }).click();
+    } else await demo.getByRole('button', { name: 'Xoá bộ lọc Trạng thái' }).click();
     await expect(rows).toHaveCount(total);
     await query.fill('xxx');
     await query.press('Enter');
     await expect(rows).toHaveCount(0);
-    await expect(demo.getByRole('button', { name: 'Sửa từ khoá xxx' })).toBeVisible();
+    if (!isMobile) await expect(demo.getByRole('button', { name: 'Sửa từ khoá xxx' })).toBeVisible();
     await inspect(page);
-    await demo.getByRole('button', { name: 'Xoá từ khoá' }).click();
+    await demo.getByRole('button', { name: /^X[oó][aá] từ kh[oó][aá]/ }).click();
     await expect(query).toBeFocused();
     await expect(rows).toHaveCount(total);
     await demo.getByRole('button', { name: 'Giả lập lỗi' }).click();

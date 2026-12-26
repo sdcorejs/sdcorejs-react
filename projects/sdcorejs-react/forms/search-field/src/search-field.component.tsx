@@ -82,7 +82,11 @@ export function SdSearchField({
           className="sd-search-field__clear"
           data-autoid={autoId ? autoId + '-clear' : undefined}
           aria-label={clearLabel || t('core.form.search-field.clear')}
-          onClick={onCleared}
+          onClick={() => {
+            onCleared?.();
+            // The button goes away with the text and would take the focus along.
+            input.current?.focus();
+          }}
         >
           <GlyphX aria-hidden="true" />
         </button>

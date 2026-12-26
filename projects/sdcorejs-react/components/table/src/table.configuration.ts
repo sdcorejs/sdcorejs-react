@@ -2,10 +2,12 @@
 import { createContext, useContext, useMemo } from 'react';
 import type { Operator } from '@sdcorejs/utils/models';
 import type { SdTableOptionFilter } from './filter/filter.types.js';
+import { loadingSettings } from './table-loading.js';
 import type {
   SdTableColumn,
   SdTableColumnNormal,
   SdTableOption,
+  SdTableOptionLoading,
   SdTableOptionPaginate,
 } from './table.types.js';
 
@@ -27,6 +29,12 @@ export interface ISdTableConfiguration {
       list?: Partial<Record<SdTableColumnNormal['type'], Operator[]>>;
       default?: Partial<Record<SdTableColumnNormal['type'], Operator>>;
     };
+  };
+  /** What shows while a table reads. */
+  loading?: SdTableOptionLoading;
+  mobile?: {
+    /** Phones show cards made from the columns, for tables without `mobile.template`. Defaults to false. */
+    autoTemplate?: boolean;
   };
   /** Addresses of pictures above the message of a table without rows. */
   images?: {
@@ -110,7 +118,12 @@ export function useConfiguredOption<T>(option: SdTableOption<T>) {
   const content = JSON.stringify(tableConfiguration(source, option.configurationKey));
   return useMemo(() => {
     const configuration = JSON.parse(content) as ISdTableConfiguration;
-    const { paginate, filter, images } = configuration;
-    return { option: paginate || filter ? configuredOption(option, configuration) : option, images };
+    const { paginate, filter, images, loading, mobile } = configuration;
+    return {
+      option: paginate || filter ? configuredOption(option, configuration) : option,
+      images,
+      loading: loadingSettings(option.loading, loading),
+      autoTemplate: !!mobile?.autoTemplate,
+    };
   }, [option, content]);
 }

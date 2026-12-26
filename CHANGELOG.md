@@ -16,6 +16,7 @@ Breaking changes since `1.0.0-beta.0` on npm:
 - **`SdScanInput` is removed**, with the entry point `@sdcorejs/react/forms/scan-input`, `SdScanDecoderContext`, its types and the `core.component.scan-input.*` texts. The library has no replacement.
 - **Table**: `data-autoid` of a filter under a column title is `…-inline-<field>`, and of the filter icon `…-filter-trigger-<field>`, as in Angular. Both were `…-filter-<field>`. Update tests that use them. `SdTableColumn` can be a group now. Use `SdTableColumnNormal` where your code reads `cell`, `width` or `filter` of a column.
 - **Table cells**: an empty cell shows `--`, and a boolean column a green or red badge, as in Angular.
+- **Table while it reads**: the rows of the last read stay on screen, marked with `aria-busy`, until the next ones are here. Before, a loading text took their place. Phone cards use a filter sheet in place of the query bar, so `filter.queryBar` does not change phones any more.
 
 Added to `SdTable` since `1.0.0-beta.0`, ported from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. See [sd-table.md](projects/sdcorejs-react/components/table/sd-table.md).
 
@@ -29,6 +30,11 @@ Added to `SdTable` since `1.0.0-beta.0`, ported from Angular `085d4788dc6f7ca8f9
 - **Totals** (`aggregate` of a column and of the table) of the page or of every filtered row, with subtotals of groups and branches.
 - **Another order of rows** (`rowReorder`), with the mouse or the keyboard.
 - **Badges** (`useBadge`), **copy buttons** (`cell.copiable`) and **HTML** (`htmlTemplate`) in cells and command menus.
+- **Export** (`export`) of every filtered row to Excel or CSV, or through the application. `ref.exportExcel`, `ref.exportCSV` and `ref.exportCustom` start it from code. Excel needs the optional package `exceljs`.
+- **Phones**: filters, sorting, tools and row commands of phone cards open as sheets from the bottom, and Back closes them. A tap selects a card or opens its commands. Cards show details and pull to refresh. `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION` makes cards for tables without a template.
+- **Loading** (`loading`): grey shapes before the first rows, and the last rows stay while the next ones load. **Reload** (`reload`) adds a button and `onReload`.
+- **Height** (`style.maxHeight`, `style.minHeight`) with a header and totals that stay in view, and `style.rowCss`.
+- **Your own content**: `footer` of a column, `command.header`, `searchRight`, and `renderState` for a failed read or a table without rows.
 - `SD_TABLE_CONFIGURATION` sets the defaults of every table below it. `configurationKey` picks a named set.
 - `SdNavigationProvider` from `@sdcorejs/react/core` connects `syncQueryParams` of tables, tabs and anchors to the router of the application.
 

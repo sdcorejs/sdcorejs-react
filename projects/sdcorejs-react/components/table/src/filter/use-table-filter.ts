@@ -227,9 +227,12 @@ export function useTableFilter<T>({
   const searchFields = fields.filter(
     (field): field is TableFilterField & { kind: 'search' } => field.kind === 'search' && !field.item.hidden,
   );
+  // A phone has room for the choices the table cannot read without.
   const rowFields =
     view === 'mobile'
-      ? []
+      ? searchFields.filter(
+          ({ required, item }) => required && (item.type === 'values' || item.type === 'lazy-values'),
+        )
       : searchFields.filter(
           (field) =>
             field.required ||
@@ -442,6 +445,15 @@ export function useTableFilter<T>({
         fields.some((field) => !same(field, next, appliedRef.current)) ||
         next.search.term !== appliedRef.current.search.term;
       apply({ read: asked || changed, term: true });
+    },
+    /** A sheet of a phone hands back every value. What the application holds stays, and the typed keyword as well. */
+    applySheet(next: TableFilterState) {
+      const after = copyTableFilterState(next);
+      for (const field of fields) if (field.appOwned) copyTableFilterField(field, after, draft.current);
+      after.search.term = draft.current.search.term;
+      put(after);
+      runCallbacks(fields);
+      apply({ read: true });
     },
     submit,
     clear,

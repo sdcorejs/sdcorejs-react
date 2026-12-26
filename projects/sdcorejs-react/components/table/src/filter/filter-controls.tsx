@@ -30,8 +30,14 @@ const toNumber = (value: unknown) =>
       ? null
       : Number(value);
 
+/** What a control needs. A sheet of a phone has a session of its own, on a copy of the values. */
+export type FilterControlSession = Pick<
+  TableFilterSession,
+  'fields' | 'draft' | 'type' | 'change' | 'changeOperator'
+>;
+
 interface ControlProps {
-  session: TableFilterSession;
+  session: FilterControlSession;
   field: TableFilterField;
   size: 'sm' | 'md';
   label?: string;
@@ -90,22 +96,26 @@ export function SearchFieldControl({
   session,
   field,
   autoId,
+  hideLabel,
 }: {
-  session: TableFilterSession;
+  session: FilterControlSession;
   field: TableFilterField & { kind: 'search' };
   autoId?: string;
+  /** The title is above the control already. */
+  hideLabel?: boolean;
 }) {
   const { t } = useSdI18n();
   const item: SdTableSearchFilter = field.item;
   const value = readTableFilterField(field, session.draft);
   const shared = {
     size: 'md' as const,
-    label: item.title,
+    label: hideLabel ? undefined : item.title,
     hideInlineError: true,
     disabled: !!item.disabled,
     autoId,
     required: !!item.required,
   };
+  const named = hideLabel ? { ...shared, 'aria-label': item.title } : shared;
   const typed = (next: unknown) => {
     const draft = {
       ...session.draft,
@@ -117,7 +127,7 @@ export function SearchFieldControl({
     case 'string':
       return (
         <SdInput
-          {...shared}
+          {...named}
           model={typeof value === 'string' ? value : value == null ? '' : String(value)}
           onModelChange={(next) => typed(next ?? '')}
           onKeyupEnter={(next) => session.change(field.key, next ?? '', 'enter')}
@@ -128,7 +138,7 @@ export function SearchFieldControl({
     case 'number':
       return (
         <SdInputNumber
-          {...shared}
+          {...named}
           model={toNumber(value)}
           onModelChange={typed}
           onKeyupEnter={() => session.change(field.key, readTableFilterField(field, session.draft), 'enter')}
@@ -199,7 +209,7 @@ export function SearchFieldControl({
     case 'custom':
       return (
         <div className="sd-table__custom-filter">
-          <span className="sd-table__custom-label">{item.title}</span>
+          {!hideLabel && <span className="sd-table__custom-label">{item.title}</span>}
           {item.filterDef?.({
             value,
             setValue: (next) => session.change(field.key, next, 'select'),
@@ -215,10 +225,12 @@ export function ColumnFilterControl({
   session,
   column,
   autoId,
+  size = 'sm',
 }: {
-  session: TableFilterSession;
+  session: FilterControlSession;
   column: SdTableColumnNormal;
   autoId?: string;
+  size?: 'sm' | 'md';
 }) {
   const { t } = useSdI18n();
   const field = session.fields.find((item) => item.key === `column:${column.field}`);
@@ -236,7 +248,7 @@ export function ColumnFilterControl({
         onOperatorChange: (next: Operator | undefined) => session.changeOperator(column.field, next),
       }
     : {};
-  const shared = { size: 'sm' as const, hideInlineError: true, autoId, label: undefined };
+  const shared = { size, hideInlineError: true, autoId, label: undefined };
   const named = { ...shared, 'aria-label': ariaLabel };
   const typed = (next: unknown) =>
     session.type({ ...session.draft, columnFilter: { ...session.draft.columnFilter, [column.field]: next } });
@@ -397,7 +409,7 @@ export function ColumnFilterControl({
         <ValuesControl
           session={session}
           field={field}
-          size="sm"
+          size={size}
           ariaLabel={ariaLabel}
           autoId={autoId}
           option={column.option as never}
@@ -409,11 +421,28 @@ export function ColumnFilterControl({
 }
 
 /** The search bar: the keyword, the fields of `filter.search`, then the filter buttons. */
-export function TableSearchBar({ session, autoId }: { session: TableFilterSession; autoId: string }) {
+export function TableSearchBar({
+  session,
+  autoId,
+  mobile,
+  end,
+}: {
+  session: TableFilterSession;
+  autoId: string;
+  /** Content of the application after the buttons. */
+  end?: React.ReactNode;
+  /** Above phone cards. Every edit applies there, so it has no buttons. */
+  mobile?: boolean;
+}) {
   const { t } = useSdI18n();
   const placeholder = session.search?.placeholder || t('core.component.table.quick-search.placeholder');
   return (
-    <div className="sd-table__search-bar" role="search" aria-label={placeholder}>
+    <div
+      className="sd-table__search-bar"
+      role="search"
+      aria-label={placeholder}
+      data-mobile={mobile || undefined}
+    >
       {session.keyword && (
         <div className="sd-table__keyword">
           <SdSearchField
@@ -442,7 +471,8 @@ export function TableSearchBar({ session, autoId }: { session: TableFilterSessio
           />
         </div>
       ))}
-      <FilterActions actions={session.actions} autoId={autoId || undefined} />
+      {!mobile && <FilterActions actions={session.actions} autoId={autoId || undefined} />}
+      {end && <div className="sd-table__search-right">{end}</div>}
     </div>
   );
 }

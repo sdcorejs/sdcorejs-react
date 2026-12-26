@@ -1,5 +1,8 @@
 // The table: links, the setup window, stored choices, grouped columns, details and commands.
 
+import { readFileSync } from 'node:fs';
+import Excel from 'exceljs';
+
 /** These scenarios run outside the page and drive it with Playwright. */
 export const driven = true;
 
@@ -684,10 +687,265 @@ export const scenarios = {
       await page.locator('[data-autoid*="-expand-"]').count(),
     ]);
   },
+
+  async files(all) {
+    const { page, step, show, events } = all;
+    const { visit, settled } = tools(all);
+    /** The text of a CSV file, or the cells of a workbook. */
+    const save = async (press) => {
+      const waiting = page.waitForEvent('download', { timeout: 6000 }).catch(() => null);
+      await press();
+      const file = await waiting;
+      if (!file) return null;
+      const path = await file.path();
+      const name = file.suggestedFilename().replace(/[\d_-]{6,}/, '#');
+      if (name.endsWith('.csv')) return [name, readFileSync(path, 'utf8')];
+      const book = new Excel.Workbook();
+      await book.xlsx.load(readFileSync(path));
+      return [
+        name,
+        book.worksheets.map((sheet) => [
+          sheet.name,
+          sheet.getSheetValues().map((row) => row?.slice(1)),
+          sheet.columns?.map((column) => Math.round(column.width ?? 0)),
+        ]),
+      ];
+    };
+    const tool = (name) => page.locator('#stage').getByRole('button', { name }).first();
+    const pick = (name) => async () => {
+      await tool(/Xuất/).click();
+      await page
+        .getByRole('menuitem', { name })
+        .or(page.locator('.cdk-overlay-container').getByText(name))
+        .first()
+        .click();
+    };
+    const own = { filter: { hideInlineFilter: true }, columns: { quantity: { export: { disabled: true } } } };
+    for (const kind of ['flat', 'tree', 'server']) {
+      await visit(show, { option: { kind, export: { visible: 'ALL', fileName: 'Đơn' }, ...own } });
+      await events();
+      await step(kind + ': csv', save(pick(/CSV/i)));
+      await step(kind + ': excel', save(pick(/excel/i)));
+      await step(kind + ': requests', events());
+    }
+    await visit(show, {
+      option: {
+        export: { type: 'default', visible: 'CSV', maxItemsPerRequest: 10, batch: 2, mapped: true },
+        ...own,
+      },
+    });
+    await events();
+    await step('batches', [await save(() => tool(/Xuất/).click()), await events()]);
+    await visit(show, { option: { export: { visible: 'CSV', max: 24 }, ...own } });
+    await events();
+    await tool(/Xuất/).click();
+    // The words before the text are the title of the message, or a label for screen readers.
+    await step(
+      'above the limit',
+      page
+        .getByText(/Không thể xuất/)
+        .last()
+        .innerText()
+        .then((text) => text.replace(/^Cảnh báo:?\s*/, '')),
+    );
+    await step('no request', events());
+    await visit(show, { option: { export: { type: 'custom' }, ...own } });
+    await events();
+    await tool(/Xuất/).click();
+    await settled();
+    await step('an export of the application', events());
+  },
+
+  async reading(all) {
+    const { page, step, show, events, wait } = all;
+    const { visit, rows, settled } = tools(all);
+    const option = { slow: 900, reload: { visible: true }, style: { rows: true, maxHeight: '180px' } };
+    await visit(show, { option });
+    await settled();
+    await step('the first rows', [await rows(), await events()]);
+    const next = page.getByRole('button', { name: /Trang sau|Trang tiếp|Trang kế/ });
+    await next.click();
+    await wait(300);
+    await step('the last rows stay', rows());
+    await settled();
+    await settled();
+    await step('the next page', [await rows(), await events()]);
+    await page.locator('#stage').getByRole('button', { name: 'Tải lại' }).click();
+    await settled();
+    await settled();
+    await settled();
+    await step('the same page again', [await rows(), await events()]);
+    await step(
+      'the rows',
+      page.evaluate(() =>
+        [...document.querySelectorAll('#stage tbody tr')]
+          .filter((row) => /DH-\d/.test(row.textContent))
+          .map((row) => getComputedStyle(row).color),
+      ),
+    );
+    await step(
+      'the height',
+      page.evaluate(() =>
+        [...document.querySelectorAll('#stage *')]
+          .filter(
+            (node) =>
+              /auto|scroll/.test(getComputedStyle(node).overflowY) &&
+              node.scrollHeight > node.clientHeight + 9,
+          )
+          .map((node) => node.getBoundingClientRect().height),
+      ),
+    );
+  },
+
+  async slots(all) {
+    const { page, step, show, events, wait } = all;
+    const { visit, rows, settled } = tools(all);
+    const press = async (name) => {
+      await page.locator('#stage').getByRole('button', { name, exact: true }).click();
+      await settled();
+    };
+    const state = async () => [
+      await page.locator('#own-state').allTextContents(),
+      await page.locator('#stage [role=alert]').count(),
+      await rows(),
+      await events(),
+    ];
+    const option = {
+      answers: ['fail', 'empty'],
+      commands: [{ title: 'Sửa', icon: 'edit' }],
+      filter: filter(),
+      paginate: { pageSize: 5, pages: [5, 10] },
+    };
+    await visit(show, { option, slots: true });
+    await wait(500);
+    await step('a failed read', state());
+    await press('Tạo đơn');
+    await step('the action', state());
+    await press('Đọc lại');
+    await step('no rows', state());
+    await press('Tạo đơn');
+    await step('the action without rows', state());
+    await press('Của tôi');
+    await press('Thêm dòng');
+    await step(
+      'the content of the page',
+      page.evaluate(() => [
+        !!document.evaluate("//button[text()='Của tôi']/ancestor::*[@role='search']", document).iterateNext(),
+        !!document.evaluate("//button[text()='Thêm dòng']/ancestor::th", document).iterateNext(),
+      ]),
+    );
+    await visit(show, {
+      option: { ...option, answers: [], filter: filter({ mode: 'query-bar' }) },
+      slots: true,
+    });
+    await settled();
+    await press('Của tôi');
+    await step('the query bar', state());
+  },
+
+  async phone(all) {
+    const { page, step, show, events } = all;
+    const { visit, settled } = tools(all);
+    await page.setViewportSize({ width: 390, height: 844 });
+    const text = (locator) =>
+      locator.evaluateAll((nodes) =>
+        nodes
+          .filter((node) => node.checkVisibility())
+          .map((node) => {
+            const copy = node.cloneNode(true);
+            for (const icon of copy.querySelectorAll('mat-icon, sd-icon, svg, [aria-hidden=true]'))
+              icon.remove();
+            return copy.textContent.replace(/\s+/g, ' ').trim();
+          }),
+      );
+    const cards = async () =>
+      (await text(page.locator('#stage').getByRole('listitem').filter({ hasText: /DH-/ })))
+        // The Angular page has a template for details, so its cards have the button too.
+        .map((card) => card.replace(/ |Chi tiết$/g, '').replace(/(\d)[.,](?=\d)/g, '$1'));
+    const sheet = page.getByRole('dialog').last();
+    const press = async (name, where = page.locator('#stage')) => {
+      await where.getByRole('button', { name }).first().click();
+      await settled();
+    };
+    const gone = async () => (await text(page.getByRole('dialog'))).length === 0;
+    const option = {
+      kind: 'flat',
+      mobile: { card: {} },
+      commands: {},
+      config: { visible: true },
+      export: { visible: 'ALL' },
+      filter: { search: { containFields: ['code'], placeholder: 'Tìm đơn' } },
+    };
+    await visit(show, { option });
+    await step('the cards', cards());
+    await press(/Sắp xếp/);
+    await step('the sort sheet', [
+      (await sheet.getByRole('radio').count()) > 0,
+      await text(sheet.getByRole('heading')),
+    ]);
+    await sheet.getByText('Đơn giá', { exact: true }).click();
+    await settled();
+    await step('sorted', [await cards(), await gone()]);
+    await press(/Bộ lọc/);
+    await step('the filters', [
+      await text(sheet.getByRole('heading')),
+      (await text(sheet.getByRole('button'))).filter((name) => /Tất cả/.test(name)).length,
+    ]);
+    await press(/Trạng thái/, sheet);
+    await sheet.getByText('Đã gửi', { exact: true }).click();
+    await press(/Xong/, sheet);
+    await step('nothing applies yet', [
+      // React hides the page behind a sheet from screen readers.
+      await page.locator('#stage').getByText(/^DH-/).count(),
+      await page.getByText('1 đang lọc').count(),
+    ]);
+    await press(/Áp dụng/, sheet);
+    await step('applied', [await cards(), await gone()]);
+    await press(/Bộ lọc/);
+    await page.goBack();
+    await settled();
+    await step('back closes the sheet', [await gone(), await cards()]);
+    await events();
+    await press(/^Thao tác.*DH-3/);
+    await step('the commands of a card', [
+      // The title is a heading only in React.
+      await text(sheet.getByRole('heading').last()),
+      (await text(sheet.getByRole('button'))).filter((name) => /Sửa|In phiếu|Xoá|Ẩn/.test(name)),
+    ]);
+    await press(/Sửa/, sheet);
+    await step('a command', [await events(), await gone()]);
+    await visit(show, {
+      option: { ...option, commands: undefined, selector: { visible: true, actions: [] } },
+    });
+    await page.locator('#stage').getByRole('checkbox').first().click();
+    await settled();
+    await step('selected', [await events(), await page.getByText(/Đã chọn 1/).count()]);
+    await visit(show, {
+      option: { ...option, mobile: { card: { title: 'nope', highlight: undefined, maxFields: 1 } } },
+    });
+    await step('fields below a button', cards());
+  },
 };
 
 /** Differences on purpose. */
 export function accept(result) {
+  result.accept(
+    'files',
+    'The request for the rows of a file tells the shown columns in React too, as each other request does.',
+    (input, angular, react) =>
+      react.replaceAll('"columns":["code","customer","price","quantity","state"],', '') === angular,
+  );
+  result.accept(
+    'reading',
+    'Angular leaves `fromSource` out for the first read and for another page. React tells RELOAD and PAGING.',
+    (input, angular, react) =>
+      angular === react.replace(/\["reload",\[5,"(RELOAD|PAGING)"\]\]/, '["reload",[5,null]]'),
+  );
+  result.accept(
+    'reading',
+    'Angular never passes `index` to `rowCss`, although its type has one. React does.',
+    (input, angular) => input === 'the rows' && angular.includes('rgb(1, 2, 3)'),
+  );
   result.accept(
     'setup',
     'React clears a width that is not a positive number. Angular uses none and leaves the text in the field.',

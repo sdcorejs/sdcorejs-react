@@ -29,7 +29,7 @@ const navigate = (url: string) => history.pushState(null, '', url);
 const layout = ({ panels }: lib.SplitterLayoutState) =>
   panels.map(({ id, size, unit, collapsed }) => [id, Math.round(size * 1000) / 1000, unit, collapsed]);
 
-function Table({ option: own, sync }: Props) {
+function Table({ option: own, sync, slots }: Props) {
   const option = useMemo(() => {
     const built = tableOption(own ?? {}, on);
     if (built.expand)
@@ -38,9 +38,32 @@ function Table({ option: own, sync }: Props) {
           {item.code}: {data}
         </p>
       );
+    if (slots)
+      built.command = {
+        ...built.command,
+        header: () => <button onClick={() => on('add')}>Thêm dòng</button>,
+      };
     return built as unknown as lib.SdTableOption<Props>;
-  }, [own]);
-  return <lib.SdTable option={option} autoId="demo" syncQueryParams={sync} />;
+  }, [own, slots]);
+  return (
+    <lib.SdTable
+      option={option}
+      autoId="demo"
+      syncQueryParams={sync}
+      searchRight={slots && <button onClick={() => on('mine')}>Của tôi</button>}
+      renderState={
+        slots &&
+        (({ state, retry, action }) => (
+          <>
+            <p id="own-state">{state}</p>
+            <button onClick={retry}>Đọc lại</button>
+            <button onClick={action}>Tạo đơn</button>
+          </>
+        ))
+      }
+      onDataStateAction={() => on('state action')}
+    />
+  );
 }
 
 function Tree({ option: own }: Props) {

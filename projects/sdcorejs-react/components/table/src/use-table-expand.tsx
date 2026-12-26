@@ -1,5 +1,5 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/table.component.ts, onExpand), MIT.
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Button } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { useOptionalSdServices } from '../../../services/provider.js';
@@ -11,6 +11,18 @@ import type { SdTableOption } from './table.types.js';
 
 type Opened<T> = ReadonlyMap<TableRow<T>, { loading: boolean; data?: unknown }>;
 
+/** Details of one row on a phone card. */
+export interface RowDetails {
+  button?: {
+    open: boolean;
+    loading: boolean;
+    disabled: boolean;
+    label: string;
+    autoId?: string;
+    toggle: () => void;
+  };
+  content?: ReactNode;
+}
 /**
  * Details below the rows. The state belongs to a row that was read: a local row stays open while the table sorts or turns
  * the page, and a new read closes the rows.
@@ -73,27 +85,39 @@ export function useTableExpand<T>(
 
   if (!expand) return {};
   const shown = rows.filter((row) => expand.always || opened.get(row)?.loading === false);
+  function button(row: TableRow<T>) {
+    const state = opened.get(row);
+    return {
+      open: !!state && !state.loading,
+      loading: !!state?.loading,
+      disabled: !!expand?.disabled?.(row.item),
+      label: t('core.component.table.mobile.expand-row', { row: label(row) }),
+      autoId: autoId ? autoId + '-expand-' + row.key.slice(row.key.indexOf(':') + 1) : undefined,
+      toggle: () => void toggle(row),
+    };
+  }
+  // The template never runs without its data.
+  const content = (row: TableRow<T>) =>
+    shown.includes(row) ? expand.templateRef({ item: row.item, data: opened.get(row)?.data }) : null;
   const column: RowColumn<T> = {
     key: 'expand',
     width: 48,
     title: '',
     align: 'center',
     render: (_, { row }) => {
-      const state = opened.get(row);
-      const open = !!state && !state.loading;
-      const name = t('core.component.table.mobile.expand-row', { row: label(row) });
+      const { open, loading, disabled, label: name, autoId: id, toggle: press } = button(row);
       return (
         <Button
           type="text"
           className="sd-table__expand"
           icon={open ? <GlyphChevronUp /> : <GlyphChevronDown />}
-          loading={!!state?.loading}
-          disabled={!!expand.disabled?.(row.item)}
+          loading={loading}
+          disabled={disabled}
           aria-expanded={open}
           aria-label={name}
           title={name}
-          data-autoid={autoId ? autoId + '-expand-' + row.key.slice(row.key.indexOf(':') + 1) : undefined}
-          onClick={() => void toggle(row)}
+          data-autoid={id}
+          onClick={press}
         />
       );
     },
@@ -104,11 +128,12 @@ export function useTableExpand<T>(
       showExpandColumn: false,
       expandedRowKeys: shown.map((row) => row.key),
       expandedRowClassName: () => 'sd-table__details',
-      // Ant Design keeps the row of closed details. The template never runs without its data.
-      expandedRowRender: (line: TableLine<T>) =>
-        line.kind === 'row' && shown.includes(line.row)
-          ? expand.templateRef({ item: line.row.item, data: opened.get(line.row)?.data })
-          : null,
+      // Ant Design keeps the row of closed details.
+      expandedRowRender: (line: TableLine<T>) => (line.kind === 'row' ? content(line.row) : null),
     },
+    details: (row: TableRow<T>): RowDetails => ({
+      button: expand.always ? undefined : button(row),
+      content: content(row),
+    }),
   };
 }

@@ -41,6 +41,7 @@ function begin<T, S extends TableStart<T>>(option: SdTableOption<T>, ready: bool
     request,
     /** The values of the last read. A filter stored without a read changes `request` only. */
     read: request,
+    /** Counts the times the rows were asked for again. */
     revision: 0,
     retry: undefined as SdTableFilterRequest<T> | undefined,
   };
@@ -145,7 +146,9 @@ export function useTableData<T extends object, S extends TableStart<T>>(
     };
   }, [load, ready, option, remote, retry, keyOf, search, dateTime]);
 
-  const current = result?.load === load ? result : undefined;
+  const settled = result?.load === load;
+  // The rows on screen stay until the next ones are here. Another table, or a failed read, takes them away.
+  const current = settled || (result?.page && result.load.option === option) ? result : undefined;
   const [moved, setMoved] = useState<Moved<T>>();
   const order = current && moved?.result === current ? moved : undefined;
   const source = order?.source ?? current?.page?.rows;
@@ -158,8 +161,10 @@ export function useTableData<T extends object, S extends TableStart<T>>(
   }, [current, source, option, read, search, dateTime]);
   const own = order?.read === read ? order.rows : undefined;
   const page = useMemo(() => (plain && own ? { ...plain, rows: own } : plain), [plain, own]);
+  // A server table shows the last answer. A local one filters and sorts it for the values of now.
+  const asked = option.type === 'server' && current ? (current.load.request ?? read) : read;
   /** Stays the same while the user only moves rows. */
-  const view = useMemo(() => ({ current, read }), [current, read]);
+  const view = useMemo(() => ({ current, asked }), [current, asked]);
   /** Show the rows of the page in another order. A local table swaps their places among all its rows as well. */
   function reorder(rows: TableRow<T>[]) {
     if (!current || !source || !page) return;
@@ -212,15 +217,21 @@ export function useTableData<T extends object, S extends TableStart<T>>(
         : { ...state, request, read: { ...state.read, visibledColumns: columns }, retry: undefined };
     });
   }
-  function reload(first = false) {
+  /** `filtered`: the first page when a stored filter was not read yet. */
+  function reload(first: boolean | 'filtered' = false) {
     reads.current++;
     setQuery((state) => {
-      const next = first ? { ...state.request, pageNumber: 0 } : state.request;
+      const { request: values, read: before } = state;
+      const unread =
+        values.rawColumnFilter !== before.rawColumnFilter ||
+        values.columnOperator !== before.columnOperator ||
+        values.search !== before.search;
+      const next = first === true || (first && unread) ? { ...values, pageNumber: 0 } : values;
       return { ...state, request: next, read: next, revision: state.revision + 1, retry: undefined };
     });
   }
   function retryRead() {
-    if (current?.state.status === 'error')
+    if (settled && current?.state.status === 'error')
       setQuery({ ...query, retry: current.failed, revision: revision + 1 });
   }
   return {
@@ -228,6 +239,12 @@ export function useTableData<T extends object, S extends TableStart<T>>(
     view,
     /** The read the rows come from. */
     source: current,
+    /** Every row of that read. */
+    rows: source,
+    /** The rows before the first one on screen. */
+    offset: asked.pageNumber * asked.pageSize,
+    /** Another number means that the rows were asked for again, and not for another page, sort or filter. */
+    revision: current?.load.revision,
     prepare,
     reorder,
     request,
@@ -238,7 +255,7 @@ export function useTableData<T extends object, S extends TableStart<T>>(
     show,
     writeFilter,
     reads: () => reads.current,
-    readState: current?.state ?? loading,
+    readState: settled ? current!.state : loading,
     copy: () => copyRequest(request),
     retryRead,
     reload,
