@@ -94,6 +94,12 @@ export function usePdfLayout({
   useLayoutEffect(() => {
     latest.current = { layout, page, mode, onPage, onZoom };
   });
+  /** Tells a new page once, also when the scroll event arrives before the next render. */
+  function turnTo(next: number) {
+    if (next === latest.current.page) return;
+    latest.current.page = next;
+    latest.current.onPage(next);
+  }
   const anchor = useRef<Anchor>(undefined);
   /** A page someone asked for stays the current one until the document moves. */
   const asked = useRef<{ page: number; top: number }>(undefined);
@@ -130,7 +136,7 @@ export function usePdfLayout({
   /** Reads what is visible. */
   const follow = useCallback(() => {
     const target = stage.current;
-    const { layout, page, mode, onPage } = latest.current;
+    const { layout, mode } = latest.current;
     if (!target || !layout.places.length) return;
     const { scrollTop, clientHeight } = target;
     const last = layout.places.length - 1;
@@ -144,8 +150,7 @@ export function usePdfLayout({
     setRange((old) => (old[0] === from && old[1] === to ? old : [from, to]));
     if (mode !== 'continuous') return;
     if (asked.current && Math.abs(asked.current.top - scrollTop) > 2) asked.current = undefined;
-    const now = asked.current?.page ?? layout.places[placeAt(scrollTop + clientHeight / 2)]!.number;
-    if (now !== page) onPage(now);
+    turnTo(asked.current?.page ?? layout.places[placeAt(scrollTop + clientHeight / 2)]!.number);
   }, [stage]);
 
   // The size of the viewer.
@@ -204,7 +209,7 @@ export function usePdfLayout({
   function show(number: number) {
     const next = clamp(Math.trunc(number) || 1, 1, Math.max(1, total));
     hold(next);
-    if (next !== page) onPage(next);
+    turnTo(next);
     follow();
   }
   function zoomBy(step: number, at?: { left: number; top: number }) {
