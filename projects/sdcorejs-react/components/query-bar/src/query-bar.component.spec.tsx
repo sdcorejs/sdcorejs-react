@@ -1,9 +1,10 @@
 import '@testing-library/jest-dom/vitest';
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
-import { SdQueryBar } from './query-bar.component.js';
+import { SdQueryBar, type SdQueryBarRef } from './query-bar.component.js';
 import type { SdQueryBarOption, SdQueryField } from './query-bar.model.js';
 import { queryChipValueText } from './query-bar-chip-text.js';
 
@@ -116,6 +117,50 @@ it('applies a saved filter from the Search menu', async () => {
       expect.objectContaining({ filters: [{ field: 'status', operator: 'IN', data: ['paid'] }] }),
     ),
   );
+});
+
+it('starts another chip of a field and tells the required fields from outside', async () => {
+  const ref = createRef<SdQueryBarRef>();
+  const onApply = vi.fn();
+  const required = { ...fields[0]!, required: true };
+  render(
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <SdQueryBar
+        ref={ref}
+        option={{
+          fields: [required, ...fields.slice(1)],
+          filters: [{ field: 'qty', operator: 'EQUAL', data: 1 }],
+          search: 'blue',
+          showSearch: true,
+          onApply,
+        }}
+      />
+    </SdCoreProvider>,
+  );
+  expect(ref.current!.invalidFields()).toEqual([required]);
+  act(() => ref.current!.addFilter(fields[2]!));
+  const dialog = await screen.findByRole('dialog', { name: 'Filter by Quantity' });
+  const user = userEvent.setup();
+  await user.type(within(dialog).getByRole('textbox'), '5');
+  await user.click(within(dialog).getByRole('button', { name: 'Apply' }));
+  const quantities = () =>
+    ref.current!.query.filters.filter((filter) => 'field' in filter && filter.field === 'qty');
+  await waitFor(() => expect(quantities()).toMatchObject([{ data: 1 }, { data: 5 }]));
+  act(() => ref.current!.clearAll());
+  expect(quantities()).toEqual([]);
+  expect(ref.current!.query.search).toBe('blue');
+  expect(onApply).not.toHaveBeenCalled();
+});
+
+it('says in an empty chip what it means', () => {
+  setup({
+    fields: [
+      { ...fields[0]!, pinned: true },
+      { ...fields[2]!, required: true },
+    ],
+  });
+  expect(screen.getByRole('button', { name: /^Name/ })).toHaveTextContent('All');
+  expect(screen.getByRole('button', { name: /^Quantity/ })).toHaveTextContent('Select value');
 });
 
 it('writes chip values as Angular does', () => {

@@ -369,6 +369,8 @@ export interface SdTableFilterRequest<T = unknown> {
   pageSize: number;
   orderBy?: NestedKeyOf<T> | '';
   orderDirection?: Order<T>['direction'];
+  /** The rows are for a file, not for the screen. */
+  isExported?: boolean;
   /** The columns on screen in their order, without group headers. */
   visibledColumns?: SdTableColumnNormal<T>[];
 }

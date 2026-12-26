@@ -131,6 +131,16 @@ describe('manifest', () => {
   ])('rejects invalid claims %j', (override) =>
     expect(audit([{ ...item, ...override }]).length).toBeGreaterThan(0),
   );
+  it('accepts what React leaves out on purpose, with its reason', () => {
+    const verified = {
+      ...item,
+      ...{ implementationStatus: 'Verified', angularBaseline: angular.sha },
+      ...{ apiParity: 'Verified', behaviorParity: 'Verified', missingProperties: [] },
+    };
+    expect(audit([{ ...verified, leftOutProperties: { size: 'Material only' } }])).toEqual([]);
+    expect(audit([{ ...verified, leftOutProperties: { size: ' ' } }])).not.toEqual([]);
+    expect(audit([{ ...verified, leftOutProperties: { model: 'It is there' } }])).not.toEqual([]);
+  });
   it('rejects duplicate and missing identities', () => {
     expect(audit([])).toContainEqual(expect.stringContaining('missing mapping'));
     expect(audit([item, item])).toContainEqual(expect.stringContaining('duplicate mapping'));

@@ -100,6 +100,25 @@ it('suppresses zero links and uses the full localized stat value in names', () =
   expect(screen.getByRole('link', { name: 'Total, 123,456' })).toHaveAttribute('href', '/items/5?q=all');
   expect(screen.getByText('123K')).toBeVisible();
 });
+it('says how a number changed, that it is missing, and that it is loading', () => {
+  const card = (props: object) => (
+    <SdCoreProvider configuration={{ language: 'en' }}>
+      <SdCard
+        content={{ layout: 'stat', data: { label: 'Total', value: 5, delta: { value: 13 } } }}
+        {...props}
+      />
+    </SdCoreProvider>
+  );
+  const { container, rerender } = render(card({}));
+  const delta = container.querySelector('.sd-card__delta')!;
+  expect(delta).toHaveTextContent(/^13$/);
+  expect(delta.querySelector('.sd-glyph--arrow-up')).toHaveAttribute('aria-hidden', 'true');
+  rerender(card({ error: true }));
+  expect(container).toHaveTextContent("Total — Couldn't loadRetry");
+  rerender(card({ loading: true }));
+  expect(screen.getByRole('group', { name: 'Total, Loading' })).toBeVisible();
+  expect(screen.queryByRole('heading')).toBeNull();
+});
 it('separates file actions and retry from card activation', () => {
   const retry = vi.fn(),
     click = vi.fn();

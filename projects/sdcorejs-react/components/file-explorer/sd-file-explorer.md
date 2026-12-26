@@ -153,4 +153,5 @@ it to change it.
 - After a user opens a folder, the focus stays in the list. In Angular it goes back to the top of the page.
 - A narrow row has two lines for the name, and moving is in the drawer with the other actions. Angular keeps the button in
   the row. On a touch screen a name cannot be dragged, so that a long press scrolls or selects as usual.
+- The empty cell above the buttons of the rows is not a column header.
 - An icon can be a name or a React node.

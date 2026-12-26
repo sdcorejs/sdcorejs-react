@@ -139,5 +139,7 @@ The ref has `page`, `totalPages`, `zoom`, `goToPage`, `nextPage`, `prevPage`, `z
 - The viewer does not take the focus on its own. Set `autoFocus`.
 - PDF.js 6 instead of 4, and the application gives the address of the worker. Angular has the worker inside its package.
 - `↑`, `↓` and `Space` scroll the document at once, and the arrow keys walk through the small pages.
+- `onZoomChange` runs once per zoom, and the first page is no `onPageChange`. A search starts at the page in view. An
+  entry of the contents says its page.
 - Another image can be reached with a swipe, and two fingers zoom an image.
 - A broken video says whether the browser cannot play the format or the file did not arrive.

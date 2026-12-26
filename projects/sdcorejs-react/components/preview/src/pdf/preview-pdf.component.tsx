@@ -69,6 +69,11 @@ function plainUrl(source: PdfSource | undefined): string | undefined {
   if (!source || typeof source !== 'object' || !('url' in source)) return undefined;
   return source.httpHeaders || source.withCredentials ? undefined : source.url;
 }
+/** The bytes that were given, for a file that PDF.js cannot read. */
+function bytesOf(source: PdfSource | undefined) {
+  if (!source || typeof source === 'string' || 'url' in source) return undefined;
+  return ('data' in source ? source.data : source) as Blob | ArrayBuffer | Uint8Array<ArrayBuffer>;
+}
 const urlOf = (source: PdfSource | undefined) =>
   typeof source === 'string' ? source : source && 'url' in source ? source.url : '';
 function nameInUrl(url: string) {
@@ -227,14 +232,18 @@ export function SdPreviewPdf({
     window.clearTimeout(typing.current);
     if (!composing) typing.current = window.setTimeout(() => void runSearch(value), 200);
   }
+  function focusField() {
+    field.current?.focus();
+    field.current?.select();
+  }
+  // At once, so the letters typed right after Ctrl+F reach the field.
+  useLayoutEffect(() => {
+    if (finding) focusField();
+  }, [finding]);
   function openSearch() {
     if (!pdf) return;
     setFinding(true);
-    // The field is there after this event.
-    window.setTimeout(() => {
-      field.current?.focus();
-      field.current?.select();
-    });
+    focusField();
   }
   function clearSearch() {
     window.clearTimeout(typing.current);
@@ -262,6 +271,7 @@ export function SdPreviewPdf({
   }, [search]);
 
   const given = isLoader(source) ? resolved : (source ?? undefined);
+  const raw = bytesOf(given);
   const file = given instanceof File ? given.name : nameInUrl(urlOf(given));
   const name = title || pdf?.served || file || pdf?.meta.title || text('title');
   function filename() {
@@ -278,7 +288,7 @@ export function SdPreviewPdf({
     const saved = filename();
     try {
       if (pdf) SdUtilities.download(new File([await asBlob()], saved, { type: 'application/pdf' }), saved);
-      else if (given instanceof Blob) SdUtilities.download(new File([given], saved), saved);
+      else if (raw) SdUtilities.download(new File([raw], saved), saved);
       else if (url && sdIsSafeResourceUrl(url)) SdUtilities.download(url, saved);
       else return false;
     } catch (error) {
@@ -737,13 +747,11 @@ export function SdPreviewPdf({
                   <button type="button" data-autoid={part('retry')} onClick={retry}>
                     <GlyphRefreshCw /> {text('error.retry')}
                   </button>
-                  {downloadable &&
-                    error.error.reason !== 'network' &&
-                    (given instanceof Blob || !!plainUrl(given)) && (
-                      <button type="button" data-autoid={part('download')} onClick={() => void download()}>
-                        <GlyphDownload /> {text('error.download-raw')}
-                      </button>
-                    )}
+                  {downloadable && error.error.reason !== 'network' && (!!raw || !!plainUrl(given)) && (
+                    <button type="button" data-autoid={part('download')} onClick={() => void download()}>
+                      <GlyphDownload /> {text('error.download-raw')}
+                    </button>
+                  )}
                 </div>,
               )}
             {pdf && texts && layout.ready && (

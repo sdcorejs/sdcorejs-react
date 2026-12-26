@@ -176,6 +176,27 @@ describe('SdPreviewPdf', () => {
     expect(document.querySelectorAll('[data-pdf-page]')).toHaveLength(1);
   });
 
+  it('has the focus in the search field before the next key', async () => {
+    show({ source: file(), initialZoom: 1 });
+    await pageField();
+    fireEvent.keyDown(viewer(), { key: 'f', ctrlKey: true });
+    const field = screen.getByRole('search').querySelector('input')!;
+    expect(field).toHaveFocus();
+    viewer().focus();
+    fireEvent.keyDown(viewer(), { key: 'f', ctrlKey: true });
+    expect(field).toHaveFocus();
+  });
+
+  it('tells a page once while the pages scroll', async () => {
+    const onPageChange = vi.fn();
+    const { ref } = show({ source: file(), initialZoom: 1, onPageChange });
+    await pageField();
+    act(() => ref.current!.goToPage(3));
+    fireEvent.scroll(viewer());
+    act(() => ref.current!.prevPage());
+    expect(onPageChange.mock.calls.flat()).toEqual([3, 2]);
+  });
+
   it('draws only the pages near the visible part', async () => {
     fake.pages = Array.from({ length: 200 }, (_, index) => page('Page ' + index));
     show({ source: file(), initialZoom: 1 });
@@ -375,6 +396,16 @@ describe('SdPreviewPdf', () => {
     expect(await ref.current!.download()).toBe(false);
     expect(part('download')).not.toBeInTheDocument();
     expect(part('open-new-tab')).not.toBeInTheDocument();
+  });
+
+  it('saves the bytes of a file that does not open', async () => {
+    const save = vi.spyOn(SdUtilities, 'download').mockImplementation(() => {});
+    fake.failures = [named('InvalidPDFException', 'No PDF')];
+    const { ref } = show({ source: { data: new Uint8Array([1, 2, 3]) }, title: 'report' });
+    await userEvent.click(await screen.findByRole('button', { name: 'Download original' }));
+    const saved = save.mock.calls[0]![0] as File;
+    expect([saved.name, saved.size]).toEqual(['report.pdf', 3]);
+    expect(await ref.current!.download()).toBe(true);
   });
 
   it('moves controls into the menu when there is little room', async () => {

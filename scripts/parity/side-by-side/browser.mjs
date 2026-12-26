@@ -46,8 +46,6 @@ function backend(request, response, log) {
     request.socket.once('close', () => (entry.closed ??= !response.writableEnded));
     setTimeout(() => {
       if (response.destroyed) return;
-      // The browser itself repeats a 408 on a connection that it has used before.
-      response.shouldKeepAlive = false;
       response.statusCode = status && entries.length <= Number(times) ? Number(status) : 200;
       if (answer === undefined) return json({ n: entries.length, ...entry });
       response.setHeader('content-type', type ?? 'application/json');
@@ -59,6 +57,8 @@ function backend(request, response, log) {
 async function serve(folder) {
   const log = new Map();
   const server = createServer((request, response) => {
+    // The browser itself repeats a 408 on a connection that it has used before, for a file or for the log.
+    response.shouldKeepAlive = false;
     if (/^\/(api|log)\//.test(request.url)) return backend(request, response, log);
     const path = normalize(decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
     const file = join(folder, path === '/' || path === '\\' ? 'index.html' : path);

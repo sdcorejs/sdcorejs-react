@@ -105,6 +105,11 @@ Sample screens, ported from the same commit:
 - An `SdTab` without content has no panel, for tabs that choose something shown elsewhere.
 - Links of `SdCard` (`link`), `SdView` and a viewed `SdRadio` open with the router of `SdNavigationProvider`, as in Angular. Another site opens in a new tab.
 - A field with `hideInlineError` keeps its height when its error shows.
+- `SdPreviewPdf` tells each page once while its pages scroll, and saves the bytes of a file that does not open. Letters typed right after Ctrl+F reach the search field.
+- A number card of `SdCard` says that its value did not load. A loading card has no empty heading, and no longer shrinks to a line where cards fit their content.
+- `items` of `SdTable` gets `isExported: true` when the rows are for a file.
+- A single choice of `SdSelect` keeps its place in a list that fits `limit`. It no longer jumps to the top.
+- `applySelection()` and `cancel()` of `SdTreeSelect` give the focus back to the field.
 
 Also added since `1.0.0-beta.0`:
 

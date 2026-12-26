@@ -45,7 +45,7 @@ Check HTML on the server as well. A browser check does not protect other clients
 | `upload(option)` | Open the file picker. Null after cancel. A refused file rejects. |
 | `download(fileOrUrl, name)` | Save a file, or open an external address. An unsafe address is ignored. |
 | `downloadBlob`, `copyToClipboard` | Save a blob, copy text |
-| `allWithPaging(load, pageSize)` | Read pages of 1000 rows until all rows have arrived |
+| `allWithPaging(load, pageSize)` | Read pages of 1000 rows until all rows have arrived. Rows with a `total` of 0 are kept; Angular drops them |
 | `changeAliasLowerCase` | Lower case text without accents and punctuation |
 | `randomId`, `generateUuid`, `hash` | Keys. `hash` is not for passwords or signatures. |
 | `parseQueryParams`, `getNestedValue` | Read a query string, read a value by a path |

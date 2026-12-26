@@ -120,10 +120,16 @@ it('reads the pages of a server in the size and the batches of the option', asyn
 });
 
 it('takes the rows of export.items, and writes nothing above the limit', async () => {
-  const own = vi.fn(async () => ({ items: [rows[0]!], total: 1 }));
+  const own = vi.fn<(request: object) => Promise<{ items: typeof rows; total: number }>>(async () => ({
+    items: [rows[0]!],
+    total: 1,
+  }));
   const table = await setup({ ...option, export: { visible: 'EXCEL', items: own } });
   await act(() => table.exportExcel());
   expect(file().items).toHaveLength(1);
+  // The source can answer a file in another way than the screen.
+  expect(own.mock.lastCall![0]).toMatchObject({ pageNumber: 0, isExported: true });
+  expect(table.getFilterRequest()).not.toHaveProperty('isExported');
 });
 
 it('tells the user that there are too many rows', async () => {

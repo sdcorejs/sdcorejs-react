@@ -45,4 +45,6 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 ## Renderer milestone
 
+[The last check](checkpoints/P07-RECONCILIATION.md) completes P06-001 to P06-016, P06-019 and P06-020. P06-017 (table) and P06-018 (tree) are ported and compared, and wait for the review of the owner.
+
 [P06 readers](checkpoints/P06-READERS.md) combines P06-002 through P06-004 and P06-008 in a limited renderer. It exercises local table selection, sorting and filtering on two viewport sizes. Deterministic tests cover server reads, lazy trees and stale results. Keep package reviews open for the advanced table columns, personalization, mobile cards, editing, commands and search listed in the feature contracts.

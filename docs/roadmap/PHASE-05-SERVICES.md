@@ -53,6 +53,8 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 ## Request and persistence scope
 
+[The last check](checkpoints/P07-RECONCILIATION.md) completes P05-010, P05-025 and P05-028. The request options of HttpClient and the color ramps are accepted differences.
+
 [The task service](checkpoints/P04-STRUCTURE.md) implements P05-020 for polling, server-sent events and manual progress, and P05-012, P05-016, P05-021 and P05-022. The provider shows messages and questions, which covers their part of P05-004. Injection tokens, the router guard and the form adapter have Angular-only decisions. P05-018 is complete, because it holds internal helpers for the Angular router.
 
 [The helpers](checkpoints/P05-HELPERS.md) implement P05-005 to P05-008, P05-014, P05-025, P05-027 and P05-028, and the types of P05-026. They also record the Angular-only tokens of P05-010, P05-011, P05-017 and P05-019. P05-023 is complete, because its only export holds positions for Angular overlays.

@@ -24,7 +24,7 @@ function Airport() {
 }
 ```
 
-Ant manages focus and popup placement. SD renders virtual rows in the popup slot. Search is internal until an option is chosen. The retry action sits inside the open popup or beside the closed field. The add action stays beside the editor. Angular projection and exact Material key handling remain partial. Replace the loader or change `cacheChecksum` when the source changes.
+The list loads when the field opens. A value that is not in it shows its key. Ant manages focus and popup placement. SD renders virtual rows in the popup slot. Search is internal until an option is chosen. The retry action sits inside the open popup or beside the closed field. The add action stays beside the editor. Angular projection and exact Material key handling remain partial. Replace the loader or change `cacheChecksum` when the source changes.
 
 ## Labels from asynchronous search
 

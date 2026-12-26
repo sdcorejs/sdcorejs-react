@@ -223,7 +223,7 @@ export function SdAvatarGroup({ items, max = 4, size = 32, ariaLabel, onMoreClic
               fontSize: size / 2.5,
             }}
           >
-            +{hidden.length}
+            {'+' + hidden.length}
           </button>
         </Popover>
       )}

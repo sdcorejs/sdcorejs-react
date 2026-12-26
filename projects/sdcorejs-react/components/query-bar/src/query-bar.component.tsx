@@ -40,12 +40,14 @@ export interface SdQueryBarRef<T = unknown> {
   readonly query: SdQuery<T>;
   /** Typed values differ from the applied query. */
   pending(): boolean;
-  /** Keys of required fields without a value. */
-  invalidFields(): string[];
-  addFilter(filter: Filter<T>): void;
+  /** Required fields without a value. */
+  invalidFields(): SdQueryField[];
+  /** Start another chip of `field`. */
+  addFilter(field: SdQueryField): void;
   removeFilter(index: number): void;
   /** Open the chip of `key`, or start one. */
   openField(key: string): void;
+  /** Removes the chips. The button also clears the search and applies, or calls `onClearAll`. */
   clearAll(): void;
   /** Search: apply the chips and keyword. */
   applySearch(): void;
@@ -162,8 +164,7 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
       .filter((field) => field.required)
       .filter(
         (field) => !list.some((filter) => keyOf(filter) === String(field.key) && sdQueryFilterActive(filter)),
-      )
-      .map((field) => String(field.key));
+      );
   const valid = invalidFields().length === 0;
   const pending = () =>
     !sdSameQueryParts(sdQueryParts(query as SdQuery), sdQueryParts(applied as SdQuery)) || !!text.trim();
@@ -181,22 +182,25 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
     setListOpen(false);
     emit(next, true);
   }
-  function clearAll() {
+  function clearAll(pressed = true) {
     setEditing(null);
     setSelected(null);
     setText('');
-    if (option.onClearAll) return option.onClearAll();
+    if (pressed && option.onClearAll) return option.onClearAll();
     const kept = filters
       .filter((filter) => isLocked(fieldByKey.get(keyOf(filter))))
       .map((filter) => {
         const field = fieldByKey.get(keyOf(filter))!;
         return field.required ? filter : emptyChip(field);
       });
-    focusNext.current = '';
+    if (pressed) focusNext.current = '';
     // Clear applies with both values of applyOn; with 'search' it waits for Search while a required field is empty.
-    const apply = applyOn === 'commit' || invalidFields(kept).length === 0;
+    const apply = pressed && (applyOn === 'commit' || invalidFields(kept).length === 0);
     emit(
-      queryWith({ filters: kept as Filter<T>[], logic: 'AND', ...(showSearch ? { search: '' } : {}) }),
+      queryWith({
+        filters: kept as Filter<T>[],
+        ...(pressed ? { logic: 'AND' as const, ...(showSearch ? { search: '' } : {}) } : {}),
+      }),
       apply,
     );
   }
@@ -221,12 +225,12 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
     focusNext.current = `[data-chip="${at}"] .sd-query-bar__chip-open`;
     change(queryWith({ filters: next as Filter<T>[] }));
   }
-  function openField(key: string) {
+  function openField(key: string, again = false) {
     const field = fieldByKey.get(key);
     if (!field || field.disabled) return;
     setListOpen(false);
     setText('');
-    const index = filters.findIndex((filter) => keyOf(filter) === key);
+    const index = again ? -1 : filters.findIndex((filter) => keyOf(filter) === key);
     if (mode === 'inline' && (field.type === 'string' || field.type === 'number')) {
       if (index >= 0) return setInlineIndex(index);
       return setBuilding(key);
@@ -389,7 +393,7 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
         }
       : undefined,
     submit: applySearch,
-    clear: clearAll,
+    clear: () => clearAll(),
   };
   const clearInBox = actions.clearable && !actions.saved && actions.applyOn === 'commit';
 
@@ -398,11 +402,11 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
       return query;
     },
     pending,
-    invalidFields,
-    addFilter: (filter) => change(queryWith({ filters: [...filters, filter as Filter] as Filter<T>[] })),
+    invalidFields: () => invalidFields(),
+    addFilter: (field) => openField(String(field.key), true),
     removeFilter,
-    openField,
-    clearAll,
+    openField: (key) => openField(key),
+    clearAll: () => clearAll(false),
     applySearch,
     setLogic,
     focus: () => input.current?.focus(),
@@ -501,8 +505,15 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
                       {value ? (
                         <strong className="sd-query-bar__value">{value}</strong>
                       ) : (
+                        (field?.required || field?.pinned) &&
                         !SD_QUERY_NO_DATA_OPERATORS.includes(operator) && (
-                          <span className="sd-query-bar__empty">…</span>
+                          <span className="sd-query-bar__empty">
+                            {t(
+                              field.required
+                                ? 'core.component.query-bar.placeholder.select-value'
+                                : 'core.component.query-bar.all',
+                            )}
+                          </span>
                         )
                       )}
                     </button>
@@ -571,7 +582,6 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
               <span className="sd-query-bar__chip" data-building="">
                 <span className="sd-query-bar__chip-open">
                   <span className="sd-query-bar__label">{fieldByKey.get(editing)!.label}</span>
-                  <span className="sd-query-bar__empty">…</span>
                 </span>
               </span>
               <ChipEditor
