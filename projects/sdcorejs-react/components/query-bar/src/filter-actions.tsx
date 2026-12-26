@@ -9,7 +9,8 @@ import {
 } from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
 import { SdButton } from '../../button/index.js';
-import { SavedFiltersPanel, type SavedFilterRecord, type SavedFiltersSource } from './saved-filters.js';
+import { SavedFiltersPanel, type SavedFiltersSource } from './saved-filters.js';
+import type { SavedFilterRecord } from './saved-filters.storage.js';
 
 /** The values the buttons read and call: the table filter session, or a standalone query bar. */
 export interface FilterActionsHost {

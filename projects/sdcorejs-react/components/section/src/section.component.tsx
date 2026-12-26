@@ -2,7 +2,7 @@ import { useId, useImperativeHandle, useState, type MouseEvent, type ReactNode, 
 import type { Color } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { fieldFlag, type FieldFlag } from '../../../forms/models/src/field-flag.js';
-import { glyph } from '../../icon/src/glyph.js';
+import { glyph, useIconShape } from '../../icon/src/glyph.js';
 
 export type SdSectionDividers = 'all' | 'header' | 'footer' | 'none';
 export type SdSectionAppearance = 'elevated' | 'outlined' | 'flush';
@@ -58,6 +58,7 @@ export function SdSection({
 }: SdSectionProps) {
   const { t } = useSdI18n();
   const id = useId();
+  const shape = useIconShape(iconShape);
   const [internal, update] = useState(false);
   const collapsible = fieldFlag(props.collapsible);
   const hideHeader = fieldFlag(props.hideHeader);
@@ -101,7 +102,7 @@ export function SdSection({
                   <span
                     className="sd-section__icon"
                     data-color={iconColor}
-                    data-shape={iconShape ?? 'square'}
+                    data-shape={shape}
                     aria-hidden="true"
                   >
                     {mark}

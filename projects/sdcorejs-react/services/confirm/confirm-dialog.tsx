@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { SdButton } from '../../components/button/index.js';
-import { glyph } from '../../components/icon/src/glyph.js';
+import { glyph, useIconShape } from '../../components/icon/src/glyph.js';
 import { SdModal } from '../../components/modal/index.js';
 import { OverlayContent } from '../../components/modal/src/overlay.js';
 import { useSdI18n } from '../../core/index.js';
@@ -98,6 +98,7 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
   const { message, option, field, actions } = request;
   const { t } = useSdI18n();
   const { viewport } = useSdServices();
+  const shape = useIconShape(option.iconShape);
   const [sheet] = useState(() => (option.view ? option.view === 'bottom-sheet' : viewport.value.isMobile));
   const [open, setOpen] = useState(true);
   const [value, setValue] = useState<unknown>(field?.option.defaultValue ?? null);
@@ -196,12 +197,7 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
       title={
         // The header is outside the content, so it needs the theme of its own.
         <OverlayContent className="sd-confirm__title">
-          <span
-            className="sd-confirm__icon"
-            data-tone={color}
-            data-shape={option.iconShape ?? 'square'}
-            aria-hidden="true"
-          >
+          <span className="sd-confirm__icon" data-tone={color} data-shape={shape} aria-hidden="true">
             {glyph(icon)}
           </span>
           <span>{title}</span>

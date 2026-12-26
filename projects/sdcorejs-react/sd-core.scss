@@ -49,6 +49,9 @@
 @use './components/preview/src/pdf/preview-pdf.component';
 @use './components/preview/src/preview-video.component';
 @use './components/upload-file/src/upload-file.component';
+@use './components/view-tabs/src/view-tabs.component';
+@use './components/autoid-inspector/src/autoid-inspector.component';
+@use './modules/icon/src/icon';
 @use './services/notify/notify';
 @use './services/confirm/confirm';
 @use './directives/src/directives';

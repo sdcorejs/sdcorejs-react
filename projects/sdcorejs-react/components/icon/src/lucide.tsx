@@ -1,6 +1,7 @@
 // Lucide icons (lucide-react 1.94.0, ISC) used by SDCoreJS React components. They replace @ant-design/icons, which the
 // 1.0.0-beta used. The product owner chose Lucide as the default icon set on 2026-12-21.
 import {
+  AppWindow,
   ArrowDown,
   ArrowLeft,
   ArrowLeftRight,
@@ -74,6 +75,8 @@ import {
   LoaderCircle,
   Lock,
   LockOpen,
+  Layers,
+  ListFilter,
   LogIn,
   LogOut,
   Mail,
@@ -84,7 +87,9 @@ import {
   Minimize,
   Minus,
   Moon,
+  MousePointerClick,
   Package,
+  PanelLeft,
   Paperclip,
   Pencil,
   Phone,
@@ -223,6 +228,7 @@ export const GlyphEllipsisVertical = /*#__PURE__*/ sdGlyph(EllipsisVertical, 'el
 export const GlyphExternalLink = /*#__PURE__*/ sdGlyph(ExternalLink, 'external-link');
 export const GlyphEye = /*#__PURE__*/ sdGlyph(Eye, 'eye');
 export const GlyphEyeOff = /*#__PURE__*/ sdGlyph(EyeOff, 'eye-off');
+export const GlyphAppWindow = /*#__PURE__*/ sdGlyph(AppWindow, 'app-window');
 export const GlyphFile = /*#__PURE__*/ sdGlyph(File, 'file');
 export const GlyphFileArchive = /*#__PURE__*/ sdGlyph(FileArchive, 'file-archive');
 export const GlyphFileAudio = /*#__PURE__*/ sdGlyph(FileHeadphone, 'file-headphone');
@@ -274,6 +280,10 @@ export const GlyphPencil = /*#__PURE__*/ sdGlyph(Pencil, 'pencil');
 export const GlyphPhone = /*#__PURE__*/ sdGlyph(Phone, 'phone');
 export const GlyphPin = /*#__PURE__*/ sdGlyph(Pin, 'pin');
 export const GlyphPinFilled = /*#__PURE__*/ sdGlyph(Pin, 'pin', { filled: true });
+export const GlyphLayers = /*#__PURE__*/ sdGlyph(Layers, 'layers');
+export const GlyphListFilter = /*#__PURE__*/ sdGlyph(ListFilter, 'list-filter');
+export const GlyphMousePointerClick = /*#__PURE__*/ sdGlyph(MousePointerClick, 'mouse-pointer-click');
+export const GlyphPanelLeft = /*#__PURE__*/ sdGlyph(PanelLeft, 'panel-left');
 export const GlyphPlus = /*#__PURE__*/ sdGlyph(Plus, 'plus');
 export const GlyphPrinter = /*#__PURE__*/ sdGlyph(Printer, 'printer');
 export const GlyphRefreshCw = /*#__PURE__*/ sdGlyph(RefreshCw, 'refresh-cw');

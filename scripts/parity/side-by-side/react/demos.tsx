@@ -443,6 +443,47 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
       Liên kết
     </lib.SdHref>
   ),
+  permission: (p) => (
+    <lib.SdPermission permission={p.code} permissionKey={p.source}>
+      <span>Được phép</span>
+    </lib.SdPermission>
+  ),
+  icon: (p) => <lib.SdIcon name={p.name} size={p.size} color={p.color} ariaLabel={p.ariaLabel} />,
+  viewTabs: (p) => (
+    <>
+      <lib.SdViewTabs<Props>
+        ref={ref as React.Ref<lib.SdViewTabsRef>}
+        autoId="demo"
+        ariaLabel="Đơn hàng"
+        controls="list"
+        views={p.views}
+        selectedId={p.selectedId ?? null}
+        current={p.current ?? null}
+        counts={p.counts}
+        count={p.count}
+        storeKey={p.storeKey}
+        store={p.store}
+        shareScopes={p.shareScopes ?? []}
+        maxVisible={p.maxVisible ?? 6}
+        onSelectedIdChange={change('selectedId')}
+        onSdChange={({ id }) => on('opened', id)}
+        onSaved={(view) => on('saved', view)}
+        onRemoved={(id) => on('removed', id)}
+        onStoreError={({ action, error }) => on('failed', [action, (error as Error).message])}
+      />
+      <div id="list">Danh sách</div>
+    </>
+  ),
+  inspector: (p) => (
+    <>
+      <div dangerouslySetInnerHTML={{ __html: p.html }} />
+      <lib.SdAutoidInspector
+        ref={ref as React.Ref<lib.SdAutoidInspectorRef>}
+        config={p.config}
+        disabled={p.disabled}
+      />
+    </>
+  ),
   device: () => (
     <>
       <lib.SdDesktop>

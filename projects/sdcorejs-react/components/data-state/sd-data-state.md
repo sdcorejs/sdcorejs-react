@@ -14,4 +14,4 @@ import { SdDataState } from '@sdcorejs/react/components/data-state';
 <SdDataState state="offline" retryable onRetry={() => location.reload()} />
 ```
 
-React render functions replace template directives. Ant Design glyphs stand in for default icons. Custom Material names need the corresponding font. App-wide icon configuration remains open.
+React render functions replace template directives. `icon` takes a Material or Lucide name. [SdIconProvider](../../modules/icon/sd-icon.md#provider) sets the icon set and the tile shape for the whole application.

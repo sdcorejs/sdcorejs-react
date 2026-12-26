@@ -1,12 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import {
-  GlyphCircleAlert,
-  GlyphCircleCheck,
-  GlyphInfo,
-  GlyphLightbulb,
-  GlyphTriangleAlert,
-  GlyphX,
-} from '../../icon/src/lucide.js';
+import { glyph, useIconShape } from '../../icon/src/glyph.js';
+import { GlyphX } from '../../icon/src/lucide.js';
 import type { Color, MaterialIconFontSet } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 
@@ -32,15 +26,6 @@ export interface SdInformProps extends Partial<Record<Color, boolean>> {
   children?: ReactNode;
 }
 const colors: Color[] = ['primary', 'secondary', 'info', 'success', 'warning', 'error'];
-const icons = new Map(
-  Object.entries({
-    info: <GlyphInfo />,
-    check_circle: <GlyphCircleCheck />,
-    warning_amber: <GlyphTriangleAlert />,
-    report_gmailerrorred: <GlyphCircleAlert />,
-    lightbulb: <GlyphLightbulb />,
-  }),
-);
 const defaults = {
   primary: 'info',
   secondary: 'info',
@@ -53,6 +38,7 @@ const defaults = {
 /** A dismissible status or non-live tip with optional measured line clamping. */
 export function SdInform(props: SdInformProps) {
   const { t } = useSdI18n();
+  const shape = useIconShape(props.iconShape);
   const [dismissed, close] = useState(false);
   const [expanded, expand] = useState(false);
   const [overflow, setOverflow] = useState(false);
@@ -73,7 +59,6 @@ export function SdInform(props: SdInformProps) {
   const color = colors.find((c) => props[c]) ?? props.color ?? 'primary';
   const tip = props.type === 'tip';
   const name = props.icon?.trim() || defaults[color];
-  const glyph = icons.get(name) ?? <GlyphInfo />;
   const role =
     tip || props.live === false ? 'note' : color === 'error' || color === 'warning' ? 'alert' : 'status';
   return (
@@ -85,13 +70,8 @@ export function SdInform(props: SdInformProps) {
       data-color={color}
     >
       {!props.hideIcon && (
-        <span
-          aria-hidden="true"
-          className="sd-inform__icon"
-          data-icon-shape={props.iconShape ?? 'square'}
-          data-icon={name}
-        >
-          {fontSet && fontSet !== 'lucide' ? <span className={fontSet}>{name}</span> : glyph}
+        <span aria-hidden="true" className="sd-inform__icon" data-icon-shape={shape} data-icon={name}>
+          {glyph(name, fontSet)}
         </span>
       )}
       <div className="sd-inform__content">

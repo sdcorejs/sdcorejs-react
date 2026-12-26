@@ -839,6 +839,20 @@ body {
 .demo-grid {
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 }
+.icon-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
 .demo-row {
   display: flex;
   flex-wrap: wrap;
