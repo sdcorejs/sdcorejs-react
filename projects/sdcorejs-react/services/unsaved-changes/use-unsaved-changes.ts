@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { PageScopeContext } from '../../core/page-scope.js';
 import { useSdServices } from '../provider.js';
 import { ValueChannel } from '../subscription.js';
 import type { SdUnsavedChangesWatcher } from './unsaved-changes.model.js';
@@ -12,6 +13,7 @@ export interface SdUnsavedChangesHookOptions extends Omit<SdUnsavedChangesWatche
 export function useSdUnsavedChanges(options: SdUnsavedChangesHookOptions): SdUnsavedChangesService {
   const service = useSdServices().unsavedChanges;
   const { id, scope, message, isDirty } = options;
+  const page = useContext(PageScopeContext);
   const [source] = useState(() => new ValueChannel(isDirty));
   const latest = useRef(options);
   useLayoutEffect(() => {
@@ -19,7 +21,7 @@ export function useSdUnsavedChanges(options: SdUnsavedChangesHookOptions): SdUns
   });
   useEffect(() => source.next(isDirty), [source, isDirty]);
   useEffect(() => {
-    const registration = service.register({
+    const registration = service.registerFor(page, {
       id,
       scope,
       message,
@@ -39,6 +41,6 @@ export function useSdUnsavedChanges(options: SdUnsavedChangesHookOptions): SdUns
       },
     });
     return () => registration.destroy();
-  }, [service, source, id, scope, message]);
+  }, [service, source, page, id, scope, message]);
   return service;
 }

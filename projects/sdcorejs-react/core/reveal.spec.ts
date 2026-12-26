@@ -18,6 +18,14 @@ it.each([
   expect(list.scrollLeft).toBe(expected);
 });
 
+it('keeps room next to the item', () => {
+  const list = box(0, 100);
+  revealInline(list, box(60, 90), 20);
+  expect(list.scrollLeft).toBe(10);
+  revealInline(list, box(15, 45), 20);
+  expect(list.scrollLeft).toBe(5);
+});
+
 it('ignores a missing list or item', () => {
   expect(() => revealInline(null, box(0, 1))).not.toThrow();
   expect(() => revealInline(box(0, 1), undefined)).not.toThrow();

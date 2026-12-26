@@ -1,5 +1,5 @@
 // One demo per component. The Angular page has the same demos with the same names, properties and events.
-import { useMemo, useSyncExternalStore } from 'react';
+import { createContext, use, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import * as lib from '@sdcorejs/react';
 import { tableOption } from '../angular/table-option.js';
 import { treeOption } from '../angular/tree-option.js';
@@ -28,6 +28,74 @@ const change = (name: string) => (value: unknown) => {
 const navigate = (url: string) => history.pushState(null, '', url);
 const layout = ({ panels }: lib.SplitterLayoutState) =>
   panels.map(({ id, size, unit, collapsed }) => [id, Math.round(size * 1000) / 1000, unit, collapsed]);
+
+/** The address of a page, as a router gives it. A page in the background keeps its own. */
+const Address = createContext('');
+const refuse = new Set<string>();
+function TabPage() {
+  const url = new URL(use(Address), location.origin);
+  const name = url.pathname.split('/').at(-1)!;
+  lib.useSdTab({
+    name: 'Tab ' + name,
+    icon: name === 'a' ? 'home' : undefined,
+    dirty: name === 'dirty',
+    tooltip: name === 'b' ? 'Gợi ý' : undefined,
+    beforeClose() {
+      on('asked', name);
+      return Promise.resolve(!refuse.has(name));
+    },
+  });
+  useEffect(() => {
+    on('created', name);
+    return () => on('destroyed', name);
+  }, [name]);
+  return (
+    <div style={{ height: 1000 }}>
+      Trang {name} {url.searchParams.get('q')} <input aria-label={'Chữ ' + name} />
+    </div>
+  );
+}
+function Tabs({ disabled, title }: Props) {
+  const [at, move] = useState({ url: '/', key: 0, state: undefined as unknown });
+  const [service] = useState(() => new lib.SdTabRouterService());
+  const [go] = useState(
+    () =>
+      (url: string, { state }: lib.SdTabNavigateOptions = {}) =>
+        move(({ key }) => ({ url, key: key + 1, state })),
+  );
+  useEffect(() => {
+    Object.assign(window, {
+      tabs: {
+        go: (url: string, state?: object) => go(url, { state }),
+        url: () => at.url,
+        refuse(names: string[]) {
+          refuse.clear();
+          for (const name of names) refuse.add(name);
+        },
+        current: () => service.currentTab?.url ?? null,
+        closeOthers: () => service.closeOthers(),
+      },
+    });
+  }, [at, go, service]);
+  return (
+    <lib.SdTabRouterOutlet
+      style={{ height: 300 }}
+      url={at.url}
+      navigationKey={String(at.key)}
+      state={at.state}
+      onNavigate={go}
+      service={service}
+      disabled={disabled}
+      syncBrowserTitle={title}
+    >
+      {at.url.startsWith('/tab/') && (
+        <Address value={at.url}>
+          <TabPage />
+        </Address>
+      )}
+    </lib.SdTabRouterOutlet>
+  );
+}
 
 function Table({ option: own, sync, slots }: Props) {
   const option = useMemo(() => {
@@ -474,6 +542,7 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
       <div id="list">Danh sách</div>
     </>
   ),
+  tabRouter: Tabs,
   inspector: (p) => (
     <>
       <div dangerouslySetInnerHTML={{ __html: p.html }} />
