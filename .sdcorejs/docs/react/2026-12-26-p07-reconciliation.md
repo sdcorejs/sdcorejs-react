@@ -87,7 +87,7 @@ No difference without a reason is left. Some scenarios stopped or answered too e
 
 | Check | Result |
 | --- | --- |
-| Unit tests, Node 24 | 3,224 tests in 262 files pass. The search field of the PDF viewer and the width of a loading card were repaired after that run. The 46 tests of both parts pass, the other files did not run again |
+| Unit tests, Node 24 | 3,225 tests in 262 files pass on the final state, from a fresh installation |
 | Packed library in a fresh application | passes |
 | Browser tests, desktop and mobile | 502 tests: 477 pass and 23 do not apply to the size of the screen. Two did not see their page in time while the computer was fully loaded, and passed twice when they ran again alone |
 | Lint, format, types, build | pass |
@@ -95,6 +95,16 @@ No difference without a reason is left. Some scenarios stopped or answered too e
 | Screenshots | query bar and number card, desktop and phone, light and dark |
 
 Not tested: a real Keycloak server, React Router, a real map or AI service, a printer, screen readers, Safari, Firefox and touch on a real phone.
+
+## Found by CI while the batches were merged
+
+The batches from 2 on had only run on one computer before. CI found the following on 2026-12-27, and each repair went to `main` with its batch:
+
+- `package-lock.json` missed the entry of the showcase and the peer dependencies for Tiptap since batch 6, so `npm ci` refused it. The earlier checks here used packages that were installed already. No version changed.
+- `SdPreviewPdf` lost letters typed right after Ctrl+F. The repair of this step went to batch 2.
+- Seven unit tests looked at a dialog that was still fading in.
+- Five browser tests went on before the page was ready: the reset of the table settings, two saves of the image editor within 300 ms, the last row of a long `SdSelect`, a tap on a calendar that still scrolled, and the keys of the approval screen. The reasons for the first and the third are assumptions: they did not show again on a local computer.
+- A run reached the limit of 25 minutes. The owner allowed 45.
 
 ## Recovery
 
