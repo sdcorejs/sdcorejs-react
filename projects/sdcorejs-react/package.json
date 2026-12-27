@@ -361,6 +361,34 @@
       "types": "./dist/components/form-generic/index.d.ts",
       "import": "./dist/components/form-generic/index.js"
     },
+    "./components/timeline": {
+      "types": "./dist/components/timeline/index.d.ts",
+      "import": "./dist/components/timeline/index.js"
+    },
+    "./components/org-chart": {
+      "types": "./dist/components/org-chart/index.d.ts",
+      "import": "./dist/components/org-chart/index.js"
+    },
+    "./components/map-panel": {
+      "types": "./dist/components/map-panel/index.d.ts",
+      "import": "./dist/components/map-panel/index.js"
+    },
+    "./components/calendar": {
+      "types": "./dist/components/calendar/index.d.ts",
+      "import": "./dist/components/calendar/index.js"
+    },
+    "./components/scheduler": {
+      "types": "./dist/components/scheduler/index.d.ts",
+      "import": "./dist/components/scheduler/index.js"
+    },
+    "./components/dispatch-board": {
+      "types": "./dist/components/dispatch-board/index.d.ts",
+      "import": "./dist/components/dispatch-board/index.js"
+    },
+    "./components/kanban": {
+      "types": "./dist/components/kanban/index.d.ts",
+      "import": "./dist/components/kanban/index.js"
+    },
     "./components/import-excel": {
       "types": "./dist/components/import-excel/index.d.ts",
       "import": "./dist/components/import-excel/index.js"

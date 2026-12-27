@@ -1,6 +1,7 @@
 @use './assets/scss/sd-core';
 @use './components/icon/src/glyph';
 @use './components/button/src/button.component';
+@use './components/button/src/card-menu';
 @use './components/popup/src/popup-panel';
 @use './forms/input/src/input.component';
 @use './forms/checkbox/src/checkbox.component';
@@ -47,6 +48,13 @@
 @use './components/api-contract-builder/src/api-contract-builder.component';
 @use './components/form-generic/src/render/form-render.component';
 @use './components/form-generic/src/builder/form-builder.component';
+@use './components/timeline/src/timeline.component';
+@use './components/org-chart/src/org-chart.component';
+@use './components/map-panel/src/map-panel.component';
+@use './components/calendar/src/calendar.component';
+@use './components/scheduler/src/scheduler.component';
+@use './components/dispatch-board/src/dispatch-board.component';
+@use './components/kanban/src/kanban.component';
 @use './components/import-excel/src/import-excel.component';
 @use './components/file-explorer/src/file-explorer.component';
 @use './components/preview/src/preview-image.component';

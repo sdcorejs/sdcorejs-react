@@ -233,6 +233,13 @@ try {
  import { SD_API_CONTRACT_CONFIGURATION, SdApiContractBuilder, sdApiContractSearchSample, serializeSdApiContract, validateSdApiContract, type SdApiContract, type SdApiContractConfiguration } from '@sdcorejs/react/components/api-contract-builder'
  import { SD_FORM_GENERIC_CONFIGURATION, SdFormBuilder, SdFormRender, useSdFormRenderService, type SdFormGenericConfig, type SdFormGenericSchema, type SdFormRenderRef } from '@sdcorejs/react/components/form-generic'
  import { SdGenericProvider, SdGenericRoutes, sdGenericUrl, validateSdGenericSchema, type SdGenericAdapter, type SdGenericEntityConfiguration, type SdGenericSchema } from '@sdcorejs/react/modules/generic'
+ import { SdTimeline, type SdTimelineItem, type SdTimelineOption, type SdTimelineRef } from '@sdcorejs/react/components/timeline'
+ import { SdOrgChart, type SdOrgChartItem } from '@sdcorejs/react/components/org-chart'
+ import { SD_MAP_PANEL_ADAPTER, SdMapPanel, type SdMapPanelAdapter, type SdMapPanelItem } from '@sdcorejs/react/components/map-panel'
+ import { SD_CALENDAR_CONFIGURATION, SdCalendar, type SdCalendarHandle, type SdCalendarOption } from '@sdcorejs/react/components/calendar'
+ import { SdScheduler, type SdSchedulerEvent, type SdSchedulerOption, type SdSchedulerResource } from '@sdcorejs/react/components/scheduler'
+ import { SdDispatchBoard, type SdDispatchBoardHandle, type SdDispatchOption } from '@sdcorejs/react/components/dispatch-board'
+ import { SdKanban, type SdKanbanHandle, type SdKanbanOption } from '@sdcorejs/react/components/kanban'
  import { SdAuditDiff, sdBuildAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff'
  import { SdImportExcel, type SdImportExcelOption, type SdImportExcelRef } from '@sdcorejs/react/components/import-excel'
  import { SdUploadFile, SdUploadFileProvider, type ISdUploadFileConfiguration, type SdUploadFileRef } from '@sdcorejs/react/components/upload-file'
@@ -301,6 +308,26 @@ try {
  export const Contract = () => <SD_API_CONTRACT_CONFIGURATION value={apiVariables}><SdApiContractBuilder model={apiContract} onModelChange={next=>next.req.url.trim()} onValidChange={valid=>{if(valid)return}} /></SD_API_CONTRACT_CONFIGURATION>
  // @ts-expect-error a variable has a type of a single value
  export const badVariables: SdApiContractConfiguration = {env:{token:{type:'object'}}}
+ const entries: SdTimelineItem[] = [{id:'1',at:'2026-11-08T03:20:00Z',actor:{name:'An'},content:{layout:'change',data:{title:'edited',changes:[{label:'L',from:null,to:{badge:{title:'x'}}}]}}}]
+ const entryPages: SdTimelineOption = {loadMore:'auto',dataSource:{onLoad:async({cursor,signal})=>{signal.throwIfAborted();return {items:entries,nextCursor:cursor}}}}
+ export const History = () => <><SdTimeline items={entries} size="sm" /><SdTimeline ref={(r:SdTimelineRef|null)=>{r?.reload()}} option={entryPages} renderActions={({id})=><b>{id}</b>} /></>
+ interface Staff extends SdOrgChartItem { phone: string; children?: Staff[] }
+ const staff: Staff[] = [{id:1,title:'A',phone:'1',children:[{id:2,title:'B',phone:'2'}]}]
+ export const Staffs = () => <SdOrgChart<Staff> items={staff} itemTemplate={({item,depth})=><b>{item.phone}{depth}</b>} />
+ const mapAdapter: SdMapPanelAdapter = {mount:async(host,context)=>({setItems:items=>{host.textContent=String(items.length)},highlight:id=>{if(id)context.select(id)},focus:()=>{},fitBounds:()=>{},destroy:()=>{}})}
+ const places: SdMapPanelItem<{driver:string}>[] = [{id:'1',title:'A',position:{lat:21,lng:105},data:{driver:'x'}}]
+ export const Places = () => <SD_MAP_PANEL_ADAPTER value={mapAdapter}><SdMapPanel items={places} renderDetail={({item,close})=><button onClick={close}>{item.data.driver}</button>} /></SD_MAP_PANEL_ADAPTER>
+ const meetings: SdCalendarOption<{room:string}> = {dataSource:{onLoad:async({from,to,view})=>[{id:'1',title:view+from+to,start:from,allDay:true,data:{room:'a'}}]},create:{onCreate:({start,end})=>({id:'2',title:'n',start,end})},move:{movable:({data})=>data?.room==='a',onMove:async({to,scope})=>scope===null&&to.allDay?true:'cancel'}}
+ export const Meetings = () => <SD_CALENDAR_CONFIGURATION value={{step:15}}><SdCalendar ref={(r:SdCalendarHandle|null)=>{void r?.move('1',{start:'2026/11/09'}).then(done=>!done)}} option={meetings} view="agenda" onSelect={({data})=>data?.room} /></SD_CALENDAR_CONFIGURATION>
+ const trucks: SdSchedulerResource<{tonnes:number}>[] = [{id:'v',title:'V',group:'G',data:{tonnes:2}}]
+ const tripOption: SdSchedulerOption<{weight:number},{tonnes:number}> = {dataSource:{onLoad:({resourceIds})=>resourceIds.map((resourceId):SdSchedulerEvent<{weight:number}>=>({id:resourceId,title:'t',resourceId,start:'2026/11/09 08:00:00',end:'2026/11/09 09:00:00',data:{weight:1}}))},move:{axis:'resource',droppable:({event,resource})=>(event.data?.weight??0)<=(resource.data?.tonnes??0),onMove:()=>true}}
+ export const Trips = () => <SdScheduler option={tripOption} resources={trucks} cellViews={['month']} renderCell={({events,off})=>off?'':events.length} />
+ const dispatch: SdDispatchOption<{weight:number},{weight:number},{tonnes:number}> = {dataSource:tripOption.dataSource,assignable:(job,{data})=>(job.data?.weight??0)<=(data?.tonnes??0)||'heavy',capacity:(_,events)=>({used:events.length,max:3}),onAssign:async(job,slot)=>({...slot,id:job.id,title:job.title}),onUnassign:()=>true}
+ export const Dispatch = () => <SdDispatchBoard ref={(r:SdDispatchBoardHandle|null)=>{r?.place('1')}} resources={trucks} queue={[{id:'1',title:'J',data:{weight:1}}]} option={dispatch} onAssigned={({job,start})=>job.title+start} />
+ const cards: SdKanbanOption<{price:number}> = {loadMore:'auto',dataSource:{onLoad:async({columnId,cursor})=>({items:[{id:columnId,columnId,title:'c',data:{price:1}}],nextCursor:cursor})},move:{reorder:true,droppable:({from,to})=>from.id!==to.id,onMove:async({to})=>to.beforeId===null}}
+ export const Cards = () => <SdKanban ref={(r:SdKanbanHandle|null)=>{void r?.move('1',{columnId:'b',beforeId:null})}} columns={[{id:'a',label:'A',color:'info'},{id:'b',label:'B'}]} option={cards} renderCard={({card,pending})=>pending?'…':card.data?.price} />
+ // @ts-expect-error a card belongs to a column
+ export const badCards = <SdKanban columns={[]} option={{}} items={[{id:'1',title:'x'}]} />
  export const Changes = () => <SdAuditDiff before={{a:1}} after={{a:2}} options={audit} />
  export const changed: number = sdBuildAuditDiff({a:1},{a:2},audit).length
  const intake: SdImportExcelOption<{code:string}> = {columns:[{type:'string',field:'code',title:'Code'}],accept:rows=>{rows[0]?.code.trim()}}
