@@ -13,7 +13,7 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-001 — Customer and product search, create, update and master-detail with fixture records
 - P07-002 — Modal, drawer, validation, notification and unsaved flows
 - P07-003 — License and dependency decisions for advanced modules
-- P07-004 — Reconcile all public symbols and residual backlog
+- P07-004 — Reconcile all public symbols and residual backlog. Done with the [last check](checkpoints/P07-RECONCILIATION.md)
 - P07-005 — Implement pattern detail. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
 - P07-006 — Implement pattern drawer. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
 - P07-007 — Implement pattern flow. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
@@ -40,18 +40,18 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-028 — Port and verify components/map-panel. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
 - P07-029 — Port and verify components/mini-editor. Done with the [writing checkpoint](checkpoints/P07-WRITING.md)
 - P07-030 — Port and verify components/org-chart. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
-- P07-031 — Port and verify components/preview
+- P07-031 — Port and verify components/preview. Done with the [last check](checkpoints/P07-RECONCILIATION.md)
 - P07-032 — Port and verify components/print-sheet. Done with the [writing checkpoint](checkpoints/P07-WRITING.md)
 - P07-033 — Port and verify components/scheduler. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
 - P07-034 — Port and verify components/timeline. Done with the [planning checkpoint](checkpoints/P07-PLANNING.md)
-- P07-035 — Port and verify modules
-- P07-036 — Port and verify modules/auth
+- P07-035 — Port and verify modules. Done with the [last check](checkpoints/P07-RECONCILIATION.md)
+- P07-036 — Port and verify modules/auth. Done with the [access checkpoint](checkpoints/P07-ACCESS.md)
 - P07-037 — Port and verify modules/generic. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
-- P07-038 — Port and verify modules/icon
-- P07-039 — Port and verify modules/keycloak
+- P07-038 — Port and verify modules/icon. Done with the [last check](checkpoints/P07-RECONCILIATION.md)
+- P07-039 — Port and verify modules/keycloak. Done with the [last check](checkpoints/P07-RECONCILIATION.md), with a stand-in for the server
 - P07-040 — Port and verify modules/layout. Done with the [layout module checkpoint](checkpoints/P07-LAYOUT.md)
 - P07-041 — Port and verify modules/pattern. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
-- P07-042 — Port and verify modules/permission
+- P07-042 — Port and verify modules/permission. Done with the [access checkpoint](checkpoints/P07-ACCESS.md)
 
 ## Acceptance and verification
 
@@ -66,6 +66,8 @@ Fixtures only. Review licenses before choosing editor, PDF or scheduler integrat
 Open work is the task list minus completed scope in [execution records](../../.sdcorejs/docs/react/) and [checkpoints](checkpoints/). See [current counts](MASTER-PLAN.md).
 
 ## Integration evidence
+
+[The last check](checkpoints/P07-RECONCILIATION.md) compared the older components with Angular and settled every symbol that was partial or planned. It completes P07-004.
 
 [Customer and product examples](../architecture/business-examples.md) and [P07 records](checkpoints/P07-RECORDS.md) cover P07-001 and P07-002 in the local fixture. The pattern components and application modules have separate tasks. Route-level permission enforcement, data access and persistence are outside these two sample screens.
 

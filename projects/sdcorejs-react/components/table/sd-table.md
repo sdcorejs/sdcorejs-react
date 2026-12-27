@@ -264,7 +264,7 @@ const option: SdTableOption<Order> = {
 };
 ```
 
-- The file has every row that passes the filter, not only the page. A server table reads them page by page with the same `items`, or with `export.items`. Without a total it reads until the source ends.
+- The file has every row that passes the filter, not only the page. A server table reads them page by page with the same `items`, or with `export.items`. Such a request has `isExported: true`. Without a total it reads until the source ends.
 - The columns are the ones on screen, in the order and with the titles of the user. `export: { disabled: true }` keeps a column out, and `export.description` adds a line below its title in Excel.
 - `transform(value, row, { isExport: true })` can give the file another value. Values without it stay numbers and dates in Excel. CSV writes dates as `yyyy/MM/dd`.
 - More rows than `max` write no file and tell the user. Messages need `SdServicesProvider`.

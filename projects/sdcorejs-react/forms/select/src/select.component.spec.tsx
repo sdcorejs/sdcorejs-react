@@ -49,6 +49,17 @@ describe('SdSelect', () => {
       { multiple: false, values: [], selectedItems: [], value: null, selectedItem: null },
     ]);
   });
+  it('keeps a single choice in its place while the list fits, and puts it first otherwise', () => {
+    const ref = createRef<SdSelectRef<City>>();
+    const order = () => ref.current?.filteredItems.map((item) => item.id);
+    const options = { items, ref, valueField: 'id', displayField: 'info.name', label: 'City' } as const;
+    const { rerender } = render(<SdSelect {...options} model={2} />);
+    expect(order()).toEqual([0, 1, 2]);
+    rerender(<SdSelect {...options} model={2} limit={2} />);
+    expect(order()).toEqual([2, 0]);
+    rerender(<SdSelect {...options} model={[2]} multiple />);
+    expect(order()).toEqual([2, 0, 1]);
+  });
   it('selects beyond the local limit, retaining disabled values, and commits only on changed close', async () => {
     const model = vi.fn();
     const change = vi.fn();

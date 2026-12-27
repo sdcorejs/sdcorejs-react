@@ -86,6 +86,8 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const { keys, rows, index, itemDisplay, itemDisabled, display, selectedItems, loading } = source;
   const selected = new Set(keys);
   const searchable = editable && (!!source.loader || rows.size > 10);
+  // A single choice keeps its place in a list that is all there.
+  const inPlace = !multiple && !source.loader && rows.size <= limit;
   const scope: (string | number)[] = [];
   const matches: Key[] = [];
   let firstMatch: Key | undefined;
@@ -96,19 +98,20 @@ export function SdSelect<T extends object | string | number = Record<string, unk
       StringUtilities.aliasIncludes(key, searchText) ||
       StringUtilities.aliasIncludes(itemDisplay(item), searchText)
     ) {
-      if (!selected.has(key)) matches.push(key);
+      if (inPlace || !selected.has(key)) matches.push(key);
       if (!itemDisabled(item)) {
         if (!multiple || typeof key !== 'boolean') firstMatch ??= key;
         if (typeof key !== 'boolean') scope.push(key);
       }
-    }
+    } else if (inPlace && selected.has(key)) matches.push(key);
   }
   const pinned = keys.filter((key) => index.has(key));
   const initial = searchText ? firstMatch : pinned[0];
-  const visible = virtualScroll
-    ? matches
-    : matches.slice(0, Math.max(0, limit - (multiple ? 0 : pinned.length)));
-  const order = new Set([...pinned, ...visible]);
+  const visible =
+    virtualScroll || inPlace
+      ? matches
+      : matches.slice(0, Math.max(0, limit - (multiple ? 0 : pinned.length)));
+  const order = new Set(inPlace ? visible : [...pinned, ...visible]);
   const filteredItems = source.resolve([...order]);
   const encoded = new Map([...keys, ...order].map((key) => [encode(key), key]));
   const options = [...order].map((key) => {

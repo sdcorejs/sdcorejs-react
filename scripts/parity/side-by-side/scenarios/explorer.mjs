@@ -1,4 +1,5 @@
 // The file explorer, used with the mouse and the keyboard.
+import { both, same } from '../screen.mjs';
 
 /** This scenario runs outside the page and drives it with Playwright. */
 export const driven = true;
@@ -6,7 +7,13 @@ export const driven = true;
 const flat = (text) => text.replace(/\s+/g, ' ').trim();
 const file = (name) => ({ name, mimeType: 'text/plain', buffer: Buffer.from('x') });
 
-export function accept() {}
+export function accept(result) {
+  result.accept(
+    'explorer',
+    'The cell above the buttons of the rows has no text, so React does not call it a header.',
+    both((angular, react, step) => step === 'narrow' && same(angular, [...react, ''])),
+  );
+}
 
 /** Builds the option in the page. The storage lives as long as the page. */
 const explorer = (data) => {

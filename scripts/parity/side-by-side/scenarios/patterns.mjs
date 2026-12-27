@@ -4,6 +4,7 @@ import { both, same, withScreen } from '../screen.mjs';
 /** These scenarios run outside the page and drive it with Playwright. */
 export const driven = true;
 
+const TITLE = 'h1, [role=heading][aria-level="1"]';
 const DRAWER = ['.sd-side-drawer-active', '.ant-drawer'];
 const cfg = (value) => `cfg=${encodeURIComponent(JSON.stringify(value))}`;
 
@@ -26,16 +27,21 @@ function kit({ page, step }) {
     async go(path) {
       await page.evaluate((url) => void window.tabs.go(url), '/pattern/' + path);
       await own.wait(900);
+      // On a busy computer a screen can take longer. One that never gets a title counts as it is.
+      const title = page.locator(TITLE).locator('visible=true').first();
+      await title.waitFor({ timeout: 3000 }).catch(() => {});
     },
     address: () =>
       page.evaluate(() =>
         decodeURIComponent(location.pathname + location.search + location.hash).replace('/pattern', ''),
       ),
     heading: () =>
-      page.evaluate(() =>
-        [...document.querySelectorAll('h1, [role=heading][aria-level="1"]')]
-          .filter((node) => node.getClientRects().length)
-          .map((node) => node.textContent.trim()),
+      page.evaluate(
+        (title) =>
+          [...document.querySelectorAll(title)]
+            .filter((node) => node.getClientRects().length)
+            .map((node) => node.textContent.trim()),
+        TITLE,
       ),
     /** The cells of the rows on screen. Both pages write numbers in their own way, so numbers lose their separators. */
     rows: (root = '#stage', limit = 100) =>

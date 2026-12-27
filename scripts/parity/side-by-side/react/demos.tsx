@@ -12,6 +12,7 @@ import * as planning from '../angular/planning-option.js';
 import { tableOption } from '../angular/table-option.js';
 import { treeOption } from '../angular/tree-option.js';
 import { labels, writingOption } from '../angular/writing-option.js';
+import { pieceOf } from './piece';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -49,6 +50,11 @@ const writing = writingOption(on, (run) => ({
   },
 }));
 const noColumns: readonly string[] = [];
+const Piece = pieceOf(on, (props) => patch(props), ref);
+const cities = [
+  { id: 1, name: 'Hà Nội' },
+  { id: 2, name: 'Đà Nẵng' },
+];
 const said = (name: string) => (value: unknown) => on(name, planning.plain(value));
 const layout = ({ panels }: lib.SplitterLayoutState) =>
   panels.map(({ id, size, unit, collapsed }) => [id, Math.round(size * 1000) / 1000, unit, collapsed]);
@@ -206,7 +212,107 @@ function Tree({ option: own }: Props) {
 }
 
 const demos: Record<string, (props: Props) => React.ReactNode> = {
-  view: (p) => <lib.SdView label={p.label} value={p.value} display={p.display} hyperlink={p.hyperlink} />,
+  piece: (p) => <Routed>{() => <Piece {...(p as { is: string })} />}</Routed>,
+  cardGroup: (p) => (
+    <lib.SdCardGroup
+      model={p.model}
+      multiple={p.multiple}
+      disabled={p.disabled}
+      onModelChange={change('model')}
+      onSdChange={said('sdChange')}
+    >
+      {['a', 'b', 'c', 'd'].map((value) => (
+        <lib.SdCard
+          key={value}
+          value={value}
+          disabled={value === 'd'}
+          content={{ layout: 'option', data: { title: 'Thẻ ' + value } }}
+        />
+      ))}
+    </lib.SdCardGroup>
+  ),
+  cardActions: () => (
+    <lib.SdCard
+      behavior="link"
+      href="#an-phat"
+      content={{ layout: 'entity', data: { title: 'Công ty An Phát' } }}
+      onClick={() => on('click')}
+      actions={
+        <button type="button" onClick={() => on('edit')}>
+          Sửa
+        </button>
+      }
+    />
+  ),
+  dataStateTemplate: (p) => (
+    <lib.SdDataState
+      state={p.state}
+      onRetry={() => on('retry')}
+      onAction={() => on('action')}
+      renderState={({ state, retry }) => (
+        <>
+          <b>Trạng thái: {state}</b>{' '}
+          <button type="button" onClick={retry}>
+            Đọc lại
+          </button>
+        </>
+      )}
+    />
+  ),
+  informAction: () => (
+    <lib.SdInform
+      title="Tiêu đề"
+      actionLabel="Không dùng"
+      action={
+        <button type="button" onClick={() => on('own')}>
+          Tự viết
+        </button>
+      }
+    />
+  ),
+  selectTemplates: (p) => (
+    <lib.SdSelect
+      label="Thành phố"
+      valueField="id"
+      displayField="name"
+      items={cities}
+      model={p.model}
+      viewed={p.viewed}
+      onModelChange={change('model')}
+      renderItem={(item) => (
+        <i>
+          {item.id}: {item.name}
+        </i>
+      )}
+      renderSelected={(items) => <b>Chọn {items[0]?.name}</b>}
+      renderFooter={() => (
+        <button type="button" onClick={() => on('new')}>
+          Tạo mới
+        </button>
+      )}
+    />
+  ),
+  segmentedTemplate: (p) => (
+    <lib.SdSegmentedComponent
+      label="Kỳ"
+      items={[
+        { value: 'a', label: 'a' },
+        { value: 'b', label: 'b' },
+      ]}
+      model={p.model}
+      onModelChange={change('model')}
+      renderItem={({ item, selected }) => (
+        <>
+          {item.label}!{selected ? '✓' : ''}
+        </>
+      )}
+    />
+  ),
+  view: (p) => (
+    <Routed>
+      {() => <lib.SdView label={p.label} value={p.value} display={p.display} hyperlink={p.hyperlink} />}
+    </Routed>
+  ),
   viewSlots: (p) => (
     <lib.SdView<string, { name: string }>
       label="Nhãn"

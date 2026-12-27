@@ -8,7 +8,7 @@ Compared with Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144` in `versions/v1
 | --- | --- | --- |
 | `sd-select`, `valueModel` as `model` | `SdSelect<T extends object \| string \| number>` with controlled `model` | Silent external writes, 0 and false stay selected |
 | `valueField`, `displayField`, `disabledField` default empty | Typed nested paths, primitive fallback, Ant options with private keys | Search by value or display ignoring accents |
-| `multiple`, `showSelectAll` default false, `limit` 50 | Selected values retained beside one unselected page, bulk selection over enabled local matches | Preserve selections outside the search |
+| `multiple`, `showSelectAll` default false, `limit` 50 | Selected values retained beside one unselected page, bulk selection over enabled local matches. The chosen values stand first. In a list of at most `limit` items a single choice keeps its place | Preserve selections outside the search |
 | Change timing | `onModelChange` on edit, then `onSdChange` and `onSelection` once on changed close | Clear immediately emits null or [] and empty selection |
 | `clearable` true, required, disabled, viewed, form | Registered control, hint replaced by linked error, static view or inline edit trigger | No editing disabled, no required clear |
 | Lazy `SdSearch`, `cacheChecksum` | Independent VALUE and SEARCH reads with 500 ms search debounce, success cache and retry | Discard stale responses, preserve model on errors |

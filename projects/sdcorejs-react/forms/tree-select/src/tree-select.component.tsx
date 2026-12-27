@@ -124,9 +124,18 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
     formControl: field,
     focus,
     open,
-    cancel,
+    // The focus goes back to the field with the panel.
+    cancel() {
+      if (!draft) return;
+      cancel();
+      focus();
+    },
     clear,
-    applySelection,
+    applySelection() {
+      if (!draft) return;
+      applySelection();
+      focus();
+    },
     filter,
     retry: source.reload,
     keyOf,

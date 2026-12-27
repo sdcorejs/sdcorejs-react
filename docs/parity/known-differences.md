@@ -189,6 +189,28 @@ Messages and questions take React nodes in place of HTML. [SdConfirmService](../
 
 The injection tokens of the API, cache and storage services and SD_NO_INTERNET_PROBE_URL have no React export. Pass the same values to SdServicesProvider or to the interceptor. SdUtilities leaves out getClientPublicIp, which Angular has deprecated.
 
+## Older components
+
+The last check ran the components that were ported before the plan side by side with Angular. The scenarios hold a rule for each difference.
+
+- [SdSwitch](../../projects/sdcorejs-react/forms/switch/sd-switch.md) that is off is an answer, so a required one is valid. In Angular the form holds `null` until a person touches it.
+- `SdSelect` and `SdAutocomplete` show the key of a value that is not in the list. A name that did not load says so at once, with a button to try again. ArrowDown opens a closed select, in Angular it changes the value.
+- `SdAutocomplete` asks for its list when it opens, Angular when the page loads. The list has the chosen item only when it fits the typed text. The button to clear leaves the focus in the field.
+- `SdTimeRange` labels both fields and gives each a button to clear. Letters get a message about the typed time.
+- `SdTreeSelect` is a combobox with a button of its own. Its window stands under the field and counts the choices.
+- [SdQueryBar](../../projects/sdcorejs-react/components/query-bar/sd-query-bar.md#differences) tells every change. Enter applies the value of a chip.
+- [SdQueryBuilder](../../projects/sdcorejs-react/components/query-builder/sd-query-builder.md#differences) tells only what a person changes.
+- The [PDF viewer](../../projects/sdcorejs-react/components/preview/sd-preview.md#differences-from-angular) tells a zoom once, starts a search at the page in view and shows the pages in the contents.
+- A small `SdCard` can also try again after an error. A loading card hides its old number.
+- `SdOperator` shows the name of the condition beside its glyph. `SdSideDrawer` reaches the edges of the window.
+- `SdUtilities.allWithPaging` keeps rows that come with a total of 0. `SdUtilities.download` prefers the name in the call over the name of the file.
+
+Faults of Angular at `085d4788d` that React does not have:
+
+- The page stops when `option.value` of `sd-query-builder` is not written exactly as the builder writes it, for example a relative date without `dataType` or with its keys in another order.
+- `sd-autocomplete` fails with `sText.toLowerCase is not a function` for a number that is not in the list. A mouse cannot press its "New item" button, which is part of a disabled choice.
+- `sd-avatar` names its state twice, or reads "fiber manual record" for a state without a label.
+
 ## Found side by side
 
 The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) showed these differences. They are intended, and the tool accepts them by name.
