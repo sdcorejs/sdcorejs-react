@@ -3,6 +3,7 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import { SdSearchField } from '../../../forms/search-field/index.js';
 import { SdSegmentedComponent } from '../../../forms/segmented/index.js';
 import { SdButton } from '../../button/index.js';
+import { glyph } from '../../icon/src/glyph.js';
 import {
   GlyphAppWindow,
   GlyphArrowLeft,
@@ -190,11 +191,14 @@ function ListView({ session, state }: PanelProps) {
   return (
     <>
       <div className="sd-autoid-inspector__context">
-        <GlyphAppWindow aria-hidden="true" />
+        {scope.tabIcon ? glyph(scope.tabIcon) : <GlyphAppWindow aria-hidden="true" />}
         <div className="sd-autoid-inspector__context-main">
           <strong title={scope.tabName}>{scope.tabName}</strong>
           <code title={scope.path}>{scope.path}</code>
         </div>
+        {scope.otherTabs > 0 && (
+          <span className="sd-autoid-inspector__other-tabs">Bỏ qua {scope.otherTabs} tab khác</span>
+        )}
       </div>
       {(issues || issuesOnly) && (
         <div className="sd-autoid-inspector__issues" data-filtered={issuesOnly || undefined}>

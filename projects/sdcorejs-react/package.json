@@ -369,6 +369,10 @@
       "types": "./dist/components/autoid-inspector/index.d.ts",
       "import": "./dist/components/autoid-inspector/index.js"
     },
+    "./components/tab-router": {
+      "types": "./dist/components/tab-router/index.d.ts",
+      "import": "./dist/components/tab-router/index.js"
+    },
     "./components/view-tabs": {
       "types": "./dist/components/view-tabs/index.d.ts",
       "import": "./dist/components/view-tabs/index.js"

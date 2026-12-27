@@ -190,6 +190,20 @@ it('gives every open layer a group, the newest first', () => {
   expect(scanAutoids(bare).rows.map(({ element }) => element.autoid)).toEqual(['page']);
 });
 
+it('scans the open tab of the tab router, and counts the others', () => {
+  page.innerHTML = `<nav><i data-autoid="menu"></i></nav><div class="sd-tab-router">
+    <i id="tab-two"><b data-icon="star"></b><b class="sd-tab-router__name">Customers</b></i>
+    <div id="one" class="sd-tab-router__pane" data-active="false"><i data-autoid="save"></i></div>
+    <div id="two" class="sd-tab-router__pane" data-active="true" aria-labelledby="tab-two"><i data-autoid="save"></i></div>
+    <div id="three" class="sd-tab-router__pane" data-active="false"><i data-autoid="wrong-tab"></i></div></div>`;
+  const scope = resolveScope({ root: page, includeShell: true }, document);
+  expect(scope).toMatchObject({ tabName: 'Customers', tabIcon: 'star', otherTabs: 2 });
+  expect(scope.roots[0]!.el.id).toBe('two');
+  const { rows } = scanAutoids(scope.roots);
+  expect(rows.map(({ element }) => element.autoid)).toEqual(['save', 'menu']);
+  expect(auditAutoids(rows).duplicateCount).toBe(0);
+});
+
 it('scans a part of the page, with or without the rest', () => {
   page.innerHTML = '<nav><i data-autoid="menu"></i></nav><main><i data-autoid="content"></i></main>';
   const root = page.querySelector('main');

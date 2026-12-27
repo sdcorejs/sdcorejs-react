@@ -1,0 +1,433 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/tab-router: outlet, nav, item and list item), MIT.
+.sd-tab-router {
+  --_bar: var(--sd-tab-router-nav-bg, color-mix(in srgb, var(--sd-surface-muted) 60%, var(--sd-surface)));
+  --_hover: var(--sd-tab-router-item-hover-bg, color-mix(in srgb, var(--sd-text) 6%, var(--_bar)));
+  --_active: var(--sd-tab-router-item-active-bg, var(--sd-surface));
+  --_text: var(--sd-tab-router-item-text, var(--sd-text-secondary));
+  --_line: var(--sd-tab-router-item-divider, color-mix(in srgb, var(--sd-border) 70%, var(--_bar)));
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100vh;
+  // A phone takes the address bar away from this one.
+  height: 100dvh;
+
+  &__single,
+  &__pages {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+  }
+  &__single {
+    overflow: auto;
+  }
+  &__pages {
+    position: relative;
+  }
+  &__pane {
+    // Not `hidden`: the page may set a display of its own on it.
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    &[data-active='true'] {
+      display: block;
+    }
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: calc(-1 * var(--sd-focus-ring-width));
+    }
+  }
+
+  &__bar {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    box-sizing: border-box;
+    height: 40px;
+    overflow: hidden;
+    background: var(--_bar);
+    font: 400 13px/18px var(--sd-font-family);
+    transition: height 150ms ease-out;
+    // Out of reach for the keyboard as well, once the height is gone.
+    &[data-hidden] {
+      height: 0;
+      visibility: hidden;
+      transition:
+        height 150ms ease-out,
+        visibility 0s 150ms;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      &,
+      &[data-hidden] {
+        transition: none;
+      }
+    }
+    @media (pointer: coarse) {
+      &:not([data-hidden]) {
+        height: calc(var(--sd-control-height-coarse) + 6px);
+      }
+    }
+  }
+  &__tabs {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  &__scroller {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: flex-end;
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 0 8px;
+    overflow: auto hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    user-select: none;
+  }
+  &__fade {
+    position: absolute;
+    inset-block: 0;
+    width: 32px;
+    pointer-events: none;
+    &[data-side='start'] {
+      left: 0;
+      background: linear-gradient(90deg, var(--_bar), transparent);
+    }
+    &[data-side='end'] {
+      right: 0;
+      background: linear-gradient(270deg, var(--_bar), transparent);
+    }
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex: 0 1 200px;
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 120px;
+    height: 34px;
+    border-radius: 8px 8px 0 0;
+    color: var(--_text);
+    // Between two tabs, unless one of them is open or under the pointer.
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 9px;
+      width: 1px;
+      height: 16px;
+      background: var(--_line);
+      pointer-events: none;
+    }
+    &:last-child::after,
+    &[data-active='true']::after,
+    &:has(+ [data-active='true'])::after,
+    &:hover::after,
+    &:has(+ &:hover)::after {
+      opacity: 0;
+    }
+    &:hover {
+      background: var(--_hover);
+    }
+    &[data-active='true'] {
+      background: var(--_active);
+      color: var(--sd-text);
+      font-weight: 500;
+    }
+    &[data-held] {
+      background: color-mix(in srgb, var(--sd-primary) 12%, transparent);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sd-primary) 35%, transparent);
+    }
+    // The larger button for a finger leaves less room for the name.
+    @media (pointer: coarse) {
+      min-width: 160px;
+      height: var(--sd-control-height-coarse);
+      &::after {
+        bottom: 14px;
+      }
+    }
+    // The system colors leave no backgrounds.
+    @media (forced-colors: active) {
+      &[data-active='true'] {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+      }
+      &[data-held] {
+        outline: 1px dashed CanvasText;
+        outline-offset: -1px;
+      }
+    }
+  }
+  &__scroller[data-moving] &__item,
+  &__scroller[data-moving] &__tab {
+    cursor: grabbing;
+  }
+  &__tab {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 8px 0 12px;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+  &__icon {
+    --_glyph: 16px;
+    display: inline-flex;
+    flex: none;
+    @each $name in primary, secondary, info, success, warning, error {
+      &[data-color='#{$name}'] {
+        color: var(--sd-#{$name}-dark);
+      }
+    }
+    .sd-glyph {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+    }
+  }
+  &__name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  &__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__close {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin: 0 6px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--sd-text-secondary);
+    cursor: pointer;
+    // It keeps its place, so the name does not move under the pointer.
+    opacity: 0;
+    .sd-glyph {
+      width: 14px;
+      height: 14px;
+      font-size: 14px;
+    }
+    &:hover {
+      background: color-mix(in srgb, var(--sd-text) 8%, transparent);
+    }
+    @media (pointer: coarse) {
+      width: 28px;
+      height: 28px;
+      opacity: 1;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: -8px -6px;
+      }
+    }
+  }
+  &__item[data-active='true'] &__close,
+  &__item[data-dirty='true'] &__close,
+  &__item:hover &__close,
+  &__tab:focus-visible + &__close,
+  &__row:hover &__close,
+  &__row:focus-within &__close {
+    opacity: 1;
+  }
+  // The dot gives way to the cross where one can be pressed.
+  &__dirty {
+    position: absolute;
+    inset: 0;
+    width: 8px;
+    height: 8px;
+    margin: auto;
+    border-radius: 50%;
+    background: var(--sd-text-secondary);
+    pointer-events: none;
+    @media (forced-colors: active) {
+      background: CanvasText;
+    }
+  }
+  &__item[data-dirty='true']:not(:hover) &__tab:not(:focus-visible) + &__close .sd-glyph,
+  &__item[data-dirty='true']:hover &__dirty,
+  &__tab:focus-visible + &__close &__dirty {
+    opacity: 0;
+  }
+
+  &__more {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 0 6px 0 4px;
+    border-inline-start: 1px solid var(--_line);
+    > button {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      box-sizing: border-box;
+      height: 30px;
+      margin: 0;
+      padding: 0 6px 0 8px;
+      border: 0;
+      border-radius: 8px;
+      background: none;
+      color: var(--sd-text);
+      font: 500 12px/16px var(--sd-font-family);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      &:hover,
+      &[aria-expanded='true'] {
+        background: var(--_hover);
+      }
+      .sd-glyph {
+        width: 18px;
+        height: 18px;
+        font-size: 18px;
+      }
+      @media (pointer: coarse) {
+        min-width: 44px;
+        height: 38px;
+        justify-content: center;
+      }
+    }
+  }
+
+  &__open-tabs {
+    width: 320px;
+    padding: 6px;
+    font-size: 13px;
+    line-height: 18px;
+  }
+  &__title {
+    padding: 6px 10px;
+    color: var(--sd-text-secondary);
+    font: 500 12px/16px var(--sd-font-family);
+  }
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  &__row {
+    display: flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    height: 36px;
+    border-radius: 6px;
+    color: var(--sd-text);
+    &:hover {
+      background: var(--_bar);
+    }
+    &[data-active='true'] {
+      background: color-mix(in srgb, var(--sd-primary) 8%, transparent);
+      font-weight: 500;
+    }
+    @media (pointer: coarse) {
+      height: var(--sd-control-height-coarse);
+    }
+    @media (forced-colors: active) {
+      &[data-active='true'] {
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+      }
+    }
+  }
+  &__pick {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0 4px 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  &__menu {
+    display: flex;
+    flex-direction: column;
+    width: 224px;
+    padding: 6px;
+  }
+  &__action {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    height: 34px;
+    margin: 0;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: 400 13px/18px var(--sd-font-family);
+    text-align: start;
+    cursor: pointer;
+    // In line with the text beside an icon.
+    &[data-plain] {
+      padding-inline-start: 38px;
+    }
+    .sd-glyph {
+      width: 18px;
+      height: 18px;
+      color: var(--sd-text-secondary);
+      font-size: 18px;
+    }
+    &:hover {
+      background: var(--_bar);
+    }
+    @media (pointer: coarse) {
+      height: var(--sd-control-height-coarse);
+    }
+  }
+  // Inside, because the tabs touch each other and the bar cuts what sticks out.
+  &__tab,
+  &__close,
+  &__pick,
+  &__action,
+  &__more > button {
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: calc(-1 * var(--sd-focus-ring-width));
+      opacity: 1;
+    }
+  }
+}

@@ -19,4 +19,4 @@ This is part A of batch 3 of the [plan for the remaining port](../../../.sdcorej
 
 The batch belongs to 1.0.0, which the owner releases after the whole roadmap is done.
 
-Next action — The tab router (part B) and the layout module (part C) of batch 3.
+Next action — The [tab router](P04-TAB-ROUTER.md) (part B) and the layout module (part C) of batch 3.

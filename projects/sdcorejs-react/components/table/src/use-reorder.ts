@@ -14,7 +14,8 @@ const slack = 6;
 /** Distance from the edge of the scroll area where a drag scrolls it. */
 const edge = 28;
 /** The nearest area around the list that has something to scroll, or the page. */
-function scrollArea(list: HTMLElement): Element {
+function scrollArea(list: HTMLElement, line: boolean): Element {
+  if (line) return list;
   for (let area: HTMLElement | null = list; area; area = area.parentElement)
     if (area.scrollHeight > area.clientHeight && /auto|scroll/.test(getComputedStyle(area).overflowY))
       return area;
@@ -33,6 +34,7 @@ export function useReorder({
   onDrop,
   onCancel,
   grid,
+  line = false,
 }: {
   list: RefObject<HTMLElement | null>;
   /** The rows in their order. A function gives the rows that the held one can move between. */
@@ -46,6 +48,8 @@ export function useReorder({
   onCancel?: () => void;
   /** Tiles that wrap: they follow each other from left to right, then down. */
   grid?: boolean;
+  /** Tiles in one line. The list itself scrolls sideways, and the height of the pointer does not matter. */
+  line?: boolean;
 }) {
   const { t } = useSdI18n();
   const [held, setHeld] = useState<Held>();
@@ -110,7 +114,7 @@ export function useReorder({
     const root = list.current;
     if (!dragged || !root) return;
     let frame = 0;
-    const area = scrollArea(root);
+    const area = scrollArea(root, line);
     /** The place of the pointer among the other rows. */
     const place = () => {
       let to = 0;
@@ -119,15 +123,25 @@ export function useReorder({
       for (const row of root.querySelectorAll<HTMLElement>('[data-reorder]')) {
         if (!others.has(row.dataset.reorder!)) continue;
         const { top, bottom, left, height, width } = row.getBoundingClientRect();
-        const passed = grid
-          ? y.current > bottom || (y.current >= top && x.current > left + width / 2)
-          : y.current > top + height / 2;
+        const passed = line
+          ? x.current > left + width / 2
+          : grid
+            ? y.current > bottom || (y.current >= top && x.current > left + width / 2)
+            : y.current > top + height / 2;
         if (passed) to++;
       }
       end.current.move(dragged, to);
     };
     const scroll = () => {
       const box = area.getBoundingClientRect();
+      if (line) {
+        const by = x.current < box.left + edge ? -6 : x.current > box.right - edge ? 6 : 0;
+        const before = area.scrollLeft;
+        if (by) area.scrollLeft += by;
+        if (area.scrollLeft !== before) place();
+        frame = requestAnimationFrame(scroll);
+        return;
+      }
       const whole = area === document.scrollingElement;
       const top = whole ? 0 : Math.max(0, box.top);
       const bottom = whole ? window.innerHeight : Math.min(window.innerHeight, box.bottom);
@@ -167,7 +181,7 @@ export function useReorder({
       window.removeEventListener('keydown', key, true);
       cancelAnimationFrame(frame);
     };
-  }, [dragged, list, grid]);
+  }, [dragged, list, grid, line]);
 
   return {
     held: held?.key,

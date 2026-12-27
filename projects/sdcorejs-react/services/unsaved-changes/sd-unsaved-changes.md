@@ -43,6 +43,16 @@ useEffect(() => {
 }, [blocker, unsaved]);
 ```
 
+## With tabs
+
+[SdTabRouterOutlet](../../components/tab-router/sd-tab-router.md) keeps the pages of the other tabs, so going from one tab to another loses nothing and needs no question. Closing a tab asks about its page without any code.
+
+Each tab has its own parts, also when two tabs show the same page with the same `id`. A question with the reason `'navigation'` or `'close'` is about the open tab and what belongs to no tab. `confirmLeave()` without a reason asks about every tab. Use that one before the user signs out or leaves the pages with the tabs, and block nothing else:
+
+```tsx
+const blocker = useBlocker(({ nextLocation }) => !insideTabs(nextLocation) && unsaved.hasChanges());
+```
+
 ## Your own question
 
 Supply an adapter for another question. It returns `'save'`, `'discard'` or `'cancel'`. One call can use its own adapter:
@@ -83,6 +93,8 @@ Source [Angular v19 services/unsaved-changes](https://github.com/sdcorejs/sdcore
 | `markPristine` and `markDirty` last until an action | They also end when the source changes. |
 | `registerSdUnsavedChangesForm` | `useSdUnsavedChanges` with your own comparison. `SdForm` has no state for the whole form. |
 | `sdUnsavedChangesGuard` | The blocker of your router |
+| Closing a tab asks only with `beforeClose` | It asks by itself. |
+| `confirmLeave` with the reason `'close'` asks about every tab | About the open one. `createSdUnsavedChangesCloseGuard` can be created anywhere. |
 | `SD_UNSAVED_CHANGES_CONFIRMATION_ADAPTER`, `SD_UNSAVED_CHANGES_WINDOW` | `adapter` and `window` in the `unsavedChanges` section of the provider configuration |
 
 ## Status
