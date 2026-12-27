@@ -1,0 +1,189 @@
+.sd-form-render {
+  width: 100%;
+  min-width: 0;
+
+  // The value of a number comes from SdView. In a form it looks like the other fields.
+  .sd-view__label {
+    margin-bottom: 10px;
+    color: var(--sd-text);
+    font-weight: 500;
+  }
+  .sd-view__value {
+    font-weight: 400;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  &__cell {
+    min-width: 0;
+    padding: 8px;
+
+    &[data-kind='group'] {
+      padding: 16px 0 0;
+    }
+  }
+
+  // The gutter of a group and of its cells together line up with the header of the section.
+  .sd-section__body > &__grid {
+    padding: 8px 8px 12px;
+  }
+
+  &__description {
+    padding: 8px 8px 0;
+    color: var(--sd-text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  &__errors {
+    margin-bottom: 16px;
+    white-space: pre-line;
+  }
+
+  &__steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  &__heading {
+    color: var(--sd-text);
+    font-weight: var(--sd-font-weight-semibold);
+    font-size: 16px;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+
+    &[data-level='2'] {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    &[data-level='4'] {
+      font-size: 14px;
+      line-height: 20px;
+    }
+  }
+
+  &__text {
+    color: var(--sd-text);
+    font-size: 14px;
+    line-height: 20px;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  &__quote {
+    margin: 0;
+    padding: 4px 0 4px 12px;
+    border-inline-start: 3px solid var(--sd-border);
+    background: none;
+
+    > div {
+      font-style: italic;
+    }
+  }
+
+  &__cite {
+    display: block;
+    margin-top: 4px;
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    font-style: normal;
+
+    &::before {
+      content: '— ';
+    }
+  }
+
+  &__image {
+    margin: 0;
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--sd-control-radius);
+    }
+  }
+
+  &__caption {
+    margin-top: 4px;
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  &__link {
+    color: var(--sd-primary);
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+
+    &:is(span) {
+      color: var(--sd-text);
+    }
+  }
+
+  &__divider {
+    height: 0;
+    margin: 8px 0;
+    border: 0;
+    border-top: 1px solid var(--sd-border);
+  }
+
+  &__notice {
+    white-space: pre-line;
+  }
+
+  &__button {
+    display: flex;
+
+    &[data-align='center'] {
+      justify-content: center;
+    }
+
+    &[data-align='end'] {
+      justify-content: flex-end;
+    }
+  }
+
+  &__html {
+    overflow-wrap: anywhere;
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--sd-text);
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  &__required,
+  &__error {
+    color: var(--sd-error-dark);
+  }
+
+  &__error,
+  &__helper {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  &__helper {
+    color: var(--sd-text-secondary);
+  }
+}

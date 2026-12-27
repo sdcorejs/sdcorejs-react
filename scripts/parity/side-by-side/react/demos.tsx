@@ -1,6 +1,8 @@
 // One demo per component. The Angular page has the same demos with the same names, properties and events.
 import { createContext, use, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import * as lib from '@sdcorejs/react';
+import { formOption } from '../angular/form-option.js';
+import { genericOption } from '../angular/generic-option.js';
 import { tableOption } from '../angular/table-option.js';
 import { treeOption } from '../angular/tree-option.js';
 
@@ -26,6 +28,11 @@ const change = (name: string) => (value: unknown) => {
 };
 /** In place of a router. */
 const navigate = (url: string) => history.pushState(null, '', url);
+const forms = formOption(on) as unknown as lib.SdFormGenericConfig;
+export const generic = genericOption(on);
+const genericScreens = { adapters: [generic.adapter as unknown as lib.SdGenericAdapter] };
+const genericEntities = generic.entities as unknown as lib.SdGenericEntityConfiguration[];
+const none = {};
 const layout = ({ panels }: lib.SplitterLayoutState) =>
   panels.map(({ id, size, unit, collapsed }) => [id, Math.round(size * 1000) / 1000, unit, collapsed]);
 
@@ -456,6 +463,53 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
   ),
   table: (p) => <Table {...p} />,
   tree: (p) => <Tree {...p} />,
+  codeEditor: (p) => (
+    <lib.SdCodeEditor
+      language={p.language}
+      viewed={p.viewed}
+      maxHeight={p.maxHeight}
+      model={p.model}
+      onModelChange={change('model')}
+    />
+  ),
+  formRender: (p) => (
+    <lib.SD_FORM_GENERIC_CONFIGURATION value={forms}>
+      <div style={{ width: p.width ?? 1100 }}>
+        <lib.SdFormRender
+          ref={ref as never}
+          schema={p.schema}
+          value={p.value ?? none}
+          variables={p.variables}
+          viewed={p.viewed}
+          breakpoint={p.breakpoint}
+          keys={p.keys}
+          activePageId={p.activePageId}
+          onValueChange={change('value')}
+          onActivePageIdChange={change('activePageId')}
+          onAction={(action) => on('action', action)}
+        />
+      </div>
+    </lib.SD_FORM_GENERIC_CONFIGURATION>
+  ),
+  formBuilder: (p) => (
+    <lib.SD_FORM_GENERIC_CONFIGURATION value={forms}>
+      <div style={{ width: 1500, height: 860 }}>
+        <lib.SdFormBuilder schema={p.schema} onSchemaChange={change('schema')} />
+      </div>
+    </lib.SD_FORM_GENERIC_CONFIGURATION>
+  ),
+  apiContract: (p) => (
+    <lib.SD_API_CONTRACT_CONFIGURATION value={lib.SD_API_CONTRACT_SAMPLE_ENVIRONMENT}>
+      <lib.SdApiContractBuilder
+        autoId="c"
+        mode={p.mode}
+        disabled={p.disabled}
+        model={p.model}
+        onModelChange={change('model')}
+        onValidChange={(valid) => on('valid', valid)}
+      />
+    </lib.SD_API_CONTRACT_CONFIGURATION>
+  ),
   auditDiff: (p) => <lib.SdAuditDiff before={p.before} after={p.after} options={p.options} mode={p.mode} />,
   importExcel: (p) => (
     <lib.SdImportExcel
@@ -602,7 +656,16 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
           '/lost': lib.SdNotFoundPage,
           '/home': lib.SdHomePage,
         }[url];
-        return <div style={{ height: 700 }}>{Page && <Page />}</div>;
+        return (
+          <div style={{ height: 700 }}>
+            {Page && <Page />}
+            {url.startsWith('/generic/') && (
+              <lib.SdGenericProvider configuration={genericScreens} entities={genericEntities}>
+                <lib.SdGenericRoutes />
+              </lib.SdGenericProvider>
+            )}
+          </div>
+        );
       }}
     </Routed>
   ),

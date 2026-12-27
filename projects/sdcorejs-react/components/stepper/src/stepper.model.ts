@@ -44,6 +44,8 @@ export interface SdStepperProps {
   onSelectedIndexChange?: (index: number) => void;
   /** A step opens only when every earlier step is valid, visited or optional. */
   linear?: FieldFlag;
+  /** Mount every body at once, so that a form over several steps can check all its fields. */
+  eager?: FieldFlag;
   orientation?: 'horizontal' | 'vertical';
   labelPosition?: 'end' | 'bottom';
   headerPosition?: 'top' | 'bottom';

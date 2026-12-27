@@ -51,7 +51,7 @@ export function Example() {
 - `useSdConfiguration()` returns the resolved language code, format, time zone, theme mode, explicit token overrides and localized replacements.
 - `useSdTheme()` returns `mode` and the complete `tokens` object. For example, `tokens.primary` sets `--sd-primary` and Ant Design's `colorPrimary`. Supply matching `primaryContrast` for custom backgrounds. Numeric sizes use pixels.
 - `useSdI18n()` exposes `language`, `locale`, `availableLanguages`, `messages` and `t(key, params?)`. Use `isI18nKey` to validate dynamic IDs. Interpolation preserves unknown placeholders and inserts parameter values as text. Return a synchronous dictionary from `configuration.language` to layer translations over Vietnamese. Keep the function pure because React may invoke it repeatedly.
-- Replace the configuration object when settings change. Nested providers inherit omitted values, merge explicit token overrides and merge translations by language and key. Changing the mode replaces the underlying palette. Check contrast when inheriting brand colors across modes.
+- Replace the configuration object when settings change. An object written inline is fine: with the same values it counts as the same one. Nested providers inherit omitted values, merge explicit token overrides and merge translations by language and key. Changing the mode replaces the underlying palette. Check contrast when inheriting brand colors across modes.
 
 ## Navigation
 

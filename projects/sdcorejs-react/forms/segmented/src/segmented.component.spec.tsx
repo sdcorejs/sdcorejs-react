@@ -143,6 +143,12 @@ describe('SdSegmentedComponent', () => {
     expect(changed).not.toHaveBeenCalled();
   });
 
+  it('puts icon and text side by side in the button, so the gap between them applies', () => {
+    render(<SdSegmentedComponent items={[{ value: 'a', label: 'First', prefixIcon: 'edit' }]} model="a" />);
+    const choice = screen.getByRole('radio', { name: 'First' });
+    expect([...choice.children].map((part) => part.textContent)).toEqual(['', 'First']);
+  });
+
   it('announces empty lists, rejects malformed entries and associates errors with the group', () => {
     const { rerender } = render(<SdSegmented items={null} />);
     expect(screen.getByRole('status')).toBeInTheDocument();

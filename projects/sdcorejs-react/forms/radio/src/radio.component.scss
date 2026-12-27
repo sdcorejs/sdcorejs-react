@@ -19,8 +19,13 @@
     flex-direction: column;
     align-items: flex-start;
   }
+  // The same as the label of a text field, since both stand beside each other in a form that is only read.
   .sd-view-label {
-    color: var(--sd-text-secondary);
+    margin-bottom: 10px;
+    color: var(--sd-text, #14202e);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 20px;
   }
   &__error {
     color: var(--sd-error, #ba1a1a);

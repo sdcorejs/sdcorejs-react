@@ -104,3 +104,19 @@ it('shows the error and the custom icon of a step', () => {
   expect(screen.getByRole('region', { name: /Customer/ })).toHaveTextContent('Body');
   expect(screen.getByTestId('pay')).toBeInTheDocument();
 });
+
+it('mounts every body with eager', () => {
+  render(
+    <SdStepper eager>
+      <SdStep label="One">
+        <input aria-label="First" />
+      </SdStep>
+      <SdStep label="Two">
+        <input aria-label="Second" />
+      </SdStep>
+    </SdStepper>,
+  );
+  expect(screen.getByLabelText('First')).toBeVisible();
+  expect(screen.getByLabelText('Second')).not.toBeVisible();
+  for (const step of screen.getAllByRole('tab')) expect(step).toHaveAttribute('aria-controls');
+});

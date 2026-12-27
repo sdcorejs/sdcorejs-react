@@ -46,8 +46,12 @@ export function SdTabGroup({
   const requested = selectedIndex ?? internal;
   // A tab before the selected one came or went. The same tab stays selected, at its new place.
   const [shown, remember] = useState<{ requested: number; key: string }>();
-  const moved = shown?.requested === requested ? tabs.findIndex((tab) => tab.key === shown.key) : -1;
+  const moved =
+    shown?.requested === requested && !fieldFlag(props.exactIndex)
+      ? tabs.findIndex((tab) => tab.key === shown.key)
+      : -1;
   const index = moved >= 0 ? moved : Math.max(0, Math.min(requested, tabs.length - 1));
+  const eager = fieldFlag(props.eager);
   const preserve = fieldFlag(props.preserveContent);
   const list = useRef<HTMLDivElement>(null);
   const closing = useRef(new Set<string>());
@@ -57,6 +61,7 @@ export function SdTabGroup({
   if (active !== undefined && (active !== shown?.key || requested !== shown.requested))
     remember({ requested, key: active });
   if (preserve && active !== undefined && !visited.includes(active)) visit([...visited, active]);
+  const mounted = (key: string) => eager || key === active || (preserve && visited.includes(key));
 
   function select(next: number) {
     if (next === index && next === requested) return;
@@ -185,7 +190,7 @@ export function SdTabGroup({
               className="sd-tab__trigger"
               aria-label={tab.ariaLabel || undefined}
               aria-selected={selected}
-              aria-controls={selected || visited.includes(key) ? panelId(key) : undefined}
+              aria-controls={mounted(key) ? panelId(key) : undefined}
               aria-keyshortcuts={fieldFlag(tab.closable) ? 'Delete' : undefined}
               disabled={disabled}
               tabIndex={key === stop ? 0 : -1}
@@ -240,7 +245,7 @@ export function SdTabGroup({
   const body = (
     <div className={'sd-tab-group__body ' + (bodyClass ?? '')} style={bodyStyle ?? undefined}>
       {tabs.map(({ key, props: tab }, i) =>
-        i === index || (preserve && visited.includes(key)) ? (
+        mounted(key) ? (
           <div
             key={key}
             role="tabpanel"

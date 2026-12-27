@@ -51,11 +51,14 @@ export function Snippet({ code }: { code: string }) {
 export function Choice<T extends string>({
   label,
   values,
+  labels,
   value,
   set,
 }: {
   label: string;
   values: readonly T[];
+  /** What the reader sees in place of the values. */
+  labels?: Record<T, string>;
   value: T;
   set: (next: T) => void;
 }) {
@@ -65,7 +68,7 @@ export function Choice<T extends string>({
       <div className="segments" role="group" aria-label={label}>
         {values.map((v) => (
           <button key={v} type="button" aria-pressed={v === value} onClick={() => set(v)}>
-            {v}
+            {labels?.[v] ?? v}
           </button>
         ))}
       </div>

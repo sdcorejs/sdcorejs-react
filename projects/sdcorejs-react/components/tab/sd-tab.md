@@ -13,7 +13,9 @@ import { SdTab, SdTabGroup } from '@sdcorejs/react/components/tab';
 
 `SdTabGroup` reads the properties of its children, so a tab must be a direct child, a fragment or an item of a list. Give tabs in a changing list a `key`.
 
-Only the selected body is mounted. Set `preserveContent` to keep visited bodies and their drafts.
+Only the selected body is mounted. Set `preserveContent` to keep visited bodies and their drafts. Set `eager` to mount every body at once, so that a form over several tabs can check all its fields.
+
+The same tab stays selected when a tab before it comes or goes. Set `exactIndex` when `selectedIndex` always counts the tabs as they are now.
 
 ## Closing a tab
 
@@ -39,6 +41,7 @@ Source [Angular v19 tab](https://github.com/sdcorejs/sdcorejs-angular/tree/085d4
 | `selectTab(index)` | Same method on the ref. |
 | `SdTab` with `label`, `icon`, `badge`, `badgeColor`, `ariaLabel`, `disabled`, `closable`, `beforeClose` | Same names. |
 | `(close)`, `(closeError)` | `onClose`, `onCloseError` |
+| – | `eager` and `exactIndex` |
 | `animationDuration`, `disableRipple`, `dynamicHeight`, `realignInkBar()` | Not ported. They configure Angular Material. |
 
 ## Status

@@ -39,6 +39,8 @@ export function SdStepper({
   const active = steps[index]?.key;
   if (active !== undefined && !opened.includes(active)) open([...opened, active]);
   const linear = fieldFlag(props.linear);
+  const eager = fieldFlag(props.eager);
+  const mounted = (key: string) => eager || opened.includes(key);
   const vertical = orientation === 'vertical';
 
   const complete = ({ key, props: step }: (typeof steps)[number], seen = visited) =>
@@ -130,7 +132,7 @@ export function SdStepper({
         data-state={state}
         data-selected={selected}
         className="sd-step"
-        aria-controls={opened.includes(key) ? bodyId(key) : undefined}
+        aria-controls={mounted(key) ? bodyId(key) : undefined}
         tabIndex={vertical || selected ? 0 : -1}
         onKeyDown={(event) => onKeyDown(event, i)}
         onClick={() => request(i)}
@@ -156,7 +158,7 @@ export function SdStepper({
     );
   }
   function body({ key, props: item }: (typeof steps)[number], i: number) {
-    if (!opened.includes(key)) return null;
+    if (!mounted(key)) return null;
     return (
       <div
         key={key}

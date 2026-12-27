@@ -70,6 +70,13 @@ Layout, ported from the same commit:
 - [`SdPage`, `SdPageDetail` and `SdPageForm`](projects/sdcorejs-react/modules/layout/sd-page.md): the frame of a page, with a table of contents, a second column and a footer. `useSdPageFormLeave` asks before a form is left.
 - [`SdPageList`](projects/sdcorejs-react/modules/layout/sd-page-list.md): a page with one table that fills the window. Opening a record keeps the list, its scroll position and the focus.
 
+Builders, ported from the same commit:
+
+- [`SdCodeEditor`](projects/sdcorejs-react/components/code-editor/sd-code-editor.md): short pieces of JSON, TypeScript, HTML, CSS or SCSS with colors, to read or to edit. The colors need the optional package `prismjs`.
+- [`SdApiContractBuilder`](projects/sdcorejs-react/components/api-contract-builder/sd-api-contract-builder.md): describes an API with its input, request, response and output, and checks it. `validateSdApiContract` and `serializeSdApiContract` also work without a component.
+- [`SdFormBuilder` and `SdFormRender`](projects/sdcorejs-react/components/form-generic/sd-form-generic.md): an author puts a form together, and the application stores it as JSON and shows it to fill in or to read. With pages, conditions, lists of the application, checks and buttons.
+- [`SdGenericRoutes`](projects/sdcorejs-react/modules/generic/sd-generic.md): list, detail, create, update, Excel import and configuration screens for any entity, from the schema of the backend. The application writes one adapter for each backend. Import it from `@sdcorejs/react/modules/generic` or the package root.
+
 Also added since `1.0.0-beta.0`:
 
 - `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.
@@ -115,6 +122,8 @@ Added:
 - `renderLabel` for `SdSelect`, `SdAutocomplete`, `SdTime` and `SdTimeRange`, and `renderView` for the two time fields.
 - Flags such as `disabled` and `required` accept an empty string and text such as `"false"` in the segmented, switch, text area, time, tree selection, select and autocomplete fields.
 - More icon names work in every component, including Lucide names.
+- `eager` and `exactIndex` of `SdTabGroup`, `eager` of `SdStepper` and `preserveContent` of `SdSection`, for content that has to stay mounted.
+- `isLoaded` of `SdPermissionService`.
 - `SdTable`: actions for selected rows (`selector.actions`, `selector.message`) and phone cards (`mobile`). The filters are listed above.
 - `SdInput.prefix`, `SdTree.selectionCounts` and common periods in `SdDateRange`.
 
@@ -125,7 +134,10 @@ Fixed:
 - A question that opens over a form that is still sliding in focuses the safe answer. On a phone the focus went to the main one.
 - `SdSplitter` reports a layout only when it changed.
 - `SdInputNumber` blocks letters typed with AltGr or Option, and leaves keys to an input method.
+- The choices of `SdSegmentedComponent` have space between the icon and the text.
+- The label of `SdRadio`, `SdCheckbox` and `SdSwitch` in view mode looks like the label of the text fields.
 - `data-invalid` of `SdDate` and `SdDatetime` follows the visible error, as in the other fields.
+- `SdTable` asks again for the label of a lazy value that had no answer, with the next read. Before, such a cell showed the raw value until the page was left.
 - `SdRadio`, `SdCheckbox` and `SdSwitch` show no error while their own label is pressed. In a centered dialog the error moved the label and the click was lost.
 
 ## 0.1.0-beta.0 · Showcase preview

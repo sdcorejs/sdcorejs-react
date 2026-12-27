@@ -37,6 +37,13 @@ export interface SdTabGroupProps {
   onSelectedIndexChange?: (index: number) => void;
   /** Keep visited bodies mounted. By default only the selected body is mounted. */
   preserveContent?: FieldFlag;
+  /** Mount every body at once, so that a form over several tabs can check all its fields. */
+  eager?: FieldFlag;
+  /**
+   * `selectedIndex` is always right as it is. Without this, the group keeps the same tab selected when a tab before it
+   * comes or goes, and reports its new place.
+   */
+  exactIndex?: FieldFlag;
   variant?: 'line' | 'pills' | 'segmented';
   color?: Color;
   headerPosition?: 'above' | 'below';

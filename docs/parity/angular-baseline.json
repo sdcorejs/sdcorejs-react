@@ -542,58 +542,106 @@
       "name": "SdApiContractBuilder",
       "angularPath": "components/api-contract-builder/src/api-contract-builder.component.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "model",
         "mode",
         "disabled",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange",
         "diagnosticsChange",
         "validChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "The type, label and description of a nested field belong to that field.",
+        "A status code that is not a number keeps its text.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ]
     },
     {
       "name": "SD_API_CONTRACT_CONFIGURATION",
       "angularPath": "components/api-contract-builder/src/api-contract.configuration.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": [
+        "A React context."
+      ]
     },
     {
       "name": "SD_API_CONTRACT_EMPTY_CONFIGURATION",
       "angularPath": "components/api-contract-builder/src/api-contract.configuration.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractConfiguration",
       "angularPath": "components/api-contract-builder/src/api-contract.configuration.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractEnvironmentVariable",
       "angularPath": "components/api-contract-builder/src/api-contract.configuration.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "provideSdApiContract",
@@ -601,655 +649,1468 @@
       "task": "P07-017",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SD_API_CONTRACT_CONFIGURATION is the provider."
+      ]
     },
     {
       "name": "resolveSdApiContractConfiguration",
       "angularPath": "components/api-contract-builder/src/api-contract.configuration.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractExpressionReference",
       "angularPath": "components/api-contract-builder/src/api-contract.expression.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.expression.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractTemplate",
       "angularPath": "components/api-contract-builder/src/api-contract.expression.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.expression.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractTemplateError",
       "angularPath": "components/api-contract-builder/src/api-contract.expression.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.expression.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractTemplateErrorCode",
       "angularPath": "components/api-contract-builder/src/api-contract.expression.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.expression.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractTemplateKind",
       "angularPath": "components/api-contract-builder/src/api-contract.expression.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.expression.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "extractSdApiContractReferences",
       "angularPath": "components/api-contract-builder/src/api-contract.expression.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.expression.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "parseSdApiContractTemplate",
       "angularPath": "components/api-contract-builder/src/api-contract.expression.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.expression.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_API_CONTRACT_ALLOWED_ROOTS",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_API_CONTRACT_DATA_TYPES",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_API_CONTRACT_EXPRESSION_ROOTS",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_API_CONTRACT_HTTP_METHODS",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_API_CONTRACT_SCALAR_DATA_TYPES",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_API_CONTRACT_VERSION",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContract",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractAnyNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractDataType",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractDiagnostic",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractDiagnosticSeverity",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractExpressionRoot",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractFeArrayNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractFeObjectNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractFeScalarNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractFeSchemaNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractHttpMethod",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractJsonValue",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedFeArrayNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedFeObjectNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedFeScalarNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedFeSchemaNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedRestArrayNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedRestNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedRestObjectNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappedRestScalarNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMapping",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractMappingContext",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractNodeBase",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractRequest",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractResponse",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractRestArrayNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractRestNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractRestObjectNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractRestScalarNode",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractScalarDataType",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractTemporalDataType",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdIsApiContractDataType",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdIsApiContractHttpMethod",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdIsApiContractScalarDataType",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdIsApiContractTemporalDataType",
       "angularPath": "components/api-contract-builder/src/api-contract.model.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_API_CONTRACT_SAMPLE_ENVIRONMENT",
       "angularPath": "components/api-contract-builder/src/api-contract.samples.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdApiContractCreateSample",
       "angularPath": "components/api-contract-builder/src/api-contract.samples.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdApiContractInvalidSample",
       "angularPath": "components/api-contract-builder/src/api-contract.samples.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdApiContractSearchSample",
       "angularPath": "components/api-contract-builder/src/api-contract.samples.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractFieldListOptions",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractNodePointer",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractObjectShape",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractResolvedReference",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractSchemaField",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractStructuralNode",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdApiContractUrlPlaceholders",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "addSdApiContractProperty",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "changeSdApiContractNodeType",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "cloneSdApiContract",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "cloneSdApiContractNode",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "createSdApiContractNode",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "formatSdApiContractExpression",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "formatSdApiContractPointer",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "getSdApiContractNodeAt",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "listSdApiContractResponseFields",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "listSdApiContractSchemaFields",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "parseSdApiContractUrlPlaceholders",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "removeSdApiContractProperty",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "renameSdApiContractProperty",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "resolveSdApiContractResponsePath",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "resolveSdApiContractSchemaPath",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdApiContractRecordRemove",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdApiContractRecordRename",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdApiContractRecordSet",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "setSdApiContractNodeAt",
       "angularPath": "components/api-contract-builder/src/api-contract.schema.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "serializeSdApiContract",
       "angularPath": "components/api-contract-builder/src/api-contract.serializer.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.serializer.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "validateSdApiContract",
       "angularPath": "components/api-contract-builder/src/api-contract.validation.ts",
       "task": "P07-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/api-contract-builder",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/api-contract-builder/src/api-contract.validation.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdAuditDiff",
@@ -3558,32 +4419,48 @@
       "name": "CodeLanguage",
       "angularPath": "components/code-editor/src/code-editor.component.ts",
       "task": "P07-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/code-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/code-editor/src/code-editor.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCodeEditor",
       "angularPath": "components/code-editor/src/code-editor.component.ts",
       "task": "P07-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/code-editor",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "model",
         "language",
         "maxHeight",
         "viewed"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "modelChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "prismjs is an optional package.",
+        "Read-only code can be reached with the keyboard and by a screen reader.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/code-editor/src/code-editor.component.spec.tsx"
+      ]
     },
     {
       "name": "SdDataState",
@@ -4658,33 +5535,40 @@
       "name": "SdFormBuilder",
       "angularPath": "components/form-generic/src/components/form-builder/form-builder.component.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "schema"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "schemaChange"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Entries of a page that are no elements are left out.",
+        "The settings show an error as text below the field.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/form-generic/src/builder/form-builder.component.spec.tsx",
+        "components/form-generic/src/builder/inspector.spec.tsx",
+        "components/form-generic/src/builder/state/builder-store.spec.ts"
+      ]
     },
     {
       "name": "SdFormRender",
       "angularPath": "components/form-generic/src/components/form-render/form-render.component.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "schema",
         "value",
         "form",
@@ -4695,38 +5579,78 @@
         "keys",
         "activePageId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "valueChange",
         "activePageIdChange",
         "sdAction"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "A field that nobody typed in adds nothing to the value.",
+        "upload() also returns the value.",
+        "The owner hears of a page once.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/form-generic/src/render/form-render.component.spec.tsx",
+        "components/form-generic/src/render/form-render-fields.spec.tsx",
+        "components/form-generic/src/render/form-render-pages.spec.tsx"
+      ]
     },
     {
       "name": "SD_FORM_GENERIC_BREAKPOINTS",
       "angularPath": "components/form-generic/src/configurations/form-generic-breakpoints.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/layout/form-generic-layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericBreakpoint",
       "angularPath": "components/form-generic/src/configurations/form-generic-breakpoints.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/layout/form-generic-layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericBreakpoints",
       "angularPath": "components/form-generic/src/configurations/form-generic-breakpoints.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/layout/form-generic-layout.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "provideSdFormGeneric",
@@ -4734,559 +5658,1236 @@
       "task": "P07-025",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SD_FORM_GENERIC_CONFIGURATION is the provider."
+      ]
     },
     {
       "name": "SdFormGenericCatalog",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericCatalogContext",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericCatalogItem",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericConfig",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericHtmlDefinition",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericHtmlQueryDefinition",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericHtmlStaticDefinition",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericTemplate",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericValidator",
       "angularPath": "components/form-generic/src/models/form-generic-config.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericAction",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericButton",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericButtonAction",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericButtonAlign",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericButtonRules",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericButtonVariant",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericDivider",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericHeading",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericHeadingLevel",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericImage",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericLink",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericNotice",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericNoticeColor",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericParagraph",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericQuote",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericStatic",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericStaticType",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericSubmitResult",
       "angularPath": "components/form-generic/src/models/form-generic-element.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericCheckbox",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericChipCalendar",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericChipString",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericDatetime",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericField",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericFieldType",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericFieldValidation",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericFill",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericHtml",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericJson",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericLayout",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericNumber",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericNumberSubtype",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericOption",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericOptions",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericParam",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericPhoneCountry",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericRadio",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericRules",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericSelect",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericTextarea",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericTextfield",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericTextfieldSubtype",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericTime",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericUpload",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericValueRef",
       "angularPath": "components/form-generic/src/models/form-generic-field.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericAlert",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericElement",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericFilterValidation",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericFunctionValidation",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericGroup",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericNavigation",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericPage",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericPageElement",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericSchema",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericValidation",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericVariable",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericVisibilityRules",
       "angularPath": "components/form-generic/src/models/form-generic-schema.model.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/models/form-generic-schema.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericValidationMessages",
       "angularPath": "components/form-generic/src/rules/form-generic-validation.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/rules/form-generic-validation.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormGenericValidationResult",
       "angularPath": "components/form-generic/src/rules/form-generic-validation.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/form-generic/src/rules/form-generic-validation.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdFormRenderService",
       "angularPath": "components/form-generic/src/services/form-render.service.ts",
       "task": "P07-025",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "reactPath": "components/form-generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "useSdFormRenderService() gives the service."
+      ],
+      "verification": [
+        "components/form-generic/src/services/form-generic.service.spec.ts"
+      ]
     },
     {
       "name": "SdHighlight",
@@ -12299,7 +13900,8 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React form snapshots and stable ids replace Angular control events and UUIDs. Native QA attributes update immediately on parent writes. Ant renders the check mark."
+        "React form snapshots and stable ids replace Angular control events and UUIDs. Native QA attributes update immediately on parent writes. Ant renders the check mark.",
+        "The label in view mode looks like the label of a text field."
       ],
       "verification": [
         "forms/checkbox/src/checkbox.component.spec.tsx",
@@ -14086,7 +15688,8 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "React refreshes viewedText for every controlled value. A cached v19 read can keep the old label until the list changes. Group blur touches once on exit. React uses native navigation, a safe hyperlink fallback and a controlled snapshot."
+        "React refreshes viewedText for every controlled value. A cached v19 read can keep the old label until the list changes. Group blur touches once on exit. React uses native navigation, a safe hyperlink fallback and a controlled snapshot.",
+        "The label in view mode looks like the label of a text field."
       ],
       "verification": [
         "forms/radio/src/radio.component.spec.tsx",
@@ -14735,7 +16338,8 @@
       "missingEvents": [],
       "knownDifferences": [
         "Ant draws the handle animation.",
-        "Compared with the Angular source. No side-by-side run with Angular yet."
+        "Compared with the Angular source. No side-by-side run with Angular yet.",
+        "The label in view mode looks like the label of a text field."
       ],
       "verification": [
         "forms/switch/src/switch.component.spec.tsx",
@@ -15654,281 +17258,701 @@
       "name": "validateSdGenericSchema",
       "angularPath": "modules/generic/src/core/generic-validate.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/services/generic-schema.service.spec.ts"
+      ],
+      "knownDifferences": [
+        "Behavior compared side by side with Angular at 085d4788."
+      ]
     },
     {
       "name": "SdGenericAdapter",
       "angularPath": "modules/generic/src/models/generic-adapter.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/services/generic-data.service.spec.ts",
+        "modules/generic/src/services/generic-relation-catalog.spec.ts",
+        "modules/generic/src/pages/generic-list.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericDisplay",
       "angularPath": "modules/generic/src/models/generic-adapter.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/services/generic-data.service.spec.ts",
+        "modules/generic/src/services/generic-relation-catalog.spec.ts",
+        "modules/generic/src/pages/generic-list.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericDisplayArgs",
       "angularPath": "modules/generic/src/models/generic-adapter.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/services/generic-data.service.spec.ts",
+        "modules/generic/src/services/generic-relation-catalog.spec.ts",
+        "modules/generic/src/pages/generic-list.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericRecord",
       "angularPath": "modules/generic/src/models/generic-adapter.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/services/generic-data.service.spec.ts",
+        "modules/generic/src/services/generic-relation-catalog.spec.ts",
+        "modules/generic/src/pages/generic-list.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericSchemaStore",
       "angularPath": "modules/generic/src/models/generic-adapter.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/services/generic-data.service.spec.ts",
+        "modules/generic/src/services/generic-relation-catalog.spec.ts",
+        "modules/generic/src/pages/generic-list.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericSearchReq",
       "angularPath": "modules/generic/src/models/generic-adapter.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/services/generic-data.service.spec.ts",
+        "modules/generic/src/services/generic-relation-catalog.spec.ts",
+        "modules/generic/src/pages/generic-list.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericActionContext",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericAfterSaveContext",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericConfiguration",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": [
+        "Adapters are objects, no classes."
+      ]
     },
     {
       "name": "SdGenericCustomAction",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericDefaultAction",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericEntityConfiguration",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericHooks",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericSaveContext",
       "angularPath": "modules/generic/src/models/generic-entity.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/registry/generic.provider.spec.tsx",
+        "modules/generic/src/pages/generic-list.page.spec.tsx",
+        "modules/generic/src/pages/generic-form.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericSchemaIssue",
       "angularPath": "modules/generic/src/models/generic-issue.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/services/generic-schema.service.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericSchemaIssueCode",
       "angularPath": "modules/generic/src/models/generic-issue.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/services/generic-schema.service.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericSchemaIssueSeverity",
       "angularPath": "modules/generic/src/models/generic-issue.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/services/generic-schema.service.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericAction",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericDataType",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericEnumOption",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericExternalFilter",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericFormAction",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericFormSection",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericGeneral",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericImportColumn",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericImportSection",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericListColumn",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericListSection",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericNumberFormat",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericProperty",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericPropertyValidation",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericRelation",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericSchema",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdGenericStringFormat",
       "angularPath": "modules/generic/src/models/generic-schema.model.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/core/generic-merge.spec.ts",
+        "modules/generic/src/core/generic-validate.spec.ts",
+        "modules/generic/src/pages/generic-configuration.page.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "provideSdGeneric",
@@ -15936,7 +17960,10 @@
       "task": "P07-037",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SdGenericProvider takes the configuration."
+      ]
     },
     {
       "name": "provideSdGenericEntity",
@@ -15944,15 +17971,35 @@
       "task": "P07-037",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "SdGenericProvider takes them as entities."
+      ]
     },
     {
       "name": "sdGenericRoutes",
       "angularPath": "modules/generic/src/routes/sd-generic.routes.ts",
       "task": "P07-037",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/generic",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/generic/src/routes/generic-routes.component.spec.tsx",
+        "modules/generic/src/routes/generic-route.spec.ts"
+      ],
+      "knownDifferences": [
+        "SdGenericRoutes shows the screen for the address of SdNavigationProvider.",
+        "A screen without permission shows its own state in place of a cancelled navigation.",
+        "Save uploads the files that were picked.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "reactName": "SdGenericRoutes"
     },
     {
       "name": "SD_DATA_TYPE_ICON",

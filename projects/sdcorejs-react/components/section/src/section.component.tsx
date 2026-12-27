@@ -38,6 +38,8 @@ export interface SdSectionProps {
   /** Controlled state. Omit it to let the section keep its own. */
   collapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
+  /** Hides a folded body in place of removing it, so its fields keep their drafts and stay in their form. */
+  preserveContent?: FieldFlag;
   hideHeader?: FieldFlag;
   /** Replaces the icon, title and subtitle. */
   headerLeft?: ReactNode;
@@ -76,6 +78,7 @@ export function SdSection({
   const [internal, update] = useState(false);
   const collapsible = fieldFlag(props.collapsible);
   const hideHeader = fieldFlag(props.hideHeader);
+  const preserve = fieldFlag(props.preserveContent);
   const collapsed = controlled ?? internal;
   function set(next: boolean) {
     if (next === collapsed) return;
@@ -158,7 +161,7 @@ export function SdSection({
                     { title: title || '' },
                   ).trim()}
                   aria-expanded={!collapsed}
-                  aria-controls={collapsed ? undefined : id + '-body'}
+                  aria-controls={collapsed && !preserve ? undefined : id + '-body'}
                   onClick={toggleCollapse}
                 >
                   {glyph(collapsed ? 'expand_more' : 'expand_less')}
@@ -168,8 +171,8 @@ export function SdSection({
           )}
         </div>
       )}
-      {(!collapsed || hideHeader) && (
-        <div className="sd-section__body" id={id + '-body'}>
+      {(!collapsed || hideHeader || preserve) && (
+        <div className="sd-section__body" id={id + '-body'} hidden={collapsed && !hideHeader}>
           {body}
         </div>
       )}

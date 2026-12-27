@@ -6,7 +6,7 @@ import * as lib from '@sdcorejs/react';
 import { SdExcelService } from '@sdcorejs/react/services/excel';
 import '@sdcorejs/react/assets/css/sd-core.css';
 
-import { currentLayout, Demo, demoRef, events, pageLayout, patch, show } from './demos';
+import { currentLayout, Demo, demoRef, events, generic, pageLayout, patch, show } from './demos';
 
 const query = new URLSearchParams(location.search);
 /** Configuration that a scenario sets before the page loads. */
@@ -74,6 +74,7 @@ Object.assign(window, {
   sd: {
     ...lib,
     ...{ events, ref: demoRef, show, patch },
+    generic: generic.set,
     permission: (configuration: lib.ISdPermissionConfiguration) => {
       const service = new lib.SdPermissionService(configuration);
       return Object.assign(service, { page: service.canActivateChild });

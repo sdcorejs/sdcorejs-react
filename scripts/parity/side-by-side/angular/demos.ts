@@ -3,10 +3,13 @@ import { Component, computed, inject, signal, viewChild, type OnDestroy } from '
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { SdAnchor, SdAnchorItem } from '@sdcorejs/angular/components/anchor';
+import { SdApiContractBuilder } from '@sdcorejs/angular/components/api-contract-builder';
 import { SdAuditDiff } from '@sdcorejs/angular/components/audit-diff';
 import { SdAutoidInspector } from '@sdcorejs/angular/components/autoid-inspector';
 import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
 import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
+import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
+import { SdFormBuilder, SdFormRender } from '@sdcorejs/angular/components/form-generic';
 import { SdImportExcel } from '@sdcorejs/angular/components/import-excel';
 import { SdJobProgress } from '@sdcorejs/angular/components/job-progress';
 import { SdModal } from '@sdcorejs/angular/components/modal';
@@ -116,13 +119,17 @@ export class OrderPage {
     SdPageList,
     SdAnchor,
     SdAnchorItem,
+    SdApiContractBuilder,
     SdAuditDiff,
     SdAutoidInspector,
     SdBreadcrumb,
     SdButton,
     SdButtonItem,
+    SdCodeEditor,
     SdDesktopDirective,
     SdEntityPicker,
+    SdFormBuilder,
+    SdFormRender,
     SdHoverCopyDirective,
     SdHrefDirective,
     SdIcon,
@@ -486,6 +493,47 @@ export class OrderPage {
       }
       @case ('tree') {
         <sd-tree #ref [option]="$any(tree())" />
+      }
+      @case ('codeEditor') {
+        <sd-code-editor
+          [language]="p['language'] ?? 'typescript'"
+          [viewed]="p['viewed'] ?? false"
+          [maxHeight]="p['maxHeight'] ?? '500px'"
+          [model]="p['model']"
+          (modelChange)="change('model', $event)"
+        />
+      }
+      @case ('formRender') {
+        <div [style.width]="p['width'] ?? '1100px'">
+          <sd-form-render
+            #ref
+            [schema]="p['schema']"
+            [value]="p['value'] ?? {}"
+            [variables]="p['variables'] ?? null"
+            [viewed]="p['viewed'] ?? false"
+            [breakpoint]="p['breakpoint'] ?? null"
+            [keys]="p['keys'] ?? null"
+            [activePageId]="p['activePageId'] ?? null"
+            (valueChange)="change('value', $event)"
+            (activePageIdChange)="change('activePageId', $event)"
+            (sdAction)="on('action', $event)"
+          />
+        </div>
+      }
+      @case ('formBuilder') {
+        <div style="width: 1500px; height: 860px">
+          <sd-form-builder [schema]="p['schema']" (schemaChange)="change('schema', $event)" />
+        </div>
+      }
+      @case ('apiContract') {
+        <sd-api-contract-builder
+          autoId="c"
+          [mode]="p['mode'] ?? 'edit'"
+          [disabled]="p['disabled'] ?? false"
+          [model]="p['model'] ?? null"
+          (modelChange)="change('model', $event)"
+          (validChange)="on('valid', $event)"
+        />
       }
       @case ('auditDiff') {
         <sd-audit-diff
