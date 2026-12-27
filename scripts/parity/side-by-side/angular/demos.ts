@@ -10,6 +10,13 @@ import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
 import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
 import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
 import { SdFormBuilder, SdFormRender } from '@sdcorejs/angular/components/form-generic';
+import { SdCalendar } from '@sdcorejs/angular/components/calendar';
+import { SdDispatchBoard } from '@sdcorejs/angular/components/dispatch-board';
+import { SdKanban } from '@sdcorejs/angular/components/kanban';
+import { SdMapPanel } from '@sdcorejs/angular/components/map-panel';
+import { SdOrgChart } from '@sdcorejs/angular/components/org-chart';
+import { SdScheduler, SdSchedulerCellTemplateDirective } from '@sdcorejs/angular/components/scheduler';
+import { SdTimeline } from '@sdcorejs/angular/components/timeline';
 import { SdImportExcel } from '@sdcorejs/angular/components/import-excel';
 import { SdJobProgress } from '@sdcorejs/angular/components/job-progress';
 import { SdModal } from '@sdcorejs/angular/components/modal';
@@ -53,6 +60,7 @@ import { SdPermissionDirective } from '@sdcorejs/angular/modules/permission';
 import { SdTime } from '@sdcorejs/angular/forms/time';
 import { SdSafeHtmlPipe } from '@sdcorejs/angular/pipes';
 import { filter, map } from 'rxjs';
+import * as planning from './planning-option';
 import { tableOption } from './table-option';
 import { treeOption } from './tree-option';
 
@@ -121,6 +129,14 @@ export class OrderPage {
     SdAnchorItem,
     SdApiContractBuilder,
     SdAuditDiff,
+    SdCalendar,
+    SdDispatchBoard,
+    SdKanban,
+    SdMapPanel,
+    SdOrgChart,
+    SdScheduler,
+    SdSchedulerCellTemplateDirective,
+    SdTimeline,
     SdAutoidInspector,
     SdBreadcrumb,
     SdButton,
@@ -525,6 +541,158 @@ export class OrderPage {
           <sd-form-builder [schema]="p['schema']" (schemaChange)="change('schema', $event)" />
         </div>
       }
+      @case ('timeline') {
+        <div [style.width.px]="p['width'] ?? 700">
+          <sd-timeline
+            #ref
+            autoId="t"
+            [items]="p['settings'] ? undefined : (p['items'] ?? data.entries)"
+            [option]="p['settings'] ? option('timeline', p['settings']) : undefined"
+            [groupBy]="p['groupBy'] ?? 'day'"
+            [size]="p['size'] ?? 'md'"
+            [headingLevel]="p['headingLevel'] ?? 3"
+            [emptyText]="p['emptyText']"
+            (sdLoadError)="on('loadError')"
+          />
+        </div>
+      }
+      @case ('orgChart') {
+        <div [style.width.px]="p['width'] ?? 1200">
+          <sd-org-chart
+            autoId="o"
+            [items]="p['items'] ?? data.people"
+            [collapsible]="p['collapsible'] ?? true"
+          />
+        </div>
+      }
+      @case ('mapPanel') {
+        <div style="height: 520px" [style.width.px]="p['width'] ?? 1100">
+          <sd-map-panel
+            #ref
+            autoId="m"
+            [items]="p['items'] ?? data.spots"
+            [layers]="p['layers'] ?? null"
+            [adapter]="option('map', p['settings'])"
+            [mapState]="p['mapState'] ?? 'auto'"
+            [staleAfter]="p['staleAfter'] ?? null"
+            [density]="p['density'] ?? 'default'"
+            [selectedId]="p['selectedId'] ?? null"
+            (selectedIdChange)="change('selectedId', $event)"
+            (sdSelect)="on('select', [$event.item.id, $event.source])"
+            (sdMapError)="on('mapError')"
+          />
+        </div>
+      }
+      @case ('calendar') {
+        <div [style.width.px]="p['width'] ?? 1180" [style.height.px]="p['height'] ?? 700">
+          <sd-calendar
+            #ref
+            style="height: 100%"
+            autoId="c"
+            [option]="option('calendar', p['settings'])"
+            [view]="p['view'] ?? 'week'"
+            (viewChange)="change('view', $event)"
+            [date]="p['date'] ?? '2026/11/09'"
+            (dateChange)="change('date', $event)"
+            [selectedId]="p['selectedId'] ?? null"
+            (selectedIdChange)="change('selectedId', $event)"
+            [hideWeekends]="p['hideWeekends'] ?? false"
+            [holidays]="p['holidays']"
+            [minDate]="p['minDate']"
+            [maxDate]="p['maxDate']"
+            [step]="p['step']"
+            [disabled]="p['disabled'] ?? false"
+            [readonly]="p['readonly'] ?? false"
+            [transform]="p['transform']"
+            (sdSelect)="on('select', $event.id)"
+            (sdRangeChange)="on('range', plain($event))"
+            (sdMove)="on('moved', plain($event))"
+            (sdMoveError)="on('moveError', $event.reason)"
+            (sdLoadError)="on('loadError')"
+          />
+        </div>
+      }
+      @case ('scheduler') {
+        <div [style.width.px]="p['width'] ?? 1180" [style.height.px]="p['height'] ?? 500">
+          <sd-scheduler
+            #ref
+            style="height: 100%"
+            autoId="s"
+            [option]="option('scheduler', p['settings'])"
+            [resources]="p['resources'] ?? data.rooms"
+            [resourceLabel]="p['resourceLabel']"
+            [view]="p['view'] ?? 'day'"
+            (viewChange)="change('view', $event)"
+            [date]="p['date'] ?? '2026/11/09'"
+            (dateChange)="change('date', $event)"
+            [selectedId]="p['selectedId'] ?? null"
+            (selectedIdChange)="change('selectedId', $event)"
+            [hideWeekends]="p['hideWeekends'] ?? false"
+            [disabled]="p['disabled'] ?? false"
+            [readonly]="p['readonly'] ?? false"
+            (sdSelect)="on('select', $event.id)"
+            (sdRangeChange)="on('range', plain($event))"
+            (sdMove)="on('moved', plain($event))"
+            (sdMoveError)="on('moveError', $event.reason)"
+            (sdLoadError)="on('loadError')"
+            (sdCellSelect)="on('cell', [$event.resource.id, $event.date, $event.events.length])"
+          >
+            @if (p['cells']) {
+              <ng-template sdSchedulerCellTemplate let-events="events" let-off="off">{{
+                off ? 'nghỉ' : events.length
+              }}</ng-template>
+            }
+          </sd-scheduler>
+        </div>
+      }
+      @case ('dispatchBoard') {
+        <div [style.width.px]="p['width'] ?? 1180" [style.height.px]="p['height'] ?? 520">
+          <sd-dispatch-board
+            #ref
+            style="height: 100%"
+            autoId="d"
+            [resources]="data.trucks"
+            [queue]="p['queue'] ?? data.jobs"
+            [option]="option('dispatch', p['settings'])"
+            [date]="p['date'] ?? '2026/11/09'"
+            (dateChange)="change('date', $event)"
+            [disabled]="p['disabled'] ?? false"
+            [readonly]="p['readonly'] ?? false"
+            [hideCapacity]="p['hideCapacity'] ?? false"
+            (sdSelect)="on('select', [$event.kind, $event.item.id])"
+            (sdPlacementChange)="on('placing', $event?.id ?? null)"
+            (sdAssigned)="on('assigned', [$event.job.id, $event.resourceId, $event.start, $event.end])"
+            (sdAssignError)="on('assignError', [$event.job.id, $event.reason])"
+            (sdUnassigned)="on('unassigned', $event.event.id)"
+            (sdLoadError)="on('loadError', $event.source)"
+          />
+        </div>
+      }
+      @case ('kanban') {
+        <div [style.width.px]="p['width'] ?? 1180">
+          <sd-kanban
+            #ref
+            autoId="k"
+            [columns]="p['columns'] ?? data.columns"
+            [items]="p['settings']?.remote ? undefined : (p['items'] ?? data.cards)"
+            [option]="option('kanban', p['settings'])"
+            [keyword]="p['keyword'] ?? ''"
+            (keywordChange)="change('keyword', $event)"
+            [searchable]="p['searchable'] ?? false"
+            [collapsible]="p['collapsible'] ?? true"
+            [collapsedColumns]="p['collapsedColumns'] ?? none"
+            (collapsedColumnsChange)="change('collapsedColumns', $event)"
+            [selectedId]="p['selectedId'] ?? null"
+            (selectedIdChange)="change('selectedId', $event)"
+            [disabled]="p['disabled'] ?? false"
+            [readonly]="p['readonly'] ?? false"
+            (sdSelect)="on('select', $event.id)"
+            (sdMove)="on('moved', plain($event))"
+            (sdMoveError)="on('moveError', $event.reason)"
+            (sdLoadError)="on('loadError', $event.columnId)"
+          />
+        </div>
+      }
       @case ('apiContract') {
         <sd-api-contract-builder
           autoId="c"
@@ -696,6 +864,11 @@ export class Demo {
     current: () => this.#tabs.currentTab?.url ?? null,
     closeOthers: () => this.#tabs.closeOthers(this.#tabs.currentTab!),
   };
+
+  readonly data = planning;
+  readonly plain = planning.plain;
+  readonly none: readonly string[] = [];
+  readonly option = planning.planningOption((name, value) => this.on(name, value));
 
   constructor() {
     pages.on = (name, value) => this.on(name, value);

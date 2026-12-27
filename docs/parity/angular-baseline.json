@@ -3052,7 +3052,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarEdgeScroller",
@@ -3060,7 +3063,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarEdgeSpeed",
@@ -3068,7 +3074,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarFormats",
@@ -3076,7 +3085,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarTitleKind",
@@ -3084,7 +3096,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarTranslate",
@@ -3092,7 +3107,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarDateText",
@@ -3100,7 +3118,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarFormats",
@@ -3108,7 +3129,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarMovedText",
@@ -3116,7 +3140,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarTitle",
@@ -3124,7 +3151,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarUtcDay",
@@ -3132,7 +3162,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarWeekdayLong",
@@ -3140,7 +3173,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarHostWidth",
@@ -3148,7 +3184,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarMinuteTimer",
@@ -3156,7 +3195,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarReporter",
@@ -3164,7 +3206,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarIsRtl",
@@ -3172,7 +3217,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarLoadPhase",
@@ -3180,7 +3228,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarLoader",
@@ -3188,7 +3239,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarAnnouncer",
@@ -3196,7 +3250,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarCreateHost",
@@ -3204,7 +3261,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarCreatePlan",
@@ -3212,7 +3272,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarCreateRunner",
@@ -3220,7 +3283,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarFocusKeeper",
@@ -3228,7 +3294,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarMoveHost",
@@ -3236,7 +3305,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarMoveOutcome",
@@ -3244,7 +3316,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarMovePlan",
@@ -3252,7 +3327,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarMoveRunner",
@@ -3260,7 +3338,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarOperation",
@@ -3268,7 +3349,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarScopeBar",
@@ -3276,7 +3360,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarAllows",
@@ -3284,7 +3371,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarCallMove",
@@ -3292,19 +3382,21 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "SdCalendar",
       "angularPath": "components/calendar/src/calendar.component.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "option",
         "view",
         "date",
@@ -3326,8 +3418,8 @@
         "ariaLabel",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "viewChange",
         "dateChange",
         "selectedIdChange",
@@ -3337,24 +3429,52 @@
         "sdMoveError",
         "sdLoadError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ]
     },
     {
       "name": "ISdCalendarConfiguration",
       "angularPath": "components/calendar/src/calendar.configuration.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_CALENDAR_CONFIGURATION",
       "angularPath": "components/calendar/src/calendar.configuration.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "ɵSD_CALENDAR_DEFAULTS",
@@ -3362,143 +3482,334 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "SdCalendarCreateArgs",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarDateInput",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarEvent",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarHoliday",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarLoadArgs",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarMoveError",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarMoveRequest",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarMoveScope",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarMoveSource",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarOccurrence",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarOption",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarRange",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarState",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarView",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarVisibleRange",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarWorkingHours",
       "angularPath": "components/calendar/src/calendar.model.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdCalendarAgendaItemTemplateContext",
       "angularPath": "components/calendar/src/calendar.templates.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdCalendarAgendaItemContext"
     },
     {
       "name": "SdCalendarAgendaItemTemplateDirective",
@@ -3506,23 +3817,37 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderAgendaItem of SdCalendar."
+      ],
       "verification": []
     },
     {
       "name": "SdCalendarDayCellTemplateContext",
       "angularPath": "components/calendar/src/calendar.templates.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdCalendarDayCellContext"
     },
     {
       "name": "SdCalendarDayCellTemplateDirective",
@@ -3530,14 +3855,16 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderDayCell of SdCalendar."
+      ],
       "verification": []
     },
     {
@@ -3546,7 +3873,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "renderEmpty of SdCalendar gets the visible range."
+      ]
     },
     {
       "name": "SdCalendarEmptyTemplateDirective",
@@ -3554,23 +3884,37 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderEmpty of SdCalendar."
+      ],
       "verification": []
     },
     {
       "name": "SdCalendarEventTemplateContext",
       "angularPath": "components/calendar/src/calendar.templates.ts",
       "task": "P07-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/calendar",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/calendar/src/calendar.component.spec.tsx",
+        "components/calendar/src/calendar.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdCalendarEventContext"
     },
     {
       "name": "SdCalendarEventTemplateDirective",
@@ -3578,14 +3922,16 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderEvent of SdCalendar."
+      ],
       "verification": []
     },
     {
@@ -3594,7 +3940,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarAllDayLayout",
@@ -3602,7 +3951,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarBar",
@@ -3610,7 +3962,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarClock",
@@ -3618,7 +3973,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarDayParts",
@@ -3626,7 +3984,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarDaySpan",
@@ -3634,7 +3995,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarPlacement",
@@ -3642,7 +4006,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarRangeInput",
@@ -3650,7 +4017,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarSpan",
@@ -3658,7 +4028,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarStacked",
@@ -3666,7 +4039,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵSdCalendarTarget",
@@ -3674,7 +4050,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarAddDays",
@@ -3682,7 +4061,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarAddMonths",
@@ -3690,7 +4072,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarAddMonthsKeepDay",
@@ -3698,7 +4083,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarAllDayLayout",
@@ -3706,7 +4094,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarBoundDay",
@@ -3714,7 +4105,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarBrokenWeekdays",
@@ -3722,7 +4116,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarCarrierDay",
@@ -3730,7 +4127,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarClampAgendaDays",
@@ -3738,7 +4138,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarClockText",
@@ -3746,7 +4149,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarColor",
@@ -3754,7 +4160,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarCssEscape",
@@ -3762,7 +4171,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarDay",
@@ -3770,7 +4182,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarDayDiff",
@@ -3778,7 +4193,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarDayParts",
@@ -3786,7 +4204,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarDaysBetween",
@@ -3794,7 +4215,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarHolidayMap",
@@ -3802,7 +4226,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarInitialScroll",
@@ -3810,7 +4237,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarInvalidItems",
@@ -3818,7 +4248,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarIsOffDay",
@@ -3826,7 +4259,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarIsWeekend",
@@ -3834,7 +4270,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarLastDayOf",
@@ -3842,7 +4281,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarMonthWeeks",
@@ -3850,7 +4292,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarMoveStep",
@@ -3858,7 +4303,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarMoveTarget",
@@ -3866,7 +4314,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarNormalizeStep",
@@ -3874,7 +4325,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarOffSegments",
@@ -3882,7 +4336,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarOutOfRange",
@@ -3890,7 +4347,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarPlace",
@@ -3898,7 +4358,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarPointOf",
@@ -3906,7 +4369,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarRangeKey",
@@ -3914,7 +4380,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarRangeOf",
@@ -3922,7 +4391,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarReadDay",
@@ -3930,7 +4402,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarReadWallClock",
@@ -3938,7 +4413,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarResizeEnd",
@@ -3946,7 +4424,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarResolveFirstDayOfWeek",
@@ -3954,7 +4435,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarResolveStep",
@@ -3962,7 +4446,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarResolveWorkingHours",
@@ -3970,7 +4457,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarSameList",
@@ -3978,7 +4468,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarSelectionGone",
@@ -3986,7 +4479,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarSerialize",
@@ -3994,7 +4490,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarShiftDate",
@@ -4002,7 +4501,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarShiftDays",
@@ -4010,7 +4512,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarSlot",
@@ -4018,7 +4523,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarSnapMove",
@@ -4026,7 +4534,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarStack",
@@ -4034,7 +4545,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarStartOfWeek",
@@ -4042,7 +4556,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarSweep",
@@ -4050,7 +4567,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarTargetOf",
@@ -4058,7 +4578,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarTimeToMinutes",
@@ -4066,7 +4589,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarVisibleDays",
@@ -4074,7 +4600,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarVisibleRange",
@@ -4082,7 +4611,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarWeekday",
@@ -4090,7 +4622,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "ɵsdCalendarWorkingRanges",
@@ -4098,7 +4633,10 @@
       "task": "P07-019",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Angular shares this with its own scheduler and dispatch board. In React it stays inside the library."
+      ]
     },
     {
       "name": "SdCardActionsDirective",
@@ -4565,13 +5103,12 @@
       "name": "SdDispatchBoard",
       "angularPath": "components/dispatch-board/src/dispatch-board.component.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "resources",
         "option",
         "queue",
@@ -4586,8 +5123,8 @@
         "ariaLabel",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "keywordChange",
         "dateChange",
         "viewChange",
@@ -4598,136 +5135,320 @@
         "sdUnassigned",
         "sdLoadError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "headingLevel sets the level of the headings.",
+        "Dates are written in the language of the user.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ]
     },
     {
       "name": "SdDispatchAssignError",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchAssignResult",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchAssigned",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchCapacity",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchCapacityLevel",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchJob",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchJobBadge",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchLoadError",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchOption",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchQueueLoadArgs",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchQueueLoadResult",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchSelect",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchSlot",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchSuggestion",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchUnassignResult",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchUnassigned",
       "angularPath": "components/dispatch-board/src/dispatch-board.model.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdDispatchEventTemplateContext",
@@ -4735,7 +5456,10 @@
       "task": "P07-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "renderEvent of SdDispatchBoard gets the context of SdScheduler."
+      ]
     },
     {
       "name": "SdDispatchEventTemplateDirective",
@@ -4743,7 +5467,7 @@
       "task": "P07-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -4752,16 +5476,30 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderEvent of SdDispatchBoard."
+      ],
       "verification": []
     },
     {
       "name": "SdDispatchJobTemplateContext",
       "angularPath": "components/dispatch-board/src/dispatch-board.templates.ts",
       "task": "P07-022",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/dispatch-board",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/dispatch-board/src/dispatch-board.component.spec.tsx",
+        "components/dispatch-board/src/dispatch-board.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdDispatchJobContext"
     },
     {
       "name": "SdDispatchJobTemplateDirective",
@@ -4769,7 +5507,7 @@
       "task": "P07-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -4778,7 +5516,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderJob of SdDispatchBoard."
+      ],
       "verification": []
     },
     {
@@ -4787,7 +5527,10 @@
       "task": "P07-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "renderResource of SdDispatchBoard gets the context of SdScheduler."
+      ]
     },
     {
       "name": "SdDispatchResourceTemplateDirective",
@@ -4795,7 +5538,7 @@
       "task": "P07-022",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -4804,7 +5547,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderResource of SdDispatchBoard."
+      ],
       "verification": []
     },
     {
@@ -7430,13 +8175,12 @@
       "name": "SdKanban",
       "angularPath": "components/kanban/src/kanban.component.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "columns",
         "option",
         "items",
@@ -7450,8 +8194,8 @@
         "autoId",
         "selectedId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "keywordChange",
         "collapsedColumnsChange",
         "selectedIdChange",
@@ -7460,112 +8204,266 @@
         "sdLoadError",
         "sdMoveError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "headingLevel sets the level of the headings.",
+        "A new items array only counts when a card has another place.",
+        "A line shows the new place of a dragged card.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ]
     },
     {
       "name": "SdKanbanCard",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanCardTemplateContext",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdKanbanCardContext"
     },
     {
       "name": "SdKanbanColumn",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanColumnTemplateContext",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdKanbanColumnContext"
     },
     {
       "name": "SdKanbanDropContext",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanLoadArgs",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanLoadError",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanLoadResult",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanMoveError",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanMoveRequest",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanMoveSource",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanOption",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanState",
       "angularPath": "components/kanban/src/kanban.model.ts",
       "task": "P07-027",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/kanban",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/kanban/src/kanban.component.spec.tsx",
+        "components/kanban/src/kanban.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdKanbanCardActionsTemplateDirective",
@@ -7573,7 +8471,7 @@
       "task": "P07-027",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -7582,7 +8480,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderCardActions of SdKanban."
+      ],
       "verification": []
     },
     {
@@ -7591,7 +8491,7 @@
       "task": "P07-027",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -7600,7 +8500,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderCard of SdKanban."
+      ],
       "verification": []
     },
     {
@@ -7609,14 +8511,16 @@
       "task": "P07-027",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderColumnActions of SdKanban."
+      ],
       "verification": []
     },
     {
@@ -7625,27 +8529,28 @@
       "task": "P07-027",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderColumn of SdKanban."
+      ],
       "verification": []
     },
     {
       "name": "SdMapPanel",
       "angularPath": "components/map-panel/src/map-panel.component.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "items",
         "selectedId",
         "adapter",
@@ -7658,55 +8563,117 @@
         "ariaLabel",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "selectedIdChange",
         "visibleLayersChange",
         "sdSelect",
         "sdMapError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ]
     },
     {
       "name": "SD_MAP_PANEL_ADAPTER",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelAdapter",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelContext",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelDensity",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelDetailTemplateContext",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdMapPanelDetailContext"
     },
     {
       "name": "SdMapPanelEmptyTemplateContext",
@@ -7714,79 +8681,182 @@
       "task": "P07-028",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "renderEmpty of SdMapPanel gets nothing."
+      ]
     },
     {
       "name": "SdMapPanelHandle",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelItem",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelItemTemplateContext",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdMapPanelItemContext"
     },
     {
       "name": "SdMapPanelLayer",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelMapState",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelMarker",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelPosition",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelSelectEvent",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelSelectSource",
       "angularPath": "components/map-panel/src/map-panel.model.ts",
       "task": "P07-028",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/map-panel",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/map-panel/src/map-panel.component.spec.tsx",
+        "components/map-panel/src/map-panel.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdMapPanelDetailTemplateDirective",
@@ -7794,7 +8864,7 @@
       "task": "P07-028",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -7803,7 +8873,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderDetail of SdMapPanel."
+      ],
       "verification": []
     },
     {
@@ -7812,14 +8884,16 @@
       "task": "P07-028",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderEmpty of SdMapPanel."
+      ],
       "verification": []
     },
     {
@@ -7828,7 +8902,7 @@
       "task": "P07-028",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -7837,7 +8911,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderItem of SdMapPanel."
+      ],
       "verification": []
     },
     {
@@ -8122,77 +9198,135 @@
       "task": "P07-030",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is itemTemplate of SdOrgChart."
+      ],
       "verification": []
     },
     {
       "name": "SdOrgChart",
       "angularPath": "components/org-chart/src/org-chart.component.ts",
       "task": "P07-030",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/org-chart",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "autoId",
         "option",
         "items",
         "itemTemplate",
         "collapsible"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "ariaLabel names the chart.",
+        "Nested lists in place of the role tree.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/org-chart/src/org-chart.component.spec.tsx"
+      ]
     },
     {
       "name": "SdOrgChartItem",
       "angularPath": "components/org-chart/src/org-chart.model.ts",
       "task": "P07-030",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/org-chart",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/org-chart/src/org-chart.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdOrgChartItemContext",
       "angularPath": "components/org-chart/src/org-chart.model.ts",
       "task": "P07-030",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/org-chart",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/org-chart/src/org-chart.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdOrgChartItemTemplate",
       "angularPath": "components/org-chart/src/org-chart.model.ts",
       "task": "P07-030",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/org-chart",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/org-chart/src/org-chart.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdOrgChartOption",
       "angularPath": "components/org-chart/src/org-chart.model.ts",
       "task": "P07-030",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/org-chart",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/org-chart/src/org-chart.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdOrgChartToggleEvent",
       "angularPath": "components/org-chart/src/org-chart.model.ts",
       "task": "P07-030",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/org-chart",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/org-chart/src/org-chart.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPreviewImage",
@@ -10291,13 +11425,12 @@
       "name": "SdScheduler",
       "angularPath": "components/scheduler/src/scheduler.component.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "option",
         "resources",
         "view",
@@ -10320,8 +11453,8 @@
         "ariaLabel",
         "autoId"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "viewChange",
         "dateChange",
         "selectedIdChange",
@@ -10332,128 +11465,300 @@
         "sdLoadError",
         "sdCellSelect"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ]
     },
     {
       "name": "SdSchedulerCellSelect",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerCreateArgs",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerCreateContext",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerDropContext",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerEvent",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerLoadArgs",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerMoveAxis",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerMoveError",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerMoveRequest",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerOption",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerRange",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerResource",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerView",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerVisibleRange",
       "angularPath": "components/scheduler/src/scheduler.model.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerCellTemplateContext",
       "angularPath": "components/scheduler/src/scheduler.templates.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdSchedulerCellContext"
     },
     {
       "name": "SdSchedulerCellTemplateDirective",
@@ -10461,7 +11766,7 @@
       "task": "P07-033",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -10470,16 +11775,29 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderCell and cellViews of SdScheduler."
+      ],
       "verification": []
     },
     {
       "name": "SdSchedulerCellView",
       "angularPath": "components/scheduler/src/scheduler.templates.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSchedulerEmptyTemplateContext",
@@ -10487,7 +11805,10 @@
       "task": "P07-033",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "renderEmpty of SdScheduler gets the visible range."
+      ]
     },
     {
       "name": "SdSchedulerEmptyTemplateDirective",
@@ -10495,23 +11816,37 @@
       "task": "P07-033",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderEmpty of SdScheduler."
+      ],
       "verification": []
     },
     {
       "name": "SdSchedulerEventTemplateContext",
       "angularPath": "components/scheduler/src/scheduler.templates.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdSchedulerEventContext"
     },
     {
       "name": "SdSchedulerEventTemplateDirective",
@@ -10519,23 +11854,37 @@
       "task": "P07-033",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderEvent of SdScheduler."
+      ],
       "verification": []
     },
     {
       "name": "SdSchedulerResourceTemplateContext",
       "angularPath": "components/scheduler/src/scheduler.templates.ts",
       "task": "P07-033",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/scheduler",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/scheduler/src/scheduler.component.spec.tsx",
+        "components/scheduler/src/scheduler.utils.spec.ts"
+      ],
+      "knownDifferences": [],
+      "reactName": "SdSchedulerResourceContext"
     },
     {
       "name": "SdSchedulerResourceTemplateDirective",
@@ -10543,14 +11892,16 @@
       "task": "P07-033",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderResource of SdScheduler."
+      ],
       "verification": []
     },
     {
@@ -12332,13 +13683,12 @@
       "name": "SdTimeline",
       "angularPath": "components/timeline/src/timeline.component.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "items",
         "option",
         "groupBy",
@@ -12348,92 +13698,210 @@
         "autoId",
         "headingLevel"
       ],
-      "implementedEvents": [],
-      "missingEvents": [
+      "missingProperties": [],
+      "implementedEvents": [
         "sdLoadError"
       ],
-      "knownDifferences": [],
-      "verification": []
+      "missingEvents": [],
+      "knownDifferences": [
+        "Numbers of a change keep up to six decimals.",
+        "A list that loads by itself is an ordinary list, no feed.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ]
     },
     {
       "name": "SdTimelineChange",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineChangeData",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineCommentData",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineContent",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineEventData",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineItem",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineLoadArgs",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineLoadResult",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineOption",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineValue",
       "angularPath": "components/timeline/src/timeline.model.ts",
       "task": "P07-034",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/timeline",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/timeline/src/timeline.component.spec.tsx",
+        "components/timeline/src/timeline.utils.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdTimelineEmptyDirective",
@@ -12441,14 +13909,16 @@
       "task": "P07-034",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderEmpty of SdTimeline."
+      ],
       "verification": []
     },
     {
@@ -12457,14 +13927,16 @@
       "task": "P07-034",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderActions of SdTimeline."
+      ],
       "verification": []
     },
     {
@@ -12473,14 +13945,16 @@
       "task": "P07-034",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "The template directive is renderContent of SdTimeline."
+      ],
       "verification": []
     },
     {

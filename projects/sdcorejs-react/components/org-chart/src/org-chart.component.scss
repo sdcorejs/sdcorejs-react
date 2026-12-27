@@ -1,0 +1,181 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/org-chart), MIT.
+.sd-org-chart {
+  --_line: var(--sd-org-chart-line, var(--sd-border-strong));
+  --_gap-x: 10px;
+  --_gap-y: 32px;
+
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 0 12px;
+  overflow: auto hidden;
+  color: var(--sd-text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  &:focus-visible {
+    outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+    outline-offset: -2px;
+  }
+
+  &__tree,
+  &__children {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  // As wide as its cards, but never narrower than the area, so a small chart stands in the middle.
+  &__tree {
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+    padding: 4px 16px 0;
+  }
+
+  &__node {
+    position: relative;
+    flex: none;
+    padding: var(--_gap-y) var(--_gap-x) 0;
+    text-align: center;
+  }
+  &__tree > &__node {
+    padding-top: 0;
+  }
+  // The line above the children: from the middle of the first one to the middle of the last one.
+  &__children > &__node {
+    &::before,
+    &::after {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      border-top: 1px solid var(--_line);
+      content: '';
+    }
+    &::before {
+      inset-inline-end: 50%;
+    }
+    &::after {
+      inset-inline-start: 50%;
+    }
+    &:first-child::before,
+    &:last-child::after {
+      display: none;
+    }
+    &:only-child {
+      padding-top: calc(var(--_gap-y) / 2);
+    }
+  }
+
+  &__shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  // From the line above the children down to the card.
+  &__children > &__node > &__shell::before {
+    position: absolute;
+    top: calc(var(--_gap-y) / -1);
+    left: 50%;
+    height: var(--_gap-y);
+    border-left: 1px solid var(--_line);
+    content: '';
+  }
+  &__children > &__node:only-child > &__shell::before {
+    top: calc(var(--_gap-y) / -2);
+    height: calc(var(--_gap-y) / 2);
+  }
+
+  &__card {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    min-width: 128px;
+    padding: 12px 16px;
+    background: var(--sd-org-chart-card-bg, var(--sd-surface));
+    border: 1px solid var(--sd-border);
+    border-radius: var(--sd-panel-radius);
+    box-shadow: var(--sd-shadow-sm);
+    &[data-size='full'] {
+      min-height: 110px;
+    }
+    &[data-size='compact'] {
+      min-width: 74px;
+      padding: 9px 16px;
+    }
+    // A pale color stays as it is. A strong one gets paler, or darker in the dark theme, so the text stays readable.
+    &[data-colored='true'] {
+      background: color-mix(in srgb, var(--sd-org-chart-color) 24%, var(--sd-surface));
+      border-color: color-mix(in srgb, var(--sd-org-chart-color) 36%, var(--sd-border));
+    }
+  }
+  @supports (color: oklch(from red l c h)) {
+    &__card[data-colored='true'] {
+      background: oklch(from var(--sd-org-chart-color) max(l, 0.88) min(c, 0.08) h);
+    }
+    [data-sd-theme='dark'] &__card[data-colored='true'] {
+      background: oklch(from var(--sd-org-chart-color) min(l, 0.32) min(c, 0.06) h);
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 8px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  &__title,
+  &__description {
+    max-width: 160px;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+  }
+  &__title {
+    font-weight: var(--sd-font-weight-semibold);
+  }
+  &__description {
+    margin-top: 2px;
+    color: var(--sd-text-secondary);
+    font-size: 13px;
+    line-height: 18px;
+  }
+
+  &__toggle {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    margin-top: -1px;
+    padding: 0;
+    color: var(--sd-text-secondary);
+    font-size: 16px;
+    background: var(--sd-surface);
+    border: 1px solid var(--_line);
+    border-radius: 50%;
+    cursor: pointer;
+    &:hover {
+      color: var(--sd-text);
+      background: var(--sd-surface-muted);
+    }
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+    }
+    // A finger needs more than the circle.
+    @media (pointer: coarse) {
+      &::after {
+        position: absolute;
+        inset: -10px;
+        content: '';
+      }
+    }
+  }
+}
