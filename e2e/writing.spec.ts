@@ -201,11 +201,12 @@ test('a picture is cropped, turned and saved with real pixels', async ({ page })
   await choose(page, 'Lưu');
   await expect(feedback(page)).toContainText('ban-an.png, 1200 × 800');
   await editor.getByRole('button', { name: /xoay phải/i }).click();
+  // A button takes no second click within 300 ms.
+  await page.waitForTimeout(320);
   await choose(page, 'Lưu');
   await expect(feedback(page)).toContainText('800 × 1200');
   await editor.getByRole('button', { name: /hoàn tác/i }).click();
   await editor.getByText('1:1', { exact: true }).click();
-  // A button takes no second click within 300 ms.
   await page.waitForTimeout(320);
   await choose(page, 'Lưu');
   await expect(feedback(page)).toContainText('800 × 800');
