@@ -1,0 +1,205 @@
+// Code stays on a dark background in both themes, like in an editor.
+.sd-code-editor {
+  color-scheme: dark;
+  overflow: hidden;
+  background: #1e1e1e;
+  border-radius: var(--sd-panel-radius);
+  box-shadow: var(--sd-shadow-sm);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  // A dark surface needs a light ring in both themes.
+  --sd-code-ring: #8ab4f8;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 8px 6px 16px;
+    background: #2d2d2d;
+    border-block-end: 1px solid #404040;
+  }
+  &__dots {
+    display: flex;
+    flex: none;
+    gap: 6px;
+    i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ff5f56;
+    }
+    i:nth-child(2) {
+      background: #ffbd2e;
+    }
+    i:nth-child(3) {
+      background: #27c93f;
+    }
+  }
+  &__language {
+    min-width: 0;
+    color: #b0b0b0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    small {
+      margin-inline-start: 6px;
+      font-size: inherit;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+  }
+  &__copy {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--sd-control-radius);
+    background: none;
+    color: #d4d4d4;
+    font-family: var(--sd-font-family);
+    font-size: 13px;
+    cursor: pointer;
+    .sd-glyph {
+      font-size: 16px;
+    }
+    &:hover {
+      background: #404040;
+      color: #fff;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-code-ring);
+      outline-offset: -2px;
+    }
+    &[data-copied] .sd-glyph {
+      color: #4cd964;
+    }
+  }
+
+  &__content {
+    overflow-y: auto;
+    scrollbar-color: #6b6b6b transparent;
+    &:focus-visible {
+      outline: 2px solid var(--sd-code-ring);
+      outline-offset: -2px;
+    }
+  }
+  // The text field and the colored text lie on top of each other, so they need the same measures.
+  &__layers {
+    position: relative;
+    display: grid;
+    min-height: 100px;
+  }
+  &__input,
+  &__code {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: normal;
+    tab-size: 2;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  &__input {
+    z-index: 1;
+    overflow: hidden;
+    resize: none;
+    background: transparent;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    caret-color: #fff;
+    outline: none;
+    &::selection {
+      background: rgb(120 170 255 / 35%);
+    }
+    &:focus-visible {
+      outline: 2px solid var(--sd-code-ring);
+      outline-offset: -2px;
+    }
+  }
+  &__code {
+    color: #d4d4d4;
+  }
+  &[data-viewed='false'] &__code {
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @media (pointer: coarse) {
+    // iOS zooms into a text field below 16 px.
+    &__input,
+    &__code {
+      font-size: 16px;
+    }
+    &__copy {
+      min-height: var(--sd-control-height-coarse);
+    }
+  }
+
+  .token {
+    &.comment,
+    &.block-comment,
+    &.prolog,
+    &.doctype,
+    &.cdata {
+      color: #999;
+    }
+    &.punctuation {
+      color: #ccc;
+    }
+    &.tag,
+    &.attr-name,
+    &.namespace,
+    &.deleted {
+      color: #e88a8d;
+    }
+    &.function-name {
+      color: #6fa3d8;
+    }
+    &.boolean,
+    &.number,
+    &.function {
+      color: #f08d49;
+    }
+    &.property,
+    &.class-name,
+    &.constant,
+    &.symbol {
+      color: #f8c555;
+    }
+    &.selector,
+    &.important,
+    &.atrule,
+    &.keyword,
+    &.builtin {
+      color: #cc99cd;
+    }
+    &.string,
+    &.char,
+    &.attr-value,
+    &.regex,
+    &.variable {
+      color: #7ec699;
+    }
+    &.operator,
+    &.entity,
+    &.url {
+      color: #67cdcc;
+    }
+    &.important,
+    &.bold {
+      font-weight: bold;
+    }
+    &.italic {
+      font-style: italic;
+    }
+  }
+}

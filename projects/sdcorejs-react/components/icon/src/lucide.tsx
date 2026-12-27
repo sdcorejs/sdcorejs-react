@@ -3,6 +3,7 @@
 import {
   AppWindow,
   ArrowDown,
+  ArrowDownToLine,
   ArrowLeft,
   ArrowLeftRight,
   ArrowRight,
@@ -13,8 +14,11 @@ import {
   Bell,
   Book,
   Bot,
+  Braces,
+  Brackets,
   BrushCleaning,
   Calendar,
+  CalendarCheck,
   Camera,
   ChartColumn,
   ChartLine,
@@ -37,6 +41,8 @@ import {
   Clock,
   Code,
   Copy,
+  CornerDownLeft,
+  CornerDownRight,
   CreditCard,
   Database,
   Download,
@@ -54,6 +60,7 @@ import {
   FileText,
   FileType,
   Flag,
+  FlaskConical,
   Folder,
   FolderInput,
   FolderOpen,
@@ -70,12 +77,14 @@ import {
   ImagePlus,
   Inbox,
   Info,
+  Keyboard,
   Landmark,
   LayoutDashboard,
   LayoutGrid,
   Lightbulb,
   Link,
   List,
+  ListChecks,
   LoaderCircle,
   Lock,
   LockOpen,
@@ -99,12 +108,15 @@ import {
   PanelLeftOpen,
   Paperclip,
   Pencil,
+  PencilOff,
   Phone,
   Pin,
   Plus,
   Presentation,
   Printer,
+  Redo2,
   RefreshCw,
+  Repeat,
   RotateCcw,
   RotateCw,
   Save,
@@ -129,6 +141,8 @@ import {
   Trash2,
   TriangleAlert,
   Truck,
+  Undo2,
+  Ungroup,
   Upload,
   User,
   Users,
@@ -198,6 +212,7 @@ export function sdGlyph(icon: LucideIcon, name: string, options: GlyphOptions = 
 }
 
 export const GlyphArrowDown = /*#__PURE__*/ sdGlyph(ArrowDown, 'arrow-down');
+export const GlyphArrowDownToLine = /*#__PURE__*/ sdGlyph(ArrowDownToLine, 'arrow-down-to-line');
 export const GlyphArrowLeft = /*#__PURE__*/ sdGlyph(ArrowLeft, 'arrow-left');
 export const GlyphArrowLeftRight = /*#__PURE__*/ sdGlyph(ArrowLeftRight, 'arrow-left-right');
 export const GlyphArrowRight = /*#__PURE__*/ sdGlyph(ArrowRight, 'arrow-right');
@@ -208,8 +223,11 @@ export const GlyphBarcode = /*#__PURE__*/ sdGlyph(Barcode, 'barcode');
 export const GlyphBell = /*#__PURE__*/ sdGlyph(Bell, 'bell');
 export const GlyphBook = /*#__PURE__*/ sdGlyph(Book, 'book');
 export const GlyphBot = /*#__PURE__*/ sdGlyph(Bot, 'bot');
+export const GlyphBraces = /*#__PURE__*/ sdGlyph(Braces, 'braces');
+export const GlyphBrackets = /*#__PURE__*/ sdGlyph(Brackets, 'brackets');
 export const GlyphBrushCleaning = /*#__PURE__*/ sdGlyph(BrushCleaning, 'brush-cleaning');
 export const GlyphCalendar = /*#__PURE__*/ sdGlyph(Calendar, 'calendar');
+export const GlyphCalendarCheck = /*#__PURE__*/ sdGlyph(CalendarCheck, 'calendar-check');
 export const GlyphCamera = /*#__PURE__*/ sdGlyph(Camera, 'camera');
 export const GlyphChartColumn = /*#__PURE__*/ sdGlyph(ChartColumn, 'chart-column');
 export const GlyphChartLine = /*#__PURE__*/ sdGlyph(ChartLine, 'chart-line');
@@ -232,6 +250,8 @@ export const GlyphCircleX = /*#__PURE__*/ sdGlyph(CircleX, 'circle-x');
 export const GlyphClock = /*#__PURE__*/ sdGlyph(Clock, 'clock');
 export const GlyphCode = /*#__PURE__*/ sdGlyph(Code, 'code');
 export const GlyphCopy = /*#__PURE__*/ sdGlyph(Copy, 'copy');
+export const GlyphCornerDownLeft = /*#__PURE__*/ sdGlyph(CornerDownLeft, 'corner-down-left');
+export const GlyphCornerDownRight = /*#__PURE__*/ sdGlyph(CornerDownRight, 'corner-down-right');
 export const GlyphCreditCard = /*#__PURE__*/ sdGlyph(CreditCard, 'credit-card');
 export const GlyphDatabase = /*#__PURE__*/ sdGlyph(Database, 'database');
 export const GlyphDownload = /*#__PURE__*/ sdGlyph(Download, 'download');
@@ -250,6 +270,7 @@ export const GlyphFileSpreadsheet = /*#__PURE__*/ sdGlyph(FileSpreadsheet, 'file
 export const GlyphFileText = /*#__PURE__*/ sdGlyph(FileText, 'file-text');
 export const GlyphFileType = /*#__PURE__*/ sdGlyph(FileType, 'file-type');
 export const GlyphFlag = /*#__PURE__*/ sdGlyph(Flag, 'flag');
+export const GlyphFlaskConical = /*#__PURE__*/ sdGlyph(FlaskConical, 'flask-conical');
 export const GlyphFolder = /*#__PURE__*/ sdGlyph(Folder, 'folder');
 export const GlyphFolderInput = /*#__PURE__*/ sdGlyph(FolderInput, 'folder-input');
 export const GlyphFolderOpen = /*#__PURE__*/ sdGlyph(FolderOpen, 'folder-open');
@@ -265,10 +286,13 @@ export const GlyphIdCard = /*#__PURE__*/ sdGlyph(IdCard, 'id-card');
 export const GlyphImage = /*#__PURE__*/ sdGlyph(Image, 'image');
 export const GlyphImageOff = /*#__PURE__*/ sdGlyph(ImageOff, 'image-off');
 export const GlyphImagePlus = /*#__PURE__*/ sdGlyph(ImagePlus, 'image-plus');
+export const GlyphKeyboard = /*#__PURE__*/ sdGlyph(Keyboard, 'keyboard');
 export const GlyphLayoutDashboard = /*#__PURE__*/ sdGlyph(LayoutDashboard, 'layout-dashboard');
+export const GlyphListChecks = /*#__PURE__*/ sdGlyph(ListChecks, 'list-checks');
 export const GlyphMaximize = /*#__PURE__*/ sdGlyph(Maximize, 'maximize');
 export const GlyphMinimize = /*#__PURE__*/ sdGlyph(Minimize, 'minimize');
 export const GlyphNetwork = /*#__PURE__*/ sdGlyph(Network, 'network');
+export const GlyphPencilOff = /*#__PURE__*/ sdGlyph(PencilOff, 'pencil-off');
 export const GlyphPresentation = /*#__PURE__*/ sdGlyph(Presentation, 'presentation');
 export const GlyphInbox = /*#__PURE__*/ sdGlyph(Inbox, 'inbox');
 export const GlyphInfo = /*#__PURE__*/ sdGlyph(Info, 'info');
@@ -302,7 +326,9 @@ export const GlyphPanelLeftClose = /*#__PURE__*/ sdGlyph(PanelLeftClose, 'panel-
 export const GlyphPanelLeftOpen = /*#__PURE__*/ sdGlyph(PanelLeftOpen, 'panel-left-open');
 export const GlyphPlus = /*#__PURE__*/ sdGlyph(Plus, 'plus');
 export const GlyphPrinter = /*#__PURE__*/ sdGlyph(Printer, 'printer');
+export const GlyphRedo2 = /*#__PURE__*/ sdGlyph(Redo2, 'redo-2');
 export const GlyphRefreshCw = /*#__PURE__*/ sdGlyph(RefreshCw, 'refresh-cw');
+export const GlyphRepeat = /*#__PURE__*/ sdGlyph(Repeat, 'repeat');
 export const GlyphRotateCcw = /*#__PURE__*/ sdGlyph(RotateCcw, 'rotate-ccw');
 export const GlyphRotateCw = /*#__PURE__*/ sdGlyph(RotateCw, 'rotate-cw');
 export const GlyphScan = /*#__PURE__*/ sdGlyph(Scan, 'scan');
@@ -327,6 +353,8 @@ export const GlyphTags = /*#__PURE__*/ sdGlyph(Tags, 'tags');
 export const GlyphTrash2 = /*#__PURE__*/ sdGlyph(Trash2, 'trash-2');
 export const GlyphTriangleAlert = /*#__PURE__*/ sdGlyph(TriangleAlert, 'triangle-alert');
 export const GlyphTruck = /*#__PURE__*/ sdGlyph(Truck, 'truck');
+export const GlyphUndo2 = /*#__PURE__*/ sdGlyph(Undo2, 'undo-2');
+export const GlyphUngroup = /*#__PURE__*/ sdGlyph(Ungroup, 'ungroup');
 export const GlyphUpload = /*#__PURE__*/ sdGlyph(Upload, 'upload');
 export const GlyphUser = /*#__PURE__*/ sdGlyph(User, 'user');
 export const GlyphUsers = /*#__PURE__*/ sdGlyph(Users, 'users');

@@ -12,6 +12,23 @@
   &__row > button {
     flex-shrink: 0;
   }
+  // The clear button lies in the field, before the arrow, so that a field with a value is as wide as one without.
+  &:not([data-inline='true']) > .sd-input__field > &__row:has(> .sd-input__clear) {
+    --sd-selection-clear: 26px;
+    @media (pointer: coarse) {
+      --sd-selection-clear: 32px;
+    }
+    > .sd-input__clear {
+      position: relative;
+      z-index: 1;
+      width: var(--sd-selection-clear);
+      // 32px for the arrow and 4px for the gap of the row.
+      margin-inline: calc(-36px - var(--sd-selection-clear)) 32px;
+    }
+    > .sd-input__control :is(.ant-select-suffix, .ant-select-arrow) {
+      margin-inline-start: var(--sd-selection-clear);
+    }
+  }
   &__all {
     display: block;
     padding: 8px 12px;

@@ -458,6 +458,9 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   // ---- Component: code-editor ----
   'core.component.code-editor.copied': '已复制！',
   'core.component.code-editor.copy': '复制代码',
+  'core.component.code-editor.viewed': '只读',
+  'core.component.code-editor.editing': '编辑中',
+  'core.component.code-editor.circular': '无法显示：数据引用了自身',
 
   // ---- Component: import-excel ----
   'core.component.import-excel.choose-hint': '请选择符合模板的 .xlsx 文件，最多 {limit} 行。',
@@ -877,6 +880,7 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.api-contract-builder.mapping.sensitive': '敏感',
   'core.component.api-contract-builder.drawer.add-title': '添加字段',
   'core.component.api-contract-builder.drawer.edit-title': '编辑字段',
+  'core.component.api-contract-builder.drawer.fields': '内部字段',
   'core.component.api-contract-builder.drawer.save': '保存',
   'core.component.api-contract-builder.drawer.cancel': '取消',
   'core.component.api-contract-builder.drawer.discard-confirm': '放弃未保存的更改？',

@@ -855,6 +855,13 @@ body {
   border-radius: 10px;
   overflow: hidden;
 }
+.stage-inner > .workshop-frame {
+  height: 640px;
+  overflow: auto;
+}
+.workshop-window {
+  height: 100dvh;
+}
 /* The body of a section has no padding, so tables and lists can touch its edges. */
 .section-body {
   padding: 16px;

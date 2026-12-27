@@ -3,3 +3,4 @@ export * from './icon/index.js';
 export * from './permission/index.js';
 export * from './auth/index.js';
 export * from './layout/index.js';
+export * from './generic/index.js';

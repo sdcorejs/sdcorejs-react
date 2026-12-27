@@ -81,3 +81,21 @@ it('keeps the body reachable without a header', () => {
   );
   expect(screen.getByRole('region', { name: 'Shipping' })).toHaveTextContent('Body');
 });
+
+it('keeps a folded body and its draft with preserveContent', async () => {
+  const user = userEvent.setup();
+  render(
+    <SdSection title="Shipping" collapsible preserveContent>
+      <input aria-label="Street" />
+    </SdSection>,
+  );
+  await user.type(screen.getByLabelText('Street'), 'Main');
+  const toggle = screen.getByRole('button');
+  await user.click(toggle);
+  expect(screen.getByLabelText('Street')).not.toBeVisible();
+  expect(document.getElementById(toggle.getAttribute('aria-controls')!)).toContainElement(
+    screen.getByLabelText('Street'),
+  );
+  await user.click(toggle);
+  expect(screen.getByLabelText('Street')).toHaveValue('Main');
+});

@@ -260,3 +260,23 @@ it('keeps the focus in the list after the focused tab is removed', async () => {
   await user.click(screen.getByRole('button', { name: 'Keep C' }));
   expect(screen.getByRole('button', { name: 'Keep C' })).toHaveFocus();
 });
+
+it('mounts every body with eager, and takes the index as it is with exactIndex', () => {
+  const group = (names: string[], index: number, exact: boolean) => (
+    <SdTabGroup eager exactIndex={exact} selectedIndex={index}>
+      {names.map((name) => (
+        <SdTab key={name} label={name}>
+          <input aria-label={'Field ' + name} />
+        </SdTab>
+      ))}
+    </SdTabGroup>
+  );
+  const view = render(group(['B', 'C'], 1, false));
+  expect(screen.getByLabelText('Field B')).not.toBeVisible();
+  expect(screen.getByLabelText('Field C')).toBeVisible();
+  for (const tab of screen.getAllByRole('tab')) expect(tab).toHaveAttribute('aria-controls');
+  view.rerender(group(['A', 'B', 'C'], 1, false));
+  expect(selected()).toHaveTextContent('C');
+  view.rerender(group(['A', 'B', 'C'], 1, true));
+  expect(selected()).toHaveTextContent('B');
+});

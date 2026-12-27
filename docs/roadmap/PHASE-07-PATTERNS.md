@@ -26,15 +26,15 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-014 — Implement pattern split
 - P07-015 — Implement pattern states
 - P07-016 — Port and verify components/ai-chat
-- P07-017 — Port and verify components/api-contract-builder
+- P07-017 — Port and verify components/api-contract-builder. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
 - P07-018 — Port and verify components/barcode
 - P07-019 — Port and verify components/calendar
 - P07-020 — Port and verify components/ckeditor-styles
-- P07-021 — Port and verify components/code-editor
+- P07-021 — Port and verify components/code-editor. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
 - P07-022 — Port and verify components/dispatch-board
 - P07-023 — Port and verify components/editor
 - P07-024 — Port and verify components/editor-engine
-- P07-025 — Port and verify components/form-generic
+- P07-025 — Port and verify components/form-generic. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
 - P07-026 — Port and verify components/image-editor
 - P07-027 — Port and verify components/kanban
 - P07-028 — Port and verify components/map-panel
@@ -46,7 +46,7 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-034 — Port and verify components/timeline
 - P07-035 — Port and verify modules
 - P07-036 — Port and verify modules/auth
-- P07-037 — Port and verify modules/generic
+- P07-037 — Port and verify modules/generic. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
 - P07-038 — Port and verify modules/icon
 - P07-039 — Port and verify modules/keycloak
 - P07-040 — Port and verify modules/layout. Done with the [layout module checkpoint](checkpoints/P07-LAYOUT.md)

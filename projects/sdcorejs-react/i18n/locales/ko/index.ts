@@ -461,6 +461,9 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   // ---- Component: code-editor ----
   'core.component.code-editor.copied': '복사되었습니다!',
   'core.component.code-editor.copy': '코드 복사',
+  'core.component.code-editor.viewed': '읽기 전용',
+  'core.component.code-editor.editing': '편집 중',
+  'core.component.code-editor.circular': '표시할 수 없음: 데이터가 자기 자신을 참조합니다',
 
   // ---- Component: import-excel ----
   'core.component.import-excel.choose-hint':
@@ -895,6 +898,7 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.api-contract-builder.mapping.sensitive': '민감 정보',
   'core.component.api-contract-builder.drawer.add-title': '필드 추가',
   'core.component.api-contract-builder.drawer.edit-title': '필드 편집',
+  'core.component.api-contract-builder.drawer.fields': '내부 필드',
   'core.component.api-contract-builder.drawer.save': '저장',
   'core.component.api-contract-builder.drawer.cancel': '취소',
   'core.component.api-contract-builder.drawer.discard-confirm': '저장하지 않은 변경 사항을 취소할까요?',

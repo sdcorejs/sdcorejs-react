@@ -463,6 +463,9 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   // ---- Component: code-editor ----
   'core.component.code-editor.copied': 'コピーしました！',
   'core.component.code-editor.copy': 'コードをコピー',
+  'core.component.code-editor.viewed': '読み取り専用',
+  'core.component.code-editor.editing': '編集中',
+  'core.component.code-editor.circular': '表示できません: データが自分自身を参照しています',
 
   // ---- Component: import-excel ----
   'core.component.import-excel.choose-hint':
@@ -903,6 +906,7 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.api-contract-builder.mapping.sensitive': '機密',
   'core.component.api-contract-builder.drawer.add-title': '項目を追加',
   'core.component.api-contract-builder.drawer.edit-title': '項目を編集',
+  'core.component.api-contract-builder.drawer.fields': '内部のフィールド',
   'core.component.api-contract-builder.drawer.save': '保存',
   'core.component.api-contract-builder.drawer.cancel': 'キャンセル',
   'core.component.api-contract-builder.drawer.discard-confirm': '保存していない変更を破棄しますか？',

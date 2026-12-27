@@ -43,6 +43,10 @@
 @use './components/job-progress/src/job-progress.component';
 @use './components/window/src/window.component';
 @use './components/audit-diff/src/audit-diff.component';
+@use './components/code-editor/src/code-editor.component';
+@use './components/api-contract-builder/src/api-contract-builder.component';
+@use './components/form-generic/src/render/form-render.component';
+@use './components/form-generic/src/builder/form-builder.component';
 @use './components/import-excel/src/import-excel.component';
 @use './components/file-explorer/src/file-explorer.component';
 @use './components/preview/src/preview-image.component';
@@ -59,6 +63,7 @@
 @use './modules/layout/src/sidebar/sidebar';
 @use './modules/layout/src/sidebar/sidebar-v4';
 @use './modules/layout/src/pages/pages';
+@use './modules/generic/src/generic';
 @use './services/notify/notify';
 @use './services/confirm/confirm';
 @use './directives/src/directives';

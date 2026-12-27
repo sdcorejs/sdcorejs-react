@@ -57,6 +57,9 @@ export class SdPermissionService {
     return this.#state;
   }
 
+  /** Whether the codes of one source are there. `loaded` of the state asks this about every source. */
+  readonly isLoaded = (key?: string): boolean => this.#codes.has(this.#resolve(key));
+
   /** Hear of loaded and forgotten permissions. */
   readonly subscribe = (listener: () => void): (() => void) => {
     this.#listeners.add(listener);

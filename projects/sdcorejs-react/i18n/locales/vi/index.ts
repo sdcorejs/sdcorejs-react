@@ -461,6 +461,9 @@ export const VI_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   // ---- Component: code-editor ----
   'core.component.code-editor.copied': 'Đã sao chép!',
   'core.component.code-editor.copy': 'Sao chép mã',
+  'core.component.code-editor.viewed': 'chỉ xem',
+  'core.component.code-editor.editing': 'đang sửa',
+  'core.component.code-editor.circular': 'Không hiển thị được: dữ liệu tham chiếu vòng',
 
   // ---- Component: import-excel ----
   'core.component.import-excel.choose-hint': 'Chọn tệp .xlsx theo mẫu, tối đa {limit} dòng.',
@@ -876,7 +879,7 @@ export const VI_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.api-contract-builder.node.confirm-type':
     'Đổi kiểu sẽ bỏ toàn bộ trường lồng bên trong. Tiếp tục?',
   'core.component.api-contract-builder.confirm.yes': 'Đồng ý',
-  'core.component.api-contract-builder.confirm.no': 'Huỷ',
+  'core.component.api-contract-builder.confirm.no': 'Hủy',
   'core.component.api-contract-builder.required.true': 'Có',
   'core.component.api-contract-builder.required.false': 'Không',
   'core.component.api-contract-builder.field.required': 'Bắt buộc',
@@ -891,8 +894,9 @@ export const VI_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.api-contract-builder.mapping.sensitive': 'nhạy cảm',
   'core.component.api-contract-builder.drawer.add-title': 'Thêm trường',
   'core.component.api-contract-builder.drawer.edit-title': 'Sửa trường',
+  'core.component.api-contract-builder.drawer.fields': 'Các trường bên trong',
   'core.component.api-contract-builder.drawer.save': 'Lưu',
-  'core.component.api-contract-builder.drawer.cancel': 'Huỷ',
+  'core.component.api-contract-builder.drawer.cancel': 'Hủy',
   'core.component.api-contract-builder.drawer.discard-confirm': 'Bỏ các thay đổi chưa lưu?',
   'core.component.api-contract-builder.summary.unmapped': 'chưa gán',
   'core.component.api-contract-builder.summary.field-count': '{count} trường',

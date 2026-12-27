@@ -49,7 +49,7 @@ export async function readLabels<T>(
 
 /**
  * Labels of `values` cells whose items come from a loader (called once), and of `lazy-values` cells through
- * `views` (called for values not known yet). `lists` holds what the loaders returned.
+ * `views` (called for values not known yet, once for each set of rows). `lists` holds what the loaders returned.
  */
 export function useCellLabels<T>(
   columns: readonly SdTableColumnNormal<T>[],
@@ -57,15 +57,19 @@ export function useCellLabels<T>(
 ): Pick<CellContext, 'labels' | 'lists'> {
   const [labels, setLabels] = useState<CellLabels>(new Map());
   const [lists, setLists] = useState<NonNullable<CellContext['lists']>>(new Map());
-  const requested = useRef(new Set<string>());
+  /** The columns whose loader ran. */
+  const loaded = useRef(new Set<string>());
+  /** What these rows asked for. A value without an answer is asked again with the next rows. */
+  const asked = useRef({ items, values: new Set<string>() });
   const known = useRef(labels);
   useEffect(() => {
     known.current = labels;
   }, [labels]);
   useEffect(() => {
-    let active = true;
+    if (asked.current.items !== items) asked.current = { items, values: new Set() };
     const store = (field: string, list: unknown, valueField: string, displayField: string) => {
-      if (!active || !Array.isArray(list) || !list.length) return;
+      // A late answer still has labels.
+      if (!Array.isArray(list) || !list.length) return;
       setLabels((current) => {
         const next = new Map(current);
         const own = new Map(next.get(field) ?? []);
@@ -77,14 +81,14 @@ export function useCellLabels<T>(
     };
     for (const column of columns) {
       if (column.type === 'values' && typeof column.option.items === 'function') {
-        if (requested.current.has(column.field)) continue;
-        requested.current.add(column.field);
+        if (loaded.current.has(column.field)) continue;
+        loaded.current.add(column.field);
         const { items: load, valueField, displayField } = column.option;
         Promise.resolve()
           .then(() => load())
           .then((list) => {
             store(column.field, list, valueField, displayField);
-            if (active && Array.isArray(list))
+            if (Array.isArray(list))
               setLists((current) => new Map(current).set(column.field, list as Record<string, unknown>[]));
           })
           .catch(() => undefined);
@@ -92,19 +96,16 @@ export function useCellLabels<T>(
         const { views, valueField, displayField } = column.option;
         const own = known.current.get(column.field);
         const values = cellValues(items, column.field).filter(
-          (value) => !own?.has(value) && !requested.current.has(column.field + '|' + String(value)),
+          (value) => !own?.has(value) && !asked.current.values.has(column.field + '|' + String(value)),
         );
         if (!values.length) continue;
-        for (const value of values) requested.current.add(column.field + '|' + String(value));
+        for (const value of values) asked.current.values.add(column.field + '|' + String(value));
         Promise.resolve()
           .then(() => views(values))
           .then((list) => store(column.field, list, valueField, displayField))
           .catch(() => undefined);
       }
     }
-    return () => {
-      active = false;
-    };
   }, [columns, items]);
   return { labels, lists };
 }

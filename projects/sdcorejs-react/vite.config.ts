@@ -33,7 +33,8 @@ export default defineConfig({
     sourcemap: true,
     minify: false,
     rolldownOptions: {
-      external: /^(react(-dom)?|antd|lucide-react|@sdcorejs\/utils|exceljs|keycloak-js|pdfjs-dist)(\/|$)/,
+      external:
+        /^(react(-dom)?|antd|lucide-react|@sdcorejs\/utils|exceljs|keycloak-js|pdfjs-dist|prismjs)(\/|$)/,
       output: { chunkFileNames: 'shared/[name]-[hash].js' },
     },
   },
