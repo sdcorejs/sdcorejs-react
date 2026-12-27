@@ -3,7 +3,7 @@ import { SdCoreProvider } from '@sdcorejs/react';
 import { Office, type OfficeSettings, type Version } from './office';
 import { Choice, Playground, Reference, Toggle } from './ui';
 
-const start: OfficeSettings = { version: '4', detail: 'page', stores: true };
+const start: OfficeSettings = { version: '4', detail: 'page', stores: true, toc: false };
 const versions = ['1', '2', '3', '4'] as const;
 const details = { 'Thay danh sách': 'page', 'Ngăn kéo': 'drawer' } as const;
 type Detail = keyof typeof details;
@@ -73,6 +73,7 @@ export function LayoutPage() {
           Cửa sổ hẹp hơn 1024px chuyển sang dạng điện thoại. Phiên bản 4 mở ô tìm menu bằng Ctrl + K, hoặc ⌘ K
           trên máy Mac.
         </p>
+        <p>Mục lục của trang Tổng quan cần thêm chỗ, nên chỉ hiện khi mở cả cửa sổ.</p>
       </Reference>
     </>
   );
@@ -103,7 +104,7 @@ export default function OfficeWindow() {
             set(read());
           } else window.location.hash = createHref(next);
         }}
-        settings={{ ...start, version }}
+        settings={{ ...start, version, toc: true }}
       />
     </SdCoreProvider>
   );

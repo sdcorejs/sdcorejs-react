@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { violations as check } from './accessibility.js';
 
 /** The sample keeps its address behind the `#`, so axe takes a link to a page for a broken jump inside this one. */
@@ -206,6 +206,21 @@ test('the table of contents follows the page', async ({ page, isMobile }) => {
   expect(await violations(page)).toEqual([]);
 });
 
+/** The texts that leave the card around them. */
+const outside = (stage: Locator) =>
+  stage.locator('.sd-section').evaluateAll((cards) =>
+    cards.flatMap((card) => {
+      const { right } = card.getBoundingClientRect();
+      const range = document.createRange();
+      return [...card.querySelectorAll('*')]
+        .filter((element) => {
+          range.selectNodeContents(element);
+          return !element.children.length && range.getBoundingClientRect().right > right + 0.5;
+        })
+        .map((element) => element.textContent);
+    }),
+  );
+
 test('the samples of the documentation work inside its page', async ({ page }) => {
   // A second application inside the page also has a second header and main part.
   const inside = async () => (await violations(page)).filter(({ id }) => !id.startsWith('landmark-'));
@@ -215,6 +230,16 @@ test('the samples of the documentation work inside its page', async ({ page }) =
   for (const version of ['1', '2', '3', '4']) {
     await page.getByRole('group', { name: 'Phiên bản' }).getByRole('button', { name: version }).click();
     await expect(stage.locator(`.sd-layout[data-version='${version}']`)).toBeVisible();
+    // The frame is narrower than the window, so the cards of the overview need its whole width.
+    await expect(stage.getByRole('main').getByText('Trường THPT Lê Quý Đôn')).toBeVisible();
+    expect(await outside(stage)).toEqual([]);
+    // The styles of the documentation around it leave the page beside the menu alone.
+    const main = (await stage.getByRole('main').boundingBox())!;
+    expect(await stage.locator('.sd-page').boundingBox()).toMatchObject({
+      x: main.x,
+      y: main.y,
+      width: main.width,
+    });
   }
   expect(await inside()).toEqual([]);
   await page.goto('/#page-list');

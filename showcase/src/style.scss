@@ -232,7 +232,8 @@ body {
     margin-left: auto;
     font-size: 10px;
   }
-  main {
+  // Only the page of the documentation. The sample of the layout has a main part too.
+  .layout > main {
     flex: 1;
     min-width: 0;
     padding: 36px 0 24px clamp(32px, 4.6vw, 76px);
@@ -675,7 +676,7 @@ body {
       height: 64px;
       gap: 6px;
     }
-    main {
+    .layout > main {
       padding: 24px 0;
     }
     .layout {
