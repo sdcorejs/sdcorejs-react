@@ -56,6 +56,9 @@ test('users set up the columns of a table, and the choices stay', async ({ page 
   await inspect(page);
 
   await settings.click();
+  // The window grows while it opens, so an early click can miss the button.
+  await expect(dialog).toBeVisible();
+  await rest(page);
   await dialog.getByRole('button', { name: 'Khôi phục mặc định' }).click();
   await expect(page.getByRole('dialog')).toHaveCount(2);
   await page.getByRole('button', { name: 'Đồng ý' }).click();
