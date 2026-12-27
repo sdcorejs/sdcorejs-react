@@ -1,0 +1,268 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/print-sheet/src/print-sheet.component), MIT.
+// The sizes of the paper are custom properties that the component sets on the pages.
+.sd-print-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 0;
+  color: var(--sd-text);
+
+  &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px 12px;
+    min-width: 0;
+  }
+  &__paper {
+    flex: 0 1 220px;
+    min-width: 160px;
+  }
+  &__number {
+    flex: 0 1 120px;
+    min-width: 96px;
+  }
+  &__summary,
+  &__hint,
+  &__live {
+    color: var(--sd-text-secondary);
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+  &__summary {
+    // In line with the fields beside it.
+    padding-block: 4px;
+  }
+  &__action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 12px;
+    margin-inline-start: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  &__print {
+    display: inline-flex;
+    min-width: 0;
+    max-width: 100%;
+    @media (pointer: coarse) {
+      .sd-button {
+        min-height: var(--sd-control-height-coarse, 44px);
+      }
+    }
+  }
+
+  // The live region stays in the page also without a text, and takes no room then.
+  &__status {
+    display: contents;
+  }
+  &__live:empty {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__caption {
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 18px;
+    text-align: end;
+  }
+  &__preview {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    padding: 16px;
+    overflow: auto;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--sd-surface-muted) 70%, var(--sd-surface));
+
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+    }
+    // Only gives the light colors to the paper.
+    > .sd-core {
+      display: contents;
+    }
+  }
+  &__caption[data-preview='false'],
+  &__preview[data-preview='false'] {
+    display: none;
+  }
+  &__pages {
+    --sd-print-sheet-safe-area: color-mix(in srgb, var(--sd-border-strong) 60%, white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    align-items: safe center;
+    gap: 16px;
+  }
+  &__page {
+    position: relative;
+    box-sizing: border-box;
+    flex: none;
+    width: var(--sd-print-sheet-page-width);
+    height: var(--sd-print-sheet-page-height);
+    padding: var(--sd-print-sheet-margin);
+    overflow: hidden;
+    color: black;
+    background: white;
+    box-shadow: var(--sd-shadow-sm);
+    color-scheme: light;
+    print-color-adjust: exact;
+  }
+  &__area {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    outline: 1px dashed var(--sd-print-sheet-safe-area);
+
+    &--grid {
+      display: grid;
+      grid-template-columns: repeat(var(--sd-print-sheet-cols), minmax(0, 1fr));
+      grid-template-rows: repeat(var(--sd-print-sheet-rows), minmax(0, 1fr));
+      gap: var(--sd-print-sheet-gap-y) var(--sd-print-sheet-gap-x);
+    }
+  }
+  &__label {
+    position: relative;
+    box-sizing: border-box;
+    // The first element of a label fills its cell without a height of its own. Others follow at their own height.
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  &__area--grid > &__label {
+    outline: 1px dashed var(--sd-print-sheet-safe-area);
+    outline-offset: -1px;
+  }
+  &__label[data-failed] {
+    outline: 2px solid var(--sd-error-dark);
+    outline-offset: -2px;
+  }
+  &__label-error {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 2px 6px;
+    color: var(--sd-error-dark);
+    background: var(--sd-error-light);
+    font-size: 12px;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  // The document is one page that grows. The browser divides it when it prints.
+  &__page--document {
+    height: auto;
+    min-height: var(--sd-print-sheet-page-height);
+    overflow: visible;
+  }
+  &__area--document {
+    // The margin of the first heading stays inside, or the page becomes higher than the paper.
+    display: flow-root;
+    height: auto;
+    min-height: var(--sd-print-sheet-area-height);
+    :where(tr, img, figure, svg, canvas) {
+      break-inside: avoid;
+    }
+  }
+  &__ruler {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: var(--sd-print-sheet-area-height);
+    visibility: hidden;
+    pointer-events: none;
+  }
+  &__break {
+    position: absolute;
+    right: 0;
+    left: 0;
+    height: 0;
+    border-top: 1px dashed var(--sd-print-sheet-safe-area);
+    pointer-events: none;
+  }
+  &__empty {
+    flex: 1 1 auto;
+  }
+}
+
+// On paper: only the pages, at their real size, black on white.
+@media print {
+  .sd-print-sheet {
+    display: block !important;
+    color: black !important;
+    background: white !important;
+    color-scheme: light;
+
+    &__toolbar,
+    &__status,
+    &__caption,
+    &__empty,
+    &__ruler,
+    &__break,
+    &__label-error,
+    &__page[data-dropped] {
+      display: none !important;
+    }
+    &__preview,
+    &__preview[data-preview='false'] {
+      display: block !important;
+      padding: 0;
+      overflow: visible;
+      border-radius: 0;
+      background: none;
+      outline: none;
+    }
+    &__pages {
+      display: block;
+      zoom: 1 !important;
+    }
+    // The margin of `@page` is already around it: a page is exactly the area inside.
+    &__page {
+      width: var(--sd-print-sheet-area-width);
+      height: var(--sd-print-sheet-area-height);
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      break-inside: avoid;
+    }
+    &__page:not([data-dropped]) ~ &__page:not([data-dropped]) {
+      break-before: page;
+    }
+    &__page--document {
+      width: auto;
+      height: auto;
+      min-height: 0;
+      break-inside: auto;
+    }
+    &__area,
+    &__area--grid > &__label {
+      outline: none;
+    }
+    &__area--document {
+      min-height: 0;
+    }
+    &__label[data-failed] {
+      visibility: hidden;
+      outline: none;
+    }
+  }
+}

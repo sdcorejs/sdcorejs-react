@@ -128,6 +128,37 @@ In all of these a screen reader hears the same words in both versions. Angular p
 
 [SdOrgChart](../../projects/sdcorejs-react/components/org-chart/sd-org-chart.md) is a list inside a list. Angular gives it the role `tree` without the keys that belong to it, and names its buttons in English only. `ariaLabel` names the chart. The cards are smaller, part of the new design.
 
+## Texts, pictures and print
+
+[SdEditor](../../projects/sdcorejs-react/components/editor/sd-editor.md) and [SdMiniEditor](../../projects/sdcorejs-react/components/mini-editor/sd-mini-editor.md):
+
+- An edit marks the field as dirty. In Angular the control stays pristine.
+- The list of names behind a marker stands inside the editor. Angular adds it at the end of the page. A new array of feeds with every render does not close it.
+- The letters behind a marker find a name without its accents: "quan" finds "Quân". Angular compares every accent, also in the answer of a function.
+- `upload()` and `getContent()` before the editor has loaded answer with the value. Angular answers with an empty text.
+- `upload()` answers after `onModelChange` got the text with the saved addresses. In Angular that text comes up to 100 ms after the answer.
+- A failed upload is also written to the console, with the reason of the backend.
+- Several pictures chosen at once stand one after the other. In Angular each of them takes the place of the one before, so only the last is left.
+- The packages of the editor load with the first one on a page. When that fails, the text can be read and a button tries again.
+- There is no counterpart of `sd-ckeditor-styles`, nor of the old names from CKEditor.
+
+[SdImageEditor](../../projects/sdcorejs-react/components/image-editor/sd-image-editor.md) tells its state through `onStateChange` and `state` of the ref, in place of signals. `headingLevel` sets the level of the headings. Escape gives up a drag.
+
+[SdPrintSheet](../../projects/sdcorejs-react/components/print-sheet/sd-print-sheet.md) writes its messages for developers as warnings. An emptied field for the copies shows the last number again when it is left.
+
+## AI chat
+
+[SdAiChat](../../projects/sdcorejs-react/components/ai-chat/sd-ai-chat.md):
+
+- The texts follow the language of the application: Vietnamese, or English for every other one. In Angular they are Vietnamese until labels are given. The shortcuts in them are those of the configuration.
+- The functions of the adapter also get an `AbortSignal`, and may return promises or async generators.
+- On a phone the page layout has buttons for the older conversations and for a new one. In Angular the sidebar is hidden there, and nothing takes its place.
+- In the dialog the list behind "@" opens below the text field. In Angular it opens above, out of the screen. Leaving the field closes it, and Enter tries again when it could not be loaded.
+- Folding the panel moves the focus to the button that opens it. In Angular the focus is lost.
+- The votes are buttons that stay pressed, and the menus of the composer are menus with keys.
+- A proposal with a `targetRoute` that is not safe cannot be applied. An address that differs only in its query is the same page.
+- A late answer of the page stays with the conversation that it belongs to. `onApply` without `complete()` is reported as a warning.
+
 ## Layout and progress
 
 The owner of a React application navigates. [SdBreadcrumb](../../projects/sdcorejs-react/components/breadcrumb/sd-breadcrumb.md) takes addresses as text and does not read route data. [SdTabGroup](../../projects/sdcorejs-react/components/tab/sd-tab.md) and [SdStepper](../../projects/sdcorejs-react/components/stepper/sd-stepper.md) have no Material animation or ripple settings. The owner removes a closed tab and resets the form of a stepper. [SdWindow](../../projects/sdcorejs-react/components/window/sd-window.md) does not report `sdClosed` when it is unmounted and has no `editable` property, which Angular never reads. [SdAnchorItem](../../projects/sdcorejs-react/components/anchor/sd-anchor.md) uses `itemKey` in place of `key`. [SdTaskService](../../projects/sdcorejs-react/services/task/sd-task.md) publishes one snapshot per task in place of separate signals.
@@ -165,6 +196,10 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 | SdCalendar | The name of a day in the month also reads its events | It counts them |
 | SdDispatchBoard | `onAssigned` comes before the scheduler loads again. The focus goes to a job that came back | `assigned` comes after that load has begun. The focus stays on the old block |
 | SdKanban, SdScheduler | The search field is 28 pixels high, so the columns stand 4 pixels higher. The line under the hours takes one pixel | |
+| SdEditor | The hint stands below the field and the number of letters at its end. A field of the toolbar says at once why it refuses a value. The name of the list of sizes holds the visible size | The hint is only for screen readers |
+| SdImageEditor | The panel is a group with a name, and the list of formats is not marked as required. The toolbar has buttons of 28 pixels, which leaves 4 pixels more for the picture | |
+| SdPrintSheet | While it waits, the button says that it cannot be used | It is only loading |
+| SdAiChat | A proposal, each change in it and each link of a file have full names. The name of the folded panel starts with the visible letter | |
 | SdExcelService | One message for every file that cannot be read | The message of the zip reader |
 | SdGenericRoutes | An address without permission stays and shows a "forbidden" state. After an import only the refused rows are listed | The navigation is cancelled. Every row stays listed |
 | Object functions | Null is accepted. `__proto__` is refused with an error | Null throws. `__proto__` is skipped |

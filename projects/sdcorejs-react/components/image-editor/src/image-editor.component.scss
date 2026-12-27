@@ -1,0 +1,515 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/image-editor), MIT.
+.sd-image-editor {
+  --_accent: var(--sd-image-editor-accent, var(--sd-primary));
+  --_on-accent: var(--sd-image-editor-accent-contrast, var(--sd-text-on-solid));
+  --_surface: var(--sd-image-editor-surface, var(--sd-surface));
+  --_subtle: var(--sd-image-editor-muted-surface, var(--sd-surface-subtle));
+  --_border: var(--sd-image-editor-border, var(--sd-border));
+  --_text: var(--sd-image-editor-text, var(--sd-text));
+  --_text-2: var(--sd-image-editor-text-secondary, var(--sd-text-secondary));
+  --_error: var(--sd-image-editor-error, var(--sd-status-error-fg));
+  --_checker: var(--sd-image-editor-checker-size, 16px);
+  --_checker-1: var(--sd-image-editor-checker-light, #fff);
+  --_checker-2: var(--sd-image-editor-checker-dark, #e3e5ea);
+  --_frame: var(--sd-image-editor-frame, #fff);
+
+  [data-sd-theme='dark'] & {
+    --_checker-1: var(--sd-image-editor-checker-light, #3a3d44);
+    --_checker-2: var(--sd-image-editor-checker-dark, #2b2e33);
+  }
+
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  overflow: hidden;
+  color: var(--_text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+  background: var(--_surface);
+  border: 1px solid var(--_border);
+  border-radius: var(--sd-image-editor-radius, var(--sd-panel-radius));
+
+  &__toolbar {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--_border);
+  }
+  &__tool {
+    display: inline-flex;
+  }
+  &__tools {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    & + & {
+      padding-inline-start: 12px;
+      border-inline-start: 1px solid var(--_border);
+    }
+    &--zoom {
+      margin-inline-start: auto;
+    }
+  }
+  &__zoom {
+    min-width: 48px;
+    color: var(--_text-2);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  &__body {
+    display: grid;
+    flex: auto;
+    grid-template-columns: minmax(0, 1fr) var(--sd-image-editor-panel-width, 288px);
+    min-height: 0;
+  }
+  &__stage {
+    position: relative;
+    min-width: 0;
+    min-height: 320px;
+    overflow: hidden;
+    background: var(--sd-image-editor-stage-bg, var(--sd-surface-muted));
+    cursor: grab;
+    // Two fingers move the page, one finger moves the image.
+    touch-action: none;
+    user-select: none;
+  }
+  &[data-dragging='pan'] &__stage {
+    cursor: grabbing;
+  }
+  &__checker,
+  &__preview {
+    position: absolute;
+    pointer-events: none;
+  }
+  // Stands for no color, where the image is transparent.
+  &__checker {
+    background: repeating-conic-gradient(var(--_checker-2) 0 25%, var(--_checker-1) 0 50%) 0 0 /
+      var(--_checker) var(--_checker);
+  }
+  &__preview {
+    top: 0;
+    left: 0;
+    max-width: none;
+    transform-origin: 0 0;
+    &[hidden] {
+      display: block;
+      visibility: hidden;
+    }
+  }
+
+  &__crop {
+    position: absolute;
+    box-sizing: border-box;
+    border: 1px solid var(--_frame);
+    // Everything beside the crop area.
+    box-shadow: 0 0 0 100vmax var(--sd-image-editor-shade, rgb(0 0 0 / 55%));
+    cursor: move;
+    touch-action: none;
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+    }
+  }
+  &__thirds {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--_frame) 0 0) 33.333% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--_frame) 0 0) 66.666% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--_frame) 0 0) 0 33.333% / 100% 1px no-repeat,
+      linear-gradient(var(--_frame) 0 0) 0 66.666% / 100% 1px no-repeat;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  &[data-dragging] &__thirds {
+    opacity: 0.85;
+  }
+
+  // The area to press is larger than the mark in its middle.
+  &__handle {
+    --_mark: 14px;
+    --_press: 28px;
+
+    position: absolute;
+    top: var(--_top);
+    left: var(--_left);
+    display: grid;
+    place-items: center;
+    width: var(--_press);
+    height: var(--_press);
+    margin: calc(var(--_press) / -2) 0 0 calc(var(--_press) / -2);
+    touch-action: none;
+    &::after {
+      box-sizing: border-box;
+      width: var(--_mark);
+      height: var(--_mark);
+      background: var(--_frame);
+      border: 2px solid var(--_accent);
+      border-radius: 2px;
+      box-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+      content: '';
+    }
+    @each $name, $left, $top,
+      $cursor
+        in (
+          'nw' 0% 0% nwse-resize,
+          'n' 50% 0% ns-resize,
+          'ne' 100% 0% nesw-resize,
+          'e' 100% 50% ew-resize,
+          'se' 100% 100% nwse-resize,
+          's' 50% 100% ns-resize,
+          'sw' 0% 100% nesw-resize,
+          'w' 0% 50% ew-resize
+        )
+    {
+      &[data-handle='#{$name}'] {
+        --_left: #{$left};
+        --_top: #{$top};
+
+        cursor: $cursor;
+      }
+    }
+    &[data-handle='n']::after,
+    &[data-handle='s']::after {
+      width: 22px;
+      height: 8px;
+    }
+    &[data-handle='e']::after,
+    &[data-handle='w']::after {
+      width: 8px;
+      height: 22px;
+    }
+  }
+  @media (pointer: coarse) {
+    &__handle {
+      --_mark: 18px;
+      --_press: 40px;
+    }
+  }
+
+  &__state,
+  &__busy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+  }
+  &__state {
+    padding: 24px;
+    color: var(--_text-2);
+    font-size: 13px;
+    text-align: center;
+    cursor: default;
+    > .sd-glyph {
+      font-size: 32px;
+    }
+    &-title {
+      color: var(--_text);
+      font-weight: var(--sd-font-weight-semibold);
+      font-size: 14px;
+    }
+    &[data-error] > .sd-glyph,
+    &[data-error] &-title {
+      color: var(--_error);
+    }
+  }
+  &__busy {
+    background: color-mix(in srgb, var(--_surface) 45%, transparent);
+    cursor: progress;
+  }
+  &__spinner {
+    width: 28px;
+    height: 28px;
+    border: 3px solid color-mix(in srgb, var(--_accent) 25%, transparent);
+    border-top-color: var(--_accent);
+    border-radius: 50%;
+    animation: sd-image-editor-spin 0.8s linear infinite;
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 2.4s;
+    }
+  }
+  &__hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__panel {
+    min-width: 0;
+    overflow-y: auto;
+    border-inline-start: 1px solid var(--_border);
+  }
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px;
+    & + & {
+      border-top: 1px solid var(--_border);
+    }
+  }
+  &__heading {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-weight: var(--sd-font-weight-semibold);
+    > .sd-glyph {
+      color: var(--_text-2);
+      font-size: 16px;
+    }
+  }
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  &__row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 32px;
+  }
+  &__label {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    color: var(--_text-2);
+    font-size: 13px;
+  }
+  &__value {
+    color: var(--_text);
+    font-variant-numeric: tabular-nums;
+  }
+  &__hint {
+    color: var(--_text-2);
+    font-size: 12px;
+    line-height: 16px;
+  }
+  &__notice {
+    padding: 6px 8px;
+    color: var(--sd-image-editor-warning-fg, var(--sd-status-warning-fg));
+    font-size: 12px;
+    line-height: 16px;
+    background: var(--sd-image-editor-warning-bg, var(--sd-status-warning-bg));
+    border-radius: 6px;
+    &[data-error] {
+      color: var(--_error);
+      background: var(--sd-status-error-bg);
+    }
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  &__chip,
+  &__lock,
+  &__info,
+  &__link {
+    box-sizing: border-box;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+    }
+    &:disabled {
+      color: var(--sd-disabled-text);
+      cursor: default;
+    }
+  }
+  &__chip {
+    min-width: 44px;
+    height: 28px;
+    padding-inline: 10px;
+    font-size: 13px;
+    border: 1px solid var(--_border);
+    border-radius: 14px;
+    &:hover:not(:disabled) {
+      background: var(--_subtle);
+    }
+    &[aria-pressed='true'],
+    &[aria-pressed='true']:hover {
+      color: var(--_on-accent);
+      background: var(--_accent);
+      border-color: var(--_accent);
+      &:disabled {
+        color: var(--sd-disabled-text);
+        background: var(--sd-disabled-bg);
+        border-color: var(--_border);
+      }
+    }
+  }
+  &__lock {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    color: var(--_text-2);
+    font-size: 16px;
+    border-radius: 6px;
+    &:hover:not(:disabled) {
+      background: var(--_subtle);
+    }
+    &[aria-pressed='true']:not(:disabled) {
+      color: var(--_accent);
+    }
+  }
+  &__info {
+    display: grid;
+    place-items: center;
+    // The smallest area for a finger or a shaking hand, as large as the line allows.
+    width: 24px;
+    height: 24px;
+    margin-block: -2px;
+    font-size: 14px;
+    border-radius: 50%;
+    cursor: help;
+  }
+  &__link {
+    align-self: flex-start;
+    min-height: 24px;
+    color: var(--_accent);
+    font-size: 13px;
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+    }
+  }
+  &__slider {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  input[type='range'] {
+    width: 100%;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--_accent);
+  }
+  input[type='color'] {
+    box-sizing: border-box;
+    width: 40px;
+    height: 28px;
+    padding: 0 2px;
+    background: var(--_surface);
+    border: 1px solid var(--_border);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  input[type='range'],
+  input[type='color'] {
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: 2px;
+    }
+  }
+
+  &__facts {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+  }
+  &__fact {
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    dt {
+      flex: none;
+      color: var(--_text-2);
+    }
+    dd {
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+      text-align: end;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  // The panel stands under the image, and both scroll.
+  &[data-compact] {
+    min-height: 0;
+  }
+  &[data-compact] &__body {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+      outline-offset: -2px;
+    }
+  }
+  &[data-compact] &__stage {
+    flex: none;
+    height: clamp(240px, 50vh, 480px);
+    min-height: 0;
+  }
+  &[data-compact] &__panel {
+    flex: none;
+    overflow: visible;
+    border-top: 1px solid var(--_border);
+    border-inline-start: 0;
+  }
+  // The tools use several lines here, where a line between two groups would stand at the start of one.
+  &[data-compact] &__toolbar {
+    column-gap: 16px;
+  }
+  &[data-compact] &__tools {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+  @media (pointer: coarse) {
+    &__chip,
+    &__link {
+      min-height: var(--sd-control-height-coarse);
+    }
+    &__chip {
+      border-radius: 22px;
+    }
+    &__lock,
+    &__info {
+      width: var(--sd-control-height-coarse);
+      height: var(--sd-control-height-coarse);
+    }
+    &__info {
+      margin-block: -12px;
+    }
+    input[type='range'],
+    input[type='color'] {
+      height: var(--sd-control-height-coarse);
+    }
+  }
+}
+
+@keyframes sd-image-editor-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -13,9 +13,12 @@ import { provideRouter } from '@angular/router';
 import { LucideCheck, LucideTrash2, LucideX } from '@lucide/angular';
 import { firstValueFrom, take, type Observable } from 'rxjs';
 import { provideSdCore } from '@sdcorejs/angular/core';
+import { SD_AI_CHAT_ADAPTER } from '@sdcorejs/angular/components/ai-chat';
 import * as contracts from '@sdcorejs/angular/components/api-contract-builder';
 import { sdBuildAuditDiff } from '@sdcorejs/angular/components/audit-diff';
+import { SD_BARCODE_ENCODER } from '@sdcorejs/angular/components/barcode';
 import * as forms from '@sdcorejs/angular/components/form-generic';
+import { SD_PAPERS, SD_PRINT_SHEET_ADAPTER } from '@sdcorejs/angular/components/print-sheet';
 import {
   sdLocalViewStore,
   sdViewQueryEquals,
@@ -73,7 +76,7 @@ import * as extensions from '@sdcorejs/angular/utilities/extensions';
 import { combineReadStates } from '@sdcorejs/angular/utilities/read-state';
 import { SD_COLOR_TOKENS, readSdTokens } from '@sdcorejs/angular/utilities/theme';
 
-import { Demo, OrderPage, TabPage } from './demos';
+import { Demo, OrderPage, TabPage, writing } from './demos';
 import { formOption } from './form-option';
 import { genericOption } from './generic-option';
 
@@ -120,6 +123,9 @@ void bootstrapApplication(App, {
     { provide: layoutModule.SD_LAYOUT_STORAGE_NAMESPACE, useFactory: () => layout.namespace },
     contracts.provideSdApiContract(contracts.SD_API_CONTRACT_SAMPLE_ENVIRONMENT),
     forms.provideSdFormGeneric(formOption((name, value) => tell(name, value)) as never),
+    { provide: SD_BARCODE_ENCODER, useValue: writing.qr },
+    { provide: SD_PRINT_SHEET_ADAPTER, useValue: writing.printer },
+    { provide: SD_AI_CHAT_ADAPTER, useValue: writing.adapter },
     { provide: SD_CACHE_CONFIGURATION, useValue: setup['cache'] ?? {} },
     { provide: SD_STORAGE_CONFIGURATION, useValue: setup['storage'] ?? {} },
     SdGlobalErrorHandler,
@@ -180,6 +186,7 @@ void bootstrapApplication(App, {
       ...{ normalizePickerKeys, sdBuildAuditDiff, validateSdGenericSchema },
       generic: generic.set,
       SD_FORM_GENERIC_BREAKPOINTS: forms.SD_FORM_GENERIC_BREAKPOINTS,
+      SD_PAPERS,
       ...{ sdLocalViewStore, sdViewQueryEquals, sdViewsFromSavedFilters },
       ...{ SD_PERMISSION_PUBLIC, SD_DATA_TYPE_ICON: icons.SD_DATA_TYPE_ICON },
       ...{ SD_DATA_TYPE_LABEL_KEY: icons.SD_DATA_TYPE_LABEL_KEY, sdDataTypeIcon: icons.sdDataTypeIcon },

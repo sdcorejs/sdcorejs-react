@@ -1,0 +1,47 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (components/barcode/src/barcode.component), MIT.
+.sd-barcode {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+
+  &__svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    // A label for a scanner: black on white in every theme, also with forced colors.
+    background: white;
+    forced-color-adjust: none;
+    print-color-adjust: exact;
+  }
+  &__bars {
+    fill: black;
+  }
+  &__text {
+    fill: black;
+    // The layout counts with 0.6em for each letter of a monospace font.
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    font-style: normal;
+    font-weight: 400;
+    letter-spacing: 0;
+    user-select: text;
+  }
+  &__error {
+    display: block;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--sd-error-light);
+    color: var(--sd-error-dark);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  @media print {
+    &,
+    &__svg {
+      max-width: none;
+    }
+  }
+}

@@ -87,6 +87,16 @@ Planning, ported from the same commit:
 - [`SdOrgChart`](projects/sdcorejs-react/components/org-chart/sd-org-chart.md): a tree of cards from the top down, with branches that close.
 - [`SdMapPanel`](projects/sdcorejs-react/components/map-panel/sd-map-panel.md): a list in step with a map. The application brings the map engine through an adapter.
 
+Texts, pictures, print and the AI chat, ported from the same commit:
+
+- [`SdEditor`](projects/sdcorejs-react/components/editor/sd-editor.md): a field for formatted text, with tables, links, colors and pictures that go up when the form is saved. Content that it cannot hold stays as it is and can only be read. It needs the optional `@tiptap` packages 3.31, which load with the first editor.
+- [`SdMiniEditor`](projects/sdcorejs-react/components/mini-editor/sd-mini-editor.md): a short editor for comments, in HTML or Markdown, with names behind a marker such as "@".
+- [`SdEditorEngine` and `SdEditorSurface`](projects/sdcorejs-react/components/editor-engine/sd-editor-engine.md) in their own entry point, for editors of your own.
+- [`SdImageEditor`](projects/sdcorejs-react/components/image-editor/sd-image-editor.md): crop, turn, mirror and resize a picture, and get a file in the format and size that you need.
+- [`SdBarcode`](projects/sdcorejs-react/components/barcode/sd-barcode.md): Code 128 and EAN-13. QR codes come from an encoder of the application.
+- [`SdPrintSheet`](projects/sdcorejs-react/components/print-sheet/sd-print-sheet.md): sheets of labels, rolls and documents that print in their real size, from the browser or through your own printer service.
+- [`SdAiChat`](projects/sdcorejs-react/components/ai-chat/sd-ai-chat.md): a chat with an assistant as a panel, page, bubble, dialog or part of the page. Answers come in part by part. Suggested changes of a form are applied by the application, and can be taken back.
+
 Also added since `1.0.0-beta.0`:
 
 - `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.

@@ -55,6 +55,14 @@
 @use './components/scheduler/src/scheduler.component';
 @use './components/dispatch-board/src/dispatch-board.component';
 @use './components/kanban/src/kanban.component';
+@use './components/barcode/src/barcode.component';
+@use './components/print-sheet/src/print-sheet.component';
+@use './components/editor-engine/src/surface/editor-surface.component';
+@use './components/editor-engine/src/surface/editor-content';
+@use './components/editor-engine/src/toolbar/editor-toolbar.component';
+@use './components/editor/src/editor.component';
+@use './components/image-editor/src/image-editor.component';
+@use './components/ai-chat/src/ai-chat.component';
 @use './components/import-excel/src/import-excel.component';
 @use './components/file-explorer/src/file-explorer.component';
 @use './components/preview/src/preview-image.component';

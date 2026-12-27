@@ -483,8 +483,13 @@ test('virtual multi-select keeps a bounded list and commits only the final group
   await expect(status).toHaveText('Đã chọn 0 · onSdChange × 0');
   await input.press('Home');
   await input.press('Enter');
+  await expect(status).toHaveText('Đã chọn 1 · onSdChange × 0');
   await input.press('End');
-  await list.getByRole('option', { name: 'Sản phẩm 9999' }).click();
+  // The list has to stand still, or the click can miss the row.
+  const last = list.getByRole('option', { name: 'Sản phẩm 9999' });
+  await expect(input).toHaveAttribute('aria-activedescendant', (await last.getAttribute('id'))!);
+  await rest(page);
+  await last.click();
   await expect(status).toHaveText('Đã chọn 2 · onSdChange × 0');
   await expect(input).toBeFocused();
   await inspect(page);

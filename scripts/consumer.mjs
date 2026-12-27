@@ -326,6 +326,23 @@ try {
  export const Dispatch = () => <SdDispatchBoard ref={(r:SdDispatchBoardHandle|null)=>{r?.place('1')}} resources={trucks} queue={[{id:'1',title:'J',data:{weight:1}}]} option={dispatch} onAssigned={({job,start})=>job.title+start} />
  const cards: SdKanbanOption<{price:number}> = {loadMore:'auto',dataSource:{onLoad:async({columnId,cursor})=>({items:[{id:columnId,columnId,title:'c',data:{price:1}}],nextCursor:cursor})},move:{reorder:true,droppable:({from,to})=>from.id!==to.id,onMove:async({to})=>to.beforeId===null}}
  export const Cards = () => <SdKanban ref={(r:SdKanbanHandle|null)=>{void r?.move('1',{columnId:'b',beforeId:null})}} columns={[{id:'a',label:'A',color:'info'},{id:'b',label:'B'}]} option={cards} renderCard={({card,pending})=>pending?'…':card.data?.price} />
+ import { SdEditor, SdEditorProvider, type SdEditorRef, type SdEditorOption } from '@sdcorejs/react/components/editor'
+ import { SdMiniEditor, type SdMiniEditorOption } from '@sdcorejs/react/components/mini-editor'
+ import { SdImageEditor, type SdImageEditorRef, type SdImageEditorState } from '@sdcorejs/react/components/image-editor'
+ import { SD_BARCODE_ENCODER, SdBarcode, type SdBarcodeEncoder } from '@sdcorejs/react/components/barcode'
+ import { SD_PAPERS, SD_PRINT_SHEET_ADAPTER, SdPrintSheet, type SdPrintSheetAdapter } from '@sdcorejs/react/components/print-sheet'
+ import { SdAiChat, SdAiChatProvider, SdAiDraftField, type SdAiChatAdapter, type SdAiProfile } from '@sdcorejs/react/components/ai-chat'
+ const pictures: SdEditorOption = {imageConfig:{validation:{maxSizeMB:2}}}
+ export const Letter = () => <SdEditorProvider configuration={{upload:async files=>files.map(f=>({idOrKey:f.name,cdn:'/'+f.name}))}}><SdEditor ref={(r:SdEditorRef|null)=>{void r?.upload().then(html=>html.length)}} option={pictures} label="L" onModelChange={html=>html.trim()} /></SdEditorProvider>
+ const names: SdMiniEditorOption = {outputFormat:'markdown',enableMention:true,mentionConfig:{feeds:[{marker:'@',feed:[{id:'1',name:'A'}]}]}}
+ export const Comment = () => <SdMiniEditor option={names} onValueChange={text=>text.trim()} />
+ export const Picture = () => <SdImageEditor ref={(r:SdImageEditorRef|null)=>{void r?.getFile('a').then(file=>file.size)}} option={{output:{format:'image/webp'}}} onStateChange={(s:SdImageEditorState)=>s.dirty} />
+ const dots: SdBarcodeEncoder = {encode:value=>[[value!=='']]}
+ const printer: SdPrintSheetAdapter = {print:()=>{},onAfterPrint:done=>{done();return ()=>{}}}
+ export const Labels = () => <SD_BARCODE_ENCODER value={dots}><SD_PRINT_SHEET_ADAPTER value={printer}><SdPrintSheet paper={SD_PAPERS.A4} items={[{code:'A-1'}]} renderLabel={({item,index})=><SdBarcode value={item.code+index} format="qr_code" />} /></SD_PRINT_SHEET_ADAPTER></SD_BARCODE_ENCODER>
+ const assistant: SdAiChatAdapter = {async *send({text}){yield {type:'text',markdown:text}},stop:()=>{},sessions:async()=>[],load:async id=>({id,label:id,updatedAt:'',messages:[]}),closeSession:()=>{},mention:()=>[],async *upload(){yield {kind:'done',id:'1'}}}
+ const profile: SdAiProfile = {key:'a',name:'A',intro:'',capabilities:['cite'],suggestions:[]}
+ export const Assistant = () => <SdAiChatProvider adapter={assistant}><SdAiDraftField used><input /></SdAiDraftField><SdAiChat profile={profile} layout="bubble" onApply={({changes,complete})=>complete(changes.map(({key})=>({key,ok:true})))} /></SdAiChatProvider>
  // @ts-expect-error a card belongs to a column
  export const badCards = <SdKanban columns={[]} option={{}} items={[{id:'1',title:'x'}]} />
  export const Changes = () => <SdAuditDiff before={{a:1}} after={{a:2}} options={audit} />
@@ -637,6 +654,10 @@ try {
  const {SdExcelService} = await import('@sdcorejs/react/services/excel')
  // The package for Excel is optional. Without it the error says what to install.
  await assert.rejects(new SdExcelService().export({columns:[{field:'a',title:'A'}],items:[]}),/exceljs/)
+ // The editors come without their packages too: they load with the first editor on a page.
+ assert.match(renderToString(h(root.SdEditor,{model:'<p>Draft</p>',label:'Text'})),/Text/)
+ assert.match(renderToString(h(root.SdBarcode,{value:'8934563138165',format:'ean_13'})),/<svg/)
+ await assert.rejects(import('@sdcorejs/react/components/editor-engine'),/@tiptap/)
  assert.equal(new root.SdDateTimeService('UTC').toFormat(0,'yyyy/MM/dd'),'1970/01/01')
  const dateEditor=renderToString(h(root.SdDate,{model:'2026/08/15',label:'Delivery',autoId:'duty'}))
  assert.match(dateEditor,/15[/]08[/]2026/)
@@ -665,7 +686,7 @@ try {
  const span=renderToString(h(root.SdTimeRange,{model:{from:'08:00',to:'17:00'},label:'Shift'}))
  assert.match(span,/08:00/)
  assert.match(span,/17:00/)
- for(const key of ${JSON.stringify(entries.map(([key]) => key).filter((k) => k !== '.' && !k.endsWith('.css')))}) await import('@sdcorejs/react'+key.slice(1))
+ for(const key of ${JSON.stringify(entries.map(([key]) => key).filter((k) => k !== '.' && !k.endsWith('.css') && !k.endsWith('/editor-engine')))}) await import('@sdcorejs/react'+key.slice(1))
  `,
   );
   execFileSync(process.execPath, ['check.mjs'], { cwd, stdio: 'inherit' });
