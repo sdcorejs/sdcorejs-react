@@ -50,7 +50,8 @@ const toolbar = (page: Page) => page.locator('.sd-pattern-toolbar');
 const message = (page: Page, text: string) => words(page, text);
 /** A row of the table, or its card on a phone. */
 const rows = (scope: Page | Locator) =>
-  seen(scope.locator('.sd-table tbody tr[data-row-key], .sd-table .sd-table__card'));
+  // The grey rows of a table that reads are hidden from screen readers.
+  seen(scope.locator('.sd-table tbody tr[data-row-key]:not([aria-hidden]), .sd-table .sd-table__card'));
 async function search(page: Page, term: string) {
   const field = page
     .locator('.sd-table')
@@ -510,11 +511,15 @@ test.describe('approval', () => {
       await expect(rows(page).first()).toBeVisible();
       return;
     }
-    await expect(words(page, 'ĐN-0130')).toBeVisible();
+    const first = page.getByRole('article', { name: 'Đề nghị ĐN-0130' });
+    await expect(first).toBeVisible();
     await page.keyboard.press('ArrowDown');
     await address(page).toBe('/approval/2');
+    // The next key counts from the request on show.
+    await expect(rows(page).nth(1).getByRole('link').first()).toHaveAttribute('aria-current', 'true');
     await page.keyboard.press('ArrowUp');
     await address(page).toBe('/approval/1');
+    await expect(first).toHaveAttribute('aria-busy', 'false');
     await button(page, 'Duyệt').click();
     await button(dialog(page), 'Duyệt').click();
     await address(page).toBe('/approval/2');
