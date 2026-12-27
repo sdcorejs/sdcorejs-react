@@ -40,6 +40,8 @@ export interface OfficeSettings {
   detail: Exclude<SdPageListDetail, 'none'>;
   /** The user works in one of three stores. */
   stores: boolean;
+  /** The overview has a table of contents. It takes 320px, so only the whole window has room for it. */
+  toc: boolean;
 }
 export type Go = (url: string, options?: SdNavigateOptions) => void;
 
@@ -149,9 +151,9 @@ const orders = Array.from({ length: 60 }, (_, index) => ({
 type Order = (typeof orders)[number];
 const money = (value: number) => value.toLocaleString('vi-VN') + ' đ';
 
-function Overview() {
+function Overview({ toc }: { toc: boolean }) {
   return (
-    <SdPage title="Tổng quan" description="Cửa hàng Long Biên, thứ Năm 24/12" width="wide" toc>
+    <SdPage title="Tổng quan" description="Cửa hàng Long Biên, thứ Năm 24/12" width="wide" toc={toc}>
       <SdSection title="Hôm nay">
         <div className="section-body">
           <div className="demo-grid">
@@ -408,10 +410,10 @@ function Plain({ title }: { title: string }) {
   );
 }
 
-function Page({ url, go, detail }: { url: string; go: Go; detail: OfficeSettings['detail'] }) {
+function Page({ url, go, settings: { detail, toc } }: { url: string; go: Go; settings: OfficeSettings }) {
   const path = url.split(/[?#]/, 1)[0]!;
   if (path === '/') return <SdHomePage />;
-  if (path === '/overview') return <Overview />;
+  if (path === '/overview') return <Overview toc={toc} />;
   if (path === '/orders/new') return <NewOrder go={go} />;
   if (path === '/orders') return <Orders go={go} id={undefined} detail={detail} />;
   if (path.startsWith('/orders/')) return <Orders go={go} id={path.slice(8)} detail={detail} />;
@@ -479,7 +481,7 @@ function Shell({
     <SdNavigationProvider url={url} onNavigate={visit} createHref={createHref}>
       <SdLayoutProvider configuration={configuration}>
         <SdLayout menus={menus}>
-          <Page url={url} go={visit} detail={settings.detail} />
+          <Page url={url} go={visit} settings={settings} />
         </SdLayout>
       </SdLayoutProvider>
     </SdNavigationProvider>
