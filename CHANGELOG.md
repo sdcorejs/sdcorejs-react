@@ -97,6 +97,15 @@ Texts, pictures, print and the AI chat, ported from the same commit:
 - [`SdPrintSheet`](projects/sdcorejs-react/components/print-sheet/sd-print-sheet.md): sheets of labels, rolls and documents that print in their real size, from the browser or through your own printer service.
 - [`SdAiChat`](projects/sdcorejs-react/components/ai-chat/sd-ai-chat.md): a chat with an assistant as a panel, page, bubble, dialog or part of the page. Answers come in part by part. Suggested changes of a form are applied by the application, and can be taken back.
 
+Sample screens, ported from the same commit:
+
+- [`SdPatternRoutes`](projects/sdcorejs-react/modules/pattern/sd-pattern.md): lists, details, forms, steps, a 360° profile and an inbox for approvals on fixed sample data, with their rules and their code to copy. They have their own entry point `@sdcorejs/react/modules/pattern`, and no application has to install them.
+- `SdSideDrawer` takes own content and actions in its header with `headerLeft` and `headerRight`.
+- `SdTableRef.select(items, selected)` changes the selection of a table from code.
+- An `SdTab` without content has no panel, for tabs that choose something shown elsewhere.
+- Links of `SdCard` (`link`), `SdView` and a viewed `SdRadio` open with the router of `SdNavigationProvider`, as in Angular. Another site opens in a new tab.
+- A field with `hideInlineError` keeps its height when its error shows.
+
 Also added since `1.0.0-beta.0`:
 
 - `SdTable` filters: a search bar with fields above the table (`filter.search.filters`: text, number, boolean, date, date range, values, lazy values and custom), a query bar mode (`filter.mode: 'query-bar'`), `filter.applyOn`, required fields, saved filters (`filter.savedFilters`), filters for `date`, `datetime`, `time`, `values` and `lazy-values` columns, `ref.setFilter()` and `SdConvertToPagingReq`.

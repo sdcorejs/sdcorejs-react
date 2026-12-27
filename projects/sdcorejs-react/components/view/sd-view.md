@@ -25,7 +25,7 @@ Source [Angular v19 view](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa4
 | `labelTemplate` | `renderLabel()` |
 | `valueTemplate` with `display`, `value`, `selectedItems`, `selectedItem` | `renderValue(context)` with the same fields. |
 
-`hyperlink` accepts http, https, mailto, tel and relative addresses. Any other address shows plain text.
+`hyperlink` accepts http, https, mailto, tel and relative addresses. Any other address shows plain text. Another site opens in a new tab, and an address of the application opens with [SdNavigationProvider](../../core/README.md#navigation).
 
 ## Status
 

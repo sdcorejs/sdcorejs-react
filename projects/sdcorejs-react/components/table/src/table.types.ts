@@ -459,6 +459,12 @@ export type SdTableOption<T = unknown> = TableBase<T> &
 export interface SdTableRef<T = unknown> {
   readonly dataItems: T[];
   readonly selectedItems: T[];
+  /**
+   * Selects rows, or takes them out of the selection, without an event of the selector. Rows are recognized by
+   * `rowKey`, or by being the same object. A row that is not on the page can only be selected with
+   * `preserveSelection`. With `single` the last row wins.
+   */
+  select: (items: readonly T[], selected: boolean) => void;
   readonly readState: SdReadState;
   getFilterRequest: () => SdTableFilterRequest<T>;
   retryRead: () => void;

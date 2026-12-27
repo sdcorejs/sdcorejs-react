@@ -1,10 +1,10 @@
 import '@testing-library/jest-dom/vitest';
-import { StrictMode } from 'react';
+import { createRef, StrictMode } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
 import { SdTable } from './table.component.js';
-import type { SdTableColumnNormal, SdTableOption, SdReadState } from '../index.js';
+import type { SdTableColumnNormal, SdTableOption, SdReadState, SdTableRef } from '../index.js';
 
 type Row = { id: number; name: string };
 const rows = [
@@ -103,4 +103,34 @@ it('ignores stale failures and retries an isolated server request without exposi
   expect(calls).toEqual(['', 'An', 'An']);
   expect(states.map((s) => s.status)).toEqual(['loading', 'loading', 'error', 'loading', 'ready']);
   expect(screen.queryByRole('alert')).toBeNull();
+});
+it('changes the selection from code without an event', async () => {
+  const onSelect = vi.fn();
+  const onSelectAll = vi.fn();
+  const ref = createRef<SdTableRef<Row>>();
+  const view = (selector: SdTableOption<Row>['selector']) => {
+    const option: SdTableOption<Row> = { type: 'local', items: () => rows, columns, rowKey: 'id', selector };
+    return (
+      <SdCoreProvider configuration={en}>
+        <SdTable ref={ref} option={option} />
+      </SdCoreProvider>
+    );
+  };
+  const { rerender } = render(view({ visible: true, onSelect, onSelectAll }));
+  await screen.findByText('Zed');
+  // Two calls one after the other, and a copy of a row: the key tells which one it is.
+  act(() => {
+    ref.current!.select([rows[0]!, { ...rows[1]! }, { id: 9, name: 'Not here' }], true);
+    ref.current!.select([rows[2]!], true);
+  });
+  expect(ref.current!.selectedItems.map((row) => row.id)).toEqual([0, 1, 2]);
+  expect(screen.getByLabelText('Select this page')).toBeChecked();
+  act(() => ref.current!.select([{ id: 1, name: 'Renamed' }], false));
+  expect(ref.current!.selectedItems.map((row) => row.id)).toEqual([0, 2]);
+  expect(onSelect).not.toHaveBeenCalled();
+  expect(onSelectAll).not.toHaveBeenCalled();
+  rerender(view({ visible: true, single: true }));
+  await waitFor(() => expect(ref.current!.selectedItems).toEqual([]));
+  act(() => ref.current!.select(rows, true));
+  expect(ref.current!.selectedItems).toEqual([rows[2]]);
 });

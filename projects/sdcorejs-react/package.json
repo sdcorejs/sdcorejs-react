@@ -457,6 +457,10 @@
       "types": "./dist/modules/layout/index.d.ts",
       "import": "./dist/modules/layout/index.js"
     },
+    "./modules/pattern": {
+      "types": "./dist/modules/pattern/index.d.ts",
+      "import": "./dist/modules/pattern/index.js"
+    },
     "./modules/permission": {
       "types": "./dist/modules/permission/index.d.ts",
       "import": "./dist/modules/permission/index.js"

@@ -3,6 +3,12 @@
   padding-block: 4px;
   min-width: 0;
 }
+.sd-core.sd-overlay-header {
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
 .sd-core.sd-overlay-footer {
   display: flex;
   align-items: center;

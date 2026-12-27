@@ -21,6 +21,7 @@ import {
   Lightbulb,
   MapPin,
   Menu,
+  Monitor,
   Moon,
   Network,
   PenLine,
@@ -68,6 +69,7 @@ export const IconLayoutGrid = icon(LayoutGrid, 'layout-grid');
 export const IconLightbulb = icon(Lightbulb, 'lightbulb');
 export const IconMapPin = icon(MapPin, 'map-pin');
 export const IconMenu = icon(Menu, 'menu');
+export const IconMonitor = icon(Monitor, 'monitor');
 export const IconMoon = icon(Moon, 'moon');
 export const IconNetwork = icon(Network, 'network');
 export const IconPenLine = icon(PenLine, 'pen-line');

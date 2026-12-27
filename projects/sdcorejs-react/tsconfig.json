@@ -5,6 +5,7 @@
     "src/public-api.ts",
     "services/excel/index.ts",
     "modules/keycloak/index.ts",
+    "modules/pattern/index.ts",
     "components/editor-engine/index.ts"
   ]
 }

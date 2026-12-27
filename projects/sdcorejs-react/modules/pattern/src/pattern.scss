@@ -1,0 +1,622 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/pattern), MIT.
+// The frame of the pattern screens, then the few classes their features share. A copied feature brings the ones it uses.
+@mixin focus-ring($offset: 2px) {
+  &:focus-visible {
+    outline: var(--sd-focus-ring-width) solid var(--sd-focus-ring-color);
+    outline-offset: $offset;
+  }
+}
+
+$monospace: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+
+.sd-pattern {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: var(--sd-text);
+  font-family: var(--sd-font-family);
+  font-size: 14px;
+  line-height: 20px;
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+    > * {
+      flex: 1 1 0;
+      min-height: 0;
+    }
+  }
+}
+
+// #region frame
+.sd-pattern-toolbar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 6px 16px;
+  border-block-start: 1px solid var(--sd-border);
+  background: var(--sd-surface);
+  &__home {
+    border-radius: 4px;
+    color: var(--sd-text);
+    font-weight: 600;
+    text-decoration: none;
+    @include focus-ring;
+  }
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  &__label {
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  &__spacer {
+    flex: 1;
+  }
+  // On a phone the frame leaves the height to the screen: one line that scrolls sideways.
+  @media (max-width: 767.98px) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-inline: 12px;
+    > * {
+      flex: none;
+    }
+  }
+}
+
+.sd-pattern-index {
+  &__docs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  &__doc {
+    padding: 2px 4px;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--sd-link);
+    font: 12px/16px $monospace;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
+    @include focus-ring;
+  }
+  &__summary {
+    padding: 12px 16px;
+    color: var(--sd-text-secondary);
+  }
+  &__scroll {
+    overflow-x: auto;
+  }
+  &__routes {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    :is(th, td) {
+      padding: 8px 16px;
+      border-block-start: 1px solid var(--sd-border);
+      text-align: start;
+      vertical-align: top;
+    }
+    th {
+      background: var(--sd-surface-subtle);
+      color: var(--sd-text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    :is(th, td):first-child {
+      width: 34%;
+    }
+    a {
+      border-radius: 4px;
+      color: var(--sd-link);
+      font: 12px/20px $monospace;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      &:hover {
+        text-decoration: underline;
+      }
+      @include focus-ring;
+    }
+  }
+  &__layout {
+    color: var(--sd-text-secondary);
+    font: 12px/20px $monospace;
+  }
+}
+
+.sd-pattern-source {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  min-height: 0;
+  &__files {
+    display: flex;
+    flex: 0 0 260px;
+    flex-direction: column;
+    gap: 2px;
+    overflow-y: auto;
+  }
+  &__file {
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--sd-text);
+    font: 12px/16px $monospace;
+    text-align: start;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    &:hover {
+      background: var(--sd-surface-muted);
+    }
+    &[aria-current] {
+      background: var(--sd-primary-light);
+      color: var(--sd-primary-dark);
+    }
+    @include focus-ring(-2px);
+  }
+  &__empty {
+    padding: 6px 8px;
+    color: var(--sd-text-secondary);
+  }
+  &__code {
+    flex: 1;
+    min-width: 0;
+    overflow: auto;
+    border: 1px solid var(--sd-border);
+    border-radius: 8px;
+    background: var(--sd-surface-subtle);
+    font: 12px/18px $monospace;
+    @include focus-ring;
+    pre,
+    code {
+      margin: 0;
+      padding: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+    }
+    pre {
+      width: max-content;
+      min-width: 100%;
+      box-sizing: border-box;
+      padding: 12px;
+    }
+  }
+  &__path {
+    position: sticky;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    padding: 8px 12px;
+    border-block-end: 1px solid var(--sd-border);
+    background: var(--sd-surface);
+    color: var(--sd-text-secondary);
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 767.98px) {
+    flex-direction: column;
+    &__files {
+      flex: 0 0 auto;
+      max-height: 160px;
+    }
+  }
+}
+
+.sd-pattern-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  &__title {
+    color: var(--sd-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 16px;
+    text-transform: uppercase;
+  }
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    &[data-disabled] {
+      color: var(--sd-disabled-text);
+    }
+  }
+  &__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  &__hint {
+    color: var(--sd-text-secondary);
+    font: 11px/16px $monospace;
+    overflow-wrap: anywhere;
+  }
+}
+// #endregion
+
+// #region shared by the features
+.sd-pattern-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/// Fields below each other in a section. `data-flush` leaves the space at the sides to the parent.
+.sd-pattern-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  &[data-flush] {
+    padding: 0;
+  }
+}
+
+/// Fields side by side in a section.
+.sd-pattern-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 8px 24px;
+  padding: 16px;
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  &__wide {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+}
+
+.sd-pattern-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sd-pattern-note {
+  color: var(--sd-text-secondary);
+}
+
+.sd-pattern-two-lines {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  small {
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
+/// A link, or a button that looks like one. `data-quiet` keeps the color of the text around it.
+.sd-pattern-link {
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--sd-link);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  &[data-quiet] {
+    color: inherit;
+  }
+  &:hover {
+    text-decoration: underline;
+  }
+  @include focus-ring;
+}
+
+.sd-pattern-number {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.sd-pattern-star {
+  color: var(--sd-error);
+}
+
+.sd-pattern-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/// Score cards next to each other, in one or two lines.
+.sd-pattern-cards {
+  container-type: inline-size;
+  width: 100%;
+  &,
+  > .sd-card-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  &:not(:has(> .sd-card-group)),
+  > .sd-card-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (max-width: 679.98px) {
+    &:not(:has(> .sd-card-group)),
+    > .sd-card-group {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sd-card__value {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+}
+
+/// An icon before two lines of text.
+.sd-pattern-identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  &__icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--sd-secondary-light);
+    color: var(--sd-secondary-dark);
+    font-size: 16px;
+    @each $color in error, success, info {
+      &[data-color='#{$color}'] {
+        background: var(--sd-#{$color}-light);
+        color: var(--sd-#{$color}-dark);
+      }
+    }
+  }
+}
+
+.sd-pattern-relation {
+  min-width: 0;
+  &__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 4px;
+    color: var(--sd-link);
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover {
+      text-decoration: underline;
+    }
+    @include focus-ring;
+  }
+  &__empty {
+    padding: 16px;
+    color: var(--sd-text-secondary);
+  }
+}
+// #endregion
+
+// #region customer
+.sd-pattern-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  &__relations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    @media (max-width: 1199.98px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.sd-pattern-aside {
+  overflow-wrap: anywhere;
+}
+
+.sd-pattern-sheet {
+  .sd-section-item {
+    overflow-wrap: anywhere;
+  }
+}
+
+// The application and the page scroll by themselves on the screen. On paper the content runs over all pages, alone.
+@media print {
+  :is(html, body, body *):has(.sd-pattern-sheet),
+  .sd-pattern-sheet,
+  .sd-pattern-sheet > .sd-page__area,
+  .sd-pattern-sheet > .sd-page__area > .sd-page__content {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+  body :has(.sd-pattern-sheet) > :not(:has(.sd-pattern-sheet), .sd-pattern-sheet),
+  .sd-pattern-sheet :is(.sd-page__right, .sd-page__toc, .sd-page__back, .sd-page__footer, .sd-inform) {
+    display: none !important;
+  }
+  .sd-pattern-sheet {
+    .sd-pattern-stack {
+      display: block;
+    }
+    .sd-section {
+      margin-block: 12pt;
+      box-shadow: none;
+    }
+    :is(.sd-section-item, tr, li) {
+      break-inside: avoid;
+    }
+  }
+}
+// #endregion
+
+// #region order
+.sd-pattern-lines {
+  overflow-x: auto;
+  table {
+    width: 100%;
+    min-width: 544px;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  :is(th, td) {
+    padding: 8px;
+    text-align: start;
+    vertical-align: top;
+    &:first-child {
+      padding-inline-start: 16px;
+    }
+    &:last-child {
+      padding-inline-end: 16px;
+    }
+    &[data-number] {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+  thead th {
+    border-block-end: 1px solid var(--sd-border);
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  tfoot :is(th, td) {
+    border-block-start: 1px solid var(--sd-border);
+    font-weight: 600;
+  }
+  &__quantity {
+    width: 88px;
+  }
+  &__money {
+    width: 120px;
+  }
+  &__action {
+    width: 48px;
+  }
+  &__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    padding: 12px 16px;
+  }
+}
+// #endregion
+
+// #region approval
+.sd-pattern-approval {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  > .sd-splitter {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+  &__list {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--sd-border);
+    border-radius: 8px;
+    background: var(--sd-surface);
+    > * {
+      flex: 1 1 0;
+      min-height: 0;
+    }
+    // The row of the open request.
+    tr:has([aria-current='true']) > td {
+      background: var(--sd-primary-light);
+    }
+  }
+  &__detail {
+    height: 100%;
+    overflow-y: auto;
+  }
+  &__request {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 0 16px 16px;
+    &[aria-busy='true'] {
+      opacity: 0.6;
+    }
+  }
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px 16px;
+  }
+  &__title {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+  }
+  &__back.sd-pattern-link {
+    display: none;
+    font-size: 13px;
+  }
+  // On a phone the open request takes the place of the list.
+  @media (max-width: 767.98px) {
+    .sd-splitter__handle,
+    &[data-open] .sd-splitter__panel:has(> .sd-pattern-approval__list),
+    &:not([data-open]) .sd-splitter__panel:has(> .sd-pattern-approval__detail) {
+      display: none;
+    }
+    .sd-splitter__panel {
+      flex: 1 1 100% !important;
+      width: 100% !important;
+      max-width: none !important;
+    }
+    &__request {
+      padding: 0;
+    }
+    &__back.sd-pattern-link {
+      display: inline;
+    }
+  }
+}
+// #endregion

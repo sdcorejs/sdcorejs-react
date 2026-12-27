@@ -10,6 +10,7 @@ Source [Angular v19 side-drawer](https://github.com/sdcorejs/sdcorejs-angular/tr
 | beforeClose, sdClosed, sdCloseError | Deduplicate guards, preserve rejected errors and restore focus after the transition. |
 | disableBackdropClose and hideClose | Backdrop and Escape enabled by default. The close control is independent. |
 | width, title, drawerClass, container, autoId | The automation id is `components-side-drawer-<autoId>`. Right drawer with 480px default. For a contained drawer pass an HTMLElement with a positioned parent. The surrounding application owns container positioning. |
+| `[sdHeaderLeft]`, `[sdHeaderRight]` | `headerLeft` takes the place of the title, for a name with a badge or a second line. While it is empty the title stays, so a drawer that still loads its record keeps a name. `headerRight` holds actions before the close button. The focus does not start on them. |
 
 ```tsx
 <SdSideDrawer title="Product" open={editing} onOpenChange={setEditing} beforeClose={checkDirty}>

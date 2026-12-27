@@ -80,6 +80,7 @@
 @use './modules/layout/src/sidebar/sidebar-v4';
 @use './modules/layout/src/pages/pages';
 @use './modules/generic/src/generic';
+@use './modules/pattern/src/pattern';
 @use './services/notify/notify';
 @use './services/confirm/confirm';
 @use './directives/src/directives';

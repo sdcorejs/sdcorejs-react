@@ -18,4 +18,4 @@ import { SdCard, SdCardGroup } from '@sdcorejs/react/components/card';
 </SdCardGroup>
 ```
 
-Native anchors resolve string or simple segment-array links and query parameters. Angular router objects, router event timing and development warnings are outside this adapter. Supply explicit URLs for complex navigation. React renders state updates after event handlers. Icon coverage uses Ant Design substitutes.
+A `link`, as text or as a list of segments, with its `queryParams` opens with the router of [SdNavigationProvider](../../core/README.md#navigation). Without one the browser loads the page. A `href` is always left to the browser. Angular router objects, router event timing and development warnings are outside this adapter. Supply explicit URLs for complex navigation. React renders state updates after event handlers.

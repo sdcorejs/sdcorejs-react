@@ -47,6 +47,7 @@ import {
   SdPermissionService,
 } from '@sdcorejs/angular/modules/permission';
 import * as layoutModule from '@sdcorejs/angular/modules/layout';
+import { provideSdPatterns, SD_PATTERN_ROUTES } from '@sdcorejs/angular/modules/pattern';
 import * as pipes from '@sdcorejs/angular/pipes';
 import { SD_API_CONFIGURATION, SdApiService, SdHttpInterceptor } from '@sdcorejs/angular/services/api';
 import {
@@ -138,6 +139,11 @@ void bootstrapApplication(App, {
       },
       { path: 'lost', loadChildren: () => layoutModule.NotFoundModule },
       { path: 'home', loadChildren: () => layoutModule.HomeModule },
+      {
+        path: 'pattern',
+        providers: [provideSdPatterns({ latencyMs: 0, storage: 'none' })],
+        children: SD_PATTERN_ROUTES,
+      },
       {
         path: '',
         providers: [

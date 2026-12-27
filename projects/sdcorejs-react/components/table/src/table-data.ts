@@ -41,20 +41,26 @@ export const booleanText = <T>(column: SdTableColumnNormal<T>, value: boolean) =
 };
 export { fieldValue };
 
+/** The key a row carries in its own data. */
+export function dataKey(item: unknown, field?: string) {
+  const value = field && fieldValue(item, field);
+  if (
+    value !== '' &&
+    (typeof value === 'string' ||
+      typeof value === 'number' ||
+      typeof value === 'bigint' ||
+      typeof value === 'boolean')
+  )
+    return 'key:' + String(value);
+  return undefined;
+}
 /** Identity is local to a mounted table, never shared between roots. */
 export function createRowKey() {
   const ids = new WeakMap<object, string>();
   let next = 0;
   return (item: object, field?: string) => {
-    const value = field && fieldValue(item, field);
-    if (
-      value !== '' &&
-      (typeof value === 'string' ||
-        typeof value === 'number' ||
-        typeof value === 'bigint' ||
-        typeof value === 'boolean')
-    )
-      return 'key:' + String(value);
+    const own = dataKey(item, field);
+    if (own) return own;
     const key = ids.get(item) ?? 'row:' + ++next;
     ids.set(item, key);
     return key;

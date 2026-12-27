@@ -2,7 +2,32 @@ import '@testing-library/jest-dom/vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { it, expect, vi } from 'vitest';
 import { SdCard, SdCardGroup, type SdCardContent } from '../index.js';
-import { SdCoreProvider } from '../../../core/index.js';
+import { SdCoreProvider, SdNavigationProvider } from '../../../core/index.js';
+it('opens a link with the router of the application, and leaves a href to the browser', () => {
+  const navigate = vi.fn();
+  const click = vi.fn((event: MouseEvent) => event.preventDefault());
+  const content: SdCardContent = { layout: 'entity', data: { title: 'Order' } };
+  render(
+    <SdNavigationProvider url="/" onNavigate={navigate} createHref={(url) => '/app' + url}>
+      <SdCard behavior="link" link={['/orders', 5]} queryParams={{ tab: 'a' }} content={content} />
+      <SdCard behavior="link" link="/kept" content={content} onClick={click} />
+      <SdCard behavior="link" href="/file" content={content} />
+    </SdNavigationProvider>,
+  );
+  const [order, kept, file] = screen.getAllByRole('link');
+  expect(order).toHaveAttribute('href', '/app/orders/5?tab=a');
+  expect(fireEvent.click(order!)).toBe(false);
+  expect(navigate.mock.calls).toEqual([['/orders/5?tab=a', {}]]);
+  // A click for a new tab, and one that the owner has handled.
+  document.addEventListener('click', (event) => event.preventDefault(), { once: true });
+  fireEvent.click(order!, { ctrlKey: true });
+  fireEvent.click(kept!);
+  expect(file).toHaveAttribute('href', '/file');
+  document.addEventListener('click', (event) => event.preventDefault(), { once: true });
+  fireEvent.click(file!);
+  expect(navigate).toHaveBeenCalledTimes(1);
+  expect(click).toHaveBeenCalledTimes(1);
+});
 it('changes a group before the throttled click and wraps past disabled radios', () => {
   const log: string[] = [];
   const change = vi.fn();

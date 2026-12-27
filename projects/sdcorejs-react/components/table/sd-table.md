@@ -52,7 +52,7 @@ export function People() {
 
 Keep the option stable across renders. A new option starts a new read and resets sort, paging and selection. Supply a unique primitive `rowKey` for pages that return fresh row objects. Use `type: 'server'` and supply `items: async (filter, paging) => …` returning `{items, total}` or set `paginate.total` to `'unknown'` and return `{items, hasMore}`. Sort and filter before slicing on the server. Neither source mutates input rows. A duplicate key, malformed result or rejected read surfaces as a retryable error.
 
-The `SdTableRef<Person>` exposes the page's `dataItems`, `selectedItems`, `readState`, `getFilterRequest()`, `clearFilter()`, `setFilter(value?)`, `reload()`, `reloadFirstPage()`, `retryRead()`, `exportExcel(columns?)`, `exportCSV(columns?)` and `exportCustom()`. Reload methods schedule a React update and return void. Use `onReadStateChange` for accepted results.
+The `SdTableRef<Person>` exposes the page's `dataItems`, `selectedItems`, `select(items, selected)`, `readState`, `getFilterRequest()`, `clearFilter()`, `setFilter(value?)`, `reload()`, `reloadFirstPage()`, `retryRead()`, `exportExcel(columns?)`, `exportCSV(columns?)` and `exportCustom()`. `select` changes the selection without calling `onSelect` or `onSelectAll`: after an action on the selected rows, take out the ones that succeeded and leave the others for another attempt. Reload methods schedule a React update and return void. Use `onReadStateChange` for accepted results.
 
 ### Filters
 

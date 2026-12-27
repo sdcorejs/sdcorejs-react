@@ -146,6 +146,20 @@ In all of these a screen reader hears the same words in both versions. Angular p
 
 [SdPrintSheet](../../projects/sdcorejs-react/components/print-sheet/sd-print-sheet.md) writes its messages for developers as warnings. An emptied field for the copies shows the last number again when it is left.
 
+## Pattern screens
+
+The [pattern screens](../../projects/sdcorejs-react/modules/pattern/sd-pattern.md) have the same data, texts and rules as in Angular:
+
+- `SdPatternProvider` and `SdPatternRoutes` take the place of `provideSdPatterns` and the routes. The address comes from `SdNavigationProvider`, so any router works.
+- The title of the browser tab belongs to the application. Angular sets it with its routes.
+- An order opens its drawer at once and loads inside of it. Angular loads the order first.
+- A changed column in the import closes the steps after it. In Angular they can still be opened and show the old preview.
+- The steps of a new partner follow from what is filled in, also after a restored draft. In Angular a company can reach the last step without its representative.
+- A record that cannot be read says why in its own page and can be read again. Angular leaves for the error page of the application.
+- The fields of an order line have a name for a screen reader, such as "Số lượng, dòng 1". In Angular they have none.
+- A price in the import that is no number shows `--`. Angular writes `NaN`.
+- "Xem source" shows the React code of the open screen, with imports from `@sdcorejs/react`.
+
 ## AI chat
 
 [SdAiChat](../../projects/sdcorejs-react/components/ai-chat/sd-ai-chat.md):
