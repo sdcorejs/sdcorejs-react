@@ -14,17 +14,17 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-002 — Modal, drawer, validation, notification and unsaved flows
 - P07-003 — License and dependency decisions for advanced modules
 - P07-004 — Reconcile all public symbols and residual backlog
-- P07-005 — Implement pattern detail
-- P07-006 — Implement pattern drawer
-- P07-007 — Implement pattern flow
-- P07-008 — Implement pattern form
-- P07-009 — Implement pattern header-actions
-- P07-010 — Implement pattern list
-- P07-011 — Implement pattern record-360
-- P07-012 — Implement pattern relation
-- P07-013 — Implement pattern select
-- P07-014 — Implement pattern split
-- P07-015 — Implement pattern states
+- P07-005 — Implement pattern detail. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-006 — Implement pattern drawer. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-007 — Implement pattern flow. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-008 — Implement pattern form. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-009 — Implement pattern header-actions. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-010 — Implement pattern list. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-011 — Implement pattern record-360. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-012 — Implement pattern relation. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-013 — Implement pattern select. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-014 — Implement pattern split. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
+- P07-015 — Implement pattern states. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
 - P07-016 — Port and verify components/ai-chat. Done with the [writing checkpoint](checkpoints/P07-WRITING.md)
 - P07-017 — Port and verify components/api-contract-builder. Done with the [builders checkpoint](checkpoints/P07-BUILDERS.md)
 - P07-018 — Port and verify components/barcode. Done with the [writing checkpoint](checkpoints/P07-WRITING.md)
@@ -50,7 +50,7 @@ Requires P06. Inspect modules/pattern, modules/* and advanced component entries 
 - P07-038 — Port and verify modules/icon
 - P07-039 — Port and verify modules/keycloak
 - P07-040 — Port and verify modules/layout. Done with the [layout module checkpoint](checkpoints/P07-LAYOUT.md)
-- P07-041 — Port and verify modules/pattern
+- P07-041 — Port and verify modules/pattern. Done with the [patterns checkpoint](checkpoints/P07-PATTERNS.md)
 - P07-042 — Port and verify modules/permission
 
 ## Acceptance and verification

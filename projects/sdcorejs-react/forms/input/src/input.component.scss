@@ -101,6 +101,10 @@
     color: var(--sd-text-secondary, #44474f);
     line-height: 18px;
     font-size: 13px;
+    // Only a hidden message for a screen reader: it takes no place, so the field keeps its height.
+    &:not(:has(> :not(.sd-input__hidden))) {
+      position: absolute;
+    }
     &:empty {
       display: none;
     }

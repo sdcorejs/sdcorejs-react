@@ -858,6 +858,9 @@ body {
 .stage-inner > .workshop-frame {
   height: 640px;
   overflow: auto;
+  > .sd-core {
+    height: 100%;
+  }
 }
 .workshop-window {
   height: 100dvh;

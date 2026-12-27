@@ -4,6 +4,7 @@ import { EMPTY_STR } from '@sdcorejs/utils/constants';
 import { ValidationUtilities } from '@sdcorejs/utils/fns';
 import { solidColor } from '../../../assets/theme.js';
 import { useSdCore } from '../../../core/index.js';
+import { SdHref } from '../../../directives/src/href.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
 import { keepFocusOnLabelPress } from '../../models/src/label-press.js';
@@ -63,21 +64,10 @@ export function SdRadio<T extends object>({ ref, ...props }: SdRadioProps<T>) {
     const text = viewedText || placeholder || EMPTY_STR;
     const link =
       hyperlink && ValidationUtilities.isUrl(hyperlink, { allowRelative: true }) ? hyperlink : undefined;
-    const external = link && ValidationUtilities.isUrl(link);
     return (
       <div className={hostClass}>
         {label && <div className="sd-view-label">{label}</div>}
-        {link ? (
-          <a
-            href={link}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-          >
-            {text}
-          </a>
-        ) : (
-          <div className="sd-view-value">{text}</div>
-        )}
+        {link ? <SdHref url={link}>{text}</SdHref> : <div className="sd-view-value">{text}</div>}
       </div>
     );
   }

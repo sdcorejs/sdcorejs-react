@@ -54,6 +54,13 @@
         white-space: nowrap;
       }
     }
+    // A phone has no room for a title beside the actions. It names the record, so it wraps and is never cut.
+    @media (max-width: 767.98px) {
+      min-width: min(200px, 100%);
+      &[data-lead='true'] .sd-page__title {
+        white-space: normal;
+      }
+    }
   }
   &__right {
     display: flex;

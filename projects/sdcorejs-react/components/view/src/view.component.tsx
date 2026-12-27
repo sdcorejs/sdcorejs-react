@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { EMPTY_STR } from '@sdcorejs/utils/constants';
+import { SdHref } from '../../../directives/src/href.js';
 import { safeViewLink } from '../../../forms/input/src/input.adapter.js';
 
 export interface SdViewValueContext<T = unknown> {
@@ -46,9 +47,9 @@ export function SdView<T = unknown>({
       {renderValue ? (
         renderValue({ display, value, selectedItems, selectedItem: selectedItems?.[0] ?? null })
       ) : href ? (
-        <a className="sd-view__value" href={href}>
+        <SdHref className="sd-view__value" url={href}>
           {text(display)}
-        </a>
+        </SdHref>
       ) : (
         <div className="sd-view__value">{text(display)}</div>
       )}

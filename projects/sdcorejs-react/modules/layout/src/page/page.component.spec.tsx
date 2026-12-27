@@ -185,6 +185,13 @@ it('marks the section at the top while the reader scrolls, and the last one at t
   expect(entries()).toEqual(['General', 'Stock', 'Price*']);
 });
 
+it('marks the first section of a page that needs no scrolling', () => {
+  const { container } = render(app(<Form />));
+  const box = layOut(container, { general: 20, stock: 60, price: 100 }, 200);
+  fireEvent.scroll(box);
+  expect(entries()).toEqual(['General*', 'Stock', 'Price']);
+});
+
 it('scrolls to a chosen section, keeps it marked, and writes it in the address', () => {
   vi.useFakeTimers();
   const { container } = render(app(<Form />));

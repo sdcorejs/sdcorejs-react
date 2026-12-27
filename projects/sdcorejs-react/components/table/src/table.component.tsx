@@ -464,6 +464,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
   useImperativeHandle(ref, () => ({
     dataItems: page?.rows.map((row) => row.item) ?? [],
     selectedItems,
+    select: selection.select,
     readState,
     getFilterRequest: copy,
     retryRead,

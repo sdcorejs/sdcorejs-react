@@ -9,6 +9,18 @@ afterEach(() => window.history.replaceState(null, '', '/'));
 
 const selected = () => screen.getByRole('tab', { selected: true });
 
+it('draws no panel for a tab without content', () => {
+  render(
+    <SdTabGroup aria-label="Customer">
+      <SdTab label="Overview" />
+      <SdTab label="Orders" />
+    </SdTabGroup>,
+  );
+  expect(selected()).toHaveAccessibleName('Overview');
+  expect(selected()).not.toHaveAttribute('aria-controls');
+  expect(screen.queryByRole('tabpanel')).toBeNull();
+});
+
 it('moves focus with the arrow keys and selects on activation', async () => {
   const user = userEvent.setup();
   const change = vi.fn();

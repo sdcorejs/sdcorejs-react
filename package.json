@@ -24,6 +24,8 @@
     "build:showcase": "npm run build -w sdcorejs-react-showcase",
     "test:consumer": "node scripts/consumer.mjs",
     "test:e2e": "playwright test",
+    "pattern:docs": "node scripts/pattern-docs.mjs",
+    "pattern:check": "node scripts/pattern-docs.mjs --check",
     "parity:inventory": "node scripts/parity/cli.mjs inventory",
     "parity:check": "node scripts/parity/cli.mjs check",
     "parity:report": "node scripts/parity/cli.mjs report",
