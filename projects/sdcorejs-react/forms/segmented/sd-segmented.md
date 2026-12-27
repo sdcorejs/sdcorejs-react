@@ -32,7 +32,7 @@ return <SdSegmented label="Views" option={{ multiple: true }}
 
 Parent updates are silent. A user change marks the field dirty. Blur marks it touched. Reset interaction flags with `form.reset()` and restore the model in the same handler. The ref exposes the current `formControl` snapshot. React IDs replace random UUIDs.
 
-`SdSegmented` aliases `SdSegmentedComponent`. The render function replaces `SdSegmentedItemTemplateDirective`. Ant buttons support both radio and checkbox semantics. The caller owns all associated content. Custom validators receive the model and return an error string or promise, with an empty string for success. React shows their first error after interaction. Angular ValidatorFn objects are unsupported. Material ligatures need the matching font in the host. Use `renderItem` for Lucide or other icon sets until the shared icon renderer is available.
+`SdSegmented` aliases `SdSegmentedComponent`. The render function replaces `SdSegmentedItemTemplateDirective`. Ant buttons support both radio and checkbox semantics. The caller owns all associated content. Custom validators receive the model and return an error string or promise, with an empty string for success. React shows their first error after interaction. Angular ValidatorFn objects are unsupported. `prefixIcon` and `suffixIcon` take a Material or Lucide name and draw Lucide icons. `fontSet` names a Material font the application loads.
 
 See [interaction tests](src/segmented.component.spec.tsx).
 

@@ -14,4 +14,4 @@ import { SdInform } from '@sdcorejs/react/components/inform';
 <SdInform warning title="Offline" description="Changes are stored locally." closable />
 ```
 
-An action node replaces the Angular directive. The default icon shape is square. Named Material glyphs require a loaded font. Other icons use Ant Design substitutes. No app-wide Angular icon provider is required.
+An action node replaces the Angular directive. `icon` takes a Material or Lucide name, and `fontSet` names a Material font the application loads. [SdIconProvider](../../modules/icon/sd-icon.md#provider) sets the icon set for the whole application. The banner draws no tile, so `iconShape` only marks the element.

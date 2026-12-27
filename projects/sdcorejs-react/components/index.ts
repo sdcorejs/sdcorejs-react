@@ -29,3 +29,5 @@ export * from './import-excel/index.js';
 export * from './file-explorer/index.js';
 export * from './preview/index.js';
 export * from './upload-file/index.js';
+export * from './view-tabs/index.js';
+export * from './autoid-inspector/index.js';

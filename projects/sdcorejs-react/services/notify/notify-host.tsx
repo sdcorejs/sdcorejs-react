@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { themeStyle } from '../../assets/theme.js';
-import { glyph } from '../../components/icon/src/glyph.js';
+import { glyph, useIconShape } from '../../components/icon/src/glyph.js';
 import { useSdCore, useSdI18n } from '../../core/index.js';
 import { textOf } from '../../core/text-of.js';
+import { useBrowser } from '../../core/use-browser.js';
 import { useObserved } from '../use-observed.js';
 import type { SdToastData } from './notify.model.js';
 import type { SdNotifyService } from './notify.service.js';
@@ -11,7 +12,6 @@ import type { SdNotifyService } from './notify.service.js';
 const leaveMs = 200;
 const shown = 2;
 const icons = { success: 'check_circle', info: 'info', warning: 'warning', error: 'error' } as const;
-const nothing = () => () => {};
 const listOf = (message: ReactNode) =>
   Array.isArray(message) ? (message as readonly ReactNode[]) : undefined;
 
@@ -27,6 +27,7 @@ function Toast({ toast, onRemove }: { toast: SdToastData; onRemove: () => void }
   const { t } = useSdI18n();
   const title = useTitle()(toast);
   const { type, message, duration, actionLabel } = toast;
+  const shape = useIconShape(toast.iconShape);
   const [closing, close] = useState(false);
   const [hovered, hover] = useState(false);
   const [focused, focus] = useState(false);
@@ -76,7 +77,7 @@ function Toast({ toast, onRemove }: { toast: SdToastData; onRemove: () => void }
         if (!event.currentTarget.contains(event.relatedTarget)) focus(false);
       }}
     >
-      <span className="sd-toast__icon" data-shape={toast.iconShape ?? 'square'} aria-hidden="true">
+      <span className="sd-toast__icon" data-shape={shape} aria-hidden="true">
         {glyph(icons[type])}
       </span>
       <div className="sd-toast__content">
@@ -129,11 +130,7 @@ export function NotifyHost({ service, document }: { service: SdNotifyService; do
   const toasts = useObserved(service.toasts);
   const { theme, i18n } = useSdCore();
   const title = useTitle();
-  const browser = useSyncExternalStore(
-    nothing,
-    () => true,
-    () => false,
-  );
+  const browser = useBrowser();
   const page = document === undefined ? globalThis.document : document;
   if (!browser || !page) return null;
   // A screen reader skips a region that is added together with its text. Both stay on the page.

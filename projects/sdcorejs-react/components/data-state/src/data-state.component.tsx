@@ -1,14 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
-import {
-  GlyphCircleAlert,
-  GlyphInbox,
-  GlyphInfo,
-  GlyphLock,
-  GlyphRefreshCw,
-  GlyphSearch,
-  GlyphWifiOff,
-} from '../../icon/src/lucide.js';
 import { useSdI18n } from '../../../core/index.js';
+import { glyph, useIconShape } from '../../icon/src/glyph.js';
 import { SdButton } from '../../button/index.js';
 import type { SdDataStateProps } from './data-state.types.js';
 
@@ -20,18 +12,6 @@ const defaults = {
   offline: 'wifi_off',
   'not-found': 'search_off',
 };
-const icons = new Map(
-  Object.entries({
-    autorenew: <GlyphRefreshCw />,
-    inbox: <GlyphInbox />,
-    error_outline: <GlyphCircleAlert />,
-    lock: <GlyphLock />,
-    wifi_off: <GlyphWifiOff />,
-    search_off: <GlyphSearch />,
-    refresh: <GlyphRefreshCw />,
-    search: <GlyphSearch />,
-  }),
-);
 
 /** Present a read state. Offline recovery is armed once per retryable offline interval. */
 export function SdDataState({
@@ -52,6 +32,7 @@ export function SdDataState({
   children,
 }: SdDataStateProps) {
   const { t } = useSdI18n();
+  const shape = useIconShape(iconShape);
   const latest = useRef(onRetry);
   useLayoutEffect(() => {
     latest.current = onRetry;
@@ -70,7 +51,6 @@ export function SdDataState({
     return <>{renderState({ $implicit: state, state, retry, action })}</>;
   if (state === 'success') return <>{children}</>;
   const name = icon ?? defaults[state];
-  const glyph = icons.get(name) ?? <GlyphInfo />;
   const polite = state === 'loading' || state === 'empty';
   return (
     <section
@@ -88,9 +68,9 @@ export function SdDataState({
       aria-busy={state === 'loading' || undefined}
     >
       {name && (
-        <span className="sd-data-state__symbol" aria-hidden="true" data-icon-shape={iconShape ?? 'square'}>
+        <span className="sd-data-state__symbol" aria-hidden="true" data-icon-shape={shape}>
           <span className="sd-data-state__icon" data-icon={name}>
-            {fontSet && fontSet !== 'lucide' ? <span className={fontSet}>{name}</span> : glyph}
+            {glyph(name, fontSet)}
           </span>
         </span>
       )}
@@ -103,7 +83,7 @@ export function SdDataState({
           {retryable && (
             <SdButton
               type="outline"
-              prefixIcon={<GlyphRefreshCw />}
+              prefixIcon="refresh"
               title={retryLabel || t('core.component.data-state.retry')}
               onClick={retry}
             />

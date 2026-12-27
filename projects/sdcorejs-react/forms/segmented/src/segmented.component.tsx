@@ -10,6 +10,7 @@ import {
 import { Button } from 'antd';
 import { SdLabel } from '../../label/index.js';
 import { useSdI18n } from '../../../core/index.js';
+import { glyph } from '../../../components/icon/src/glyph.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
 import { useSdFormControl } from '../../models/index.js';
 import { invalidItems, revealChoice, selectedValues } from './segmented.adapter.js';
@@ -155,11 +156,7 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
       >
         {choices.map((item, index) => {
           const checked = selected(item);
-          const icon = (name: string) => (
-            <span aria-hidden="true" className={item.fontSet ?? 'material-icons-outlined'}>
-              {name}
-            </span>
-          );
+          const icon = (name: string) => <span aria-hidden="true">{glyph(name, item.fontSet)}</span>;
           return (
             <Button
               key={typeof item.value + ':' + item.value}

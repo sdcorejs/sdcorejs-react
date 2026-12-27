@@ -1,6 +1,6 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (services/table-query-params/table-query-params.util.ts), MIT.
 import type { Operator } from '@sdcorejs/utils/models';
-import { reviveDate } from '../../query-bar/src/saved-filters.js';
+import { reviveDate } from '../../query-bar/src/saved-filters.storage.js';
 import type { SdTableOption } from './table.types.js';
 import { canonicalFilterValue, isRecordFilterValue, type TableFilterState } from './filter/filter-fields.js';
 import { columnOperators } from './filter/filter-request.js';

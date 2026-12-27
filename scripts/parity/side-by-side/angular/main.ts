@@ -1,5 +1,5 @@
 // One page with the Angular library. It offers the same `window.sd` as the React page next to it.
-import { Component, EnvironmentInjector, runInInjectionContext, viewChild } from '@angular/core';
+import { Component, EnvironmentInjector, Injector, runInInjectionContext, viewChild } from '@angular/core';
 import {
   HTTP_INTERCEPTORS,
   HttpErrorResponse,
@@ -10,14 +10,31 @@ import { bootstrapApplication, DomSanitizer } from '@angular/platform-browser';
 import { FormControl } from '@angular/forms';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
+import { LucideCheck, LucideTrash2, LucideX } from '@lucide/angular';
 import { firstValueFrom, take, type Observable } from 'rxjs';
 import { provideSdCore } from '@sdcorejs/angular/core';
 import { sdBuildAuditDiff } from '@sdcorejs/angular/components/audit-diff';
+import {
+  sdLocalViewStore,
+  sdViewQueryEquals,
+  sdViewsFromSavedFilters,
+} from '@sdcorejs/angular/components/view-tabs';
 import { normalizePickerKeys } from '@sdcorejs/angular/forms/entity-picker';
 import { SdGlobalErrorHandler } from '@sdcorejs/angular/handlers';
 import { SdNoInternetInterceptor, SdUnauthorizedInterceptor } from '@sdcorejs/angular/interceptors';
-import { SdAuthService } from '@sdcorejs/angular/modules/auth';
-import { provideSdIcon } from '@sdcorejs/angular/modules/icon';
+import {
+  SD_AUTH_CONFIGURATION,
+  SdAuthGuard,
+  SdAuthService,
+  SdPortalGuard,
+} from '@sdcorejs/angular/modules/auth';
+import * as icons from '@sdcorejs/angular/modules/icon';
+import {
+  SD_PERMISSION_CONFIGURATION,
+  SD_PERMISSION_PUBLIC,
+  SdPermissionGuard,
+  SdPermissionService,
+} from '@sdcorejs/angular/modules/permission';
 import * as pipes from '@sdcorejs/angular/pipes';
 import { SD_API_CONFIGURATION, SdApiService, SdHttpInterceptor } from '@sdcorejs/angular/services/api';
 import {
@@ -60,6 +77,8 @@ const interceptors = setup['interceptors']
     ]
   : [];
 
+let permissions: unknown = { loadPermissions: () => [] };
+
 @Component({
   selector: 'app-root',
   imports: [Demo],
@@ -76,11 +95,16 @@ void bootstrapApplication(App, {
     ...interceptors,
     { provide: HTTP_INTERCEPTORS, useClass: SdHttpInterceptor, multi: true },
     { provide: SD_API_CONFIGURATION, multi: true, useValue: setup['api'] ?? {} },
+    // The page may set it up after the start, before the first component asks.
+    { provide: SD_PERMISSION_CONFIGURATION, useFactory: () => permissions },
     { provide: SD_CACHE_CONFIGURATION, useValue: setup['cache'] ?? {} },
     { provide: SD_STORAGE_CONFIGURATION, useValue: setup['storage'] ?? {} },
     SdGlobalErrorHandler,
     provideRouter([{ path: '**', children: [] }]),
-    provideSdIcon({ defaultFontSet: 'material-icons-outlined' }),
+    icons.provideSdIcon({
+      defaultFontSet: 'material-icons-outlined',
+      lucideIcons: [...icons.SD_DATA_TYPE_LUCIDE_ICONS, LucideCheck, LucideTrash2, LucideX],
+    }),
     provideSdCore({
       language: (query.get('lang') ?? 'vi') as 'vi',
       timeZone: query.get('zone') ?? 'local',
@@ -111,6 +135,52 @@ void bootstrapApplication(App, {
       ...{ SD_VIEWPORT_DEFAULT_BREAKPOINTS, sdNormalizeViewportBreakpoints },
       ...{ createSdUnsavedChangesCloseGuard, sdSerializeDataValue },
       ...{ normalizePickerKeys, sdBuildAuditDiff },
+      ...{ sdLocalViewStore, sdViewQueryEquals, sdViewsFromSavedFilters },
+      ...{ SD_PERMISSION_PUBLIC, SD_DATA_TYPE_ICON: icons.SD_DATA_TYPE_ICON },
+      ...{ SD_DATA_TYPE_LABEL_KEY: icons.SD_DATA_TYPE_LABEL_KEY, sdDataTypeIcon: icons.sdDataTypeIcon },
+      /** Services with a configuration of the scenario. The routes ask the guards. */
+      permission: (configuration: unknown) => {
+        const own = Injector.create({
+          parent: injector,
+          providers: [
+            { provide: SD_PERMISSION_CONFIGURATION, useValue: configuration },
+            SdPermissionService,
+            SdPermissionGuard,
+          ],
+        });
+        const guard = own.get(SdPermissionGuard);
+        return Object.assign(own.get(SdPermissionService), {
+          page: (data: object, url: string) => guard.canActivateChild({ data } as never, { url } as never),
+        });
+      },
+      /** The permissions that the page itself uses. */
+      pagePermission: (configuration: unknown) => {
+        permissions = configuration;
+        return app.injector.get(SdPermissionService);
+      },
+      auth: (configuration: unknown) => {
+        const own = Injector.create({
+          parent: injector,
+          providers: [
+            { provide: SD_AUTH_CONFIGURATION, useValue: configuration },
+            SdAuthService,
+            SdAuthGuard,
+            SdPortalGuard,
+          ],
+        });
+        const service = own.get(SdAuthService);
+        const guards = { auth: own.get(SdAuthGuard), portal: own.get(SdPortalGuard) };
+        const ask = (name: 'auth' | 'portal') => (url: string) =>
+          guards[name].canActivate({} as never, { url } as never);
+        return {
+          user: () => service.getAuthInfo?.(),
+          auth: ask('auth'),
+          portal: ask('portal'),
+          signout: () => service.signout(),
+          changePassword: () => service.changePassword(),
+          onSignout: (listener: () => void) => service.signout$?.subscribe(listener),
+        };
+      },
       api: app.injector.get(SdApiService),
       cache: app.injector.get(SdCacheService),
       confirm: app.injector.get(SdConfirmService),

@@ -365,6 +365,30 @@
       "types": "./dist/components/upload-file/index.d.ts",
       "import": "./dist/components/upload-file/index.js"
     },
+    "./components/autoid-inspector": {
+      "types": "./dist/components/autoid-inspector/index.d.ts",
+      "import": "./dist/components/autoid-inspector/index.js"
+    },
+    "./components/view-tabs": {
+      "types": "./dist/components/view-tabs/index.d.ts",
+      "import": "./dist/components/view-tabs/index.js"
+    },
+    "./modules/icon": {
+      "types": "./dist/modules/icon/index.d.ts",
+      "import": "./dist/modules/icon/index.js"
+    },
+    "./modules/permission": {
+      "types": "./dist/modules/permission/index.d.ts",
+      "import": "./dist/modules/permission/index.js"
+    },
+    "./modules/auth": {
+      "types": "./dist/modules/auth/index.d.ts",
+      "import": "./dist/modules/auth/index.js"
+    },
+    "./modules/keycloak": {
+      "types": "./dist/modules/keycloak/index.d.ts",
+      "import": "./dist/modules/keycloak/index.js"
+    },
     "./services/task": {
       "types": "./dist/services/task/index.d.ts",
       "import": "./dist/services/task/index.js"
@@ -389,12 +413,16 @@
   "peerDependencies": {
     "antd": "^6.7.4",
     "exceljs": "^4.4.0",
+    "keycloak-js": "^26.0.0",
     "pdfjs-dist": "^6.5.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "peerDependenciesMeta": {
     "exceljs": {
+      "optional": true
+    },
+    "keycloak-js": {
       "optional": true
     },
     "pdfjs-dist": {

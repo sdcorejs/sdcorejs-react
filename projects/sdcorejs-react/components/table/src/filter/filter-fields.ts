@@ -1,7 +1,7 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (services/table-filter/table-filter-place.util.ts,
 // table-filter-callbacks.util.ts, table-saved-filters/table-saved-filters.util.ts), MIT.
 import type { Operator } from '@sdcorejs/utils/models';
-import { reviveDate } from '../../../query-bar/src/saved-filters.js';
+import { reviveDate } from '../../../query-bar/src/saved-filters.storage.js';
 import type { SdTableColumnNormal } from '../table.types.js';
 import { isNoDataColumnOperator } from './filter-request.js';
 import { isEmptyFilterValue, sameFilterValue, type FilterDates } from './filter-value.js';

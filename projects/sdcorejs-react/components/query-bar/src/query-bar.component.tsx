@@ -33,7 +33,7 @@ import {
   type SdQueryLogic,
   type SdSavedFilter,
 } from './query-bar.model.js';
-import { isSavedQuery, sdSavedFiltersStorageKey, type SavedFilterRecord } from './saved-filters.js';
+import { isSavedQuery, sdSavedFiltersStorageKey, type SavedFilterRecord } from './saved-filters.storage.js';
 
 export interface SdQueryBarRef<T = unknown> {
   /** The chips, logic and keyword being edited. */

@@ -220,6 +220,12 @@ try {
  import { SdQueryBuilder, filterToTokens, filterToTree, treeToFilter, type SdQueryBuilderField } from '@sdcorejs/react/components/query-builder'
  import { SdTree } from '@sdcorejs/react/components/tree'
  import { SdEntityPicker, normalizePickerKeys, type SdEntityPickerDataProvider, type SdEntityPickerModel, type SdEntityPickerRef } from '@sdcorejs/react/forms/entity-picker'
+ import { SdIcon } from '@sdcorejs/react/modules/icon'
+ import { SdPermission, SdPermissionProvider, type ISdPermissionConfiguration } from '@sdcorejs/react/modules/permission'
+ import { SdAuthGuard, SdAuthProvider, useSdAuth, type ISdAuthConfiguration } from '@sdcorejs/react/modules/auth'
+ import { SdKeycloakInterceptor, SdKeycloakProvider, SdKeycloakService, type ISdKeycloakConfiguration } from '@sdcorejs/react/modules/keycloak'
+ import { SdViewTabs, sdLocalViewStore, type SdViewTab, type SdViewTabsRef } from '@sdcorejs/react/components/view-tabs'
+ import { SdAutoidInspector } from '@sdcorejs/react/components/autoid-inspector'
  import { SdAuditDiff, sdBuildAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff'
  import { SdImportExcel, type SdImportExcelOption, type SdImportExcelRef } from '@sdcorejs/react/components/import-excel'
  import { SdUploadFile, SdUploadFileProvider, type ISdUploadFileConfiguration, type SdUploadFileRef } from '@sdcorejs/react/components/upload-file'
@@ -237,6 +243,18 @@ try {
  // @ts-expect-error a missing nested path is not a field of the entity
  export const badOwner = <SdEntityPicker<Person,number> displayField="team.code" />
  const audit: SdAuditDiffOptions = {fields:[{path:'a',label:'A'}]}
+ type Order = {status:string}
+ const codes: ISdPermissionConfiguration = {loadPermissions:async()=>['ORDER_VIEW'],onForbiden:()=>{}}
+ const login: ISdAuthConfiguration = {action:{signout:()=>{}},guard:{auth:url=>url.length>0,authInfo:()=>({username:'an'})}}
+ const sso = new SdKeycloakService()
+ const realm: ISdKeycloakConfiguration = {loadTenantConfig:async()=>({url:'https://sso.example.com',realm:'shop',clientId:'portal',secureRoutes:['/api']})}
+ export const tokens: SdServicesConfiguration = {interceptors:[()=>new SdKeycloakInterceptor(sso)]}
+ const Who = () => <>{useSdAuth().authInfo?.username?.trim()}</>
+ const saved = sdLocalViewStore<Order>()
+ const orders: SdViewTab<Order>[] = [{id:'new',label:'New',scope:'system',query:{filters:[{field:'status',operator:'EQUAL',data:'new'}]} as unknown as SdViewTab<Order>['query']}]
+ export const Orders = () => <SdKeycloakProvider service={sso} configuration={realm} loading="…"><SdAuthProvider configuration={login}><SdPermissionProvider configuration={codes}><SdAuthGuard fallback="Sign in"><SdPermission permission={['ORDER_VIEW']} fallback="No"><Who/><SdIcon name="plus" size="lg" ariaLabel="Add"/><SdViewTabs<Order> ref={(r:SdViewTabsRef|null)=>{r?.refreshCounts()}} ariaLabel="Orders" storeKey="orders" store={saved} views={orders} count={async(view,signal)=>{signal.throwIfAborted();return view.label.length}} onSdChange={view=>view.query}/><SdAutoidInspector disabled/></SdPermission></SdAuthGuard></SdPermissionProvider></SdAuthProvider></SdKeycloakProvider>
+ // @ts-expect-error a source of permissions has to load them
+ export const badCodes: ISdPermissionConfiguration = {onForbiden:()=>{}}
  export const Changes = () => <SdAuditDiff before={{a:1}} after={{a:2}} options={audit} />
  export const changed: number = sdBuildAuditDiff({a:1},{a:2},audit).length
  const intake: SdImportExcelOption<{code:string}> = {columns:[{type:'string',field:'code',title:'Code'}],accept:rows=>{rows[0]?.code.trim()}}

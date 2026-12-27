@@ -1,66 +1,15 @@
 import { useRef, useState } from 'react';
 import { Tooltip } from 'antd';
-import {
-  GlyphCircleAlert,
-  GlyphCircleCheck,
-  GlyphCirclePause,
-  GlyphCircleQuestionMark,
-  GlyphCircleX,
-  GlyphClock,
-  GlyphCreditCard,
-  GlyphEye,
-  GlyphFlag,
-  GlyphHourglass,
-  GlyphInbox,
-  GlyphInfo,
-  GlyphLock,
-  GlyphPencil,
-  GlyphRefreshCw,
-  GlyphStar,
-  GlyphTag,
-  GlyphTags,
-  GlyphTriangleAlert,
-  GlyphTruck,
-  GlyphUser,
-  GlyphUsers,
-  GlyphZap,
-} from '../../icon/src/lucide.js';
+import { glyph } from '../../icon/src/glyph.js';
 import type { Color } from '@sdcorejs/utils/models';
 import type { SdBadgeProps } from './badge.model.js';
 
 const priority: Color[] = ['primary', 'secondary', 'success', 'info', 'warning', 'error'];
-const icons = new Map(
-  Object.entries({
-    check_circle: <GlyphCircleCheck />,
-    cancel: <GlyphCircleX />,
-    schedule: <GlyphClock />,
-    error: <GlyphCircleAlert />,
-    warning: <GlyphTriangleAlert />,
-    info: <GlyphInfo />,
-    sync: <GlyphRefreshCw />,
-    flag: <GlyphFlag />,
-    star: <GlyphStar />,
-    bolt: <GlyphZap />,
-    lock: <GlyphLock />,
-    visibility: <GlyphEye />,
-    edit_note: <GlyphPencil />,
-    label: <GlyphTag />,
-    sell: <GlyphTags />,
-    local_shipping: <GlyphTruck />,
-    payments: <GlyphCreditCard />,
-    inventory_2: <GlyphInbox />,
-    person: <GlyphUser />,
-    group: <GlyphUsers />,
-    task_alt: <GlyphCircleCheck />,
-    hourglass_empty: <GlyphHourglass />,
-    pause_circle: <GlyphCirclePause />,
-  }),
-);
+
 export function BadgeIcon({ icon, fontSet }: Pick<SdBadgeProps, 'icon' | 'fontSet'>) {
-  const glyph = icons.get(icon ?? '') ?? <GlyphCircleQuestionMark />;
   return (
     <span aria-hidden="true" className="sd-badge__icon" data-icon={icon}>
-      {fontSet && fontSet !== 'lucide' ? <span className={fontSet}>{icon}</span> : glyph}
+      {glyph(icon, fontSet)}
     </span>
   );
 }
