@@ -179,13 +179,24 @@ test('a finger scrolls the calendar, creates with a tap and lifts after a press'
   await show(scroller);
   const area = await middle(scroller);
   const top = () => scroller.evaluate((element) => element.scrollTop);
+  /** A swipe goes on for a while after the finger has left. */
+  const still = () =>
+    scroller.evaluate(async (element) => {
+      for (let last = NaN, same = 0; same < 10;) {
+        await new Promise(requestAnimationFrame);
+        same = element.scrollTop === last ? same + 1 : 0;
+        last = element.scrollTop;
+      }
+    });
   const before = await top();
   await finger(page, area, { x: area.x, y: area.y + 120 }, 0);
   await expect.poll(top).toBeLessThan(before);
   await expect(feedback(page)).toContainText('Chưa có thay đổi');
+  await still();
 
   // An hour of the evening is free on every day.
   await scroller.evaluate((element) => (element.scrollTop = element.scrollHeight));
+  await still();
   const field = (await grid.boundingBox())!;
   const hour = field.height / 24;
   await page.touchscreen.tap(area.x + 40, field.y + hour * 20.2);
