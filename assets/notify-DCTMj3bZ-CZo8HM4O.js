@@ -1,0 +1,1 @@
+import{at as e}from"./index-DrEMP8c9.js";function t(){return e().notify}export{t};

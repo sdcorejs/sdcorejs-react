@@ -1,0 +1,1 @@
+var e=[{id:`active`,name:`Đang hoạt động`,color:`success`},{id:`inactive`,name:`Ngừng hoạt động`,color:`secondary`}];function t(t){let n=e.find(e=>e.id===t);return{type:`round`,title:n?.name??t,color:n?.color}}export{t as n,e as t};

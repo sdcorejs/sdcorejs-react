@@ -1,0 +1,1 @@
+function e(e){let t=[...e?.querySelectorAll(`[aria-invalid="true"]`)??[]].map(e=>e.matches(`input, textarea, button, [tabindex]`)?e:e.querySelector(`input, textarea, button, [tabindex]`)).find(e=>e!==null);return t?(t.scrollIntoView?.({block:`center`}),t.focus({preventScroll:!0}),!0):!1}export{e as t};

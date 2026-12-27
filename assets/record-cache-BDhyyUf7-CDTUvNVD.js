@@ -1,0 +1,1 @@
+var e=class{#e=new Map;#t;constructor(e){this.#t=e}get(e){let t=this.#e.get(e);return t||(t=this.#t(e),this.#e.set(e,t),t.catch(()=>this.#e.delete(e))),t}delete(e){this.#e.delete(e)}};export{e as t};

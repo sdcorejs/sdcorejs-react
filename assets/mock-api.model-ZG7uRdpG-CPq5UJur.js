@@ -1,0 +1,1 @@
+function e(e,t){try{let n=globalThis.sessionStorage?.getItem(e);return n?JSON.parse(n):t}catch{return t}}function t(e,t){try{t===void 0?globalThis.sessionStorage?.removeItem(e):globalThis.sessionStorage?.setItem(e,JSON.stringify(t))}catch{}}var n=class extends Error{status;body;constructor(e,t){super(t.message),this.status=e,this.body=t}};export{e as n,t as r,n as t};
