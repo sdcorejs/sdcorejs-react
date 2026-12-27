@@ -96,6 +96,7 @@ it('preserves hidden keys and excludes disabled descendants when filtering and a
   act(() => ref.current?.applySelection());
   expect(send).toHaveBeenCalledExactlyOnceWith([77, 0, 1]);
   await waitFor(() => expect(field()).toHaveValue('77, North, River'));
+  expect(field()).toHaveFocus();
   act(() => ref.current?.clear());
   expect(send).toHaveBeenLastCalledWith([]);
 });
@@ -110,6 +111,7 @@ it('abandons cancel and an outdated draft when a parent replaces keys', async ()
   fireEvent.click(await screen.findByRole('radio', { name: 'River' }));
   act(() => ref.current?.cancel());
   await waitFor(() => expect(field()).toHaveValue('North'));
+  expect(field()).toHaveFocus();
   act(() => ref.current?.open());
   fireEvent.click(await screen.findByRole('radio', { name: 'Locked' }));
   rerender(view(1));

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import * as lib from '@sdcorejs/react';
+import { SdKeycloakInterceptor, SdKeycloakService } from '@sdcorejs/react/modules/keycloak';
 import { SdExcelService } from '@sdcorejs/react/services/excel';
 import '@sdcorejs/react/assets/css/sd-core.css';
 
@@ -50,17 +51,18 @@ function App() {
   const current = lib.useSdFormat();
   const all = lib.useSdServices();
   const handler = lib.useSdGlobalErrorHandler();
+  const { t: translate } = lib.useSdI18n();
   useEffect(() => {
     format = current;
     const { api, cache, confirm, loading, notify, storage, task, unsavedChanges: unsaved, viewport } = all;
     const excel = new SdExcelService();
     Object.assign((window as unknown as { sd: object }).sd, {
-      ...{ api, cache, confirm, excel, loading, notify, storage, task, unsaved, handler },
+      ...{ api, cache, confirm, excel, loading, notify, storage, task, unsaved, handler, translate },
       viewport: () => viewport.value,
     });
     replace = setPermission;
     document.documentElement.dataset.ready = 'true';
-  }, [current, all, handler]);
+  }, [current, all, handler, translate]);
   return (
     <main id="stage">
       <lib.SdPermissionProvider service={permission}>
@@ -124,6 +126,15 @@ Object.assign(window, {
         format.number(value, digits, pattern),
       view: lib.sdView,
       empty: lib.sdEmpty,
+    },
+    /** A new service for signing in, and requests that carry its token. */
+    signIn: () => {
+      const service = new SdKeycloakService();
+      const interceptor = new SdKeycloakInterceptor(service);
+      return {
+        service,
+        get: async (url: string) => (await interceptor.intercept(url, {}, fetch)).json() as Promise<unknown>,
+      };
     },
     html: async (value: string, trusted?: boolean) =>
       (

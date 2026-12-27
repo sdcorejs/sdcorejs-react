@@ -1,9 +1,18 @@
 // One page with the Angular library. It offers the same `window.sd` as the React page next to it.
-import { Component, EnvironmentInjector, Injector, runInInjectionContext, viewChild } from '@angular/core';
+import {
+  Component,
+  createEnvironmentInjector,
+  EnvironmentInjector,
+  Injector,
+  runInInjectionContext,
+  viewChild,
+} from '@angular/core';
 import {
   HTTP_INTERCEPTORS,
+  HttpClient,
   HttpErrorResponse,
   provideHttpClient,
+  withInterceptors,
   withInterceptorsFromDi,
 } from '@angular/common/http';
 import { bootstrapApplication, DomSanitizer } from '@angular/platform-browser';
@@ -47,6 +56,11 @@ import {
   SdPermissionService,
 } from '@sdcorejs/angular/modules/permission';
 import * as layoutModule from '@sdcorejs/angular/modules/layout';
+import { SD_BADGE_ICON_PRESET, SD_BADGE_TYPE_OPTIONS } from '@sdcorejs/angular/components/badge';
+import * as queryBar from '@sdcorejs/angular/components/query-bar';
+import * as queryBuilder from '@sdcorejs/angular/components/query-builder';
+import { I18N_MESSAGES, I18nService } from '@sdcorejs/angular/i18n';
+import { SdKeycloakInterceptor, SdKeycloakService } from '@sdcorejs/angular/modules/keycloak';
 import { provideSdPatterns, SD_PATTERN_ROUTES } from '@sdcorejs/angular/modules/pattern';
 import * as pipes from '@sdcorejs/angular/pipes';
 import { SD_API_CONFIGURATION, SdApiService, SdHttpInterceptor } from '@sdcorejs/angular/services/api';
@@ -184,6 +198,26 @@ void bootstrapApplication(App, {
     sd: {
       ...extensions,
       ...persistence,
+      ...queryBar,
+      ...queryBuilder,
+      ...{ SD_BADGE_ICON_PRESET, SD_BADGE_TYPE_OPTIONS },
+      translate: (key: string, params?: Record<string, string>) => injector.get(I18nService).t(key, params),
+      /** A new service for signing in, and requests that carry its token. */
+      signIn: () => {
+        const own = createEnvironmentInjector(
+          [SdKeycloakService, provideHttpClient(withInterceptors([SdKeycloakInterceptor]))],
+          injector,
+        );
+        return {
+          service: own.get(SdKeycloakService),
+          get: (url: string) => firstValueFrom(own.get(HttpClient).get(url)),
+        };
+      },
+      VI_MESSAGES: I18N_MESSAGES.vi,
+      EN_MESSAGES: I18N_MESSAGES.en,
+      JA_MESSAGES: I18N_MESSAGES.ja,
+      KO_MESSAGES: I18N_MESSAGES.ko,
+      ZH_MESSAGES: I18N_MESSAGES.zh,
       isSdTaskTerminal,
       ...{ adaptLegacySdCacheCallbacks, SD_CACHE_DEFAULT_MAX_MEMORY_ENTRIES },
       ...{ SD_VIEWPORT_DEFAULT_BREAKPOINTS, sdNormalizeViewportBreakpoints },
@@ -284,7 +318,8 @@ void bootstrapApplication(App, {
       events: demo.events,
       /** A form control for a step. */
       SdControl: (invalid: boolean) => new FormControl('', invalid ? () => ({ wrong: true }) : null),
-      ref: () => demo.ref(),
+      ref: () => demo.piece()?.held() ?? demo.ref(),
+      form: () => demo.piece()?.form,
       show: (name: string, props: object) => {
         demo.demo.set(name);
         demo.props.set({ ...props });

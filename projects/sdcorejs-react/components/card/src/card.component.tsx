@@ -8,6 +8,8 @@ import {
 } from 'react';
 import { Skeleton } from 'antd';
 import {
+  GlyphArrowDown,
+  GlyphArrowUp,
   GlyphChartColumn,
   GlyphCheck,
   GlyphCircleArrowRight,
@@ -182,9 +184,9 @@ function useContent(
                 {' '}
                 {delta && (
                   <span className="sd-card__delta" data-tone={stat.tone}>
-                    {stat.direction === 'flat'
-                      ? change
-                      : (stat.direction === 'up' ? '↑ ' : '↓ ') + stat.change}
+                    {stat.direction === 'up' && <GlyphArrowUp aria-hidden="true" />}
+                    {stat.direction === 'down' && <GlyphArrowDown aria-hidden="true" />}
+                    {stat.direction === 'flat' ? change : stat.change}
                   </span>
                 )}{' '}
                 {context && (
@@ -194,6 +196,7 @@ function useContent(
                 )}
               </>
             )}
+            {!sm && unavailable && <small> {t('core.component.card.error')}</small>}
           </>
         ),
       };
@@ -273,7 +276,8 @@ export function SdCard<T = unknown>(props: SdCardProps<T>) {
   const target = props.link == null ? props.target : undefined;
   const actions = (layout === 'file' || (layout === 'entity' && !sm)) && props.actions;
   const body = busy ? (
-    <div aria-label={t('core.component.card.loading')}>
+    // The name of the card says that it is loading.
+    <div aria-hidden="true" className="sd-card__skeleton">
       <Skeleton title paragraph={false} />
     </div>
   ) : failed && layout !== 'stat' ? (

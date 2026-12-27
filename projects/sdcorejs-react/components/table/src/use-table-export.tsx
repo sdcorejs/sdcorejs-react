@@ -88,7 +88,7 @@ export function useTableExport<T extends object>(args: TableExportArgs<T>) {
       pageSize: own?.maxItemsPerRequest || 1000,
       batch: Math.max(1, Math.floor(own?.batch || 1)),
       async read(pageNumber, pageSize) {
-        const page = { ...request, pageNumber, pageSize };
+        const page = { ...request, pageNumber, pageSize, isExported: true };
         if (own?.items) return own.items(page);
         if (option.type === 'server') {
           const response = await option.items(

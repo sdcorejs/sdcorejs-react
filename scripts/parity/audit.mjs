@@ -55,11 +55,14 @@ function bindings(row, source, react, fail) {
     const events = field === 'Events';
     const implemented = row['implemented' + field];
     const missing = row['missing' + field];
+    // What React does without on purpose, each with its reason.
+    const leftOut = row['leftOut' + field] ?? {};
     const names = (source[field.toLowerCase()] ?? []).map((p) => p.name);
     if (
       !strings(implemented) ||
       !strings(missing) ||
-      !isDeepStrictEqual([...implemented, ...missing].sort(), names.sort())
+      !Object.values(leftOut).every((reason) => typeof reason === 'string' && reason.trim()) ||
+      !isDeepStrictEqual([...implemented, ...missing, ...Object.keys(leftOut)].sort(), names.sort())
     ) {
       fail('invalid ' + field + ' partition');
       continue;

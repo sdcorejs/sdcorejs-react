@@ -8,6 +8,7 @@ import { SdAuditDiff } from '@sdcorejs/angular/components/audit-diff';
 import { SdAutoidInspector } from '@sdcorejs/angular/components/autoid-inspector';
 import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
 import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
+import { SdCard, SdCardActionsDirective, SdCardGroup } from '@sdcorejs/angular/components/card';
 import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
 import { SdFormBuilder, SdFormRender } from '@sdcorejs/angular/components/form-generic';
 import { SdAiChat } from '@sdcorejs/angular/components/ai-chat';
@@ -32,7 +33,8 @@ import { SdSection, SdSectionItem } from '@sdcorejs/angular/components/section';
 import { SdSplitterComponent, SdSplitterPanelComponent } from '@sdcorejs/angular/components/splitter';
 import { SdStep, SdStepper } from '@sdcorejs/angular/components/stepper';
 import { SdTab, SdTabGroup } from '@sdcorejs/angular/components/tab';
-import { SdDataStateTemplateDirective } from '@sdcorejs/angular/components/data-state';
+import { SdDataState, SdDataStateTemplateDirective } from '@sdcorejs/angular/components/data-state';
+import { SdInform, SdInformActionDirective } from '@sdcorejs/angular/components/inform';
 import {
   SdTable,
   SdTableCommandHeaderDefDirective,
@@ -60,12 +62,16 @@ import {
 } from '@sdcorejs/angular/directives';
 import { SdEntityPicker } from '@sdcorejs/angular/forms/entity-picker';
 import { SdInputNumber } from '@sdcorejs/angular/forms/input-number';
+import { SdItemDefDefDirective } from '@sdcorejs/angular/forms/directives';
+import { SdSegmentedComponent, SdSegmentedItemTemplateDirective } from '@sdcorejs/angular/forms/segmented';
+import { SdSelect, SdSelectFooterActionDirective } from '@sdcorejs/angular/forms/select';
 import { SdIcon } from '@sdcorejs/angular/modules/icon';
 import { SdLayoutComponent, SdPageComponent, SdPageList } from '@sdcorejs/angular/modules/layout';
 import { SdPermissionDirective } from '@sdcorejs/angular/modules/permission';
 import { SdTime } from '@sdcorejs/angular/forms/time';
 import { SdSafeHtmlPipe } from '@sdcorejs/angular/pipes';
 import { filter, map, Observable } from 'rxjs';
+import { Piece } from './piece';
 import * as planning from './planning-option';
 import { tableOption } from './table-option';
 import { treeOption } from './tree-option';
@@ -142,6 +148,18 @@ export class OrderPage {
     SdAnchor,
     SdAnchorItem,
     SdApiContractBuilder,
+    Piece,
+    SdCard,
+    SdCardActionsDirective,
+    SdCardGroup,
+    SdDataState,
+    SdInform,
+    SdInformActionDirective,
+    SdItemDefDefDirective,
+    SdSegmentedComponent,
+    SdSegmentedItemTemplateDirective,
+    SdSelect,
+    SdSelectFooterActionDirective,
     SdAuditDiff,
     SdAiChat,
     SdBarcode,
@@ -261,6 +279,84 @@ export class OrderPage {
             <sd-table [option]="table()" autoId="demo" />
           </sd-page-list>
         </div>
+      }
+      @case ('piece') {
+        <parity-piece [props]="p" [tell]="say" [change]="set" />
+      }
+      @case ('cardGroup') {
+        <sd-card-group
+          [model]="p['model']"
+          [multiple]="p['multiple'] ?? false"
+          [disabled]="p['disabled'] ?? false"
+          (modelChange)="change('model', $event)"
+          (sdChange)="on('sdChange', $event)"
+        >
+          @for (value of ['a', 'b', 'c', 'd']; track value) {
+            <sd-card
+              [value]="value"
+              [disabled]="value === 'd'"
+              [content]="{ layout: 'option', data: { title: 'Thẻ ' + value } }"
+            />
+          }
+        </sd-card-group>
+      }
+      @case ('cardActions') {
+        <sd-card
+          behavior="link"
+          href="#an-phat"
+          [content]="{ layout: 'entity', data: { title: 'Công ty An Phát' } }"
+          (click)="on('click')"
+        >
+          <ng-template sdCardActions><button type="button" (click)="on('edit')">Sửa</button></ng-template>
+        </sd-card>
+      }
+      @case ('dataStateTemplate') {
+        <sd-data-state [state]="p['state']" (sdRetry)="on('retry')" (sdAction)="on('action')">
+          <ng-template sdDataStateTemplate let-state let-retry="retry">
+            <b>Trạng thái: {{ state }}</b> <button type="button" (click)="retry()">Đọc lại</button>
+          </ng-template>
+        </sd-data-state>
+      }
+      @case ('informAction') {
+        <sd-inform title="Tiêu đề" actionLabel="Không dùng">
+          <button sdInformAction type="button" (click)="on('own')">Tự viết</button>
+        </sd-inform>
+      }
+      @case ('selectTemplates') {
+        <sd-select
+          label="Thành phố"
+          valueField="id"
+          displayField="name"
+          [items]="cities"
+          [model]="p['model']"
+          [viewed]="p['viewed'] ?? false"
+          (modelChange)="change('model', $event)"
+        >
+          <ng-template sdItemDef let-item="item"
+            ><i>{{ $any(item).id }}: {{ $any(item).name }}</i></ng-template
+          >
+          <ng-template #sdSelected let-item="item"
+            ><b>Chọn {{ $any(item)?.name }}</b></ng-template
+          >
+          <ng-template sdSelectFooterAction>
+            <button type="button" (click)="on('new')">Tạo mới</button>
+          </ng-template>
+        </sd-select>
+      }
+      @case ('segmentedTemplate') {
+        <sd-segmented
+          label="Kỳ"
+          [items]="[
+            { value: 'a', label: 'a' },
+            { value: 'b', label: 'b' },
+          ]"
+          [model]="p['model']"
+          (modelChange)="change('model', $event)"
+        >
+          <ng-template sdSegmentedItemTemplate let-item let-selected="selected"
+            >{{ $any(item).label }}!{{ selected ? '✓' : '' }}</ng-template
+          >
+        </sd-segmented>
       }
       @case ('view') {
         <sd-view
@@ -1010,6 +1106,14 @@ export class Demo {
   readonly props = signal<Props>({});
   readonly ref = viewChild<Props>('ref');
   readonly events: unknown[] = [];
+  readonly piece = viewChild(Piece);
+  readonly say = (name: string, value?: unknown) => this.on(name, value);
+  readonly set = (name: string, value: unknown) =>
+    this.props.update((props) => ({ ...props, [name]: value }));
+  readonly cities = [
+    { id: 1, name: 'Hà Nội' },
+    { id: 2, name: 'Đà Nẵng' },
+  ];
   readonly #router = inject(Router);
   readonly #tabs = inject(SdTabRouterService);
   /** Drives the tabs, and says where the router is. */

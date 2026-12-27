@@ -47,8 +47,8 @@ Pass `query` to control the chips from the outside; then keep it in step with `o
 | `lazy-values` | a searched list (`option.search`), `views` names restored values | `IN` | in, not in, empty, not empty |
 
 - `operators` can also be a list. Omitted, the chip keeps its default operator.
-- `pinned` keeps a chip on the bar, with no remove button. An empty pinned chip filters nothing.
-- `required` implies `pinned`. An empty required chip is marked invalid (`aria-invalid`, `aria-describedby` = `invalidHintId`) and Search is disabled. It never offers `NULL` / `NOT_NULL`. The host renders the message.
+- `pinned` keeps a chip on the bar, with no remove button. An empty pinned chip says "All" and filters nothing.
+- `required` implies `pinned`. An empty required chip says "Select value" and is marked invalid (`aria-invalid`, `aria-describedby` = `invalidHintId`) and Search is disabled. It never offers `NULL` / `NOT_NULL`. The host renders the message.
 - `disabled` shows the chip read-only. `group` adds headings to the list.
 
 ## Applying
@@ -56,7 +56,7 @@ Pass `query` to control the chips from the outside; then keep it in step with `o
 - `applyOn: 'search'` (default): edits wait for Search or Enter. The Search button turns solid while the chips differ from the applied ones.
 - `applyOn: 'commit'`: every finished edit applies at once.
 - Clear filters applies with both values; with `'search'` it waits while a required field is empty. Required chips keep their value, pinned chips are emptied, the rest go.
-- `onClearAll` replaces the built-in clear; the host then writes the new chips.
+- `onClearAll` replaces the built-in clear; the host then writes the new chips. `clearAll()` of the ref removes the chips, keeps the search and applies nothing.
 - `onQueryChange` reports every change. `onApply` reports the query to read data with.
 
 ## Keyboard
@@ -80,7 +80,11 @@ With `showSavedFilters` and `savedFiltersKey`, the bar keeps named queries in th
 
 ## Differences
 
-- Angular's signals and outputs become props and callbacks. Angular's public methods (`clearAll()`, `applySearch()` and others) are internal.
+- Angular's signals and outputs become props and callbacks. The ref has `query`, `pending()`, `invalidFields()`, `addFilter(field)`, `openField(key)`, `removeFilter(index)`, `clearAll()`, `applySearch()`, `setLogic()` and `focus()`.
+- A new chip joins the query when its value is applied. Angular adds the empty chip first.
+- `onQueryChange` reports every change, for a controlled bar. Angular calls it together with `onApply`.
+- Enter applies the value of a chip. In Angular the value waits until the small window closes.
+- The button of a chip says the operator to a screen reader, also when only the value can be seen.
 - Lucide icons are the default; Angular uses Material.
 - The inline editor edits only text and number chips.
 
