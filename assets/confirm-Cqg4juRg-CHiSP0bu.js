@@ -1,0 +1,1 @@
+import{at as e}from"./index-DGGpxKQa.js";function t(){return e().confirm}export{t};
