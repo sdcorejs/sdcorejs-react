@@ -10,6 +10,12 @@ import { SdBreadcrumb } from '@sdcorejs/angular/components/breadcrumb';
 import { SdButton, SdButtonItem } from '@sdcorejs/angular/components/button';
 import { SdCodeEditor } from '@sdcorejs/angular/components/code-editor';
 import { SdFormBuilder, SdFormRender } from '@sdcorejs/angular/components/form-generic';
+import { SdAiChat } from '@sdcorejs/angular/components/ai-chat';
+import { SdBarcode } from '@sdcorejs/angular/components/barcode';
+import { SdEditor } from '@sdcorejs/angular/components/editor';
+import { SdImageEditor } from '@sdcorejs/angular/components/image-editor';
+import { SdMiniEditor } from '@sdcorejs/angular/components/mini-editor';
+import { SdPrintLabelDirective, SdPrintSheet } from '@sdcorejs/angular/components/print-sheet';
 import { SdCalendar } from '@sdcorejs/angular/components/calendar';
 import { SdDispatchBoard } from '@sdcorejs/angular/components/dispatch-board';
 import { SdKanban } from '@sdcorejs/angular/components/kanban';
@@ -59,10 +65,11 @@ import { SdLayoutComponent, SdPageComponent, SdPageList } from '@sdcorejs/angula
 import { SdPermissionDirective } from '@sdcorejs/angular/modules/permission';
 import { SdTime } from '@sdcorejs/angular/forms/time';
 import { SdSafeHtmlPipe } from '@sdcorejs/angular/pipes';
-import { filter, map } from 'rxjs';
+import { filter, map, Observable } from 'rxjs';
 import * as planning from './planning-option';
 import { tableOption } from './table-option';
 import { treeOption } from './tree-option';
+import { writingOption } from './writing-option';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a scenario sends plain data for any component
 type Props = Record<string, any>;
@@ -72,6 +79,13 @@ const pages: { on: (name: string, value: unknown) => void; refuse: Set<string> }
   on: () => {},
   refuse: new Set(),
 };
+
+let tellWriting: (name: string, value?: unknown) => void = () => undefined;
+/** The page provides the adapters in it at the start. */
+export const writing = writingOption(
+  (name, value) => tellWriting(name, value),
+  (run) => new Observable((listener) => run(listener)),
+);
 
 @Component({
   selector: 'parity-tab-page',
@@ -129,6 +143,13 @@ export class OrderPage {
     SdAnchorItem,
     SdApiContractBuilder,
     SdAuditDiff,
+    SdAiChat,
+    SdBarcode,
+    SdEditor,
+    SdImageEditor,
+    SdMiniEditor,
+    SdPrintLabelDirective,
+    SdPrintSheet,
     SdCalendar,
     SdDispatchBoard,
     SdKanban,
@@ -541,6 +562,142 @@ export class OrderPage {
           <sd-form-builder [schema]="p['schema']" (schemaChange)="change('schema', $event)" />
         </div>
       }
+      @case ('barcode') {
+        <div [style.width.px]="p['width'] ?? 500">
+          <sd-barcode
+            autoId="b"
+            [value]="p['value']"
+            [format]="p['format']"
+            [height]="p['height']"
+            [moduleWidth]="p['moduleWidth']"
+            [showText]="p['showText'] ?? true"
+            [errorCorrection]="p['errorCorrection']"
+            [ariaLabel]="p['ariaLabel']"
+            (sdError)="on('error', [$event.value, $event.format, $event.reason, $event.message])"
+          />
+        </div>
+      }
+      @case ('printSheet') {
+        <div style="height: 600px" [style.width.px]="p['width'] ?? 1000">
+          <sd-print-sheet
+            #ref
+            style="height: 100%"
+            autoId="p"
+            [paper]="p['paper'] ?? 'A4'"
+            (paperChange)="change('paper', $event)"
+            [papers]="p['papers']"
+            [orientation]="p['orientation']"
+            [margin]="p['margin']"
+            [items]="p['labels'] ? writing.labels : undefined"
+            [copies]="p['copies'] ?? 1"
+            (copiesChange)="change('copies', $event)"
+            [startAt]="p['startAt'] ?? 0"
+            (startAtChange)="change('startAt', $event)"
+            [ready]="p['ready'] ?? true"
+            [progress]="p['progress']"
+            [preview]="p['preview']"
+            [hideToolbar]="p['hideToolbar'] ?? false"
+            (sdBeforePrint)="on('beforePrint')"
+            (sdAfterPrint)="on('afterPrint')"
+            (sdError)="on('error', [$event.index, $event.message])"
+          >
+            @if (p['labels']) {
+              <ng-template sdPrintLabel let-item let-index="index" let-copy="copy" let-fail="fail">
+                <div>
+                  <b>{{ item.name }}</b> {{ index }}/{{ copy }}
+                  <sd-barcode
+                    [value]="p['broken'] === index ? 'ệ' : item.code"
+                    [height]="30"
+                    (sdError)="fail($event.message)"
+                  />
+                </div>
+              </ng-template>
+            } @else {
+              <h3 style="margin: 0 0 8px; font: 700 20px/24px sans-serif">Phiếu thu</h3>
+              <div [style.height.mm]="p['long'] ?? 60">Đã nhận 1.250.000 ₫</div>
+            }
+          </sd-print-sheet>
+        </div>
+      }
+      @case ('editor') {
+        <div [style.width.px]="p['width'] ?? 900">
+          <sd-editor
+            #ref
+            autoId="e"
+            [label]="p['label'] ?? 'Mô tả'"
+            [helperText]="p['helperText']"
+            [placeholder]="p['placeholder']"
+            [model]="p['model'] ?? ''"
+            (modelChange)="change('model', $event)"
+            (sdChange)="on('sdChange', $event)"
+            (sdImportWarning)="on('warning', plain($event))"
+            [option]="writing.editor(p['settings'])"
+            [required]="p['required'] ?? false"
+            [disabled]="p['disabled'] ?? false"
+            [readonly]="p['readonly'] ?? false"
+            [maxlength]="p['maxlength']"
+            [hideInlineError]="p['hideInlineError'] ?? false"
+            [inlineError]="p['inlineError']"
+            [height]="p['height'] ?? '250px'"
+            [maxHeight]="p['maxHeight'] ?? '250px'"
+          />
+        </div>
+      }
+      @case ('miniEditor') {
+        <div [style.width.px]="p['width'] ?? 600">
+          <sd-mini-editor
+            #ref
+            [option]="writing.mini(p['settings'])"
+            [value]="p['value'] ?? ''"
+            (valueChange)="change('value', $event)"
+            (importWarning)="on('warning', plain($event))"
+            [disabled]="p['disabled'] ?? false"
+          />
+        </div>
+      }
+      @case ('imageEditor') {
+        <div [style.width.px]="p['width'] ?? 1000" [style.height.px]="p['height'] ?? 640">
+          <sd-image-editor
+            #ref
+            [source]="writing.picture(p['source'])"
+            [option]="p['option']"
+            (failed)="on('failed', [$event.code, $event.stage, $event.message])"
+          />
+        </div>
+      }
+      @case ('aiChat') {
+        <div
+          style="display: flex"
+          [style.width.px]="p['width'] ?? 900"
+          [style.height.px]="p['height'] ?? 640"
+        >
+          <div style="flex: 1"><input aria-label="Ô của trang" /></div>
+          <sd-ai-chat
+            #ref
+            [profile]="$any(p['profile'] ?? writing.assistant)"
+            [layout]="p['layout'] ?? 'panel'"
+            [context]="p['context'] ?? []"
+            [sessionKey]="p['sessionKey']"
+            [tier]="p['tier']"
+            (tierChange)="change('tier', $event)"
+            [collapsed]="p['collapsed']"
+            (collapsedChange)="change('collapsed', $event)"
+            [open]="p['open'] ?? false"
+            (openChange)="change('open', $event)"
+            [notice]="p['notice'] ?? null"
+            [placeholder]="p['placeholder']"
+            [currentUser]="p['currentUser'] ?? null"
+            (apply)="writing.complete($event, p['applied'])"
+            (undo)="writing.complete($event, p['undone'])"
+            (reveal)="on('reveal', $event.key)"
+            (sourceClick)="on('source', $event.source.n)"
+            (limitAction)="on('limitAction', $event.actionId); $event.complete(p['granted'] ?? true)"
+            (feedback)="on('feedback', [$event.value, $event.reason ?? null])"
+            (expand)="on('expand', $event.from)"
+            (retryConnect)="on('retryConnect')"
+          />
+        </div>
+      }
       @case ('timeline') {
         <div [style.width.px]="p['width'] ?? 700">
           <sd-timeline
@@ -869,9 +1026,11 @@ export class Demo {
   readonly plain = planning.plain;
   readonly none: readonly string[] = [];
   readonly option = planning.planningOption((name, value) => this.on(name, value));
+  readonly writing = writing;
 
   constructor() {
     pages.on = (name, value) => this.on(name, value);
+    tellWriting = (name, value) => this.on(name, value);
     Object.assign(window, { tabs: this.tabs });
   }
   readonly url = toSignal(

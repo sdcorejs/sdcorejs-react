@@ -1,0 +1,14 @@
+// The parts of a field come from the styles of `SdInput`.
+.sd-editor {
+  &[data-invalid] .sd-editor-surface__box {
+    border-color: var(--sd-error);
+  }
+
+  &[data-disabled='true'] .sd-editor-surface__box {
+    background: var(--sd-disabled-bg);
+
+    .tiptap {
+      color: var(--sd-disabled-text);
+    }
+  }
+}

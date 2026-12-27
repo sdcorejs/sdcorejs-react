@@ -1,15 +1,10 @@
 // The timeline, org chart, map panel, calendar, scheduler, dispatch board and kanban.
+import { both, same, seen, withScreen } from '../screen.mjs';
 
 /** These scenarios run outside the page and drive it with Playwright. */
 export const driven = true;
 
 export function accept(result) {
-  const both = (check) => (step, angular, react) => {
-    // A step that one side did not reach has no value.
-    if (angular === undefined || react === undefined) return false;
-    return check(JSON.parse(angular), JSON.parse(react), step);
-  };
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   result.accept(
     'timeline',
     'A number keeps its decimals. Angular rounds it, so a small change can show the same number twice. An icon stands for the arrow.',
@@ -49,11 +44,15 @@ export function accept(result) {
   );
   result.accept(
     'kanban',
-    'The search is an ordinary text field, as everywhere in the library.',
+    'The search is an ordinary text field, as everywhere in the library. The columns are a group: a second region with the same name can not be told from the first.',
     both((angular, react) =>
       same(
         angular,
-        [react].flat().map((name) => String(name).replace(/^textbox /, 'searchbox ')),
+        [react].flat().map((name) =>
+          String(name)
+            .replace(/^textbox /, 'searchbox ')
+            .replace(/^group (?=Bảng)/, 'region '),
+        ),
       ),
     ),
   );
@@ -87,46 +86,6 @@ export function accept(result) {
     both((angular, react, step) => step === 'focus' && react === 'button Đơn 90'),
   );
 }
-
-/** The words that can be seen, without the names of icons, which Angular writes as text. */
-const seen = (page, root = '#stage') =>
-  page.locator(root).evaluate((root) => {
-    const words = [];
-    const icons = 'mat-icon, .material-icons, .material-icons-outlined, [class*=material-symbols]';
-    function read(element) {
-      const { display, visibility, clip, clipPath } = getComputedStyle(element);
-      if (display === 'none' || element.matches(icons)) return;
-      if (clipPath === 'inset(50%)' || clip === 'rect(0px, 0px, 0px, 0px)') return;
-      for (const node of element.childNodes)
-        if (node.nodeType === 1) read(node);
-        else if (node.nodeType === 3 && visibility === 'visible') words.push(node.data);
-    }
-    read(root);
-    return words.join(' ').replace(/\s+/g, ' ').trim();
-  });
-const NAMED =
-  /^(button|link|heading|article|option|checkbox|searchbox|textbox|combobox|radio|tab|menuitem|gridcell|columnheader|rowheader|alert|grid|listbox|dialog|alertdialog)(?: "((?:[^"\\]|\\.)*)")?((?: \[[^\]]+\])*)/;
-/** What a screen reader finds: role, name and state, without the lists and groups around it. */
-const named = async (page, root = '#stage') =>
-  (await page.locator(root).ariaSnapshot())
-    .split('\n')
-    .map((line) => NAMED.exec(line.trim().replace(/^- '?/, '')))
-    .filter(Boolean)
-    .map(([, role, name = '', state]) => (role + ' ' + name + state).trim());
-const focused = async (page) => {
-  const element = page.locator(':focus');
-  return (await element.count()) ? (await named(page, ':focus'))[0] : null;
-};
-/** The same for two objects with their fields in another order. */
-const sorted = (value) => {
-  if (Array.isArray(value)) return value.map(sorted);
-  if (!value || typeof value !== 'object') return value;
-  return Object.fromEntries(
-    Object.keys(value)
-      .sort()
-      .map((key) => [key, sorted(value[key])]),
-  );
-};
 
 /** Where the blocks are, in pixels from the corner of the component. */
 const boxes = (page, root, selector, name) =>
@@ -767,16 +726,4 @@ const steps = {
   },
 };
 
-export const scenarios = Object.fromEntries(
-  Object.entries(steps).map(([name, run]) => [
-    name,
-    (tools) =>
-      run({
-        ...tools,
-        text: (root) => seen(tools.page, root),
-        aria: (root) => named(tools.page, root),
-        focus: () => focused(tools.page),
-        events: async () => sorted(await tools.events()),
-      }),
-  ]),
-);
+export const scenarios = withScreen(steps);
