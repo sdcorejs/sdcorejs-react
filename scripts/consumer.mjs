@@ -227,6 +227,8 @@ try {
  import { SdViewTabs, sdLocalViewStore, type SdViewTab, type SdViewTabsRef } from '@sdcorejs/react/components/view-tabs'
  import { SdAutoidInspector } from '@sdcorejs/react/components/autoid-inspector'
  import { SdTabRouterOutlet, SdTabRouterService, useSdTab, type SdTabNavigateOptions } from '@sdcorejs/react/components/tab-router'
+ import { SdNavigationProvider } from '@sdcorejs/react/core'
+ import { SdLayout, SdLayoutProvider, SdLayoutService, SdPageForm, SdPageList, SdPageListMain, filterLayoutMenus, useSdLayout, useSdPageList, type ISdLayoutConfiguration, type SdLayoutMenu } from '@sdcorejs/react/modules/layout'
  import { SdAuditDiff, sdBuildAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff'
  import { SdImportExcel, type SdImportExcelOption, type SdImportExcelRef } from '@sdcorejs/react/components/import-excel'
  import { SdUploadFile, SdUploadFileProvider, type ISdUploadFileConfiguration, type SdUploadFileRef } from '@sdcorejs/react/components/upload-file'
@@ -250,6 +252,16 @@ try {
  export const Pages = () => <SdTabRouterOutlet url="/orders/1042" navigationKey="1" onNavigate={move} info={{name:'Order'}} service={openTabs} syncBrowserTitle><Detail/></SdTabRouterOutlet>
  // @ts-expect-error the outlet has to know how to navigate
  export const badPages = <SdTabRouterOutlet url="/" />
+ const frame: ISdLayoutConfiguration = {homeUrl:'/',sidebar:{version:4,defaultTitle:'Shop',density:'comfortable',context:{items:[{id:'a',title:'A'}]}},userInfo:async()=>({fullName:'An'}),signout:()=>{}}
+ const menus: SdLayoutMenu[] = [{id:'sales',title:'Sales',icon:'store',children:[{id:'orders',title:'Orders',path:'/orders',permission:'ORDER_VIEW',badge:{value:3}}]}]
+ export const shell = new SdLayoutService(frame)
+ export const seen = filterLayoutMenus(menus,code=>code==='ORDER_VIEW').length
+ const Small = () => <>{useSdPageList()?.compact?'S':'M'}{useSdLayout().homeUrl}</>
+ export const Shell = () => <SdNavigationProvider url="/orders" onNavigate={(url,{replace,state})=>{url.concat(String(replace),String(state))}} createHref={url=>'/shop'+url}><SdLayoutProvider service={shell}><SdLayout menus={menus}><SdPageList title="Orders" detail="drawer" child={<SdPageForm title="Order" backLink="/orders" toc/>}><Small/><SdPageListMain>rows</SdPageListMain></SdPageList></SdLayout></SdLayoutProvider></SdNavigationProvider>
+ // @ts-expect-error a page of the menu says who may see it
+ export const badMenu: SdLayoutMenu = {id:'orders',title:'Orders',path:'/orders'}
+ // @ts-expect-error version 2 has no density
+ export const badSidebar: ISdLayoutConfiguration = {...frame,sidebar:{version:2,density:'compact'}}
  type Order = {status:string}
  const codes: ISdPermissionConfiguration = {loadPermissions:async()=>['ORDER_VIEW'],onForbiden:()=>{}}
  const login: ISdAuthConfiguration = {action:{signout:()=>{}},guard:{auth:url=>url.length>0,authInfo:()=>({username:'an'})}}

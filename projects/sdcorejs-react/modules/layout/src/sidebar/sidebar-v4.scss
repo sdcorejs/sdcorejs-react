@@ -1,0 +1,752 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/layout/components/sidebar-v4 and sidebar-mobile-v4), MIT.
+@use '../layout.component' as layout;
+
+@mixin colors {
+  --_bg: var(--sd-sidebar-v4-bg, color-mix(in srgb, var(--sd-text) 4%, var(--sd-surface)));
+  --_edge: var(--sd-sidebar-v4-line, color-mix(in srgb, var(--sd-border) 45%, var(--sd-surface)));
+  --_active: var(--sd-sidebar-v4-active-bg, var(--sd-primary-light));
+  --_active-ink: var(--sd-sidebar-v4-active-ink, var(--sd-primary-dark));
+  --_focus: var(--sd-sidebar-v4-focus-ring-color, var(--sd-focus-ring-color, var(--sd-primary)));
+  --_live: var(--sd-sidebar-v4-live, var(--sd-success-dot));
+  --sd-layout-hover: var(--sd-sidebar-v4-hover-bg, color-mix(in srgb, var(--sd-text) 6%, transparent));
+}
+@mixin ring {
+  outline: 2px solid var(--_focus);
+  outline-offset: -2px;
+}
+@mixin tone {
+  --_tone: var(--_live);
+  &[data-tone='warning'] {
+    --_tone: var(--sd-warning-dot);
+  }
+  &[data-tone='error'] {
+    --_tone: var(--sd-error-dot);
+  }
+}
+// Without a pointer the button has its own place.
+@mixin static-pin {
+  .sd-layout-v4__item > .sd-layout-pin.sd-layout-pin {
+    position: static;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+  }
+  .sd-layout-v4__item.sd-layout-v4__item:has(> .sd-layout-pin) > .sd-layout-v4__row.sd-layout-v4__row {
+    padding-inline-end: 12px;
+    > :is(.sd-layout-v4__count, .sd-layout-v4__status, .sd-layout-v4__badge) {
+      visibility: visible;
+      width: auto;
+      margin: 0;
+    }
+    > .sd-layout-v4__badge {
+      min-width: 20px;
+      padding: 0 6px;
+    }
+  }
+}
+
+.sd-layout-v4 {
+  --sd-sidebar-v4-width: 280px;
+  --sd-sidebar-v4-rail-width: 72px;
+  --sd-sidebar-v4-item-height: 36px;
+  --sd-sidebar-v4-child-height: 32px;
+  --sd-sidebar-v4-item-radius: 999px;
+  --sd-layout-context-switcher-popover-width: calc(var(--sd-sidebar-v4-width) - 24px);
+  @include colors;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--sd-sidebar-v4-width);
+  height: 100%;
+  border-inline-end: 1px solid var(--_edge);
+  background: var(--_bg);
+  color: var(--sd-text);
+  transition: width 160ms ease;
+  &[data-density='comfortable'] {
+    --sd-sidebar-v4-item-height: 40px;
+    --sd-sidebar-v4-child-height: 34px;
+  }
+  &[data-shape='soft'] {
+    --sd-sidebar-v4-item-radius: 8px;
+  }
+  &[data-collapsed] {
+    width: var(--sd-sidebar-v4-rail-width);
+  }
+  &[data-phone] {
+    --sd-sidebar-v4-item-height: 44px;
+    --sd-sidebar-v4-child-height: 44px;
+    flex: 1;
+    width: auto;
+    min-height: 0;
+    border: 0;
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+  }
+  @media (pointer: coarse) {
+    &,
+    &[data-density] {
+      --sd-sidebar-v4-item-height: 44px;
+      --sd-sidebar-v4-child-height: 44px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
+  &__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 64px;
+    padding: 8px 12px 8px 16px;
+    .sd-layout-button {
+      border-radius: 999px;
+    }
+  }
+  &[data-collapsed] > &__header {
+    flex-direction: column;
+    gap: 0;
+    padding: 18px 0 6px;
+    > .sd-layout-v4__logo {
+      margin-block-end: 18px;
+    }
+    > .sd-layout-context {
+      margin-block: -6px 12px;
+    }
+  }
+  &__logo {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--sd-primary-solid);
+    color: var(--sd-primary-solid-contrast);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    &[data-image] {
+      background: transparent;
+    }
+  }
+  &__brand {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  &__app {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    @include layout.line;
+  }
+
+  &__search {
+    flex: none;
+    padding: 0 12px 6px;
+  }
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 36px;
+    padding: 0 8px 0 12px;
+    border: 1px solid var(--sd-control-border);
+    border-radius: 999px;
+    background: var(--sd-surface);
+    color: var(--sd-text-secondary);
+    > .sd-glyph {
+      flex: none;
+      font-size: 18px;
+    }
+    &:focus-within {
+      border-color: var(--_focus);
+      box-shadow: var(--sd-control-ring);
+    }
+    > input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--sd-text);
+      font: inherit;
+      font-size: 13px;
+      &::placeholder {
+        color: var(--sd-text-secondary);
+        opacity: 1;
+      }
+    }
+    @media (pointer: coarse) {
+      height: 44px;
+      padding-inline-end: 0;
+      // A smaller text makes iOS zoom into the page.
+      > input {
+        font-size: 16px;
+      }
+    }
+  }
+  &[data-phone] &__field {
+    height: 44px;
+  }
+  &__clear {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    margin-inline-end: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    > .sd-glyph {
+      font-size: 16px;
+    }
+    &:hover {
+      background: var(--sd-layout-hover);
+      color: var(--sd-text);
+    }
+    &:focus-visible {
+      @include ring;
+    }
+    @media (pointer: coarse) {
+      width: 42px;
+      height: 42px;
+      margin: 0;
+    }
+  }
+  &__shortcut {
+    flex: none;
+    margin: 0;
+    padding: 1px 5px;
+    border: 1px solid var(--sd-border);
+    border-radius: 6px;
+    background: var(--sd-surface);
+    box-shadow: none;
+    color: var(--sd-text-secondary);
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 16px;
+    white-space: nowrap;
+    @media (pointer: coarse) {
+      display: none;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+  &__list,
+  &__bottom {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 0;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  &__list {
+    flex: 1;
+    padding: 0 12px 12px;
+  }
+  &__bottom {
+    flex: 0 1 auto;
+    max-height: 40%;
+    padding: 8px 12px;
+    border-block-start: 1px solid var(--_edge);
+  }
+  &[data-collapsed] :is(.sd-layout-v4__list, .sd-layout-v4__bottom) {
+    padding-inline: 0;
+  }
+  &__footer {
+    flex: none;
+    padding: 9px 8px 9px 16px;
+    border-block-start: 1px solid var(--_edge);
+    .sd-layout-account__trigger {
+      padding-inline: 6px;
+      border-radius: 12px;
+    }
+    .sd-layout-account__menu {
+      width: calc(var(--sd-sidebar-v4-width) - 24px);
+    }
+  }
+  &[data-collapsed] > &__footer {
+    display: flex;
+    justify-content: center;
+    padding: 6px 0;
+    .sd-layout-account__menu {
+      width: 272px;
+    }
+  }
+
+  &__heading {
+    padding: 14px 12px 4px;
+    color: var(--sd-text-secondary);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  // Entries without a heading of their own keep away from the shortcuts above them.
+  &__shortcuts + &__section:not([role]),
+  &__section + &__section:not([role]) {
+    margin-block-start: 16px;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    &:not([data-depth='0'], [data-shortcut]) > .sd-layout-v4__row {
+      gap: 8px;
+      min-height: var(--sd-sidebar-v4-child-height);
+      margin-inline-start: calc(32px + (var(--_depth) - 1) * 16px);
+      &:not([aria-current], [data-contains], [aria-disabled], :hover) {
+        color: var(--sd-text-secondary);
+      }
+    }
+    &[data-shortcut] > .sd-layout-v4__row {
+      min-height: var(--sd-sidebar-v4-child-height);
+    }
+  }
+  &__line {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(21px + var(--_line) * 16px);
+    width: 1px;
+    background: color-mix(in srgb, var(--sd-border) 60%, var(--sd-surface));
+    pointer-events: none;
+  }
+  &__row {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: var(--sd-sidebar-v4-item-height);
+    margin: 0;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--sd-sidebar-v4-item-radius);
+    background: transparent;
+    color: var(--sd-text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 20px;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    .sd-layout-icon,
+    > .sd-glyph {
+      flex: none;
+      color: var(--sd-text-secondary);
+    }
+    > .sd-glyph {
+      margin-inline-end: -4px;
+      font-size: 16px;
+    }
+    &:hover {
+      background: var(--sd-layout-hover);
+    }
+    &[data-contains] {
+      font-weight: 500;
+      .sd-layout-icon {
+        color: var(--sd-text);
+      }
+    }
+    &[aria-current] {
+      background: var(--_active);
+      box-shadow: var(--sd-sidebar-v4-active-shadow, none);
+      color: var(--_active-ink);
+      font-weight: 500;
+      .sd-layout-icon {
+        color: inherit;
+      }
+      &:hover {
+        background: var(
+          --sd-sidebar-v4-active-hover-bg,
+          color-mix(in srgb, var(--sd-text) 3%, var(--_active))
+        );
+      }
+    }
+    &[aria-disabled] {
+      &,
+      &:hover {
+        background: transparent;
+        color: var(--sd-disabled-text);
+        cursor: not-allowed;
+      }
+      .sd-layout-icon {
+        color: inherit;
+      }
+      img.sd-layout-icon {
+        opacity: 0.6;
+      }
+    }
+    &:focus-visible {
+      @include ring;
+    }
+  }
+  // The mark of the open page: at the edge for the first level, on the line of its group below it.
+  &__item > &__row[aria-current]::before,
+  &__icon:is([aria-current], [data-active])::before {
+    content: '';
+    position: absolute;
+    inset-block: 7px;
+    inset-inline-start: -8px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--sd-primary);
+    pointer-events: none;
+  }
+  &__item:not([data-depth='0'], [data-shortcut]) > &__row[aria-current]::before {
+    inset-inline-start: calc(20px + (var(--_depth) - 1) * 16px);
+  }
+  &__title {
+    flex: 1;
+    min-width: 0;
+    @include layout.line;
+  }
+  &__parents {
+    color: var(--sd-text-secondary);
+    font-weight: 400;
+  }
+  &__row[aria-current] &__parents {
+    color: inherit;
+  }
+  &__dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sd-primary);
+  }
+  &__item > .sd-layout-pin {
+    position: absolute;
+    inset-block-start: calc(50% - 16px);
+    inset-inline-end: 2px;
+    border-radius: var(--sd-sidebar-v4-item-radius);
+  }
+  &__item:has(> .sd-layout-pin):is(:hover, [data-shortcut], :has(> .sd-layout-pin:focus-visible)) > &__row {
+    padding-inline-end: 38px;
+    // The button takes the place of a number or a badge.
+    > :is(.sd-layout-v4__count, .sd-layout-v4__badge, .sd-layout-v4__status) {
+      visibility: hidden;
+      width: 0;
+      min-width: 0;
+      margin-inline-start: -12px;
+      padding: 0;
+    }
+  }
+  &__item:not(:hover) > .sd-layout-pin:not(:focus-visible) {
+    opacity: 0;
+  }
+  @media (pointer: coarse) {
+    @include static-pin;
+  }
+
+  &__count {
+    flex: none;
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+  &__row[aria-current] &__count {
+    color: inherit;
+  }
+  &__badge {
+    display: inline-block;
+    flex: none;
+    box-sizing: border-box;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 20px;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+    @each $color in primary, secondary, info, success, warning, error {
+      &[data-color='#{$color}'] {
+        background: var(--sd-#{$color}-solid);
+        color: var(--sd-#{$color}-solid-contrast);
+        &[data-look='round'] {
+          background: var(--sd-#{$color}-light);
+          color: var(--sd-#{$color}-dark);
+        }
+      }
+    }
+    &[data-color='warning'][data-look='solid'] {
+      background: var(--sd-sidebar-v4-attention, var(--sd-warning-solid));
+    }
+    &--icon {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 2px;
+      min-width: 16px;
+      padding: 0 4px;
+      border-radius: 8px;
+      box-shadow: 0 0 0 2px var(--_bg);
+      font-size: 10px;
+      line-height: 16px;
+      pointer-events: none;
+    }
+  }
+  &__status {
+    @include tone;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+  &__status-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--_tone);
+    &[data-live] {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--_tone) 18%, transparent);
+    }
+  }
+  &__live {
+    @include tone;
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-end: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--_tone);
+    box-shadow: 0 0 0 2px var(--_bg);
+    pointer-events: none;
+  }
+  &__soon {
+    flex: none;
+    padding: 0 7px;
+    border: 1px solid var(--sd-border);
+    border-radius: 999px;
+    color: var(--sd-text-secondary);
+    font-size: 11px;
+    line-height: 18px;
+    font-weight: 500;
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 12px;
+    border-radius: 16px;
+    cursor: pointer;
+    &:hover {
+      background: var(--sd-layout-hover);
+    }
+    &[aria-selected='true'] {
+      background: var(--_active);
+      color: var(--_active-ink);
+    }
+    @media (pointer: coarse) {
+      min-height: 44px;
+      justify-content: center;
+    }
+  }
+  &[data-shape='soft'] &__result {
+    border-radius: 8px;
+  }
+  &__result-title {
+    font-size: 13px;
+    font-weight: 500;
+    @include layout.line;
+  }
+  &__result-path {
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    @include layout.line;
+  }
+  &__empty,
+  &__hint {
+    padding: 12px;
+    color: var(--sd-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+  }
+  &[data-phone] &__hint {
+    display: none;
+  }
+
+  &__rail-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    & + & {
+      &::before {
+        content: '';
+        width: 32px;
+        height: 1px;
+        margin-block: 8px;
+        background: var(--_edge);
+      }
+    }
+  }
+  &__cell {
+    position: relative;
+  }
+  &__icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: var(--sd-sidebar-v4-item-height);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--sd-sidebar-v4-item-radius);
+    background: transparent;
+    color: var(--sd-text-secondary);
+    cursor: pointer;
+    &:hover {
+      background: var(--sd-layout-hover);
+      color: var(--sd-text);
+    }
+    &:is([aria-current], [data-active]) {
+      background: var(--_active);
+      color: var(--_active-ink);
+    }
+    &[aria-disabled] {
+      &,
+      &:hover {
+        background: transparent;
+        color: var(--sd-disabled-text);
+        cursor: not-allowed;
+      }
+    }
+    &:focus-visible {
+      @include ring;
+    }
+  }
+  &__flyout {
+    width: 232px;
+    padding: 6px;
+    border-radius: 16px;
+    .sd-layout-v4__row {
+      width: 100%;
+      min-height: var(--sd-sidebar-v4-child-height);
+      padding-inline-start: calc(10px + var(--_depth) * 12px);
+      border-radius: 10px;
+    }
+  }
+  &__flyout-title {
+    padding: 6px 10px 4px;
+    font-size: 13px;
+    font-weight: 500;
+    @include layout.line;
+  }
+  &__flyout-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px 2px calc(10px + var(--_depth) * 12px);
+    color: var(--sd-text-secondary);
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  &[data-phone] {
+    @include static-pin;
+  }
+}
+
+.sd-layout-v4-topbar {
+  @include colors;
+  gap: 4px;
+  padding-inline: 4px 12px;
+  border-block-end-color: var(--_edge);
+  .sd-layout-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+  }
+  .sd-layout-account__avatar {
+    margin-inline-start: 4px;
+  }
+}
+.sd-layout-v4-bar {
+  @include colors;
+  border-block-start-color: var(--_edge);
+  .sd-layout-v4__badge--icon {
+    inset-block-start: -2px;
+    inset-inline-end: 8px;
+    box-shadow: 0 0 0 2px var(--sd-surface);
+  }
+  .sd-layout-v4__live {
+    inset-block-start: 2px;
+    inset-inline-end: 14px;
+    box-shadow: 0 0 0 2px var(--sd-surface);
+  }
+  &__indicator {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 30px;
+    border-radius: 999px;
+    @media (hover: hover) {
+      .sd-layout-bar__item:hover:not([aria-disabled], [aria-current]) > & {
+        background: var(--sd-layout-hover);
+      }
+    }
+    .sd-layout-bar__item[aria-current] > & {
+      background: var(--_active);
+      color: var(--_active-ink);
+    }
+  }
+  .sd-layout-bar__label {
+    font-size: 11.5px;
+  }
+  .sd-layout-bar__item[aria-current] > .sd-layout-bar__label {
+    color: var(--sd-text);
+    font-weight: 500;
+  }
+}
+.sd-layout-v4-drawer {
+  .ant-drawer-section,
+  .ant-drawer-content {
+    border-start-end-radius: 24px;
+    border-end-end-radius: 24px;
+  }
+}

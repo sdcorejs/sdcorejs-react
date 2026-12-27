@@ -36,7 +36,7 @@ Added to `SdTable` since `1.0.0-beta.0`, ported from Angular `085d4788dc6f7ca8f9
 - **Height** (`style.maxHeight`, `style.minHeight`) with a header and totals that stay in view, and `style.rowCss`.
 - **Your own content**: `footer` of a column, `command.header`, `searchRight`, and `renderState` for a failed read or a table without rows.
 - `SD_TABLE_CONFIGURATION` sets the defaults of every table below it. `configurationKey` picks a named set.
-- `SdNavigationProvider` from `@sdcorejs/react/core` connects `syncQueryParams` of tables, tabs and anchors to the router of the application.
+- `SdNavigationProvider` from `@sdcorejs/react/core` connects links, menus and `syncQueryParams` to the router of the application. See [navigation](projects/sdcorejs-react/core/README.md#navigation).
 
 Added to `SdTree` since `1.0.0-beta.0`, ported from the same commit. See [sd-tree.md](projects/sdcorejs-react/components/tree/sd-tree.md).
 
@@ -63,6 +63,12 @@ Sign-in, permissions and saved views, ported from the same commit:
 - [`SdViewTabs`](projects/sdcorejs-react/components/view-tabs/sd-view-tabs.md): saved views above a list, with counts. Users save, rename, share and delete their own.
 - [`SdTabRouterOutlet`](projects/sdcorejs-react/components/tab-router/sd-tab-router.md) opens every page in a tab of its own and keeps its state. It works with any router. `useSdTab` names a tab, and unsaved changes are asked about before it closes.
 - [`SdAutoidInspector`](projects/sdcorejs-react/components/autoid-inspector/sd-autoid-inspector.md) lists the test IDs of a page, finds missing and repeated ones and exports them for test authors.
+
+Layout, ported from the same commit:
+
+- [`SdLayout`](projects/sdcorejs-react/modules/layout/sd-layout.md): the frame of an application, with a sidebar in four versions, phone forms, search, pinned and recent pages, badges, the account menu and a switch between stores or companies. It shows each user the entries of their permissions. `SdForbiddenPage`, `SdNotFoundPage` and `SdHomePage` are ready pages.
+- [`SdPage`, `SdPageDetail` and `SdPageForm`](projects/sdcorejs-react/modules/layout/sd-page.md): the frame of a page, with a table of contents, a second column and a footer. `useSdPageFormLeave` asks before a form is left.
+- [`SdPageList`](projects/sdcorejs-react/modules/layout/sd-page-list.md): a page with one table that fills the window. Opening a record keeps the list, its scroll position and the focus.
 
 Also added since `1.0.0-beta.0`:
 

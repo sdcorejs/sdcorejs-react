@@ -10,4 +10,4 @@ This is part B of batch 3 of the [plan for the remaining port](../../../.sdcorej
 
 The batch belongs to 1.0.0, which the owner releases after the whole roadmap is done.
 
-Next action — The layout module, part C of batch 3.
+Next action — The [layout module](P07-LAYOUT.md), part C of batch 3.

@@ -97,6 +97,45 @@ function Tabs({ disabled, title }: Props) {
   );
 }
 
+/** The layout of the page. A scenario sets it before the first component asks. */
+let layoutService = new lib.SdLayoutService({
+  sidebar: { version: 4 },
+  userInfo: {},
+  signout: () => {},
+});
+export function pageLayout(configuration: lib.ISdLayoutConfiguration) {
+  layoutService = new lib.SdLayoutService(configuration);
+}
+export const currentLayout = () => layoutService;
+
+/** A small router for one demo, on the address of the page. */
+const moved = new Set<() => void>();
+const place = {
+  subscribe(listener: () => void) {
+    moved.add(listener);
+    window.addEventListener('popstate', listener);
+    return () => {
+      moved.delete(listener);
+      window.removeEventListener('popstate', listener);
+    };
+  },
+  url: () => location.pathname + location.search + location.hash,
+  go(url: string, { replace, state }: { replace?: boolean; state?: unknown } = {}) {
+    if (replace) history.replaceState(state, '', url);
+    else if (url !== place.url()) history.pushState(state, '', url);
+    for (const listener of [...moved]) listener();
+  },
+};
+function Routed({ children }: { children: (url: string) => React.ReactNode }) {
+  const url = useSyncExternalStore(place.subscribe, place.url);
+  useEffect(() => void Object.assign(window, { tabs: { go: place.go, url: place.url } }), []);
+  return (
+    <lib.SdNavigationProvider url={url} onNavigate={place.go}>
+      <lib.SdLayoutProvider service={layoutService}>{children(url)}</lib.SdLayoutProvider>
+    </lib.SdNavigationProvider>
+  );
+}
+
 function Table({ option: own, sync, slots }: Props) {
   const option = useMemo(() => {
     const built = tableOption(own ?? {}, on);
@@ -543,6 +582,99 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
     </>
   ),
   tabRouter: Tabs,
+  layout: (p) => (
+    <Routed>
+      {(url) => (
+        <lib.SdLayout menus={p.menus}>
+          <div style={{ padding: 16 }}>
+            <b id="where">{url}</b> <input aria-label="Ghi chú" />
+            <div style={{ height: p.height ?? 0 }} />
+          </div>
+        </lib.SdLayout>
+      )}
+    </Routed>
+  ),
+  outlet: () => (
+    <Routed>
+      {(url) => {
+        const Page = {
+          '/forbidden': lib.SdForbiddenPage,
+          '/lost': lib.SdNotFoundPage,
+          '/home': lib.SdHomePage,
+        }[url];
+        return <div style={{ height: 700 }}>{Page && <Page />}</div>;
+      }}
+    </Routed>
+  ),
+  sdPage: (p) => (
+    <Routed>
+      {() => (
+        <div style={{ height: p.height ?? 500 }}>
+          <lib.SdPage
+            title={p.title}
+            description={p.description}
+            noHeader={p.noHeader}
+            backLink={p.backLink}
+            badges={p.badges}
+            width={p.width}
+            asidePosition={p.aside}
+            toc={p.toc}
+            headerRight={<button type="button">Lưu</button>}
+            subheader={<div style={{ height: 40 }}>Thanh phụ</div>}
+            aside={p.aside && <div style={{ height: 120 }}>Cột phụ</div>}
+            footerRight={p.footer && <button type="button">Tiếp</button>}
+          >
+            {p.sections?.map((section: string, index: number) => (
+              <lib.SdSection key={index} title={section}>
+                <div style={{ height: 300 }}>Phần {index + 1}</div>
+              </lib.SdSection>
+            ))}
+          </lib.SdPage>
+        </div>
+      )}
+    </Routed>
+  ),
+  sdPageForm: () => (
+    <Routed>
+      {() => (
+        <div style={{ height: 500 }}>
+          <lib.SdPageForm title="Tạo đơn">Biểu mẫu</lib.SdPageForm>
+        </div>
+      )}
+    </Routed>
+  ),
+  sdPageList: (p) => (
+    <Routed>
+      {(url) => {
+        const id = /^\/order\/(\w+)$/.exec(url)?.[1];
+        return (
+          <div style={{ height: p.height ?? 700 }}>
+            <lib.SdPageList
+              title="Đơn hàng"
+              description="Đơn bán lẻ"
+              detail={p.detail}
+              autoCompact={p.autoCompact}
+              headerRight={
+                <button type="button" onClick={() => place.go('/order/7')}>
+                  Mở đơn 7
+                </button>
+              }
+              child={
+                id && (
+                  <lib.SdPageDetail title={'Đơn ' + id} backLink="/orders">
+                    <input aria-label="Tên" />
+                  </lib.SdPageDetail>
+                )
+              }
+            >
+              <div style={{ height: 60 }}>Tóm tắt</div>
+              <Table option={p.option} />
+            </lib.SdPageList>
+          </div>
+        );
+      }}
+    </Routed>
+  ),
   inspector: (p) => (
     <>
       <div dangerouslySetInnerHTML={{ __html: p.html }} />

@@ -1,3 +1,5 @@
+export { SD_TABLE_LAYOUT } from './src/table-fill.js';
+export type { SdTableLayout } from './src/table-fill.js';
 export type {
   SdReadOperation,
   SdReadStatus,

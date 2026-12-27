@@ -8980,27 +8980,51 @@
       "name": "SD_SECTION_REGISTRY",
       "angularPath": "components/section/src/section-registry.ts",
       "task": "P04-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/section",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/section/src/section.component.spec.tsx",
+        "modules/layout/src/page/page.component.spec.tsx"
+      ],
+      "knownDifferences": [
+        "A React context."
+      ]
     },
     {
       "name": "SdSectionRegistry",
       "angularPath": "components/section/src/section-registry.ts",
       "task": "P04-019",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/section",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/section/src/section.component.spec.tsx",
+        "modules/layout/src/page/page.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSection",
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
       "reactPath": "components/section",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
       "apiParity": "Verified",
-      "behaviorParity": "Partial",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "title",
         "subTitle",
@@ -9019,7 +9043,8 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Slots are properties. The section registry comes with the page pattern."
+        "Slots are properties.",
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/section/src/section.component.spec.tsx"
@@ -9578,17 +9603,42 @@
       "name": "SD_TABLE_LAYOUT",
       "angularPath": "components/table/src/configurations/table-layout.ts",
       "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/table",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/page-list/page-list.component.spec.tsx"
+      ],
+      "knownDifferences": [
+        "A React context. fillTarget is an observable value.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ]
     },
     {
       "name": "SdTableLayout",
       "angularPath": "components/table/src/configurations/table-layout.ts",
       "task": "P06-017",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "components/table",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/page-list/page-list.component.spec.tsx"
+      ],
+      "knownDifferences": [
+        "A React context. fillTarget is an observable value."
+      ]
     },
     {
       "name": "ISdTableConfiguration",
@@ -10566,9 +10616,11 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Follows Angular 085d4788d, with export, the phone sheets, loading, reload, style and the content slots. SD_TABLE_LAYOUT waits for the layout module.",
+        "Complete since the layout module. Stays partial until the owner accepts its review.",
+        "A setup that the Angular table stored before version 3.14 is not read.",
         "Commands stand at the end of the row by default. A stored setup survives a change of the option. A dragged row moves inside its group.",
-        "Lucide icons replace Material icons."
+        "Lucide icons replace Material icons.",
+        "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
         "components/table/src/table-data.spec.ts",
@@ -10592,7 +10644,8 @@
         "components/table/src/table-export.spec.ts",
         "components/table/src/table-files.spec.tsx",
         "components/table/src/table-loading.spec.tsx",
-        "components/table/src/table-slots.spec.tsx"
+        "components/table/src/table-slots.spec.tsx",
+        "modules/layout/src/page-list/page-list.component.spec.tsx"
       ]
     },
     {
@@ -11539,10 +11592,10 @@
       "angularPath": "components/view-tabs/src/view-tabs.component.ts",
       "task": "P04-026",
       "reactPath": "components/view-tabs",
-      "angularBaseline": null,
-      "implementationStatus": "Partial",
-      "apiParity": "Partial",
-      "behaviorParity": "Partial",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [
         "views",
         "selectedId",
@@ -11572,7 +11625,6 @@
       "knownDifferences": [
         "sdSaved, sdRemoved and sdStoreError are onSaved, onRemoved and onStoreError.",
         "A store made here must be made outside the component.",
-        "The space under a page header comes with the layout module.",
         "Behavior compared side by side with Angular at 085d4788."
       ],
       "verification": [
@@ -16304,39 +16356,58 @@
       "name": "SdLayoutComponent",
       "angularPath": "modules/layout/components/layout-main/layout-main.component.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "menus"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "The page is the children of SdLayout and scrolls inside it in every version.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "reactName": "SdLayout"
     },
     {
       "name": "SD_PAGE_LIST",
       "angularPath": "modules/layout/components/page-list/page-list.component.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/page-list/page-list.component.spec.tsx"
+      ],
+      "knownDifferences": [
+        "A React context with plain values. useSdPageList reads it."
+      ]
     },
     {
       "name": "SdPageList",
       "angularPath": "modules/layout/components/page-list/page-list.component.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "title",
         "description",
         "backLink",
@@ -16345,26 +16416,52 @@
         "detail",
         "autoCompact"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "The page of a record is the child prop.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "modules/layout/src/page-list/page-list.component.spec.tsx"
+      ]
     },
     {
       "name": "SdPageListContext",
       "angularPath": "modules/layout/components/page-list/page-list.component.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/page-list/page-list.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdPageListDetail",
       "angularPath": "modules/layout/components/page-list/page-list.component.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/page-list/page-list.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "sdPageFormLeaveGuard",
@@ -16372,7 +16469,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The hook useSdPageFormLeave, for the blocker of any router."
+      ]
     },
     {
       "name": "SdPageAside",
@@ -16380,7 +16480,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The aside prop."
+      ]
     },
     {
       "name": "SdPageBackLink",
@@ -16388,19 +16491,21 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "An address as text."
+      ]
     },
     {
       "name": "SdPageComponent",
       "angularPath": "modules/layout/components/page/page.component.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "implementedProperties": [
         "title",
         "description",
         "noHeader",
@@ -16410,18 +16515,38 @@
         "aside",
         "toc"
       ],
+      "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "SdPage, SdPageDetail and SdPageForm. Slots are properties, and backLink is an address.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "modules/layout/src/page/page.component.spec.tsx"
+      ],
+      "reactName": "SdPage",
+      "reactProperties": {
+        "aside": "asidePosition"
+      }
     },
     {
       "name": "SdPageWidth",
       "angularPath": "modules/layout/components/page/page.component.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/page/page.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutContextSwitcher",
@@ -16429,7 +16554,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16441,7 +16566,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16450,7 +16577,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16471,7 +16598,9 @@
         "navigate",
         "togglePinned"
       ],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16480,7 +16609,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16499,7 +16628,9 @@
         "opened",
         "closed"
       ],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16508,7 +16639,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16526,7 +16657,9 @@
         "popupUserMenuClosed",
         "titleMenuGroupChanged"
       ],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16535,7 +16668,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16546,7 +16679,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16555,7 +16690,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16566,7 +16701,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16575,7 +16712,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16586,7 +16723,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16595,7 +16734,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16606,7 +16745,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16615,7 +16756,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16626,7 +16767,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16635,7 +16778,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16646,7 +16789,9 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
@@ -16655,7 +16800,7 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
@@ -16666,32 +16811,70 @@
       ],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "A part of SdLayout, which has the only public component."
+      ],
       "verification": []
     },
     {
       "name": "DEFAULT_LAYOUT_MOBILE_BREAKPOINT",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "ISdLayoutConfiguration",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "ISdSidebarConfiguration",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "ResolvedSidebarRecentConfiguration",
@@ -16699,7 +16882,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Fills in the defaults of the configuration inside SdLayout."
+      ]
     },
     {
       "name": "SD_LAYOUT_CONFIGURATION",
@@ -16707,103 +16893,250 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The configuration prop of SdLayoutProvider."
+      ]
     },
     {
       "name": "SdLayoutAccountAction",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutContext",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutContextConfiguration",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutNotificationConfiguration",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutUserInfo",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutUserRole",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SidebarConfigurationBase",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SidebarConfigurationV1",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SidebarConfigurationV2",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SidebarConfigurationV3",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SidebarConfigurationV4",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "normalizeLayoutMobileBreakpoint",
       "angularPath": "modules/layout/configurations/layout.configuration.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "normalizeSidebarConfiguration",
@@ -16811,7 +17144,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Fills in the defaults of the configuration inside SdLayout."
+      ]
     },
     {
       "name": "resolveSidebarV2Interaction",
@@ -16819,7 +17155,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Fills in the defaults of the configuration inside SdLayout."
+      ]
     },
     {
       "name": "resolveSidebarV3Recent",
@@ -16827,7 +17166,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Fills in the defaults of the configuration inside SdLayout."
+      ]
     },
     {
       "name": "SdLayoutModule",
@@ -16867,7 +17209,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal functions of the sidebars."
+      ]
     },
     {
       "name": "MenuFocusPipe",
@@ -16875,7 +17220,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Internal functions of the sidebars."
+      ]
     },
     {
       "name": "MenuPipe",
@@ -16883,23 +17231,50 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The function filterLayoutMenus."
+      ]
     },
     {
       "name": "SD_LAYOUT_CONTEXT_MARKER_KEY",
       "angularPath": "modules/layout/services/context/context.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutContextRuntime",
       "angularPath": "modules/layout/services/context/context.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SD_LAYOUT_CONTEXT_RUNTIME",
@@ -16907,31 +17282,53 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The contextRuntime field of the configuration."
+      ]
     },
     {
       "name": "createSdLayoutContextBrowserRuntime",
       "angularPath": "modules/layout/services/context/context.runtime.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutContextService",
       "angularPath": "modules/layout/services/context/context.service.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "One state value replaces the signals.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ]
     },
     {
       "name": "SD_LAYOUT_DEMO_FALLBACK",
@@ -16939,23 +17336,33 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "A demo passes its own user. The layout needs a configuration."
+      ]
     },
     {
       "name": "SdLayoutService",
       "angularPath": "modules/layout/services/layout.service.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Works outside React. setSidebar and setUserInfo change the values.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ]
     },
     {
       "name": "Menus",
@@ -16963,159 +17370,373 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "An alias of SdLayoutMenu[]."
+      ]
     },
     {
       "name": "SdLayoutChildrenMenu",
       "angularPath": "modules/layout/services/menu/menu.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutMenu",
       "angularPath": "modules/layout/services/menu/menu.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutMenuBadge",
       "angularPath": "modules/layout/services/menu/menu.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutMenuBadgeType",
       "angularPath": "modules/layout/services/menu/menu.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutMenuPlacement",
       "angularPath": "modules/layout/services/menu/menu.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutMenuStatus",
       "angularPath": "modules/layout/services/menu/menu.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutRootMenu",
       "angularPath": "modules/layout/services/menu/menu.model.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutMenuSectionGroup",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutMenuTrailing",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "flattenMenuLeaves",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "getMenuStableKey",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "groupMenusBySection",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "resolveMenuKeys",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "resolveMenuTrailing",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "searchAvailableMenuLeaves",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "searchMenuLeaves",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "selectPrimaryMenuGroups",
       "angularPath": "modules/layout/services/menu/menu.utils.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutNavigationStateService",
       "angularPath": "modules/layout/services/navigation-state/navigation-state.service.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
-      "verification": []
+      "knownDifferences": [
+        "Pins and recent pages stay when the menu gets smaller.",
+        "Behavior compared side by side with Angular at 085d4788."
+      ],
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ]
     },
     {
       "name": "SD_LAYOUT_VIEWPORT",
@@ -17123,7 +17744,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Deprecated in Angular. SdViewportService answers."
+      ]
     },
     {
       "name": "SdLayoutResponsiveService",
@@ -17131,14 +17755,16 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned",
+      "implementationStatus": "Angular-only",
       "apiParity": "Pending",
       "behaviorParity": "Pending",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
-      "knownDifferences": [],
+      "knownDifferences": [
+        "Deprecated in Angular. SdViewportService answers."
+      ],
       "verification": []
     },
     {
@@ -17147,7 +17773,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "Deprecated in Angular. SdViewportService answers."
+      ]
     },
     {
       "name": "SD_LAYOUT_STORAGE_NAMESPACE",
@@ -17155,79 +17784,170 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "The storageNamespace field of the configuration."
+      ]
     },
     {
       "name": "SdLayoutStorageNamespace",
       "angularPath": "modules/layout/services/storage/storage.service.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdLayoutStorageService",
       "angularPath": "modules/layout/services/storage/storage.service.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [],
-      "verification": []
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ]
     },
     {
       "name": "SdLayoutVersionState",
       "angularPath": "modules/layout/services/storage/storage.service.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "collectMatchedMenuPaths",
       "angularPath": "modules/layout/utils/menu-path.util.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "containsMenuPath",
       "angularPath": "modules/layout/utils/menu-path.util.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "isMenuPathMatch",
       "angularPath": "modules/layout/utils/menu-path.util.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "normalizeMenuPath",
       "angularPath": "modules/layout/utils/menu-path.util.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "resolveActiveMenuPath",
       "angularPath": "modules/layout/utils/menu-path.util.ts",
       "task": "P07-040",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "reactPath": "modules/layout",
+      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "implementationStatus": "Verified",
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": [],
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "modules/layout/src/layout.component.spec.tsx",
+        "modules/layout/src/layout.service.spec.ts",
+        "modules/layout/src/menu/menu.spec.ts"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "resolveTabName",
@@ -17235,7 +17955,10 @@
       "task": "P07-040",
       "reactPath": null,
       "angularBaseline": null,
-      "implementationStatus": "Planned"
+      "implementationStatus": "Angular-only",
+      "knownDifferences": [
+        "useSdTab takes a translated name."
+      ]
     },
     {
       "name": "SdPatternConfiguration",

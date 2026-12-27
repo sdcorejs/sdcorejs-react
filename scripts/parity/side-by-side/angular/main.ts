@@ -35,6 +35,7 @@ import {
   SdPermissionGuard,
   SdPermissionService,
 } from '@sdcorejs/angular/modules/permission';
+import * as layoutModule from '@sdcorejs/angular/modules/layout';
 import * as pipes from '@sdcorejs/angular/pipes';
 import { SD_API_CONFIGURATION, SdApiService, SdHttpInterceptor } from '@sdcorejs/angular/services/api';
 import {
@@ -64,7 +65,7 @@ import * as extensions from '@sdcorejs/angular/utilities/extensions';
 import { combineReadStates } from '@sdcorejs/angular/utilities/read-state';
 import { SD_COLOR_TOKENS, readSdTokens } from '@sdcorejs/angular/utilities/theme';
 
-import { Demo, TabPage } from './demos';
+import { Demo, OrderPage, TabPage } from './demos';
 
 const query = new URLSearchParams(location.search);
 /** Configuration that a scenario sets before the page loads. */
@@ -78,6 +79,7 @@ const interceptors = setup['interceptors']
   : [];
 
 let permissions: unknown = { loadPermissions: () => [] };
+let layout: { configuration?: unknown; runtime?: unknown; namespace?: unknown } = {};
 
 @Component({
   selector: 'app-root',
@@ -97,11 +99,24 @@ void bootstrapApplication(App, {
     { provide: SD_API_CONFIGURATION, multi: true, useValue: setup['api'] ?? {} },
     // The page may set it up after the start, before the first component asks.
     { provide: SD_PERMISSION_CONFIGURATION, useFactory: () => permissions },
+    { provide: layoutModule.SD_LAYOUT_CONFIGURATION, useFactory: () => layout.configuration },
+    {
+      provide: layoutModule.SD_LAYOUT_CONTEXT_RUNTIME,
+      useFactory: () => layout.runtime ?? layoutModule.createSdLayoutContextBrowserRuntime(window),
+    },
+    { provide: layoutModule.SD_LAYOUT_STORAGE_NAMESPACE, useFactory: () => layout.namespace },
     { provide: SD_CACHE_CONFIGURATION, useValue: setup['cache'] ?? {} },
     { provide: SD_STORAGE_CONFIGURATION, useValue: setup['storage'] ?? {} },
     SdGlobalErrorHandler,
     provideRouter([
       { path: 'tab/:name', component: TabPage },
+      { path: 'order/:id', component: OrderPage },
+      {
+        path: 'forbidden',
+        loadChildren: () => layoutModule.ForbiddenModule,
+      },
+      { path: 'lost', loadChildren: () => layoutModule.NotFoundModule },
+      { path: 'home', loadChildren: () => layoutModule.HomeModule },
       { path: '**', children: [] },
     ]),
     icons.provideSdIcon({
@@ -160,6 +175,38 @@ void bootstrapApplication(App, {
       pagePermission: (configuration: unknown) => {
         permissions = configuration;
         return app.injector.get(SdPermissionService);
+      },
+      /** The layout of the page, before its first component asks. */
+      pageLayout(configuration: Record<string, unknown>) {
+        const { contextRuntime: runtime, storageNamespace: namespace } = configuration;
+        layout = { configuration, runtime, namespace };
+      },
+      /** What the page does with the layout from outside. */
+      layoutService: () => {
+        const service = app.injector.get(layoutModule.SdLayoutService);
+        const storage = app.injector.get(layoutModule.SdLayoutStorageService);
+        return {
+          sidebar: (value: never) => service.sidebar.set(value),
+          userInfo: (value: never) => service.userInfo.set(value),
+          clear: () => storage.clear(),
+          context: () => app.injector.get(layoutModule.SdLayoutContextService).getCurrentContext(),
+        };
+      },
+      layout: {
+        ...layoutModule,
+        filter: (menus: never, allowed: string[]) => {
+          const own = Injector.create({
+            parent: injector,
+            providers: [
+              {
+                provide: SdPermissionService,
+                useValue: { hasPermission: (code: string) => allowed.includes(code) },
+              },
+              layoutModule.MenuPipe,
+            ],
+          });
+          return own.get(layoutModule.MenuPipe).transform(menus);
+        },
       },
       auth: (configuration: unknown) => {
         const own = Injector.create({
