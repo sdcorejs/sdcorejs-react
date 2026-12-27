@@ -32,14 +32,12 @@ A copy button appears at the end of the value on hover and focus, and always on 
 ## SdHref
 
 ```tsx
-const navigate = useNavigate();
-
-<SdHref url={item.url} onNavigate={({ url }) => navigate(url)}>{item.title}</SdHref>
+<SdHref url={item.url}>{item.title}</SdHref>
 ```
 
 | Address | Result |
 | --- | --- |
-| In the application | `onNavigate({ url, path, queryParams, fragment })`. Without it the browser loads the page. |
+| In the application | The router of [SdNavigationProvider](../core/README.md#navigation). Without one the browser loads the page. `onNavigate({ url, path, queryParams, fragment })` takes its place. |
 | External `http` or `https` | A new tab with `rel="noopener noreferrer"`. |
 | `mailto:` or `tel:` | The browser handles it. |
 | Empty, `javascript:`, or with a user name before the host | The link stays but goes nowhere. |

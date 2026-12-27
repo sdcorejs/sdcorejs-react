@@ -1,8 +1,19 @@
-import { useId, useImperativeHandle, useState, type MouseEvent, type ReactNode, type Ref } from 'react';
+import {
+  useContext,
+  useId,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import type { Color } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { fieldFlag, type FieldFlag } from '../../../forms/models/src/field-flag.js';
 import { glyph, useIconShape } from '../../icon/src/glyph.js';
+import { SD_SECTION_REGISTRY } from './section-registry.js';
 
 export type SdSectionDividers = 'all' | 'header' | 'footer' | 'none';
 export type SdSectionAppearance = 'elevated' | 'outlined' | 'flush';
@@ -12,6 +23,8 @@ export interface SdSectionRef {
 }
 export interface SdSectionProps {
   ref?: Ref<SdSectionRef>;
+  /** Id of the element. The table of contents of a page links to it. */
+  id?: string;
   title?: string | null;
   subTitle?: string | null;
   /** Named icon or custom node in front of the title. */
@@ -40,6 +53,7 @@ const interactive =
 /** A titled panel with optional folding, commands and footer. */
 export function SdSection({
   ref,
+  id: elementId,
   title,
   subTitle,
   icon,
@@ -80,8 +94,21 @@ export function SdSection({
     toggleCollapse();
   }
   const mark = glyph(icon);
+  const element = useRef<HTMLElement>(null);
+  const registry = useContext(SD_SECTION_REGISTRY);
+  useLayoutEffect(() => {
+    if (element.current) return registry?.register({ title }, element.current);
+  }, [registry, title]);
+  // Only the outermost section is listed.
+  const body = registry ? (
+    <SD_SECTION_REGISTRY.Provider value={null}>{children}</SD_SECTION_REGISTRY.Provider>
+  ) : (
+    children
+  );
   return (
     <section
+      ref={element}
+      id={elementId}
       className="sd-section"
       data-appearance={appearance}
       data-dividers={dividers}
@@ -143,7 +170,7 @@ export function SdSection({
       )}
       {(!collapsed || hideHeader) && (
         <div className="sd-section__body" id={id + '-body'}>
-          {children}
+          {body}
         </div>
       )}
       {(footerLeft || footerRight) && (

@@ -16,8 +16,34 @@ export interface PopupPanelProps {
   matchWidth?: boolean;
   /** Cover part of the field when only that shows the whole panel. Otherwise the content scrolls. */
   cover?: boolean;
+  /** Keep it outside the component. @defaultValue under the anchor */
+  placement?: PopupPlacement;
   close: (returnFocus?: boolean) => void;
   children: ReactNode;
+}
+export interface PopupPlacement {
+  /** @defaultValue 'below' */
+  side?: 'below' | 'right';
+  /** Selector of an element around the anchor. The panel stays clear of that one. */
+  frame?: string;
+  /** Pixels between the panel and the anchor or its frame. @defaultValue 6 */
+  gap?: number;
+  /** Pixels along the edge of the anchor or its frame. */
+  shift?: number;
+}
+
+/** Beside the anchor. Near the bottom of the window the panel moves up until it fits. */
+function positionRight(anchor: HTMLElement, panel: HTMLElement, placement: PopupPlacement) {
+  const { gap = 6, shift = 0, frame } = placement;
+  const rect = anchor.getBoundingClientRect();
+  const { right } = ((frame && anchor.closest(frame)) || anchor).getBoundingClientRect();
+  const { clientWidth, clientHeight } = anchor.ownerDocument.documentElement;
+  panel.style.maxHeight = clientHeight - 16 + 'px';
+  const { width, height } = panel.getBoundingClientRect();
+  const low = rect.top + shift + height > clientHeight - 8;
+  const top = low ? rect.bottom - shift - height : rect.top + shift;
+  panel.style.left = Math.max(8, Math.min(right + gap, clientWidth - width - 8)) + 'px';
+  panel.style.top = Math.max(8, Math.min(top, clientHeight - height - 8)) + 'px';
 }
 
 function position(
@@ -26,21 +52,22 @@ function position(
   matchWidth: boolean,
   cover: boolean,
   limit = Infinity,
+  { frame, gap = 6, shift = 0 }: PopupPlacement = {},
 ) {
-  const rect = anchor.getBoundingClientRect();
+  const rect = ((frame && anchor.closest(frame)) || anchor).getBoundingClientRect();
   const { clientWidth, clientHeight } = anchor.ownerDocument.documentElement;
   if (matchWidth) panel.style.minWidth = Math.min(rect.width, clientWidth - 16) + 'px';
   const below = clientHeight - rect.bottom - 14;
   const above = rect.top - 14;
-  // Keep a 6px gap from the outline and 8px viewport gutters, even when the anchor grows.
+  // Keep the gap from the outline and 8px viewport gutters, even when the anchor grows.
   const down = below >= panel.scrollHeight + 2 || below >= above;
   const needed = panel.scrollHeight + 2;
   let room = down ? below : above;
   if (cover && room < needed && clientHeight - 16 >= needed) room = needed;
   panel.style.maxHeight = Math.min(limit, clientHeight - 16, Math.max(128, room)) + 'px';
   const { width, height } = panel.getBoundingClientRect();
-  const top = down ? rect.bottom + 6 : rect.top - 6 - height;
-  panel.style.left = Math.max(8, Math.min(rect.left, clientWidth - width - 8)) + 'px';
+  const top = down ? rect.bottom + gap : rect.top - gap - height;
+  panel.style.left = Math.max(8, Math.min(rect.left + shift, clientWidth - width - 8)) + 'px';
   panel.style.top = Math.max(8, Math.min(top, clientHeight - height - 8)) + 'px';
 }
 
@@ -103,6 +130,7 @@ export function PopupPanel({
   focused,
   matchWidth = false,
   cover = false,
+  placement,
   role = 'dialog',
   close,
   children,
@@ -113,7 +141,10 @@ export function PopupPanel({
     const control = node?.parentElement?.querySelector<HTMLElement>(anchor);
     if (!node || !control) return;
     node.showPopover?.();
-    const move = () => position(control, node, matchWidth, cover);
+    const move = () =>
+      placement?.side === 'right'
+        ? positionRight(control, node, placement)
+        : position(control, node, matchWidth, cover, Infinity, placement);
     move();
     const initial =
       focused?.current ??
@@ -133,7 +164,7 @@ export function PopupPanel({
       doc.removeEventListener('scroll', move, true);
       node.hidePopover?.();
     };
-  }, [focused, anchor, matchWidth, cover]);
+  }, [focused, anchor, matchWidth, cover, placement]);
   useLayoutEffect(() => {
     const field = panel.current?.parentElement;
     if (!field) return;

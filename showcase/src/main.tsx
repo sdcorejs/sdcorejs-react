@@ -135,6 +135,31 @@ const pages: Page[] = [
     example: lazy(() => import('./tabs').then((m) => ({ default: m.TabRouterPage }))),
   },
   {
+    path: 'layout',
+    name: 'SdLayout',
+    group: 'Thành phần',
+    icon: IconLayoutGrid,
+    description: 'Khung của cả ứng dụng: menu theo quyền, tài khoản, chọn cửa hàng và vùng của trang.',
+    example: lazy(() => import('./layout').then((m) => ({ default: m.LayoutPage }))),
+  },
+  {
+    path: 'page',
+    name: 'SdPage',
+    group: 'Thành phần',
+    icon: IconLayoutGrid,
+    description: 'Khung của một trang: đầu trang, vùng cuộn, cột phụ và hàng nút ở cuối.',
+    example: lazy(() => import('./pages').then((m) => ({ default: m.PageDemo }))),
+  },
+  {
+    path: 'page-list',
+    name: 'SdPageList',
+    group: 'Thành phần',
+    icon: IconLayoutGrid,
+    description:
+      'Trang danh sách có bảng vừa khít cửa sổ, và trang chi tiết thay chỗ hoặc mở trong ngăn kéo.',
+    example: lazy(() => import('./pages').then((m) => ({ default: m.PageListDemo }))),
+  },
+  {
     path: 'stepper',
     name: 'SdStepper',
     group: 'Thành phần',
@@ -549,6 +574,8 @@ function Showcase() {
       window.scrollTo(0, 0);
     };
     const keys = (e: KeyboardEvent) => {
+      // A sample on the page can have the same shortcut.
+      if (e.defaultPrevented) return;
       if (e.key === 'Escape') {
         search('');
         open(false);
@@ -706,8 +733,24 @@ function Showcase() {
     </div>
   );
 }
+const OfficeWindow = lazy(() => import('./layout'));
+/** `#office` shows the sample application without the documentation around it. */
+function Window() {
+  const [office, show] = useState(() => location.hash.startsWith('#office'));
+  useEffect(() => {
+    const follow = () => show(location.hash.startsWith('#office'));
+    window.addEventListener('hashchange', follow);
+    return () => window.removeEventListener('hashchange', follow);
+  }, []);
+  if (!office) return <Showcase />;
+  return (
+    <Suspense fallback={<p role="status">Đang tải…</p>}>
+      <OfficeWindow />
+    </Suspense>
+  );
+}
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Showcase />
+    <Window />
   </StrictMode>,
 );

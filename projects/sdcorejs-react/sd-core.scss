@@ -53,6 +53,12 @@
 @use './components/view-tabs/src/view-tabs.component';
 @use './components/autoid-inspector/src/autoid-inspector.component';
 @use './modules/icon/src/icon';
+@use './modules/layout/src/page/page.component';
+@use './modules/layout/src/page-list/page-list.component';
+@use './modules/layout/src/layout.component';
+@use './modules/layout/src/sidebar/sidebar';
+@use './modules/layout/src/sidebar/sidebar-v4';
+@use './modules/layout/src/pages/pages';
 @use './services/notify/notify';
 @use './services/confirm/confirm';
 @use './directives/src/directives';

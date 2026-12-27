@@ -54,6 +54,7 @@ import {
 } from './table-line-cells.js';
 import { skeletonLines, type GroupLine, type RowGroup, type RowLine, type TableLine } from './table-lines.js';
 import { SkeletonCards, skeletonRows, useLoadingView } from './table-loading.js';
+import { useTableFill } from './table-fill.js';
 import { columnWidths, hasCustomSetup, leafColumns, tableLayout, withColumnWidth } from './table-layout.js';
 import { TableSetup, tableFilterSetup, type TableSetupChange } from './table-setup.js';
 import { parseTableUrl, serializeTableUrl, tableUrlContext } from './table-url.js';
@@ -115,6 +116,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
   const template = cardTemplate(option, autoTemplate);
   const cards = phone && !!template;
   const host = useRef<HTMLDivElement>(null);
+  const fill = useTableFill(host, cards);
   const scroller = useRef<HTMLDivElement>(null);
   // Columns filter without a `filter` option; only `filter.disabled` turns filtering off.
   const filterOn = !option.filter?.disabled;
@@ -642,6 +644,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
       data-grouped={layout.grouped || undefined}
       data-reorderable={!!order || undefined}
       data-height={!!(maxHeight || minHeight) || undefined}
+      data-fill={fill || undefined}
       data-refreshing={layer === 'refresh' || undefined}
       data-dim={(layer === 'refresh' && loading.dim) || undefined}
       style={styles as CSSProperties}
@@ -750,7 +753,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
             scroll={scrolls ? { x: '100%' } : undefined}
             tableLayout="auto"
             dataSource={
-              skeleton ? skeletonLines(skeletonRows(loading, request.pageSize, !!maxHeight)) : lines
+              skeleton ? skeletonLines(skeletonRows(loading, request.pageSize, fill || !!maxHeight)) : lines
             }
             pagination={false}
             rowKey="key"

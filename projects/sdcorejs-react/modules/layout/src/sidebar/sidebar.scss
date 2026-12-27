@@ -1,0 +1,513 @@
+// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/layout/components/sidebar-v1 to v3 and their phone forms), MIT.
+@use '../layout.component' as layout;
+
+.sd-layout-v1,
+.sd-layout-v2,
+.sd-layout-v3 {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  box-sizing: border-box;
+  height: 100%;
+  background: var(--sd-surface);
+}
+
+.sd-layout-v1 {
+  --_accent: var(--sd-layout-accent, var(--sd-primary-dark));
+  --_accent-light: var(--sd-layout-accent-light, var(--sd-primary-light));
+  width: 56px;
+  transition: width 160ms ease;
+  &[data-locked] {
+    width: min(304px, 100vw);
+  }
+  // Without a lock the panel lies over the page.
+  &__frame {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    display: flex;
+    box-sizing: border-box;
+    width: 56px;
+    overflow: hidden;
+    border-inline-end: 1px solid var(--sd-border);
+    background: var(--sd-surface);
+    transition: width 160ms ease;
+  }
+  &[data-open] > &__frame {
+    width: min(304px, 100vw);
+  }
+  &[data-open]:not([data-locked]) > &__frame {
+    box-shadow: var(--sd-shadow-md);
+  }
+  &__rail {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 56px;
+    padding-block-start: 8px;
+    background: color-mix(in srgb, var(--sd-surface-muted) 35%, var(--sd-surface));
+    > .sd-layout-home {
+      width: 40px;
+      height: 40px;
+    }
+  }
+  &__modules {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 0;
+    padding-block: 2px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  &__module {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--sd-text-secondary);
+    cursor: pointer;
+    > .sd-glyph {
+      font-size: 22px;
+    }
+    &:hover {
+      background: var(--sd-layout-hover);
+      color: var(--sd-text);
+    }
+    &:is([aria-current], [data-active]) {
+      background: var(--_accent-light);
+      color: var(--_accent);
+    }
+    &[aria-disabled] {
+      color: var(--sd-disabled-text);
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      @include layout.ring;
+    }
+    @media (pointer: coarse) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+  &__footer {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding-block: 4px 8px;
+    .sd-layout-account[data-compact] .sd-layout-account__trigger {
+      width: 48px;
+      min-height: 40px;
+    }
+  }
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--sd-border);
+    border-radius: 8px;
+    background: var(--sd-surface);
+    color: var(--sd-text-secondary);
+    cursor: pointer;
+    > .sd-glyph {
+      font-size: 18px;
+    }
+    &:hover {
+      border-color: var(--sd-border-strong);
+      color: var(--sd-text);
+    }
+    &:focus-visible {
+      @include layout.ring;
+    }
+    @media (pointer: coarse) {
+      width: 44px;
+      height: 44px;
+    }
+  }
+  &__panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    border-inline-start: 1px solid var(--sd-border);
+  }
+  &__header {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 48px;
+    margin: 4px 4px 0;
+    padding: 4px 12px;
+  }
+  &__title {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 700;
+    @include layout.line;
+  }
+  &__search {
+    flex: none;
+    padding: 4px 12px 12px;
+    border-block-end: 1px solid var(--sd-border);
+  }
+  &__menu {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    scrollbar-width: thin;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    &__frame {
+      transition: none;
+    }
+  }
+}
+
+.sd-layout-v1-phone {
+  --_accent: var(--sd-layout-accent, var(--sd-primary-dark));
+  --_accent-light: var(--sd-layout-accent-light, var(--sd-primary-light));
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px max(16px, env(safe-area-inset-bottom, 0px));
+  background: var(--sd-sidebar-mobile-bg, var(--sd-surface-muted));
+  > * {
+    flex: none;
+  }
+  &__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    margin-inline-end: -8px;
+    background: inherit;
+  }
+  &__title {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+    @include layout.line;
+  }
+  > .sd-layout-context {
+    margin-block: -12px;
+  }
+  &__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  &__card {
+    overflow: hidden;
+    border: 1px solid var(--sd-border);
+    border-radius: 12px;
+    background: var(--sd-surface);
+  }
+  &__account {
+    padding: 8px;
+    .sd-layout-account__identity {
+      padding: 4px 8px;
+    }
+  }
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    padding: 12px 16px 12px calc(24px + (var(--_depth) - 1) * 24px);
+    border: 0;
+    border-block-start: 1px solid var(--sd-border);
+    background: transparent;
+    color: var(--sd-text);
+    font: inherit;
+    font-size: 15px;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    > .sd-glyph {
+      flex: none;
+      color: var(--sd-text-secondary);
+      font-size: 18px;
+    }
+    .sd-layout-icon {
+      color: var(--sd-text-secondary);
+    }
+    &[data-depth='0'] {
+      padding: 16px;
+      border-block-start: 0;
+      font-size: 16px;
+      font-weight: 600;
+      .sd-layout-icon {
+        color: var(--_accent);
+      }
+    }
+    &[aria-current] {
+      background: var(--_accent-light);
+      color: var(--_accent);
+      font-weight: 500;
+      .sd-layout-icon {
+        color: inherit;
+      }
+    }
+    &[aria-disabled] {
+      color: var(--sd-disabled-text);
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      @include layout.ring;
+    }
+  }
+  &__name {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.sd-layout-v2 {
+  width: 72px;
+  &__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 72px;
+    height: 100%;
+    padding-block: 8px;
+    border-inline-end: 1px solid var(--sd-border);
+    background: var(--sd-surface);
+    > .sd-layout-home {
+      width: 56px;
+      height: 52px;
+    }
+  }
+  &__groups {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  &__group {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    box-sizing: border-box;
+    width: 56px;
+    min-height: 52px;
+    margin: 0;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--sd-text-secondary);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    &:hover {
+      background: var(--sd-layout-hover);
+      color: var(--sd-text);
+    }
+    &:is([aria-current], [data-active]) {
+      background: var(--sd-primary-light);
+      color: var(--sd-primary-dark);
+    }
+    &[aria-disabled] {
+      color: var(--sd-disabled-text);
+      cursor: not-allowed;
+    }
+    &:focus-visible {
+      @include layout.ring;
+    }
+  }
+  &__label {
+    max-width: 100%;
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+    @include layout.line;
+  }
+  &__panel {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 320px;
+    border-inline-end: 1px solid var(--sd-border);
+    background: var(--sd-surface);
+    box-shadow: var(--sd-shadow-md);
+  }
+  &__backdrop {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 100%;
+    width: 100vw;
+  }
+  &__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 16px 0;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 500;
+    > span:not(.sd-glyph) {
+      min-width: 0;
+      @include layout.line;
+    }
+    > .sd-glyph {
+      flex: none;
+      color: var(--sd-text-secondary);
+      font-size: 14px;
+    }
+  }
+  &__search {
+    flex: none;
+    padding: 8px 12px;
+  }
+  &__menu {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 8px 12px;
+    scrollbar-width: thin;
+  }
+}
+
+.sd-layout-v3 {
+  --sd-layout-context-switcher-popover-width: 280px;
+  display: flex;
+  flex-direction: column;
+  width: 304px;
+  border-inline-end: 1px solid var(--sd-border);
+  transition: width 160ms ease;
+  &[data-collapsed] {
+    width: 72px;
+  }
+  &__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    min-height: 64px;
+    padding: 8px 12px 8px 16px;
+    > .sd-glyph {
+      flex: none;
+      color: var(--sd-primary);
+      font-size: 28px;
+    }
+  }
+  &[data-collapsed] > &__header {
+    justify-content: center;
+    padding-inline: 0;
+  }
+  &[data-collapsed] > .sd-layout-context {
+    flex: none;
+    margin-block-end: 8px;
+  }
+  &__brand {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+  &__title {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    @include layout.line;
+  }
+  &__search {
+    flex: none;
+    padding: 0 12px 8px;
+  }
+  &__menu {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 12px 12px;
+    scrollbar-width: thin;
+  }
+  &__icons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-inline: 0;
+    // Every button has a tooltip around it.
+    .sd-layout-button:is([aria-current], [data-active]) {
+      background: var(--sd-primary-light);
+      color: var(--sd-primary-dark);
+    }
+    .sd-layout-button[aria-disabled] {
+      color: var(--sd-disabled-text);
+      cursor: not-allowed;
+    }
+  }
+  &__footer {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    padding: 6px 8px;
+    border-block-start: 1px solid var(--sd-border);
+    > .sd-layout-account:not([data-compact]) {
+      flex: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

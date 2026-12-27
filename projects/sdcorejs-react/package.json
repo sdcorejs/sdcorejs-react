@@ -381,6 +381,10 @@
       "types": "./dist/modules/icon/index.d.ts",
       "import": "./dist/modules/icon/index.js"
     },
+    "./modules/layout": {
+      "types": "./dist/modules/layout/index.d.ts",
+      "import": "./dist/modules/layout/index.js"
+    },
     "./modules/permission": {
       "types": "./dist/modules/permission/index.d.ts",
       "import": "./dist/modules/permission/index.js"

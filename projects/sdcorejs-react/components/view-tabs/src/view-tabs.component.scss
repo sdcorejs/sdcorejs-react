@@ -35,6 +35,15 @@
     }
   }
 
+  // Under the header of a page, which has no side padding at full width: line up with the title and the actions. The
+  // label of an underlined tab already starts 16px in.
+  .sd-page__subheader > & {
+    padding-inline-end: 16px;
+    &[data-appearance='pill'],
+    &[data-narrow] .sd-view-tabs__tools {
+      padding-inline-start: 16px;
+    }
+  }
   // Tools that do not fit beside the tabs move to a second row and leave the tabs their width.
   &__tabs {
     display: flex;

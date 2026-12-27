@@ -289,6 +289,7 @@ style: {
 - An error or an empty answer takes the old rows away.
 - `reload.visible` adds a button below the table. It applies what the user typed, then reads. On a phone the user pulls the cards down. `onReload` runs after each read, with `RELOAD`, or `PAGING` for another page, sort or filter.
 - With `maxHeight` the rows scroll between the header and the totals. `minHeight` keeps room for few rows.
+- In [SdPageList](../../modules/layout/sd-page-list.md) the main table takes the height that is left, without `maxHeight`. A frame of your own does the same with the context `SD_TABLE_LAYOUT`: `fillTarget` is the element that takes the height, the table or a wrapper around it, and has to be in a flex column.
 - `rowCss` returns the style of a row or card. Use a solid background: pinned cells take it too.
 
 ### Another order of rows
@@ -380,15 +381,15 @@ const query = new URLSearchParams(
 
 An address is not private. Do not turn this on for a table whose filters hold personal data.
 
-Without further setup the table uses the browser history and follows Back and Forward. To let a router own the address, put `SdNavigationProvider` around the application. `SdTabGroup` and `SdAnchor` use it too.
+Without further setup the table uses the browser history and follows Back and Forward. To let a router own the address, put `SdNavigationProvider` around the application. `SdTabGroup`, `SdAnchor` and links use it too. See [navigation](../../core/README.md#navigation).
 
 ```tsx
 // React Router
 function Navigation({ children }: { children: ReactNode }) {
-  const { search, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
   return (
-    <SdNavigationProvider search={search} onReplace={(next) => navigate({ search: next, hash }, { replace: true })}>
+    <SdNavigationProvider url={pathname + search + hash} onNavigate={navigate}>
       {children}
     </SdNavigationProvider>
   );
@@ -475,7 +476,6 @@ Where React differs from Angular `085d4788d` on purpose:
 Not ported from Angular `085d4788d`:
 
 - `style.shadow`, `export.key`, `export.enableUpload` and `SdPopupExport`: Angular declares them and never reads them.
-- `SD_TABLE_LAYOUT`, with which a page layout gives its tables a height. It comes with the layout module.
 - Reading a setup that the Angular table stored before version 3.14.
 
 The inline chip editor edits text and number fields; other types use the popover. Default icons are Lucide (`lucide-react`), where Angular defaults to Material.
