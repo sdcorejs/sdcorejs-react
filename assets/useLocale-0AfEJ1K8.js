@@ -1,1 +1,0 @@
-import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{i as t}from"./react-D-rxcZ_z.js";import{Bi as n,Ji as r,Ri as i}from"./button-DuHhowUl-Bw3Z5XPn.js";var a=e(t()),o=(e,t)=>{let o=a.useContext(i);return[a.useMemo(()=>{let i=t||n[e],a=o?.[e]??{};return{...r(i)?i():i,...a||{}}},[e,t,o]),a.useMemo(()=>{let e=o?.locale;return o?.exist&&!e?n.locale:e},[o])]};export{o as t};

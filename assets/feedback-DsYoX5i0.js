@@ -1,0 +1,41 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{i as t,t as n}from"./react-D-rxcZ_z.js";import{Tt as r,V as i,a,bt as o,n as s,o as c,ot as l,r as u,rt as d}from"./index-Oz1gXXf8.js";import{n as f}from"./button-jh-sWBr--Ch80lEWM.js";import{t as p}from"./confirm-DEpN6WoH-D-SQNdpS.js";import{t as m}from"./notify-CebxBSEH-CNM6lml9.js";import{t as h}from"./unsaved-changes-7Qq1-g9j-DhvPxnCZ.js";import{t as g}from"./viewport-BNGZmK_k-CeaIoJ9o.js";var _=e(t(),1),v=n(),y=[`success`,`info`,`warning`,`error`],b={success:`Đã lưu đơn hàng DH-1042`,info:`Chi nhánh Đà Nẵng vừa cập nhật tồn kho`,warning:`Còn 2 sản phẩm chưa có giá`,error:`Không kết nối được máy in`},x=[`square`,`circle`,`none`];function S(){let e=m(),[t,n]=(0,_.useState)(`success`),[r,i]=(0,_.useState)(`square`),[o,c]=(0,_.useState)(!1),l=o?0:void 0;return(0,v.jsx)(u,{code:`const notify = useSdNotify();
+
+notify.${t}('${b[t]}'${o?`, { duration: 0 }`:``});
+notify.error(['Thiếu số điện thoại', 'Thiếu địa chỉ giao'], { title: 'Chưa thể tạo đơn' });
+notify.info('Tệp đã sẵn sàng', { actionLabel: 'Tải xuống', onAction: download });`,onReset:()=>{e.clearAll(),n(`success`),i(`square`),c(!1)},controls:(0,v.jsxs)(v.Fragment,{children:[(0,v.jsx)(s,{label:`Loại`,values:y,value:t,set:n}),(0,v.jsx)(s,{label:`iconShape`,values:x,value:r,set:i}),(0,v.jsx)(a,{label:`Giữ tới khi đóng`,value:o,set:c}),(0,v.jsx)(`p`,{className:`note`,children:`Cảnh báo và lỗi chờ nửa giây để gộp những tin đến cùng lúc.`})]}),children:(0,v.jsxs)(`div`,{className:`demo-row`,children:[(0,v.jsx)(f,{type:`fill`,color:`primary`,title:`Hiện thông báo`,onClick:()=>e[t](b[t],{duration:l,iconShape:r})}),(0,v.jsx)(f,{title:`Nhiều lỗi cùng lúc`,onClick:()=>e.error([`Thiếu số điện thoại`,`Thiếu địa chỉ giao`,`Chưa chọn người nhận`],{title:`Chưa thể tạo đơn`,duration:l})}),(0,v.jsx)(f,{title:`Có thao tác`,onClick:()=>e.info(`Báo cáo tháng 12 đã sẵn sàng`,{title:`Xuất báo cáo`,actionLabel:`Xem bản in`,onAction:()=>e.success(`Đã mở bản in`),duration:l})}),(0,v.jsx)(f,{title:`Xóa hết`,onClick:()=>e.clearAll()})]})})}var C=`<SdCoreProvider configuration={core}>
+  <SdServicesProvider configuration={services}>
+    <App />
+  </SdServicesProvider>
+</SdCoreProvider>`;function w(){return(0,v.jsxs)(v.Fragment,{children:[(0,v.jsx)(`h2`,{children:`Cài đặt`}),(0,v.jsx)(`p`,{children:`Đặt SdServicesProvider một lần ở gốc ứng dụng, bên trong SdCoreProvider.`}),(0,v.jsx)(c,{code:C})]})}function T(){return(0,v.jsxs)(d,{children:[(0,v.jsx)(S,{}),(0,v.jsx)(w,{})]})}var E={items:[{id:`price`,name:`Sai giá`},{id:`stock`,name:`Hết hàng`},{id:`address`,name:`Không giao tới địa chỉ này`}],valueField:`id`,displayField:`name`,required:!0},D=[`theo màn hình`,`dialog`,`bottom-sheet`];function O(){let e=p(),[t,n]=(0,_.useState)(``),[r,i]=(0,_.useState)(`theo màn hình`),[o,c]=(0,_.useState)(!1),l={view:r===`theo màn hình`?void 0:r,enableBackdropClose:o},d=e=>e.then(e=>n(e==null?`Đã đồng ý`:`Trả lời: `+String(e)),()=>n(`Đã hủy`));return(0,v.jsx)(u,{feedback:t,code:`const { confirm, withActions } = useSdConfirm();
+
+try {
+  await confirm('Không thể khôi phục đơn hàng sau khi xóa.', {
+    title: 'Xóa đơn DH-1042?',
+    yesTitle: 'Xóa đơn',
+    yesButtonColor: 'error',
+  });
+  await remove();
+} catch {
+  // Người dùng đã hủy.
+}
+
+// Trả về value của nút được bấm.
+const choice = await withActions('Đơn còn thiếu địa chỉ giao.', {
+  title: 'Lưu đơn DH-1042?',
+  actions: [
+    { value: 'back', title: 'Sửa tiếp' },
+    { value: 'draft', title: 'Lưu nháp' },
+    { value: 'save', title: 'Vẫn lưu' },
+  ],
+});`,onReset:()=>{n(``),i(`theo màn hình`),c(!1)},controls:(0,v.jsxs)(v.Fragment,{children:[(0,v.jsx)(s,{label:`view`,values:D,value:r,set:i}),(0,v.jsx)(a,{label:`Hủy bằng Esc hoặc bấm ra ngoài`,value:o,set:c})]}),children:(0,v.jsxs)(`div`,{className:`demo-row`,children:[(0,v.jsx)(f,{type:`fill`,color:`error`,title:`Xóa đơn hàng`,onClick:()=>void d(e.confirm(`Không thể khôi phục đơn hàng sau khi xóa.`,{...l,title:`Xóa đơn DH-1042?`,yesTitle:`Xóa đơn`,yesButtonColor:`error`}))}),(0,v.jsx)(f,{title:`Nhập lý do`,onClick:()=>void d(e.withInput(`Người tạo đơn sẽ nhận được lý do này.`,{...l,title:`Từ chối đơn DH-1042`,label:`Lý do`,required:!0,yesTitle:`Từ chối`,noTitle:`Hủy bỏ`,yesButtonColor:`warning`}))}),(0,v.jsx)(f,{title:`Ba lựa chọn`,onClick:()=>void d(e.withActions(`Đơn còn thiếu địa chỉ giao.`,{...l,title:`Lưu đơn DH-1042?`,actions:[{value:`back`,title:`Sửa tiếp`},{value:`draft`,title:`Lưu nháp`},{value:`save`,title:`Vẫn lưu`}]}))}),(0,v.jsx)(f,{title:`Chọn một`,onClick:()=>void d(e.withRadio(`Vì sao bạn hủy đơn?`,{...l,...E,display:`column`}))}),(0,v.jsx)(f,{title:`Chọn từ danh sách`,onClick:()=>void d(e.withSelect(`Vì sao bạn hủy đơn?`,{...l,...E}))}),(0,v.jsx)(f,{title:`Chọn ngày`,onClick:()=>void d(e.withDate(`Giao lại vào ngày nào?`,{...l,required:!0,min:`TODAY`}))})]})})}function k(){return(0,v.jsxs)(d,{children:[(0,v.jsx)(O,{}),(0,v.jsx)(w,{})]})}var A={name:`Nguyễn Hà`,phone:`0901 234 567`};function j({own:e}){let[t,n]=(0,_.useState)(A),[a,s]=(0,_.useState)(A),[c,u]=(0,_.useState)(!1),[d,m]=(0,_.useState)(``),{withRadio:g}=p(),y=a.name!==t.name||a.phone!==t.phone,b=h({id:`customer`,isDirty:y,message:`Thông tin khách hàng chưa được lưu.`,save:()=>{n(a),m(`Đã lưu`)},discard:()=>{s(t),m(`Đã bỏ thay đổi`)}});return(0,v.jsxs)(`div`,{className:`demo-stack`,children:[(0,v.jsxs)(`div`,{className:`demo-row`,children:[(0,v.jsx)(f,{type:`fill`,color:`primary`,title:`Sửa khách hàng`,onClick:()=>u(!0)}),y&&(0,v.jsx)(r,{color:`warning`,title:`Chưa lưu`}),(0,v.jsxs)(`span`,{children:[t.name,` · `,t.phone]})]}),(0,v.jsx)(`p`,{role:`status`,children:d}),(0,v.jsx)(i,{open:c,onOpenChange:u,title:`Sửa khách hàng`,beforeClose:l(b,e?{adapter:{confirm:({message:e})=>g(e,{title:`Rời khỏi biểu mẫu?`,items:[{id:`save`,name:`Lưu rồi rời đi`},{id:`discard`,name:`Bỏ thay đổi`}],valueField:`id`,displayField:`name`,display:`column`,defaultValue:`save`,yesTitle:`Tiếp tục`,noTitle:`Ở lại`,closeOnNavigation:!1})}}:{}),footer:(0,v.jsx)(f,{type:`fill`,color:`primary`,title:`Lưu`,disabled:!y,onClick:()=>void b.saveAll()}),children:(0,v.jsxs)(`div`,{className:`demo-stack`,children:[(0,v.jsx)(o,{label:`Họ tên`,model:a.name,onModelChange:e=>s({...a,name:e??``})}),(0,v.jsx)(o,{label:`Điện thoại`,model:a.phone,onModelChange:e=>s({...a,phone:e??``})})]})})]})}function M(){let[e,t]=(0,_.useState)(!1),[n,r]=(0,_.useState)(0);return(0,v.jsxs)(d,{children:[(0,v.jsx)(u,{code:`const unsaved = useSdUnsavedChanges({
+  id: 'customer',
+  isDirty: draft !== stored,
+  message: 'Thông tin khách hàng chưa được lưu.',
+  save: () => store(draft),
+  discard: () => edit(stored),
+});
+
+<SdModal title="Sửa khách hàng"
+  beforeClose={createSdUnsavedChangesCloseGuard(unsaved${e?`, { adapter }`:``})}>…</SdModal>`,onReset:()=>{t(!1),r(n+1)},controls:(0,v.jsxs)(v.Fragment,{children:[(0,v.jsx)(a,{label:`Dùng câu hỏi riêng`,value:e,set:t}),(0,v.jsx)(`p`,{className:`note`,children:`Sửa một ô rồi đóng hộp thoại. Nút lưu chỉ có khi form khai báo save. Khi chưa lưu, trình duyệt cũng hỏi trước lúc đóng hoặc tải lại trang.`})]}),children:(0,v.jsx)(j,{own:e},n)}),(0,v.jsx)(w,{})]})}var N={mobile:`điện thoại`,tablet:`máy tính bảng`,desktop:`máy tính`};function P(){let{width:e,height:t,currentBreakpoint:n}=g();return(0,v.jsxs)(`p`,{children:[`Cửa sổ rộng `,(0,v.jsx)(`b`,{children:e}),`, cao `,(0,v.jsx)(`b`,{children:t}),` pixel, thuộc nhóm`,` `,(0,v.jsx)(r,{color:`info`,title:N[n]})]})}var F={viewport:{breakpoints:{mobile:0,tablet:1e3,desktop:1800}}};function I(){let[e,t]=(0,_.useState)(!1);return(0,v.jsx)(u,{code:`const { isMobile, currentBreakpoint } = useSdViewport();
+
+return isMobile ? <OrderCards /> : <OrderTable />;`,onReset:()=>t(!1),controls:(0,v.jsxs)(v.Fragment,{children:[(0,v.jsx)(a,{label:`Mốc riêng 1000 và 1800`,value:e,set:t}),(0,v.jsx)(`p`,{className:`note`,children:`Đổi kích thước cửa sổ để xem giá trị thay đổi.`})]}),children:(0,v.jsx)(d,{configuration:e?F:void 0,children:(0,v.jsx)(P,{})})})}export{k as ConfirmDemo,T as NotifyDemo,M as UnsavedChangesDemo,I as ViewportDemo};

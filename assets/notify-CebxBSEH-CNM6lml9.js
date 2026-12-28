@@ -1,0 +1,1 @@
+import{lt as e}from"./index-Oz1gXXf8.js";function t(){return e().notify}export{t};

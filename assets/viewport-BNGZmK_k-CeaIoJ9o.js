@@ -1,0 +1,1 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{lt as t}from"./index-Oz1gXXf8.js";import{i as n}from"./react-D-rxcZ_z.js";var r=e(n(),1);function i(){let{viewport:e}=t();return(0,r.useSyncExternalStore)((0,r.useCallback)(t=>e.subscribe(t),[e]),()=>e.value,()=>e.serverValue)}export{i as t};
