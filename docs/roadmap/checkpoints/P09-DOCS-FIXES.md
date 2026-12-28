@@ -4,4 +4,4 @@
 
 The last review before 1.0.0 found five serious faults in the guide site. All of them are repaired, each with a test. The first example has both providers, pages name the packages to install, link to their guides and list the fields of the option types.
 
-What is left belongs to the owner: the smaller faults and names of the API from the same review, the review of `SdTable` and `SdTree`, the release, and putting the new site online.
+What is left belongs to the owner: the smaller faults and names of the API from the same review, the review of `SdTable` and `SdTree`, and the release. The new site is online since the [third deployment](P09-PAGES-PORT.md#third-deployment).
