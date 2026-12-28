@@ -136,32 +136,34 @@ function Confirmation() {
           }}
           onSdChange={() => count((n) => n + 1)}
         />
-        <SdButton
-          title="Kiểm tra"
-          size="sm"
-          type="outline"
-          onClick={() => {
-            read(undefined);
-            form.markAllAsTouched();
-          }}
-        />
-        <SdButton
-          title="Đọc trạng thái"
-          type="outline"
-          size="sm"
-          onClick={() => read(sdFormControlState(form.get('confirmed')))}
-        />
-        <SdButton
-          title="Đặt lại xác nhận"
-          size="sm"
-          type="light"
-          onClick={() => {
-            form.reset();
-            setConfirmed(false);
-            read(undefined);
-            count(0);
-          }}
-        />
+        <div className="button-row">
+          <SdButton
+            title="Kiểm tra"
+            size="sm"
+            type="outline"
+            onClick={() => {
+              read(undefined);
+              form.markAllAsTouched();
+            }}
+          />
+          <SdButton
+            title="Đọc trạng thái"
+            type="outline"
+            size="sm"
+            onClick={() => read(sdFormControlState(form.get('confirmed')))}
+          />
+          <SdButton
+            title="Đặt lại xác nhận"
+            size="sm"
+            type="light"
+            onClick={() => {
+              form.reset();
+              setConfirmed(false);
+              read(undefined);
+              count(0);
+            }}
+          />
+        </div>
         <output>
           model = {String(confirmed)} · onSdChange × {changes}
         </output>
@@ -216,18 +218,20 @@ function NotificationSchedule() {
           onSdChange={() => count((n) => n + 1)}
           onSelection={({ item }) => record(item?.title ?? 'Chưa chọn')}
         />
-        <SdButton title="Kiểm tra" type="outline" onClick={() => form.markAllAsTouched()} />
-        <Toggle label="Khóa lựa chọn" value={disabled} set={lock} />
-        <SdButton
-          title="Chọn lại"
-          onClick={() => {
-            form.reset();
-            change(null);
-            record('Chưa chọn');
-            count(0);
-            lock(false);
-          }}
-        />
+        <div className="button-row">
+          <SdButton title="Kiểm tra" type="outline" onClick={() => form.markAllAsTouched()} />
+          <Toggle label="Khóa lựa chọn" value={disabled} set={lock} />
+          <SdButton
+            title="Chọn lại"
+            onClick={() => {
+              form.reset();
+              change(null);
+              record('Chưa chọn');
+              count(0);
+              lock(false);
+            }}
+          />
+        </div>
         <output>
           {selection} · model = {JSON.stringify(mode)} · onSdChange × {changes}
         </output>

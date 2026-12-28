@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { SdCoreProvider, SdButton, useSdDateTime, useSdI18n, useSdTheme } from '@sdcorejs/react';
 import meta from 'virtual:sd-api';
-import { Snippet } from './ui';
+import { ExtrasTable } from './setup';
+import { Snippet } from './snippet';
 
 export function Start() {
   return (
@@ -14,21 +15,42 @@ export function Start() {
       <Snippet code={`npm install @sdcorejs/react@${meta.version} antd@^6.7.4`} />
       <h2>Ví dụ đầu tiên</h2>
       <Snippet
-        code={`import { SdCoreProvider, SdButton } from '@sdcorejs/react';
+        code={`import { SdButton, SdCoreProvider, SdServicesProvider, useSdNotify } from '@sdcorejs/react';
 import '@sdcorejs/react/assets/css/sd-core.css';
+
+function Save() {
+  const notify = useSdNotify();
+  return (
+    <SdButton title="Lưu" color="primary" type="fill"
+      onClick={() => notify.success('Đã lưu')} />
+  );
+}
 
 export function App() {
   return (
     <SdCoreProvider configuration={{ language: 'vi' }}>
-      <SdButton title="Lưu" color="primary" type="fill"
-        onClick={() => console.log('save')} />
+      <SdServicesProvider>
+        <Save />
+      </SdServicesProvider>
     </SdCoreProvider>
   );
 }`}
       />
       <p>
+        Đặt hai provider một lần ở gốc ứng dụng. <code>SdCoreProvider</code> cấp ngôn ngữ và giao diện.{' '}
+        <code>SdServicesProvider</code> cấp thông báo, câu hỏi xác nhận, lưu trữ và kích thước màn hình. Thiếu
+        nó, các component như <a href="#layout">SdLayout</a> hoặc <a href="#form-builder">SdFormBuilder</a>{' '}
+        báo lỗi <code>Service hooks require SdServicesProvider</code>.
+      </p>
+      <p>
         <a href="#button">Thử SdButton</a> hoặc xem cách <a href="#input">quản lý dữ liệu biểu mẫu</a>.
       </p>
+      <h2>Gói cài thêm</h2>
+      <p>
+        Vài component dùng thêm gói khác. Chỉ cài gói của component mà ứng dụng dùng. Trình duyệt tải gói khi
+        cần tới.
+      </p>
+      <ExtrasTable />
     </>
   );
 }

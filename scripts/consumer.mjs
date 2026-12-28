@@ -526,6 +526,12 @@ try {
  // @ts-expect-error vendor variant is not a Core type
  export const invalid=<SdButton type="primary" />`,
   );
+  // The first example that people copy.
+  const [, example] = /```tsx\n([^]*?)```/.exec(readFileSync(join(path, 'README.md'), 'utf8')) ?? [];
+  assert(example?.includes('<SdServicesProvider>'));
+  fixture('readme.tsx', example);
+  // A bundler, such as Vite, brings this declaration.
+  fixture('styles.d.ts', "declare module '*.css'");
   execFileSync(
     process.execPath,
     [
@@ -540,6 +546,8 @@ try {
       'react-jsx',
       '--noEmit',
       'consumer.tsx',
+      'readme.tsx',
+      'styles.d.ts',
     ],
     { cwd, stdio: 'inherit' },
   );

@@ -17,7 +17,7 @@ and no search.
 The colors come from [Prism](https://prismjs.com), an optional package that your application installs:
 
 ```sh
-npm install prismjs
+npm install prismjs@1
 ```
 
 The library loads it with the first editor on the page. Until then, and when the package is missing, the code

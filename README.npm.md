@@ -19,16 +19,20 @@ import { useState } from 'react'
 import { SdCoreProvider, useSdForm } from '@sdcorejs/react'
 import { SdInput } from '@sdcorejs/react/forms/input'
 import { SdButton } from '@sdcorejs/react/components/button'
+import { SdServicesProvider, useSdNotify } from '@sdcorejs/react/services'
 import '@sdcorejs/react/assets/css/sd-core.css'
 
 function Customer({ save }: { save: (name: string) => void }) {
   const form = useSdForm()
+  const notify = useSdNotify()
   const [name, update] = useState<string | null>(null)
   return (
     <form noValidate onSubmit={event => {
       event.preventDefault()
       form.markAllAsTouched()
-      if (form.valid && name?.trim()) save(name.trim())
+      if (!form.valid || !name?.trim()) return
+      save(name.trim())
+      notify.success('Đã lưu khách hàng')
     }}>
       <SdInput form={form} name="name" label="Tên khách hàng"
         required model={name} onModelChange={update} />
@@ -40,11 +44,27 @@ function Customer({ save }: { save: (name: string) => void }) {
 export function App() {
   return (
     <SdCoreProvider configuration={{ language: 'vi', theme: 'light' }}>
-      <Customer save={name => console.log(name)} />
+      <SdServicesProvider>
+        <Customer save={name => console.log(name)} />
+      </SdServicesProvider>
     </SdCoreProvider>
   )
 }
 ```
+
+Đặt `SdServicesProvider` một lần ở gốc ứng dụng, bên trong `SdCoreProvider`. Thiếu nó, `SdLayout`, `SdFormBuilder`, `SdDispatchBoard`, các màn hình của `modules/generic` và những hook như `useSdNotify()` báo lỗi `Service hooks require SdServicesProvider`.
+
+## Gói cài thêm
+
+Vài component dùng thêm gói khác. Chỉ cài gói của component mà ứng dụng dùng. Trình duyệt tải gói khi cần tới.
+
+| Khi dùng | Cài thêm |
+| --- | --- |
+| `SdEditor`, `SdMiniEditor` | `npm install @tiptap/core@3 @tiptap/pm@3 @tiptap/starter-kit@3 @tiptap/extension-image@3 @tiptap/extension-table@3 @tiptap/extension-subscript@3 @tiptap/extension-superscript@3 @tiptap/extension-text-style@3 @tiptap/extension-text-align@3 @tiptap/extensions@3 @tiptap/markdown@3 @tiptap/suggestion@3` |
+| `SdPreviewPdf`, xem PDF trong `SdFileExplorer` | `npm install pdfjs-dist@6` |
+| Màu mã trong `SdCodeEditor`, `SdApiContractBuilder`, `SdFormBuilder` và trường JSON của `SdFormRender` | `npm install prismjs@1` |
+| `SdExcelService`, `SdImportExcel`, xuất Excel từ `SdTable` | `npm install exceljs@npm:exceljs-lts@4.5.6` |
+| `SdKeycloakService` | `npm install keycloak-js@26` |
 
 ## Cấu hình
 

@@ -16,7 +16,13 @@ let library: Promise<Pdfjs> | undefined;
 export async function loadPdfjs({ workerSrc }: SdPreviewPdfConfiguration): Promise<Pdfjs> {
   library ??= import('pdfjs-dist/legacy/build/pdf.mjs').catch((cause: unknown) => {
     library = undefined;
-    throw new Error('SdPreviewPdf needs the package pdfjs-dist. See sd-preview.md.', { cause });
+    const error = new Error(
+      'SdPreviewPdf needs the package pdfjs-dist. See https://github.com/sdcorejs/sdcorejs-react/blob/main/projects/sdcorejs-react/components/preview/sd-preview.md',
+      { cause },
+    );
+    // The reader only sees that the file did not open.
+    console.warn('[SdPreviewPdf]', error);
+    throw error;
   });
   const pdfjs = await library;
   if (workerSrc) pdfjs.GlobalWorkerOptions.workerSrc = workerSrc;

@@ -11,9 +11,10 @@ export function loadEditor(): Promise<EditorModule> {
     (module) => (loaded = module),
     (cause: unknown) => {
       loading = undefined;
-      throw new Error('SdEditor needs the tiptap packages. See sd-editor.md for the list to install.', {
-        cause,
-      });
+      throw new Error(
+        'SdEditor and SdMiniEditor need the tiptap packages. The list to install: https://github.com/sdcorejs/sdcorejs-react/blob/main/projects/sdcorejs-react/components/editor/sd-editor.md',
+        { cause },
+      );
     },
   );
   return loading;

@@ -46,9 +46,10 @@ async function read(): Promise<Prism> {
 export function loadPrism(): Promise<Prism> {
   loading ??= read().catch((cause: unknown) => {
     loading = undefined;
-    throw new Error('SdCodeEditor needs the package prismjs for its colors. See sd-code-editor.md.', {
-      cause,
-    });
+    throw new Error(
+      'SdCodeEditor needs the package prismjs for its colors. See https://github.com/sdcorejs/sdcorejs-react/blob/main/projects/sdcorejs-react/components/code-editor/sd-code-editor.md',
+      { cause },
+    );
   });
   return loading;
 }
