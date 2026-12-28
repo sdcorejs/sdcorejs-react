@@ -23,7 +23,7 @@ test('a document opens from the keyboard, and a row has a menu', async ({ page }
   await expect(tree.getByRole('treeitem', { name: /Quy định/ })).toBeVisible();
 
   await page.keyboard.press('Shift+F10');
-  await expect(page.getByRole('menuitem', { name: 'Xoá' })).toBeDisabled();
+  await expect(page.getByRole('menuitem', { name: 'Xóa' })).toBeDisabled();
   // The open menu is inside its row, but not a part of the row's label.
   await inspect(page, '[role="menu"]');
   await page.keyboard.press('Escape');

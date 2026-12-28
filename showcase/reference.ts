@@ -40,7 +40,8 @@ export function reference(): { metadata: Metadata; types: Types } {
     );
   const typeOf = (p: ts.Symbol) => {
     const d = p.valueDeclaration ?? p.declarations?.[0] ?? file;
-    const text = print(checker.getTypeOfSymbolAtLocation(p, d), d);
+    // A type of another file prints with the path to it.
+    const text = print(checker.getTypeOfSymbolAtLocation(p, d), d).replace(/\bimport\("[^"]*"\)\./g, '');
     // The compiler writes out some helper types, such as the paths into a row, over many lines.
     const node = ts.isPropertySignature(d) ? d.type : undefined;
     const written = node?.getText().replace(/\s+/g, ' ');
@@ -48,7 +49,8 @@ export function reference(): { metadata: Metadata; types: Types } {
     const optional = ts.isPropertySignature(d) && d.questionToken;
     return optional ? `${written.includes('=>') ? `(${written})` : written} | undefined` : written;
   };
-  function members(type: ts.Type): Member[] {
+  /** `input` for what an application writes. There the reader wants to know what has to be given. */
+  function members(type: ts.Type, input: boolean): Member[] {
     const all = forms(type);
     const fields = new Map<string, ts.Symbol[]>();
     for (const p of own(type)) fields.set(p.getName(), [...(fields.get(p.getName()) ?? []), p]);
@@ -72,6 +74,9 @@ export function reference(): { metadata: Metadata; types: Types } {
         name,
         type: types.map((text) => (types.length > 1 && text.includes('=>') ? `(${text})` : text)).join(' | '),
         description: found.map(describe).find(Boolean) ?? '',
+        ...(input &&
+          found.length === all.length &&
+          found.every((p) => !(p.flags & ts.SymbolFlags.Optional)) && { required: true as const }),
         ...(only && { only: `${key} = ${[...new Set(only)].join(' | ')}` }),
       };
     });
@@ -135,12 +140,21 @@ export function reference(): { metadata: Metadata; types: Types } {
     return known;
   };
 
+  /** Five components call the type of their ref a handle. Other handles, such as `SdTabHandle`, are no refs. */
+  const handles = new Set(
+    [...exported].flatMap(([symbol, name]) => {
+      const ref = name.endsWith('Props') && checker.getDeclaredTypeOfSymbol(symbol).getProperty('ref');
+      const handle = name.replace(/Props$/, 'Handle');
+      return ref && new RegExp(`\\b${handle}\\b`).test(typeOf(ref)) ? [handle] : [];
+    }),
+  );
+
   const api: Metadata['api'] = {};
   const uses: Types['uses'] = {};
   const kinds: Types['kinds'] = {};
   for (const [symbol, name] of exported) {
-    if (!/^Sd\w+(Props|Ref)$/.test(name)) continue;
-    api[name] = members(checker.getDeclaredTypeOfSymbol(symbol));
+    if (!/^Sd\w+(Props|Ref)$/.test(name) && !handles.has(name)) continue;
+    api[name] = members(checker.getDeclaredTypeOfSymbol(symbol), name.endsWith('Props'));
     // A type of another folder has its own page, which lists what that type names in turn.
     const home = folder(symbol);
     const seen = new Set([symbol]);
@@ -152,7 +166,9 @@ export function reference(): { metadata: Metadata; types: Types } {
     };
     for (const type of seen) if (type === symbol || folder(type) === home) next(type).forEach(add);
     seen.delete(symbol);
-    uses[name] = [...seen].map((type) => exported.get(type)!).filter((used) => !/(Props|Ref)$/.test(used));
+    uses[name] = [...seen]
+      .map((type) => exported.get(type)!)
+      .filter((used) => !/(Props|Ref)$/.test(used) && !handles.has(used));
     for (const type of seen) kinds[exported.get(type)!] ??= kind(type);
   }
   function kind(symbol: ts.Symbol): Kind {
@@ -161,7 +177,9 @@ export function reference(): { metadata: Metadata; types: Types } {
       title: title(symbol),
       path: folder(symbol),
       description: describe(symbol),
-      ...(hasFields(symbol) ? { members: members(type) } : { text: definition(symbol) }),
+      ...(hasFields(symbol)
+        ? { members: members(type, /(Option|Configuration)$/.test(exported.get(symbol)!)) }
+        : { text: definition(symbol) }),
     };
   }
   function definition(symbol: ts.Symbol) {
@@ -196,10 +214,9 @@ export function reference(): { metadata: Metadata; types: Types } {
       Object.entries(peerDependencies).filter(([name]) => peerDependenciesMeta[name]?.optional),
     ),
     inventorySha,
-    parity: items.map(({ name, implementationStatus, task, angularPath }) => ({
+    parity: items.map(({ name, implementationStatus, angularPath }) => ({
       name,
       implementationStatus,
-      task,
       angularPath,
     })),
   };

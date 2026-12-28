@@ -20,6 +20,7 @@ export function MemberTable({ items }: { items: readonly Member[] }) {
           <tr key={m.name}>
             <td>
               <code>{m.name}</code>
+              {m.required && <span className="required">bắt buộc</span>}
             </td>
             <td>
               <code>{m.type}</code>

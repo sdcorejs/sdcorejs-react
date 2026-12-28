@@ -126,7 +126,7 @@ const columns: SdFileExplorerColumn<Doc>[] = [
     id: 'state',
     title: 'Trạng thái',
     width: '110px',
-    render: ({ data }) => (data?.locked ? <SdBadge type="tag" color="warning" title="Đã khoá" /> : null),
+    render: ({ data }) => (data?.locked ? <SdBadge type="tag" color="warning" title="Đã khóa" /> : null),
   },
 ];
 const pdfFiles = { workerSrc };
@@ -184,9 +184,9 @@ function ExplorerDemo() {
       ...(commands && {
         fileCommands: [
           {
-            title: 'Đổi khoá',
+            title: 'Đổi khóa',
             prefixIcon: 'lock',
-            onClick: ({ name }) => void notify.info('Đổi khoá ' + name),
+            onClick: ({ name }) => void notify.info('Đổi khóa ' + name),
           },
           {
             title: 'Việc khác',
@@ -197,10 +197,10 @@ function ExplorerDemo() {
                 onClick: ({ name }) => void notify.info('Lịch sử ' + name),
               },
               {
-                title: 'Xoá',
+                title: 'Xóa',
                 prefixIcon: 'delete',
                 color: 'error',
-                onClick: ({ name }) => void notify.warning('Xoá ' + name),
+                onClick: ({ name }) => void notify.warning('Xóa ' + name),
               },
             ],
           },

@@ -1,6 +1,6 @@
 # Contributing a feature
 
-Work in the existing checkout. Read [AGENTS.md](AGENTS.md), [the current milestone](docs/roadmap/MASTER-PLAN.md) and [the original brief](docs/roadmap/MASTER-PROMPT.md). The active development branch is `codex/core-react-roadmap`. Preserve other work. Keep the Angular and Utils checkouts read-only.
+Work in the existing checkout. Read [AGENTS.md](AGENTS.md), [the current milestone](docs/roadmap/MASTER-PLAN.md) and [the original brief](docs/roadmap/MASTER-PROMPT.md). Work on the branch that the milestone names, now `codex/core-react-roadmap`, and never on `main`. Preserve other work. Keep the Angular and Utils checkouts read-only.
 
 ## From source to package
 

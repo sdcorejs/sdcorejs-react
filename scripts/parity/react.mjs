@@ -37,9 +37,9 @@ export function scanReact(base) {
   const pkg = JSON.parse(readFileSync(resolve(base, 'package.json'), 'utf8'));
   const entries = new Map();
   for (const [key, target] of Object.entries(pkg.exports)) {
-    if (key.endsWith('.css')) continue;
+    if (/\.(css|json)$/.test(key)) continue;
     const path = key === '.' ? 'src/public-api' : key.slice(2) + '/index';
-    if (target.types !== './dist/' + path + '.d.ts' || target.import !== './dist/' + path + '.js')
+    if (target.types !== './dist/' + path + '.d.ts' || target.default !== './dist/' + path + '.js')
       throw Error('Unexpected React package target ' + key);
     entries.set(key, resolve(base, path + '.ts'));
   }

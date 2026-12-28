@@ -107,7 +107,7 @@ test('view tabs save a view of the user in the browser, rename and delete it', a
   const renamed = tab(/Đang và đã giao/);
   await expect(renamed).toBeFocused();
   await renamed.press('Delete');
-  await page.getByRole('dialog').getByRole('button', { name: 'Xoá chế độ xem' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Xóa chế độ xem' }).click();
   await expect(renamed).toHaveCount(0);
   await expect(tab(/Chờ xử lý/)).toHaveAttribute('aria-selected', 'true');
 });

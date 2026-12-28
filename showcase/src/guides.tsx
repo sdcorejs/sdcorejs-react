@@ -1,8 +1,29 @@
 import { useState } from 'react';
 import { SdCoreProvider, SdButton, useSdDateTime, useSdI18n, useSdTheme } from '@sdcorejs/react';
 import meta from 'virtual:sd-api';
+import { repo } from './library';
 import { ExtrasTable } from './setup';
 import { Snippet } from './snippet';
+
+/** The library names the font and leaves loading it to the application. */
+function Font() {
+  return (
+    <>
+      <h2>Phông chữ</h2>
+      <p>
+        Giao diện dùng IBM Plex Sans, nhưng gói không kèm phông. Ứng dụng tự tải phông, nếu không trình duyệt
+        dùng phông của hệ thống.
+      </p>
+      <Snippet
+        code={`// Sau khi chạy: npm install @fontsource/ibm-plex-sans
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';`}
+      />
+    </>
+  );
+}
 
 export function Start() {
   return (
@@ -43,8 +64,9 @@ export function App() {
         báo lỗi <code>Service hooks require SdServicesProvider</code>.
       </p>
       <p>
-        <a href="#button">Thử SdButton</a> hoặc xem cách <a href="#input">quản lý dữ liệu biểu mẫu</a>.
+        <a href="#button">Thử SdButton</a> hoặc xem cách <a href="#forms">quản lý dữ liệu biểu mẫu</a>.
       </p>
+      <Font />
       <h2>Gói cài thêm</h2>
       <p>
         Vài component dùng thêm gói khác. Chỉ cài gói của component mà ứng dụng dùng. Trình duyệt tải gói khi
@@ -120,8 +142,8 @@ export function Example() {
       />
       <h2>Chuyển từ Angular</h2>
       <p>
-        Thay <code>provideSdCore()</code> bằng <code>SdCoreProvider</code>. Giữ nguyên tên và kiểu dữ liệu đã
-        công bố của các prop. Các công cụ định dạng phải đọc cấu hình này khi hiển thị số và ngày.
+        Thay <code>provideSdCore()</code> bằng <code>SdCoreProvider</code>. Tên và kiểu của các khóa cấu hình
+        giữ như bên Angular. Số và ngày trong mọi component theo cấu hình này.
       </p>
     </>
   );
@@ -168,6 +190,7 @@ export function Theme() {
             </div>
           ))}
       </div>
+      <Font />
     </>
   );
 }
@@ -216,19 +239,26 @@ export function Migration() {
       </p>
       <h2>Trước khi chuyển một màn hình</h2>
       <p>
-        Kiểm tra <a href="#parity">trạng thái từng API</a> và đối chiếu hành vi thực tế với source Angular
-        v19. Các thành phần còn thiếu có mã công việc riêng trong roadmap.
+        Tra <a href="#parity">trạng thái từng API</a> để biết tên tương ứng trong React. Đọc thêm{' '}
+        <a href={repo + '/blob/main/docs/parity/known-differences.md'}>các khác biệt đã biết</a> (tiếng Anh).
       </p>
     </>
   );
 }
+const statuses: Readonly<Record<string, string>> = {
+  Verified: 'Đã đối chiếu',
+  'Angular-only': 'Chỉ có ở Angular',
+  Partial: 'Đã chuyển, chờ duyệt lần cuối',
+};
 export function Parity() {
   const [q, search] = useState(''),
     [filter, select] = useState('All');
-  const entries = meta.parity.filter(
+  // Names with this letter are private in Angular as well.
+  const all = meta.parity.filter((item) => !item.name.startsWith('ɵ'));
+  const entries = all.filter(
     (item) =>
       (filter === 'All' || item.implementationStatus === filter) &&
-      [item.name, item.angularPath, item.task].join(' ').toLowerCase().includes(q.toLowerCase()),
+      [item.name, item.angularPath].join(' ').toLowerCase().includes(q.trim().toLowerCase()),
   );
   return (
     <>
@@ -237,32 +267,34 @@ export function Parity() {
         <a href={`https://github.com/sdcorejs/sdcorejs-angular/tree/${meta.inventorySha}`}>
           {meta.inventorySha.slice(0, 10)}
         </a>
-        . Chỉ các dòng Verified đã qua kiểm tra tương thích đầy đủ.
+        . Dòng “Đã đối chiếu” đã được so hành vi với bản Angular. Dòng “Chỉ có ở Angular” gắn với cách làm
+        riêng của Angular, như module và token của DI, nên React không cần.
       </p>
       <div className="filters">
         <input
           aria-label="Tìm API"
-          placeholder="Tìm tên, đường dẫn, mã việc..."
+          placeholder="Tìm tên hoặc đường dẫn"
           type="search"
           value={q}
           onChange={(e) => search(e.target.value)}
         />
         <select aria-label="Trạng thái" value={filter} onChange={(e) => select(e.target.value)}>
           <option value="All">Tất cả</option>
-          {[...new Set(meta.parity.map((p) => p.implementationStatus))].map((s) => (
-            <option key={s}>{s}</option>
+          {[...new Set(all.map((p) => p.implementationStatus))].map((s) => (
+            <option key={s} value={s}>
+              {statuses[s] ?? s}
+            </option>
           ))}
         </select>
       </div>
       <p role="status">
-        {entries.length} / {meta.parity.length} API
+        {entries.length} / {all.length} API
       </p>
       <table>
         <thead>
           <tr>
             <th>Tên export</th>
             <th>Trạng thái</th>
-            <th>Công việc</th>
           </tr>
         </thead>
         <tbody>
@@ -275,8 +307,7 @@ export function Parity() {
                   {e.name}
                 </a>
               </td>
-              <td>{e.implementationStatus}</td>
-              <td>{e.task}</td>
+              <td>{statuses[e.implementationStatus] ?? e.implementationStatus}</td>
             </tr>
           ))}
         </tbody>

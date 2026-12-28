@@ -25,7 +25,7 @@ const parts = [
 const seconds = { 'Không có': 'none', 'Mục lục': 'toc', 'Thông tin': 'aside' } as const;
 
 function PageSample() {
-  const [width, setWidth] = useState<SdPageWidth>('full');
+  const [width, setWidth] = useState<SdPageWidth>('wide');
   const [second, setSecond] = useState<keyof typeof seconds>('Mục lục');
   const [back, setBack] = useState(true);
   const [footer, setFooter] = useState(true);
@@ -43,7 +43,7 @@ function PageSample() {
   <SdSection title="Thông tin chung">…</SdSection>
 </SdPage>`}
       onReset={() => {
-        setWidth('full');
+        setWidth('wide');
         setSecond('Mục lục');
         setBack(true);
         setFooter(true);
@@ -161,7 +161,7 @@ function PageListSample() {
   // useOutlet() của React Router trả về trang con, hoặc null.
   const product = useOutlet();
   return (
-    <SdPageList title="Hàng hoá" detail="${details[detail]}" child={product}>
+    <SdPageList title="Hàng hóa" detail="${details[detail]}" child={product}>
       <SdTable option={option} />
     </SdPageList>
   );
@@ -183,7 +183,7 @@ function PageListSample() {
       <div className="page-frame">
         <SdNavigationProvider url={url} onNavigate={(next) => go(next)}>
           <SdPageList
-            title="Hàng hoá"
+            title="Hàng hóa"
             description="48 mặt hàng đang bán"
             detail={details[detail]}
             headerRight={<SdButton title="Xuất Excel" prefixIcon="download" />}

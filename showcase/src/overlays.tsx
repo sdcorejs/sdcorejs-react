@@ -10,14 +10,18 @@ function OverlayDemo({ drawer }: { drawer: boolean }) {
   const [value, setValue] = useState<string | null>(null);
   const [closed, count] = useState(0);
   const [guarded, warn] = useState(false);
-  const code = `const [open, setOpen] = useState(false);
-const [warned, warn] = useState(false);
+  const code = `const [open, setOpen] = useState(false);${block ? '\nconst [warned, warn] = useState(false);' : ''}
 <${name} open={open} onOpenChange={setOpen}
-  title="Ghi chú" disableBackdropClose={false}
+  title="Ghi chú" disableBackdropClose={false}${
+    block
+      ? `
   beforeClose={() => {
-    if (${block} && !warned) { warn(true); return false; }
-    return true;
-  }}
+    if (warned) return true;
+    warn(true);
+    return false;
+  }}`
+      : ''
+  }
   footer={<SdButton title="Xong" color="primary" type="fill" onClick={() => setOpen(false)} />}>
   <SdInput label="Nội dung" />
 </${name}>`;

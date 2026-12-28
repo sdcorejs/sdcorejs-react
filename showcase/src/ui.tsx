@@ -134,7 +134,7 @@ export function Reference({
   children?: ReactNode;
 }) {
   const all = [name, ...parts];
-  const methods = meta.api[name + 'Ref'] ?? [];
+  const methods = meta.api[name + 'Ref'] ?? meta.api[name + 'Handle'] ?? [];
   const entry = meta.parity.find((x) => x.name === name || x.name === name + 'Component');
   return (
     <>
@@ -142,7 +142,7 @@ export function Reference({
       <h2>Import</h2>
       <Snippet code={`import { ${all.join(', ')} } from '@sdcorejs/react/${path}';`} />
       {children}
-      <h2>API</h2>
+      {(methods.length > 0 || all.some((part) => meta.api[part + 'Props']?.length)) && <h2>API</h2>}
       {all.map((part) => {
         const api = meta.api[part + 'Props'] ?? [];
         const owner = part === name ? '' : ' của ' + part;
@@ -165,7 +165,6 @@ export function Reference({
           >
             {entry.angularPath}
           </a>{' '}
-          · {entry.implementationStatus}
         </p>
       )}
     </>

@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import workerSrc from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import { SdButton, SdServicesProvider, useSdServices } from '@sdcorejs/react';
 import { SdAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff';
@@ -113,23 +113,33 @@ async function sampleVideo(): Promise<File> {
 }
 function VideoDemo() {
   const [video, setVideo] = useState<File>();
-  const [busy, setBusy] = useState(false);
+  // Each new number records a video. The page starts with one.
+  const [take, setTake] = useState(1);
+  const [done, setDone] = useState(0);
+  const busy = done < take;
+  useEffect(() => {
+    let current = true;
+    void sampleVideo()
+      .then(
+        (file) => current && setVideo(file),
+        // A browser that cannot record shows the empty state.
+        () => undefined,
+      )
+      .then(() => current && setDone(take));
+    return () => {
+      current = false;
+    };
+  }, [take]);
   return (
     <Playground
       code={`<SdPreviewVideo source={file} fileName="bang-chuyen.webm" onLoadError={report} />`}
-      onReset={() => setVideo(undefined)}
+      onReset={() => {
+        setVideo(undefined);
+        setTake(take + 1);
+      }}
       controls={
         <>
-          <SdButton
-            title="Quay video mẫu"
-            loading={busy}
-            onClick={() => {
-              setBusy(true);
-              void sampleVideo()
-                .then(setVideo)
-                .finally(() => setBusy(false));
-            }}
-          />
+          <SdButton title="Quay video mẫu" loading={busy} onClick={() => setTake(take + 1)} />
           <SdButton
             title="Dùng tệp hỏng"
             onClick={() => setVideo(new File(['x'], 'hong.mp4', { type: 'video/mp4' }))}

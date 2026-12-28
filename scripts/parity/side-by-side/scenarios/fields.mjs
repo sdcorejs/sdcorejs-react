@@ -109,7 +109,7 @@ export function accept(result) {
     'The button for a new item stands beside the field, and the list says that nothing was found.',
     both(
       (angular, react, step) =>
-        step === 'can be added' && /New item$/.test(angular) && /Chưa có dữ liệu$/.test(react),
+        step === 'can be added' && /New item$/.test(angular) && /Không có lựa chọn phù hợp$/.test(react),
     ),
   );
   result.accept(
@@ -157,6 +157,19 @@ export function accept(result) {
           .map((line) => line.replace(/ · Giờ làm: (Từ|Đến)/, ''));
       const rest = (all) => (place ? all.slice(0, place) : [names(all[1])]);
       return place >= 0 && same(calm(angular[place]), calm(react[place])) && same(rest(angular), rest(react));
+    }),
+  );
+  result.accept(
+    'timeRange',
+    'The message about a missing end waits until the focus leaves the two fields. In Angular it shows between them.',
+    both((angular, react, step) => {
+      return (
+        ['from', 'nothing'].includes(step) &&
+        but(2, angular, react) &&
+        angular[2][0].endsWith(' Nhập đủ hai đầu hoặc bật khoảng thời gian mở') &&
+        react[2][0] === 'Giờ làm Từ Đến' &&
+        same(angular[2][1], react[2][1])
+      );
     }),
   );
   result.accept(

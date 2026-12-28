@@ -131,11 +131,11 @@ function Orders({ bar, group, multiple }: { bar: boolean; group: boolean; multip
           children: [
             { title: 'In phiếu', icon: 'print', click: (order) => notify.info('In ' + order.code) },
             {
-              title: 'Huỷ đơn',
+              title: 'Hủy đơn',
               icon: 'delete',
               color: 'error',
               disabled: (order) => order.status === 'sent',
-              click: (order) => notify.warning('Huỷ ' + order.code),
+              click: (order) => notify.warning('Hủy ' + order.code),
             },
           ],
         },
@@ -176,7 +176,7 @@ const option: SdTableOption<Order> = {
     { title: 'Sửa', icon: 'edit', click: edit },
     { title: 'Thao tác khác', children: [
       { title: 'In phiếu', icon: 'print', click: print },
-      { title: 'Huỷ đơn', icon: 'delete', color: 'error', click: cancel },
+      { title: 'Hủy đơn', icon: 'delete', color: 'error', click: cancel },
     ] },
   ],
 };

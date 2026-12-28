@@ -162,8 +162,8 @@ export const Customers = () => <SdTable option={option} />;`;
           <code>hasMore</code> khi chưa có tổng số dòng.
         </p>
         <p className="note">
-          Bộ lọc theo Core UI Angular <code>085d4788d</code>: thanh tìm kiếm hoặc query bar,{' '}
-          <code>applyOn</code>, trường bắt buộc và bộ lọc đã lưu. Xem mục Filters của{' '}
+          Bộ lọc là thanh tìm kiếm hoặc query bar, có <code>applyOn</code>, trường bắt buộc và bộ lọc đã lưu.
+          Cách khai báo nằm ở mục Filters của{' '}
           <a href={guideAt('components/table/sd-table.md')}>sd-table.md</a>.
         </p>
       </Reference>

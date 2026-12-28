@@ -8,6 +8,24 @@ export function accept(result) {
   const plain = (text) => text.replaceAll(' / ', '/');
   const words = (text) => plain(text).split(' ').sort();
   result.accept(
+    'editorLooks',
+    'A paragraph in a cell of a table has no space below it, so the text stands in the middle of the cell.',
+    both((angular, react, step) => {
+      const cell = (line) => /^t[hd] /.test(line);
+      const without = (line) => line.split(' | ').slice(0, -1).join(' | ');
+      return (
+        step === 'blocks' &&
+        angular.length === react.length &&
+        angular.every(
+          (line, index) =>
+            line === react[index] ||
+            (cell(line) && without(line) === without(react[index])) ||
+            line.replace('0px 0px 10.5px', '0px') === react[index],
+        )
+      );
+    }),
+  );
+  result.accept(
     'editorField',
     'The hint stands below the field, as in the other fields of React. In Angular it is hidden, for screen readers only. The number of letters stands at the end.',
     both(

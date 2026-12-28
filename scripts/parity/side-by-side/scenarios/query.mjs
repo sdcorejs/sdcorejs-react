@@ -35,7 +35,7 @@ export function accept(result) {
     'queryBar',
     'With mode "inline" a chip of React turns into a field after a press. In Angular the fields are there all the time, and a chip without a known field cannot be seen.',
     both((angular, react, step) => {
-      const removes = (all) => all.filter((line) => /^button Xoá bộ lọc (?!unknown)/.test(line));
+      const removes = (all) => all.filter((line) => /^button Xóa bộ lọc (?!unknown)/.test(line));
       return step === 'inline' && same(removes(angular[1]), removes(react[1])) && same(angular[2], react[2]);
     }),
   );
@@ -88,6 +88,11 @@ export function accept(result) {
       (angular, react, step) =>
         step === 'the required field' && angular[1].length === 1 && same(react[1], []),
     ),
+  );
+  result.accept(
+    'previewVideo',
+    'React says that there is no video. Angular leaves the place empty.',
+    both((angular, react, step) => step === 'nothing' && same(react, ['Chưa có video', angular[1]])),
   );
   result.accept(
     'queryBuilder',
@@ -347,7 +352,7 @@ export const scenarios = withScreen({
     await stage.getByRole('radio', { name: 'OR' }).first().click({ force: true });
     await wait(200);
     await step('or', await events());
-    const remove = stage.getByRole('button', { name: /Xo[áa]|Gỡ/ });
+    const remove = stage.getByRole('button', { name: /Xóa|Xoá|Gỡ/ });
     await remove.last().click();
     await wait(400);
     await step('removed', [await words(), await events(), await focus()]);

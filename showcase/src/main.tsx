@@ -53,7 +53,10 @@ import { displayPages } from './displays';
 import { InlineTextDemo } from './inline-text';
 import { ButtonDemo, InputDemo } from './demos';
 import { guides, repo, sourceOf } from './library';
+import { remember, remembered, usePlace } from './place';
+import { find } from './search';
 import { Setup } from './setup';
+import { Contents } from './toc';
 import { Configuration, Locales, Migration, Parity, Start, Theme } from './guides';
 import '@sdcorejs/react/assets/css/sd-core.css';
 import './style.scss';
@@ -98,6 +101,14 @@ const pages: Page[] = [
     icon: IconGlobe,
     description: 'Dùng khóa dịch có kiểm tra kiểu trong năm ngôn ngữ.',
     example: Locales,
+  },
+  {
+    path: 'forms',
+    name: 'Biểu mẫu',
+    group: 'Hướng dẫn',
+    icon: IconSquarePen,
+    description: 'Gom các trường vào một biểu mẫu, kiểm tra khi lưu và hiện lỗi từ máy chủ.',
+    example: lazy(() => import('./forms').then((m) => ({ default: m.FormsGuide }))),
   },
   {
     path: 'button',
@@ -723,6 +734,31 @@ const pages: Page[] = [
   },
 ];
 const locales = ['vi', 'en', 'ja', 'ko', 'zh'] as const;
+const themes = ['light', 'dark'] as const;
+
+/** `#select/api` is the part "API" of the page of SdSelect. Without an address the guide opens. */
+function readHash() {
+  const [path = '', ...section] = location.hash.slice(1).split('?')[0]!.split('/');
+  return { path: path || 'start', section: section.join('/') };
+}
+const readTheme = () =>
+  remembered('theme', themes) ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+function Missing() {
+  return (
+    <p>
+      Không có trang nào ở địa chỉ này. Tìm trong danh mục, hoặc đi từ trang <a href="#start">Bắt đầu</a>.
+    </p>
+  );
+}
+const missing: Page = {
+  path: '',
+  name: 'Không tìm thấy trang',
+  group: 'Tài liệu',
+  icon: IconSearch,
+  description: 'Địa chỉ có thể đã đổi hoặc gõ thiếu.',
+  example: Missing,
+};
 
 /** The key belongs to the text that has the focus. An editor is not an input. */
 const isTyping = (target: EventTarget | null) =>
@@ -731,9 +767,9 @@ const isTyping = (target: EventTarget | null) =>
   (target instanceof HTMLElement && target.isContentEditable);
 
 function Showcase() {
-  const [hash, navigate] = useState(location.hash);
-  const [dark, toggle] = useState(false);
-  const [language, choose] = useState<(typeof locales)[number]>('vi');
+  const [address, navigate] = useState(readHash);
+  const [dark, toggle] = useState(() => readTheme() === 'dark');
+  const [language, choose] = useState(() => remembered('language', locales) ?? 'vi');
   const core = {
     language,
     theme: dark ? 'dark' : 'light',
@@ -742,13 +778,19 @@ function Showcase() {
   const [query, search] = useState(''),
     [menu, open] = useState(false);
   const filter = useRef<HTMLInputElement>(null);
-  const page = pages.find((p) => '#' + p.path === hash) ?? pages.find((p) => p.path === 'button')!;
+  const page = pages.find((p) => p.path === address.path) ?? missing;
+  usePlace(page.path, address.section);
   useEffect(() => {
+    let last = readHash().path;
     const handler = () => {
-      navigate(location.hash);
+      const next = readHash();
+      // The filters that a table keeps in the address belong to its own page.
+      if (next.path !== last && location.search)
+        history.replaceState(history.state, '', location.pathname + location.hash);
+      last = next.path;
+      navigate(next);
       search('');
       open(false);
-      window.scrollTo(0, 0);
     };
     const keys = (e: KeyboardEvent) => {
       // A sample on the page can have the same shortcut.
@@ -774,9 +816,7 @@ function Showcase() {
   useEffect(() => {
     document.title = page.name + ' · SDCoreJS React';
   }, [page]);
-  const results = pages.filter((p) =>
-    (p.name + ' ' + p.group + ' ' + p.path).toLowerCase().includes(query.toLowerCase().trim()),
-  );
+  const results = find(pages, query);
   return (
     <div className={'shell' + (dark ? ' night' : '')}>
       <a
@@ -807,12 +847,17 @@ function Showcase() {
             <span className="version">v{meta.version}</span>
           </div>
           <div className="tools">
-            <label className="locale">
+            <label className="locale" title="Đổi ngôn ngữ của các ví dụ. Tài liệu chỉ có tiếng Việt.">
               <IconGlobe />
+              <span className="locale-name">Ví dụ:</span>
               <select
                 aria-label="Ngôn ngữ ví dụ"
                 value={language}
-                onChange={(e) => choose(locales.find((l) => l === e.target.value) ?? 'vi')}
+                onChange={(e) => {
+                  const next = locales.find((l) => l === e.target.value) ?? 'vi';
+                  choose(next);
+                  remember('language', next);
+                }}
               >
                 {locales.map((l, i) => (
                   <option value={l} key={l}>
@@ -824,7 +869,10 @@ function Showcase() {
             <button
               className="icon"
               aria-label={dark ? 'Chế độ sáng' : 'Chế độ tối'}
-              onClick={() => toggle(!dark)}
+              onClick={() => {
+                toggle(!dark);
+                remember('theme', dark ? 'light' : 'dark');
+              }}
             >
               {dark ? <IconSun /> : <IconMoon />}
             </button>
@@ -890,6 +938,7 @@ function Showcase() {
           <h1>{page.name}</h1>
           <p className="lead">{page.description}</p>
           <Setup page={page.path} />
+          <Contents page={page.path} section={address.section} />
           <SdCoreProvider configuration={core}>
             <div lang="vi" className="docs">
               <Suspense fallback={<p role="status">Đang tải…</p>}>
@@ -914,6 +963,7 @@ const windows = {
   workshop: lazy(() => import('./screens')),
   samples: lazy(() => import('./patterns')),
 };
+const titles = { office: 'Ứng dụng mẫu', workshop: 'Màn mẫu', samples: 'Pattern' };
 const windowOf = () =>
   /^#(office|workshop|samples)\b/.exec(location.hash)?.[1] as keyof typeof windows | undefined;
 function Window() {
@@ -924,9 +974,18 @@ function Window() {
     return () => window.removeEventListener('hashchange', follow);
   }, []);
   const Sample = name && windows[name];
+  useEffect(() => {
+    if (name) document.title = titles[name] + ' · SDCoreJS React';
+  }, [name]);
   if (!Sample) return <Showcase />;
   return (
-    <Suspense fallback={<p role="status">Đang tải…</p>}>
+    <Suspense
+      fallback={
+        <p role="status" className="window-loading">
+          Đang tải…
+        </p>
+      }
+    >
       <Sample />
     </Suspense>
   );

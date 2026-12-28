@@ -1022,6 +1022,9 @@ export function accept(result) {
   const parts = (test) => (input, angular, react) =>
     angular !== undefined && react !== undefined && test(JSON.parse(angular), JSON.parse(react), input);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // The hidden status comes first in the component. Its text is the name of the region below it.
+  const announced = (steps) =>
+    typeof steps === 'string' ? steps.replace(/^( *)- status: ("?)[^\n]*\2\n/m, '') : steps;
 
   result.accept(
     'view',
@@ -1038,6 +1041,14 @@ export function accept(result) {
     'React rounds the percentage it shows.',
     (input, a, r) =>
       a.includes('42.4%') && same(outline(JSON.parse(a.replace('42.4%', '42%'))), outline(JSON.parse(r))),
+  );
+  result.accept(
+    'jobProgress',
+    'A hidden status of React reads out a new state. It rounds the percentage it shows.',
+    parts((a, r) => {
+      const angular = typeof a === 'string' ? a.replace('42.4%', '42%') : a;
+      return same(outline(angular), outline(announced(r)));
+    }),
   );
   all(
     ['confirm', 'confirmActions', 'leave'],
@@ -1061,6 +1072,15 @@ export function accept(result) {
     'breadcrumb',
     'React shows an unsafe address as text. Angular keeps a link to unsafe:…',
     (input, a, r) => input === 'kinds' && a.includes('unsafe:') && !r.includes('unsafe:'),
+  );
+  result.accept(
+    'breadcrumb',
+    'The name of the trail is in the language of the page, and the "…" of React is a button that shows every level.',
+    parts((a, r) => {
+      if (typeof a !== 'string' || typeof r !== 'string') return false;
+      const fold = /listitem:\n +- button "Hiện thêm \d+ cấp": …/g;
+      return a.replace('navigation "Breadcrumb"', 'navigation "Đường dẫn"') === r.replace(fold, 'listitem');
+    }),
   );
   result.accept(
     'anchor',

@@ -104,11 +104,11 @@ export function LibraryDemo() {
         { key: 'rename', title: 'Đổi tên', icon: 'edit', click: ({ name }) => tell('Đổi tên ' + name) },
         {
           key: 'remove',
-          title: 'Xoá',
+          title: 'Xóa',
           icon: 'delete',
           color: 'error',
           disabled: ({ id }) => id === 'readme',
-          click: ({ name }) => tell('Xoá ' + name),
+          click: ({ name }) => tell('Xóa ' + name),
         },
       ],
       selector: {

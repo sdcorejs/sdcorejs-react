@@ -2,9 +2,9 @@
 
 ## 1.0.0 · First npm release
 
-The first version on npm. Install it with `npm install @sdcorejs/react antd@^6.7.4`. The repository is now `sdcorejs/sdcorejs-react` and the showcase is at https://sdcorejs.github.io/sdcorejs-react/. Changes since the 0.1.0-beta.0 preview follow.
+The first stable version on npm. Install it with `npm install @sdcorejs/react antd@^6.7.4`. The repository is now `sdcorejs/sdcorejs-react` and the showcase is at https://sdcorejs.github.io/sdcorejs-react/. Applications that use the beta start with the breaking changes. The rest lists what is new since the 0.1.0-beta.0 preview, which was never on npm.
 
-Breaking changes since `1.0.0-beta.0` on npm:
+Breaking changes since `1.0.0-beta.0`, the only earlier version on npm:
 
 - **Table filters**, ported from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. `filter.quickSearch` is now `filter.search` (`containFields`, `equalFields`, `placeholder`, `filters`, `hideTerm`). The loader reads the keyword from `request.search.term` instead of `request.quickSearch`. `onFilter` receives `{ searchValid }` as a second argument, and `items()` is not called while a required field is empty. A text column filter applies on Enter or when the field is left, not on every key.
 - **Icons**: `@ant-design/icons` is replaced by `lucide-react`, now a dependency. Material and Ant icon names keep working through a name map; an unknown name shows a question mark. Icons inside Ant Design's own components are unchanged.
@@ -183,6 +183,46 @@ Fixed, found by the review before the release:
 - `SdCard` shows the same icons as every other component, and those of `SdIconProvider`. Many names gave the picture for "unknown".
 - The color `black` is readable in the dark theme.
 - Marks above capital letters, as in "Ế" and "Ổ", are no longer cut in buttons, chips, badges and the toolbar of the editor.
+
+Smaller faults from the same review:
+
+- `SdTable` goes to the last page that is left when the rows of the last one are gone, for example after a delete. Titles and filters of a table on a touch screen line up, the title of a number column stands above its numbers, and rows have whole pixels, so the line of a pinned column is no longer lost.
+- `SdDate` reads a pasted `2026-12-28` or `1/2/2026` as a whole date. `SdDatetime` writes the separators while digits come in.
+- Enter in `SdDate`, `SdDatetime` and `SdDateRange` submits the form around the field, as in the other fields. A range that ends before it starts has its own message.
+- The message of an inline `validator` no longer blinks when the parent renders.
+- `SdDateRange`: one outline for the focus, the arrow in the middle of the two dates and a clear button as high as the others.
+- The counter of `maxlength` takes no line of its own under the field.
+- The last icon of every field stands at the same distance from the edge, and `SdSelect`, `SdAutocomplete` and the pickers share one arrow. The sizes `sm` and `lg` also work in `SdEntityPicker`, `SdBadgePicker`, `SdChip` and `SdChipCalendar`.
+- Fields that are disabled look the same in every component, and a locked field shows no placeholder.
+- The chips of a `SdSelect` with several choices stand in the middle of a taller touch field.
+- `SdRadio` and `SdSwitch` show their choice in the high contrast mode of Windows.
+- `SdKanban`: with a mouse, the menu of a card lies over the text, so the text has the whole width of the card.
+- `SdBreadcrumb` goes on in a second line on a narrow screen. Its links shrank to a letter. The "…" is a button that shows every level.
+- `SdTabGroup` and `SdTabRouterOutlet` scroll their tabs with the mouse wheel and show where more tabs are.
+- Messages of `SdNotifyService` that need more room than the window has scroll. Their close button and links are larger on a touch screen.
+- `SdModal` without a title keeps room for its close button. `width="xs"` is the same as `sx`.
+- `SdStepper`: a vertical stepper uses the whole width, its line no longer runs through a number when a title wraps, and the line of finished steps has the color of the stepper.
+- `SdAnchor` follows the page again after a jump in browsers without the `scrollend` event.
+- `SdFileExplorer`: the bar for the selected files stands below them. The first tick moved the files down. Its narrow layout starts at 800 px, before the rows get twice as high.
+- `SdQueryBuilder` scrolls sideways inside a narrow place in place of being cut.
+- `SdPreviewImage` has the right icons for its buttons, and `SdPreviewVideo` says when there is no video.
+- `SdMapPanel`, `SdDispatchBoard`, `SdKanban`, `SdAvatarGroup`, `SdInform`, `SdPrintSheet`, `SdFormRender` and the editors: colors, edges, sizes and distances that did not fit the rest.
+- `SdSelect` and `SdAutocomplete` say that nothing matches the text, in place of "no data".
+- Every text writes "hủy", "xóa" and "khóa" the same way in Vietnamese. Labels in view mode keep one distance to their value.
+- Sample screens: focus goes to the title after a move by keyboard, a record that is not there has a way back to its list, the drawer of an order has its lines and a link to its page, and the preview of an import is a list of cards on a phone.
+
+Accessible names and descriptions:
+
+- An editor shows a description of the properties, events and methods of the components.
+- `SdTable` and `SdTree` accept `aria-label`. The tree says which rows are disabled and that several can be selected. A screen reader reads the status of `SdJobProgress` when it changes, and no longer each percent.
+- `SdBreadcrumb` is called "Đường dẫn" in the language of the page, in place of "Breadcrumb".
+
+Package:
+
+- The files of components start with `'use client'`, for frameworks with React Server Components. It has not been tried with Next.js.
+- The types of the package root no longer need `pdfjs-dist`. `@sdcorejs/react/package.json` can be imported, and tools that read only the `default` condition find every entry.
+- `@sdcorejs/utils` is needed from 1.3.2, and `lucide-react` from 1.94.0.
+- The [README](projects/sdcorejs-react/README.md) names the browsers: Chrome and Edge 114, Safari 17 and Firefox 125 or later. The tests run in Chromium only.
 
 Fixed:
 

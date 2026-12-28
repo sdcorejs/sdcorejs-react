@@ -24,11 +24,15 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdTime](../../projects/sdcorejs-react/forms/time/sd-time.md) and [SdTimeRange](../../projects/sdcorejs-react/forms/time-range/sd-time-range.md) keep wall-clock strings and local incomplete text. An anchored panel with hour and minute lists replaces the CDK spinner. It shows only the times allowed by min, max and step, always in 24-hour form. Static labels remain visible. Cross-browser picker interaction and an independent comparison of the full Angular event sequence remain open.
 
+Enter in a date, date-time or range field ends the text and submits the form around it, as in the other fields. A pasted `2026-12-28` or `1/2/2026` is read as a whole date, where Angular takes the digits from the left. SdDatetime writes the separators while digits come in. A range that ends before it starts says so, in place of "invalid date".
+
+The last answer of a `validator` stays until the next one is there when only the function is new and the value is the same. A function written in the JSX is new at each render, and the message would blink.
+
 ## Dialogs and tables
 
 [SdModal](../../projects/sdcorejs-react/components/modal/sd-modal.md) maps its named widths to fixed pixels in place of viewport percentages. The footer of the modal and drawer aligns its actions to the right and offers a slot for an action on the other side.
 
-[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. A dragged row moves inside its group. Angular counts the group headings as rows, so there another row moves, or none. A command of a phone card closes its sheet before it runs, and a card has no tab stop of its own. Exports reject when they fail. Numbers follow `format.number` of the configuration in cells, totals and files, while Angular follows the language there. The bar for selected rows stands under the rows. Phone cards need `mobile.template`, or `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION`, as in Angular.
+[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) goes to the last page that is left when the rows of the last one are gone, for example after a delete. Angular shows an empty page there. It aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. A dragged row moves inside its group. Angular counts the group headings as rows, so there another row moves, or none. A command of a phone card closes its sheet before it runs, and a card has no tab stop of its own. Exports reject when they fail. Numbers follow `format.number` of the configuration in cells, totals and files, while Angular follows the language there. The bar for selected rows stands under the rows. Phone cards need `mobile.template`, or `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION`, as in Angular.
 
 ## Files and documents
 
@@ -200,7 +204,7 @@ The last check ran the components that were ported before the plan side by side 
 - [SdSwitch](../../projects/sdcorejs-react/forms/switch/sd-switch.md) that is off is an answer, so a required one is valid. In Angular the form holds `null` until a person touches it.
 - `SdSelect` and `SdAutocomplete` show the key of a value that is not in the list. A name that did not load says so at once, with a button to try again. ArrowDown opens a closed select, in Angular it changes the value.
 - `SdAutocomplete` asks for its list when it opens, Angular when the page loads. The list has the chosen item only when it fits the typed text. The button to clear leaves the focus in the field.
-- `SdTimeRange` labels both fields and gives each a button to clear. Letters get a message about the typed time.
+- `SdTimeRange` labels both fields and gives each a button to clear. The message about a missing end waits until the focus leaves both. Letters get a message about the typed time.
 - `SdTreeSelect` is a combobox with a button of its own. Its window stands under the field and counts the choices.
 - [SdQueryBar](../../projects/sdcorejs-react/components/query-bar/sd-query-bar.md#differences) tells every change. Enter applies the value of a chip.
 - [SdQueryBuilder](../../projects/sdcorejs-react/components/query-builder/sd-query-builder.md#differences) tells only what a person changes.
@@ -227,7 +231,8 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 | SdStepper | A vertical stepper is a list of buttons. `goTo` tells the new index last | A vertical stepper is a tab list |
 | SdSplitter | `onCollapsedChange` comes before the layout, and `onResizeEnd` is the last event of a drag. Screen readers get the limits | `collapsedChange` comes after the layout. After `resizeEnd` the layout is reported once more |
 | SdSectionItem | 8 pixels more padding, part of the new design | |
-| SdJobProgress, SdWindow | A rounded percentage. A status names what is loading, in the language of the page | Every digit. The loading layer of a window is hidden from screen readers |
+| SdBreadcrumb | Its name is "Đường dẫn" in the language of the page. The "…" is a button that shows every level | "Breadcrumb" in every language. The "…" is hidden from screen readers |
+| SdJobProgress, SdWindow | A rounded percentage. A hidden status reads out a new state of a job. A status names what is loading, in the language of the page | Every digit. The loading layer of a window is hidden from screen readers |
 | SdModal, SdSideDrawer | A dialog without a title has a name: `ariaLabel`, or "Hộp thoại" in the language of the page | It has no name ([issue 216](https://github.com/sdcorejs/sdcorejs-angular/issues/216)) |
 | SdConfirmService | The title or the question names the dialog. Each button of `withActions` has an automation id | The title is a heading. Those buttons have no id |
 | SdUnsavedChangesService | A part whose `isDirty` throws counts as changed. Two calls at the same time always share one question | The error reaches the caller ([issue 213](https://github.com/sdcorejs/sdcorejs-angular/issues/213)). An own adapter can be asked twice ([issue 214](https://github.com/sdcorejs/sdcorejs-angular/issues/214)) |
@@ -236,6 +241,8 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 | SdCalendar | The name of a day in the month also reads its events | It counts them |
 | SdDispatchBoard | `onAssigned` comes before the scheduler loads again. The focus goes to a job that came back | `assigned` comes after that load has begun. The focus stays on the old block |
 | SdKanban, SdScheduler | The search field is 28 pixels high, so the columns stand 4 pixels higher. The line under the hours takes one pixel | |
+| SdKanban | With a mouse the menu of a card lies over the text, which has the whole width. A card is as high as its text | The hidden button keeps its place and makes a card with one line 6 pixels higher |
+| SdEditor | A paragraph in a cell of a table has no space below it | It has, so the text stands above the middle |
 | SdEditor | The hint stands below the field and the number of letters at its end. A field of the toolbar says at once why it refuses a value. The name of the list of sizes holds the visible size | The hint is only for screen readers |
 | SdImageEditor | The panel is a group with a name, and the list of formats is not marked as required. The toolbar has buttons of 28 pixels, which leaves 4 pixels more for the picture | |
 | SdPrintSheet | While it waits, the button says that it cannot be used | It is only loading |

@@ -100,8 +100,8 @@ export const Orders = () => (
       </Playground>
       <Reference name="SdQueryBar" path="components/query-bar">
         <p className="note">
-          Theo Core UI Angular <code>085d4788d</code>. Gõ để chọn trường, Enter để tìm theo từ khoá, Backspace
-          hai lần để bỏ chip cuối. Bộ lọc đã lưu nằm trong trình duyệt.
+          Gõ để chọn trường, Enter để tìm theo từ khóa, Backspace hai lần để bỏ chip cuối. Bộ lọc đã lưu nằm
+          trong trình duyệt.
         </p>
       </Reference>
     </>
@@ -187,8 +187,8 @@ export function Rules() {
       </Playground>
       <Reference name="SdQueryBuilder" path="components/query-builder">
         <p className="note">
-          Theo Core UI Angular <code>085d4788d</code>. Nút “+” thêm điều kiện hoặc nhóm, AND / OR nối các phần
-          tử của từng nhóm. Điều kiện chưa đủ vẫn ở trên màn hình nhưng không vào bộ lọc.
+          Nút “+” thêm điều kiện hoặc nhóm, AND / OR nối các phần tử của từng nhóm. Điều kiện chưa đủ vẫn ở
+          trên màn hình nhưng không vào bộ lọc.
         </p>
       </Reference>
     </>

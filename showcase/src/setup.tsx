@@ -1,12 +1,22 @@
 import { Fragment } from 'react';
 import meta from 'virtual:sd-api';
-import { extras, guideAt, guides, install, needServices } from './library';
+import { exampleSources, extras, guideAt, guides, install, needServices, sourceOf } from './library';
 import { Snippet } from './snippet';
 
 /** Under the title of a page: its guides, and the provider it cannot do without. */
 export function Setup({ page }: { page: string }) {
   const found = guides[page];
   const services = needServices[page];
+  const source = exampleSources[page];
+  if (source)
+    return (
+      <div className="setup">
+        <p>
+          <a href={sourceOf(source, '')}>Xem mã của ví dụ trên GitHub</a>. Cách kiểm tra và lưu:{' '}
+          <a href="#forms">Biểu mẫu</a>.
+        </p>
+      </div>
+    );
   if (!found) return null;
   return (
     <div className="setup">

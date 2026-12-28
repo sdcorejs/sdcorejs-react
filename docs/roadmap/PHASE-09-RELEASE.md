@@ -36,7 +36,7 @@ The [public showcase](https://sdcorejs.github.io/sdcorejs-react/) runs the stati
 
 ## Release 1.0.0
 
-The [last check](checkpoints/P07-RECONCILIATION.md) made the final comparison with the inventory and has the state before the release. P09-005 stays open until the owner releases 1.0.0. The [review before the release](checkpoints/P09-REVIEW-FIXES.md) led to the last repairs of the library and [of the guide site](checkpoints/P09-DOCS-FIXES.md).
+The [last check](checkpoints/P07-RECONCILIATION.md) made the final comparison with the inventory and has the state before the release. P09-005 stays open until the owner releases 1.0.0. The [review before the release](checkpoints/P09-REVIEW-FIXES.md) led to the last repairs of the library, [of the guide site](checkpoints/P09-DOCS-FIXES.md) and of the [smaller faults](checkpoints/P09-MINOR-FIXES.md).
 
 On 2026-12-21 the owner renamed the repository to `sdcorejs/sdcorejs-react` and asked to prepare CI/CD for publishing 1.0.0 on npm. The [release checkpoint](checkpoints/P09-RELEASE-1.0.0.md) records the version change, the tag-driven [Publish to npm](../../.github/workflows/publish-npm.yml) workflow and the [release guide](../release.md). The owner publishes `1.0.0-beta.0` from their own machine to create the package, then adds the trusted publisher. The workflow publishes 1.0.0 when a maintainer pushes the tag `v1.0.0` from `main`. P09-005, the final inventory comparison, remains open, and the table, query bar and query builder still wait for the Angular version.
 

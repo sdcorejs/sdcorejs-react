@@ -75,7 +75,7 @@ test('details, a command menu and a link of a table', async ({ page }) => {
   await table.getByRole('button', { name: 'Thao tác khác' }).nth(2).click();
   const menu = page.getByRole('menu');
   await expect(menu.getByRole('menuitem', { name: 'In phiếu' })).toBeEnabled();
-  await expect(menu.getByRole('menuitem', { name: 'Huỷ đơn' })).toBeDisabled();
+  await expect(menu.getByRole('menuitem', { name: 'Hủy đơn' })).toBeDisabled();
   await inspect(page);
   await menu.getByRole('menuitem', { name: 'In phiếu' }).click();
   await expect(page.getByText('In DH-1003', { exact: true })).toBeVisible();

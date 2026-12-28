@@ -15,6 +15,7 @@ import {
   SdPageDetail,
   SdPageForm,
   SdPageList,
+  SdPermissionGuard,
   SdPermissionProvider,
   SdSection,
   SdServicesProvider,
@@ -78,7 +79,7 @@ const menus: SdLayoutMenu[] = [
     icon: 'package',
     section: 'Vận hành',
     children: [
-      { id: 'items', title: 'Hàng hoá', icon: 'tag', path: '/items', permission: true },
+      { id: 'items', title: 'Hàng hóa', icon: 'tag', path: '/items', permission: true },
       { id: 'transfer', title: 'Chuyển kho', path: '/transfer', permission: true },
       { id: 'count', title: 'Kiểm kê', path: '/count', permission: 'STOCK_COUNT' },
     ],
@@ -117,7 +118,7 @@ const plain = new Map([
   ['/quotes', 'Báo giá'],
   ['/returns', 'Đổi trả'],
   ['/warranty', 'Bảo hành'],
-  ['/items', 'Hàng hoá'],
+  ['/items', 'Hàng hóa'],
   ['/transfer', 'Chuyển kho'],
   ['/count', 'Kiểm kê'],
   ['/delivery', 'Giao hàng'],
@@ -315,7 +316,7 @@ function OrderPage({ order }: { order: Order }) {
       }
       footerRight={
         <>
-          <SdButton title="Huỷ đơn" color="error" />
+          <SdButton title="Hủy đơn" color="error" />
           <SdButton
             type="fill"
             color="primary"
@@ -501,7 +502,10 @@ export function Office(props: {
   return (
     <SdServicesProvider>
       <SdPermissionProvider configuration={permissions}>
-        <Shell key={[version, stores, run].join()} {...props} restart={() => restart(run + 1)} />
+        {/* Loads the permissions. Without them the menu leaves out every entry that needs one. */}
+        <SdPermissionGuard>
+          <Shell key={[version, stores, run].join()} {...props} restart={() => restart(run + 1)} />
+        </SdPermissionGuard>
       </SdPermissionProvider>
     </SdServicesProvider>
   );

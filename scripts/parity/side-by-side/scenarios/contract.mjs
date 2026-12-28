@@ -357,7 +357,9 @@ export const scenarios = {
     await choose('Định dạng thời gian', 'UTCString', drawer());
     await save();
     await step('new name', (await model(page)).input);
-    await row('keyword').getByRole('button', { name: /^Xoá/ }).click();
+    await row('keyword')
+      .getByRole('button', { name: /^X(oá|óa)/ })
+      .click();
     await step('without a field', (await model(page)).input);
     await go('Request');
     await self.open('page');
@@ -441,7 +443,7 @@ export const scenarios = {
     await page.getByRole('button', { name: 'Thêm body' }).click();
     await step('with a body', (await model(page)).req.body);
     await page.waitForTimeout(350);
-    await page.getByRole('button', { name: 'Xoá body' }).click();
+    await page.getByRole('button', { name: /^X(oá|óa) body$/ }).click();
     await step('without a body', Object.keys((await model(page)).req));
   },
 
