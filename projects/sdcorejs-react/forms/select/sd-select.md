@@ -84,6 +84,7 @@ Compared at `4aa403a16790db3d544f3b005d49a7f01788a25b` using `select.component.t
 | Popup open | Home and End jump to the boundaries. Page Up and Page Down move ten rows. Up and Down move one row without wrapping. Disabled rows are announced and cannot be committed. |
 | Single selection | Enter or a click selects and closes. Escape closes without committing a highlighted row. Closing marks the field touched. |
 | Multiple selection | Toggle with Enter or Shift and an arrow. Ctrl+A with an empty query selects or clears all available enabled rows. Keep unknown and disabled selections. Emit the change and selection callbacks once for a net change on close. |
+| Multiple selection, Tab | Close and go to the next or previous field. The highlighted row is not chosen. |
 | Offscreen labels | Accepted SEARCH records can supply labels for missing or failed VALUE lookups. Scrolling and closing preserve the ordered labels, read status and model. |
 
 The React combobox combines the trigger and search input. While the popup is open, typing in a searchable control filters the results and activates the first matching enabled choice. Ctrl+A in a nonempty query belongs to text editing. A short list without search offers prefix navigation and Space to choose. When closed, single local navigation follows the source order, independent of popup pinning. Virtual multiple selection uses a single summary. Provide `renderSelected` to shorten it for large selections.

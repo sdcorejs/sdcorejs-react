@@ -727,6 +727,11 @@ function Showcase() {
   const [hash, navigate] = useState(location.hash);
   const [dark, toggle] = useState(false);
   const [language, choose] = useState<(typeof locales)[number]>('vi');
+  const core = {
+    language,
+    theme: dark ? 'dark' : 'light',
+    format: { number: language === 'vi' ? '1.234.567,89' : '1,234,567.89' },
+  } as const;
   const [query, search] = useState(''),
     [menu, open] = useState(false);
   const filter = useRef<HTMLInputElement>(null);
@@ -880,7 +885,7 @@ function Showcase() {
           </div>
           <h1>{page.name}</h1>
           <p className="lead">{page.description}</p>
-          <SdCoreProvider configuration={{ language, theme: dark ? 'dark' : 'light' }}>
+          <SdCoreProvider configuration={core}>
             <div lang="vi" className="docs">
               <Suspense fallback={<p role="status">Đang tải…</p>}>
                 <page.example />

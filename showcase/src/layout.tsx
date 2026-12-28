@@ -94,7 +94,9 @@ export default function OfficeWindow() {
   const createHref = (next: string) => `#office/${version}${next}`;
   const dark = new URLSearchParams(window.location.search).get('theme') === 'dark';
   return (
-    <SdCoreProvider configuration={{ language: 'vi', theme: dark ? 'dark' : 'light' }}>
+    <SdCoreProvider
+      configuration={{ language: 'vi', theme: dark ? 'dark' : 'light', format: { number: '1.234.567,89' } }}
+    >
       <Office
         url={url}
         createHref={createHref}

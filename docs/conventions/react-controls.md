@@ -11,6 +11,12 @@ Match the layout, API and behavior of the Angular v19 reference. Ant Design supp
 
 Use `sdcorejs-design` when planning and `sdcorejs-review` after implementation. Inspect screenshots of real interactions at desktop and phone widths in light and dark themes. Reopen affected routes after fixes. Record exact routes, states, browser, checks and limitations in the execution checkpoint. Automated geometry and accessibility checks complement human inspection.
 
+Three rules for every component:
+
+- A component that needs a name of its own for assistive technology takes `aria-label`, through `ariaName` of `core/aria-name.ts`. TypeScript accepts any attribute with a hyphen in JSX, so a component that ignores it gives no warning. [The naming test](../../projects/sdcorejs-react/core/aria-name.spec.tsx) lists them all. Add new ones there.
+- Text that may still become a value is no error while the user types. Pass `unfinished` to `useSdFormControl`, and `onReset` when the field keeps text that the model does not know. See [unfinished text](../../projects/sdcorejs-react/forms/models/sd-form-control.md#unfinished-text).
+- Cut a line of text with `overflow-x: clip` and leave `overflow-y` visible. `overflow: hidden` on a line of 16 or 20 px cuts the marks of "Ế" and "Ổ".
+
 ## Visual language
 
 The product owner approved this direction on 2026-12-16. It is an explicit override of the Ant Design defaults. [The theme tokens](../../projects/sdcorejs-react/assets/theme.ts) hold the values and [the provider tests](../../projects/sdcorejs-react/core/provider.spec.tsx) check them.

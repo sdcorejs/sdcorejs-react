@@ -128,6 +128,10 @@ Changed defaults, worth a visual check in applications that use the preview:
 - Number columns in `SdTable` align to the right unless the column sets `align`.
 - `SdCheckbox` draws 16 and 20 px squares at the medium and large sizes.
 - The time, tree selection and badge pickers open under their field instead of in a dialog.
+- Numbers in the cells and totals of `SdTable` and in the preview of `SdImportExcel` follow `format.number` of the configuration, like the number fields. The default is `1,234,567.89` in every language. Set `format: { number: '1.234.567,89' }` for the Vietnamese form.
+- `SdTable` says which rows are on screen under every table with rows, also when they fit one page, as in Angular.
+- The bar for selected rows of `SdTable` stands under the rows in place of above them.
+- An error of text that is not finished, such as `08:` in `SdTime` or a text under `minlength` in `SdInput`, shows when the field is left or after Enter, in place of at the first key. `form.invalid` does not wait.
 
 Changed requests of `SdApiService`, to match the Angular package:
 
@@ -143,6 +147,9 @@ Changed automation ids, to match the Angular package. Update selectors in end-to
 
 Added:
 
+- `aria-label` for every component that had `ariaLabel`, and for `SdButton`, `SdBadgePicker`, `SdUploadFile`, `SdTimeRange` and `SdDateRange`. Before, TypeScript accepted it and nothing happened. `ariaLabel` keeps working.
+- `unfinished` and `onReset` of `useSdFormControl`, for fields of your own that write text before they have a value.
+- The color tokens `black` and `black-contrast`.
 - `SdView`, `SdSection`, `SdBreadcrumb`, `SdTabGroup`, `SdStepper`, `SdSplitter`, `SdAnchor`, `SdQuickAction`, `SdJobProgress` and `SdWindow`. `SdModalResizable` is the earlier name of `SdWindow` and is deprecated.
 - `SdNotifyService`, `SdConfirmService`, `SdViewportService` and `SdUnsavedChangesService`, each with a hook. `SdServicesProvider` shows their messages and questions. Put it inside `SdCoreProvider`. An inner provider shares these four services with the outer one.
 - `SdTooltip`, `SdHoverCopy`, `SdHref`, `SdScroll`, `SdDesktop` and `SdMobile` from `@sdcorejs/react/directives`.
@@ -160,6 +167,21 @@ Added:
 - `isLoaded` of `SdPermissionService`.
 - `SdTable`: actions for selected rows (`selector.actions`, `selector.message`) and phone cards (`mobile`). The filters are listed above.
 - `SdInput.prefix`, `SdTree.selectionCounts` and common periods in `SdDateRange`.
+
+Fixed, found by the review before the release:
+
+- Tab in an open `SdSelect` with several choices no longer changes them. It closes the list and goes to the next field.
+- The error of `SdTime` and `SdTimeRange` stands under the field. It covered the label.
+- `form.reset()` also empties text that is no date or time yet. The form stayed invalid.
+- The time panel opens at the time of the field in place of at 00:00.
+- The text of a field has 16 px on a touch screen, so an iPhone does not zoom in.
+- Rows of `SdSelect` drawn by the application keep the colors of the theme.
+- `SdTable`: the first tick does not move the rows, a larger page keeps the page size on offer, another page starts at its first row, the filter icon of a number column stands under its title, filters for two dates and for an operator have room for their text, and a table in a grid or flex box no longer gets wider than the screen.
+- A page inside `SdLayout` prints whole, with every row of its table. Only the visible part came out.
+- Sample screens: the order form does not scroll sideways on a phone, and an approval has the whole width on a tablet.
+- `SdCard` shows the same icons as every other component, and those of `SdIconProvider`. Many names gave the picture for "unknown".
+- The color `black` is readable in the dark theme.
+- Marks above capital letters, as in "Ế" and "Ổ", are no longer cut in buttons, chips, badges and the toolbar of the editor.
 
 Fixed:
 

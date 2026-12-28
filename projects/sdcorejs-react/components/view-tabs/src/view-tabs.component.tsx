@@ -39,6 +39,7 @@ import type {
 import { splitViewTabs } from './view-tabs.overflow.js';
 import { sdViewQueryEquals } from './view-tabs.query.js';
 import { sdLocalViewStore } from './view-tabs.store.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export interface SdViewTabsRef {
   /** Ask `count` for every view again. The numbers stay until the new ones arrive. */
@@ -78,6 +79,8 @@ export interface SdViewTabsProps<T = unknown> {
   /** `id` of the content the views filter. */
   controls?: string | null;
   /** Name of the tab list for screen readers. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string | null;
   autoId?: string | null;
   /** Keep the open view in the query parameter `view-<autoId>`. Needs `autoId`. */
@@ -536,7 +539,7 @@ export function SdViewTabs<T = unknown>(props: SdViewTabsProps<T>) {
             className="sd-view-tabs__list"
             role="tablist"
             aria-orientation="horizontal"
-            aria-label={props.ariaLabel || undefined}
+            aria-label={ariaName(props)}
             onBlur={(event) => {
               if (!event.currentTarget.contains(event.relatedTarget)) setFocusId(null);
             }}

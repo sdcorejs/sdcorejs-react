@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Button } from 'antd';
 import { GlyphArrowDown, GlyphArrowUp, GlyphFunnel, GlyphFunnelFilled } from '../../icon/src/lucide.js';
+import type { SdNumberFormat } from '../../../configurations/index.js';
 import type { SdI18n } from '../../../core/index.js';
 import { booleanText, fieldValue, sortRequest, type TableRow } from './table-data.js';
 import type {
@@ -24,17 +25,21 @@ import type { TableFilterSession } from './filter/use-table-filter.js';
 export type CellLabels = ReadonlyMap<string, ReadonlyMap<unknown, string>>;
 export interface CellContext {
   toFormat: (value: unknown, format: string) => string;
+  /** `format.number` of the configuration */
+  numbers?: SdNumberFormat;
   labels?: CellLabels;
   /** The items a `values` column loaded, by field. */
   lists?: ReadonlyMap<string, readonly Record<string, unknown>[]>;
 }
 
 const formats = { date: 'dd/MM/yyyy', time: 'HH:mm:ss', datetime: 'dd/MM/yyyy HH:mm:ss' };
-export const cellNumber = (locale: string) => new Intl.NumberFormat(locale, { maximumFractionDigits: 20 });
+/** Numbers follow `format.number` of the configuration, as in `SdInputNumber`, and not the language. */
+export const cellNumber = (format?: SdNumberFormat, maximumFractionDigits = 20) =>
+  new Intl.NumberFormat(format === '1.234.567,89' ? 'vi' : 'en', { maximumFractionDigits });
 /** Results look like the cells above them. A calculated number has at most two decimals. */
-export function aggregateFormat<T>({ locale }: SdI18n, context: CellContext): AggregateFormat<T> {
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
-  const count = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
+export function aggregateFormat<T>(context: CellContext): AggregateFormat<T> {
+  const number = cellNumber(context.numbers, 2);
+  const count = cellNumber(context.numbers, 0);
   return (value, column, counts) => {
     if (value === null || value === undefined) return '--';
     if (typeof value === 'number') return (counts ? count : number).format(value);
@@ -76,8 +81,8 @@ export function cellText<T>(
 }
 
 /** One renderer for the cells of the table and the slots of a phone card. */
-export function cellRenderer<T>({ locale }: SdI18n, autoId: string, context?: CellContext) {
-  const number = cellNumber(locale);
+export function cellRenderer<T>(autoId: string, context?: CellContext) {
+  const number = cellNumber(context?.numbers);
   function content(row: TableRow<T>, column: SdTableColumnNormal<T>, value: unknown, truncate: boolean) {
     const item = row.item;
     if (column.cell?.templateRef) return column.cell.templateRef({ item, column, autoId });
@@ -168,7 +173,7 @@ export interface TableColumnsArgs<T> {
 export function dataColumns<T>(args: TableColumnsArgs<T>): (RowColumn<T> | RowColumnGroup<T>)[] {
   const { option, layout, request, update, i18n, autoId, total, filters, context, onResize, lead } = args;
   const { t } = i18n;
-  const cell = cellRenderer<T>(i18n, autoId, context);
+  const cell = cellRenderer<T>(autoId, context);
   const { session } = filters;
   const leaves = leafColumns(option.columns);
   const showFilter =

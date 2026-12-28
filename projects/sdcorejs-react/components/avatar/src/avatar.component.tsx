@@ -4,6 +4,7 @@ import type { Color } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../core/index.js';
 import { SdBadge } from '../../badge/index.js';
 import { OverlayContent } from '../../modal/src/overlay.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export interface SdAvatarGroupItem {
   src: string | null | undefined;
@@ -20,6 +21,8 @@ export interface SdAvatarGroupProps {
   items?: readonly SdAvatarGroupItem[] | null;
   max?: number;
   size?: number;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string | null;
   /** Receiving this callback replaces the built-in dialog. */
   onMoreClick?: (items: SdAvatarGroupItem[]) => void;
@@ -116,7 +119,7 @@ function AvatarFace(props: SdAvatarProps) {
 }
 
 /** Overlapping people. One extra person is shown directly to avoid a +1 trigger. */
-export function SdAvatarGroup({ items, max = 4, size = 32, ariaLabel, onMoreClick }: SdAvatarGroupProps) {
+export function SdAvatarGroup({ items, max = 4, size = 32, onMoreClick, ...names }: SdAvatarGroupProps) {
   const { t } = useSdI18n();
   const all = items ?? [],
     limit = Math.max(0, max);
@@ -183,7 +186,7 @@ export function SdAvatarGroup({ items, max = 4, size = 32, ariaLabel, onMoreClic
     <span
       className="sd-avatar-group"
       role="group"
-      aria-label={ariaLabel || t('core.component.avatar.group-label', { count: all.length })}
+      aria-label={ariaName(names) || t('core.component.avatar.group-label', { count: all.length })}
     >
       {shown.map((item, i) => (
         <span

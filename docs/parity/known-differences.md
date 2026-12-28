@@ -14,6 +14,10 @@ The button defaults to the medium size, so it lines up with a medium editor. Ang
 
 The input accepts controlled strings with null for explicit clear and undefined for an unset model. React refs expose supported methods. Readonly and disabled also guard imperative clear. The registry manages interaction state, while the caller resets values. The [condition trigger](../../projects/sdcorejs-react/components/operator/sd-operator.md) respects explicit disabled and read-only states. See [input](../../projects/sdcorejs-react/forms/input/sd-input.md).
 
+Text that may still become a value shows its error when the field is left or after Enter, not at the first key. This covers unfinished dates and times, `minlength`, `pattern` and masks. `form.invalid` is true at once, as in Angular. `SdDate` and `SdDatetime` check their text when the field is left. See [unfinished text](../../projects/sdcorejs-react/forms/models/sd-form-control.md#unfinished-text).
+
+A component that needs a name for assistive technology takes `aria-label`. The Angular name `ariaLabel` works as well.
+
 The input uses autocomplete="off" for an unspecified hint. The generated ID fallback in Angular fails the HTML autocomplete-valid accessibility check.
 
 ## Time-only editors
@@ -24,7 +28,7 @@ The input uses autocomplete="off" for an unspecified hint. The generated ID fall
 
 [SdModal](../../projects/sdcorejs-react/components/modal/sd-modal.md) maps its named widths to fixed pixels in place of viewport percentages. The footer of the modal and drawer aligns its actions to the right and offers a slot for an action on the other side.
 
-[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. A dragged row moves inside its group. Angular counts the group headings as rows, so there another row moves, or none. A command of a phone card closes its sheet before it runs, and a card has no tab stop of its own. Exports reject when they fail. Phone cards need `mobile.template`, or `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION`, as in Angular.
+[SdTable](../../projects/sdcorejs-react/components/table/sd-table.md#current-differences) aligns number columns to the right, including their header. Set `align` to keep a column on the left. Commands stand at the end of the row by default. A stored setup survives a change of the option, and users can resize the columns of a group. A dragged row moves inside its group. Angular counts the group headings as rows, so there another row moves, or none. A command of a phone card closes its sheet before it runs, and a card has no tab stop of its own. Exports reject when they fail. Numbers follow `format.number` of the configuration in cells, totals and files, while Angular follows the language there. The bar for selected rows stands under the rows. Phone cards need `mobile.template`, or `mobile.autoTemplate` of `SD_TABLE_CONFIGURATION`, as in Angular.
 
 ## Files and documents
 

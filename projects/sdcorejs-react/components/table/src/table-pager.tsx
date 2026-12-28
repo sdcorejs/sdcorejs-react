@@ -35,8 +35,11 @@ export function TablePager<T>({
 }) {
   const { t } = useSdI18n();
   const { pageSize, pageNumber } = request;
-  if (option?.hidden || !page || (!pageNumber && !offset && !page.hasMore))
+  // The rows on one page still say how many they are. A phone has no room for that.
+  const pages = !!pageNumber || !!offset || !!page?.hasMore;
+  if (option?.hidden || !page || (!pages && (phone || !page.rows.length)))
     return actions ? <div className="sd-table__pager">{actions}</div> : null;
+  const known = page.total ?? offset + page.rows.length + (page.hasMore ? 1 : 0);
   const sizes = [...new Set([pageSize, ...(option?.pages ?? defaultPageSizes)])]
     .filter((n) => n > 0 && Number.isSafeInteger(n))
     .sort((a, b) => a - b);
@@ -55,7 +58,8 @@ export function TablePager<T>({
         {page.rows.length ? offset + 1 : 0}–{offset + page.rows.length}
         {page.total !== undefined && ' / ' + page.total}
       </span>
-      {!option?.hidePageSize && !phone && (
+      {/* Stays after a larger size put all rows on one page, so that the way back is there. */}
+      {!option?.hidePageSize && !phone && (pages || known > sizes[0]!) && (
         <label>
           {t('core.component.table.paginator.items-per-page')}{' '}
           <select
@@ -71,23 +75,26 @@ export function TablePager<T>({
           </select>
         </label>
       )}
-      <span className="sd-table__steps">
-        {ends && step(t('core.component.table.paginator.first-page'), <GlyphChevronsLeft />, 0, !pageNumber)}
-        {step(
-          t('core.component.table.paginator.previous-page'),
-          <GlyphChevronLeft />,
-          pageNumber - 1,
-          !pageNumber,
-        )}
-        <span className="sd-table__page">
-          {pageNumber + 1}
-          {last !== undefined && ' / ' + (last + 1)}
+      {pages && (
+        <span className="sd-table__steps">
+          {ends &&
+            step(t('core.component.table.paginator.first-page'), <GlyphChevronsLeft />, 0, !pageNumber)}
+          {step(
+            t('core.component.table.paginator.previous-page'),
+            <GlyphChevronLeft />,
+            pageNumber - 1,
+            !pageNumber,
+          )}
+          <span className="sd-table__page">
+            {pageNumber + 1}
+            {last !== undefined && ' / ' + (last + 1)}
+          </span>
+          {step(t('core.component.table.paginator.next-page'), <GlyphChevronRight />, pageNumber + 1, !more)}
+          {ends &&
+            last !== undefined &&
+            step(t('core.component.table.paginator.last-page'), <GlyphChevronsRight />, last, !more)}
         </span>
-        {step(t('core.component.table.paginator.next-page'), <GlyphChevronRight />, pageNumber + 1, !more)}
-        {ends &&
-          last !== undefined &&
-          step(t('core.component.table.paginator.last-page'), <GlyphChevronsRight />, last, !more)}
-      </span>
+      )}
     </div>
   );
 }

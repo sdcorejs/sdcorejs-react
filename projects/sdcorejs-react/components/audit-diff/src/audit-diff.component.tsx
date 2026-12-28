@@ -11,6 +11,7 @@ import {
   type SdAuditDiffRow,
   type SdAuditDiffSide,
 } from './audit-diff.engine.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export type SdAuditDiffMode = 'table' | 'detail-list';
 
@@ -28,6 +29,8 @@ export interface SdAuditDiffProps {
   options?: SdAuditDiffOptions;
   /** A table with a row per field, or a list that also reads well in a narrow place. */
   mode?: SdAuditDiffMode;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   /** Draws a value in place of its text. */
   renderValue?: (context: SdAuditDiffValueTemplateContext) => ReactNode;
@@ -80,8 +83,8 @@ export function SdAuditDiff({
   after,
   options,
   mode = 'table',
-  ariaLabel,
   renderValue,
+  ...names
 }: SdAuditDiffProps) {
   const { t } = useSdI18n();
   const rootLabel = options?.rootLabel ?? t('core.component.audit-diff.value.label');
@@ -89,7 +92,7 @@ export function SdAuditDiff({
     () => sdBuildAuditDiff(before, after, { ...options, rootLabel }),
     [before, after, options, rootLabel],
   );
-  const label = ariaLabel || t('core.component.audit-diff.label');
+  const label = ariaName(names) || t('core.component.audit-diff.label');
   const value = (row: SdAuditDiffRow, side: SdAuditDiffSide) => {
     if (renderValue) return renderValue({ value: row[side], row, side });
     const { text, quiet } = describe(row, side, t);

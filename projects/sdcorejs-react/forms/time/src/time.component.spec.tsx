@@ -33,6 +33,8 @@ describe('SdTime', () => {
     fireEvent.change(box, { target: { value: '8:0' } });
     expect(box).toHaveValue('8:0');
     expect(ref.current?.formControl.invalid).toBe(true);
+    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.blur(box);
     expect(screen.getByRole('alert')).toHaveTextContent('HH:mm');
     expect(events).toEqual([]);
     fireEvent.change(box, { target: { value: '8:02' } });

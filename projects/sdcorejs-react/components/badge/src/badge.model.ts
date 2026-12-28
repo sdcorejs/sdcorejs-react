@@ -84,6 +84,7 @@ export interface SdBadgePickerProps extends Partial<SdBadgePickerValue> {
   labelPlacement?: SdLabelPlacement;
   appearance?: 'outline' | 'fill';
   label?: string | null;
+  'aria-label'?: string;
   placeholder?: string | null;
   helperText?: string | null;
   required?: boolean;

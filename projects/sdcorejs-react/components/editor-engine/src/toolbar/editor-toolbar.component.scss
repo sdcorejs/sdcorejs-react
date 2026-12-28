@@ -55,7 +55,7 @@
   border-radius: 6px;
   background: none;
   color: var(--sd-text);
-  font: 500 14px/1 var(--sd-font-family, inherit);
+  font: 500 14px/20px var(--sd-font-family, inherit);
   cursor: pointer;
 
   .sd-glyph {
@@ -106,7 +106,9 @@
 }
 
 .sd-editor-toolbar__text {
-  overflow: hidden;
+  // Only the sides are cut. A line this low would also cut the marks of Ẫ or Ộ.
+  overflow-x: clip;
+  overflow-y: visible;
   text-overflow: ellipsis;
   white-space: nowrap;
 }

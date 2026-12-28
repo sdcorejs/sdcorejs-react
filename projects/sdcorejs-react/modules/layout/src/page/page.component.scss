@@ -254,4 +254,30 @@
   &__footer-right {
     margin-inline-start: auto;
   }
+
+  // Paper does not scroll: every part is as high as its content.
+  @media print {
+    display: block;
+    height: auto;
+    background: none;
+    &__area {
+      display: block;
+      height: auto;
+      overflow: visible;
+    }
+    &__content {
+      height: auto;
+    }
+    &__aside {
+      position: static;
+      width: auto;
+      max-height: none;
+      margin-block-start: 16px;
+      overflow: visible;
+    }
+    &__toc,
+    &__back {
+      display: none;
+    }
+  }
 }

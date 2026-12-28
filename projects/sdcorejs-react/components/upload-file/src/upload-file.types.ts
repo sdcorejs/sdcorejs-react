@@ -86,6 +86,8 @@ export interface SdUploadFileProps<TArgs = unknown> {
   form?: SdForm | null;
   name?: string | null;
   label?: string | null;
+  /** Name of the field for assistive technology, in place of the label. */
+  'aria-label'?: string;
   /** Your own label in place of `label`. */
   renderLabel?: () => ReactNode;
   /** Text under the label. Defaults to the allowed formats and size. */

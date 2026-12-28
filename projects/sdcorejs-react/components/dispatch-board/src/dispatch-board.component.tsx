@@ -58,6 +58,7 @@ import {
   type DispatchCells,
 } from './dispatch-resource.js';
 import { DispatchSession, dispatchVerdict, type DispatchFacts } from './dispatch-session.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const VIEWS: readonly SdSchedulerView[] = ['day', 'week'];
 /** A narrower board has no column for the queue. */
@@ -107,6 +108,8 @@ export interface SdDispatchBoardProps<J = unknown, E = unknown, R = unknown> {
   /** Nothing can be placed or returned. */
   readonly?: boolean;
   /** The name of the region. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   /** Level of the name of the queue, by default 3. */
   headingLevel?: 2 | 3 | 4;
@@ -303,7 +306,7 @@ export function SdDispatchBoard<J = unknown, E = unknown, R = unknown>(props: Sd
     <section
       className="sd-dispatch-board"
       ref={host}
-      aria-label={props.ariaLabel || t('core.component.dispatch-board.label')}
+      aria-label={ariaName(props) || t('core.component.dispatch-board.label')}
       data-autoid={root}
       data-placing={placing ? encodeURIComponent(placing.id) : undefined}
       data-busy={busy || undefined}

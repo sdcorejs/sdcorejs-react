@@ -126,6 +126,14 @@ export interface SdFormControlOptions<T> {
   validationError?: string;
   inlineError?: string | null;
   validator?: SdCustomValidator<T>;
+  /**
+   * The error belongs to text that may still become a value, such as `08:`. It counts for the form at once, but it
+   * shows only after `markAsTouched()`: when the field was left or the form was submitted. An `inlineError` or the
+   * message of a `validator` does not wait.
+   */
+  unfinished?: boolean;
+  /** Called by `reset()`. The editor drops text that never became a value. */
+  onReset?: () => void;
 }
 
 interface Validation<T> {
@@ -159,9 +167,12 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
   );
   const [touched, setTouched] = useState(false);
   const [dirty, setDirty] = useState(false);
+  const [writing, setWriting] = useState(false);
   const [revision, setRevision] = useState(0);
   const [resolution, setResolution] = useState<Resolution<T>>();
   const missing = required && (options.empty ?? sdIsEmpty(model));
+  // A message of the application does not depend on how far the text is, so it never waits.
+  const waits = writing && !!options.unfinished && (missing || !!options.validationError);
   const syncError = disabled
     ? undefined
     : missing
@@ -209,14 +220,22 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
     invalid: !!errorMessage,
     pending: !!job && !result,
     errorMessage,
-    visibleErrorMessage: touched || dirty ? errorMessage : undefined,
-    markAsTouched: () => setTouched(true),
+    visibleErrorMessage: (touched || dirty) && !waits ? errorMessage : undefined,
+    markAsTouched() {
+      setTouched(true);
+      setWriting(false);
+    },
     markAsUntouched: () => setTouched(false),
-    markAsDirty: () => setDirty(true),
+    markAsDirty() {
+      setDirty(true);
+      setWriting(true);
+    },
     markAsPristine: () => setDirty(false),
     reset() {
       setTouched(false);
       setDirty(false);
+      setWriting(false);
+      options.onReset?.();
     },
     reValidate: () => setRevision((previous) => previous + 1),
   };

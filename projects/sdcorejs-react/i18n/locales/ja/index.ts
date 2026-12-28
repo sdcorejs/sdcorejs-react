@@ -310,7 +310,7 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
 
   // ---- Forms: time-range ----
   'core.form.time-range.required': '開始時刻と終了時刻を入力してください',
-  'core.form.time-range.incomplete': '両方の時刻を入力するか、オープン範囲を有効にしてください',
+  'core.form.time-range.incomplete': '開始時刻と終了時刻の両方を入力してください',
   'core.form.time-range.range': '開始時刻は終了時刻以前にしてください',
   'core.form.time-range.invalid': 'HH:mm形式の有効な時刻を入力してください',
   'core.form.time-range.min': '時刻は{min}以降にしてください',

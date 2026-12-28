@@ -36,7 +36,11 @@ describe('SdTimeRange', () => {
     fireEvent.change(from, { target: { value: '25' } });
     expect(send).not.toHaveBeenCalled();
     expect(form.invalid).toBe(true);
+    expect(screen.queryByRole('alert')).toBeNull();
+    fireEvent.blur(from);
+    expect(screen.getByRole('alert')).toHaveTextContent('HH:mm');
     fireEvent.change(to, { target: { value: '19:00' } });
+    fireEvent.blur(to);
     expect(from).toHaveValue('25');
     expect(screen.getByRole('alert')).toHaveTextContent('HH:mm');
     expect(send).toHaveBeenLastCalledWith({ from: '08:00', to: '19:00' });
@@ -59,7 +63,7 @@ describe('SdTimeRange', () => {
     const { rerender } = render(<SdTimeRange {...props} />);
     const box = screen.getByRole('textbox', { name: 'Shift: Đến' });
     fireEvent.blur(box);
-    expect(screen.getByRole('alert')).toHaveTextContent('Nhập đủ');
+    expect(screen.getByRole('alert')).toHaveTextContent('nhập đủ giờ bắt đầu và giờ kết thúc');
     rerender(<SdTimeRange {...props} allowOpenEnded />);
     expect(screen.queryByRole('alert')).toBeNull();
     rerender(<SdTimeRange {...props} allowOpenEnded required />);

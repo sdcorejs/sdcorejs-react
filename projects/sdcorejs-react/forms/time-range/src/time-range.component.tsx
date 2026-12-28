@@ -12,6 +12,7 @@ import { sdValidateTimeRange, type SdTimeRangeValue } from './time-range-value.j
 export type SdTimeRangeModelValue = SdTimeRangeValue | null | undefined;
 export interface SdTimeRangeProps extends TimeProps<SdTimeRangeModelValue> {
   ref?: Ref<SdTimeRangeRef>;
+  'aria-label'?: string;
   fromPlaceholder?: string;
   toPlaceholder?: string;
   allowOpenEnded?: FieldFlag;
@@ -61,6 +62,8 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
         required: 'required',
       } as const
     )[code];
+  // One end is empty or no time yet: the user is on the way to the other one.
+  const partial = reason === 'invalid' || reason === 'incomplete' || reason === 'required';
   const field = useSdFormControl<SdTimeRangeModelValue>({
     ...props,
     name: props.name ?? id,
@@ -76,6 +79,11 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
           step,
         })
       : undefined,
+    unfinished: partial,
+    onReset: () => {
+      from.stage();
+      to.stage();
+    },
   });
   const editable = !field.disabled && !field.readonly && !field.isViewed;
   const error = field.visibleErrorMessage;
@@ -115,10 +123,12 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
   const href = safeViewLink(props.hyperlink);
   const summary = from.text || to.text ? `${from.text} → ${to.text}` : '--';
   const names = { from: t('core.form.time-range.from'), to: t('core.form.time-range.to') };
+  const title = props['aria-label'] || label;
+  const group = title || names.from + ' / ' + names.to;
   return (
     <fieldset
       className="sd-time"
-      aria-label={label || names.from + ' / ' + names.to}
+      aria-label={group}
       data-autoid={autoId}
       data-disabled={field.disabled}
       data-invalid={!!field.visibleErrorMessage}
@@ -126,6 +136,9 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
       data-value={sdSerializeDataValue(model)}
       data-required={field.required}
       data-error-message={field.errorMessage}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) field.markAsTouched();
+      }}
     >
       {label && (
         <legend className="sd-field-legend">
@@ -156,7 +169,7 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
                 ref={side === 'from' ? editor : undefined}
                 id={id + side}
                 name={field.name + '-' + side}
-                label={label ? label + ': ' + names[side] : names[side]}
+                label={title ? title + ': ' + names[side] : names[side]}
                 placeholder={side === 'from' ? props.fromPlaceholder : props.toPlaceholder}
                 autoId={autoId ? autoId + '-' + side : undefined}
                 value={ends[side].text}
@@ -172,8 +185,11 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
                 error={error}
                 description={error || helperText ? id + '-note' : undefined}
                 onInput={(text) => commit(side, text)}
+                onFinish={field.markAsTouched}
                 onBlur={(completed) => {
-                  field.markAsTouched();
+                  // Text that is no time shows its error here. A missing end waits until both ends were left.
+                  if (!completed && ends[side].text && !sdNormalizeTime(ends[side].text))
+                    field.markAsTouched();
                   props.onSdBlur?.(completed ? merge(side, completed) : model);
                 }}
               />
@@ -182,13 +198,17 @@ export function SdTimeRange({ ref, ...props }: SdTimeRangeProps) {
         </div>
       )}
       {!field.isViewed && (error || helperText) && (
-        <span
-          id={id + '-note'}
-          role={error ? 'alert' : undefined}
-          className={error && fieldFlag(props.hideInlineError) ? 'sd-input__hidden' : 'sd-input__details'}
-        >
-          {error || helperText}
-        </span>
+        <div className="sd-input__details">
+          <span
+            id={id + '-note'}
+            role={error ? 'alert' : undefined}
+            className={
+              error ? (fieldFlag(props.hideInlineError) ? 'sd-input__hidden' : 'sd-input__error') : undefined
+            }
+          >
+            {error || helperText}
+          </span>
+        </div>
       )}
     </fieldset>
   );

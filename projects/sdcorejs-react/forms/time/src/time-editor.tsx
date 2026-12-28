@@ -72,6 +72,8 @@ interface EditorProps extends Pick<
   onInput: (value: string) => void;
   /** Receives the time when leaving the field completed it. The model follows with the next render. */
   onBlur: (completed: string | null) => void;
+  /** Enter ends the text without leaving the field. */
+  onFinish: () => void;
 }
 export function TimeEditor({
   ref,
@@ -97,6 +99,7 @@ export function TimeEditor({
   autoId,
   onInput,
   onBlur,
+  onFinish,
   onSdFocus,
 }: EditorProps) {
   const { t } = useSdI18n();
@@ -160,7 +163,10 @@ export function TimeEditor({
           // Some browsers report the keys of an input method only with this code.
           if (!canEdit || e.nativeEvent.isComposing || e.keyCode === 229) return;
           // Enter submits a form without leaving the field.
-          if (e.key === 'Enter') complete();
+          if (e.key === 'Enter') {
+            complete();
+            onFinish();
+          }
           if (e.altKey && e.key === 'ArrowDown') {
             e.preventDefault();
             open();

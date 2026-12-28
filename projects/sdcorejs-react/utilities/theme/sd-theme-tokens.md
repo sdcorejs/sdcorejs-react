@@ -16,6 +16,7 @@ The tokens belong to `SdCoreProvider`, so pass an element inside it. Without an 
 
 - `primary`, `secondary`, `info`, `success`, `warning` and `error`, each also with `-contrast`, `-light`, `-line`, `-dark`, `-dot`, `-solid` and `-solid-contrast`
 - `status-<info|success|warning|error>-bg` and `-fg`
+- `black` and `black-contrast`, the strongest neutral pair: black on white, or the text color on the surface in the dark theme
 - surfaces, text, borders, links, overlays and the states of controls
 
 ## Contract

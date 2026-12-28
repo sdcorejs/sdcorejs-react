@@ -20,6 +20,7 @@ import {
   type SdBarcodeMatrix,
   type SdBarcodeQrErrorCorrection,
 } from './barcode.model.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export interface SdBarcodeProps {
   /** Not trimmed or repaired. Nothing is drawn for an empty value. */
@@ -35,6 +36,8 @@ export interface SdBarcodeProps {
   /** For the encoder of QR codes. @defaultValue 'M' */
   errorCorrection?: SdBarcodeQrErrorCorrection;
   /** In place of the name of the format and the value. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   autoId?: string;
   className?: string;
@@ -93,7 +96,7 @@ function encode(
 
 /** A Code 128, EAN-13 or QR code as a black and white SVG that has its exact size on paper. */
 export function SdBarcode(props: SdBarcodeProps) {
-  const { value, showText = true, errorCorrection, ariaLabel, autoId, className, onError } = props;
+  const { value, showText = true, errorCorrection, autoId, className, onError } = props;
   const { t } = useSdI18n();
   const given = props.format as string | undefined;
   const format = given && FORMATS.includes(given) ? (given as SdBarcodeFormat) : 'code_128';
@@ -145,7 +148,7 @@ export function SdBarcode(props: SdBarcodeProps) {
           role="img"
           shapeRendering="crispEdges"
           aria-label={
-            ariaLabel ||
+            ariaName(props) ||
             t('core.component.barcode.aria', { format: BARCODE_FORMAT_NAME[format], value: symbol.data })
           }
           data-format={format}

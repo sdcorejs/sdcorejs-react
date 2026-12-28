@@ -145,7 +145,7 @@ async function exportValue<T>(
     return kind === 'csv' ? context.toFormat(value, formats[date]) : excelDate(value, date, context.toFormat);
   if (column.type === 'boolean') return booleanText(column, isTrue(value));
   if (column.type === 'values' || column.type === 'lazy-values')
-    return cellText({ key: '', item, display: new Map() }, column, value, cellNumber('en'), context);
+    return cellText({ key: '', item, display: new Map() }, column, value, cellNumber(), context);
   return value;
 }
 

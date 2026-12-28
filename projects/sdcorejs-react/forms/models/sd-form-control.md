@@ -5,7 +5,7 @@
 | v19 source under `forms/models/src` | React equivalent | Rule |
 | --- | --- | --- |
 | `sd-form-control-connector.ts` | `useSdForm()`, `useSdFormControl()` | Register by name on commit. Rebinding and unmount release the same control. The last mounted duplicate owns the name until it unregisters. |
-| `sd-form-control.model.ts`, `form-control-state.ts` | `SdFormControl<T>` snapshot | Blur sets touched on the active control. A [masked input](../input/sd-input.md#raw-and-displayed-values) separates display blur from the raw model. An edit sets dirty. Error visibility requires either flag. |
+| `sd-form-control.model.ts`, `form-control-state.ts` | `SdFormControl<T>` snapshot | Blur sets touched on the active control. A [masked input](../input/sd-input.md#raw-and-displayed-values) separates display blur from the raw model. An edit sets dirty. Error visibility requires either flag. An error of [unfinished text](#unfinished-text) waits until the field is left. |
 | `sd-viewed.ts` | `SdViewed`, `sdViewedTransform`, `isInline`, `isViewed` | Default edit. Disabled inline becomes static. |
 | `sd-custom-validator.model.ts` | `SdCustomValidator<T>` | Return a string or promise. An empty string means success. Falsy values except numeric zero become null for the validator. |
 | `sd-form.configuration.ts` | `ISdFormConfiguration` | Supply the appearance via the form or override it on an input. |
@@ -36,6 +36,15 @@ Read `form.get(name)`, `form.value`, `form.valid`, `form.invalid` and `form.pend
 `form.reset()` resets touched and dirty flags. Restore controlled models in the parent in the same event. Parent writes never emit SD changes. The hook also accepts `empty`, `requiredMessage` and `validationError` for control-specific rules. A synchronous failure suppresses the custom validator. Rejections produce a localized error and late promises cannot overwrite newer results. Keep validator identity stable for expensive remote checks.
 
 This adapter covers the React lifecycle for controlled fields. Angular signals, RxJS subscriptions, NgForm wrappers, programmatic patching of parent models and date adapter utilities have separate contracts. See `src/form-control.spec.tsx`.
+
+### Unfinished text
+
+A field that writes text before it has a value can pass two more options to `useSdFormControl`:
+
+- `unfinished`: the text is no value yet, such as `08:` or `12/`. `form.invalid` is true at once, and the message shows after `markAsTouched()`, so when the field is left, after Enter, or when the form is submitted. Typing on hides it again.
+- `onReset`: `form.reset()` calls it. Drop the text here, since the model never knew it.
+
+The date range, time and text fields of the library do both. `SdDate` and `SdDatetime` read their text when the field is left, so they only need `onReset`. `minlength`, `pattern` and a mask count as unfinished text. A text over `maxlength`, a character that a mask refuses, an `inlineError` and the message of a `validator` show at once.
 
 ## Temporal value transforms
 

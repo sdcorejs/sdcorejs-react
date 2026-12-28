@@ -39,6 +39,7 @@ import type {
   SdUploadFileKey,
   SdUploadFileProps,
 } from './upload-file.types.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const MB = 1024 * 1024;
 const isAddress = (key: SdUploadFileKey): key is string =>
@@ -485,7 +486,7 @@ export function SdUploadFile<TArgs = unknown>({ ref, ...props }: SdUploadFilePro
   const shell = {
     ref: root,
     role: 'group',
-    'aria-label': labelled ? undefined : t('core.component.upload-file.upload'),
+    'aria-label': ariaName(props) || (labelled ? undefined : t('core.component.upload-file.upload')),
     'data-invalid': !!error || undefined,
     'data-over': over || undefined,
     'data-disabled': disabled || undefined,
@@ -542,7 +543,7 @@ export function SdUploadFile<TArgs = unknown>({ ref, ...props }: SdUploadFilePro
       data-align={props.align}
       style={size}
       {...shell}
-      aria-labelledby={props.label && !props.renderLabel ? base + '-label' : undefined}
+      aria-labelledby={props.label && !props.renderLabel && !ariaName(props) ? base + '-label' : undefined}
     >
       {labelled && (
         <div className="sd-upload-file__head">

@@ -4,6 +4,7 @@ import { useSdI18n } from '../../../core/index.js';
 import { fieldFlag, type FieldFlag } from '../../../forms/models/src/field-flag.js';
 import { GlyphChevronDown, GlyphChevronRight } from '../../icon/src/lucide.js';
 import type { SdOrgChartItem, SdOrgChartItemContext, SdOrgChartOption } from './org-chart.model.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export interface SdOrgChartProps<T extends SdOrgChartItem = SdOrgChartItem> extends Partial<
   Omit<SdOrgChartOption<T>, 'collapsible'>
@@ -12,6 +13,8 @@ export interface SdOrgChartProps<T extends SdOrgChartItem = SdOrgChartItem> exte
   option?: SdOrgChartOption<T>;
   collapsible?: FieldFlag;
   /** Name of the chart for a screen reader, when no heading above it says what it shows. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
 }
 
@@ -20,11 +23,11 @@ const childrenOf = <T extends SdOrgChartItem>(item: T): readonly T[] => (item.ch
 /** A tree of people, teams or departments, drawn from the top down with lines between the cards. */
 export function SdOrgChart<T extends SdOrgChartItem = SdOrgChartItem>({
   option,
-  ariaLabel,
   ...props
 }: SdOrgChartProps<T>) {
   const { t } = useSdI18n();
   const items = option?.items ?? props.items ?? [];
+  const label = ariaName(props);
   const itemTemplate = option?.itemTemplate ?? props.itemTemplate;
   const collapsible = option?.collapsible ?? fieldFlag(props.collapsible, true);
   const onToggle = option?.onToggle ?? props.onToggle;
@@ -146,8 +149,8 @@ export function SdOrgChart<T extends SdOrgChartItem = SdOrgChartItem>({
       ref={area}
       className="sd-org-chart"
       data-autoid={autoId}
-      role={ariaLabel || scrolls ? 'group' : undefined}
-      aria-label={ariaLabel}
+      role={label || scrolls ? 'group' : undefined}
+      aria-label={label}
       // Without a button in it, the keyboard could not scroll the chart.
       tabIndex={scrolls ? 0 : undefined}
     >

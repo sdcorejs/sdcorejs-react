@@ -18,6 +18,7 @@ import { TimelineEntry } from './timeline-entry.js';
 import type { SdTimelineItem, SdTimelineOption } from './timeline.model.js';
 import { NO_SOURCE, TimelineSource } from './timeline.source.js';
 import { sdTimelineDayLabel, sdTimelineGroupByDay, sdTimelineNextChange } from './timeline.utils.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export interface SdTimelineRef {
   /** Cancels a running load and reads the first page again. The entries stay until it is here. */
@@ -38,6 +39,8 @@ export interface SdTimelineProps<T = unknown> {
   /** @defaultValue "No activity yet." in the language of the user */
   emptyText?: string;
   /** Name of the region. @defaultValue "Activity" in the language of the user */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   autoId?: string | null;
   /** Level of the day headings in the outline of the page. @defaultValue 3 */
@@ -64,13 +67,13 @@ export function SdTimeline<T = unknown>({
   groupBy = 'day',
   size = 'md',
   emptyText,
-  ariaLabel,
   autoId,
   headingLevel = 3,
   renderContent,
   renderActions,
   renderEmpty,
   onLoadError,
+  ...names
 }: SdTimelineProps<T>) {
   const { t } = useSdI18n();
   const clock = useSdDateTime();
@@ -161,7 +164,7 @@ export function SdTimeline<T = unknown>({
       ref={region}
       className="sd-timeline"
       data-size={size}
-      aria-label={ariaLabel || t('core.component.timeline.label')}
+      aria-label={ariaName(names) || t('core.component.timeline.label')}
       aria-busy={phase === 'loading' || undefined}
       data-autoid={autoId ? 'components-timeline-' + autoId : undefined}
       tabIndex={-1}

@@ -6,12 +6,12 @@ One icon by name. It is the way to use the icons of the library in your own mark
 import { SdIcon } from '@sdcorejs/react/modules/icon';
 
 <SdIcon name="calendar-days" />
-<SdIcon name="delete" size="sm" color="error" ariaLabel="Deleted" />;
+<SdIcon name="delete" size="sm" color="error" aria-label="Deleted" />;
 ```
 
 Icons come from Lucide. `name` accepts a Lucide name (`trash-2`) or a Material name (`delete`), so names from an Angular application keep working. A name without an icon draws a question mark.
 
-An icon is hidden from screen readers. Give it an `ariaLabel` when it is the only thing that says something.
+An icon is hidden from screen readers. Give it an `aria-label` when it is the only thing that says something.
 
 | Prop | Default | Meaning |
 | --- | --- | --- |

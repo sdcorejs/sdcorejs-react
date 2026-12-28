@@ -17,6 +17,7 @@ import {
 } from './entity-picker.adapter.js';
 import { PickerDialog, type PickerDialogRef } from './entity-picker-dialog.js';
 import type { SdEntityPickerModel, SdEntityPickerProps } from './entity-picker.types.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const nothing: readonly never[] = [];
 
@@ -184,8 +185,8 @@ export function SdEntityPicker<T extends object = Record<string, unknown>, TKey 
             aria-haspopup="dialog"
             aria-expanded={opened}
             aria-controls={opened ? id + '-picker' : undefined}
-            aria-label={props.ariaLabel || (!label ? placeholder || field.name : undefined)}
-            aria-labelledby={label && !props.ariaLabel ? id + '-label' : undefined}
+            aria-label={ariaName(props) || (!label ? placeholder || field.name : undefined)}
+            aria-labelledby={label && !ariaName(props) ? id + '-label' : undefined}
             aria-required={required}
             aria-readonly={readonly || undefined}
             aria-invalid={!!error}

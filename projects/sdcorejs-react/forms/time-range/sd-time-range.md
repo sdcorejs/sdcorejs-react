@@ -22,7 +22,7 @@ export function Shift() {
 }
 ```
 
-A fieldset groups the two [time editors](../time/sd-time.md) under a single name in useSdForm. Each endpoint retains its own invalid text until corrected, cleared or replaced by a different external value. Setting allowOpenEnded permits a lone endpoint unless required is true. Clearing both through the ref publishes one object with both endpoints set to null. Use the ref to focus the first field or inspect formControl. Viewed mode renders a summary. The showcase route is `/#time-range`.
+A fieldset groups the two [time editors](../time/sd-time.md) under a single name in useSdForm. Each endpoint retains its own invalid text until corrected, cleared or replaced by a different external value. Setting allowOpenEnded permits a lone endpoint unless required is true. The error of a missing or unfinished end shows when the focus leaves both editors. `form.reset()` drops text that is no time. Clearing both through the ref publishes one object with both endpoints set to null. Use the ref to focus the first field or inspect formControl. Viewed mode renders a summary. The showcase route is `/#time-range`.
 
 ## Source review
 

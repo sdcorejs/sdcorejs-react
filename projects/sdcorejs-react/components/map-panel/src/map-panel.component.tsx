@@ -48,6 +48,7 @@ import {
   mapPanelUnique,
   mapPanelVisibleItems,
 } from './map-panel.utils.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export interface SdMapPanelRef {
   /** Asks the adapter to show all markers. The round button does the same. */
@@ -79,6 +80,8 @@ export interface SdMapPanelProps<T = unknown> {
   /** Rows of at least 56 or 44 pixels. @defaultValue 'default' */
   density?: SdMapPanelDensity | null;
   /** Name of the list. @defaultValue "List" in the language of the user */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string | null;
   autoId?: string | null;
   /** Above the list, for example the filters of the application. */
@@ -173,7 +176,6 @@ export function SdMapPanel<T = unknown>({
   staleAfter,
   listWidth = LIST_WIDTH,
   density,
-  ariaLabel,
   autoId,
   toolbar,
   renderItem,
@@ -181,6 +183,7 @@ export function SdMapPanel<T = unknown>({
   renderEmpty,
   onSelect,
   onMapError,
+  ...names
 }: SdMapPanelProps<T>) {
   const { t, locale } = useSdI18n();
   const title = useId();
@@ -440,7 +443,7 @@ export function SdMapPanel<T = unknown>({
             ref={list}
             className="sd-map-panel__list"
             role="listbox"
-            aria-label={ariaLabel || t('core.component.map-panel.view.list')}
+            aria-label={ariaName(names) || t('core.component.map-panel.view.list')}
             onKeyDown={move}
           >
             {visible.map((item, index) => {

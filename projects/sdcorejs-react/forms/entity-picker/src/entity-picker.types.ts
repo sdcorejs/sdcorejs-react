@@ -67,6 +67,8 @@ export interface SdEntityPickerProps<T extends object = Record<string, unknown>,
   placeholder?: string | null;
   /** Title of the dialog. */
   modalTitle?: string | null;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   size?: Size;
   disabled?: FieldFlag;

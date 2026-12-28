@@ -1,7 +1,7 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (components/import-excel/src/import-excel.component), MIT.
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactNode, type Ref } from 'react';
 import type { Color } from '@sdcorejs/utils/models';
-import { useSdI18n } from '../../../core/index.js';
+import { useSdConfiguration, useSdI18n } from '../../../core/index.js';
 import type { I18nKey } from '../../../i18n/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { useSdExcel } from '../../../services/excel/index.js';
@@ -125,7 +125,7 @@ function Cell<T extends object>({
   item: SdImportExcelItem<T>;
   column: SdUploadExcelColumn<T>;
 }) {
-  const { locale } = useSdI18n();
+  const { format } = useSdConfiguration();
   const dates = useSdDateTime();
   const { field } = column;
   const value = cellOf(item.data, field);
@@ -138,7 +138,7 @@ function Cell<T extends object>({
   if (value === undefined || value === null || value === '') return null;
   switch (column.type) {
     case 'number':
-      return <>{cellNumber(locale).format(Number(value))}</>;
+      return <>{cellNumber(format.number).format(Number(value))}</>;
     case 'bool':
       return <input type="checkbox" checked={value === true} disabled readOnly aria-label={column.title} />;
     case 'date':

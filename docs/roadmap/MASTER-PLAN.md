@@ -1,6 +1,6 @@
 # SDCoreJS React development roadmap
 
-Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P07-RECONCILIATION.md). The development branch is `codex/core-react-roadmap`.
+Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/plans/react/) and [latest checkpoint](checkpoints/P09-REVIEW-FIXES.md). The development branch is `codex/core-react-roadmap`.
 
 | Phase | Description | Status | Completed | Remaining |
 | --- | --- | --- | ---: | ---: |
@@ -39,5 +39,7 @@ The [table rows checkpoint](checkpoints/P06-TABLE-ROWS.md) added tree rows, grou
 See the [alpha audit](ALPHA-AUDIT.md) for the first checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence.
 
 The [last check](checkpoints/P07-RECONCILIATION.md) settled every symbol of the inventory. 1,093 are verified, 387 belong to Angular only and have a reason, and two wait for the owner: `SdTable` and `SdTree`. The [manifest](../parity/angular-baseline.json) has the reasons, and the [component table](../angular-parity.md) the evidence.
+
+The [review before 1.0.0](checkpoints/P09-REVIEW-FIXES.md) found two blocking and 19 serious faults in the library, which are repaired.
 
 What is left belongs to the owner: the review of the table and the tree, the merge of the batches and the release of 1.0.0. To port later changes of Angular, diff `085d4788d..HEAD` there and follow [P08](PHASE-08-SYNC.md).

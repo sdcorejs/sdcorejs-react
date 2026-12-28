@@ -51,6 +51,8 @@ export interface SdSegmentedProps<T extends SdSegmentedValue = SdSegmentedValue>
   ref?: Ref<SdSegmentedRef<T>>;
   autoId?: string | null;
   label?: string | null;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string | null;
   size?: Size;
   color?: Color;

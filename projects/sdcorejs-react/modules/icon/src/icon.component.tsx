@@ -5,6 +5,7 @@ import type { LucideProps } from 'lucide-react';
 import type { SdIconSet } from '../../../utilities/models/index.js';
 import { findLucide, findMaterial } from '../../../components/icon/src/glyph.js';
 import { SD_ICON_CONFIGURATION } from '../../../components/icon/src/icon-config.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 /** Pixels of the icon sizes. */
 export const SD_ICON_SIZE_MAP: Readonly<Record<Size, number>> = { sm: 16, md: 20, lg: 24 };
@@ -23,6 +24,8 @@ export interface SdIconProps {
   /** Keep the stroke at the same width whatever the size of the icon. */
   absoluteStrokeWidth?: boolean | null;
   /** Name for screen readers. An icon without one is decorative and hidden from them. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string | null;
   className?: string;
   style?: CSSProperties;
@@ -43,7 +46,7 @@ export function SdIcon(props: SdIconProps) {
   const name = props.name?.trim();
   if (!name) return null;
   const { color, strokeWidth, absoluteStrokeWidth, className, style } = props;
-  const label = props.ariaLabel?.trim() || undefined;
+  const label = ariaName(props);
   const size = props.size?.trim() || 'md';
   const fontSet = props.fontSet || config.defaultFontSet;
   const lucide = fontSet === 'lucide' ? findLucide(name, config) : undefined;

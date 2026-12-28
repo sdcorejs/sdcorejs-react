@@ -7,6 +7,7 @@ import {
 } from '@sdcorejs/utils/models';
 import { safeViewLink } from '../../../forms/input/src/input.adapter.js';
 import { glyph } from '../../icon/src/glyph.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 type Text = string | null | undefined;
 /** Text, a promise, a subscribable that may emit again, or a function that returns one of them. */
@@ -28,6 +29,8 @@ export interface SdBreadcrumbProps {
   items?: readonly SdBreadcrumbItem[] | null;
   /** Longest trail before the middle folds into an ellipsis. At least 3, 5 by default. */
   maxItems?: number | string | null;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   /** Named icon or node between two items. */
   separator?: ReactNode;
@@ -89,10 +92,10 @@ const limit = (value: SdBreadcrumbProps['maxItems']) => {
 export function SdBreadcrumb({
   items,
   maxItems = 5,
-  ariaLabel = 'Breadcrumb',
   separator = 'chevron_right',
   renderItem,
   onItemActivate,
+  ...names
 }: SdBreadcrumbProps) {
   const source = items ?? none;
   const labels = useLabels(source);
@@ -127,7 +130,7 @@ export function SdBreadcrumb({
     </span>
   );
   return (
-    <nav className="sd-breadcrumb" aria-label={ariaLabel}>
+    <nav className="sd-breadcrumb" aria-label={ariaName(names) ?? 'Breadcrumb'}>
       <ol>
         {shown.map((item, index) => {
           const last = index === shown.length - 1;

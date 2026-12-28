@@ -442,7 +442,9 @@ Filters, sorting, tools and row commands open as sheets from the bottom. Back cl
 
 ### Current differences
 
-The adapter uses locale-aware number formatting, a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. Numbers align to the right unless the column sets `align`. A readable title is required for commands. Pass a cell render function for custom content.
+Numbers follow `format.number` of the [configuration](../../core/README.md), as in SdInputNumber: `1,234,567.89`, or `1.234.567,89` when you set it. The language does not change them. The line under the table says which rows are on screen, also when they are all there. The page size stays on offer as long as there are more rows than its smallest choice. The bar for selected rows stands under the rows, so the first tick does not move them. Another page, sort or filter starts at the first row, while a reload keeps the place.
+
+The table shows a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. Numbers align to the right unless the column sets `align`. A readable title is required for commands. Pass a cell render function for custom content.
 
 Where React differs from Angular `085d4788d` on purpose:
 

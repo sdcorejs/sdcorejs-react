@@ -489,6 +489,8 @@ $monospace: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, mo
 
 // #region order
 .sd-pattern-lines {
+  // The hidden text of a header scrolls with the table, not with the page.
+  position: relative;
   overflow-x: auto;
   table {
     width: 100%;
@@ -543,6 +545,7 @@ $monospace: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, mo
 
 // #region approval
 .sd-pattern-approval {
+  container: sd-pattern-approval / inline-size;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -599,8 +602,8 @@ $monospace: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, mo
     display: none;
     font-size: 13px;
   }
-  // On a phone the open request takes the place of the list.
-  @media (max-width: 767.98px) {
+  // Without room for both, the open request takes the place of the list.
+  @container sd-pattern-approval (max-width: 899.98px) {
     .sd-splitter__handle,
     &[data-open] .sd-splitter__panel:has(> .sd-pattern-approval__list),
     &:not([data-open]) .sd-splitter__panel:has(> .sd-pattern-approval__detail) {

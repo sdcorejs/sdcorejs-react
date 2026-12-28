@@ -7,6 +7,7 @@ import { EditThrottle } from '../../editor-engine/src/surface/edit-cadence.js';
 import { SdEditorSurface } from '../../editor-engine/src/surface/editor-surface.component.js';
 import { useSource } from '../../editor-engine/src/surface/use-source.js';
 import type { SdMiniEditorOption, SdMiniEditorProps } from './mini-editor.types.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 /** Between two changes for the application, in ms. */
 const SPAN = 500;
@@ -73,7 +74,7 @@ export function SdMiniEditor({ ref, ...props }: SdMiniEditorProps) {
         placeholder={option.placeholder}
         height={option.height}
         maxHeight={option.maxHeight}
-        label={props.ariaLabel}
+        label={ariaName(props)}
         mentionFeeds={enableMention ? mentionConfig?.feeds : undefined}
         onEngineReady={(ready) => {
           cadence.current?.cancel();

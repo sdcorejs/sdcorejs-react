@@ -51,6 +51,11 @@
   color: var(--sd-text-secondary, #475569);
 }
 
+// The portal of the list has the tokens of its field, on the background of Ant's popup.
+.sd-core.sd-selection-popup {
+  background: transparent;
+}
+
 .sd-selection__footer {
   &:empty {
     display: none;

@@ -4,6 +4,7 @@ import { useSdI18n } from '../../../core/index.js';
 import { SdUtilities } from '../../../utilities/extensions/index.js';
 import { GlyphCheck, GlyphCopy } from '../../icon/src/lucide.js';
 import { highlight, loadedPrism, loadPrism, type Piece } from './highlighter.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export type CodeLanguage = 'html' | 'typescript' | 'json' | 'css' | 'scss';
 
@@ -16,6 +17,8 @@ export interface SdCodeEditorProps {
   /** Shows the code without letting the user change it. */
   viewed?: boolean;
   /** Name for a screen reader. Defaults to the language. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   autoId?: string | null;
   /** With `json` it gets the parsed value, or the text as long as that is not valid JSON. */
@@ -74,13 +77,13 @@ export function SdCodeEditor({
   language = 'typescript',
   maxHeight = '500px',
   viewed,
-  ariaLabel,
   autoId,
   onModelChange,
   onTextChange,
   describedBy,
   invalid,
   required,
+  ...names
 }: SdCodeEditorProps) {
   const { t } = useSdI18n();
   const circular = t('core.component.code-editor.circular');
@@ -121,7 +124,7 @@ export function SdCodeEditor({
     timer.current = setTimeout(() => setCopied(false), 2000);
   }
 
-  const name = ariaLabel ?? language.toUpperCase();
+  const name = ariaName(names) ?? language.toUpperCase();
   return (
     <div className="sd-code-editor" data-viewed={!!viewed} data-autoid={autoId || undefined}>
       <div className="sd-code-editor__header">

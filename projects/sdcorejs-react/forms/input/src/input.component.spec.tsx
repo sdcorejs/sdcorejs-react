@@ -337,9 +337,14 @@ describe('SdInput', () => {
     await user.tab();
     expect(editor).toHaveAccessibleDescription('Please enter information');
     expect(editor).toHaveAttribute('aria-invalid', 'true');
+    // A text that may still become right is no error before the field is left.
     await user.type(editor, '1');
+    expect(editor).toHaveAccessibleDescription('Three digits');
+    await user.tab();
     expect(editor).toHaveAccessibleDescription('Minimum length: 3');
     await user.type(editor, '2a');
+    expect(editor).toHaveAccessibleDescription('Three digits');
+    await user.tab();
     expect(editor).toHaveAccessibleDescription('Digits');
     await user.type(editor, '4');
     expect(editor).toHaveAccessibleDescription('Maximum characters: 3');

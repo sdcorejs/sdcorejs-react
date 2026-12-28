@@ -309,7 +309,7 @@ export const VI_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
 
   // ---- Forms: time-range ----
   'core.form.time-range.required': 'Vui lòng nhập cả giờ bắt đầu và kết thúc',
-  'core.form.time-range.incomplete': 'Nhập đủ hai đầu hoặc bật khoảng thời gian mở',
+  'core.form.time-range.incomplete': 'Vui lòng nhập đủ giờ bắt đầu và giờ kết thúc',
   'core.form.time-range.range': 'Giờ bắt đầu không được sau giờ kết thúc',
   'core.form.time-range.invalid': 'Vui lòng nhập giờ hợp lệ theo định dạng HH:mm',
   'core.form.time-range.min': 'Các mốc giờ không được sớm hơn {min}',
