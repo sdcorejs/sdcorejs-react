@@ -38,13 +38,17 @@ export interface SdEntityPickerSelectedTemplateContext<T, TKey> {
 }
 
 export interface SdEntityPickerRef<T = unknown, TKey = string | number> {
+  /** The value and the state of the field, such as `invalid` and `touched`. */
   readonly formControl: SdFormControl<SdEntityPickerModel<TKey>>;
+  /** Moves the focus to the field. */
   focus(): void;
+  /** Opens the panel. */
   open(): void;
   /** Closes the dialog and keeps the value. */
   cancel(): void;
   /** What the Apply button does. */
   applySelection(): void;
+  /** Empties the field, as its button does. */
   clear(): void;
   /** Reads the page again, and the names that could not be found. */
   retry(): void;
@@ -59,21 +63,32 @@ export interface SdEntityPickerProps<T extends object = Record<string, unknown>,
       SdFormControlOptions<SdEntityPickerModel<TKey>>,
       'validationError' | 'requiredMessage' | 'empty' | 'disabled' | 'readonly' | 'required'
     > {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdEntityPickerRef<T, TKey>>;
   id?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
+  /** The label of the field. It also names the field for a screen reader. */
   label?: string;
+  /** A hint under the field. An error takes its place. */
   helperText?: string;
+  /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string | null;
   /** Title of the dialog. */
   modalTitle?: string | null;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
+  /** The height of the field. */
   size?: Size;
+  /** Locks the field and leaves it out of `form.value`. */
   disabled?: FieldFlag;
+  /** Shows the value in the field without editing. It stays in `form.value`. */
   readonly?: FieldFlag;
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required?: FieldFlag;
+  /** Shows an icon instead of the message under the field. */
   hideInlineError?: FieldFlag;
   /** Where the entities come from. Another provider is used from the next read on. */
   provider?: SdEntityPickerDataProvider<T, TKey> | null;
@@ -92,6 +107,7 @@ export interface SdEntityPickerProps<T extends object = Record<string, unknown>,
   /** Tells whether two keys are the same. Defaults to `Object.is`. */
   compareWith?: (left: TKey, right: TKey) => boolean;
   disabledEntity?: (item: T) => boolean;
+  /** Several values. The model is a list. */
   multiple?: FieldFlag;
   /** @defaultValue true */
   clearable?: FieldFlag;
@@ -101,7 +117,9 @@ export interface SdEntityPickerProps<T extends object = Record<string, unknown>,
   renderRow?: (item: T) => ReactNode;
   /** Below the table, for the entities that are picked in the dialog right now. */
   renderDetail?: (context: SdEntityPickerSelectedTemplateContext<T, TKey>) => ReactNode;
+  /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (model: SdEntityPickerModel<TKey>) => void;
+  /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
   onSdChange?: (model: SdEntityPickerModel<TKey>) => void;
   /** Shows an Add button in the dialog. Call `retry()` once the new entity is there. */
   onAdd?: () => void;

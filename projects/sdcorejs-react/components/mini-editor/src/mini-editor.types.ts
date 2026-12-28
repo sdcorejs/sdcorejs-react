@@ -51,6 +51,7 @@ export interface SdMiniEditorRef {
   getMentions(): SdMiniEditorMention[];
 }
 export interface SdMiniEditorProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdMiniEditorRef>;
   option?: SdMiniEditorOption;
   /** Another text than the one that the editor gave out last replaces the document. */
@@ -61,7 +62,9 @@ export interface SdMiniEditorProps {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
+  /** Locks it. */
   disabled?: boolean;
   onBlur?: (event: FocusEvent) => void;
   onFocus?: (event: FocusEvent) => void;

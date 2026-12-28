@@ -35,7 +35,7 @@ export function useOrderBulk(table: RefObject<SdTableRef<OrderDto> | null>) {
           action,
           targets,
           summary: {
-            done: action === 'confirm' ? 'Đã xác nhận' : 'Đã huỷ',
+            done: action === 'confirm' ? 'Đã xác nhận' : 'Đã hủy',
             total: results.length,
             failed: results
               .filter(({ ok }) => !ok)
@@ -82,14 +82,14 @@ export function useOrderBulk(table: RefObject<SdTableRef<OrderDto> | null>) {
       let reason: string;
       try {
         reason = await confirm.withInput(
-          `Huỷ ${items.length} đơn hàng đã chọn. Lý do được ghi vào từng đơn.`,
+          `Hủy ${items.length} đơn hàng đã chọn. Lý do được ghi vào từng đơn.`,
           {
-            title: 'Huỷ đơn hàng',
-            label: 'Lý do huỷ',
+            title: 'Hủy đơn hàng',
+            label: 'Lý do hủy',
             required: true,
             maxlength: 200,
-            yesTitle: 'Huỷ đơn',
-            noTitle: 'Không huỷ',
+            yesTitle: 'Hủy đơn',
+            noTitle: 'Không hủy',
             yesButtonColor: 'error',
           },
         );

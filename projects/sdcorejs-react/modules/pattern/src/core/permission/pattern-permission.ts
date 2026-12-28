@@ -53,7 +53,7 @@ export const PATTERN_ROLES: readonly {
   readonly description: string;
 }[] = [
   { value: 'admin', label: 'Quản trị', description: 'Toàn quyền' },
-  { value: 'staff', label: 'Nhân viên', description: 'Không xoá, không duyệt' },
+  { value: 'staff', label: 'Nhân viên', description: 'Không xóa, không duyệt' },
   { value: 'viewer', label: 'Chỉ xem', description: 'Chỉ xem danh sách và chi tiết' },
 ];
 

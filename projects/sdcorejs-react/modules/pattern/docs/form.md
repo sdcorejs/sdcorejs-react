@@ -85,7 +85,7 @@ export function GeneralInformationForm({ record, editing }: GeneralInformationFo
 }
 ```
 
-Trang tạo: Huỷ · Tạo sản phẩm ở `headerRight`, lưu lỗi thì focus field lỗi đầu tiên và gắn lỗi của API vào field, lưu xong sang chi tiết bằng `replace`:
+Trang tạo: Hủy · Tạo sản phẩm ở `headerRight`, lưu lỗi thì focus field lỗi đầu tiên và gắn lỗi của API vào field, lưu xong sang chi tiết bằng `replace`:
 
 <!-- @source features/product/pages/create.page.tsx -->
 ```tsx
@@ -123,7 +123,7 @@ export default function CreatePage() {
       backLink={list}
       headerRight={
         <div className="sd-pattern-actions">
-          <SdButton title="Huỷ" type="outline" autoId="product-cancel" onClick={() => go(list)} />
+          <SdButton title="Hủy" type="outline" autoId="product-cancel" onClick={() => go(list)} />
           <SdButton
             title="Tạo sản phẩm"
             prefixIcon="save"
@@ -144,7 +144,7 @@ export default function CreatePage() {
 }
 ```
 
-Trang cập nhật: mã bị khoá, thay đổi tính theo giá trị:
+Trang cập nhật: mã bị khóa, thay đổi tính theo giá trị:
 
 <!-- @source features/product/pages/update.page.tsx -->
 ```tsx
@@ -187,7 +187,7 @@ export default function UpdatePage({ product }: { product: ProductDto }) {
       backLink={detail}
       headerRight={
         <div className="sd-pattern-actions">
-          <SdButton title="Huỷ" type="outline" autoId="product-cancel" onClick={() => go(detail)} />
+          <SdButton title="Hủy" type="outline" autoId="product-cancel" onClick={() => go(detail)} />
           <SdButton
             title="Lưu"
             prefixIcon="save"
@@ -334,7 +334,7 @@ export function LinesForm({ record }: { record: RecordForm<OrderFormValue> }) {
                 Thành tiền (₫)
               </th>
               <th scope="col">
-                <span className="sd-pattern-hidden">Xoá dòng</span>
+                <span className="sd-pattern-hidden">Xóa dòng</span>
               </th>
             </tr>
           </thead>
@@ -361,7 +361,7 @@ export function LinesForm({ record }: { record: RecordForm<OrderFormValue> }) {
                       type="text"
                       color="error"
                       size="sm"
-                      tooltip="Xoá dòng"
+                      tooltip="Xóa dòng"
                       autoId={`order-line-${index}-remove`}
                       disabled={lines.lines.length === 1}
                       onClick={() => lines.remove(line.key)}
@@ -389,7 +389,7 @@ export function LinesForm({ record }: { record: RecordForm<OrderFormValue> }) {
 }
 ```
 
-Cùng dòng hàng dựng bằng `SdTable` (`/pattern/order/create?lines=table`): nút thêm dòng ở header cột thao tác (`command.header`), xoá dòng là command của bảng, số dòng và tổng tiền dưới bảng:
+Cùng dòng hàng dựng bằng `SdTable` (`/pattern/order/create?lines=table`): nút thêm dòng ở header cột thao tác (`command.header`), xóa dòng là command của bảng, số dòng và tổng tiền dưới bảng:
 
 <!-- @source features/order/components/lines-table-form.tsx -->
 ```tsx
@@ -525,7 +525,7 @@ export function LinesTableForm({ record }: { record: RecordForm<OrderFormValue> 
         header: () => <Add />,
         commands: [
           {
-            title: 'Xoá dòng',
+            title: 'Xóa dòng',
             icon: 'delete',
             color: 'error',
             disabled: () => latest.current.lines.length === 1,
@@ -555,7 +555,7 @@ export function LinesTableForm({ record }: { record: RecordForm<OrderFormValue> 
 
 ## Quy tắc
 
-- MUST đặt Huỷ (outline) và nút lưu (fill, primary) ở `headerRight` của `SdPageForm` (E3); không lặp nút lưu ở cuối thân.
+- MUST đặt Hủy (outline) và nút lưu (fill, primary) ở `headerRight` của `SdPageForm` (E3); không lặp nút lưu ở cuối thân.
 - SHOULD cho nút lưu icon `save`; trang tạo ghi rõ hành động ("Tạo đơn hàng"), trang cập nhật ghi "Lưu".
 - MUST đặt title "Tạo mới <entity>" hoặc "Cập nhật <entity> #<mã>" (E5).
 - MUST bảo vệ thay đổi chưa lưu bằng `useSdUnsavedChanges` (`useRecordForm` đã gọi). Gõ rồi sửa về như cũ không bị hỏi; đóng tab trình duyệt khi còn thay đổi có hộp thoại của trình duyệt.
@@ -564,15 +564,15 @@ export function LinesTableForm({ record }: { record: RecordForm<OrderFormValue> 
 - MUST ghi nhận giá trị vừa lưu (`draft.saved(value)`) trước khi điều hướng, sang chi tiết với `replace: true` để Back không quay lại form tạo mới.
 - MUST giữ giá trị của form ở một chỗ (`useRecordForm`); component `-form` không có state riêng cho giá trị.
 - MUST dùng `size="sm"` và `hideInlineError` cho field trong ô của bảng dòng, dù bảng là `<table>` hay `SdTable`; field trong ô không có label nhìn thấy được nên phải có `aria-label`, cột bắt buộc có `*` màu error sau title.
-- MUST đặt `key` cho mỗi dòng bằng ID của dòng, không bằng vị trí: xoá dòng giữa không làm giá trị của dòng dưới nhảy lên.
+- MUST đặt `key` cho mỗi dòng bằng ID của dòng, không bằng vị trí: xóa dòng giữa không làm giá trị của dòng dưới nhảy lên.
 - SHOULD dùng `toc` khi form có từ ba nhóm trở lên; mục lục lấy các `SdSection` có title, cả section nằm trong component `-form` con.
 - SHOULD giữ bản ghi một dòng (cài đặt) ở lại trang sau khi lưu: giá trị vừa lưu thành mốc so sánh mới, footer báo trạng thái lưu.
 
 ## Lỗi hay gặp
 
-- Coi mọi lần gõ là thay đổi: gõ rồi xoá vẫn bị hỏi khi rời trang. So giá trị hiện tại với giá trị đã lưu.
+- Coi mọi lần gõ là thay đổi: gõ rồi xóa vẫn bị hỏi khi rời trang. So giá trị hiện tại với giá trị đã lưu.
 - Bắt mọi lỗi lưu rồi báo chung "Không thể lưu": lỗi theo field của API mất chỗ hiện.
 - Điều hướng sau khi lưu mà chưa ghi nhận giá trị đã lưu: người dùng bị hỏi "Rời trang khi chưa lưu?" ngay sau khi lưu xong.
 - Bấm Lưu liên tiếp tạo hai request: chặn bằng cờ trong hàm lưu và trạng thái `loading` của nút.
-- Đọc `form.invalid` khi vẽ để khoá nút Lưu: `SdForm` không báo cho component khi field đổi. Để nút luôn bấm được, kiểm tra trong hàm lưu.
-- Để field trong ô bảng ở cỡ `md` và lỗi hiện dưới field: ô số và select cao khác nhau, dòng có lỗi cao hơn các dòng khác, cột thành tiền và nút xoá lệch dòng.
+- Đọc `form.invalid` khi vẽ để khóa nút Lưu: `SdForm` không báo cho component khi field đổi. Để nút luôn bấm được, kiểm tra trong hàm lưu.
+- Để field trong ô bảng ở cỡ `md` và lỗi hiện dưới field: ô số và select cao khác nhau, dòng có lỗi cao hơn các dòng khác, cột thành tiền và nút xóa lệch dòng.

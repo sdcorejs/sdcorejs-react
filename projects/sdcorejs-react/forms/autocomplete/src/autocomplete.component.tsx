@@ -116,6 +116,7 @@ export function SdAutocomplete<T = unknown>({ ref, ...props }: SdAutocompletePro
   const actions = useSelectionActions({
     id,
     empty: options.length === 0,
+    searching: !!query,
     open,
     disabled: field.disabled,
     source,

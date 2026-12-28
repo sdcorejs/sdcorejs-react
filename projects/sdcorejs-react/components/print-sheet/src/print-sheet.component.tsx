@@ -64,6 +64,7 @@ export interface SdPrintSheetRef {
   print(): Promise<void>;
 }
 export interface SdPrintSheetProps<T = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdPrintSheetRef>;
   /** Without it the sheet keeps the paper. An unknown id is A4. @defaultValue 'A4' */
   paper?: SdPaperId | SdPaper;
@@ -93,8 +94,11 @@ export interface SdPrintSheetProps<T = unknown> {
   hideToolbar?: boolean;
   /** Own controls, in front of the print button. */
   toolbar?: ReactNode;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
+  /** A class on the outer element. */
   className?: string;
+  /** Styles on the outer element. */
   style?: CSSProperties;
   /** The document. */
   children?: ReactNode;
@@ -389,7 +393,7 @@ export function SdPrintSheet<T = unknown>(props: SdPrintSheetProps<T>) {
               <SdButton
                 type="fill"
                 color="primary"
-                size="md"
+                size="sm"
                 prefixIcon="print"
                 title={
                   labels

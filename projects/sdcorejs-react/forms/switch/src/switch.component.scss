@@ -4,7 +4,8 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 28px;
+    // As high as SdCheckbox, so that the two stay in line in one row.
+    min-height: var(--sd-control-height-md, 36px);
     label {
       cursor: pointer;
     }
@@ -28,7 +29,7 @@
   }
   // The same as the label of a text field, since both stand beside each other in a form that is only read.
   .sd-view-label {
-    margin-bottom: 10px;
+    margin-bottom: 4px;
     color: var(--sd-text, #14202e);
     font-size: 13px;
     font-weight: 500;
@@ -41,5 +42,29 @@
   &__error {
     font-size: 13px;
     line-height: 18px;
+  }
+  // Windows contrast themes drop the fill, which is all that tells on from off.
+  @media (forced-colors: active) {
+    button[role='switch'] {
+      border: 1px solid ButtonText;
+      &[aria-checked='true'] {
+        forced-color-adjust: none;
+        border-color: Highlight;
+        background: Highlight;
+        .ant-switch-handle::before {
+          background: HighlightText;
+        }
+      }
+      .ant-switch-handle::before {
+        forced-color-adjust: none;
+        background: ButtonText;
+      }
+      &:disabled {
+        border-color: GrayText;
+        &[aria-checked='true'] {
+          background: GrayText;
+        }
+      }
+    }
   }
 }

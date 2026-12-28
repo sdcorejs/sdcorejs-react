@@ -112,19 +112,28 @@ export function useSdForm({ appearance }: ISdFormConfiguration = {}): SdForm {
 }
 
 export interface SdFormControlOptions<T> {
+  /** The value. The parent owns it and passes the new one after `onModelChange`. */
   model?: T | null;
+  /** The form from `useSdForm()` that reads and checks the field. The field needs a `name` in it. */
   form?: SdForm | null;
+  /** The key of the field in `form.value`. */
   name?: string | null;
+  /** Locks the field and leaves it out of `form.value`. */
   disabled?: boolean;
+  /** Shows the value in the field without editing. It stays in `form.value`. */
   readonly?: boolean;
+  /** `true` shows the value as text. `inline` shows text that becomes a field when it is pressed. */
   viewed?: SdViewedInput;
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required?: boolean;
   /** Control-specific emptiness such as an unselected radio group. */
   empty?: boolean;
   requiredMessage?: string;
   /** Synchronous length, pattern or control-specific failure. */
   validationError?: string;
+  /** An error from outside, such as from the server. The field is not valid as long as it is set. */
   inlineError?: string | null;
+  /** Your own rule. Return a message, or an empty string when the value is good. It can be asynchronous. */
   validator?: SdCustomValidator<T>;
   /**
    * The error belongs to text that may still become a value, such as `08:`. It counts for the form at once, but it
@@ -201,7 +210,17 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
     };
   }, [job]);
 
-  const result = job && resolution?.job === job ? resolution : undefined;
+  const settled = job && resolution?.job === job ? resolution : undefined;
+  // A validator written in the JSX is another function at each render. Its last answer for the same value stays until
+  // the new one is there, so that a message does not blink.
+  const result =
+    settled ??
+    (job &&
+    resolution &&
+    Object.is(resolution.job.value, job.value) &&
+    resolution.job.revision === job.revision
+      ? resolution
+      : undefined);
   const errorMessage =
     syncError ||
     (result?.failed
@@ -218,7 +237,7 @@ export function useFormControlState<T>(options: SdFormControlOptions<T>, locked:
     touched,
     dirty,
     invalid: !!errorMessage,
-    pending: !!job && !result,
+    pending: !!job && !settled,
     errorMessage,
     visibleErrorMessage: (touched || dirty) && !waits ? errorMessage : undefined,
     markAsTouched() {

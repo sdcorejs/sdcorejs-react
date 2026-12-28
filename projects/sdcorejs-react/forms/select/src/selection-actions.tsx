@@ -7,6 +7,8 @@ interface ActionOptions {
   id: string;
   open: boolean;
   empty: boolean;
+  /** There is text in the search, so an empty list does not mean that there are no choices. */
+  searching: boolean;
   disabled: boolean;
   focus: () => void;
   close: () => void;
@@ -23,6 +25,7 @@ export function useSelectionActions({
   id,
   open,
   empty,
+  searching,
   disabled,
   focus,
   close,
@@ -128,7 +131,7 @@ export function useSelectionActions({
   ) : error ? (
     <span aria-hidden="true" />
   ) : (
-    t('core.component.data-state.empty.title')
+    t(searching ? 'core.form.select.no-results' : 'core.component.data-state.empty.title')
   );
   return { popup, hasFocus, onKeyDownCapture, notFoundContent, closedError: !open && error };
 }

@@ -150,7 +150,7 @@ it('stays open across keyboard selection and clear, then returns focus on Escape
   expect(cell(9)).toHaveAttribute('aria-pressed', 'true');
   await user.keyboard('{ArrowDown}');
   expect(cell(16)).toHaveFocus();
-  await user.click(screen.getByRole('button', { name: 'Xoá hết' }));
+  await user.click(screen.getByRole('button', { name: 'Xóa hết' }));
   expect(cell(12)).toHaveAttribute('aria-pressed', 'true');
   expect(send).toHaveBeenLastCalledWith(['2026/03/12']);
   expect(send).toHaveBeenCalledTimes(2);
@@ -272,7 +272,7 @@ it('keeps the dialog inside the focus boundary until Done, including a dirty inc
   expect(screen.queryByRole('alert')).toBeNull();
   const done = screen.getByRole('button', { name: 'Xong' });
   expect(done).toHaveAttribute('data-autoid', 'components-button-forms-chip-calendar-duty-done');
-  expect(screen.getByRole('button', { name: 'Xoá hết' })).toHaveAttribute(
+  expect(screen.getByRole('button', { name: 'Xóa hết' })).toHaveAttribute(
     'data-autoid',
     'components-button-forms-chip-calendar-duty-clear-all',
   );

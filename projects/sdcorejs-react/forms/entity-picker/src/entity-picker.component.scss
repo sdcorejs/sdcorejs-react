@@ -37,8 +37,20 @@
       border-color: var(--sd-control-border-disabled, var(--sd-border));
       background: var(--sd-control-bg-disabled, var(--sd-surface-muted));
     }
+    // The clear button lies before the search icon, which stays where it is in a field without a value.
     .sd-input__clear {
-      margin-inline-end: 4px;
+      --sd-entity-clear: 26px;
+      width: var(--sd-entity-clear);
+      margin-inline: calc(-31px - var(--sd-entity-clear)) 31px;
+      @media (pointer: coarse) {
+        --sd-entity-clear: 32px;
+      }
+    }
+    &:has(> .sd-input__clear) .sd-entity-picker__icon {
+      margin-inline-start: 26px;
+      @media (pointer: coarse) {
+        margin-inline-start: 32px;
+      }
     }
   }
   &__trigger {
@@ -50,20 +62,23 @@
     gap: 8px;
     min-width: 0;
     min-height: calc(var(--sd-input-height) - 2px);
-    padding: 4px 10px;
+    padding: 4px 9px 4px 10px;
     font: inherit;
     line-height: 20px;
     cursor: pointer;
     &:disabled {
-      color: var(--sd-text-disabled, var(--sd-text-secondary));
+      color: var(--sd-disabled-text);
       cursor: not-allowed;
     }
     &[aria-readonly='true'] {
       cursor: default;
     }
   }
-  [data-size='sm'] &__trigger {
-    padding-inline: 8px;
+  &[data-size='sm'] &__trigger {
+    padding: 3px 9px 3px 8px;
+  }
+  &[data-size='lg'] &__trigger {
+    font-size: 16px;
   }
   &__value,
   &__placeholder {
@@ -110,7 +125,7 @@
       color: var(--sd-text-secondary, #475569);
     }
   }
-  [data-size='sm'] &__chip {
+  &[data-size='sm'] &__chip {
     height: 20px;
     padding-block: 0;
   }

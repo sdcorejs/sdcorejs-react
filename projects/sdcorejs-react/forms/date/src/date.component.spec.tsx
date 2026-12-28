@@ -437,3 +437,22 @@ it('normalizes bare attributes consistently with the other calendars', () => {
   rerender(<SdDate disabled="" label="Day" />);
   expect(input).toBeDisabled();
 });
+
+it('submits the form with Enter, after the text became a date', async () => {
+  const user = userEvent.setup();
+  const events: string[] = [];
+  render(
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        events.push('submit');
+      }}
+    >
+      <Example onSdChange={(value) => events.push(String(value))} />
+      <button>Save</button>
+    </form>,
+  );
+  await user.clear(box());
+  await user.type(box(), '20112026{Enter}');
+  expect(events).toEqual(['2026/11/20', 'submit']);
+});

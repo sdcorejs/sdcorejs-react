@@ -1,18 +1,15 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (components/preview/src/preview-pdf), MIT.
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from 'pdfjs-dist';
+import { SD_PREVIEW_PDF_CONFIGURATION } from './pdf-configuration.js';
 import { explain, isLoader, keyOf, loadPdfjs, readOutline, readSource, type Pdfjs } from './pdf-engine.js';
 import type {
   PdfErrorEvent,
   PdfMeta,
   PdfOutlineItem,
   PdfSource,
-  SdPreviewPdfConfiguration,
   SdPreviewPdfProps,
 } from './preview-pdf.types.js';
-
-/** Where the files of `pdfjs-dist` are, for every PDF viewer below. */
-export const SD_PREVIEW_PDF_CONFIGURATION = createContext<SdPreviewPdfConfiguration>({});
 
 /** Times a loader is asked again after the network failed. */
 export const renewals = 2;

@@ -288,6 +288,11 @@
   contain: paint;
   cursor: pointer;
 
+  @media (hover: hover) and (pointer: fine) {
+    column-gap: 0;
+    padding-inline-end: 12px;
+  }
+
   &:hover {
     border-color: var(--sd-kanban-card-hover-border, var(--sd-border-strong));
   }
@@ -395,8 +400,15 @@
   grid-area: tools;
   cursor: default;
 
-  // With a mouse, the menu is there when the pointer or the focus is.
+  // With a mouse, the menu is there when the pointer or the focus is. It lies over the text, which has the whole width.
   @media (hover: hover) and (pointer: fine) {
+    position: absolute;
+    // Without an area the place counts from the edge of the card.
+    grid-area: auto;
+    inset-block-start: 7px;
+    inset-inline-end: 7px;
+    border-radius: 6px;
+    background: var(--sd-surface);
     opacity: 0;
     transition: opacity 120ms ease;
 

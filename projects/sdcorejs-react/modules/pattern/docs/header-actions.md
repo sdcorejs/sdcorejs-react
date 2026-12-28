@@ -291,7 +291,7 @@ export function useOrderBulk(table: RefObject<SdTableRef<OrderDto> | null>) {
           action,
           targets,
           summary: {
-            done: action === 'confirm' ? 'Đã xác nhận' : 'Đã huỷ',
+            done: action === 'confirm' ? 'Đã xác nhận' : 'Đã hủy',
             total: results.length,
             failed: results
               .filter(({ ok }) => !ok)
@@ -338,14 +338,14 @@ export function useOrderBulk(table: RefObject<SdTableRef<OrderDto> | null>) {
       let reason: string;
       try {
         reason = await confirm.withInput(
-          `Huỷ ${items.length} đơn hàng đã chọn. Lý do được ghi vào từng đơn.`,
+          `Hủy ${items.length} đơn hàng đã chọn. Lý do được ghi vào từng đơn.`,
           {
-            title: 'Huỷ đơn hàng',
-            label: 'Lý do huỷ',
+            title: 'Hủy đơn hàng',
+            label: 'Lý do hủy',
             required: true,
             maxlength: 200,
-            yesTitle: 'Huỷ đơn',
-            noTitle: 'Không huỷ',
+            yesTitle: 'Hủy đơn',
+            noTitle: 'Không hủy',
             yesButtonColor: 'error',
           },
         );
@@ -423,7 +423,7 @@ export function BulkResult({ result: { done, total, failed }, onRetry, onDismiss
 - MUST tối đa ba tác vụ cấp ngoài trong mỗi vùng; từ bốn tác vụ, giữ hai tác vụ ưu tiên và gom từ tác vụ thứ ba vào "Thao tác khác".
 - MUST dùng "Cập nhật <entity>", không dùng "Chỉnh sửa" (E5); nút cập nhật có icon `edit`.
 - MUST kiểm tra quyền cho từng tác vụ và cho menu: `SdPermission` quanh nút, `hasPermission(...) &&` trước từng `SdButtonItem`. Không có menu rỗng khi mọi tác vụ con bị ẩn.
-- MUST hỏi xác nhận trước Xoá, Duyệt, Từ chối và mọi tác vụ đổi trạng thái, cả từng bản ghi lẫn hàng loạt; Từ chối và Huỷ bắt buộc lý do (E13).
+- MUST hỏi xác nhận trước Xóa, Duyệt, Từ chối và mọi tác vụ đổi trạng thái, cả từng bản ghi lẫn hàng loạt; Từ chối và Hủy bắt buộc lý do (E13).
 - MUST báo kết quả hàng loạt theo từng bản ghi: "Đã xác nhận 8/10. 2 đơn lỗi.", giữ dòng lỗi đang chọn, có "Thử lại phần lỗi".
 - MUST chặn bấm lặp khi tác vụ đang chạy (`disabled`, `loading`).
 

@@ -7,6 +7,7 @@ export interface SdScrollRef {
 }
 
 export interface SdScrollProps extends HTMLAttributes<HTMLDivElement> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdScrollRef>;
 }
 

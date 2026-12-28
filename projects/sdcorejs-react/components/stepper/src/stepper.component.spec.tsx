@@ -24,6 +24,13 @@ function Wizard({ invalid = false, ...props }: SdStepperProps & { invalid?: bool
   );
 }
 
+it('marks the finished steps of a vertical stepper for its line', () => {
+  const { container } = render(<Wizard orientation="vertical" selectedIndex={2} />);
+  expect(
+    [...container.querySelectorAll<HTMLElement>('.sd-stepper__item')].map((item) => item.dataset.done),
+  ).toEqual(['true', 'true', 'false', 'false']);
+});
+
 it('blocks a linear stepper until earlier steps are complete or optional', async () => {
   const user = userEvent.setup();
   const ref = createRef<SdStepperRef>();

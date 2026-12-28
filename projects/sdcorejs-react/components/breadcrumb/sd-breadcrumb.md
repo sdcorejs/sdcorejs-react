@@ -24,7 +24,7 @@ Without `event.preventDefault()` the link loads its address. The handler also re
 
 A label can be text, a promise, a subscribable or a function that returns one of them. An item appears when its label is ready. A failed label leaves its item out. Keep the `items` array stable between renders so async labels are not requested again.
 
-A trail longer than `maxItems` keeps the first item and the last ones, with an ellipsis between them. The current page keeps its full name longest on a narrow screen.
+A trail longer than `maxItems` keeps the first item and the last ones, with a button "…" between them. A press shows every level. On a narrow screen the trail goes on in a second line, and only a long name is cut. The name of the list for a screen reader is "Đường dẫn" in the language of the page, until you set `aria-label`.
 
 ## Contract
 

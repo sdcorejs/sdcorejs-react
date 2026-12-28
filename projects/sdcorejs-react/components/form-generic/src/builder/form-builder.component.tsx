@@ -54,6 +54,7 @@ export interface SdFormBuilderRef {
   getSchema(): SdFormGenericSchema;
 }
 export interface SdFormBuilderProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdFormBuilderRef>;
   /**
    * The form to edit. Another object with other content is another form: the history and the selection start again. The

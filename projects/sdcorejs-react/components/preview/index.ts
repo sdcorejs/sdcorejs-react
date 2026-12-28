@@ -10,7 +10,7 @@ export type {
 export { SdPreviewVideo } from './src/preview-video.component.js';
 export type { SdPreviewVideoProps, SdPreviewVideoStatus } from './src/preview-video.component.js';
 export { SdPreviewPdf } from './src/pdf/preview-pdf.component.js';
-export { SD_PREVIEW_PDF_CONFIGURATION } from './src/pdf/use-pdf-document.js';
+export { SD_PREVIEW_PDF_CONFIGURATION } from './src/pdf/pdf-configuration.js';
 export type {
   PdfErrorEvent,
   PdfErrorReason,

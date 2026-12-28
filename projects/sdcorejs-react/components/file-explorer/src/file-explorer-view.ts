@@ -50,7 +50,7 @@ export interface ExplorerState<T> {
     error?: unknown;
   } | null;
   view: SdFileExplorerView;
-  /** Less than 720 pixels wide. */
+  /** Less than 800 pixels wide. */
   compact: boolean;
   treeOpen: boolean;
   selected: ReadonlySet<string>;

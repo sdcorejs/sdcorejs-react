@@ -11,10 +11,15 @@ export const drawerStyles = {
 };
 
 export interface OverlayRef {
+  /** It is open. */
   readonly isOpened: boolean;
+  /** Opens it. */
   open(): void;
+  /** Closes it, after `beforeClose` agreed. */
   close(): void;
+  /** Asks `beforeClose` and closes. The promise tells whether it closed. */
   requestClose(): Promise<boolean>;
+  /** Closes without asking `beforeClose`. */
   forceClose(): void;
 }
 export type Classes = string | readonly string[] | Record<string, boolean> | null;
@@ -28,19 +33,26 @@ export function names(classes?: Classes) {
     .join(' ');
 }
 export interface OverlayProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<OverlayRef>;
   open?: boolean;
+  /** It wants to open or close. Store the value and pass it back as `open`. */
   onOpenChange?: (open: boolean) => void;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   title?: string | null;
   /** Name for a screen reader when there is no title. Defaults to a translated "Dialog". */
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string | null;
+  /** Leaves out the button that closes. */
   hideClose?: boolean;
   disableBackdropClose?: boolean;
+  /** Return `false` to stay open, for example when there are changes that are not saved. */
   beforeClose?: () => boolean | Promise<boolean>;
+  /** It is closed. */
   onClosed?: () => void;
+  /** The question before closing failed. It stays open. */
   onCloseError?: (error: unknown) => void;
   children?: ReactNode;
   /**

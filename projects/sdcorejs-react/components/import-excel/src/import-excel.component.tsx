@@ -43,6 +43,7 @@ export type SdImportExcelFilter = 'ALL' | ImportStatus;
 export interface SdImportExcelRef {
   /** Shows the dialog without the rows of an earlier file. */
   open(): void;
+  /** Closes it. */
   close(): void;
   /** Lets the user pick a file and checks its rows. */
   upload(): Promise<void>;
@@ -58,9 +59,12 @@ export interface SdImportExcelRef {
 }
 
 export interface SdImportExcelProps<T extends object = Record<string, unknown>> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdImportExcelRef>;
   option: SdImportExcelOption<T>;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
+  /** It is closed. */
   onClosed?: () => void;
 }
 

@@ -7,19 +7,24 @@ import { resolveOperator, resolveOptions } from './operator-adapter.js';
 
 export type SdOperatorSize = 'xs' | 'sm' | 'md';
 export interface SdOperatorRef {
+  /** Opens it. */
   open(): void;
+  /** Moves the focus to it. */
   focus(): void;
   select(value: Operator): void;
 }
 export interface SdOperatorProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdOperatorRef>;
   model?: Operator;
   operators?: readonly Operator[];
+  /** Locks it. */
   disabled?: boolean;
   readonly?: boolean;
   active?: boolean;
   size?: SdOperatorSize | null;
   showCode?: boolean;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   onModelChange?: (value: Operator | undefined) => void;
   /** Runs on explicit menu choices including a repeated selection. */

@@ -21,7 +21,7 @@ notify.info('Tệp đã sẵn sàng', { actionLabel: 'Tải xuống', onAction: 
 | `actionLabel`, `onAction` | No action. The message closes with the action, and one click runs it once. |
 | `iconShape` | `defaultShape` of `SdIconProvider`, else `square` |
 
-Warnings and errors within half a second of each other become one message without repeated text. The options of the last call apply. Up to five messages show at once, and a new one replaces the oldest.
+Warnings and errors within half a second of each other become one message without repeated text. The options of the last call apply. Up to five messages show at once, and a new one replaces the oldest. When they need more room than the window has, they scroll.
 
 The time stops while the pointer or the keyboard focus is on a message. Closing a message with the keyboard returns the focus to where it was.
 

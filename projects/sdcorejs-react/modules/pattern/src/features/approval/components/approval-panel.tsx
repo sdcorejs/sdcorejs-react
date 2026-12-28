@@ -8,6 +8,7 @@ import { SdHref } from '../../../../../../directives/index.js';
 import { sdEmpty, useSdFormat } from '../../../../../../pipes/index.js';
 import { useSdConfirm } from '../../../../../../services/confirm/index.js';
 import { useSdNotify } from '../../../../../../services/notify/index.js';
+import { SdIcon } from '../../../../../icon/index.js';
 import { SdPermission } from '../../../../../permission/index.js';
 import { useApiService } from '../../../core/pattern-runtime.js';
 import { RECORD_TIMEOUT, recordOf } from '../../../core/routing/pattern-record.js';
@@ -108,7 +109,7 @@ function Request({ item, busy, onChange }: RequestProps) {
         <div className="sd-pattern-two-lines">
           {/* On a phone the request takes the place of the list. */}
           <SdHref className="sd-pattern-approval__back sd-pattern-link" url={href(['approval'])}>
-            ← Danh sách
+            <SdIcon name="arrow_back" /> Danh sách
           </SdHref>
           <div className="sd-pattern-actions">
             <div className="sd-pattern-approval__title" role="heading" aria-level={2}>

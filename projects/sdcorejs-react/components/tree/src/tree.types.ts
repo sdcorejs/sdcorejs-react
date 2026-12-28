@@ -157,6 +157,10 @@ interface TreeInputs<T> {
   itemTemplate?: SdTreeItemTemplate<T> | null;
   /** Replaces the text of a tree without rows. Replaces Angular's sdTreeEmptyDef template. */
   emptyTemplate?: ((context: SdTreeEmptyContext) => ReactNode) | null;
+  /** Names the tree for assistive technology. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
+  ariaLabel?: string | null;
   selectable?: boolean;
   showLines?: boolean;
   /**
@@ -226,7 +230,9 @@ export type SdTreeProps<T = unknown> = TreeInputs<T> & {
   onSelectChange?: (event: SdTreeSelectionEvent<T>) => void;
   onExpandChange?: (event: SdTreeToggleEvent<T>) => void;
   onCollapseChange?: (event: SdTreeToggleEvent<T>) => void;
+  /** The data could not be loaded. */
   onLoadError?: (event: SdTreeLoadErrorEvent<T>) => void;
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdTreeRef>;
 } & (
     | { items?: SdTreeDataSource<SdTreeItemStatic<T>>; tree?: SdTreeStaticOption }

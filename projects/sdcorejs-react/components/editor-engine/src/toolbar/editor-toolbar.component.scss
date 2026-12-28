@@ -115,7 +115,8 @@
 
 .sd-editor-toolbar__form {
   position: absolute;
-  inset-inline-end: 0;
+  // Under the tool that opened it, as far as there is room.
+  inset-inline-start: clamp(0px, var(--sd-editor-form-start, 100%), 100% - min(360px, 100%));
   top: 100%;
   z-index: 40;
   box-sizing: border-box;

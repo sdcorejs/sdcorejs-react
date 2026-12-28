@@ -585,6 +585,8 @@ describe('selection', () => {
     await user.click(box('Select all visible files (1)'));
     const band = screen.getByRole('group', { name: 'File selection' });
     expect(band).toHaveTextContent('1 file selected');
+    // Below the files, so the row under the mouse stays there after the first tick.
+    expect(row('Plan.docx').compareDocumentPosition(band)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(within(band).queryByRole('button', { name: 'Hidden' })).toBeNull();
     await user.click(within(band).getByRole('button', { name: 'Approve' }));
     expect(approve.mock.calls[0]![0].map(({ id }: Item) => id)).toEqual(['plan']);

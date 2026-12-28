@@ -33,7 +33,14 @@ export interface SdModalProps extends Omit<OverlayProps, 'title'> {
   closeOnNavigation?: boolean;
 }
 // Fixed widths keep a form readable on a wide screen. The dialog still shrinks on a narrow one.
-const widths: Record<string, string> = { sx: '400px', sm: '520px', md: '720px', lg: '960px' };
+// `sx` is the name in Angular.
+const widths: Record<string, string> = {
+  xs: '400px',
+  sx: '400px',
+  sm: '520px',
+  md: '720px',
+  lg: '960px',
+};
 
 /** Render a guarded modal or bottom sheet. */
 export function SdModal({ ref, ...props }: SdModalProps) {

@@ -15,6 +15,7 @@ export interface SdPreviewVideoProps {
   /** Names the video and the file that is saved. */
   fileName?: string | null;
   downloadable?: boolean;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   onDownload?: (event: { fileName: string }) => void;
   /** Without an error of the browser when the address is not safe. */
@@ -77,6 +78,9 @@ export function SdPreviewVideo({
               onLoadError?.(error);
             }}
           />
+        )}
+        {status === 'empty' && (
+          <div className="sd-preview-video__empty">{t('core.component.preview-video.empty')}</div>
         )}
         {status === 'error' && (
           <div className="sd-preview-video__error" role="alert">

@@ -4,7 +4,7 @@
 
   // The value of a number comes from SdView. In a form it looks like the other fields.
   .sd-view__label {
-    margin-bottom: 10px;
+    margin-bottom: 4px;
     color: var(--sd-text);
     font-weight: 500;
   }
@@ -12,27 +12,29 @@
     font-weight: 400;
   }
 
+  // The fields, the groups and the text of a page start at one edge.
   &__grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 16px;
   }
 
   &__cell {
     min-width: 0;
-    padding: 8px;
+    padding-block: 8px;
 
     &[data-kind='group'] {
-      padding: 16px 0 0;
+      padding-block: 16px 0;
     }
   }
 
-  // The gutter of a group and of its cells together line up with the header of the section.
+  // In line with the header of the section.
   .sd-section__body > &__grid {
-    padding: 8px 8px 12px;
+    padding: 8px 16px 12px;
   }
 
   &__description {
-    padding: 8px 8px 0;
+    padding-block-start: 8px;
     color: var(--sd-text-secondary);
     font-size: 14px;
     line-height: 20px;

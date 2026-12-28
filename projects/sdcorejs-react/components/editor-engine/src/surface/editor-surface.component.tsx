@@ -18,6 +18,7 @@ export interface SdEditorSurfaceRef {
 }
 
 export interface SdEditorSurfaceProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdEditorSurfaceRef>;
   /** Another text than the last one replaces the document. Changes of the user come out of `onChange`. */
   content?: string;
@@ -25,6 +26,7 @@ export interface SdEditorSurfaceProps {
   /** `compact` has a short toolbar. It does not change what the document can hold. */
   variant?: 'full' | 'compact';
   editable?: boolean;
+  /** Locks it. */
   disabled?: boolean;
   readonly?: boolean;
   placeholder?: string;

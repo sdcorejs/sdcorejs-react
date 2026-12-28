@@ -41,6 +41,13 @@
     overscroll-behavior: contain;
     padding: 4px 20px 16px;
   }
+  // Without a title the content starts under the close button.
+  .ant-modal-container:not(:has(> .ant-modal-header)) > .ant-modal-body {
+    padding-block-start: 20px;
+  }
+  .ant-modal-container:has(> .ant-modal-close):not(:has(> .ant-modal-header)) > .ant-modal-body {
+    padding-block-start: 52px;
+  }
   .ant-modal-footer {
     flex: none;
     margin: 0;

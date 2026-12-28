@@ -112,10 +112,11 @@ import {
   LogOut,
   Mail,
   Maximize,
+  Maximize2,
   Megaphone,
   Menu,
   MessageSquare,
-  Minimize,
+  Minimize2,
   Minus,
   Moon,
   MousePointerClick,
@@ -192,10 +193,13 @@ import {
 import type { CSSProperties } from 'react';
 
 export interface SdGlyphProps {
+  /** A class on the outer element. */
   className?: string;
+  /** Styles on the outer element. */
   style?: CSSProperties;
   /** Decorative by default. Pass `aria-label` when the icon alone carries meaning. */
   'aria-hidden'?: boolean | 'true' | 'false';
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
 }
 
@@ -342,7 +346,9 @@ export const GlyphListOrdered = /*#__PURE__*/ sdGlyph(ListOrdered, 'list-ordered
 export const GlyphListRestart = /*#__PURE__*/ sdGlyph(ListRestart, 'list-restart');
 export const GlyphLockKeyhole = /*#__PURE__*/ sdGlyph(LockKeyhole, 'lock-keyhole');
 export const GlyphMaximize = /*#__PURE__*/ sdGlyph(Maximize, 'maximize');
-export const GlyphMinimize = /*#__PURE__*/ sdGlyph(Minimize, 'minimize');
+// Two arrows. The corners of `maximize` look like those of `scan`, which fits a picture into its frame.
+export const GlyphMaximize2 = /*#__PURE__*/ sdGlyph(Maximize2, 'maximize-2');
+export const GlyphMinimize2 = /*#__PURE__*/ sdGlyph(Minimize2, 'minimize-2');
 export const GlyphNetwork = /*#__PURE__*/ sdGlyph(Network, 'network');
 export const GlyphPanelRightClose = /*#__PURE__*/ sdGlyph(PanelRightClose, 'panel-right-close');
 export const GlyphPanelRightOpen = /*#__PURE__*/ sdGlyph(PanelRightOpen, 'panel-right-open');

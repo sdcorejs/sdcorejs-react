@@ -70,9 +70,10 @@
     color: var(--sd-text-tertiary, #5f6e82);
     pointer-events: none;
   }
+  // Quiet at rest, but an icon that says "you can write here" needs 3:1.
   @media (hover: hover) {
     &:not(:hover, :focus-within) .sd-inline-text__hint {
-      opacity: 0.55;
+      opacity: 0.8;
     }
   }
   &__clear {

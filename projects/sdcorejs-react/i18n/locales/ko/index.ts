@@ -235,6 +235,7 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.form.date-range.required': '정보를 입력해 주세요',
   'core.form.date-range.invalid-min': '시작일이 올바르지 않습니다 (한도 미만)',
   'core.form.date-range.invalid-max': '종료일이 올바르지 않습니다 (한도 초과)',
+  'core.form.date-range.invalid-order': '종료일은 시작일보다 빠를 수 없습니다',
   'core.form.date-range.from': '시작',
   'core.form.date-range.to': '~',
   'core.form.date-range.pick-end': '종료일을 선택하세요',
@@ -351,6 +352,7 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.form.select.selectAllCount': '{total}개 중 {selected}개 선택됨',
   'core.form.select.selected-count': '{count}개 선택됨',
   'core.form.select.clear': '지우기',
+  'core.form.select.no-results': '일치하는 항목이 없습니다',
 
   // ---- Forms: textarea ----
   'core.form.textarea.required': '정보를 입력해 주세요',
@@ -597,6 +599,7 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.preview-video.retry': '다시 시도',
   'core.component.preview-video.download': '다운로드',
   'core.component.preview-video.unsupported': '이 브라우저에서는 이 동영상 형식을 재생할 수 없습니다',
+  'core.component.preview-video.empty': '동영상이 없습니다',
 
   // ---- Component: table ----
   'core.component.table.setup': '테이블 설정',
@@ -945,6 +948,8 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.tree.empty': '아직 항목이 없습니다',
   'core.component.tree.no-match': '“{text}”와 일치하는 항목이 없습니다',
   'core.component.tree.open-menu': '{label} 작업',
+  'core.component.breadcrumb.label': '이동 경로',
+  'core.component.breadcrumb.show-all': '{count}개 단계 더 보기',
 
   // ---- Component: file-explorer ----
   'core.component.file-explorer.root': '모든 파일',

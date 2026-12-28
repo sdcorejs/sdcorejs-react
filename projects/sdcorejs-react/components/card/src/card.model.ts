@@ -62,10 +62,13 @@ interface Shared {
   children?: ReactNode;
 }
 export interface SdCardGroupProps<T = unknown> extends Shared {
+  /** The value. The parent owns it and passes the new one after `onModelChange`. */
   model?: T | T[] | null;
   multiple?: boolean;
   compareWith?: SdCardCompareWith<T>;
+  /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (value: T | T[] | null) => void;
+  /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
   onSdChange?: (value: T | T[] | null) => void;
 }
 export interface SdCardProps<T = unknown> extends Shared {

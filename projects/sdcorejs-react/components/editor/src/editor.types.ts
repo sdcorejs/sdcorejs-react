@@ -54,6 +54,7 @@ export interface SdEditorOption {
 }
 
 export interface SdEditorRef {
+  /** The value and the state of the field, such as `invalid` and `touched`. */
   readonly formControl: SdFormControl<string>;
   /** What of the content can not be shown or edited. */
   readonly importDiagnostics: readonly SdEditorImportDiagnostic[];
@@ -67,12 +68,19 @@ export interface SdEditorRef {
 
 type Flag = boolean | '' | null;
 export interface SdEditorProps extends Pick<SdFormControlOptions<string>, 'validator' | 'inlineError'> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdEditorRef>;
+  /** The form from `useSdForm()` that reads and checks the field. The field needs a `name` in it. */
   form?: SdForm | null;
+  /** The key of the field in `form.value`. */
   name?: string | null;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
+  /** The label of the field. It also names the field for a screen reader. */
   label?: string;
+  /** A hint under the field. An error takes its place. */
   helperText?: string;
+  /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string;
   /** HTML. Another text than the one that the editor gave out last replaces the document. */
   model?: string | null;
@@ -80,7 +88,9 @@ export interface SdEditorProps extends Pick<SdFormControlOptions<string>, 'valid
   onModelChange?: (model: string) => void;
   /** Fires after `onModelChange`. */
   onSdChange?: (model: string) => void;
+  /** The field got the focus. */
   onSdFocus?: (event: FocusEvent) => void;
+  /** The focus left the field. */
   onSdBlur?: (event: FocusEvent) => void;
   /** Gets an empty list when all of the content can be edited. */
   onImportWarning?: (diagnostics: readonly SdEditorImportDiagnostic[]) => void;
@@ -93,8 +103,11 @@ export interface SdEditorProps extends Pick<SdFormControlOptions<string>, 'valid
   maxHeight?: string;
   /** Counts the letters without tags and captions. A longer text is an error, and nothing is cut off. */
   maxlength?: number | null;
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required?: Flag;
+  /** Locks it. */
   disabled?: Flag;
+  /** Shows the value in the field without editing. It stays in `form.value`. */
   readonly?: Flag;
   /** Shows the error as an icon with a tooltip, and no counter. */
   hideInlineError?: Flag;

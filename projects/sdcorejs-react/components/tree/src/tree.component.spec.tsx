@@ -85,3 +85,15 @@ it('ignores an obsolete child response when roots change', async () => {
   expect(screen.getByText('Changed')).toBeInTheDocument();
   expect(onExpand).not.toHaveBeenCalled();
 });
+it('names the tree and says that several items can be selected', () => {
+  const option: SdTreeComponentOption<string> = {
+    items: [root],
+    tree: { loadType: 'static' },
+    selector: { visible: true },
+  };
+  const { rerender } = render(<SdTree option={option} aria-label="Branches" />);
+  const tree = screen.getByRole('tree', { name: 'Branches' });
+  expect(tree).toHaveAttribute('aria-multiselectable', 'true');
+  rerender(<SdTree option={{ ...option, selector: undefined }} ariaLabel="Branches" />);
+  expect(screen.getByRole('tree', { name: 'Branches' })).not.toHaveAttribute('aria-multiselectable');
+});

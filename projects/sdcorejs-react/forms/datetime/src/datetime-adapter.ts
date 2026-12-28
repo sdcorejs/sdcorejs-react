@@ -1,4 +1,4 @@
-import { parseDateInput } from '../../date/src/date-input.util.js';
+import { orderDateInput, parseDateInput } from '../../date/src/date-input.util.js';
 import type { SdDateTimeService } from '../../../services/date-time/index.js';
 import {
   sdParseTransformedTemporal,
@@ -46,6 +46,38 @@ export function parseEdit(text: string): Reading {
   // advance through a missing spring hour, matching the v19 date-fns adapter.
   parsed.setHours(Number(hour), Number(minute), Number(second), 0);
   return { value: parsed };
+}
+
+const separators = [
+  [2, '/'],
+  [4, '/'],
+  [8, ' '],
+  [10, ':'],
+  [12, ':'],
+] as const;
+/**
+ * Adds the separators while someone writes at the end of the field: `28` → `28/`, `28122026` → `28/12/2026 `. Digits
+ * without any separator and a date with the year first become the format of the field. A short entry such as
+ * `1/2/2027 9:05` stays as it is until the field is left.
+ */
+export function formatDatetimeInput(text: string, seconds: boolean): string {
+  const most = seconds ? 14 : 12;
+  if (/^\d{3,}$/.test(text)) {
+    let formatted = '';
+    for (const [index, digit] of [...text.slice(0, most)].entries())
+      formatted += (separators.find(([at]) => at === index)?.[1] ?? '') + digit;
+    return withSeparator(formatted, seconds);
+  }
+  const ordered = /^\s*\d{4}[-/.]/.test(text) ? orderDateInput(text).replace(/^(\S+)T/, '$1 ') : text;
+  return withSeparator(ordered, seconds);
+}
+function withSeparator(text: string, seconds: boolean) {
+  // The separator that the user writes after the one that is there already
+  const once = text.replace(/([/: ])\1$/, '$1');
+  if (/^\d{2}$|^\d{1,2}\/\d{2}$/.test(once)) return once + '/';
+  if (/^\d{1,2}\/\d{1,2}\/\d{4}$/.test(once)) return once + ' ';
+  const clock = /^\S+ \d{2}(:\d{2})?$/.exec(once);
+  return clock && (!clock[1] || seconds) ? once + ':' : once;
 }
 
 export function serialize(

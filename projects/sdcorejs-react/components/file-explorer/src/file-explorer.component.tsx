@@ -538,6 +538,48 @@ export function SdFileExplorer<T = unknown>({ ref, option, columns, onOpen }: Sd
             </div>
           </div>
 
+          <div ref={scroller} className="sd-file-explorer__scroller" tabIndex={-1} inert={!!preview}>
+            {content === 'loading' && (
+              <SdDataState state="loading" compact title={text(searching ? 'search-loading' : 'loading')} />
+            )}
+            {content === 'error' && (
+              <SdDataState
+                state="error"
+                retryable
+                title={text(searching ? 'search-error' : 'load-error')}
+                message={reasonOf(failure)}
+                retryLabel={text('retry')}
+                onRetry={store.retry}
+              />
+            )}
+            {content === 'empty' && (
+              <SdDataState
+                state="empty"
+                icon={searching ? 'search-x' : 'folder-open'}
+                title={searching ? text('search-empty', { keyword: keyword.trim() }) : text('empty')}
+                message={!searching && config.upload ? text('empty-upload-hint') : ''}
+              />
+            )}
+            {content === 'items' && (
+              <Items<T>
+                store={store}
+                config={config}
+                items={items as readonly SdFileExplorerItem<T>[]}
+                columns={shownColumns}
+                view={view}
+                label={label}
+                compact={compact}
+                touch={touch}
+                moving={moving}
+                selection={selection}
+                shown={preview?.item.id}
+                open={state.commands && state.commands.origin !== 'tree' ? state.commands.id : undefined}
+                over={over}
+                autoId={autoId}
+              />
+            )}
+          </div>
+          {/* Below the list, so the first tick does not move the row under the mouse. */}
           {isSelectable && selected.length > 0 && (
             <div
               className="sd-file-explorer__selection"
@@ -580,48 +622,6 @@ export function SdFileExplorer<T = unknown>({ ref, option, columns, onOpen }: Sd
               />
             </div>
           )}
-
-          <div ref={scroller} className="sd-file-explorer__scroller" tabIndex={-1} inert={!!preview}>
-            {content === 'loading' && (
-              <SdDataState state="loading" compact title={text(searching ? 'search-loading' : 'loading')} />
-            )}
-            {content === 'error' && (
-              <SdDataState
-                state="error"
-                retryable
-                title={text(searching ? 'search-error' : 'load-error')}
-                message={reasonOf(failure)}
-                retryLabel={text('retry')}
-                onRetry={store.retry}
-              />
-            )}
-            {content === 'empty' && (
-              <SdDataState
-                state="empty"
-                icon={searching ? 'search-x' : 'folder-open'}
-                title={searching ? text('search-empty', { keyword: keyword.trim() }) : text('empty')}
-                message={!searching && config.upload ? text('empty-upload-hint') : ''}
-              />
-            )}
-            {content === 'items' && (
-              <Items<T>
-                store={store}
-                config={config}
-                items={items as readonly SdFileExplorerItem<T>[]}
-                columns={shownColumns}
-                view={view}
-                label={label}
-                compact={compact}
-                touch={touch}
-                moving={moving}
-                selection={selection}
-                shown={preview?.item.id}
-                open={state.commands && state.commands.origin !== 'tree' ? state.commands.id : undefined}
-                over={over}
-                autoId={autoId}
-              />
-            )}
-          </div>
           {main && (
             <Preview
               store={store}

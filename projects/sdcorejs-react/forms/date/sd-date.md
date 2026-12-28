@@ -5,7 +5,7 @@ Source contract compared against [Angular v19 forms/date](https://github.com/sdc
 | Source | React behavior |
 | --- | --- |
 | date.component and HTML | Display dd/MM/yyyy. Emit canonical yyyy/MM/dd or an explicitly requested transformed instant. A controlled update from the parent is silent. The editable view uses Ant Design Input and field labels. |
-| date-input.util | Format at most eight digits, preserve the caret through inserted separators and parse only complete existing days. Use the documented DateUtilities parser and a round-trip check. |
+| date-input.util | Format at most eight digits, preserve the caret through inserted separators and parse only complete existing days. A pasted `2026-12-28` or `1/2/2026` is a whole date and gets the order of the field. Use the documented DateUtilities parser and a round-trip check. |
 | date.typing-commit.spec | A partial entry leaves the previous model intact. Blur or Enter exposes an unfinished entry as a format error and commits an intentionally empty field to null. Invalid calendar days and filtered dates remain visible without changing the model. |
 | date.time-zone.spec and sd-calendar-day | An instant belongs to its calendar day in the configured zone. A zone-less date keeps its digits. In local mode without a transform the parent registry holds the picker Date. With a zone, the registry retains valid source values. A transform preserves the model even if the editor cannot read it. |
 | Constraints | min and max take precedence over minDate and maxDate. TODAY belongs to the configured zone. Bounds validate a typed day. dateFilter rejects a blocked day without changing the model. |

@@ -29,6 +29,7 @@ export interface SdAuditDiffProps {
   options?: SdAuditDiffOptions;
   /** A table with a row per field, or a list that also reads well in a narrow place. */
   mode?: SdAuditDiffMode;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;

@@ -1,5 +1,6 @@
 .sd-input {
   --sd-input-height: var(--sd-control-height-md, 36px);
+  position: relative;
   display: grid;
   min-width: 0;
   gap: 4px;
@@ -22,6 +23,13 @@
   .sd-input__control:has(> input.sd-input__editor) {
     padding-block: 0;
     align-items: center;
+  }
+  // The last icon of every field stands 18px from the edge. A button is wider than its icon.
+  .ant-input-suffix:has(> :is(.sd-input__picker, .sd-input__clear):last-child) {
+    margin-inline-end: -7px;
+    @media (pointer: coarse) {
+      margin-inline-end: -10px;
+    }
   }
   // One indicator for the whole control: a primary edge inside a soft ring.
   // Ant's own shadow is turned off in the theme.
@@ -61,6 +69,10 @@
     line-height: 20px;
     margin-bottom: 6px;
     font-weight: 500;
+  }
+  // A field that is only read. The value stands closer to its label than to the next field.
+  > span.sd-input__label {
+    margin-bottom: 0;
   }
   &[data-inline='true'] {
     display: inline-grid;
@@ -112,6 +124,25 @@
   &__counter {
     margin-inline-start: auto;
     white-space: nowrap;
+  }
+  // The counter stands on the line of the label. A line of its own under the field would be empty at rest.
+  &:not([data-inline='true']):has(> .sd-input__details > .sd-input__counter):has(
+      > .sd-label--field,
+      > .sd-input__field > .sd-label--field
+    ) {
+    .sd-label--field {
+      padding-inline-end: 72px;
+    }
+    .sd-input__counter {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-end: 0;
+      line-height: 20px;
+    }
+    // Nothing else to show: no row, and no containing block for the counter.
+    .sd-input__details:not(:has(> :not(.sd-input__hidden, .sd-input__counter))) {
+      display: contents;
+    }
   }
   &__counter[data-exceeded='true'],
   &__error,

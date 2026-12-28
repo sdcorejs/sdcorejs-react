@@ -35,7 +35,7 @@ const GROUPS: readonly { readonly title: string; readonly rows: readonly Row[] }
   {
     title: 'SdTable · tìm và lọc',
     rows: [
-      { key: 'keyword', label: 'Ô từ khoá', hint: 'filter.search' },
+      { key: 'keyword', label: 'Ô từ khóa', hint: 'filter.search' },
       { key: 'warehouse', label: 'Dropdown Kho xuất', hint: 'search.filters' },
       { key: 'moreFilters', label: 'Ô lọc không có cột', hint: 'search.filters' },
       { key: 'inlineFilter', label: 'Filter dưới cột', hint: 'hideInlineFilter: false' },
@@ -119,7 +119,7 @@ export interface SettingsButtonProps {
 }
 
 /**
- * "Tuỳ chỉnh hiển thị" of the order list: a button for the header of the list and a 340px drawer inside the frame of the
+ * "Tùy chỉnh hiển thị" of the order list: a button for the header of the list and a 340px drawer inside the frame of the
  * patterns, so the list keeps scrolling. Only the pattern screens have it; it is not part of the feature code.
  */
 export function SettingsButton({ tabsFromLink, onTabsFromLinkChange }: SettingsButtonProps) {
@@ -136,7 +136,7 @@ export function SettingsButton({ tabsFromLink, onTabsFromLinkChange }: SettingsB
   return (
     <>
       <SdButton
-        title="Tuỳ chỉnh hiển thị"
+        title="Tùy chỉnh hiển thị"
         prefixIcon="tune"
         autoId="pattern-settings"
         type={open ? 'light' : 'outline'}
@@ -146,7 +146,7 @@ export function SettingsButton({ tabsFromLink, onTabsFromLinkChange }: SettingsB
       <SdSideDrawer
         open={open}
         onOpenChange={store.setOpen}
-        title="Tuỳ chỉnh hiển thị"
+        title="Tùy chỉnh hiển thị"
         width="340px"
         autoId="pattern-settings"
         container={body}

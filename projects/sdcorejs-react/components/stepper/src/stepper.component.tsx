@@ -195,7 +195,12 @@ export function SdStepper({
     >
       {vertical ? (
         steps.map((step, i) => (
-          <div key={step.key} className="sd-stepper__item" data-last={i === steps.length - 1}>
+          <div
+            key={step.key}
+            className="sd-stepper__item"
+            data-last={i === steps.length - 1}
+            data-done={i < index}
+          >
             {header(step, i)}
             {body(step, i)}
           </div>

@@ -25,6 +25,8 @@ The public models use React render types and `@sdcorejs/utils/models`. Private p
 
 ## Use
 
+Set `aria-label` on `SdTable` when a page has more than one table or no title above it. A screen reader lists tables by that name, and on a phone it names the list of cards.
+
 ```tsx
 import { SdTable, type SdTableOption } from '@sdcorejs/react/components/table';
 

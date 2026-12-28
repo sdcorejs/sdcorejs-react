@@ -12,6 +12,12 @@
   &__row > button {
     flex-shrink: 0;
   }
+  // Ant centers one row of chips for its own height, and a touch screen has a taller field.
+  @media (pointer: coarse) {
+    .ant-select-multiple > .ant-select-content {
+      align-self: stretch;
+    }
+  }
   // The clear button lies in the field, before the arrow, so that a field with a value is as wide as one without.
   &:not([data-inline='true']) > .sd-input__field > &__row:has(> .sd-input__clear) {
     --sd-selection-clear: 26px;
@@ -27,6 +33,15 @@
     }
     > .sd-input__control :is(.ant-select-suffix, .ant-select-arrow) {
       margin-inline-start: var(--sd-selection-clear);
+    }
+    // Text with suggestions has no arrow, so the clear button takes its place.
+    &:not(:has(> .sd-input__control :is(.ant-select-suffix, .ant-select-arrow))) {
+      > .sd-input__clear {
+        margin-inline: calc(-9px - var(--sd-selection-clear)) 5px;
+      }
+      > .sd-input__control {
+        padding-inline-end: calc(var(--sd-selection-clear) + 6px);
+      }
     }
   }
   &__all {
@@ -49,6 +64,11 @@
 .sd-input__control .ant-select-suffix,
 .sd-input__control .ant-select-arrow {
   color: var(--sd-text-secondary, #475569);
+}
+// Ant Design fades the value of an open list to a quarter, which nobody can read.
+.sd-input__control.ant-select-open .ant-select-content-has-value {
+  color: var(--sd-text-secondary, #475569);
+  opacity: 1;
 }
 
 // The portal of the list has the tokens of its field, on the background of Ant's popup.

@@ -199,7 +199,7 @@ export default function ProfilePage({ customer, onSaved }: CustomerPageProps) {
                 label={label}
                 badge={badges[key]}
                 badgeColor={key === 'debts' ? 'error' : null}
-                ariaLabel={key === 'debts' && overdue ? `Công nợ, ${overdue} hoá đơn quá hạn` : undefined}
+                ariaLabel={key === 'debts' && overdue ? `Công nợ, ${overdue} hóa đơn quá hạn` : undefined}
               />
             ))}
           </SdTabGroup>
@@ -234,7 +234,7 @@ export default function ProfilePage({ customer, onSaved }: CustomerPageProps) {
 
 - MUST đặt title "Chi tiết <entity> #<mã>", badge trạng thái cạnh title qua `badges` (tối đa hai: trạng thái trước, thuộc tính sau), mô tả ngắn ở dòng thứ hai. Không thay cả vùng trái bằng `headerLeft` chỉ để thêm nút ←: dùng `backLink` (E2).
 - MUST tải bản ghi bằng `detail(id)` của service sở hữu entity trong một component bọc trang (`<entity>-record.tsx` dùng `PatternRecord`); không mở trang với bản ghi rỗng.
-- MUST tải lại khi ID trên URL đổi: `PatternRecord` nhận `recordKey`, đổi khoá là một bản ghi khác. Request của ID cũ bị huỷ.
+- MUST tải lại khi ID trên URL đổi: `PatternRecord` nhận `recordKey`, đổi khóa là một bản ghi khác. Request của ID cũ bị hủy.
 - MUST đặt nút chính "Cập nhật <entity>" (`type="fill"`) ở `headerRight`; tối đa ba tác vụ cấp ngoài, từ tác vụ thứ ba gom vào menu của `SdButton` ([header-actions](header-actions.md)).
 - MUST hiện tác vụ theo quyền (`SdPermission`) và theo trạng thái nghiệp vụ (biến tính trong component); quyền xem không suy ra quyền cập nhật.
 - SHOULD chia thông tin theo `SdSection`; trong section dùng `SdView` cho field ngắn hoặc `SdSectionItem` cho dạng thuộc tính.

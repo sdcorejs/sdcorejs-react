@@ -176,11 +176,11 @@ describe('SdPrintSheet and its papers', () => {
   });
 
   it('puts a paper that is not in the list first', async () => {
-    const paper: SdPaper = { id: 'receipt-80', label: 'Hoá đơn 80 mm', width: 80, height: 200, unit: 'mm' };
+    const paper: SdPaper = { id: 'receipt-80', label: 'Hóa đơn 80 mm', width: 80, height: 200, unit: 'mm' };
     const { part, update } = setup({ paper, papers: ['A4', 'A5'], children: receipt });
     open(part('paper')!);
     expect((await screen.findAllByRole('option')).map((option) => option.textContent)).toEqual([
-      'Hoá đơn 80 mm',
+      'Hóa đơn 80 mm',
       'A4',
       'A5 dọc',
     ]);

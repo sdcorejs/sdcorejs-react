@@ -51,7 +51,7 @@ export function LinesForm({ record }: { record: RecordForm<OrderFormValue> }) {
                 Thành tiền (₫)
               </th>
               <th scope="col">
-                <span className="sd-pattern-hidden">Xoá dòng</span>
+                <span className="sd-pattern-hidden">Xóa dòng</span>
               </th>
             </tr>
           </thead>
@@ -78,7 +78,7 @@ export function LinesForm({ record }: { record: RecordForm<OrderFormValue> }) {
                       type="text"
                       color="error"
                       size="sm"
-                      tooltip="Xoá dòng"
+                      tooltip="Xóa dòng"
                       autoId={`order-line-${index}-remove`}
                       disabled={lines.lines.length === 1}
                       onClick={() => lines.remove(line.key)}

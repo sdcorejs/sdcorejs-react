@@ -28,6 +28,7 @@ export interface SdSplitterPanelProps {
   collapsible?: FieldFlag;
   /** Controlled fold. Omit it to let the splitter keep it. */
   collapsed?: boolean;
+  /** The user folded or unfolded it. */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** False locks the handles on both sides. Defaults to true. */
   resizable?: FieldFlag;
@@ -47,8 +48,10 @@ export interface SdSplitterRef {
   resizePanel(panel: number | string, size: number): void;
 }
 export interface SdSplitterProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdSplitterRef>;
   orientation?: SplitterOrientation;
+  /** Locks it. */
   disabled?: FieldFlag;
   /** Keep the layout in the storage of the nearest SdServicesProvider. */
   storageKey?: string;
@@ -56,8 +59,10 @@ export interface SdSplitterProps {
   snapThreshold?: number;
   /** Pixels per arrow key. Defaults to 10. */
   keyboardStep?: number;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   onResizeEnd?: (layout: SplitterLayoutState) => void;
+  /** The user folded or unfolded it. */
   onCollapsedChange?: (event: { panelId: string | number; collapsed: boolean }) => void;
   onLayoutChange?: (layout: SplitterLayoutState) => void;
   children?: ReactNode;

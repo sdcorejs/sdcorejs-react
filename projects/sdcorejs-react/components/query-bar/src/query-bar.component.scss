@@ -257,7 +257,7 @@
     overflow: auto;
     list-style: none;
     border: 1px solid var(--sd-border, #e1e7ee);
-    border-radius: 10px;
+    border-radius: var(--sd-control-radius, 8px);
     background: var(--sd-surface, white);
     color: var(--sd-text, inherit);
     box-shadow: var(--sd-shadow-md, 0 8px 32px rgb(0 0 0 / 16%));

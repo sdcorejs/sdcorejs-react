@@ -9,7 +9,7 @@ import { useSdNotify } from '../../../../../../services/notify/index.js';
 import { SdPermission } from '../../../../../permission/index.js';
 import { useApiService } from '../../../core/pattern-runtime.js';
 import { RECORD_TIMEOUT } from '../../../core/routing/pattern-record.js';
-import { apiErrorMessage } from '../../../utils/api-error.js';
+import { apiErrorMessage, recordFailure } from '../../../utils/api-error.js';
 import { useResource } from '../../../utils/use-resource.js';
 import { customerStatusBadge, customerTypeName } from '../services/customer.model.js';
 import { CustomerService } from '../services/customer.service.js';
@@ -38,16 +38,19 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
   const {
     state,
     value: customer,
+    error,
     reload,
   } = useResource(id, (signal) => customers.detail(id, { signal, timeout: RECORD_TIMEOUT }));
+
+  const failure = recordFailure(error);
 
   async function remove() {
     if (!customer) return;
     try {
-      await confirm.confirm(`Xoá khách hàng ${customer.name}? Thao tác không hoàn tác được.`, {
-        title: 'Xoá khách hàng',
-        yesTitle: 'Xoá',
-        noTitle: 'Không xoá',
+      await confirm.confirm(`Xóa khách hàng ${customer.name}? Thao tác không hoàn tác được.`, {
+        title: 'Xóa khách hàng',
+        yesTitle: 'Xóa',
+        noTitle: 'Không xóa',
         yesButtonColor: 'error',
       });
     } catch {
@@ -56,10 +59,10 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
     setDeleting(true);
     try {
       await customers.delete(customer.id);
-      notify.success(`Đã xoá khách hàng ${customer.name}.`);
+      notify.success(`Đã xóa khách hàng ${customer.name}.`);
       setOpen(false);
     } catch (error) {
-      notify.error(apiErrorMessage(error, 'Không xoá được khách hàng.'));
+      notify.error(apiErrorMessage(error, 'Không xóa được khách hàng.'));
     } finally {
       setDeleting(false);
     }
@@ -87,7 +90,7 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
         <SdPermission permission="PATTERN_CUSTOMER_D_DELETE">
           <SdButton
             prefixIcon="delete"
-            tooltip="Xoá khách hàng"
+            tooltip="Xóa khách hàng"
             type="text"
             color="error"
             autoId="customer-delete"
@@ -105,6 +108,7 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
             prefixIcon="contact_page"
             type="outline"
             autoId="customer-profile"
+            disabled={!customer}
             onClick={onProfile}
           />
           <SdPermission permission="PATTERN_CUSTOMER_U_UPDATE">
@@ -114,13 +118,18 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
               type="fill"
               color="primary"
               autoId="customer-update"
+              disabled={!customer}
               onClick={onUpdate}
             />
           </SdPermission>
         </>
       }
     >
-      <SdDataState state={state === 'ready' ? 'success' : state} retryable onRetry={reload}>
+      <SdDataState
+        state={state === 'ready' ? 'success' : state === 'error' ? failure : 'loading'}
+        retryable={failure === 'error'}
+        onRetry={reload}
+      >
         {customer && <CustomerView customer={customer} />}
       </SdDataState>
     </SdSideDrawer>

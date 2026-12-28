@@ -98,6 +98,13 @@
   &[data-disabled='true'] {
     background: var(--sd-disabled-bg);
     color: var(--sd-disabled-text);
+    .sd-card__icon {
+      color: inherit;
+    }
+    :is(.sd-badge, .sd-avatar) {
+      filter: grayscale(1);
+      opacity: 0.6;
+    }
   }
   &__row {
     display: flex;

@@ -10,6 +10,7 @@ import type {
 import {
   createRowKey,
   initialRequest,
+  lastPage,
   localPage,
   prepareRows,
   serverPage,
@@ -44,6 +45,14 @@ function begin<T, S extends TableStart<T>>(option: SdTableOption<T>, ready: bool
     /** Counts the times the rows were asked for again. */
     revision: 0,
     retry: undefined as SdTableFilterRequest<T> | undefined,
+  };
+}
+function toPage<T, S extends TableStart<T>>(state: ReturnType<typeof begin<T, S>>, pageNumber: number) {
+  return {
+    ...state,
+    request: { ...state.request, pageNumber },
+    read: { ...state.read, pageNumber },
+    retry: undefined,
   };
 }
 type Load<T> = {
@@ -119,6 +128,12 @@ export function useTableData<T extends object, S extends TableStart<T>>(
             );
             if (!active) return;
             const data = serverPage(response, snapshot, option.paginate?.total === 'unknown');
+            const end = lastPage(data.total, snapshot.pageSize);
+            if (end !== undefined && snapshot.pageNumber > end) {
+              // The rows of the last page are gone, for example deleted. Read the page that is the last one now.
+              setQuery((state) => (state.option === option ? toPage(state, end) : state));
+              return;
+            }
             page = {
               rows: await prepareRows(data.items, option, keyOf),
               hasMore: data.hasMore,
@@ -159,6 +174,8 @@ export function useTableData<T extends object, S extends TableStart<T>>(
       return { rows: [], total: 0, hasMore: false, unread: true };
     return localPage(source, option, read, dateTime);
   }, [current, source, option, read, search, dateTime]);
+  const end = option.type === 'local' && !plain?.unread ? lastPage(plain?.total, read.pageSize) : undefined;
+  if (end !== undefined && read.pageNumber > end) setQuery(toPage(query, end));
   const own = order?.read === read ? order.rows : undefined;
   const page = useMemo(() => (plain && own ? { ...plain, rows: own } : plain), [plain, own]);
   // A server table shows the last answer. A local one filters and sorts it for the values of now.

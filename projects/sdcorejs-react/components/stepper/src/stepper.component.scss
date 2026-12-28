@@ -58,9 +58,19 @@
       width: 2px;
       background: var(--sd-border);
     }
+    &[data-done='true']::before {
+      background: var(--accent);
+    }
   }
+  // The mark stays at the first line of a long label, where the line of the step above ends.
   &[data-orientation='vertical'] .sd-step {
+    align-items: flex-start;
     width: 100%;
+    max-width: none;
+    &__label {
+      align-content: center;
+      min-height: 32px;
+    }
   }
   &[data-orientation='vertical'] &__body {
     padding: 8px 8px 16px;

@@ -22,6 +22,21 @@
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
+    // The list has no scrollbar, so a fade tells that there are more tabs.
+    --_start: #000;
+    --_end: #000;
+    &[data-more-start] {
+      --_start: transparent;
+    }
+    &[data-more-end] {
+      --_end: transparent;
+    }
+    &:is([data-more-start], [data-more-end]) {
+      mask-image: linear-gradient(to right, var(--_start), #000 32px, #000 calc(100% - 32px), var(--_end));
+      &:dir(rtl) {
+        mask-image: linear-gradient(to left, var(--_start), #000 32px, #000 calc(100% - 32px), var(--_end));
+      }
+    }
   }
   &[data-align='center'] &__list {
     justify-content: safe center;

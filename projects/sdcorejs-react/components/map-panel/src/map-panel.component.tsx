@@ -57,6 +57,7 @@ export interface SdMapPanelRef {
   retryMap(): void;
 }
 export interface SdMapPanelProps<T = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdMapPanelRef>;
   /** Keep the array stable: another one goes to the map again. */
   items: readonly SdMapPanelItem<T>[];
@@ -83,6 +84,7 @@ export interface SdMapPanelProps<T = unknown> {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string | null;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   /** Above the list, for example the filters of the application. */
   toolbar?: ReactNode;

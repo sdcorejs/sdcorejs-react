@@ -19,6 +19,14 @@
   font-size: 14px;
   line-height: 20px;
   color: var(--sd-text);
+  &__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   &__panel {
     display: grid;
     gap: 8px;

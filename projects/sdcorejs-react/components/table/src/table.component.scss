@@ -30,6 +30,13 @@
     .ant-table-tbody > tr:last-child > td {
       border-block-end: 0;
     }
+    // A badge or a button on the baseline makes the row half a pixel higher, which hides lines of pinned columns.
+    .ant-table-tbody > tr > td :is(.sd-badge, .sd-table__commands) {
+      vertical-align: top;
+    }
+    .ant-table-tbody > tr > td .sd-badge {
+      margin-block: 1px;
+    }
     .sd-table__row--selected > td,
     .sd-table__row--selected > td.ant-table-cell-row-hover {
       background: var(--sd-primary-light, #e8f0fe);
@@ -321,6 +328,12 @@
     &[data-align='right'] {
       justify-items: end;
     }
+    // A title that sorts is a button with room for a finger. The other titles stay in line with it.
+    @media (pointer: coarse) {
+      .sd-table:has(.sd-table__sort) & {
+        grid-template-rows: minmax(36px, auto);
+      }
+    }
     // The column has a width of its own, so its header gives way.
     &[data-sized] {
       grid-template-columns: minmax(0, 1fr);
@@ -384,6 +397,10 @@
   [data-align='right'] > &__sort,
   [data-align='right'] > &__filter-trigger {
     justify-self: end;
+  }
+  // The arrow keeps its place while it is hidden, so the title ends where the numbers end.
+  [data-align='right'] > &__sort {
+    flex-direction: row-reverse;
   }
   &__select {
     box-sizing: border-box;
@@ -604,6 +621,19 @@
   }
   &__range {
     margin-inline-end: auto;
+  }
+  &__paging {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px 16px;
+    margin-inline-start: auto;
+  }
+  &__page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
   &__steps {
     display: inline-flex;

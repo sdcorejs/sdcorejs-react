@@ -10,12 +10,14 @@ export interface SdDatetimeRef extends Pick<
 > {
   /** Dismiss the picker without committing its selection. */
   close(): void;
+  /** Opens the editor of a field with `viewed="inline"`. */
   enterInlineEdit(): void;
 }
 export interface SdDatetimeProps extends Omit<
   SdDateProps,
   'dateFilter' | 'operators' | 'operator' | 'onOperatorChange' | 'ref'
 > {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdDatetimeRef>;
   /** Include seconds in the editor, picker and committed wire value. Defaults to false. */
   showSeconds?: FieldFlag;

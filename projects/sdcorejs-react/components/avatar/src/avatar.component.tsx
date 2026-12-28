@@ -21,6 +21,7 @@ export interface SdAvatarGroupProps {
   items?: readonly SdAvatarGroupItem[] | null;
   max?: number;
   size?: number;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string | null;

@@ -32,7 +32,7 @@ export default function UpdatePage({ order }: { order: OrderDto }) {
       toc
       headerRight={
         <div className="sd-pattern-actions">
-          <SdButton title="Huỷ" type="outline" autoId="order-cancel" onClick={() => go(detail)} />
+          <SdButton title="Hủy" type="outline" autoId="order-cancel" onClick={() => go(detail)} />
           <SdButton
             title="Lưu"
             prefixIcon="save"

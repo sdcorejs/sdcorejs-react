@@ -32,7 +32,8 @@ import {
 
 const searchDelay = 300;
 const parallelUploads = 3;
-const compactWidth = 720;
+/** Below this the columns leave no room for a name beside its icon. */
+const compactWidth = 800;
 /** Some browsers still read the file after the click that saves it. */
 const saveMs = 40_000;
 

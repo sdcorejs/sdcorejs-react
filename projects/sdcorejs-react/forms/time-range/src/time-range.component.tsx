@@ -11,15 +11,20 @@ import { sdValidateTimeRange, type SdTimeRangeValue } from './time-range-value.j
 
 export type SdTimeRangeModelValue = SdTimeRangeValue | null | undefined;
 export interface SdTimeRangeProps extends TimeProps<SdTimeRangeModelValue> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdTimeRangeRef>;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
   fromPlaceholder?: string;
   toPlaceholder?: string;
   allowOpenEnded?: FieldFlag;
 }
 export interface SdTimeRangeRef {
+  /** The value and the state of the field, such as `invalid` and `touched`. */
   readonly formControl: SdFormControl<SdTimeRangeModelValue>;
+  /** Empties the field, as its button does. */
   clear(): void;
+  /** Moves the focus to the field. */
   focus(): void;
 }
 

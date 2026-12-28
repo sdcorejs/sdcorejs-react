@@ -9,7 +9,7 @@ export const ORDER_STATUS_OPTIONS = [
   { id: 'pending', name: 'Chờ xác nhận', color: 'warning' },
   { id: 'shipping', name: 'Đang giao', color: 'info' },
   { id: 'done', name: 'Hoàn tất', color: 'success' },
-  { id: 'cancelled', name: 'Đã huỷ', color: 'secondary' },
+  { id: 'cancelled', name: 'Đã hủy', color: 'secondary' },
 ] satisfies { id: OrderStatus; name: string; color: SdBadgeData['color'] }[];
 
 export const ORDER_APPROVAL_OPTIONS = [

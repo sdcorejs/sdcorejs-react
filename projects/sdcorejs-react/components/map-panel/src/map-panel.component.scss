@@ -1,10 +1,8 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (components/map-panel), MIT.
-:root {
-  // The adapter reads this one with `getComputedStyle` of the element that it draws in.
-  --sd-map-panel-marker-stale: var(--sd-text-secondary);
-}
-
 .sd-map-panel {
+  // The adapter reads this one with `getComputedStyle` of the element that it draws in. The tokens exist from the
+  // provider down, so `:root` would have no value for it.
+  --sd-map-panel-marker-stale: var(--sd-text-secondary);
   --_option: 56px;
   --_chip: 32px;
 

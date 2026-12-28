@@ -20,7 +20,19 @@ it('names the bar and clamps its value', () => {
   expect(screen.getByRole('alert')).toHaveTextContent('Disk full');
   expect(screen.queryByRole('progressbar')).toBeNull();
   rerender(<SdJobProgress />);
-  expect(container.firstElementChild).toBeEmptyDOMElement();
+  // Only the empty place of the next message stays.
+  expect(container.textContent).toBe('');
+  expect(container.firstElementChild!.children).toHaveLength(1);
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+});
+
+it('says a new status, and not each new number', () => {
+  const { rerender } = render(<SdJobProgress state={{ id: '1', status: 'running', progress: 10 }} />);
+  const live = screen.getByRole('status');
+  expect(live).toHaveTextContent('Đang thực hiện');
+  rerender(<SdJobProgress state={{ id: '1', status: 'running', progress: 20 }} />);
+  expect(live).toHaveTextContent(/^Đang thực hiện$/);
+  expect(document.querySelectorAll('[aria-live]')).toHaveLength(0);
 });
 
 it('offers the action that fits the status', async () => {

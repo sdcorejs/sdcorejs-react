@@ -34,7 +34,7 @@ The texts of the screens are Vietnamese in every language, as they are sample co
 
 The first page lists them all. A bar below the screens changes the sample role, the delay and the simulated error, puts the sample data back and shows the code. The guides behind it (`README.md` and `docs/`) are Vietnamese. They name the rules for each kind of screen, and every code block in them comes from the running screens.
 
-The code in "Xem source" imports from `@sdcorejs/react`, so it works in an application. The helpers in `core`, `services` and `utils` that it uses are in the repository, next to the features.
+The code in "Xem source" imports from `@sdcorejs/react`. It also uses helpers and class names that the package does not export. Copy these from [the repository](https://github.com/sdcorejs/sdcorejs-react/tree/main/projects/sdcorejs-react/modules/pattern/src) with the feature: `core/routing`, `core/pattern-runtime.ts`, `services`, `utils`, and the part of `pattern.scss` for the screen.
 
 ## `SdPatternProvider`
 
@@ -55,7 +55,7 @@ A wrong `apiBaseUrl` throws while the provider renders.
 | Prop | Type | Default |
 | --- | --- | --- |
 | `basePath` | `string` | The root |
-| `renderFailure` | `(failure: SdPatternFailure) => ReactNode` | A message in the place of the screen |
+| `renderFailure` | `(failure: SdPatternFailure) => ReactNode` | A message in the place of the screen, with a button that leads back to the list. `failure` has `kind`, `retry` and `back` |
 
 `failure.kind` is `'forbidden'`, `'not-found'` or `'unavailable'`. `failure.retry` is there when trying again can help.
 
@@ -69,4 +69,4 @@ The title of the browser tab belongs to the application.
 
 ## Status
 
-Ported from Angular v19 at `085d4788d`. Tests cover the mock API, the permissions of each role and the flows of the screens. A browser test creates, changes and deletes customers and products, goes through the approvals, the import and the steps, and checks the layouts on a desktop and a phone in both themes.
+Ported from Angular v19 at `085d4788d`. Tests cover the mock API, the permissions of each role and the flows of the screens. A browser test creates, changes and deletes customers, creates and changes products, goes through the approvals, the import and the steps, and checks the layouts on a desktop and a phone in both themes.

@@ -1,4 +1,14 @@
-import { Fragment, useEffect, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
+import {
+  Fragment,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
+import { flushSync } from 'react-dom';
 import {
   isPromiseLike,
   isSubscribableLike,
@@ -8,6 +18,7 @@ import {
 import { safeViewLink } from '../../../forms/input/src/input.adapter.js';
 import { glyph } from '../../icon/src/glyph.js';
 import { ariaName } from '../../../core/aria-name.js';
+import { useSdI18n } from '../../../core/index.js';
 
 type Text = string | null | undefined;
 /** Text, a promise, a subscribable that may emit again, or a function that returns one of them. */
@@ -27,8 +38,9 @@ export interface SdBreadcrumbResolvedItem extends Omit<SdBreadcrumbItem, 'label'
 }
 export interface SdBreadcrumbProps {
   items?: readonly SdBreadcrumbItem[] | null;
-  /** Longest trail before the middle folds into an ellipsis. At least 3, 5 by default. */
+  /** Longest trail before the middle folds into a button that shows it. At least 3, 5 by default. */
   maxItems?: number | string | null;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
@@ -102,8 +114,13 @@ export function SdBreadcrumb({
   const trail = source.flatMap((item, index): (SdBreadcrumbResolvedItem & { key: number })[] =>
     labels[index] ? [{ ...item, key: index, label: labels[index], source: item }] : [],
   );
+  const { t } = useSdI18n();
   const max = limit(maxItems);
-  const folded = trail.length > max;
+  // By the names, because an owner may write a new array at each render.
+  const path = trail.map((item) => item.label).join('\n');
+  const [opened, open] = useState<string>();
+  const list = useRef<HTMLOListElement>(null);
+  const folded = trail.length > max && opened !== path;
   const shown = folded ? [...trail.slice(0, 1), ...trail.slice(2 - max)] : trail;
 
   function content(item: SdBreadcrumbResolvedItem) {
@@ -130,8 +147,8 @@ export function SdBreadcrumb({
     </span>
   );
   return (
-    <nav className="sd-breadcrumb" aria-label={ariaName(names) ?? 'Breadcrumb'}>
-      <ol>
+    <nav className="sd-breadcrumb" aria-label={ariaName(names) ?? t('core.component.breadcrumb.label')}>
+      <ol ref={list}>
         {shown.map((item, index) => {
           const last = index === shown.length - 1;
           const href = safeViewLink(item.url);
@@ -139,11 +156,31 @@ export function SdBreadcrumb({
             <Fragment key={item.key}>
               {folded && index === 1 && (
                 <li className="sd-breadcrumb__fold">
-                  <span aria-hidden="true">…</span>
+                  <button
+                    type="button"
+                    className="sd-breadcrumb__item"
+                    aria-label={t('core.component.breadcrumb.show-all', {
+                      count: trail.length - shown.length,
+                    })}
+                    onClick={() => {
+                      // The button goes. The first item that it hid takes the focus.
+                      flushSync(() => open(path));
+                      list.current?.children[1]?.querySelector<HTMLElement>('.sd-breadcrumb__item')?.focus();
+                    }}
+                  >
+                    …
+                  </button>
                   {divider}
                 </li>
               )}
-              <li>
+              <li
+                style={
+                  {
+                    // An icon takes as much as three letters.
+                    '--sd-breadcrumb-letters': Math.min(8, item.label.length) + (item.icon ? 3 : 0),
+                  } as CSSProperties
+                }
+              >
                 {!last && !item.disabled && href ? (
                   <a className="sd-breadcrumb__item" href={href} onClick={activate(item)}>
                     {content(item)}
@@ -155,6 +192,7 @@ export function SdBreadcrumb({
                 ) : (
                   <span
                     className="sd-breadcrumb__item"
+                    tabIndex={opened === path ? -1 : undefined}
                     data-disabled={item.disabled || undefined}
                     aria-current={last ? 'page' : undefined}
                   >

@@ -32,466 +32,467 @@
     "**/*.css"
   ],
   "exports": {
+    "./package.json": "./package.json",
     ".": {
       "types": "./dist/src/public-api.d.ts",
-      "import": "./dist/src/public-api.js"
+      "default": "./dist/src/public-api.js"
     },
     "./utilities": {
       "types": "./dist/utilities/index.d.ts",
-      "import": "./dist/utilities/index.js"
+      "default": "./dist/utilities/index.js"
     },
     "./utilities/data-state": {
       "types": "./dist/utilities/data-state/index.d.ts",
-      "import": "./dist/utilities/data-state/index.js"
+      "default": "./dist/utilities/data-state/index.js"
     },
     "./utilities/extensions": {
       "types": "./dist/utilities/extensions/index.d.ts",
-      "import": "./dist/utilities/extensions/index.js"
+      "default": "./dist/utilities/extensions/index.js"
     },
     "./utilities/models": {
       "types": "./dist/utilities/models/index.d.ts",
-      "import": "./dist/utilities/models/index.js"
+      "default": "./dist/utilities/models/index.js"
     },
     "./utilities/read-state": {
       "types": "./dist/utilities/read-state/index.d.ts",
-      "import": "./dist/utilities/read-state/index.js"
+      "default": "./dist/utilities/read-state/index.js"
     },
     "./utilities/theme": {
       "types": "./dist/utilities/theme/index.d.ts",
-      "import": "./dist/utilities/theme/index.js"
+      "default": "./dist/utilities/theme/index.js"
     },
     "./directives": {
       "types": "./dist/directives/index.d.ts",
-      "import": "./dist/directives/index.js"
+      "default": "./dist/directives/index.js"
     },
     "./pipes": {
       "types": "./dist/pipes/index.d.ts",
-      "import": "./dist/pipes/index.js"
+      "default": "./dist/pipes/index.js"
     },
     "./handlers": {
       "types": "./dist/handlers/index.d.ts",
-      "import": "./dist/handlers/index.js"
+      "default": "./dist/handlers/index.js"
     },
     "./interceptors": {
       "types": "./dist/interceptors/index.d.ts",
-      "import": "./dist/interceptors/index.js"
+      "default": "./dist/interceptors/index.js"
     },
     "./services/excel": {
       "types": "./dist/services/excel/index.d.ts",
-      "import": "./dist/services/excel/index.js"
+      "default": "./dist/services/excel/index.js"
     },
     "./configurations": {
       "types": "./dist/configurations/index.d.ts",
-      "import": "./dist/configurations/index.js"
+      "default": "./dist/configurations/index.js"
     },
     "./core": {
       "types": "./dist/core/index.d.ts",
-      "import": "./dist/core/index.js"
+      "default": "./dist/core/index.js"
     },
     "./assets": {
       "types": "./dist/assets/index.d.ts",
-      "import": "./dist/assets/index.js"
+      "default": "./dist/assets/index.js"
     },
     "./i18n": {
       "types": "./dist/i18n/index.d.ts",
-      "import": "./dist/i18n/index.js"
+      "default": "./dist/i18n/index.js"
     },
     "./i18n/locales/vi": {
       "types": "./dist/i18n/locales/vi/index.d.ts",
-      "import": "./dist/i18n/locales/vi/index.js"
+      "default": "./dist/i18n/locales/vi/index.js"
     },
     "./i18n/locales/ja": {
       "types": "./dist/i18n/locales/ja/index.d.ts",
-      "import": "./dist/i18n/locales/ja/index.js"
+      "default": "./dist/i18n/locales/ja/index.js"
     },
     "./i18n/locales/ko": {
       "types": "./dist/i18n/locales/ko/index.d.ts",
-      "import": "./dist/i18n/locales/ko/index.js"
+      "default": "./dist/i18n/locales/ko/index.js"
     },
     "./i18n/locales/zh": {
       "types": "./dist/i18n/locales/zh/index.d.ts",
-      "import": "./dist/i18n/locales/zh/index.js"
+      "default": "./dist/i18n/locales/zh/index.js"
     },
     "./i18n/locales/en": {
       "types": "./dist/i18n/locales/en/index.d.ts",
-      "import": "./dist/i18n/locales/en/index.js"
+      "default": "./dist/i18n/locales/en/index.js"
     },
     "./assets/css/sd-core.css": "./dist/assets/css/sd-core.css",
     "./components": {
       "types": "./dist/components/index.d.ts",
-      "import": "./dist/components/index.js"
+      "default": "./dist/components/index.js"
     },
     "./components/button": {
       "types": "./dist/components/button/index.d.ts",
-      "import": "./dist/components/button/index.js"
+      "default": "./dist/components/button/index.js"
     },
     "./forms": {
       "types": "./dist/forms/index.d.ts",
-      "import": "./dist/forms/index.js"
+      "default": "./dist/forms/index.js"
     },
     "./forms/models": {
       "types": "./dist/forms/models/index.d.ts",
-      "import": "./dist/forms/models/index.js"
+      "default": "./dist/forms/models/index.js"
     },
     "./forms/input": {
       "types": "./dist/forms/input/index.d.ts",
-      "import": "./dist/forms/input/index.js"
+      "default": "./dist/forms/input/index.js"
     },
     "./components/table": {
       "types": "./dist/components/table/index.d.ts",
-      "import": "./dist/components/table/index.js"
+      "default": "./dist/components/table/index.js"
     },
     "./components/tree": {
       "types": "./dist/components/tree/index.d.ts",
-      "import": "./dist/components/tree/index.js"
+      "default": "./dist/components/tree/index.js"
     },
     "./forms/checkbox": {
       "types": "./dist/forms/checkbox/index.d.ts",
-      "import": "./dist/forms/checkbox/index.js"
+      "default": "./dist/forms/checkbox/index.js"
     },
     "./forms/radio": {
       "types": "./dist/forms/radio/index.d.ts",
-      "import": "./dist/forms/radio/index.js"
+      "default": "./dist/forms/radio/index.js"
     },
     "./forms/switch": {
       "types": "./dist/forms/switch/index.d.ts",
-      "import": "./dist/forms/switch/index.js"
+      "default": "./dist/forms/switch/index.js"
     },
     "./forms/segmented": {
       "types": "./dist/forms/segmented/index.d.ts",
-      "import": "./dist/forms/segmented/index.js"
+      "default": "./dist/forms/segmented/index.js"
     },
     "./forms/select": {
       "types": "./dist/forms/select/index.d.ts",
-      "import": "./dist/forms/select/index.js"
+      "default": "./dist/forms/select/index.js"
     },
     "./forms/autocomplete": {
       "types": "./dist/forms/autocomplete/index.d.ts",
-      "import": "./dist/forms/autocomplete/index.js"
+      "default": "./dist/forms/autocomplete/index.js"
     },
     "./forms/input-number": {
       "types": "./dist/forms/input-number/index.d.ts",
-      "import": "./dist/forms/input-number/index.js"
+      "default": "./dist/forms/input-number/index.js"
     },
     "./forms/textarea": {
       "types": "./dist/forms/textarea/index.d.ts",
-      "import": "./dist/forms/textarea/index.js"
+      "default": "./dist/forms/textarea/index.js"
     },
     "./forms/input-color": {
       "types": "./dist/forms/input-color/index.d.ts",
-      "import": "./dist/forms/input-color/index.js"
+      "default": "./dist/forms/input-color/index.js"
     },
     "./components/avatar": {
       "types": "./dist/components/avatar/index.d.ts",
-      "import": "./dist/components/avatar/index.js"
+      "default": "./dist/components/avatar/index.js"
     },
     "./components/badge": {
       "types": "./dist/components/badge/index.d.ts",
-      "import": "./dist/components/badge/index.js"
+      "default": "./dist/components/badge/index.js"
     },
     "./components/card": {
       "types": "./dist/components/card/index.d.ts",
-      "import": "./dist/components/card/index.js"
+      "default": "./dist/components/card/index.js"
     },
     "./components/data-state": {
       "types": "./dist/components/data-state/index.d.ts",
-      "import": "./dist/components/data-state/index.js"
+      "default": "./dist/components/data-state/index.js"
     },
     "./components/highlight": {
       "types": "./dist/components/highlight/index.d.ts",
-      "import": "./dist/components/highlight/index.js"
+      "default": "./dist/components/highlight/index.js"
     },
     "./components/inform": {
       "types": "./dist/components/inform/index.d.ts",
-      "import": "./dist/components/inform/index.js"
+      "default": "./dist/components/inform/index.js"
     },
     "./services": {
       "types": "./dist/services/index.d.ts",
-      "import": "./dist/services/index.js"
+      "default": "./dist/services/index.js"
     },
     "./services/api": {
       "types": "./dist/services/api/index.d.ts",
-      "import": "./dist/services/api/index.js"
+      "default": "./dist/services/api/index.js"
     },
     "./services/cache": {
       "types": "./dist/services/cache/index.d.ts",
-      "import": "./dist/services/cache/index.js"
+      "default": "./dist/services/cache/index.js"
     },
     "./services/loading": {
       "types": "./dist/services/loading/index.d.ts",
-      "import": "./dist/services/loading/index.js"
+      "default": "./dist/services/loading/index.js"
     },
     "./services/persistence": {
       "types": "./dist/services/persistence/index.d.ts",
-      "import": "./dist/services/persistence/index.js"
+      "default": "./dist/services/persistence/index.js"
     },
     "./services/storage": {
       "types": "./dist/services/storage/index.d.ts",
-      "import": "./dist/services/storage/index.js"
+      "default": "./dist/services/storage/index.js"
     },
     "./components/operator": {
       "types": "./dist/components/operator/index.d.ts",
-      "import": "./dist/components/operator/index.js"
+      "default": "./dist/components/operator/index.js"
     },
     "./components/query-bar": {
       "types": "./dist/components/query-bar/index.d.ts",
-      "import": "./dist/components/query-bar/index.js"
+      "default": "./dist/components/query-bar/index.js"
     },
     "./components/query-builder": {
       "types": "./dist/components/query-builder/index.d.ts",
-      "import": "./dist/components/query-builder/index.js"
+      "default": "./dist/components/query-builder/index.js"
     },
     "./components/modal": {
       "types": "./dist/components/modal/index.d.ts",
-      "import": "./dist/components/modal/index.js"
+      "default": "./dist/components/modal/index.js"
     },
     "./components/side-drawer": {
       "types": "./dist/components/side-drawer/index.d.ts",
-      "import": "./dist/components/side-drawer/index.js"
+      "default": "./dist/components/side-drawer/index.js"
     },
     "./forms/time": {
       "types": "./dist/forms/time/index.d.ts",
-      "import": "./dist/forms/time/index.js"
+      "default": "./dist/forms/time/index.js"
     },
     "./forms/time-range": {
       "types": "./dist/forms/time-range/index.d.ts",
-      "import": "./dist/forms/time-range/index.js"
+      "default": "./dist/forms/time-range/index.js"
     },
     "./forms/label": {
       "types": "./dist/forms/label/index.d.ts",
-      "import": "./dist/forms/label/index.js"
+      "default": "./dist/forms/label/index.js"
     },
     "./services/date-time": {
       "types": "./dist/services/date-time/index.d.ts",
-      "import": "./dist/services/date-time/index.js"
+      "default": "./dist/services/date-time/index.js"
     },
     "./forms/date": {
       "types": "./dist/forms/date/index.d.ts",
-      "import": "./dist/forms/date/index.js"
+      "default": "./dist/forms/date/index.js"
     },
     "./forms/date-range": {
       "types": "./dist/forms/date-range/index.d.ts",
-      "import": "./dist/forms/date-range/index.js"
+      "default": "./dist/forms/date-range/index.js"
     },
     "./forms/datetime": {
       "types": "./dist/forms/datetime/index.d.ts",
-      "import": "./dist/forms/datetime/index.js"
+      "default": "./dist/forms/datetime/index.js"
     },
     "./forms/inline-text": {
       "types": "./dist/forms/inline-text/index.d.ts",
-      "import": "./dist/forms/inline-text/index.js"
+      "default": "./dist/forms/inline-text/index.js"
     },
     "./forms/entity-picker": {
       "types": "./dist/forms/entity-picker/index.d.ts",
-      "import": "./dist/forms/entity-picker/index.js"
+      "default": "./dist/forms/entity-picker/index.js"
     },
     "./forms/tree-select": {
       "types": "./dist/forms/tree-select/index.d.ts",
-      "import": "./dist/forms/tree-select/index.js"
+      "default": "./dist/forms/tree-select/index.js"
     },
     "./forms/chip": {
       "types": "./dist/forms/chip/index.d.ts",
-      "import": "./dist/forms/chip/index.js"
+      "default": "./dist/forms/chip/index.js"
     },
     "./forms/chip-calendar": {
       "types": "./dist/forms/chip-calendar/index.d.ts",
-      "import": "./dist/forms/chip-calendar/index.js"
+      "default": "./dist/forms/chip-calendar/index.js"
     },
     "./forms/search-field": {
       "types": "./dist/forms/search-field/index.d.ts",
-      "import": "./dist/forms/search-field/index.js"
+      "default": "./dist/forms/search-field/index.js"
     },
     "./components/view": {
       "types": "./dist/components/view/index.d.ts",
-      "import": "./dist/components/view/index.js"
+      "default": "./dist/components/view/index.js"
     },
     "./components/section": {
       "types": "./dist/components/section/index.d.ts",
-      "import": "./dist/components/section/index.js"
+      "default": "./dist/components/section/index.js"
     },
     "./components/breadcrumb": {
       "types": "./dist/components/breadcrumb/index.d.ts",
-      "import": "./dist/components/breadcrumb/index.js"
+      "default": "./dist/components/breadcrumb/index.js"
     },
     "./components/tab": {
       "types": "./dist/components/tab/index.d.ts",
-      "import": "./dist/components/tab/index.js"
+      "default": "./dist/components/tab/index.js"
     },
     "./components/stepper": {
       "types": "./dist/components/stepper/index.d.ts",
-      "import": "./dist/components/stepper/index.js"
+      "default": "./dist/components/stepper/index.js"
     },
     "./components/splitter": {
       "types": "./dist/components/splitter/index.d.ts",
-      "import": "./dist/components/splitter/index.js"
+      "default": "./dist/components/splitter/index.js"
     },
     "./components/anchor": {
       "types": "./dist/components/anchor/index.d.ts",
-      "import": "./dist/components/anchor/index.js"
+      "default": "./dist/components/anchor/index.js"
     },
     "./components/quick-action": {
       "types": "./dist/components/quick-action/index.d.ts",
-      "import": "./dist/components/quick-action/index.js"
+      "default": "./dist/components/quick-action/index.js"
     },
     "./components/job-progress": {
       "types": "./dist/components/job-progress/index.d.ts",
-      "import": "./dist/components/job-progress/index.js"
+      "default": "./dist/components/job-progress/index.js"
     },
     "./components/window": {
       "types": "./dist/components/window/index.d.ts",
-      "import": "./dist/components/window/index.js"
+      "default": "./dist/components/window/index.js"
     },
     "./components/modal-resizable": {
       "types": "./dist/components/modal-resizable/index.d.ts",
-      "import": "./dist/components/modal-resizable/index.js"
+      "default": "./dist/components/modal-resizable/index.js"
     },
     "./components/audit-diff": {
       "types": "./dist/components/audit-diff/index.d.ts",
-      "import": "./dist/components/audit-diff/index.js"
+      "default": "./dist/components/audit-diff/index.js"
     },
     "./components/code-editor": {
       "types": "./dist/components/code-editor/index.d.ts",
-      "import": "./dist/components/code-editor/index.js"
+      "default": "./dist/components/code-editor/index.js"
     },
     "./components/api-contract-builder": {
       "types": "./dist/components/api-contract-builder/index.d.ts",
-      "import": "./dist/components/api-contract-builder/index.js"
+      "default": "./dist/components/api-contract-builder/index.js"
     },
     "./components/form-generic": {
       "types": "./dist/components/form-generic/index.d.ts",
-      "import": "./dist/components/form-generic/index.js"
+      "default": "./dist/components/form-generic/index.js"
     },
     "./components/timeline": {
       "types": "./dist/components/timeline/index.d.ts",
-      "import": "./dist/components/timeline/index.js"
+      "default": "./dist/components/timeline/index.js"
     },
     "./components/org-chart": {
       "types": "./dist/components/org-chart/index.d.ts",
-      "import": "./dist/components/org-chart/index.js"
+      "default": "./dist/components/org-chart/index.js"
     },
     "./components/map-panel": {
       "types": "./dist/components/map-panel/index.d.ts",
-      "import": "./dist/components/map-panel/index.js"
+      "default": "./dist/components/map-panel/index.js"
     },
     "./components/calendar": {
       "types": "./dist/components/calendar/index.d.ts",
-      "import": "./dist/components/calendar/index.js"
+      "default": "./dist/components/calendar/index.js"
     },
     "./components/scheduler": {
       "types": "./dist/components/scheduler/index.d.ts",
-      "import": "./dist/components/scheduler/index.js"
+      "default": "./dist/components/scheduler/index.js"
     },
     "./components/dispatch-board": {
       "types": "./dist/components/dispatch-board/index.d.ts",
-      "import": "./dist/components/dispatch-board/index.js"
+      "default": "./dist/components/dispatch-board/index.js"
     },
     "./components/kanban": {
       "types": "./dist/components/kanban/index.d.ts",
-      "import": "./dist/components/kanban/index.js"
+      "default": "./dist/components/kanban/index.js"
     },
     "./components/barcode": {
       "types": "./dist/components/barcode/index.d.ts",
-      "import": "./dist/components/barcode/index.js"
+      "default": "./dist/components/barcode/index.js"
     },
     "./components/print-sheet": {
       "types": "./dist/components/print-sheet/index.d.ts",
-      "import": "./dist/components/print-sheet/index.js"
+      "default": "./dist/components/print-sheet/index.js"
     },
     "./components/editor": {
       "types": "./dist/components/editor/index.d.ts",
-      "import": "./dist/components/editor/index.js"
+      "default": "./dist/components/editor/index.js"
     },
     "./components/mini-editor": {
       "types": "./dist/components/mini-editor/index.d.ts",
-      "import": "./dist/components/mini-editor/index.js"
+      "default": "./dist/components/mini-editor/index.js"
     },
     "./components/editor-engine": {
       "types": "./dist/components/editor-engine/index.d.ts",
-      "import": "./dist/components/editor-engine/index.js"
+      "default": "./dist/components/editor-engine/index.js"
     },
     "./components/image-editor": {
       "types": "./dist/components/image-editor/index.d.ts",
-      "import": "./dist/components/image-editor/index.js"
+      "default": "./dist/components/image-editor/index.js"
     },
     "./components/ai-chat": {
       "types": "./dist/components/ai-chat/index.d.ts",
-      "import": "./dist/components/ai-chat/index.js"
+      "default": "./dist/components/ai-chat/index.js"
     },
     "./components/import-excel": {
       "types": "./dist/components/import-excel/index.d.ts",
-      "import": "./dist/components/import-excel/index.js"
+      "default": "./dist/components/import-excel/index.js"
     },
     "./components/file-explorer": {
       "types": "./dist/components/file-explorer/index.d.ts",
-      "import": "./dist/components/file-explorer/index.js"
+      "default": "./dist/components/file-explorer/index.js"
     },
     "./components/preview": {
       "types": "./dist/components/preview/index.d.ts",
-      "import": "./dist/components/preview/index.js"
+      "default": "./dist/components/preview/index.js"
     },
     "./components/upload-file": {
       "types": "./dist/components/upload-file/index.d.ts",
-      "import": "./dist/components/upload-file/index.js"
+      "default": "./dist/components/upload-file/index.js"
     },
     "./components/autoid-inspector": {
       "types": "./dist/components/autoid-inspector/index.d.ts",
-      "import": "./dist/components/autoid-inspector/index.js"
+      "default": "./dist/components/autoid-inspector/index.js"
     },
     "./components/tab-router": {
       "types": "./dist/components/tab-router/index.d.ts",
-      "import": "./dist/components/tab-router/index.js"
+      "default": "./dist/components/tab-router/index.js"
     },
     "./components/view-tabs": {
       "types": "./dist/components/view-tabs/index.d.ts",
-      "import": "./dist/components/view-tabs/index.js"
+      "default": "./dist/components/view-tabs/index.js"
     },
     "./modules/generic": {
       "types": "./dist/modules/generic/index.d.ts",
-      "import": "./dist/modules/generic/index.js"
+      "default": "./dist/modules/generic/index.js"
     },
     "./modules/icon": {
       "types": "./dist/modules/icon/index.d.ts",
-      "import": "./dist/modules/icon/index.js"
+      "default": "./dist/modules/icon/index.js"
     },
     "./modules/layout": {
       "types": "./dist/modules/layout/index.d.ts",
-      "import": "./dist/modules/layout/index.js"
+      "default": "./dist/modules/layout/index.js"
     },
     "./modules/pattern": {
       "types": "./dist/modules/pattern/index.d.ts",
-      "import": "./dist/modules/pattern/index.js"
+      "default": "./dist/modules/pattern/index.js"
     },
     "./modules/permission": {
       "types": "./dist/modules/permission/index.d.ts",
-      "import": "./dist/modules/permission/index.js"
+      "default": "./dist/modules/permission/index.js"
     },
     "./modules/auth": {
       "types": "./dist/modules/auth/index.d.ts",
-      "import": "./dist/modules/auth/index.js"
+      "default": "./dist/modules/auth/index.js"
     },
     "./modules/keycloak": {
       "types": "./dist/modules/keycloak/index.d.ts",
-      "import": "./dist/modules/keycloak/index.js"
+      "default": "./dist/modules/keycloak/index.js"
     },
     "./services/task": {
       "types": "./dist/services/task/index.d.ts",
-      "import": "./dist/services/task/index.js"
+      "default": "./dist/services/task/index.js"
     },
     "./services/viewport": {
       "types": "./dist/services/viewport/index.d.ts",
-      "import": "./dist/services/viewport/index.js"
+      "default": "./dist/services/viewport/index.js"
     },
     "./services/notify": {
       "types": "./dist/services/notify/index.d.ts",
-      "import": "./dist/services/notify/index.js"
+      "default": "./dist/services/notify/index.js"
     },
     "./services/confirm": {
       "types": "./dist/services/confirm/index.d.ts",
-      "import": "./dist/services/confirm/index.js"
+      "default": "./dist/services/confirm/index.js"
     },
     "./services/unsaved-changes": {
       "types": "./dist/services/unsaved-changes/index.d.ts",
-      "import": "./dist/services/unsaved-changes/index.js"
+      "default": "./dist/services/unsaved-changes/index.js"
     }
   },
   "peerDependencies": {
@@ -566,10 +567,10 @@
     }
   },
   "dependencies": {
-    "@sdcorejs/utils": "1.3.2",
-    "lucide-react": "1.94.0"
+    "@sdcorejs/utils": "^1.3.2",
+    "lucide-react": "^1.94.0"
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.json && sass --style=compressed --no-source-map sd-core.scss dist/assets/css/sd-core.css"
+    "build": "vite build && tsc -p tsconfig.json && sass --style=compressed --no-charset --no-source-map sd-core.scss dist/assets/css/sd-core.css"
   }
 }

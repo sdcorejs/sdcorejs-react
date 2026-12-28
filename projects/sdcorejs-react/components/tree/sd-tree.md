@@ -44,6 +44,8 @@ For lazy data set `tree.loadType` to `'lazy'`, provide `tree.onExpandChildren(it
 
 With `navigation` a press on a row, or Enter, opens the item and highlights its row. Checkboxes still select. A new `activeId` reveals the item: its parents open and the row scrolls into view. Items that are not loaded need `tree.onResolvePath(id, signal)`, which returns the ids of the parents from the root down. `onActivate` also runs for the item that is already open. Without `activeId` the tree keeps its own.
 
+Give the tree a name with `aria-label`, for example "Phòng ban". A screen reader reads it when the focus enters.
+
 One row takes the focus. Up, Down, Home and End move it, Right opens a row or goes to its first child, Left closes it or goes to its parent. Space selects. Shift+F10 or the context menu key opens the menu of the row.
 
 ### Search

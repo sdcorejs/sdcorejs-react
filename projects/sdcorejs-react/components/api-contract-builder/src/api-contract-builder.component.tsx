@@ -49,6 +49,7 @@ export interface SdApiContractBuilderProps {
   mode?: 'edit' | 'view';
   /** Every step stays open to read, but nothing can be changed. */
   disabled?: boolean;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   onModelChange?: (contract: SdApiContract) => void;
   /** What the check found. Also called once for the first contract. */

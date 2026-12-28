@@ -1,12 +1,12 @@
 # Hồ sơ Record 360
 
-Mở **Khách hàng** trong catalog và chọn một trong hai cách xem. Cả hai dùng chung bản ghi do `CustomerRecord` tải và drawer cập nhật. Mẫu dùng API giả lập của pattern. Khách hàng số 12 có dữ liệu để thử các liên kết, khách hàng số 39 minh hoạ hồ sơ trống.
+Mở **Khách hàng** trong catalog và chọn một trong hai cách xem. Cả hai dùng chung bản ghi do `CustomerRecord` tải và drawer cập nhật. Mẫu dùng API giả lập của pattern. Khách hàng số 12 có dữ liệu để thử các liên kết, khách hàng số 39 minh họa hồ sơ trống.
 
 ## Tổng quan và tab chi tiết
 
-Mở `customer/12/360` để xem chỉ số, quan hệ gần đây, thông tin chung và ghi chú. Chọn chỉ số Công nợ để mở bảng hoá đơn đã lọc Quá hạn. Sao chép URL của bảng để mở lại bộ lọc đó. Chọn Xem tất cả trong thẻ để vào tab tương ứng.
+Mở `customer/12/360` để xem chỉ số, quan hệ gần đây, thông tin chung và ghi chú. Chọn chỉ số Công nợ để mở bảng hóa đơn đã lọc Quá hạn. Sao chép URL của bảng để mở lại bộ lọc đó. Chọn Xem tất cả trong thẻ để vào tab tương ứng.
 
-Số trên tab Đơn hàng và Tài liệu là tổng số bản ghi. Số đỏ trên tab Công nợ là số hoá đơn quá hạn. Mỗi thẻ Tổng quan chỉ tải tối đa năm dòng. Khi một thẻ lỗi, nút Thử lại tải riêng phần đó. Tab chi tiết tải ở lần mở đầu tiên. Vai trò Chỉ xem trong mẫu không có quyền xem công nợ.
+Số trên tab Đơn hàng và Tài liệu là tổng số bản ghi. Số đỏ trên tab Công nợ là số hóa đơn quá hạn. Mỗi thẻ Tổng quan chỉ tải tối đa năm dòng. Khi một thẻ lỗi, nút Thử lại tải riêng phần đó. Tab chi tiết tải ở lần mở đầu tiên. Vai trò Chỉ xem trong mẫu không có quyền xem công nợ.
 
 Thẻ quan hệ dùng chung cho hai cách xem:
 

@@ -65,6 +65,14 @@
   &__button[data-copied] {
     opacity: 1;
   }
+  // A finger needs more than the button shows.
+  @media (pointer: coarse) {
+    &__button::after {
+      content: '';
+      position: absolute;
+      inset: -11px;
+    }
+  }
   // Nothing hovers on a touch screen. The button stays visible beside the value.
   @media (hover: none) {
     padding-inline-end: 32px;

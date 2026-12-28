@@ -94,7 +94,7 @@ const columnsOf = (withTabs: boolean): SdTableColumn<OrderDto>[] => [
 
 export interface ListPageProps {
   child: ReactNode;
-  /** Create and update are pages. The detail opens as the settings say. */
+  /** Create and update are pages. The detail opens as the settings say, or as a page with `?view=page`. */
   detail?: SdPageListDetail;
 }
 
@@ -189,7 +189,7 @@ export default function ListPage({ child, detail }: ListPageProps) {
             click: (items) => notify.info(`Đã gửi ${items.length} phiếu giao tới máy in.`),
           },
           {
-            title: 'Huỷ đơn',
+            title: 'Hủy đơn',
             icon: 'cancel',
             color: 'error',
             hidden: !canCancel,
@@ -256,7 +256,7 @@ export default function ListPage({ child, detail }: ListPageProps) {
     <SdPageList
       title="Đơn hàng"
       description="Đơn bán lẻ từ mọi kênh."
-      detail={detail ?? settings.detail}
+      detail={detail ?? (queryOf(url).get('view') === 'page' ? 'page' : settings.detail)}
       autoCompact={settings.autoCompact}
       child={child}
       headerRight={

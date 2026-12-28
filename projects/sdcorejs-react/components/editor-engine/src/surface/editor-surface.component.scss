@@ -8,8 +8,8 @@
 }
 
 .sd-editor-surface__box {
-  border: 1px solid var(--sd-border);
-  border-radius: 4px;
+  border: 1px solid var(--sd-control-border);
+  border-radius: var(--sd-control-radius);
   background: var(--sd-surface);
   color: var(--sd-text);
 

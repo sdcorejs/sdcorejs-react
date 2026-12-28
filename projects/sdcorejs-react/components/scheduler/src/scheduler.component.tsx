@@ -95,6 +95,7 @@ export interface SdSchedulerHandle {
 }
 
 export interface SdSchedulerProps<T = unknown, R = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdSchedulerHandle>;
   /** Where the events come from, and what the user may do. Another object loads again, so keep it stable. */
   option: SdSchedulerOption<T, R>;
@@ -142,6 +143,7 @@ export interface SdSchedulerProps<T = unknown, R = unknown> {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   onSelect?: (event: SdSchedulerEvent<T>) => void;
   /** At the start, and when other days or another view are on screen. */
@@ -150,6 +152,7 @@ export interface SdSchedulerProps<T = unknown, R = unknown> {
   onMove?: (request: SdSchedulerMoveRequest<T, R>) => void;
   /** A move was refused or failed. */
   onMoveError?: (error: SdSchedulerMoveError<T, R>) => void;
+  /** The data could not be loaded. */
   onLoadError?: (error: unknown) => void;
   /** With `renderCell`: a cell that has events was chosen. */
   onCellSelect?: (cell: SdSchedulerCellSelect<T, R>) => void;

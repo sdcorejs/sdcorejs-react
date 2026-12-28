@@ -11,7 +11,7 @@
   overscroll-behavior: contain;
   padding: 12px;
   border: 1px solid var(--sd-border, #e1e7ee);
-  border-radius: 10px;
+  border-radius: var(--sd-control-radius, 8px);
   background: var(--sd-surface, white);
   color: var(--sd-text, inherit);
   font-family: var(--sd-font-family, inherit);

@@ -14,6 +14,10 @@ Gói ESM cung cấp khai báo TypeScript. Import CSS một lần ở đầu ứn
 
 Giao diện được thiết kế cho phông IBM Plex Sans. Gói không kèm phông. Ứng dụng tự nạp phông, ví dụ bằng `@fontsource/ibm-plex-sans` với các tập `latin`, `latin-ext` và `vietnamese`, độ đậm 400, 500, 600 và 700. Khi chưa nạp, trình duyệt dùng phông hệ thống.
 
+Trình duyệt: Chrome và Edge từ 114, Safari từ 17, Firefox từ 125. Giao diện cần `:has()`, `color-mix()`, `@container`, `dvh` và Popover API. Thư viện được kiểm tra tự động trên Chromium, các trình duyệt khác chưa có kiểm tra tự động.
+
+Với React Server Components, các tệp có component mang sẵn chỉ dẫn `'use client'`, nên có thể dùng thẳng trong server component. Hàm thuần dùng được ở máy chủ nằm trong `@sdcorejs/react/utilities/*`. Cách này chưa được chạy thử với một ứng dụng Next.js thật.
+
 ```tsx
 import { useState } from 'react'
 import { SdCoreProvider, useSdForm } from '@sdcorejs/react'

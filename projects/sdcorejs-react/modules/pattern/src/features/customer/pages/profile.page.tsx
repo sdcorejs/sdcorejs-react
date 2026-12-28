@@ -99,7 +99,7 @@ export default function ProfilePage({ customer, onSaved }: CustomerPageProps) {
                 label={label}
                 badge={badges[key]}
                 badgeColor={key === 'debts' ? 'error' : null}
-                ariaLabel={key === 'debts' && overdue ? `Công nợ, ${overdue} hoá đơn quá hạn` : undefined}
+                ariaLabel={key === 'debts' && overdue ? `Công nợ, ${overdue} hóa đơn quá hạn` : undefined}
               />
             ))}
           </SdTabGroup>

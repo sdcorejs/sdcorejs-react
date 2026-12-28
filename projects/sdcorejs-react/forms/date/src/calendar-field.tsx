@@ -202,10 +202,8 @@ export function CalendarField(params: CalendarFieldProps) {
           }
           onKeyDown={(event) => {
             if (event.nativeEvent.isComposing) return;
-            if (event.key === 'Enter') {
-              event.preventDefault();
-              finish();
-            }
+            // Enter ends the text and submits a form, as in the other fields.
+            if (event.key === 'Enter') finish();
             if (event.key === 'ArrowDown' && event.altKey) {
               event.preventDefault();
               open();

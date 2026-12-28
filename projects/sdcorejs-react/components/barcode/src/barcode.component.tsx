@@ -39,7 +39,9 @@ export interface SdBarcodeProps {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
+  /** A class on the outer element. */
   className?: string;
   /** Once for each value and format that can not be drawn. */
   onError?: (error: SdBarcodeError) => void;

@@ -10,36 +10,60 @@ import { sdCompleteTimeDigits, sdTimeToMinutes, sdNormalizeTime } from './time-v
 import { TimePanel } from './time-panel.js';
 
 export interface TimeProps<M> extends ISdFormConfiguration {
+  /** The value. The parent owns it and passes the new one after `onModelChange`. */
   model?: M;
+  /** The key of the field in `form.value`. */
   name?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
+  /** The form from `useSdForm()` that reads and checks the field. The field needs a `name` in it. */
   form?: SdForm;
+  /** The label of the field. It also names the field for a screen reader. */
   label?: string;
+  /** A hint under the field. An error takes its place. */
   helperText?: string;
+  /** The height of the field. */
   size?: Size;
+  /** The smallest value that is allowed. */
   min?: string | null;
+  /** The largest value that is allowed. */
   max?: string | null;
   step?: number | string | null;
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required?: FieldFlag;
+  /** Offers a button that empties the field. */
   clearable?: FieldFlag;
+  /** Locks the field and leaves it out of `form.value`. */
   disabled?: FieldFlag;
+  /** Shows the value in the field without editing. It stays in `form.value`. */
   readonly?: FieldFlag;
+  /** `true` shows the value as text. `inline` shows text that becomes a field when it is pressed. */
   viewed?: SdViewedInput;
+  /** Shows an icon instead of the message under the field. */
   hideInlineError?: FieldFlag;
+  /** An error from outside, such as from the server. The field is not valid as long as it is set. */
   inlineError?: string;
+  /** Makes the text of a viewed value a link. */
   hyperlink?: string | null;
+  /** Your own rule. Return a message, or an empty string when the value is good. It can be asynchronous. */
   validator?: SdCustomValidator<M>;
   /** Replace the label of a static view. */
   renderLabel?: (label: string | undefined) => ReactNode;
   /** Replace the text of a static view. A custom view takes the place of hyperlink. */
   renderView?: (value: M, text: string) => ReactNode;
+  /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (value: M) => void;
+  /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
   onSdChange?: (value: M) => void;
+  /** The field got the focus. */
   onSdFocus?: () => void;
+  /** The focus left the field. */
   onSdBlur?: (value: M) => void;
 }
 export interface EditorRef {
+  /** Moves the focus to the field. */
   focus(): void;
+  /** Opens the panel. */
   open(): void;
 }
 export function minuteStep(step?: number | string | null) {
@@ -53,21 +77,29 @@ interface EditorProps extends Pick<
   TimeProps<string>,
   'size' | 'min' | 'max' | 'appearance' | 'autoId' | 'onSdFocus'
 > {
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required: boolean;
+  /** Locks the field and leaves it out of `form.value`. */
   disabled: boolean;
+  /** Shows the value in the field without editing. It stays in `form.value`. */
   readonly: boolean;
+  /** Offers a button that empties the field. */
   clearable: boolean;
   invalid: boolean;
   message?: string;
   id: string;
+  /** The key of the field in `form.value`. */
   name: string;
+  /** The label of the field. It also names the field for a screen reader. */
   label: string;
   value: string;
+  /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string;
   error?: string;
   description?: string;
   step: number;
   inline: boolean;
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<EditorRef>;
   onInput: (value: string) => void;
   /** Receives the time when leaving the field completed it. The model follows with the next render. */

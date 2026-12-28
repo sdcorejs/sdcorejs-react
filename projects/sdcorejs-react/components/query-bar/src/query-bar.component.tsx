@@ -52,6 +52,7 @@ export interface SdQueryBarRef<T = unknown> {
   /** Search: apply the chips and keyword. */
   applySearch(): void;
   setLogic(logic: SdQueryLogic): void;
+  /** Moves the focus to it. */
   focus(): void;
 }
 
@@ -59,6 +60,7 @@ export interface SdQueryBarProps<T = unknown> {
   option: SdQueryBarOption<T>;
   /** Controlled chips. Without it the bar keeps its own from `option.filters`, `logic` and `search`. */
   query?: SdQuery<T>;
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdQueryBarRef<T>>;
   /** Content after the buttons, for example a settings button. */
   end?: ReactNode;

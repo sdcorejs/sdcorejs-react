@@ -181,6 +181,8 @@ describe('totals', () => {
     });
     await screen.findByRole('row', { name: 'Summary' });
     expect(summary()).toEqual(['--']);
+    // The report follows the drawing, so on a busy computer it can come a moment later.
+    await waitFor(() => expect(error).toHaveBeenCalled());
     expect(String(error.mock.calls[0]![0])).toContain('SUM');
     unmount();
     error.mockClear();
@@ -191,6 +193,7 @@ describe('totals', () => {
     } as unknown as SdTableOption<Order>);
     await screen.findByRole('row', { name: 'Summary' });
     expect(summary()).toEqual(['--', '--', '--', '2 rows']);
+    await waitFor(() => expect(error).toHaveBeenCalled());
     expect(String(error.mock.calls[0]![0])).toContain('filtered');
   });
 });

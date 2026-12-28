@@ -27,7 +27,9 @@ export interface SdIconProps {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string | null;
+  /** A class on the outer element. */
   className?: string;
+  /** Styles on the outer element. */
   style?: CSSProperties;
 }
 

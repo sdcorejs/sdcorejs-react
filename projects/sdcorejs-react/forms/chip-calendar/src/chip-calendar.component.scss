@@ -8,6 +8,8 @@
   place-items: center;
   width: var(--sd-chip-clear);
   height: var(--sd-chip-clear);
+  // The target may use the row padding, so it never makes a small field taller.
+  margin-block: -3px;
   padding: 0;
   background: transparent;
   border: 0;

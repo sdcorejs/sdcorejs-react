@@ -32,7 +32,7 @@ export default function CreatePage() {
       toc
       headerRight={
         <div className="sd-pattern-actions">
-          <SdButton title="Huỷ" type="outline" autoId="order-cancel" onClick={() => go(list)} />
+          <SdButton title="Hủy" type="outline" autoId="order-cancel" onClick={() => go(list)} />
           <SdButton
             title="Tạo đơn hàng"
             prefixIcon="save"

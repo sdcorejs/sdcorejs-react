@@ -174,7 +174,7 @@ it('filters by text and by problem', async () => {
   expect(rows()[0]).toHaveTextContent('Lưu bộ lọc');
   await user.type(field, '!');
   expect(panel()).toHaveTextContent('Không có phần tử khớp.');
-  await user.click(inside('Xoá tìm kiếm'));
+  await user.click(inside('Xóa tìm kiếm'));
   expect(field).toHaveFocus();
   expect(rows()).toHaveLength(7);
 });

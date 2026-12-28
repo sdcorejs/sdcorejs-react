@@ -37,6 +37,8 @@
   &__action {
     flex: none;
     align-self: center;
+    // The room around the text does not move it off the line of the title.
+    margin-block: -2px;
   }
   &__close,
   &__toggle,
@@ -84,6 +86,12 @@
     @media (pointer: coarse) {
       min-width: 44px;
       min-height: 44px;
+    }
+  }
+  @media (pointer: coarse) {
+    &__close,
+    &__action {
+      margin-block: -12px;
     }
   }
   &[data-type='tip'] {

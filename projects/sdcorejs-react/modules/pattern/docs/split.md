@@ -16,6 +16,7 @@ import { SdDataState } from '@sdcorejs/react/components/data-state';
 import { SdSplitter, SdSplitterPanel } from '@sdcorejs/react/components/splitter';
 import { SdTable, type SdTableOption, type SdTableRef } from '@sdcorejs/react/components/table';
 import { SdHref } from '@sdcorejs/react/directives';
+import { useSdViewport } from '@sdcorejs/react/services/viewport';
 import { SdPageList, SdPageListMain } from '@sdcorejs/react/modules/layout';
 import { useApiService } from '../../../core/pattern-runtime.js';
 import { usePatternRouter } from '../../../core/routing/pattern-router.js';
@@ -101,7 +102,7 @@ export default function ListPage({ child, selectedId }: ListPageProps) {
           field: 'status',
           title: 'Trạng thái',
           type: 'values',
-          width: '128px',
+          width: '152px',
           option: { items: APPROVAL_STATUS_OPTIONS, valueField: 'id', displayField: 'name' },
           useBadge: (status) => approvalStatusBadge(status as ApprovalStatus),
           // The inbox opens with the requests that wait. Another filter shows the decided ones.
@@ -111,6 +112,9 @@ export default function ListPage({ child, selectedId }: ListPageProps) {
     }),
     [approvals],
   );
+
+  // A phone has no arrow keys.
+  const { isMobile } = useSdViewport();
 
   function move(event: KeyboardEvent<HTMLElement>) {
     const { key, target } = event;
@@ -128,7 +132,7 @@ export default function ListPage({ child, selectedId }: ListPageProps) {
   return (
     <SdPageList
       title="Phê duyệt"
-      description="Đề nghị thanh toán chờ xử lý. Dùng ↑ ↓ để chuyển mục."
+      description={'Đề nghị thanh toán chờ xử lý.' + (isMobile ? '' : ' Dùng ↑ ↓ để chuyển mục.')}
       detail="none"
     >
       <SdPageListMain>
@@ -182,6 +186,7 @@ import { SdHref } from '@sdcorejs/react/directives';
 import { sdEmpty, useSdFormat } from '@sdcorejs/react/pipes';
 import { useSdConfirm } from '@sdcorejs/react/services/confirm';
 import { useSdNotify } from '@sdcorejs/react/services/notify';
+import { SdIcon } from '@sdcorejs/react/modules/icon';
 import { SdPermission } from '@sdcorejs/react/modules/permission';
 import { useApiService } from '../../../core/pattern-runtime.js';
 import { RECORD_TIMEOUT, recordOf } from '../../../core/routing/pattern-record.js';
@@ -282,7 +287,7 @@ function Request({ item, busy, onChange }: RequestProps) {
         <div className="sd-pattern-two-lines">
           {/* On a phone the request takes the place of the list. */}
           <SdHref className="sd-pattern-approval__back sd-pattern-link" url={href(['approval'])}>
-            ← Danh sách
+            <SdIcon name="arrow_back" /> Danh sách
           </SdHref>
           <div className="sd-pattern-actions">
             <div className="sd-pattern-approval__title" role="heading" aria-level={2}>

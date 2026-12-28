@@ -20,6 +20,7 @@ export interface SdCodeEditorProps {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   /** With `json` it gets the parsed value, or the text as long as that is not valid JSON. */
   onModelChange?: (value: unknown) => void;

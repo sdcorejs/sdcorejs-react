@@ -302,6 +302,7 @@ export interface SdFileExplorerRef<T = unknown> {
   retryMoveRefresh: () => Promise<boolean>;
 }
 export interface SdFileExplorerProps<T = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdFileExplorerRef<T>>;
   option: SdFileExplorerConfig<T>;
   columns?: readonly SdFileExplorerColumn<T>[];

@@ -236,6 +236,7 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.form.date-range.required': '入力してください',
   'core.form.date-range.invalid-min': '開始日が無効です（下限を下回っています）',
   'core.form.date-range.invalid-max': '終了日が無効です（上限を超えています）',
+  'core.form.date-range.invalid-order': '終了日は開始日以降にしてください',
   'core.form.date-range.from': '開始',
   'core.form.date-range.to': '～',
   'core.form.date-range.pick-end': '終了日を選択',
@@ -352,6 +353,7 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.form.select.selectAllCount': '{total} 件中 {selected} 件を選択',
   'core.form.select.selected-count': '{count} 件選択',
   'core.form.select.clear': 'クリア',
+  'core.form.select.no-results': '一致する項目がありません',
 
   // ---- Forms: textarea ----
   'core.form.textarea.required': '入力してください',
@@ -603,6 +605,7 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.preview-video.retry': '再試行',
   'core.component.preview-video.download': 'ダウンロード',
   'core.component.preview-video.unsupported': 'この動画形式はお使いのブラウザーで再生できません',
+  'core.component.preview-video.empty': '動画がありません',
 
   // ---- Component: table ----
   'core.component.table.setup': 'テーブル設定',
@@ -953,6 +956,8 @@ export const JA_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.tree.empty': '項目はまだありません',
   'core.component.tree.no-match': '「{text}」に一致する項目はありません',
   'core.component.tree.open-menu': '{label} の操作',
+  'core.component.breadcrumb.label': 'パンくずリスト',
+  'core.component.breadcrumb.show-all': 'さらに{count}階層を表示',
 
   // ---- Component: file-explorer ----
   'core.component.file-explorer.root': 'すべてのファイル',

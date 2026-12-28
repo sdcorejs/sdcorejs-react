@@ -1,6 +1,6 @@
 # States
 
-Đang tải, rỗng, lỗi và thiếu quyền. Thanh công cụ của `/pattern` đổi độ trễ, lỗi giả lập (500, timeout, 404, 403) và vai trò để xem từng trạng thái trên mọi route; drawer "Tuỳ chỉnh hiển thị" của `/pattern/order` ép trạng thái đọc của danh sách.
+Đang tải, rỗng, lỗi và thiếu quyền. Thanh công cụ của `/pattern` đổi độ trễ, lỗi giả lập (500, timeout, 404, 403) và vai trò để xem từng trạng thái trên mọi route; drawer "Tùy chỉnh hiển thị" của `/pattern/order` ép trạng thái đọc của danh sách.
 
 ## Khi nào dùng / khi nào không
 
@@ -181,6 +181,7 @@ export const routes: readonly PatternRoute[] = [
 ## Quy tắc
 
 - MUST tải bản ghi bắt buộc trước khi dựng trang; không mở trang rồi mới báo lỗi. Ứng dụng quyết định trang lỗi bằng `renderFailure` của `SdPatternRoutes`.
+- MUST có lối quay lại trên trang không tìm thấy, không có quyền và lỗi: nút về danh sách, hoặc về trang đầu khi người dùng cũng không được xem danh sách.
 - MUST khai báo `permission` cho mọi route có dữ liệu.
 - MUST giữ các vùng phụ (tab của hồ sơ, relation) có trạng thái riêng; lỗi một vùng không làm hỏng cả trang.
 - MUST không biến lỗi thành dữ liệu rỗng thành công; có nút thử lại khi lỗi có thể hết.
@@ -191,4 +192,4 @@ export const routes: readonly PatternRoute[] = [
 
 - Bắt lỗi API rồi trả mảng rỗng: người dùng thấy "Không có dữ liệu" khi máy chủ đang lỗi.
 - Chỉ ẩn nút theo quyền mà không chặn route: mở URL trực tiếp vẫn vào được.
-- Bỏ qua câu trả lời đến muộn: đổi bản ghi khi request cũ còn chạy thì dữ liệu cũ đè dữ liệu mới. `useResource` huỷ request của khoá cũ.
+- Bỏ qua câu trả lời đến muộn: đổi bản ghi khi request cũ còn chạy thì dữ liệu cũ đè dữ liệu mới. `useResource` hủy request của khóa cũ.

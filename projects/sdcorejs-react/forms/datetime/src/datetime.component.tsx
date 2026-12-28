@@ -7,7 +7,14 @@ import { useSdFormControl } from '../../models/index.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
 import { calendarFlags, CalendarField } from '../../date/src/calendar-field.js';
 import { display } from '../../date/src/date-adapter.js';
-import { carrier, boundary, inputFormat, parseEdit, serialize } from './datetime-adapter.js';
+import {
+  boundary,
+  carrier,
+  formatDatetimeInput,
+  inputFormat,
+  parseEdit,
+  serialize,
+} from './datetime-adapter.js';
 import type { SdDatetimeModelValue, SdDatetimeProps } from './datetime.types.js';
 
 type Draft = { base: string; precision: boolean; text: string; error?: 'format' | 'calendar' };
@@ -71,12 +78,13 @@ export function SdDatetime({ ref, ...options }: SdDatetimeProps) {
     props.onModelChange?.(wire);
     props.onSdChange?.(wire);
   }
-  function type(raw: string) {
+  function type(raw: string, caret: number, insert: boolean) {
     if (!editable) return;
     field.markAsDirty();
-    const reading = parseEdit(raw);
-    if (reading.value && display(reading.value, format) === raw) commit(reading.value);
-    else edit({ base, precision: showSeconds, text: raw });
+    const next = insert && caret === raw.length ? formatDatetimeInput(raw, showSeconds) : raw;
+    const reading = parseEdit(next);
+    if (reading.value && display(reading.value, format) === next) commit(reading.value);
+    else edit({ base, precision: showSeconds, text: next });
   }
   function clear() {
     if (!editable) return;
@@ -89,7 +97,7 @@ export function SdDatetime({ ref, ...options }: SdDatetimeProps) {
     field.markAsTouched();
     if (!current) return;
     if (!text) return commit(null);
-    const reading = parseEdit(text);
+    const reading = parseEdit(text.trim());
     if (reading.value) commit(reading.value);
     else edit({ ...current, error: reading.error });
   }

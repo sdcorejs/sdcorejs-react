@@ -53,7 +53,7 @@ export const PATTERN_CATALOG: readonly PatternCatalogGroup[] = [
         segments: ['product', '1', 'update'],
         path: 'product/:id/update',
         layout: 'SdPageForm',
-        shows: 'Mã bị khoá. Dirty tính theo giá trị. Lưu lỗi vẫn giữ dữ liệu để thử lại.',
+        shows: 'Mã bị khóa. Dirty tính theo giá trị. Lưu lỗi vẫn giữ dữ liệu để thử lại.',
       },
       {
         segments: ['product', '999', 'detail'],
@@ -81,7 +81,7 @@ export const PATTERN_CATALOG: readonly PatternCatalogGroup[] = [
         segments: ['customer', '12', '360'],
         path: 'customer/:id/360',
         layout: 'SdPageDetail + tab',
-        shows: 'Tổng quan, số liệu và quan hệ gần đây. Mở thẻ Công nợ để xem hoá đơn quá hạn.',
+        shows: 'Tổng quan, số liệu và quan hệ gần đây. Mở thẻ Công nợ để xem hóa đơn quá hạn.',
       },
       {
         segments: ['customer', '12', 'sheet'],
@@ -102,7 +102,7 @@ export const PATTERN_CATALOG: readonly PatternCatalogGroup[] = [
         path: 'order',
         layout: 'SdPageList',
         shows:
-          'Tab trạng thái có số lượng. Chọn nhiều rồi xác nhận hàng loạt, báo kết quả từng phần, thử lại phần lỗi. Có "Tuỳ chỉnh hiển thị".',
+          'Tab trạng thái có số lượng. Chọn nhiều rồi xác nhận hàng loạt, báo kết quả từng phần, thử lại phần lỗi. Có "Tùy chỉnh hiển thị".',
       },
       {
         segments: ['order', 'create'],
@@ -117,7 +117,7 @@ export const PATTERN_CATALOG: readonly PatternCatalogGroup[] = [
         path: 'order/create?lines=table',
         layout: 'SdPageForm toc + SdTable',
         shows:
-          'Cùng form, dòng hàng dựng bằng SdTable: field size sm trong ô, xoá dòng là command, tổng ở footer.',
+          'Cùng form, dòng hàng dựng bằng SdTable: field size sm trong ô, xóa dòng là command, tổng ở footer.',
       },
       {
         segments: ['order', '2400', 'update'],
@@ -127,9 +127,11 @@ export const PATTERN_CATALOG: readonly PatternCatalogGroup[] = [
       },
       {
         segments: ['order', '2400', 'detail'],
-        path: 'order/:id/detail',
+        query: { view: 'page' },
+        path: 'order/:id/detail?view=page',
         layout: 'SdPageDetail',
-        shows: 'Gửi duyệt, Duyệt, Từ chối có lý do bắt buộc. Cột phụ là quy trình duyệt.',
+        shows:
+          'Gửi duyệt, Duyệt, Từ chối có lý do bắt buộc. Cột phụ là quy trình duyệt. Không có ?view=page thì mở theo "Tùy chỉnh hiển thị", mặc định là drawer.',
       },
     ],
   },

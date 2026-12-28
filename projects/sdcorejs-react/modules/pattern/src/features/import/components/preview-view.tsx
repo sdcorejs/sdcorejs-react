@@ -18,6 +18,19 @@ export function PreviewView({ rows }: { rows: readonly ImportPreviewRowDto[] }) 
       items: () => [...rows],
       paginate: { pageSize: 50 },
       filter: { hideInlineFilter: 'auto' },
+      mobile: {
+        rowLabel: (row) => row.name || row.code,
+        template: {
+          data: ({ result }) => ({
+            title: 'name',
+            subtitle: 'code',
+            badge: 'result',
+            highlight: 'price',
+            // The API explains only what it will not add.
+            fields: result === 'new' ? [] : ['message'],
+          }),
+        },
+      },
       columns: [
         { field: 'code', title: 'Mã', type: 'string', width: '110px' },
         { field: 'name', title: 'Tên sản phẩm', type: 'string', minWidth: '180px' },

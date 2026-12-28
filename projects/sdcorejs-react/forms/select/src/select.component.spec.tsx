@@ -14,6 +14,15 @@ const items = [
 type City = (typeof items)[number];
 
 describe('SdSelect', () => {
+  // Ant Design tells it once for the whole page, so this one stands first.
+  it('draws its arrow without a warning from Ant Design', () => {
+    const error = vi.spyOn(console, 'error');
+    const { container } = render(
+      <SdSelect label="City" valueField="id" displayField="info.name" items={items} />,
+    );
+    expect(container.querySelector('.sd-glyph--chevron-down')).toBeInTheDocument();
+    expect(error).not.toHaveBeenCalled();
+  });
   it('resolves nested labels and reports zero once, before the selection payload', async () => {
     const calls: unknown[] = [];
     function Example() {

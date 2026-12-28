@@ -44,6 +44,7 @@ export interface SdAutoidInspectorRef {
   stopPick(): void;
 }
 export interface SdAutoidInspectorProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdAutoidInspectorRef>;
   /** Hide the inspector and take its marks off the page, for example in production. */
   disabled?: boolean;
