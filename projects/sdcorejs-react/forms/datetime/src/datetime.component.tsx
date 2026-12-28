@@ -53,6 +53,7 @@ export function SdDatetime({ ref, ...options }: SdDatetimeProps) {
     empty: !base && !text,
     requiredMessage: t('core.form.datetime.required'),
     validationError: issue,
+    onReset: () => edit(undefined),
   });
   const editable = !field.readonly && !field.disabled && !field.isViewed;
   if (

@@ -7,6 +7,7 @@ import { GlyphChevronDown, GlyphLoading } from '../../icon/src/lucide.js';
 import { ActionPanel, focusItem, splitChildren } from './button-actions.js';
 import { colors, flag, icon, indicatorText, sizes, variants } from './button-adapter.js';
 import type { SdButtonProps, SdButtonType } from './button.types.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 interface MenuState {
   variant: SdButtonType;
@@ -44,7 +45,9 @@ export function SdButton(props: SdButtonProps) {
   const split = hasActions && !menuOnly && (touch || !flag(props.openOnHover));
   const hover = hasActions && !split && flag(props.openOnHover);
   const opens = hasActions && !split;
-  const name = menuOnly ? title || tooltip || undefined : iconOnly ? tooltip || undefined : undefined;
+  const name =
+    ariaName(props) ||
+    (menuOnly ? title || tooltip || undefined : iconOnly ? tooltip || undefined : undefined);
   const indicator = indicatorText(props.indicator, props.indicatorMax);
   const indicatorId = useId();
   const menuId = useId();
@@ -184,7 +187,7 @@ export function SdButton(props: SdButtonProps) {
     </Button>
   );
 
-  const caption = title || textOf(label).trim() || tooltip;
+  const caption = ariaName(props) || title || textOf(label).trim() || tooltip;
   return (
     <span
       ref={host}

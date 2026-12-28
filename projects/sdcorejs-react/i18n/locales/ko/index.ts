@@ -309,7 +309,7 @@ export const KO_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
 
   // ---- Forms: time-range ----
   'core.form.time-range.required': '시작 시간과 종료 시간을 모두 입력해 주세요',
-  'core.form.time-range.incomplete': '두 시간을 모두 입력하거나 열린 범위를 활성화해 주세요',
+  'core.form.time-range.incomplete': '시작 시간과 종료 시간을 모두 입력해 주세요',
   'core.form.time-range.range': '시작 시간은 종료 시간보다 늦을 수 없습니다',
   'core.form.time-range.invalid': 'HH:mm 형식의 올바른 시간을 입력해 주세요',
   'core.form.time-range.min': '시간은 {min}보다 빠를 수 없습니다',

@@ -18,6 +18,8 @@ interface ActionProps {
   color?: SdButtonColor | null;
   /** Localized hint and accessible name for icon-only triggers. */
   tooltip?: string | null;
+  /** Accessible name in place of the title or the tooltip. */
+  'aria-label'?: string;
   /** Decorative icon name or custom node before the label. */
   prefixIcon?: ReactNode;
   /** Decorative icon name or custom node after the label. */

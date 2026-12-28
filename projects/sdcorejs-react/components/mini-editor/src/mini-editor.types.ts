@@ -58,6 +58,8 @@ export interface SdMiniEditorProps {
   /** At once for the first change, and then at most every 500 ms. */
   onValueChange?: (value: string) => void;
   /** Name of the text field for assistive technology. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   autoId?: string;
   disabled?: boolean;

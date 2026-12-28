@@ -15,6 +15,7 @@ import {
   type SdBadgePickerValue,
   type SdBadgeType,
 } from './badge.model.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const initial: SdBadgePickerValue = { type: 'round', color: 'secondary', icon: null };
 const palette: Color[] = ['primary', 'secondary', 'info', 'success', 'warning', 'error'];
@@ -277,7 +278,7 @@ export function SdBadgePicker(props: SdBadgePickerProps) {
         aria-expanded={!!draft}
         aria-haspopup="dialog"
         aria-controls={draft ? id : undefined}
-        aria-label={props.label || placeholder}
+        aria-label={ariaName(props) || props.label || placeholder}
         aria-invalid={!!error || undefined}
         aria-describedby={error || props.helperText ? id + '-hint' : undefined}
         aria-required={props.required}

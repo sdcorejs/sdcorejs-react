@@ -11,7 +11,7 @@ import {
   type RefObject,
 } from 'react';
 import { Table, type TableProps } from 'antd';
-import { useSdI18n } from '../../../core/index.js';
+import { useSdConfiguration, useSdI18n } from '../../../core/index.js';
 import { QueryContext } from '../../../core/navigation.js';
 import { readQueryParam, useQueryParamState } from '../../../core/query-param.js';
 import { fieldFlag } from '../../../forms/models/src/field-flag.js';
@@ -102,6 +102,13 @@ interface Opening<T> extends TableStart<T> {
 }
 
 /** Displays a local collection or a single remotely processed page of rows. */
+/** The rows scroll in the content of Ant's table, or in the area of the cards. The page itself stays. */
+function rowsToTop(area: HTMLElement | null) {
+  const content = area?.querySelector('.ant-table-content');
+  if (area) area.scrollTop = 0;
+  if (content) content.scrollTop = 0;
+}
+
 export function SdTable<T extends object>(given: SdTableProps<T>) {
   const { option, images, loading, autoTemplate } = useConfiguredOption(given.option);
   const props = { ...given, option };
@@ -285,9 +292,10 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
   );
   const cellContext: CellContext = {
     toFormat: (value, format) => dateTime.toFormat(value as Date, format),
+    numbers: useSdConfiguration().format.number,
     ...known,
   };
-  const format = aggregateFormat<T>(i18n, cellContext);
+  const format = aggregateFormat<T>(cellContext);
   const list = useRef<HTMLElement>(null);
   const order = useRowOrder({
     option,
@@ -308,7 +316,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     const texts = Object.entries(values).map(([field, value]) => {
       const column = leaves.find((leaf) => leaf.field === field);
       return column && first
-        ? cellText(first, column, value, cellNumber(i18n.locale), cellContext)
+        ? cellText(first, column, value, cellNumber(cellContext.numbers), cellContext)
         : typeof value === 'object'
           ? ''
           : String(value ?? '');
@@ -496,6 +504,8 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     if (busy || !page || before?.view === data.view) return;
     reported.current = { option, view: data.view, revision: data.revision };
     const same = before?.option === option && before.revision === data.revision;
+    // Another page, sort or filter starts at its first row. The same rows again stay where they are.
+    if (same) rowsToTop(cards ? scroller.current : list.current);
     option.reload?.onReload?.(items, { fromSource: same ? 'PAGING' : 'RELOAD' });
   });
   const dataLines = lines.filter((line) => line.kind === 'row');
@@ -707,7 +717,6 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
           sort={sort(true)}
         />
       )}
-      {!cards && bulkBar}
       {cards ? (
         <div className="sd-table__scroll" ref={scroller}>
           {reloadable && <PullRefresh target={scroller} busy={busy} onRefresh={reload} />}
@@ -721,7 +730,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
               owner={host}
               list={list as RefObject<HTMLUListElement | null>}
               autoId={autoId}
-              cell={cellRenderer<T>(i18n, autoId, cellContext)}
+              cell={cellRenderer<T>(autoId, cellContext)}
               choice={selection.choice}
               selected={selection.has}
               selecting={selecting}
@@ -800,7 +809,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
           {order.message}
         </span>
       )}
-      {cards && bulkBar}
+      {bulkBar}
       <TablePager
         option={option.paginate}
         page={page}

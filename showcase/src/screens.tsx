@@ -98,7 +98,11 @@ export default function WorkshopWindow() {
   const query = new URLSearchParams(window.location.search);
   return (
     <SdCoreProvider
-      configuration={{ language: 'vi', theme: query.get('theme') === 'dark' ? 'dark' : 'light' }}
+      configuration={{
+        language: 'vi',
+        theme: query.get('theme') === 'dark' ? 'dark' : 'light',
+        format: { number: '1.234.567,89' },
+      }}
     >
       <main className="workshop-window">
         <Workshop

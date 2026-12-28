@@ -6,11 +6,14 @@ import { FieldLabel } from '../../label/src/label.component.js';
 import { safeViewLink } from '../../input/src/input.adapter.js';
 import { sdValidateTime, sdNormalizeTime } from './time-value.js';
 import { TimeEditor, minuteStep, type TimeProps, type EditorRef } from './time-editor.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export type SdTimeModelValue = string | null | undefined;
 export interface SdTimeProps extends TimeProps<SdTimeModelValue> {
   ref?: Ref<SdTimeRef>;
   placeholder?: string;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always';
@@ -29,6 +32,7 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
   const value = draft?.base === model && draft ? draft.text : (sdNormalizeTime(model) ?? model ?? '');
   const step = minuteStep(props.step);
   const code = sdValidateTime(value, { min, max, step });
+  const name = ariaName(props);
   const field = useSdFormControl<SdTimeModelValue>({
     ...props,
     name: props.name ?? id,
@@ -44,6 +48,8 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
           step,
         })
       : undefined,
+    unfinished: code === 'time',
+    onReset: () => edit(undefined),
   });
   const editable = !field.disabled && !field.readonly && !field.isViewed;
   const error = field.visibleErrorMessage;
@@ -93,7 +99,7 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
           {...props}
           id={id}
           name={field.name}
-          label={props.ariaLabel || label || props.placeholder || field.name}
+          label={name || label || props.placeholder || field.name}
           autoId={autoId ? 'forms-time-' + autoId : undefined}
           value={value}
           step={step}
@@ -108,6 +114,7 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
           error={error}
           description={error || helperText ? id + '-note' : undefined}
           onInput={commit}
+          onFinish={field.markAsTouched}
           onBlur={(completed) => {
             field.markAsTouched();
             props.onSdBlur?.(completed ?? model);
@@ -115,13 +122,17 @@ export function SdTime({ ref, ...props }: SdTimeProps) {
         />
       )}
       {!field.isViewed && (error || helperText) && (
-        <span
-          id={id + '-note'}
-          role={error ? 'alert' : undefined}
-          className={error && fieldFlag(props.hideInlineError) ? 'sd-input__hidden' : 'sd-input__details'}
-        >
-          {error || helperText}
-        </span>
+        <div className="sd-input__details">
+          <span
+            id={id + '-note'}
+            role={error ? 'alert' : undefined}
+            className={
+              error ? (fieldFlag(props.hideInlineError) ? 'sd-input__hidden' : 'sd-input__error') : undefined
+            }
+          >
+            {error || helperText}
+          </span>
+        </div>
       )}
     </div>
   );

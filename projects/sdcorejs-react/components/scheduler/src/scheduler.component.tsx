@@ -68,6 +68,7 @@ import type {
   SdSchedulerVisibleRange,
 } from './scheduler.model.js';
 import { sdSchedulerColumns, sdSchedulerVisibleDays, sdSchedulerVisibleRange } from './scheduler.utils.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const ALL_VIEWS: readonly SdSchedulerView[] = ['day', 'week', 'month'];
 const CELL_VIEWS: readonly SdSchedulerCellView[] = ['week', 'month'];
@@ -138,6 +139,8 @@ export interface SdSchedulerProps<T = unknown, R = unknown> {
   /** Nothing can be created or moved. */
   readonly?: boolean;
   /** The name of the region. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   autoId?: string;
   onSelect?: (event: SdSchedulerEvent<T>) => void;
@@ -346,7 +349,7 @@ export function SdScheduler<T = unknown, R = unknown>(props: SdSchedulerProps<T,
     [session],
   );
 
-  const label = props.ariaLabel || t('core.component.scheduler.label');
+  const label = ariaName(props) || t('core.component.scheduler.label');
   const gridHelp = id + '-grid';
   const eventHelp = id + '-event';
   const cursorRow = cursor && rows.find(({ key }) => key === cursor.rowKey);

@@ -11,7 +11,7 @@ Compared [Angular v19 forms/time](https://github.com/sdcorejs/sdcorejs-angular/t
 
 Use `sdValidateTime('08:17', { min: '08:02', step: 15 })` to test alignment. It returns null for a valid value. Model and picker behavior have separate verification.
 
-The number keyboard of a phone has no colon. Four digits complete while typing, `0905` → `09:05`. When the field is left or Enter is pressed, `930` becomes `09:30` and `9` becomes `09:00`. Digits that are not a time stay as typed. Deleting the colon and text from an input method are left alone. `sdCompleteTimeDigits(text, final)` does the same for your own field.
+The number keyboard of a phone has no colon. Four digits complete while typing, `0905` → `09:05`. When the field is left or Enter is pressed, `930` becomes `09:30` and `9` becomes `09:00`. Digits that are not a time stay as typed. An error shows when the field is left or after Enter, not while typing, and `form.reset()` drops text that is no time. The panel opens at the time of the field. Deleting the colon and text from an input method are left alone. `sdCompleteTimeDigits(text, final)` does the same for your own field.
 
 ## Controlled example
 

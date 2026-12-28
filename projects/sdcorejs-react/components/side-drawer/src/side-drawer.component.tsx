@@ -33,7 +33,7 @@ export function SdSideDrawer({ ref, ...props }: SdSideDrawerProps) {
   const { headerLeft, headerRight } = props;
   const title = headerLeft || props.title;
   const { t } = useSdI18n();
-  const dialogLabel = useDialogLabel(title, props.ariaLabel);
+  const dialogLabel = useDialogLabel(title, props);
   return (
     <Drawer
       open={visible}

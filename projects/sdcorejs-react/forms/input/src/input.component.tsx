@@ -53,11 +53,17 @@ export function SdInput({ ref, ...options }: SdInputProps) {
   const formatted = edit?.result ?? mask?.format(model);
   const display = formatted?.display ?? model ?? '';
   const maskStatus = formatted?.status ?? 'empty';
+  const length = model?.length ?? 0;
+  const exceeded = !!maxlength && maxlength > 0 && length > maxlength;
+  // A masked editor does not mark the raw control as touched, so the end of writing is kept here.
+  const [writing, setWriting] = useState(false);
   const field = useFormControlState<string>(
     {
       ...props,
       name: props.name ?? id,
       validationError: inputError(props, maskStatus, t),
+      // More text does not mend a value that is too long, or a character that the mask refused.
+      unfinished: writing && !exceeded && maskStatus !== 'invalid',
     },
     locked,
   );
@@ -69,13 +75,14 @@ export function SdInput({ ref, ...options }: SdInputProps) {
     setComposition(undefined);
   const draft = composition?.draft;
   const empty = sdIsEmpty(model);
-  const length = model?.length ?? 0;
-  const exceeded = !!maxlength && maxlength > 0 && length > maxlength;
   const viaEnter = useRef<{ value: typeof model } | undefined>(undefined);
 
   function emitValue(value: string | null, source: 'edit' | 'trim' = 'edit') {
     if (value === model) return;
-    if (source === 'edit') field.markAsDirty();
+    if (source === 'edit') {
+      field.markAsDirty();
+      setWriting(true);
+    }
     props.onModelChange?.(value);
     props.onSdChange?.(value);
   }
@@ -84,6 +91,8 @@ export function SdInput({ ref, ...options }: SdInputProps) {
     if (empty || !(source === 'condition' ? canChoose : editable)) return;
     setComposition(undefined);
     emitValue(next);
+    // Nothing more comes, so a required field says so at once.
+    setWriting(false);
     props.onCleared?.();
   }
   const clear: SdInputRef['clear'] = (event) => {
@@ -229,6 +238,7 @@ export function SdInput({ ref, ...options }: SdInputProps) {
       }
     },
     onBlur: () => {
+      setWriting(false);
       // With a mask the display editor receives blur, while the registered raw control keeps its flags.
       if (!mask) field.markAsTouched();
       const value = viaEnter.current ? viaEnter.current.value : trim('blur');
@@ -238,6 +248,8 @@ export function SdInput({ ref, ...options }: SdInputProps) {
       if (disabled || event.key !== 'Enter' || event.nativeEvent.isComposing || composition) return;
       try {
         const value = trim('enter');
+        // Enter ends the text as well as leaving the field.
+        setWriting(false);
         props.onKeyupEnter?.(value);
         if (props.blurOnEnter) blur();
       } finally {

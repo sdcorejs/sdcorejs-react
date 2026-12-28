@@ -135,6 +135,7 @@ export function SdDate({ ref, ...options }: SdDateProps) {
       empty: !day && !text,
       requiredMessage: t('core.form.date.required'),
       validationError: issue,
+      onReset: () => edit(undefined),
     },
     locked,
   );

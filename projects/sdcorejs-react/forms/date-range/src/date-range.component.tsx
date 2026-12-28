@@ -66,6 +66,7 @@ export interface SdDateRangeProps extends Pick<
   | 'appearance'
 > {
   ref?: Ref<SdDateRangeRef>;
+  'aria-label'?: string;
   disabled?: FieldFlag;
   required?: FieldFlag;
   hideInlineError?: FieldFlag;
@@ -121,9 +122,10 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   const min = boundary(props.min, dates);
   const max = boundary(props.max, dates);
   const labels = { from: t('core.form.date-range.from'), to: t('core.form.date-range.to') };
+  const title = props['aria-label'] || label;
   const names = {
-    from: label ? label + ': ' + labels.from : labels.from,
-    to: label ? label + ': ' + labels.to : labels.to,
+    from: title ? title + ': ' + labels.from : labels.from,
+    to: title ? title + ': ' + labels.to : labels.to,
   };
   function issue(a: Date | null, b: Date | null) {
     if (min && ((a && a < min) || (b && b < min))) return t('core.form.date-range.invalid-min');
@@ -150,6 +152,8 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
       empty: !text.from || !text.to,
       requiredMessage: t('core.form.date-range.required'),
       validationError: invalid,
+      unfinished: malformed,
+      onReset: () => edit(undefined),
     },
     locked,
   );
@@ -281,7 +285,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
       range: [min && a < min ? min : a, max && b > max ? max : b] as [Date, Date],
     }))
     .filter(({ range: [a, b] }) => a <= b);
-  const group = label || labels.from + ' / ' + labels.to;
+  const group = title || labels.from + ' / ' + labels.to;
   const caption = props.renderLabel ? props.renderLabel(label) : label;
   const formatted = from || to ? base.from + ' → ' + base.to : '';
   function view() {

@@ -9,6 +9,8 @@ const states = ['info', 'success', 'warning', 'error'] as const;
 export const SD_COLOR_TOKENS = Object.freeze([
   ...families.flatMap((family) => roles.map((role) => `${family}${role}` as const)),
   ...states.flatMap((state) => [`status-${state}-bg` as const, `status-${state}-fg` as const]),
+  'black',
+  'black-contrast',
   'surface',
   'surface-muted',
   'surface-subtle',

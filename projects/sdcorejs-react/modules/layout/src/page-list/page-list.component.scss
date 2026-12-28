@@ -45,4 +45,13 @@
   &[data-detail='drawer'] > .sd-page-list__child {
     display: contents;
   }
+  @media print {
+    &,
+    &__list,
+    &__list > .sd-page > .sd-page__area > .sd-page__content > [data-page-list-main],
+    &[data-detail='page'] > .sd-page-list__child {
+      display: block;
+      height: auto;
+    }
+  }
 }

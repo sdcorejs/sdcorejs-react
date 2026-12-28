@@ -1,6 +1,7 @@
 import { useState, useRef, useLayoutEffect, useImperativeHandle, type ReactNode, type Ref } from 'react';
 import { useSdCore, useSdI18n } from '../../../core/index.js';
 import { themeStyle } from '../../../assets/theme.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export const drawerStyles = {
   header: { paddingBlock: 12, paddingInline: 20 },
@@ -33,6 +34,8 @@ export interface OverlayProps {
   autoId?: string | null;
   title?: string | null;
   /** Name for a screen reader when there is no title. Defaults to a translated "Dialog". */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string | null;
   hideClose?: boolean;
   disableBackdropClose?: boolean;
@@ -135,10 +138,10 @@ export const dismiss = (close: () => void) => (event: object) => {
   close();
 };
 /** A dialog needs a name, also without a visible title. Undefined with a title, which is then the name. */
-export function useDialogLabel(title: ReactNode, ariaLabel?: string | null) {
+export function useDialogLabel(title: ReactNode, props: Pick<OverlayProps, 'aria-label' | 'ariaLabel'>) {
   const { t } = useSdI18n();
   const titled = typeof title === 'string' ? !!title.trim() : !!title;
-  return titled ? undefined : ariaLabel?.trim() || t('core.component.modal.label');
+  return titled ? undefined : ariaName(props) || t('core.component.modal.label');
 }
 /** Actions of a dialog or drawer. They sit outside the content, so they need their own theme scope. */
 export function OverlayFooter({ children }: Pick<OverlayProps, 'children'>) {

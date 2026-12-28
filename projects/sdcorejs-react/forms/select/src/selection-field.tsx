@@ -4,7 +4,8 @@ import { useLayoutEffect, useRef } from 'react';
 import type { CompositionEventHandler, KeyboardEventHandler, ReactNode } from 'react';
 import { Tooltip } from 'antd';
 import { GlyphCircleAlert, GlyphPencil, GlyphX } from '../../../components/icon/src/lucide.js';
-import { useSdI18n } from '../../../core/index.js';
+import { themeStyle } from '../../../assets/theme.js';
+import { useSdCore, useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty, sdSerializeDataValue } from '../../../utilities/data-state/index.js';
 import { inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
 import type { SdFormControl } from '../../models/index.js';
@@ -220,10 +221,15 @@ export function SelectionField<T, V>({
 // Ant Design names the combobox but exposes no prop for the associated listbox.
 // Limit the lookup to this portal, including when several menus are mounted.
 export function SelectionPopup({ label, children }: { label: string; children: ReactNode }) {
+  const { theme, i18n } = useSdCore();
   return (
     <div
       role="region"
       aria-label={label}
+      className="sd-core sd-selection-popup"
+      lang={i18n.locale}
+      style={themeStyle(theme)}
+      data-sd-theme={theme.mode}
       ref={(root) => {
         const list = root?.querySelector('[role="listbox"]');
         if (list && !list.hasAttribute('aria-labelledby')) list.setAttribute('aria-label', label);

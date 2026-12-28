@@ -3,6 +3,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { it, expect, vi } from 'vitest';
 import { SdCard, SdCardGroup, type SdCardContent } from '../index.js';
 import { SdCoreProvider, SdNavigationProvider } from '../../../core/index.js';
+import { SdIconProvider } from '../../../modules/icon/index.js';
+import { Rocket } from 'lucide-react';
 it('opens a link with the router of the application, and leaves a href to the browser', () => {
   const navigate = vi.fn();
   const click = vi.fn((event: MouseEvent) => event.preventDefault());
@@ -142,4 +144,16 @@ it('separates file actions and retry from card activation', () => {
   fireEvent.click(screen.getAllByRole('button')[0]!);
   expect(retry).toHaveBeenCalledOnce();
   expect(click).not.toHaveBeenCalled();
+});
+
+it('finds icons as every other component does, with the names of the application', () => {
+  const { container } = render(
+    <SdIconProvider configuration={{ lucideIcons: { rocket: Rocket } }}>
+      <SdCard content={{ layout: 'shortcut', data: { label: 'Trucks', icon: 'local_shipping' } }} />
+      <SdCard content={{ layout: 'option', data: { title: 'Release', icon: 'rocket' } }} />
+    </SdIconProvider>,
+  );
+  expect(container.querySelector('.sd-glyph--truck')).not.toBeNull();
+  expect(container.querySelector('.sd-glyph--rocket')).not.toBeNull();
+  expect(container.querySelector('.sd-glyph--layout-grid')).toBeNull();
 });

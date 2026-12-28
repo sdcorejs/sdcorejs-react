@@ -165,7 +165,9 @@
     pointer-events: none;
   }
   &__label {
-    overflow: hidden;
+    // Only the sides are cut. A line this low would also cut the marks of Ẫ or Ộ.
+    overflow-x: clip;
+    overflow-y: visible;
     text-overflow: ellipsis;
     min-width: 0;
   }

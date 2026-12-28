@@ -1,6 +1,7 @@
 import { createContext, useCallback, useState, type KeyboardEvent } from 'react';
 import type { Color } from '@sdcorejs/utils/models';
 import type { SdCardGroupProps, SdCardConfiguration, SdCardLayout } from './card.model.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 export const SD_CARD_CONFIGURATION = createContext<SdCardConfiguration>({});
 export const SD_CARD_LAYOUT = createContext<SdCardLayout>({ compact: false });
@@ -32,10 +33,10 @@ export function SdCardGroup<T = unknown>({
   disabled = false,
   compareWith = Object.is,
   autoId,
-  ariaLabel,
   children,
   onModelChange,
   onSdChange,
+  ...names
 }: SdCardGroupProps<T>) {
   const [local, setLocal] = useState<T | T[] | null>(null);
   const current = model === undefined ? local : model;
@@ -102,7 +103,7 @@ export function SdCardGroup<T = unknown>({
       <div
         className="sd-card-group"
         role={radio ? 'radiogroup' : 'group'}
-        aria-label={ariaLabel}
+        aria-label={ariaName(names)}
         aria-disabled={disabled}
         data-disabled={disabled}
         data-autoid={autoId ? 'components-card-group-' + autoId : undefined}

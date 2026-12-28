@@ -1,5 +1,7 @@
 .sd-table {
   box-sizing: border-box;
+  // In a grid or flex layout the table would otherwise be as wide as its rows.
+  min-width: 0;
   max-width: 100%;
   overflow: clip;
   border: 1px solid var(--sd-border, #e1e7ee);
@@ -9,6 +11,8 @@
   font-family: var(--sd-font-family, inherit);
   font-size: var(--sd-font-size, 14px);
   &__scroll {
+    // Fixed columns stay under the selection bar.
+    isolation: isolate;
     max-width: 100%;
     overflow-x: auto;
   }
@@ -377,7 +381,8 @@
       min-height: 40px;
     }
   }
-  [data-align='right'] > &__sort {
+  [data-align='right'] > &__sort,
+  [data-align='right'] > &__filter-trigger {
     justify-self: end;
   }
   &__select {
@@ -451,6 +456,10 @@
   &__search-field {
     flex: 0 1 220px;
     min-width: 160px;
+    &:has(.sd-date-range) {
+      flex-basis: 272px;
+      min-width: min(100%, 272px);
+    }
   }
   &__search-bar > .sd-filter-actions {
     margin-inline-start: auto;
@@ -490,6 +499,14 @@
     width: 100%;
     min-width: 104px;
     font-weight: 400;
+    // Two whole dates and the calendar button
+    &:has(.sd-date-range) {
+      min-width: 264px;
+    }
+    &:has(.sd-operator),
+    &:has(> .sd-table__split) {
+      min-width: 152px;
+    }
   }
   &__split {
     display: grid;
@@ -544,8 +561,16 @@
     min-height: 40px;
     box-sizing: border-box;
     padding: 5px 16px;
-    border-block-end: 1px solid var(--sd-primary-line, #b9d0fb);
+    // Under the rows, so that the first selection does not move them, and in view while they are.
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex: none;
+    border-block: 1px solid var(--sd-primary-line, #b9d0fb);
     background: var(--sd-primary-light, #e8f0fe);
+    & + .sd-table__pager {
+      border-block-start: 0;
+    }
     strong {
       font-weight: 600;
       margin-inline-end: 8px;
@@ -729,12 +754,8 @@
     }
     // The selection stays in reach of the thumb.
     > .sd-table__bulk {
-      position: sticky;
-      bottom: 0;
-      z-index: 2;
       min-height: 52px;
       padding-inline: 16px 8px;
-      border-block: 1px solid var(--sd-primary-line, #b9d0fb);
       strong {
         flex: 1 0 auto;
       }
@@ -1047,6 +1068,26 @@
     > .sd-table__pager {
       min-height: 48px;
       box-sizing: border-box;
+    }
+  }
+  // Every row goes on paper. The browser repeats the header on each sheet.
+  @media print {
+    &:is([data-height], [data-fill]) {
+      display: block;
+      flex: none;
+      min-height: 0;
+      > .sd-table__scroll,
+      .ant-table-content {
+        display: block;
+        flex: none;
+        min-height: 0;
+        max-height: none;
+        overflow: visible !important;
+      }
+      .ant-table-thead,
+      .ant-table-summary {
+        position: static;
+      }
     }
   }
   // `rowCss` of the application goes on the row. The cells have a color of their own.

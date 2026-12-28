@@ -10,20 +10,15 @@ import { Skeleton } from 'antd';
 import {
   GlyphArrowDown,
   GlyphArrowUp,
-  GlyphChartColumn,
   GlyphCheck,
-  GlyphCircleArrowRight,
   GlyphCircleCheck,
   GlyphFile,
   GlyphFileImage,
   GlyphFileSpreadsheet,
   GlyphFileText,
   GlyphFileType,
-  GlyphLayoutGrid,
-  GlyphSettings,
-  GlyphUser,
-  GlyphUsers,
 } from '../../icon/src/lucide.js';
+import { glyph } from '../../icon/src/glyph.js';
 import { useSdI18n } from '../../../core/index.js';
 import { useCreateHref, useNavigate } from '../../../core/navigation.js';
 import { plainClick } from '../../../directives/src/href.js';
@@ -32,6 +27,7 @@ import { SdAvatar } from '../../avatar/index.js';
 import { GroupContext, SD_CARD_CONFIGURATION, SD_CARD_LAYOUT } from './card-group.component.js';
 import type { SdCardProps, SdCardContent } from './card.model.js';
 import { cardHref, fileInfo, statValue } from './card.format.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const files = {
   pdf: GlyphFileText,
@@ -40,22 +36,11 @@ const files = {
   image: GlyphFileImage,
   other: GlyphFile,
 };
-const icons = new Map(
-  Object.entries({
-    settings: GlyphSettings,
-    group: GlyphUsers,
-    people: GlyphUsers,
-    person: GlyphUser,
-    analytics: GlyphChartColumn,
-    arrow_forward: GlyphCircleArrowRight,
-  }),
-);
 function icon(name?: string) {
   if (!name) return null;
-  const Glyph = icons.get(name) ?? GlyphLayoutGrid;
   return (
     <span className="sd-card__icon" aria-hidden="true" data-icon={name}>
-      <Glyph />
+      {glyph(name)}
     </span>
   );
 }
@@ -257,7 +242,7 @@ export function SdCard<T = unknown>(props: SdCardProps<T>) {
   }, [id, register, value, option, selectable, inert, selected, link]);
   const view = useContent(content, sm, selected, radio, busy || failed);
   const label =
-    props.ariaLabel ||
+    ariaName(props) ||
     (view.label
       ? join(
           view.label,

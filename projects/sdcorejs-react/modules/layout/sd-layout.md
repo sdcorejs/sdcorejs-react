@@ -49,7 +49,7 @@ Put `SdCoreProvider`, `SdServicesProvider` and, for permission codes, `SdPermiss
 
 [SdNavigationProvider](../../core/README.md#navigation) connects the menu to your router. Without it a menu entry loads its page. The example uses `useLocation`, `useNavigate` and `Outlet` of React Router. The library does not depend on a router.
 
-The page scrolls inside the layout, not in the window. The layout is as high as the window. Set `--sd-layout-height` when something stands above it. The print shows the page alone.
+The page scrolls inside the layout, not in the window. The layout is as high as the window. Set `--sd-layout-height` when something stands above it. The print shows the page alone, from its first to its last line and with every row of its table.
 
 ## Versions
 

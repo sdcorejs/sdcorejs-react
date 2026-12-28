@@ -51,6 +51,7 @@ import {
   type SdCalendarRangeInput,
 } from './calendar.utils.js';
 import { useMinute, useSchedule } from './use-schedule.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const ALL_VIEWS: readonly SdCalendarView[] = ['month', 'week', 'day', 'agenda'];
 /** From this width the agenda has room for a third column. */
@@ -113,6 +114,8 @@ export interface SdCalendarProps<T = unknown> {
   /** Nothing can be created or moved. */
   readonly?: boolean;
   /** The name of the region. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   autoId?: string;
   onSelect?: (event: SdCalendarEvent<T>) => void;
@@ -263,7 +266,7 @@ export function SdCalendar<T = unknown>(props: SdCalendarProps<T>) {
           busy: placed.some(({ placement }) => placement.firstDay <= day && placement.lastDay >= day),
         }))
       : [];
-  const label = props.ariaLabel || t('core.component.calendar.label');
+  const label = ariaName(props) || t('core.component.calendar.label');
   const shared = { scene, session, state, selected, disabled, busy, title };
 
   return (

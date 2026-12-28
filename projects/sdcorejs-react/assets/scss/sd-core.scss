@@ -49,6 +49,9 @@
   --sd-surface-subtle: color-mix(in srgb, var(--sd-surface-muted) 55%, var(--sd-surface));
   --sd-text-tertiary: color-mix(in srgb, var(--sd-text-secondary) 86%, var(--sd-surface));
   --sd-mark: #fce7a8;
+  // The strongest neutral command: black on a light surface, and the color of the text on a dark one.
+  --sd-black: #000;
+  --sd-black-contrast: #fff;
   --sd-shadow-sm: 0 1px 2px rgb(20 32 46 / 6%);
   --sd-shadow-md: 0 8px 24px -6px rgb(20 32 46 / 18%), 0 2px 6px rgb(20 32 46 / 8%);
   --sd-shadow-lg: 0 24px 56px -12px rgb(20 32 46 / 32%);
@@ -69,6 +72,8 @@
     --sd-surface-subtle: color-mix(in srgb, var(--sd-text) 3%, var(--sd-surface));
     --sd-text-tertiary: var(--sd-text-secondary);
     --sd-mark: #5c4a12;
+    --sd-black: var(--sd-text);
+    --sd-black-contrast: var(--sd-surface);
     --sd-shadow-sm: none;
     --sd-shadow-md: 0 12px 28px -6px rgb(0 0 0 / 60%);
     --sd-shadow-lg: 0 24px 56px -12px rgb(0 0 0 / 70%);

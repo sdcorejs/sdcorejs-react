@@ -12,6 +12,8 @@ export interface SdTabProps {
   badge?: string | number | null;
   badgeColor?: Color | null;
   /** Accessible name, for example to explain what the badge counts. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string | null;
   disabled?: FieldFlag;
   /** Show a close button. Delete on the focused tab does the same. The owner removes the tab. */

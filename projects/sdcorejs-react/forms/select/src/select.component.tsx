@@ -217,6 +217,19 @@ export function SdSelect<T extends object | string | number = Record<string, unk
 
   function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
     actions.onKeyDownCapture(event);
+    // Ant takes Tab for Enter: it would switch the active option and keep the focus in the open list.
+    if (
+      multiple &&
+      open &&
+      event.key === 'Tab' &&
+      !event.defaultPrevented &&
+      event.target instanceof HTMLInputElement &&
+      event.target.id === id
+    ) {
+      event.stopPropagation();
+      onOpenChange(false);
+      return;
+    }
     if (
       !virtualScroll ||
       !editable ||

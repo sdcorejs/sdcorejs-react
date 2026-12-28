@@ -308,7 +308,7 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
 
   // ---- Forms: time-range ----
   'core.form.time-range.required': '请输入开始和结束时间',
-  'core.form.time-range.incomplete': '请输入两个时间，或启用开放时间范围',
+  'core.form.time-range.incomplete': '请输入开始时间和结束时间',
   'core.form.time-range.range': '开始时间不得晚于结束时间',
   'core.form.time-range.invalid': '请输入 HH:mm 格式的有效时间',
   'core.form.time-range.min': '时间不得早于 {min}',

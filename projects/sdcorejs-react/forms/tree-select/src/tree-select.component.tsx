@@ -16,6 +16,7 @@ import { inputSizes } from '../../input/src/input.adapter.js';
 import { FieldLabel } from '../../label/src/label.component.js';
 import type { SdTreeSelectProps, SdTreeSelectModel } from './tree-select.types.js';
 import { mergeTreeKeys, normalizeTreeSelectKeys, sameKeys } from './tree-select.adapter.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 const empty: never[] = [];
 const defaultTree = { loadType: 'static' } as const;
@@ -171,7 +172,7 @@ export function SdTreeSelect<T = unknown, TKey = string | number>({
           data-open={!!draft}
           required={required}
           aria-required={required}
-          aria-label={props.ariaLabel || (!label ? placeholder || field.name : undefined)}
+          aria-label={ariaName(props) || (!label ? placeholder || field.name : undefined)}
           aria-invalid={!!error}
           aria-describedby={hint}
           placeholder={placeholder}

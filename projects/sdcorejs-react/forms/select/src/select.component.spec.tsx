@@ -3,6 +3,7 @@ import { createRef, useState } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
+import { SdCoreProvider } from '../../../core/index.js';
 import { SdSelect, type SdSelectValue, type SdSelectRef } from '../index.js';
 
 const items = [
@@ -179,4 +180,49 @@ it('passes the typed item to the option and exposes the latest selected items in
   );
   expect(screen.getByRole('link', { name: 'Hà Nội · Hà Nội' })).toHaveAttribute('href', '/city/0');
   expect(change).toHaveBeenCalledOnce();
+});
+
+it('several choices: Tab leaves the list without choosing the active option', async () => {
+  const change = vi.fn();
+  render(
+    <SdSelect
+      label="City"
+      valueField="id"
+      displayField="info.name"
+      items={items}
+      multiple
+      model={[2]}
+      onModelChange={change}
+    />,
+  );
+  const box = screen.getByRole('combobox', { name: 'City' });
+  await userEvent.setup().click(box);
+  await screen.findByRole('listbox');
+  // Ant Design reads `which`, which user-event does not send.
+  const press = (key: string, which: number) => fireEvent.keyDown(box, { key, which, keyCode: which });
+  press('ArrowDown', 40);
+  const active = document.getElementById(box.getAttribute('aria-activedescendant')!);
+  expect(active).toHaveAttribute('aria-selected', 'false');
+  // The browser goes on to the next field.
+  expect(press('Tab', 9)).toBe(true);
+  expect(box).toHaveAttribute('aria-expanded', 'false');
+  expect(change).not.toHaveBeenCalled();
+});
+it('keeps the theme around the custom rows of the list', async () => {
+  render(
+    <SdCoreProvider configuration={{ theme: 'dark', language: 'en' }}>
+      <SdSelect
+        label="City"
+        valueField="id"
+        displayField="info.name"
+        items={items}
+        renderItem={(item: City) => <b>{item.info.name}</b>}
+      />
+    </SdCoreProvider>,
+  );
+  await userEvent.setup().click(screen.getByRole('combobox', { name: 'City' }));
+  const scope = (await screen.findByText('Huế')).closest('.sd-core');
+  expect(scope).toHaveClass('sd-selection-popup');
+  expect(scope).toHaveAttribute('data-sd-theme', 'dark');
+  expect((scope as HTMLElement).style.getPropertyValue('--sd-success-light')).not.toBe('');
 });

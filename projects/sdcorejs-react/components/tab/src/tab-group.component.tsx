@@ -14,6 +14,7 @@ import { revealInline } from '../../../core/reveal.js';
 import { fieldFlag } from '../../../forms/models/src/field-flag.js';
 import { glyph } from '../../icon/src/glyph.js';
 import type { SdTabGroupProps, SdTabProps } from './tab.model.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 /** Declare a tab. SdTabGroup reads its properties and renders its children when selected. */
 export function SdTab(props: SdTabProps) {
@@ -190,7 +191,7 @@ export function SdTabGroup({
               role="tab"
               id={tabId(key)}
               className="sd-tab__trigger"
-              aria-label={tab.ariaLabel || undefined}
+              aria-label={ariaName(tab)}
               aria-selected={selected}
               aria-controls={mounted(key) && filled(tab) ? panelId(key) : undefined}
               aria-keyshortcuts={fieldFlag(tab.closable) ? 'Delete' : undefined}

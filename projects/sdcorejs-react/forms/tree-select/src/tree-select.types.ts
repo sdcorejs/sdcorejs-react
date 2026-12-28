@@ -38,6 +38,8 @@ export interface SdTreeSelectProps<T = unknown, TKey = string | number>
   helperText?: string;
   placeholder?: string | null;
   modalTitle?: string | null;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   size?: Size;
   disabled?: FieldFlag;

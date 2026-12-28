@@ -138,7 +138,9 @@
     .sd-input__control {
       min-height: max(var(--sd-input-height), var(--sd-control-height-coarse, 44px));
     }
-    .sd-input__editor {
+    // Safari on iOS zooms into a field with smaller text. Repeated, as Ant's own size is more specific.
+    .sd-input__control.sd-input__control.sd-input__control,
+    .sd-input__editor.sd-input__editor.sd-input__editor {
       font-size: 16px;
     }
     &__picker,

@@ -2,7 +2,7 @@ import '@testing-library/jest-dom/vitest';
 import { createRef, StrictMode } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
-import { SdCoreProvider } from '../../../core/index.js';
+import { SdCoreProvider, type ISdCoreConfiguration } from '../../../core/index.js';
 import { SdTable } from './table.component.js';
 import type { SdTableColumnNormal, SdTableOption, SdReadState, SdTableRef } from '../index.js';
 
@@ -133,4 +133,120 @@ it('changes the selection from code without an event', async () => {
   await waitFor(() => expect(ref.current!.selectedItems).toEqual([]));
   act(() => ref.current!.select(rows, true));
   expect(ref.current!.selectedItems).toEqual([rows[2]]);
+});
+
+const many = Array.from({ length: 12 }, (_, id) => ({ id, name: 'Row ' + id }));
+const english = (option: SdTableOption<Row>) => (
+  <SdCoreProvider configuration={en}>
+    <SdTable option={option} />
+  </SdCoreProvider>
+);
+it('puts the selection bar under the rows, so that the first tick does not move them', async () => {
+  const { container } = render(
+    english({
+      type: 'local',
+      items: () => many,
+      columns,
+      rowKey: 'id',
+      paginate: { pageSize: 5 },
+      selector: { visible: true, actions: [{ title: 'Approve', click: vi.fn() }] },
+    }),
+  );
+  await screen.findByText('Row 0');
+  fireEvent.click(screen.getAllByRole('checkbox')[1]!);
+  const bar = container.querySelector('.sd-table__bulk')!;
+  expect(bar.previousElementSibling).toHaveClass('sd-table__scroll');
+  expect(bar.nextElementSibling).toHaveClass('sd-table__pager');
+});
+it('keeps the range and the way back after a larger page took every row', async () => {
+  const { container } = render(
+    english({
+      type: 'local',
+      items: () => many,
+      columns,
+      rowKey: 'id',
+      paginate: { pageSize: 5, pages: [5, 50] },
+    }),
+  );
+  await screen.findByText('Row 0');
+  const range = () => container.querySelector('.sd-table__range');
+  expect(range()).toHaveTextContent('1–5 / 12');
+  const size = screen.getByRole('combobox');
+  act(() => size.focus());
+  fireEvent.change(size, { target: { value: '50' } });
+  expect(range()).toHaveTextContent('1–12 / 12');
+  expect(size).toBeInTheDocument();
+  expect(size).toHaveFocus();
+  expect(screen.queryByLabelText('Next page')).toBeNull();
+  fireEvent.change(size, { target: { value: '5' } });
+  expect(range()).toHaveTextContent('1–5 / 12');
+});
+it('tells how many rows there are on a single page, and nothing without rows', async () => {
+  const option = (items: Row[]): SdTableOption<Row> => ({
+    type: 'local',
+    items: () => items,
+    columns,
+    rowKey: 'id',
+  });
+  const { container, rerender } = render(english(option(rows)));
+  await screen.findByText('Zed');
+  expect(container.querySelector('.sd-table__range')).toHaveTextContent('1–3 / 3');
+  expect(screen.queryByRole('combobox')).toBeNull();
+  rerender(english(option([])));
+  await waitFor(() => expect(screen.queryByText('Zed')).toBeNull());
+  expect(container.querySelector('.sd-table__range')).toBeNull();
+});
+it('starts another page, sort or filter at its first row and keeps the place on a reload', async () => {
+  const table = createRef<SdTableRef<Row>>();
+  const option: SdTableOption<Row> = {
+    type: 'server',
+    items: async (_, { pageNumber = 0, pageSize = 5 }) => ({
+      items: many.slice(pageNumber * pageSize, (pageNumber + 1) * pageSize),
+      total: many.length,
+    }),
+    columns,
+    rowKey: 'id',
+    sort: { enable: true },
+    paginate: { pageSize: 5 },
+    style: { maxHeight: '200px' },
+  };
+  const { container } = render(
+    <SdCoreProvider configuration={en}>
+      <SdTable ref={table} option={option} />
+    </SdCoreProvider>,
+  );
+  await screen.findByText('Row 0');
+  const area = container.querySelector('.ant-table-content')!;
+  area.scrollTop = 80;
+  fireEvent.click(screen.getByLabelText('Next page'));
+  await screen.findByText('Row 5');
+  await waitFor(() => expect(area.scrollTop).toBe(0));
+  area.scrollTop = 80;
+  act(() => table.current?.reload());
+  await waitFor(() => expect(container.querySelector('[aria-busy="true"]')).toBeNull());
+  expect(area.scrollTop).toBe(80);
+  fireEvent.click(screen.getByRole('button', { name: /Name/ }));
+  await waitFor(() => expect(area.scrollTop).toBe(0));
+});
+it('writes numbers in the format of the configuration, as the number field does, in every language', async () => {
+  type Sale = { id: number; total: number };
+  const option: SdTableOption<Sale> = {
+    type: 'local',
+    items: () => [
+      { id: 1, total: 22100000.5 },
+      { id: 2, total: 1000 },
+    ],
+    columns: [{ field: 'total', type: 'number', title: 'Total', aggregate: 'SUM' }],
+    rowKey: 'id',
+  };
+  const view = (configuration: ISdCoreConfiguration) => (
+    <SdCoreProvider configuration={configuration}>
+      <SdTable option={option} />
+    </SdCoreProvider>
+  );
+  const { rerender } = render(view({ language: 'vi' }));
+  expect(await screen.findByText('22,100,000.5')).toBeInTheDocument();
+  rerender(view({ language: 'en', format: { number: '1.234.567,89' } }));
+  expect(await screen.findByText('22.100.000,5')).toBeInTheDocument();
+  expect(screen.getByText('1.000')).toBeInTheDocument();
 });

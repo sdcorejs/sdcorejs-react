@@ -19,16 +19,17 @@ interface ColumnProps {
 
 const two = (value: number) => String(value).padStart(2, '0');
 
+/** Scroll the column only. scrollIntoView would also move the page behind the panel. */
+function center(node: HTMLElement | null) {
+  const option = node?.querySelector<HTMLElement>('[aria-selected="true"]');
+  if (node && option)
+    node.scrollTo?.({ top: option.offsetTop - (node.clientHeight - option.offsetHeight) / 2 });
+}
+
 function Column({ label, values, value, list, move, choose, confirm, leave }: ColumnProps) {
   const id = useId();
   const index = values.indexOf(value);
-  useLayoutEffect(() => {
-    const node = list.current;
-    const option = node?.querySelector<HTMLElement>('[aria-selected="true"]');
-    // Scroll the column only. scrollIntoView would also move the page behind the panel.
-    if (node && option)
-      node.scrollTo?.({ top: option.offsetTop - (node.clientHeight - option.offsetHeight) / 2 });
-  }, [list, value]);
+  useLayoutEffect(() => center(list.current), [list, value]);
   return (
     <div
       ref={list}
@@ -91,6 +92,11 @@ export function TimePanel({ id, autoId, label, initial, min, max, step, close, a
   const [draft, setDraft] = useState(initial);
   const hours = useRef<HTMLDivElement>(null);
   const minutes = useRef<HTMLDivElement>(null);
+  // The columns have no size before the panel is in the top layer. Its effect runs before this one.
+  useLayoutEffect(() => {
+    center(hours.current);
+    center(minutes.current);
+  }, []);
   const limits = { min: sdNormalizeTime(min), max: sdNormalizeTime(max), step };
   const { hour, minute } = sdParseTime(draft) ?? { hour: 0, minute: 0 };
   const minutesOf = (h: number) =>

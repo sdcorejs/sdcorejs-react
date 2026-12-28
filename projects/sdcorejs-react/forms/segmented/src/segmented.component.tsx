@@ -20,6 +20,7 @@ import type {
   SdSegmentedProps,
   SdSegmentedValue,
 } from './segmented.model.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 // Capture the exact primitive key because false is a valid segmented value.
 function useSegmentedValidator<T extends SdSegmentedValue>(
@@ -140,8 +141,8 @@ export function SdSegmentedComponent<T extends SdSegmentedValue = SdSegmentedVal
       <div
         className={`sd-segmented${vertical ? ' sd-segmented--vertical' : ''}${props.option?.stretch ? ' sd-segmented--stretch' : ''}`}
         role={multiple ? 'group' : 'radiogroup'}
-        aria-label={label ? undefined : props.ariaLabel || t('core.form.segmented.label')}
-        aria-labelledby={label ? id + '-label' : undefined}
+        aria-label={ariaName(props) || (label ? undefined : t('core.form.segmented.label'))}
+        aria-labelledby={label && !ariaName(props) ? id + '-label' : undefined}
         aria-required={multiple ? undefined : field.required}
         aria-invalid={invalid || !!error}
         aria-busy={loading || field.pending}

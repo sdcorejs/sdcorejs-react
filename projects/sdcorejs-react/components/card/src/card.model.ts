@@ -56,6 +56,8 @@ interface Shared {
   disabled?: boolean;
   autoId?: string | null;
   color?: Color | null;
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   children?: ReactNode;
 }

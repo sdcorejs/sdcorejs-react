@@ -40,7 +40,7 @@ export function SdModal({ ref, ...props }: SdModalProps) {
   const { visible, close, afterOpenChange } = useVisibility({ ref, ...props });
   const { title, width = 'md', height, modalClass, view, footer, closeOnNavigation = true } = props;
   const { t } = useSdI18n();
-  const dialogLabel = useDialogLabel(title, props.ariaLabel);
+  const dialogLabel = useDialogLabel(title, props);
   const allowed = props.enableBackdropClose ?? !(props.disableBackdropClose ?? true);
   const closeLabel = { 'aria-label': t('core.common.close') };
   useEffect(() => {

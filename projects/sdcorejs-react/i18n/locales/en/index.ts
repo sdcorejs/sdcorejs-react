@@ -307,7 +307,7 @@ export const EN_MESSAGES = Object.freeze({
 
   // ---- Forms: time-range ----
   'core.form.time-range.required': 'Please enter both start and end times',
-  'core.form.time-range.incomplete': 'Enter both times or enable an open-ended range',
+  'core.form.time-range.incomplete': 'Enter both the start and the end time',
   'core.form.time-range.range': 'Start time must not be later than end time',
   'core.form.time-range.invalid': 'Enter valid times in HH:mm format',
   'core.form.time-range.min': 'Times must not be earlier than {min}',

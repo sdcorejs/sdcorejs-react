@@ -41,6 +41,7 @@ import type {
   SdKanbanOption,
 } from './kanban.model.js';
 import { kanbanColumnCards, kanbanDataInvalid, kanbanStepTarget } from './kanban.utils.js';
+import { ariaName } from '../../../core/aria-name.js';
 
 /** A narrower board has narrower columns. */
 const COMPACT = 600;
@@ -89,6 +90,8 @@ export interface SdKanbanProps<T = unknown> {
   /** Nothing can be moved. */
   readonly?: boolean;
   /** The name of the board. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
   ariaLabel?: string;
   /** Level of the names of the columns, by default 3. */
   headingLevel?: 2 | 3 | 4;
@@ -258,7 +261,7 @@ export function SdKanban<T = unknown>(props: SdKanbanProps<T>) {
     ];
   };
 
-  const label = props.ariaLabel || t('core.component.kanban.label');
+  const label = ariaName(props) || t('core.component.kanban.label');
   const root = autoId ? 'components-kanban-' + autoId : undefined;
   /** Whether a text about a card can be on the card. */
   const onScreen = (cardId: string | undefined | null) =>

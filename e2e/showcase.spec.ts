@@ -343,6 +343,7 @@ test('color editor keeps alpha in text and uses the picker only on request', asy
   await box.fill('#11223300');
   await expect(swatch).toHaveCSS('background-image', 'none');
   await box.fill('#abcd');
+  await box.press('Enter');
   await expect(section.getByRole('alert')).toHaveText('Mã màu HEX không hợp lệ');
   await expect(swatch).toHaveCSS('background-image', /gradient/);
   await expect(native).toHaveValue('#000000');
@@ -1482,6 +1483,9 @@ test('input mask presets keep positions and raw values through middle edits', as
   await box.press('Backspace');
   await expect(box).toHaveValue('0902 345 67');
   await expect.poll(() => box.evaluate((input) => (input as HTMLInputElement).selectionStart)).toBe(3);
+  // Text that may still become right is no error before Enter or before the field is left.
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await box.press('Enter');
   await expect(page.getByRole('alert')).toHaveText('Giá trị chưa đầy đủ');
   await box.press('1');
   await expect(box).toHaveValue('0901 234 567');

@@ -18,7 +18,7 @@ import { SdServicesProvider } from '@sdcorejs/react/services';
 
 Render `SdPatternRoutes` for every address below `basePath`, in an element with a height: the screens fill it and scroll inside. Load the module when the address needs it, for example with `lazy(() => import('./pattern-page'))`.
 
-The texts of the screens are Vietnamese in every language, as they are sample code. The components inside follow the language of `SdCoreProvider`. In Vietnamese the tables write 5.058.000. Set `format: { number: '1.234.567,89' }` there, and the fields and details write numbers the same way.
+The texts of the screens are Vietnamese in every language, as they are sample code. The components inside follow the language of `SdCoreProvider`. Numbers follow `format.number` in tables, fields and details. Set `format: { number: '1.234.567,89' }` for the Vietnamese form 5.058.000.
 
 ## Screens
 
