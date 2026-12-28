@@ -170,6 +170,7 @@ Added:
 
 Fixed, found by the review before the release:
 
+- A missing optional package is easier to find. The errors of `SdEditor`, `SdMiniEditor`, `SdPreviewPdf`, `SdCodeEditor` and `SdExcelService` have the address of the guide with the command to install it, and `SdPreviewPdf` also writes to the console. The [README](README.npm.md#gói-cài-thêm) lists the packages.
 - Tab in an open `SdSelect` with several choices no longer changes them. It closes the list and goes to the next field.
 - The error of `SdTime` and `SdTimeRange` stands under the field. It covered the label.
 - `form.reset()` also empties text that is no date or time yet. The form stayed invalid.

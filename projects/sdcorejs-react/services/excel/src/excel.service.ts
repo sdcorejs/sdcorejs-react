@@ -46,7 +46,10 @@ async function createWorkbook(): Promise<Workbook> {
   try {
     excel = await import('exceljs');
   } catch (cause) {
-    throw new Error('SdExcelService needs the package exceljs. See sd-excel.md.', { cause });
+    throw new Error(
+      'SdExcelService needs the package exceljs. See https://github.com/sdcorejs/sdcorejs-react/blob/main/projects/sdcorejs-react/services/excel/sd-excel.md',
+      { cause },
+    );
   }
   // Bundlers place the exports of a CommonJS module differently.
   const { Workbook: Book } = excel.Workbook ? excel : excel.default;

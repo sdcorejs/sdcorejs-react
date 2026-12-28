@@ -212,7 +212,7 @@ function DeliveryCheck({ autocomplete = false }: { autocomplete?: boolean }) {
             }}
           />
         )}
-        <div>
+        <div className="button-row">
           <SdButton
             type="outline"
             size="sm"
@@ -378,7 +378,7 @@ function ImportedSessions() {
             renderPreview={(items) => <strong>Chỉnh sửa {items.length} ngày tập huấn</strong>}
           />
         </SdCoreProvider>
-        <div className="actions">
+        <div className="button-row">
           <SdButton
             title="Đọc dữ liệu"
             type="outline"

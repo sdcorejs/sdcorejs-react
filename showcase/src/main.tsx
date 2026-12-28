@@ -52,6 +52,8 @@ import { editors } from './editors';
 import { displayPages } from './displays';
 import { InlineTextDemo } from './inline-text';
 import { ButtonDemo, InputDemo } from './demos';
+import { guides, repo, sourceOf } from './library';
+import { Setup } from './setup';
 import { Configuration, Locales, Migration, Parity, Start, Theme } from './guides';
 import '@sdcorejs/react/assets/css/sd-core.css';
 import './style.scss';
@@ -721,7 +723,12 @@ const pages: Page[] = [
   },
 ];
 const locales = ['vi', 'en', 'ja', 'ko', 'zh'] as const;
-const repo = 'https://github.com/sdcorejs/sdcorejs-react/tree/main';
+
+/** The key belongs to the text that has the focus. An editor is not an input. */
+const isTyping = (target: EventTarget | null) =>
+  target instanceof HTMLInputElement ||
+  target instanceof HTMLTextAreaElement ||
+  (target instanceof HTMLElement && target.isContentEditable);
 
 function Showcase() {
   const [hash, navigate] = useState(location.hash);
@@ -751,10 +758,7 @@ function Showcase() {
         open(false);
         filter.current?.blur();
       }
-      if (
-        (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key === 'k')) &&
-        !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)
-      ) {
+      if ((e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key === 'k')) && !isTyping(e.target)) {
         e.preventDefault();
         if (innerWidth <= 820) open(true);
         requestAnimationFrame(() => filter.current?.focus());
@@ -878,13 +882,14 @@ function Showcase() {
             <span>{page.group}</span>
             <IconChevronRight />
             {page.name}
-            <a href={repo + '/projects/sdcorejs-react'}>
+            <a href={sourceOf(guides[page.path]?.[0]?.replace(/\/[^/]+$/, ''))}>
               <IconCode />
               Xem trên GitHub
             </a>
           </div>
           <h1>{page.name}</h1>
           <p className="lead">{page.description}</p>
+          <Setup page={page.path} />
           <SdCoreProvider configuration={core}>
             <div lang="vi" className="docs">
               <Suspense fallback={<p role="status">Đang tải…</p>}>

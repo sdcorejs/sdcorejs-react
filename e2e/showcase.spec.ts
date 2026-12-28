@@ -498,6 +498,9 @@ test('virtual multi-select keeps a bounded list and commits only the final group
   await expect(input).toHaveAttribute('aria-expanded', 'false');
   await expect(status).toHaveText('Đã chọn 2 · onSdChange × 1');
   await expect(area.getByTitle('Sản phẩm 0000, Sản phẩm 9999', { exact: true })).toBeVisible();
+  // The pointer still stands where the row was, and another field there shows its tooltip.
+  await page.mouse.move(0, 0);
+  await expect(page.getByRole('tooltip')).toHaveCount(0);
   await inspect(page);
 });
 

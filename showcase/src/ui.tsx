@@ -1,52 +1,13 @@
-import { IconCheck, IconCode, IconCopy, IconEye, IconRefreshCw } from './icons.js';
-import { Fragment, useState, type ReactNode } from 'react';
+import { Fragment, lazy, Suspense, useState, type ReactNode } from 'react';
 import meta from 'virtual:sd-api';
+import { IconCode, IconEye, IconRefreshCw } from './icons.js';
+import { MemberTable } from './members';
 import type { Member } from './metadata';
+import { Extras } from './setup';
+import { Snippet } from './snippet';
 
-export function Snippet({ code }: { code: string }) {
-  const [copied, setCopied] = useState('');
-  const pieces = code.split(/(".*?"|'.*?'|\b(?:const|import|from|return|function|type|export)\b|\bSd\w+\b)/g);
-  return (
-    <div className="snippet">
-      <pre tabIndex={0}>
-        <code>
-          {pieces.map((part, i) => (
-            <span
-              key={i}
-              className={
-                /^['"]/.test(part) ? 'literal' : /^Sd/.test(part) ? 'symbol' : i % 2 ? 'keyword' : ''
-              }
-            >
-              {part}
-            </span>
-          ))}
-        </code>
-      </pre>
-      <button
-        className="icon"
-        type="button"
-        title="Sao chép"
-        aria-label="Sao chép"
-        onClick={async (e) => {
-          const el = e.currentTarget.previousElementSibling;
-          try {
-            await navigator.clipboard.writeText(code);
-            setCopied(code);
-          } catch {
-            if (el) {
-              const r = document.createRange();
-              r.selectNodeContents(el);
-              window.getSelection()?.removeAllRanges();
-              window.getSelection()?.addRange(r);
-            }
-          }
-        }}
-      >
-        {copied === code ? <IconCheck /> : <IconCopy />}
-      </button>
-    </div>
-  );
-}
+export { Snippet };
+const Types = lazy(() => import('./types'));
 
 export function Choice<T extends string>({
   label,
@@ -156,27 +117,7 @@ function Members({ title, items }: { title: string; items: Member[] }) {
   return (
     <section className="members">
       <h3>{title}</h3>
-      <table>
-        <thead>
-          <tr>
-            <th>Tên</th>
-            <th>Kiểu dữ liệu</th>
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((m) => (
-            <tr key={m.name}>
-              <td>
-                <code>{m.name}</code>
-              </td>
-              <td>
-                <code>{m.type}</code>
-                {m.description && <p>{m.description}</p>}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <MemberTable items={items} />
     </section>
   );
 }
@@ -192,15 +133,17 @@ export function Reference({
   parts?: readonly string[];
   children?: ReactNode;
 }) {
+  const all = [name, ...parts];
   const methods = meta.api[name + 'Ref'] ?? [];
   const entry = meta.parity.find((x) => x.name === name || x.name === name + 'Component');
   return (
     <>
+      <Extras name={name} />
       <h2>Import</h2>
-      <Snippet code={`import { ${[name, ...parts].join(', ')} } from '@sdcorejs/react/${path}';`} />
+      <Snippet code={`import { ${all.join(', ')} } from '@sdcorejs/react/${path}';`} />
       {children}
       <h2>API</h2>
-      {[name, ...parts].map((part) => {
+      {all.map((part) => {
         const api = meta.api[part + 'Props'] ?? [];
         const owner = part === name ? '' : ' của ' + part;
         return (
@@ -211,6 +154,9 @@ export function Reference({
         );
       })}
       <Members title="Phương thức" items={methods} />
+      <Suspense fallback={null}>
+        <Types names={all} path={path} />
+      </Suspense>
       {entry && (
         <p className="note">
           Angular ·{' '}

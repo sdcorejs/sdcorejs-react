@@ -28,7 +28,7 @@ For a short toolbar use [SdMiniEditor](../mini-editor/sd-mini-editor.md), for pl
 The editor is built on Tiptap. Install its packages in your application:
 
 ```sh
-npm install @tiptap/core @tiptap/pm @tiptap/starter-kit @tiptap/extension-image @tiptap/extension-table @tiptap/extension-subscript @tiptap/extension-superscript @tiptap/extension-text-style @tiptap/extension-text-align @tiptap/extensions @tiptap/markdown @tiptap/suggestion
+npm install @tiptap/core@3 @tiptap/pm@3 @tiptap/starter-kit@3 @tiptap/extension-image@3 @tiptap/extension-table@3 @tiptap/extension-subscript@3 @tiptap/extension-superscript@3 @tiptap/extension-text-style@3 @tiptap/extension-text-align@3 @tiptap/extensions@3 @tiptap/markdown@3 @tiptap/suggestion@3
 ```
 
 They load when the first editor shows, and not with the page. Without them, or when they can not be loaded, the editor shows the text with a message and a button to try again. All packages need the same version.

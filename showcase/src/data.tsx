@@ -10,6 +10,7 @@ import { BudgetDemo } from './budget';
 import { LibraryDemo } from './folders';
 import { DeliveriesDemo } from './deliveries';
 import { OrdersDemo } from './orders';
+import { guideAt } from './library';
 import { Playground, Reference, Toggle } from './ui';
 
 const customers = [
@@ -162,7 +163,8 @@ export const Customers = () => <SdTable option={option} />;`;
         </p>
         <p className="note">
           Bộ lọc theo Core UI Angular <code>085d4788d</code>: thanh tìm kiếm hoặc query bar,{' '}
-          <code>applyOn</code>, trường bắt buộc và bộ lọc đã lưu. Xem <code>sd-table.md</code>, mục Filters.
+          <code>applyOn</code>, trường bắt buộc và bộ lọc đã lưu. Xem mục Filters của{' '}
+          <a href={guideAt('components/table/sd-table.md')}>sd-table.md</a>.
         </p>
       </Reference>
     </>

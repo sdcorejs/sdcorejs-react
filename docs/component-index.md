@@ -1,6 +1,6 @@
 # Public feature guides
 
-Use the package subpath shown below after @sdcorejs/react. The showcase reads the compiled declarations for property, event and method tables. Angular coverage is recorded separately in the [component matrix](angular-parity.md).
+Use the package subpath shown below after @sdcorejs/react. The showcase reads the compiled declarations for the tables of properties, events and methods, and of the types behind them. Its pages link to these guides through `showcase/src/library.ts`, which also has the optional packages. A test fails when a guide has no page. Angular coverage is recorded separately in the [component matrix](angular-parity.md).
 
 | Import suffix | Documentation |
 | --- | --- |

@@ -376,10 +376,22 @@ body {
     min-width: 0;
   }
   .input-example {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
     width: min(100%, 360px);
     background: var(--bg);
     padding: 10px;
     border-radius: 8px;
+  }
+  .input-example > .sd-button {
+    justify-self: start;
+  }
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
   }
   .contact-example {
     width: 100%;
@@ -577,6 +589,54 @@ body {
     border-spacing: 0;
     text-align: left;
     font-size: 14px;
+  }
+  .setup {
+    margin: -14px 0 26px;
+    font-size: 14px;
+    p {
+      margin: 0 0 6px;
+    }
+    a {
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+    }
+  }
+  // The names of components stay whole on a phone.
+  .docs > .extras td:first-child {
+    overflow-wrap: break-word;
+  }
+  .kinds-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    button {
+      padding: 4px 0;
+      color: var(--accent);
+      font-size: 14px;
+    }
+  }
+  .kinds details {
+    border-top: 1px solid var(--line);
+    &:last-of-type {
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    > table {
+      margin-bottom: 18px;
+    }
+    > p {
+      margin: 0 0 12px;
+    }
+  }
+  .kinds summary {
+    padding: 11px 4px;
+    cursor: pointer;
+    span {
+      margin-left: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
   }
   :is(.members, .docs > table) :is(th, td) {
     padding: 13px 17px;

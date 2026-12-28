@@ -47,8 +47,10 @@ the browser, or `null` for an address that is not safe.
 It needs the package `pdfjs-dist` 6.5 or later:
 
 ```sh
-npm install pdfjs-dist
+npm install pdfjs-dist@6
 ```
+
+Without it the viewer shows that something went wrong. `onLoadError` and a warning in the console name the package.
 
 PDF.js reads a document in a worker. Its address depends on the bundler, so tell the viewer once, near the root of the
 application. This is for Vite:
