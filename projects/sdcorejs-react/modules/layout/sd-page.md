@@ -26,6 +26,8 @@ The page takes the height of its parent, and the content scrolls inside it. `SdL
 | `SdPageDetail` | One record | `wide`, 1200px |
 | `SdPageForm` | Create or change a record | `medium`, 960px |
 
+`full` leaves the content without a padding, so a chart or a table can reach the edges. Give the content its own padding, or use one of the other widths, which have one.
+
 All three take the same props. `width` changes the default and also accepts `narrow`, 720px. For a page with one table use [SdPageList](sd-page-list.md).
 
 | Prop | Meaning |

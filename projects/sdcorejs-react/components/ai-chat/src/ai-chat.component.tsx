@@ -75,6 +75,7 @@ export interface SdAiChatHandle {
 }
 
 export interface SdAiChatProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdAiChatHandle>;
   /** Who answers, what the user can do with it and what it suggests at the start. */
   profile: SdAiProfile;
@@ -94,9 +95,11 @@ export interface SdAiChatProps {
   onTierChange?: (tier: SdAiTier) => void;
   /** Whether the panel is folded. The browser remembers it for each key when this is left out. */
   collapsed?: boolean;
+  /** The user folded or unfolded it. */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Whether the bubble or the dialog is open. The chat keeps it itself when this is left out. */
   open?: boolean;
+  /** It wants to open or close. Store the value and pass it back as `open`. */
   onOpenChange?: (open: boolean) => void;
   /** A line above the conversation. `offline` and `lockInput` also close the text field. */
   notice?: SdAiNotice | null;

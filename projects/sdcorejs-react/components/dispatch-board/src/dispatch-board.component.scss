@@ -475,6 +475,11 @@
   [data-compact] & {
     flex-basis: 32px;
   }
+
+  // Too little room for the bar and the word: the word says more.
+  [data-compact] [data-level='over'] > & {
+    flex-basis: 16px;
+  }
 }
 
 .sd-dispatch-board__capacity-fill {
@@ -484,11 +489,27 @@
   background: var(--sd-dispatch-board-fill);
 }
 
-.sd-dispatch-board__capacity-text,
 .sd-dispatch-board__refused-text {
   @include ellipsis;
 
   min-width: 0;
+}
+
+// The amount gives way first. "Overloaded" has to stay, or only a color would tell it.
+.sd-dispatch-board__capacity-text {
+  display: flex;
+  min-width: 0;
+  white-space: pre;
+}
+
+.sd-dispatch-board__capacity-amount {
+  @include ellipsis;
+
+  min-width: 0;
+}
+
+.sd-dispatch-board__capacity-level {
+  flex: none;
 }
 
 [data-level='near'],

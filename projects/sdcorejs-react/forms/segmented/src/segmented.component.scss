@@ -83,7 +83,7 @@
       cursor: default;
     }
     &:disabled {
-      opacity: 0.55;
+      color: var(--sd-disabled-text, #5f6e82);
     }
     &[aria-checked='true'] {
       color: var(--sd-segmented-accent);

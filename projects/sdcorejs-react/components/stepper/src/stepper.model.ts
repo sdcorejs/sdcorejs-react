@@ -38,6 +38,7 @@ export interface SdStepperRef {
   goTo(index: number): void;
 }
 export interface SdStepperProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdStepperRef>;
   /** Controlled selection. Omit it to let the stepper keep its own, starting at the first step. */
   selectedIndex?: number;
@@ -50,7 +51,9 @@ export interface SdStepperProps {
   labelPosition?: 'end' | 'bottom';
   headerPosition?: 'top' | 'bottom';
   color?: Color;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   onSelectionChange?: (event: SdStepperSelectionEvent) => void;
   children?: ReactNode;

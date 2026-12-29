@@ -146,11 +146,11 @@ function Deliveries({ slow, fixed, auto }: { slow: boolean; fixed: boolean; auto
           children: [
             { title: 'In phiếu', icon: 'print', click: (item) => notify.info('In ' + item.id) },
             {
-              title: 'Huỷ phiếu',
+              title: 'Hủy phiếu',
               icon: 'delete',
               color: 'error',
               disabled: (item) => item.state === 'done',
-              click: (item) => notify.warning('Huỷ ' + item.id),
+              click: (item) => notify.warning('Hủy ' + item.id),
             },
           ],
         },

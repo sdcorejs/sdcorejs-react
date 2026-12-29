@@ -27,6 +27,7 @@ export interface SdTimelineRef {
   loadMore(): void;
 }
 export interface SdTimelineProps<T = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdTimelineRef>;
   /** Entries to show, in this order. Ignored together with `option`. */
   items?: readonly SdTimelineItem<T>[];
@@ -42,6 +43,7 @@ export interface SdTimelineProps<T = unknown> {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   /** Level of the day headings in the outline of the page. @defaultValue 3 */
   headingLevel?: 2 | 3 | 4;

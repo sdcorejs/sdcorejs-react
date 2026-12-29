@@ -168,8 +168,9 @@
     }
     &:disabled {
       cursor: not-allowed;
-      color: var(--sd-text-tertiary, #5f6e82);
-      background: var(--sd-surface-muted, #ebeff4);
+      color: var(--sd-disabled-text, #5f6e82);
+      border-color: var(--sd-control-border-disabled, #e1e7ee);
+      background: var(--sd-control-bg-disabled, #ebeff4);
     }
     > span:nth-child(2):not(.anticon) {
       overflow: hidden;
@@ -188,12 +189,13 @@
   }
   &[data-size='sm'] &__trigger {
     min-height: var(--sd-control-height-sm, 28px);
-    padding-inline: 8px;
+    padding: 3px 8px;
   }
   &[data-size='lg'] &__trigger {
     min-height: var(--sd-control-height-lg, 44px);
+    font-size: 16px;
   }
-  &[data-appearance='fill'] &__trigger {
+  &[data-appearance='fill'] &__trigger:enabled {
     background: var(--sd-surface-muted, #ebeff4);
   }
   > small {

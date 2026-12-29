@@ -121,6 +121,8 @@ export function SdChip({ ref, ...props }: SdChipProps) {
   const placeholder = full
     ? t('core.form.chip.full', { max })
     : props.placeholder || t('core.form.chip.placeholder');
+  // "Press Enter" is no help in a field that nobody can write in.
+  const hint = editable && addable;
   return (
     <ChipField
       kind="chip"
@@ -156,7 +158,7 @@ export function SdChip({ ref, ...props }: SdChipProps) {
           data-count={values.length}
           data-empty={!values.length}
           data-folded={folded || !addable}
-          placeholder={addable && !folded ? placeholder : undefined}
+          placeholder={hint && !folded ? placeholder : undefined}
           disabled={disabled}
           readOnly={readonly || !addable}
           tabIndex={addable ? 0 : -1}

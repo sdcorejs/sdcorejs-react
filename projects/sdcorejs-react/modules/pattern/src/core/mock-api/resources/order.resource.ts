@@ -74,7 +74,7 @@ const STATUS_NAME: Readonly<Record<OrderStatus, string>> = {
   pending: 'Chờ xác nhận',
   shipping: 'Đang giao',
   done: 'Hoàn tất',
-  cancelled: 'Đã huỷ',
+  cancelled: 'Đã hủy',
 };
 
 const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
@@ -322,11 +322,11 @@ export const ORDER_RESOURCE: PatternMockResource<MockOrder> = {
       const reason = text(body['reason']);
       if (!reason)
         throw new PatternMockError(400, {
-          message: 'Nhập lý do huỷ.',
-          errors: [{ field: 'reason', message: 'Nhập lý do huỷ.' }],
+          message: 'Nhập lý do hủy.',
+          errors: [{ field: 'reason', message: 'Nhập lý do hủy.' }],
         });
       if (current.status === 'done' || current.status === 'cancelled')
-        fail(`${current.code} ở trạng thái "${STATUS_NAME[current.status]}", không huỷ được.`);
+        fail(`${current.code} ở trạng thái "${STATUS_NAME[current.status]}", không hủy được.`);
       return { ...current, status: 'cancelled', cancelReason: reason };
     },
     submit: (current) => {

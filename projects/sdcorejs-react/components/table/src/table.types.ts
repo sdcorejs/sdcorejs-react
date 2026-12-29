@@ -493,7 +493,12 @@ export interface SdTableRef<T = unknown> {
 }
 export interface SdTableProps<T extends object> {
   option: SdTableOption<T>;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
+  /** Names the table for assistive technology, for example with the title above it. */
+  'aria-label'?: string;
+  /** The same as `aria-label`. */
+  ariaLabel?: string | null;
   /**
    * Keep filters, sorting and the page in the query parameter `table-<autoId>`, so a copied link opens the same view.
    * Needs `autoId`.
@@ -510,5 +515,6 @@ export interface SdTableProps<T extends object> {
   renderState?: (context: SdDataStateTemplateContext) => ReactNode;
   /** `action()` of `renderState` was called. */
   onDataStateAction?: () => void;
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdTableRef<T>>;
 }

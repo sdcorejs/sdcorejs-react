@@ -14,7 +14,7 @@ function pageOf(folder: string) {
 /** The types behind the properties, events and methods of a component. They fill a chunk of their own. */
 export default function Types({ names, path }: { names: readonly string[]; path: string }) {
   const used = new Set(
-    names.flatMap((name) => ['Props', 'Ref'].flatMap((end) => types.uses[name + end] ?? [])),
+    names.flatMap((name) => ['Props', 'Ref', 'Handle'].flatMap((end) => types.uses[name + end] ?? [])),
   );
   const here: string[] = [];
   const elsewhere: { name: string; href: string }[] = [];

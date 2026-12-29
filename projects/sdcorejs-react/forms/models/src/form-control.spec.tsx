@@ -75,6 +75,30 @@ describe('controlled form state', () => {
     expect(validator).toHaveBeenCalledTimes(4);
   });
 
+  it('keeps the last answer for the same value while a validator from the JSX runs again', async () => {
+    const waits: ((message: string) => void)[] = [];
+    const validator = () => () => new Promise<string>((resolve) => waits.push(resolve));
+    const { result, rerender } = renderHook(
+      ({ model, check }) => useSdFormControl({ model, validator: check }),
+      { initialProps: { model: 'a', check: validator() } },
+    );
+    act(() => result.current.markAsTouched());
+    await waitFor(() => expect(waits).toHaveLength(1));
+    await act(async () => waits[0]!('Taken'));
+    expect(result.current.visibleErrorMessage).toBe('Taken');
+    rerender({ model: 'a', check: validator() });
+    expect(result.current).toMatchObject({ visibleErrorMessage: 'Taken', pending: true });
+    await waitFor(() => expect(waits).toHaveLength(2));
+    await act(async () => waits[1]!(''));
+    expect(result.current).toMatchObject({ visibleErrorMessage: undefined, pending: false });
+    // Another value never shows the answer for this one.
+    rerender({ model: 'a', check: validator() });
+    await waitFor(() => expect(waits).toHaveLength(3));
+    await act(async () => waits[2]!('Taken'));
+    rerender({ model: 'b', check: validator() });
+    expect(result.current.visibleErrorMessage).toBeUndefined();
+  });
+
   it('matches the Angular validator normalization while preserving the actual model', async () => {
     const validator = vi.fn(() => '');
     const { result, rerender } = renderHook(

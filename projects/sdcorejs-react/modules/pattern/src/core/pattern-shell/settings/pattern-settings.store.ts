@@ -3,7 +3,7 @@ import { ValueChannel, type SdValueObserver } from '../../../../../../services/s
 import type { PatternMockApiState } from '../../mock-api/mock-api.state.js';
 import { readSessionValue, writeSessionValue } from '../../session-state.js';
 
-/** Settings of `order` ("Tuỳ chỉnh hiển thị"): the parts of `SdPageList` + `SdTable` to show. */
+/** Settings of `order` ("Tùy chỉnh hiển thị"): the parts of `SdPageList` + `SdTable` to show. */
 export interface PatternOrderSettings {
   /** Status tabs in `subheader`. */
   readonly tabs: boolean;
@@ -74,7 +74,7 @@ function object(value: unknown): Partial<PatternOrderSettings> {
 }
 
 /**
- * State of the "Tuỳ chỉnh hiển thị" drawer, kept for the browser tab. Only the pattern screens have it: the order list
+ * State of the "Tùy chỉnh hiển thị" drawer, kept for the browser tab. Only the pattern screens have it: the order list
  * reads it to build its table option, the way a real screen would hard-code one choice.
  */
 export class PatternSettingsStore {

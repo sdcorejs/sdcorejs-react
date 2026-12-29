@@ -84,14 +84,18 @@ export interface SdPreviewPdfRef {
   /** Call it during a click, or the browser can block the tab. */
   openInNewTab(): boolean;
   print(): Promise<boolean>;
+  /** Fills the window, or returns to the size before. */
   toggleFullscreen(): void;
   /** Reads the document again. */
   retry(): void;
+  /** Moves the focus to it. */
   focus(): void;
 }
 
 export interface SdPreviewPdfProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdPreviewPdfRef>;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   source?: PdfSource | PdfSourceLoader | null;
   /** Name of the file. Defaults to the name of the source. */
@@ -116,6 +120,7 @@ export interface SdPreviewPdfProps {
   onPageChange?: (page: number) => void;
   onZoomChange?: (zoom: number) => void;
   onDownload?: (event: { filename: string }) => void;
+  /** The data could not be loaded. */
   onLoadError?: (event: PdfErrorEvent) => void;
   onSearchChange?: (event: PdfSearchEvent) => void;
 }

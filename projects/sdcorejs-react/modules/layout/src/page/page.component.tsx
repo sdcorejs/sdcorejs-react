@@ -40,8 +40,11 @@ export interface SdPageProps {
   aside?: ReactNode;
   /** Under the content and outside the scroll area, for example the buttons of a step. */
   footerLeft?: ReactNode;
+  /** Content at the end of the bottom edge, such as the buttons. */
   footerRight?: ReactNode;
+  /** A class on the outer element. */
   className?: string;
+  /** Styles on the outer element. */
   style?: CSSProperties;
   children?: ReactNode;
 }

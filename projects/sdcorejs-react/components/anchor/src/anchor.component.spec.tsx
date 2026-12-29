@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { act, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { SdAnchor, SdAnchorItem, type SdAnchorProps } from '../index.js';
@@ -76,6 +76,23 @@ it('follows the first visible section, except during a jump', async () => {
   act(() => seen([{ target: section('General'), isIntersecting: true }]));
   expect(current()).toBe('Notes');
   act(() => void document.querySelector('.sd-anchor')?.dispatchEvent(new Event('scrollend')));
+  act(() => seen([]));
+  expect(current()).toBe('General');
+});
+
+it('ends a jump in a browser without scrollend', async () => {
+  const user = userEvent.setup();
+  render(view());
+  await user.click(screen.getByRole('button', { name: 'Notes' }));
+  const scroller = document.querySelector('.sd-anchor')!;
+  // The scroll goes on for longer than the time that ends it.
+  for (let step = 0; step < 4; step++) {
+    await act(() => new Promise((resolve) => setTimeout(resolve, 80)));
+    fireEvent.scroll(scroller);
+    act(() => seen([{ target: section('General'), isIntersecting: true }]));
+    expect(current()).toBe('Notes');
+  }
+  await act(() => new Promise((resolve) => setTimeout(resolve, 260)));
   act(() => seen([]));
   expect(current()).toBe('General');
 });

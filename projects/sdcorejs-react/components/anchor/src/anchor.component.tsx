@@ -15,6 +15,7 @@ import { fieldFlag, type FieldFlag } from '../../../forms/models/src/field-flag.
 import { glyph } from '../../icon/src/glyph.js';
 
 export interface SdAnchorProps {
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   /** CSS width of the contents list. Defaults to 200px. */
   sidebarWidth?: string;
@@ -118,13 +119,18 @@ export function SdAnchor({
     const start = scroller.scrollTop;
     const finish = () => {
       scroller.removeEventListener('scrollend', finish);
-      clearTimeout(fallback);
+      scroller.removeEventListener('scroll', wait);
+      clearTimeout(idle);
       jumping.current = undefined;
     };
-    // A section that is already in place never ends a scroll.
-    const fallback = setTimeout(() => {
-      if (scroller.scrollTop === start) finish();
-    }, 200);
+    // Not every browser has `scrollend`, and nothing scrolls when the section is already there.
+    let idle: ReturnType<typeof setTimeout> | undefined;
+    const wait = () => {
+      clearTimeout(idle);
+      idle = setTimeout(finish, 200);
+    };
+    wait();
+    scroller.addEventListener('scroll', wait, { passive: true });
     scroller.addEventListener('scrollend', finish);
     jumping.current = finish;
     const calm = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

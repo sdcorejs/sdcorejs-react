@@ -188,6 +188,9 @@ function subtreeMatcher<T>(matches: (row: TableRow<T>) => boolean) {
     return result;
   };
 }
+/** The number of the last page. Undefined when nobody knows how many rows there are. */
+export const lastPage = (total: number | undefined, pageSize: number) =>
+  total === undefined ? undefined : Math.max(0, Math.ceil(total / pageSize) - 1);
 /** Filter, sort and slice a local collection with the same rules as the server request. Only the roots of a tree sort. */
 export function localPage<T>(
   rows: TableRow<T>[],

@@ -40,8 +40,8 @@ test('every menu opens pages and has no accessibility faults', async ({ page, is
       'aria-current',
       'page',
     );
-    // The part of the menu with "Kiểm kê" needs a permission that the user has not.
-    await expect(menu.getByRole('link', { name: 'Kiểm kê' })).toHaveCount(0);
+    // "Kiểm kê" needs a permission, which the sample loads and the user has.
+    await expect(menu.getByRole('link', { name: 'Kiểm kê' }).first()).toBeVisible();
     expect(await still(page)).toBe(true);
     expect(await violations(page)).toEqual([]);
     await page.goBack();
@@ -249,7 +249,7 @@ test('the samples of the documentation work inside its page', async ({ page }) =
   await page.getByRole('group', { name: 'Mở chi tiết' }).getByRole('button', { name: 'Ngăn kéo' }).click();
   await stage.getByRole('link', { name: 'SP-203' }).click();
   await expect(stage.getByRole('heading', { name: 'Kệ sách 5 tầng' })).toBeVisible();
-  await expect(stage.getByRole('heading', { name: 'Hàng hoá', level: 1 })).toBeVisible();
+  await expect(stage.getByRole('heading', { name: 'Hàng hóa', level: 1 })).toBeVisible();
   expect(await inside()).toEqual([]);
   await page.goto('/#page');
   await expect(stage.getByRole('heading', { name: 'Hợp đồng HD-2026-118' })).toBeVisible();

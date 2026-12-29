@@ -11,6 +11,8 @@ $source-width: 160px;
 
 .sd-query-builder {
   display: block;
+  // Each level takes some width. A rule that has too little left scrolls sideways instead of losing its fields.
+  overflow-x: auto;
   padding: 16px;
   border: 1px solid $border;
   border-radius: var(--sd-radius-6, 6px);
@@ -79,11 +81,13 @@ $source-width: 160px;
   }
 
   &__body {
+    min-width: min-content;
     padding-left: $indent;
   }
 
   &__node {
     position: relative;
+    min-width: min-content;
     margin-bottom: $node-gap;
     padding-left: 22px;
 
@@ -123,6 +127,7 @@ $source-width: 160px;
 
     &--rule {
       container-type: inline-size;
+      min-width: 232px;
     }
   }
 

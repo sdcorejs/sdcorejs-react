@@ -109,8 +109,8 @@ export class SdApiService {
     try {
       file = await BrowserUtilities.upload(option);
     } catch (error) {
-      // why: từ `@sdcorejs/utils` 1.2, huỷ/timeout hộp chọn file reject `FilePickerCancelledError` thay vì
-      // resolve rỗng. Hợp đồng của `upload()` là huỷ thì trả `undefined` và không gửi request.
+      // why: từ `@sdcorejs/utils` 1.2, hủy/timeout hộp chọn file reject `FilePickerCancelledError` thay vì
+      // resolve rỗng. Hợp đồng của `upload()` là hủy thì trả `undefined` và không gửi request.
       if (error instanceof FilePickerCancelledError) return undefined;
       throw error;
     }

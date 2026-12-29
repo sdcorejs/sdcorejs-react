@@ -1,6 +1,6 @@
 // The functions and tables of values that both libraries export: query bar, query builder, badge and languages.
 
-import { both, same } from '../screen.mjs';
+import { both, oneSpelling, same } from '../screen.mjs';
 
 /** These scenarios run outside the page and drive it with Playwright. */
 export const driven = true;
@@ -36,11 +36,12 @@ export function accept(result) {
   );
   result.accept(
     'languages',
-    'React has more texts, for what only React says, and none for SdScanInput, which it does not have. "Hủy" is written the same way everywhere.',
+    'React has more texts, for what only React says, and none for SdScanInput, which it does not have. "Hủy" and "Xóa" are written the same way everywhere. The message of a time range names no option of the developer.',
     both((angular, react) =>
       Object.entries(angular).every(
         ([name, text]) =>
-          name.startsWith('core.component.scan-input.') || react[name] === text.replace('Huỷ', 'Hủy'),
+          name.startsWith('core.component.scan-input.') ||
+          (name === 'core.form.time-range.incomplete' ? !!react[name] : react[name] === oneSpelling(text)),
       ),
     ),
   );

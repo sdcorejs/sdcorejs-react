@@ -1,5 +1,6 @@
-import { Fragment, useEffect, type ReactNode } from 'react';
+import { Suspense, useEffect, type ReactNode } from 'react';
 import { SdDataState } from '../../../../../components/data-state/index.js';
+import { useSdPageList } from '../../../../layout/index.js';
 import { SdPermissionGuard } from '../../../../permission/index.js';
 import { PatternFailure } from './failure.js';
 import { matchPath, type PatternParams } from './pattern-address.js';
@@ -33,6 +34,11 @@ interface Match {
   readonly screen: ReactNode;
 }
 
+/** The code or the permissions of a screen are on their way. Over a list nothing shows until the drawer is there. */
+function Loading() {
+  return useSdPageList()?.detail === 'drawer' ? null : <SdDataState state="loading" fullPage />;
+}
+
 function draw(route: PatternRoute, params: PatternParams, child?: Match): Match {
   const { path, permission, render } = route;
   const screen = render({
@@ -42,20 +48,24 @@ function draw(route: PatternRoute, params: PatternParams, child?: Match): Match 
     openParams: child?.params,
   });
   // The key: another screen of the same record starts anew and reads it again, for example the detail after a save.
+  // Each screen waits for its own code. With one Suspense around all of them the list would go away for its detail.
   return {
     path,
     params,
-    screen: permission ? (
-      <SdPermissionGuard
-        key={path}
-        permission={permission}
-        loading={<SdDataState state="loading" fullPage />}
-        fallback={<PatternFailure kind="forbidden" />}
-      >
-        {screen}
-      </SdPermissionGuard>
-    ) : (
-      <Fragment key={path}>{screen}</Fragment>
+    screen: (
+      <Suspense key={path} fallback={<Loading />}>
+        {permission ? (
+          <SdPermissionGuard
+            permission={permission}
+            loading={<Loading />}
+            fallback={<PatternFailure kind="forbidden" />}
+          >
+            {screen}
+          </SdPermissionGuard>
+        ) : (
+          screen
+        )}
+      </Suspense>
     ),
   };
 }

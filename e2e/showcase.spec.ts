@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs';
-const metadataCount = JSON.parse(readFileSync('docs/parity/angular-baseline.json', 'utf8')).items.length;
+// Names with this letter are private in Angular as well, and the page leaves them out.
+const metadataCount = JSON.parse(readFileSync('docs/parity/angular-baseline.json', 'utf8')).items.filter(
+  (item: { name: string }) => !item.name.startsWith('ɵ'),
+).length;
 import { test, expect, type Page } from '@playwright/test';
 import { rest, violations } from './accessibility';
 async function inspect(page: Page) {
@@ -128,7 +131,7 @@ test('search, navigation and public prop tables', async ({ page, isMobile }) => 
   await page.goto('/#parity');
   await page.getByRole('searchbox', { name: 'Tìm API' }).fill('SdButton');
   await expect(page.getByRole('link', { name: 'SdButton', exact: true }).last()).toBeVisible();
-  await expect(page.getByRole('status')).toContainText(String(metadataCount));
+  await expect(page.getByRole('status')).toContainText(`/ ${metadataCount} API`);
 });
 
 test('controlled checkbox, radio, switch and segmented keyboard selection', async ({ page }) => {
@@ -1051,12 +1054,12 @@ for (const product of [false, true]) {
       await chip.click();
       await dialog.getByRole('button', { name: 'Bỏ chọn' }).click();
       await dialog.getByRole('button', { name: 'Áp dụng' }).click();
-    } else await demo.getByRole('button', { name: 'Xoá bộ lọc Trạng thái' }).click();
+    } else await demo.getByRole('button', { name: 'Xóa bộ lọc Trạng thái' }).click();
     await expect(rows).toHaveCount(total);
     await query.fill('xxx');
     await query.press('Enter');
     await expect(rows).toHaveCount(0);
-    if (!isMobile) await expect(demo.getByRole('button', { name: 'Sửa từ khoá xxx' })).toBeVisible();
+    if (!isMobile) await expect(demo.getByRole('button', { name: 'Sửa từ khóa xxx' })).toBeVisible();
     await inspect(page);
     await demo.getByRole('button', { name: /^X[oó][aá] từ kh[oó][aá]/ }).click();
     await expect(query).toBeFocused();
@@ -1698,7 +1701,7 @@ test('chip expands, announces duplicates, restores keyboard focus and preserves 
   await last.press('Delete');
   await expect(input).toBeFocused();
   await expect(last).toHaveCount(0);
-  await stage.getByRole('button', { name: 'Xoá tất cả' }).click();
+  await stage.getByRole('button', { name: 'Xóa tất cả' }).click();
   await expect(page.locator('.feedback')).toContainText('model = ["Nội bộ"] · onModelChange × 2');
   await inspect(page);
 });
@@ -1720,9 +1723,9 @@ test('chip overflow keeps keyboard focus and edits preserve imported rows', asyn
   await input.fill('C');
   await input.press('Enter');
   await expect(codes).toHaveText('[0,0,"A","A","B","C"] · onSdChange × 1');
-  await area.getByRole('button', { name: 'Xoá A' }).click();
+  await area.getByRole('button', { name: 'Xóa A' }).click();
   await expect(codes).toHaveText('[0,0,"B","C"] · onSdChange × 2');
-  await area.getByRole('button', { name: 'Xoá tất cả' }).click();
+  await area.getByRole('button', { name: 'Xóa tất cả' }).click();
   await expect(input).toHaveAttribute('data-value', '[0,0]');
   await expect(codes).toHaveText('[0,0] · onSdChange × 3');
   await expect(input).toBeFocused();
@@ -1746,7 +1749,7 @@ test('chip sizes follow the field scale and keep touch controls reachable', asyn
     const more = field.getByRole('button', { name: 'Xem thêm 1' });
     const item = field.getByRole('group', { name: 'B' });
     const del = item.getByRole('button');
-    const reset = field.getByRole('button', { name: 'Xoá tất cả' });
+    const reset = field.getByRole('button', { name: 'Xóa tất cả' });
     const h = async (target: typeof row) => target.evaluate((node) => node.getBoundingClientRect().height);
     expect(await h(row)).toBe(isMobile ? Math.max(height, 44) : height);
     expect(await h(item)).toBe(isMobile ? 32 : chip);
@@ -1842,7 +1845,7 @@ test('calendar trigger keeps keyboard focus in the anchored panel and validates 
       }),
     )
     .toBe(true);
-  const clear = panel.getByRole('button', { name: 'Xoá hết' });
+  const clear = panel.getByRole('button', { name: 'Xóa hết' });
   await clear.click();
   await expect(selected).toBeFocused();
   await expect(clear).toBeDisabled();

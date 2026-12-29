@@ -233,6 +233,7 @@ export const EN_MESSAGES = Object.freeze({
   'core.form.date-range.required': 'Please enter information',
   'core.form.date-range.invalid-min': 'Start date is invalid (below limit)',
   'core.form.date-range.invalid-max': 'End date is invalid (above limit)',
+  'core.form.date-range.invalid-order': 'The end date must not be before the start date',
   'core.form.date-range.from': 'From',
   'core.form.date-range.to': 'to',
   'core.form.date-range.pick-end': 'Choose an end date',
@@ -349,6 +350,7 @@ export const EN_MESSAGES = Object.freeze({
   'core.form.select.selectAllCount': '{selected} of {total} selected',
   'core.form.select.selected-count': '{count} items selected',
   'core.form.select.clear': 'Clear',
+  'core.form.select.no-results': 'No matching options',
 
   // ---- Forms: textarea ----
   'core.form.textarea.required': 'Please enter information',
@@ -593,6 +595,7 @@ export const EN_MESSAGES = Object.freeze({
   'core.component.preview-video.retry': 'Retry',
   'core.component.preview-video.download': 'Download',
   'core.component.preview-video.unsupported': 'Your browser cannot play this video format',
+  'core.component.preview-video.empty': 'No video',
 
   // ---- Component: table ----
   'core.component.table.setup': 'Table setup',
@@ -942,6 +945,8 @@ export const EN_MESSAGES = Object.freeze({
   'core.component.tree.empty': 'Nothing here yet',
   'core.component.tree.no-match': 'No items match “{text}”',
   'core.component.tree.open-menu': 'Actions for {label}',
+  'core.component.breadcrumb.label': 'Breadcrumb',
+  'core.component.breadcrumb.show-all': 'Show {count} more levels',
 
   // ---- Component: file-explorer ----
   'core.component.file-explorer.root': 'All files',

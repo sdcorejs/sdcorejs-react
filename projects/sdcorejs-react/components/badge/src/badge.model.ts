@@ -19,6 +19,7 @@ export interface SdBadgeProps extends Omit<SdBadgeData, 'type' | 'color'>, Parti
   type?: SdBadgeType | null;
   color?: Color | null;
   size?: Size | null;
+  /** The style of the icon. */
   fontSet?: MaterialIconFontSet | 'lucide' | null;
   description?: string | null;
   pulse?: boolean;
@@ -84,12 +85,15 @@ export interface SdBadgePickerProps extends Partial<SdBadgePickerValue> {
   labelPlacement?: SdLabelPlacement;
   appearance?: 'outline' | 'fill';
   label?: string | null;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
   placeholder?: string | null;
   helperText?: string | null;
   required?: boolean;
+  /** Locks it. */
   disabled?: boolean;
   viewed?: SdViewedInput;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   inlineError?: string;
   hideInlineError?: boolean;

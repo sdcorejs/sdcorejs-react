@@ -187,7 +187,7 @@ const VI: Readonly<Record<SdAiChatLabel, string>> = {
   proposal: 'Đề xuất sửa biểu mẫu',
   changes: '{n} thay đổi',
   add: 'Thêm',
-  remove: 'Xoá',
+  remove: 'Xóa',
   change: 'Thay đổi',
   'apply-failed': 'Không dùng được: {reason}',
   'failed-change': 'Thay đổi bị từ chối',

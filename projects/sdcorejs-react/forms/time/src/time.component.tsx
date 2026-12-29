@@ -10,8 +10,11 @@ import { ariaName } from '../../../core/aria-name.js';
 
 export type SdTimeModelValue = string | null | undefined;
 export interface SdTimeProps extends TimeProps<SdTimeModelValue> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdTimeRef>;
+  /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
@@ -19,7 +22,9 @@ export interface SdTimeProps extends TimeProps<SdTimeModelValue> {
   floatLabel?: 'auto' | 'always';
 }
 export interface SdTimeRef extends EditorRef {
+  /** The value and the state of the field, such as `invalid` and `touched`. */
   readonly formControl: SdFormControl<SdTimeModelValue>;
+  /** Empties the field, as its button does. */
   clear(): void;
 }
 export function SdTime({ ref, ...props }: SdTimeProps) {

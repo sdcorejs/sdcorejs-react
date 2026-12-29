@@ -1,6 +1,7 @@
 // Adapted from SDCoreJS Angular v19 at 085d4788d (modules/pattern/features/order), MIT.
 import { useState } from 'react';
 import { SdBadge } from '../../../../../../components/badge/index.js';
+import { SdButton } from '../../../../../../components/button/index.js';
 import { SdDataState } from '../../../../../../components/data-state/index.js';
 import { SdSection, SdSectionItem } from '../../../../../../components/section/index.js';
 import { SdSideDrawer } from '../../../../../../components/side-drawer/index.js';
@@ -10,7 +11,7 @@ import { SdPageDetail, useSdPageList } from '../../../../../layout/index.js';
 import { useApiService } from '../../../core/pattern-runtime.js';
 import { RECORD_TIMEOUT, recordOf } from '../../../core/routing/pattern-record.js';
 import { usePatternRouter } from '../../../core/routing/pattern-router.js';
-import { apiErrorStatus } from '../../../utils/api-error.js';
+import { recordFailure } from '../../../utils/api-error.js';
 import { useResource } from '../../../utils/use-resource.js';
 import { CustomerService } from '../../customer/services/customer.service.js';
 import { ApprovalSteps } from '../components/approval-steps.js';
@@ -32,7 +33,10 @@ export default function DetailPage({ id }: { id: string }) {
 
 const badgesOf = (order: OrderDto) => [orderStatusBadge(order.status), orderApprovalBadge(order.approval)];
 
-/** A short look at an order. The drawer opens at once and loads the order inside. Closing it leads to the list. */
+/**
+ * A short look at an order, with what someone who approves it has to know: its lines and why it came back. The drawer
+ * opens at once and loads the order inside. Closing it leads to the list.
+ */
 function OrderDrawer({ id }: { id: string }) {
   const orders = useApiService(OrderService);
   const { href, go } = usePatternRouter();
@@ -45,8 +49,7 @@ function OrderDrawer({ id }: { id: string }) {
     reload,
     set,
   } = useResource(id, (signal) => recordOf(id, orders.detail(id, { signal, timeout: RECORD_TIMEOUT })));
-  const status = apiErrorStatus(error);
-  const failure = status === 404 ? 'not-found' : status === 403 ? 'forbidden' : 'error';
+  const failure = recordFailure(error);
   return (
     <SdSideDrawer
       open={open}
@@ -62,6 +65,15 @@ function OrderDrawer({ id }: { id: string }) {
           </span>
         )
       }
+      headerRight={
+        <SdButton
+          prefixIcon="open_in_full"
+          tooltip="Mở trang chi tiết"
+          type="text"
+          autoId="order-open-page"
+          onClick={() => go(href(['order', id, 'detail'], { view: 'page' }))}
+        />
+      }
       onClosed={() => go(href(['order']))}
       footer={order && <OrderActions order={order} onChange={set} />}
     >
@@ -71,21 +83,29 @@ function OrderDrawer({ id }: { id: string }) {
         onRetry={reload}
       >
         {order && (
-          <SdSection title="Thông tin chung">
-            <SdSectionItem label="Khách hàng">{order.customer}</SdSectionItem>
-            <SdSectionItem label="Kênh bán">{order.channel}</SdSectionItem>
-            <SdSectionItem label="Kho xuất">{order.warehouse}</SdSectionItem>
-            <SdSectionItem label="Thanh toán">{order.payment}</SdSectionItem>
-            <SdSectionItem label="Ngày tạo">{datetime(order.createdAt)}</SdSectionItem>
-            <SdSectionItem label="Tổng tiền (₫)">{number(order.total, 0)}</SdSectionItem>
-            <SdSectionItem label="Trạng thái">
-              <span className="sd-pattern-actions">
-                {badgesOf(order).map((badge) => (
-                  <SdBadge key={badge.type} {...badge} />
-                ))}
-              </span>
-            </SdSectionItem>
-          </SdSection>
+          <div className="sd-pattern-stack">
+            <SdSection title="Thông tin chung">
+              <SdSectionItem label="Khách hàng">{order.customer}</SdSectionItem>
+              <SdSectionItem label="Kênh bán">{order.channel}</SdSectionItem>
+              <SdSectionItem label="Kho xuất">{order.warehouse}</SdSectionItem>
+              <SdSectionItem label="Thanh toán">{order.payment}</SdSectionItem>
+              <SdSectionItem label="Ngày tạo">{datetime(order.createdAt)}</SdSectionItem>
+              <SdSectionItem label="Tổng tiền (₫)">{number(order.total, 0)}</SdSectionItem>
+              <SdSectionItem label="Trạng thái">
+                <span className="sd-pattern-actions">
+                  {badgesOf(order).map((badge) => (
+                    <SdBadge key={badge.type} {...badge} />
+                  ))}
+                </span>
+              </SdSectionItem>
+              {order.approval === 'rejected' && (
+                <SdSectionItem label="Lý do từ chối">
+                  {sdEmpty(order.approvalHistory.at(-1)?.reason)}
+                </SdSectionItem>
+              )}
+            </SdSection>
+            <LinesView lines={order.lines} />
+          </div>
         )}
       </SdDataState>
     </SdSideDrawer>

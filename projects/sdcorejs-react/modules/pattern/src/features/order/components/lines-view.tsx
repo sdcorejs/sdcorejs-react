@@ -22,7 +22,14 @@ export function LinesView({ lines }: { lines: readonly OrderLineDto[] }) {
       type: 'local',
       items: () => items,
       paginate: { pageSize: 50 },
-      filter: { hideInlineFilter: 'auto' },
+      // A few lines need no filter, neither under the titles nor above the cards.
+      filter: { disabled: items.length <= 10 },
+      // Nothing in these rows takes the focus, so a phone could not scroll the columns with a keyboard.
+      mobile: {
+        template: {
+          data: () => ({ title: 'productId', highlight: 'amount', fields: ['quantity', 'unitPrice'] }),
+        },
+      },
       columns: [
         {
           field: 'productId',

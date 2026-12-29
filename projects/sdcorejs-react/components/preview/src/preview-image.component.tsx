@@ -9,8 +9,8 @@ import {
   GlyphImage,
   GlyphImageOff,
   GlyphLoading,
-  GlyphMaximize,
-  GlyphMinimize,
+  GlyphMaximize2,
+  GlyphMinimize2,
   GlyphRefreshCw,
   GlyphRotateCw,
   GlyphScan,
@@ -371,7 +371,7 @@ export function SdPreviewImage({
                     button(
                       'fullscreen',
                       t('core.component.preview-image.fullscreen'),
-                      fullscreen.active ? <GlyphMinimize /> : <GlyphMaximize />,
+                      fullscreen.active ? <GlyphMinimize2 /> : <GlyphMaximize2 />,
                       fullscreen.toggle,
                     )}
                 </div>

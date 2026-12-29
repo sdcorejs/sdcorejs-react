@@ -226,6 +226,7 @@ export function ChipField<V extends SdChipValue, M>({
       className="sd-input sd-chip-field"
       data-size={options.size ?? 'md'}
       data-inline={isInline}
+      data-disabled={disabled}
       data-invalid={!!error}
       onFocus={(event) => {
         // Keep the overflow trigger mounted until keyboard activation moves focus to the editor.

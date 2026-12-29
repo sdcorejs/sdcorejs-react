@@ -44,6 +44,19 @@ export function accept(result) {
   );
   result.accept(
     'kanban',
+    'With a mouse the menu of a card lies over the text, so a card is as high as its text. In Angular the hidden button makes it higher.',
+    both(
+      (angular, react, step) =>
+        step === 'cards' &&
+        angular.length === react.length &&
+        angular.every(([id, left, top, width, height], index) => {
+          const [name, x, y, w, h] = react[index];
+          return name === id && x === left && w === width && y < top && height === 50 && h === 44;
+        }),
+    ),
+  );
+  result.accept(
+    'kanban',
     'The search is an ordinary text field, as everywhere in the library. The columns are a group: a second region with the same name can not be told from the first.',
     both((angular, react) =>
       same(

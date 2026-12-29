@@ -65,6 +65,7 @@ export interface SdKanbanHandle {
 }
 
 export interface SdKanbanProps<T = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdKanbanHandle>;
   /** From the start to the end of the board. */
   columns: readonly SdKanbanColumn[];
@@ -95,6 +96,7 @@ export interface SdKanbanProps<T = unknown> {
   ariaLabel?: string;
   /** Level of the names of the columns, by default 3. */
   headingLevel?: 2 | 3 | 4;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   /** Without it the board keeps its own selection. */
   selectedId?: string | null;
@@ -106,6 +108,7 @@ export interface SdKanbanProps<T = unknown> {
   onMove?: (request: SdKanbanMoveRequest<T>) => void;
   /** A move was refused or failed. */
   onMoveError?: (error: SdKanbanMoveError<T>) => void;
+  /** The data could not be loaded. */
   onLoadError?: (error: SdKanbanLoadError) => void;
   /** The content of a card. It is inside a button, so it has no buttons, links or fields of its own. */
   renderCard?: (context: SdKanbanCardContext<T>) => ReactNode;

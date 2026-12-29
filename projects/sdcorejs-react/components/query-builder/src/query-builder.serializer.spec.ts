@@ -376,7 +376,7 @@ describe('query-builder.serializer › relative dates', () => {
   });
 
   it('renders the same value tokens in another language when handed another translator', () => {
-    // why: chốt rằng chuỗi view KHÔNG còn khoá cứng tiếng Việt — đổi translator là đổi ngôn ngữ.
+    // why: chốt rằng chuỗi view KHÔNG còn khóa cứng tiếng Việt — đổi translator là đổi ngôn ngữ.
     const en = (key: string, params?: Record<string, string | number>): string => {
       const raw = I18N_MESSAGES.en[key] ?? key;
       return params

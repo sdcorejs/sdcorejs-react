@@ -35,6 +35,7 @@ export interface SdFormRenderRef {
 }
 
 export interface SdFormRenderProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdFormRenderRef>;
   /** What to show, as the owner stores it. It is never changed. */
   schema: SdFormGenericSchema;

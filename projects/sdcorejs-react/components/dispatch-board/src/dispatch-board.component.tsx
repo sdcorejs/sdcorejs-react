@@ -78,6 +78,7 @@ export interface SdDispatchBoardHandle {
 }
 
 export interface SdDispatchBoardProps<J = unknown, E = unknown, R = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdDispatchBoardHandle>;
   /** The rows of the scheduler, in this order. */
   resources: readonly SdSchedulerResource<R>[];
@@ -113,6 +114,7 @@ export interface SdDispatchBoardProps<J = unknown, E = unknown, R = unknown> {
   ariaLabel?: string;
   /** Level of the name of the queue, by default 3. */
   headingLevel?: 2 | 3 | 4;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   /** A job was picked, or a block of the scheduler was chosen. */
   onSelect?: (selected: SdDispatchSelect<J, E>) => void;
@@ -122,6 +124,7 @@ export interface SdDispatchBoardProps<J = unknown, E = unknown, R = unknown> {
   /** `option.onAssign` refused or failed. */
   onAssignError?: (error: SdDispatchAssignError<J>) => void;
   onUnassigned?: (unassigned: SdDispatchUnassigned<J, E>) => void;
+  /** The data could not be loaded. */
   onLoadError?: (error: SdDispatchLoadError) => void;
   /** The content of a card. It is inside a button. */
   renderJob?: (context: SdDispatchJobContext<J>) => ReactNode;

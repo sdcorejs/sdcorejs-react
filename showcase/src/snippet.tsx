@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { IconCheck, IconCopy } from './icons.js';
+import { withImports } from './imports';
 
-export function Snippet({ code }: { code: string }) {
+export function Snippet({ code: sample, bare }: { code: string; bare?: boolean }) {
+  const code = bare ? sample : withImports(sample);
   const [copied, setCopied] = useState('');
   const pieces = code.split(/(".*?"|'.*?'|\b(?:const|import|from|return|function|type|export)\b|\bSd\w+\b)/g);
   return (

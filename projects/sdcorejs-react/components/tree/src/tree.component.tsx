@@ -9,6 +9,7 @@ import {
   type CSSProperties,
 } from 'react';
 import { flushSync } from 'react-dom';
+import { ariaName } from '../../../core/aria-name.js';
 import { useSdI18n } from '../../../core/index.js';
 import { SdButton } from '../../button/index.js';
 import { SdHighlight } from '../../highlight/index.js';
@@ -438,7 +439,13 @@ export function TreeView<T>(props: TreeViewProps<T>) {
               : t('core.component.tree.empty')}
         </div>
       ) : (
-        <div className="sd-tree__rows" role="tree" aria-busy={search.pending || undefined}>
+        <div
+          className="sd-tree__rows"
+          role="tree"
+          aria-label={ariaName(props) ?? ariaName(option ?? {})}
+          aria-multiselectable={(enabled && !single && !navigation) || undefined}
+          aria-busy={search.pending || undefined}
+        >
           {lines.map((line, index) => {
             const { node } = line;
             const { id } = node;

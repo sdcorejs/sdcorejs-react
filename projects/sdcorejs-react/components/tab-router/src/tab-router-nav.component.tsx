@@ -11,6 +11,7 @@ import {
   type RefObject,
 } from 'react';
 import { useSdI18n } from '../../../core/index.js';
+import { useInlineScroll } from '../../../core/inline-scroll.js';
 import { revealInline } from '../../../core/reveal.js';
 import { SdTooltip } from '../../../directives/index.js';
 import { glyph } from '../../icon/src/glyph.js';
@@ -303,8 +304,6 @@ function TabMenu({
   );
 }
 
-const nothingHidden = { overflowing: false, start: false, end: false };
-
 /** The bar with the tabs. It hides while one page is open. */
 export function TabRouterNav({
   tabs,
@@ -337,54 +336,12 @@ export function TabRouterNav({
     if (alone && openKey && nav.current?.contains(document.activeElement)) focusPage(openKey);
   }, [alone, openKey]);
 
-  const [hidden, setHidden] = useState(nothingHidden);
-  const measure = useCallback(() => {
-    const list = scroller.current;
-    const bar = nav.current;
-    if (!list || !bar) return;
-    const { scrollLeft, scrollWidth, clientWidth } = list;
-    const next = {
-      // Against the whole bar, so the button of the list does not make room for itself.
-      overflowing: scrollWidth > bar.clientWidth,
-      start: scrollLeft > 0,
-      end: scrollLeft + clientWidth < scrollWidth - 1,
-    };
-    setHidden((last) =>
-      last.overflowing === next.overflowing && last.start === next.start && last.end === next.end
-        ? last
-        : next,
-    );
-  }, [scroller]);
   const reveal = useCallback(() => {
     revealInline(scroller.current, scroller.current?.querySelector('[data-active="true"]'), FADE);
   }, [scroller]);
-  useLayoutEffect(measure, [measure, count]);
+  // Against the whole bar, so the button of the list does not make room for itself.
+  const hidden = useInlineScroll(scroller, { count, frame: nav, reveal });
   useEffect(reveal, [reveal, openKey, count, hidden.overflowing]);
-  useEffect(() => {
-    const list = scroller.current;
-    if (!list) return;
-    let width = list.clientWidth;
-    const observer =
-      typeof ResizeObserver === 'undefined'
-        ? null
-        : new ResizeObserver(() => {
-            measure();
-            if (width !== list.clientWidth) reveal();
-            width = list.clientWidth;
-          });
-    observer?.observe(list);
-    // React listens to the wheel without the right to stop the page from scrolling.
-    const roll = (event: WheelEvent) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX) || list.scrollWidth <= list.clientWidth) return;
-      event.preventDefault();
-      list.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : 1);
-    };
-    list.addEventListener('wheel', roll, { passive: false });
-    return () => {
-      observer?.disconnect();
-      list.removeEventListener('wheel', roll);
-    };
-  }, [scroller, measure, reveal]);
 
   const reorder = useReorder({
     list: scroller,
@@ -449,7 +406,7 @@ export function TabRouterNav({
           ref={scroller}
           className="sd-tab-router__scroller"
           data-moving={!!reorder.held || undefined}
-          onScroll={measure}
+
           onKeyDown={navigate}
           onContextMenu={openMenu}
           onFocus={(event) => {

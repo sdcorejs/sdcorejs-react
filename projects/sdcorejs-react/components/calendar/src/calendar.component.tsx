@@ -72,6 +72,7 @@ export interface SdCalendarHandle {
 }
 
 export interface SdCalendarProps<T = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdCalendarHandle>;
   /** Where the events come from, and what the user may do. Another object loads again, so keep it stable. */
   option: SdCalendarOption<T>;
@@ -117,6 +118,7 @@ export interface SdCalendarProps<T = unknown> {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   onSelect?: (event: SdCalendarEvent<T>) => void;
   /** At the start, and when other days or another view are on screen. */
@@ -125,6 +127,7 @@ export interface SdCalendarProps<T = unknown> {
   onMove?: (request: SdCalendarMoveRequest<T>) => void;
   /** A move was refused or failed. */
   onMoveError?: (error: SdCalendarMoveError<T>) => void;
+  /** The data could not be loaded. */
   onLoadError?: (error: unknown) => void;
   /** The content of an event in the week and the day. */
   renderEvent?: (context: SdCalendarEventContext<T>) => ReactNode;

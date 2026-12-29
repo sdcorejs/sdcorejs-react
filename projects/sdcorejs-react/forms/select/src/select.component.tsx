@@ -14,6 +14,7 @@ import { useSdI18n } from '../../../core/index.js';
 import { sdIsEmpty } from '../../../utilities/data-state/index.js';
 import { fieldFlag } from '../../models/src/field-flag.js';
 import { useFormControlState } from '../../models/src/form-control.js';
+import { GlyphChevronDown } from '../../../components/icon/src/lucide.js';
 import { SdOperator, type SdOperatorRef } from '../../../components/operator/index.js';
 import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
 import type { SdSelectProps, SdSelectValue } from './select.types.js';
@@ -314,6 +315,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
   const actions = useSelectionActions({
     id,
     empty: options.length === 0,
+    searching: !!searchText,
     open,
     disabled: field.disabled,
     source,
@@ -373,6 +375,7 @@ export function SdSelect<T extends object | string | number = Record<string, unk
             onOpenChange(show);
           }}
           loading={loading}
+          suffix={loading ? undefined : <GlyphChevronDown />}
           placeholder={props.placeholder || (field.isInline && !chip ? props.label : undefined)}
           showSearch={
             searchable

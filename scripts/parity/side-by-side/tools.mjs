@@ -1,4 +1,5 @@
 // What a scenario can use.
+import { oneSpelling } from './screen.mjs';
 
 /** Run a scenario inside the page. It is sent as text, so it can only use its own code and `tools`. */
 export const inPage = async ([source, name]) => {
@@ -115,7 +116,7 @@ export async function drive(page, scenario) {
     step: async (label, value) => {
       const count = (labels.get(label) ?? 0) + 1;
       labels.set(label, count);
-      steps.push([count > 1 ? `${label} (${count})` : label, JSON.stringify(await value)]);
+      steps.push([count > 1 ? `${label} (${count})` : label, oneSpelling(JSON.stringify(await value))]);
     },
     /** Mount a demo. `props` can be a function of `data` that runs in the page. */
     show: async (name, props, data) => {

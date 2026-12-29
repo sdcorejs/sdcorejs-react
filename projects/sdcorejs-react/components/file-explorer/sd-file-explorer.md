@@ -22,7 +22,7 @@ const option: SdFileExplorerOption<Doc> = {
 </div>;
 ```
 
-Give the parent a height. The explorer takes all of it, and at least 480 pixels. Below 720 pixels of its own width the
+Give the parent a height. The explorer takes all of it, and at least 480 pixels. Below 800 pixels of its own width the
 tree becomes a panel behind a menu button, and the actions of an item, moving too, are in a drawer.
 
 An item has `id`, `parentId` (`null` in the root folder), `name` and `kind` (`'folder'` or `'file'`). It can have
@@ -85,7 +85,8 @@ way to write `list` and `search`.
 ## Selection and actions
 
 `selector: {}` adds a checkbox to each file, and a bar with share, download and move as far as the callbacks are there.
-`selector.actions` are your own actions on the selected files.
+`selector.actions` are your own actions on the selected files. The bar stands below the files, so the first tick does not
+move the row under the mouse.
 
 ```tsx
 selector: {
@@ -150,6 +151,9 @@ it to change it.
 - A new `list` function does not start over, because an option in a component is new after every render. Use `key`.
 - The dialogs are `SdModal`: they cover the page, not only the explorer.
 - Dragging also works on a page without HTTPS. Angular asks the browser for a random id that only secure pages have.
+- The narrow layout starts below 800 px, in Angular below 720 px. Between the two a name went under its icon, and the
+  rows were twice as high.
+- The bar for the selected files stands below them. In Angular it is above, and the first tick moves the list down.
 - After a user opens a folder, the focus stays in the list. In Angular it goes back to the top of the page.
 - A narrow row has two lines for the name, and moving is in the drawer with the other actions. Angular keeps the button in
   the row. On a touch screen a name cannot be dragged, so that a long press scrolls or selects as usual.

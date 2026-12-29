@@ -65,16 +65,25 @@ export interface SdDateRangeProps extends Pick<
   | 'transform'
   | 'appearance'
 > {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdDateRangeRef>;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
+  /** Locks the field and leaves it out of `form.value`. */
   disabled?: FieldFlag;
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required?: FieldFlag;
+  /** Shows an icon instead of the message under the field. */
   hideInlineError?: FieldFlag;
+  /** Offers a button that empties the field. */
   clearable?: FieldFlag;
   /** Replace the static or inline display. Partial ranges keep the arrow in text. */
   renderView?: (value: SdDateRangeModelValue, text: string) => ReactNode;
+  /** The value. The parent owns it and passes the new one after `onModelChange`. */
   model?: SdDateRangeModelValue;
+  /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (next: SdDateRangeValue) => void;
+  /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
   onSdChange?: (value: SdDateRangeModelValue) => void;
 }
 export interface SdDateRangeRef {
@@ -82,12 +91,19 @@ export interface SdDateRangeRef {
   readonly formControl: SdFormControl<SdDateRangeControlValue>;
   readonly id1: string;
   readonly id2: string;
+  /** The panel is open. */
   readonly isOpen: boolean;
+  /** The `id` of the panel that the field opens. */
   readonly panelId: string;
+  /** Closes the panel. */
   close(returnFocus?: boolean): void;
+  /** Moves the focus to the field. */
   focus(): void;
+  /** Opens the panel. */
   open(): void;
+  /** Opens the editor of a field with `viewed="inline"`. */
   enterInlineEdit(): void;
+  /** Empties the field, as its button does. */
   clear(): void;
 }
 const sides = ['from', 'to'] as const;
@@ -130,7 +146,7 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
   function issue(a: Date | null, b: Date | null) {
     if (min && ((a && a < min) || (b && b < min))) return t('core.form.date-range.invalid-min');
     if (max && ((a && a > max) || (b && b > max))) return t('core.form.date-range.invalid-max');
-    if (a && b && a > b) return t('core.form.date.invalid-date');
+    if (a && b && a > b) return t('core.form.date-range.invalid-order');
   }
   const malformed = !!((text.from && !start) || (text.to && !end));
   const invalid = malformed ? t('core.form.date.invalid-date') : issue(start, end);
@@ -431,10 +447,8 @@ export function SdDateRange({ ref, ...props }: SdDateRangeProps) {
                     onBlur={() => settle(false)}
                     onKeyDown={(e) => {
                       if (e.nativeEvent.isComposing) return;
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        settle(true);
-                      }
+                      // Enter ends the text and submits a form, as in the other fields.
+                      if (e.key === 'Enter') settle(true);
                       if (e.key === 'ArrowDown' && e.altKey) {
                         e.preventDefault();
                         open();

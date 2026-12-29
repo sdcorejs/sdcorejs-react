@@ -71,19 +71,41 @@ describe('SdDatetime', () => {
     ['31/02/2026 10:30', 'Ngày giờ không hợp lệ'],
     ['29/02/2027 25:00', 'Ngày giờ không hợp lệ'],
     ['19/13/2026 10:30', 'Sai định dạng'],
-    ['19/11', 'Sai định dạng'],
-  ])('keeps %s on blur, rechecks on correction', (text, error) => {
+    // The field adds the separator that comes next.
+    ['19/11', 'Sai định dạng', '19/11/'],
+  ])('keeps %s on blur, rechecks on correction', (text, error, shown = text) => {
     const send = vi.fn();
     render(<Example onSdChange={send} />);
     edit(text);
     expect(screen.queryByRole('alert')).toBeNull();
     fireEvent.blur(box());
-    expect(box()).toHaveValue(text);
+    expect(box()).toHaveValue(shown);
     expect(screen.getByRole('alert')).toHaveTextContent(error);
     expect(send).not.toHaveBeenCalled();
     edit('29/02/2028 10:30');
     expect(screen.queryByRole('alert')).toBeNull();
     expect(send).toHaveBeenCalledExactlyOnceWith('2028/02/29 10:30:00');
+  });
+  it('writes the separators while digits come in, and takes them back', async () => {
+    const user = userEvent.setup();
+    const send = vi.fn();
+    render(<Example onSdChange={send} />);
+    await user.clear(box());
+    await user.type(box(), '281220260905');
+    expect(box()).toHaveValue('28/12/2026 09:05');
+    await user.tab();
+    expect(send).toHaveBeenLastCalledWith('2026/12/28 09:05:00');
+    await user.clear(box());
+    await user.type(box(), '28');
+    expect(box()).toHaveValue('28/');
+    // The separator that the user writes as well
+    await user.type(box(), '/');
+    expect(box()).toHaveValue('28/');
+    await user.type(box(), '{Backspace}');
+    expect(box()).toHaveValue('28');
+    // A paste
+    edit('2026-12-28T10:30');
+    expect(box()).toHaveValue('28/12/2026 10:30');
   });
   it('discards bad drafts on parent writes, preserves the last model on a partial empty input and emits one null', () => {
     const send = vi.fn();

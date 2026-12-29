@@ -17,7 +17,7 @@ it('links every level but the current page', async () => {
     { label: 'DH-1', url: '/orders/1' },
   ];
   render(<SdBreadcrumb items={items} onItemActivate={activate} />);
-  expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
+  expect(screen.getByRole('navigation', { name: 'Đường dẫn' })).toBeVisible();
   expect(texts()).toEqual(['Home', 'Orders', 'Locked', 'Bad', 'DH-1']);
   expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual(['/']);
   expect(screen.getByText('DH-1').closest('[aria-current]')).toHaveAttribute('aria-current', 'page');
@@ -36,6 +36,20 @@ it.each([
   const items = ['1', '2', '3', '4', '5', '6'].map((label) => ({ label }));
   render(<SdBreadcrumb items={items} maxItems={maxItems} />);
   expect(texts()).toEqual(expected);
+});
+
+it('shows the hidden levels on a press, and moves the focus to the first of them', async () => {
+  const user = userEvent.setup();
+  const items = ['1', '2', '3', '4', '5', '6'].map((label) => ({ label, url: '/' + label }));
+  const { rerender } = render(<SdBreadcrumb items={items} />);
+  await user.click(screen.getByRole('button'));
+  expect(texts()).toEqual(['1', '2', '3', '4', '5', '6']);
+  expect(screen.getByRole('link', { name: '2' })).toHaveFocus();
+  // The same trail in a new array stays open. Another page folds its own.
+  rerender(<SdBreadcrumb items={[...items]} />);
+  expect(texts()).toHaveLength(6);
+  rerender(<SdBreadcrumb items={[...items.slice(0, 5), { label: '7' }]} />);
+  expect(texts()).toEqual(['1', '…', '4', '5', '7']);
 });
 
 it('resolves labels, follows subscriptions and drops failures', async () => {

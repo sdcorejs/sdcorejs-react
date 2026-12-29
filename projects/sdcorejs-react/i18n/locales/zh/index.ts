@@ -234,6 +234,7 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.form.date-range.required': '请输入内容',
   'core.form.date-range.invalid-min': '开始日期无效（低于限制）',
   'core.form.date-range.invalid-max': '结束日期无效（高于限制）',
+  'core.form.date-range.invalid-order': '结束日期不能早于开始日期',
   'core.form.date-range.from': '从',
   'core.form.date-range.to': '至',
   'core.form.date-range.pick-end': '选择结束日期',
@@ -350,6 +351,7 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.form.select.selectAllCount': '已选择 {selected}/{total}',
   'core.form.select.selected-count': '已选择 {count} 项',
   'core.form.select.clear': '清除',
+  'core.form.select.no-results': '没有匹配的选项',
 
   // ---- Forms: textarea ----
   'core.form.textarea.required': '请输入内容',
@@ -589,6 +591,7 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.preview-video.retry': '重试',
   'core.component.preview-video.download': '下载',
   'core.component.preview-video.unsupported': '您的浏览器无法播放此视频格式',
+  'core.component.preview-video.empty': '暂无视频',
 
   // ---- Component: table ----
   'core.component.table.setup': '表格设置',
@@ -927,6 +930,8 @@ export const ZH_MESSAGES: Readonly<Record<keyof typeof EN_MESSAGES, string>> = O
   'core.component.tree.empty': '暂无项目',
   'core.component.tree.no-match': '没有与“{text}”匹配的项目',
   'core.component.tree.open-menu': '{label} 的操作',
+  'core.component.breadcrumb.label': '面包屑导航',
+  'core.component.breadcrumb.show-all': '再显示 {count} 级',
 
   // ---- Component: file-explorer ----
   'core.component.file-explorer.root': '全部文件',

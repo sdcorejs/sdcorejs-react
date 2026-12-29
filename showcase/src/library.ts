@@ -1,7 +1,8 @@
 export const repo = 'https://github.com/sdcorejs/sdcorejs-react';
 const root = 'projects/sdcorejs-react';
 /** A file or folder of the library on GitHub. */
-export const sourceOf = (path = '') => `${repo}/tree/main/${root}${path && '/' + path}`;
+export const sourceOf = (path = '', base = root) =>
+  `${repo}/tree/main/${[base, path].filter(Boolean).join('/')}`;
 export const guideAt = (path: string) => `${repo}/blob/main/${root}/${path}`;
 
 const forms = [
@@ -73,6 +74,12 @@ const components = [
   'map-panel',
   'autoid-inspector',
 ];
+/** The code of the complete examples, in the folder of this site. */
+export const exampleSources: Readonly<Record<string, string>> = {
+  booking: 'showcase/src/booking.tsx',
+  customers: 'showcase/src/records.tsx',
+  products: 'showcase/src/records.tsx',
+};
 const own = (folder: string, names: readonly string[]) =>
   Object.fromEntries(names.map((name) => [name, [`${folder}/${name}/sd-${name}.md`]]));
 
@@ -81,6 +88,7 @@ export const guides: Readonly<Record<string, readonly string[]>> = {
   ...own('forms', forms),
   ...own('components', components),
   configuration: ['core/README.md'],
+  forms: ['forms/models/sd-form-control.md'],
   theme: ['utilities/theme/sd-theme-tokens.md'],
   input: ['forms/input/sd-input.md', 'forms/models/sd-form-control.md'],
   'avatar-group': ['components/avatar/sd-avatar.md'],

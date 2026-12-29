@@ -53,6 +53,7 @@ export interface SdViewTabsRef {
 }
 
 export interface SdViewTabsProps<T = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdViewTabsRef>;
   /** Views from code. They come first, in this order. */
   views: readonly SdViewTab<T>[];
@@ -82,6 +83,7 @@ export interface SdViewTabsProps<T = unknown> {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string | null;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   /** Keep the open view in the query parameter `view-<autoId>`. Needs `autoId`. */
   syncQueryParams?: FieldFlag;

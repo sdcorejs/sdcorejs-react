@@ -367,3 +367,9 @@ it('hides periods that fall outside the limits', async () => {
   await user.click(screen.getByRole('button', { name: 'Open calendar' }));
   expect(screen.queryByRole('button', { name: 'This month' })).toBeNull();
 });
+it('says that the end is before the start', () => {
+  render(<Example />);
+  enter(end(), '01/03/2026');
+  fireEvent.blur(end());
+  expect(screen.getByRole('alert')).toHaveTextContent('Ngày kết thúc phải từ ngày bắt đầu trở đi');
+});

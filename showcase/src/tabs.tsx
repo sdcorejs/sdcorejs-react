@@ -132,7 +132,8 @@ function TabRouterDemo() {
   return (
     <Playground
       wide
-      code={`<SdTabRouterOutlet
+      code={`// Router của ứng dụng cấp url, key, state và navigate
+<SdTabRouterOutlet
   url={url}
   navigationKey={key}
   state={state}

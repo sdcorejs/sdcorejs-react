@@ -24,6 +24,7 @@ import {
   type SdStepperRef,
   type SdTaskState,
   type SdWindowRef,
+  useSdForm,
 } from '@sdcorejs/react';
 import { Choice, Playground, Reference, Toggle } from './ui';
 
@@ -244,16 +245,24 @@ export function StepperDemo() {
   const [linear, order] = useState(true);
   const [failed, fail] = useState(false);
   const [name, setName] = useState<string | null>(null);
+  const form = useSdForm();
   return (
     <>
       <Playground
         code={`<SdStepper ref={ref} linear={${linear}} orientation="${vertical ? 'vertical' : 'horizontal'}"
   labelPosition="${bottom ? 'bottom' : 'end'}">
-  <SdStep label="Khách hàng" stepControl={{ invalid: !name }}>…</SdStep>
+  <SdStep label="Khách hàng" stepControl={{ invalid: !name }}>
+    <SdInput form={form} name="name" label="Họ tên" required model={name} onModelChange={setName} />
+  </SdStep>
   <SdStep label="Quà tặng" optional>…</SdStep>
   <SdStep label="Thanh toán"${failed ? ' state="error" errorMessage="Thẻ bị từ chối"' : ''}>…</SdStep>
-</SdStepper>`}
+</SdStepper>
+<SdButton title="Tiếp tục" onClick={() => {
+  form.markAllAsTouched(); // Hiện lỗi của bước chưa xong
+  ref.current?.next();
+}} />`}
         onReset={() => {
+          form.reset();
           turn(false);
           place(false);
           order(true);
@@ -279,7 +288,7 @@ export function StepperDemo() {
             labelPosition={bottom ? 'bottom' : 'end'}
           >
             <SdStep label="Khách hàng" stepControl={{ invalid: !name }}>
-              <SdInput label="Họ tên" required model={name} onModelChange={setName} />
+              <SdInput form={form} name="name" label="Họ tên" required model={name} onModelChange={setName} />
             </SdStep>
             <SdStep label="Quà tặng" optional>
               Gói quà miễn phí cho đơn trên 500.000 ₫.
@@ -290,7 +299,15 @@ export function StepperDemo() {
           </SdStepper>
           <div className="demo-row">
             <SdButton title="Quay lại" onClick={() => ref.current?.previous()} />
-            <SdButton type="fill" color="primary" title="Tiếp tục" onClick={() => ref.current?.next()} />
+            <SdButton
+              type="fill"
+              color="primary"
+              title="Tiếp tục"
+              onClick={() => {
+                form.markAllAsTouched();
+                ref.current?.next();
+              }}
+            />
           </div>
         </div>
       </Playground>

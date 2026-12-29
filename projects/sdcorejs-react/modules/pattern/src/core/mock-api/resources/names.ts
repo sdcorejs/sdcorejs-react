@@ -23,7 +23,7 @@ export const COMPANY_NAMES = [
   'Công ty TNHH Minh Phát',
   'Công ty CP Thực phẩm Sao Việt',
   'Công ty TNHH Bình Minh',
-  'Siêu thị Hoà Bình',
+  'Siêu thị Hòa Bình',
   'Công ty CP Phân phối Đông Á',
   'Công ty TNHH An Khang',
   'Chuỗi cửa hàng Tiện Lợi 24h',

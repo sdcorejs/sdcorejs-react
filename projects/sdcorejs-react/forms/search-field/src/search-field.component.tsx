@@ -4,18 +4,25 @@ import { useSdI18n } from '../../../core/index.js';
 
 export type SdSearchFieldSize = 'xs' | 'sm' | 'md';
 export interface SdSearchFieldProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<HTMLInputElement>;
   ariaLabel: string;
   id?: string;
   name?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
+  /** The value. The parent owns it and passes the new one after `onModelChange`. */
   model: string;
+  /** The height of the field. */
   size?: SdSearchFieldSize;
   disabled?: boolean;
+  /** Offers a button that empties the field. */
   clearable?: boolean;
   clearLabel?: string;
+  /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string;
   end?: ReactNode;
+  /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (text: string) => void;
   /** The owner decides whether to replace the query. */
   onCleared?: () => void;

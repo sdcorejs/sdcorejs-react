@@ -4,6 +4,7 @@ import { SdDataState } from '../../../../../../components/data-state/index.js';
 import { SdSplitter, SdSplitterPanel } from '../../../../../../components/splitter/index.js';
 import { SdTable, type SdTableOption, type SdTableRef } from '../../../../../../components/table/index.js';
 import { SdHref } from '../../../../../../directives/index.js';
+import { useSdViewport } from '../../../../../../services/viewport/index.js';
 import { SdPageList, SdPageListMain } from '../../../../../layout/index.js';
 import { useApiService } from '../../../core/pattern-runtime.js';
 import { usePatternRouter } from '../../../core/routing/pattern-router.js';
@@ -89,7 +90,7 @@ export default function ListPage({ child, selectedId }: ListPageProps) {
           field: 'status',
           title: 'Trạng thái',
           type: 'values',
-          width: '128px',
+          width: '152px',
           option: { items: APPROVAL_STATUS_OPTIONS, valueField: 'id', displayField: 'name' },
           useBadge: (status) => approvalStatusBadge(status as ApprovalStatus),
           // The inbox opens with the requests that wait. Another filter shows the decided ones.
@@ -99,6 +100,9 @@ export default function ListPage({ child, selectedId }: ListPageProps) {
     }),
     [approvals],
   );
+
+  // A phone has no arrow keys.
+  const { isMobile } = useSdViewport();
 
   function move(event: KeyboardEvent<HTMLElement>) {
     const { key, target } = event;
@@ -116,7 +120,7 @@ export default function ListPage({ child, selectedId }: ListPageProps) {
   return (
     <SdPageList
       title="Phê duyệt"
-      description="Đề nghị thanh toán chờ xử lý. Dùng ↑ ↓ để chuyển mục."
+      description={'Đề nghị thanh toán chờ xử lý.' + (isMobile ? '' : ' Dùng ↑ ↓ để chuyển mục.')}
       detail="none"
     >
       <SdPageListMain>

@@ -47,6 +47,12 @@
     padding: 0;
     color: var(--sd-text-secondary);
     background: var(--sd-surface-muted);
+    font-family: inherit;
+    font-weight: 600;
+    &:focus-visible {
+      outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, #1554d1);
+      outline-offset: 0;
+    }
   }
   &__dialog {
     width: min(256px, calc(100vw - 64px));

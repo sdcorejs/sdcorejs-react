@@ -119,7 +119,7 @@ export default function CreatePage() {
 
   async function startAgain() {
     try {
-      await confirm.confirm('Xoá bản nháp và nhập lại từ đầu?', {
+      await confirm.confirm('Xóa bản nháp và nhập lại từ đầu?', {
         title: 'Bỏ nháp',
         yesTitle: 'Bỏ nháp',
         noTitle: 'Giữ lại',

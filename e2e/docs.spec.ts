@@ -58,6 +58,9 @@ test('every page of the library links to its guide', async ({ page }) => {
   expect(missing).toEqual(['#start', '#i18n', '#booking', '#customers', '#products', '#angular', '#parity']);
 });
 
+/** The cell with the name of a field. What has to be given says so after its name. */
+const cell = (scope: Locator, field = '') =>
+  scope.getByRole('cell', { name: new RegExp(`^${field}( bắt buộc)?$`) });
 // A field of the main option of each component, which its own properties do not show.
 const fields = {
   table: ['SdTableOption', 'paginate'],
@@ -80,7 +83,7 @@ for (const [path, [type, field]] of Object.entries(fields))
     await expect(details).toHaveCount(1);
     if (!(await details.evaluate((element: HTMLDetailsElement) => element.open)))
       await details.locator('summary').click();
-    await expect(details.getByRole('cell', { name: field, exact: true })).toBeVisible();
+    await expect(cell(details, field)).toBeVisible();
     // The names and types of a phone wrap and do not widen the page.
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
       0,
@@ -91,7 +94,7 @@ test('the table of the option of SdTable is complete and open', async ({ page })
   await page.goto('/#table');
   const option = content(page).locator('.kinds details[open]');
   for (const field of ['columns', 'filter', 'paginate', 'selector', 'export', 'commands'])
-    await expect(option.getByRole('cell', { name: field, exact: true })).toBeVisible();
+    await expect(cell(option, field)).toBeVisible();
   await expect(option.getByRole('row', { name: /^onFilter/ })).toContainText('type = "server"');
 });
 
@@ -167,3 +170,99 @@ for (const path of [
     expect(await frames.count()).toBeGreaterThan(1);
     expect(await touching(frames)).toEqual([]);
   });
+
+test('an address without a page opens the start, and an unknown one says so', async ({ page }) => {
+  await page.goto('/');
+  await expect(content(page).getByRole('heading', { level: 1 })).toHaveText('Bắt đầu');
+  await page.goto('/#no-such-page');
+  await expect(content(page).getByRole('heading', { level: 1 })).toHaveText('Không tìm thấy trang');
+  await content(page).getByRole('link', { name: 'Bắt đầu', exact: true }).click();
+  await expect(page).toHaveURL(/#start$/);
+});
+
+test('the search reads words without accents and names of other libraries', async ({ page, isMobile }) => {
+  await page.goto('/#start');
+  if (isMobile) await page.getByRole('button', { name: 'Danh mục', exact: true }).click();
+  const search = page.getByRole('searchbox', { name: 'Tìm kiếm tài liệu' });
+  const first = page.getByRole('navigation', { name: 'Thư viện' }).getByRole('link').first();
+  for (const [text, name] of [
+    ['bieu mau', 'Biểu mẫu'],
+    ['dialog', 'SdModal'],
+    ['sddate', 'SdDate'],
+  ] as const) {
+    await search.fill(text);
+    await expect(first).toHaveText(name);
+  }
+});
+
+for (const path of ['ai-chat', 'calendar', 'scheduler', 'dispatch-board', 'kanban', 'table'])
+  test(`the page ${path} lists the methods of its ref`, async ({ page }) => {
+    await page.goto('/#' + path);
+    const title = content(page).getByRole('heading', { name: 'Phương thức' });
+    await expect(title).toBeVisible();
+    await expect(title.locator('xpath=following::table[1]')).toContainText(') => ');
+  });
+
+test('the reference says what has to be given, and a sample shows its import', async ({ page }) => {
+  await page.goto('/#radio');
+  const row = (name: string) => content(page).locator('.members tr', { hasText: name }).first();
+  await expect(row('valueField')).toContainText('bắt buộc');
+  await expect(row('placeholder')).not.toContainText('bắt buộc');
+  await expect(row('model')).toContainText('The value.');
+  await page.goto('/#badge');
+  await content(page).getByRole('button', { name: 'Mã nguồn' }).first().click();
+  await expect(content(page).locator('.playground pre').first()).toContainText(
+    /import \{ SdBadge \} from '@sdcorejs\/react'/,
+  );
+});
+
+test('the contents of a page lead to its parts, also from outside', async ({ page }) => {
+  await page.goto('/#select');
+  const list = content(page).locator('.contents');
+  await list.locator('summary').click();
+  await list.getByRole('link', { name: 'API', exact: true }).click();
+  await expect(page).toHaveURL(/#select\/api$/);
+  const title = content(page).getByRole('heading', { name: 'API', exact: true });
+  await expect(title).toBeInViewport();
+  await page.goto('/#start');
+  await page.goto('/#select/api');
+  await expect(title).toBeInViewport();
+});
+
+test('Back returns to the place that was left', async ({ page }) => {
+  await page.goto('/#table');
+  await expect(content(page).getByRole('region', { name: 'Kiểu liên quan' })).toBeVisible();
+  await page.evaluate(() => scrollTo(0, 1500));
+  await page.waitForTimeout(300);
+  await page.evaluate(() => (location.hash = '#button'));
+  await expect(content(page).getByRole('heading', { level: 1 })).toHaveText('SdButton');
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(1300);
+});
+
+test('the theme follows the system at first, and a choice stays', async ({ page }) => {
+  const dark = () => page.getByRole('button', { name: 'Chế độ sáng' });
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/#button');
+  await expect(dark()).toBeVisible();
+  await dark().click();
+  await expect(page.getByRole('button', { name: 'Chế độ tối' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Chế độ tối' })).toBeVisible();
+});
+
+test('the guide of forms shows the errors of an empty form and of the server', async ({ page }) => {
+  await page.goto('/#forms');
+  await content(page).getByRole('button', { name: 'Lưu' }).click();
+  await expect(content(page).getByRole('alert').first()).toBeVisible();
+  await expect(content(page).getByRole('textbox', { name: /Họ tên/ })).toHaveAttribute(
+    'aria-invalid',
+    'true',
+  );
+});
+
+test('the page of the video viewer starts with a video', async ({ page }) => {
+  await page.goto('/#preview-video');
+  await expect(content(page).locator('video')).toBeVisible({ timeout: 15_000 });
+});

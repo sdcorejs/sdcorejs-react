@@ -42,7 +42,9 @@ export interface SdTabRouterOutletProps {
   syncBrowserTitle?: FieldFlag;
   /** Your own list of tabs, to reach it outside the outlet. Keep it outside the component. */
   service?: SdTabRouterService;
+  /** A class on the outer element. */
   className?: string;
+  /** Styles on the outer element. */
   style?: CSSProperties;
 }
 

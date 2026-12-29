@@ -41,7 +41,7 @@ export function accept(result) {
             .slice(1)
             .map((line) =>
               line
-                .replace(/^(checkbox .+?) (Thay đổi|Thêm|Xoá) [^[]+?(?= \[|$)/, '$1')
+                .replace(/^(checkbox .+?) (Thay đổi|Thêm|Xóa) [^[]+?(?= \[|$)/, '$1')
                 .replace(/^(button Xem trên trang): .+$/, '$1'),
             ),
         ),

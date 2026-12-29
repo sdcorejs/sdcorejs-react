@@ -34,49 +34,82 @@ export interface SdDateProps
       SdFormControlOptions<SdDateModelValue>,
       'empty' | 'requiredMessage' | 'validationError' | 'disabled' | 'required'
     > {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdDateRef>;
   id?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
+  /** The label of the field. It also names the field for a screen reader. */
   label?: string;
+  /** The height of the field. */
   size?: Size;
+  /** A hint under the field. An error takes its place. */
   helperText?: string;
+  /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string;
+  /** Locks the field and leaves it out of `form.value`. */
   disabled?: FieldFlag;
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required?: FieldFlag;
+  /** Offers a button that empties the field. */
   clearable?: FieldFlag;
+  /** The smallest value that is allowed. */
   min?: SdDateModelValue;
+  /** The first day that can be chosen. */
   minDate?: SdDateModelValue;
+  /** The largest value that is allowed. */
   max?: SdDateModelValue;
+  /** The last day that can be chosen. */
   maxDate?: SdDateModelValue;
   dateFilter?: ((day: Date) => boolean) | null;
+  /** The text form of the value, such as `ISOString`. Without it the value has no time zone, such as `2026/12/28`. */
   transform?: SdTemporalValueTransform;
   /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   labelPlacement?: SdLabelPlacement;
   /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
   floatLabel?: 'auto' | 'always';
+  /** Shows an icon instead of the message under the field. */
   hideInlineError?: FieldFlag;
+  /** Makes the text of a viewed value a link. */
   hyperlink?: string | null;
   /** Replace the top, static or inline label. Keep a plain label for the calendar name. */
   renderLabel?: (label: string | undefined) => ReactNode;
+  /** Draws the value when the field is `viewed`. */
   renderView?: (value: SdDateModelValue, text: string) => ReactNode;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
+  /** The chosen condition, such as `EQUAL`. */
   operator?: Operator;
+  /** The conditions to choose from. With two or more, a menu stands before the value. */
   operators?: readonly Operator[];
+  /** The user chose another condition. */
   onOperatorChange?: (value: Operator | undefined) => void;
+  /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (value: string | null) => void;
+  /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
   onSdChange?: (value: string | null) => void;
+  /** The field got the focus. */
   onSdFocus?: () => void;
 }
 export interface SdDateRef {
+  /** The value and the state of the field, such as `invalid` and `touched`. */
   readonly formControl: SdFormControl<SdDateModelValue>;
+  /** The panel is open. */
   readonly isOpen: boolean;
+  /** The `id` of the input element. */
   readonly inputId: string;
+  /** The `id` of the panel that the field opens. */
   readonly panelId: string;
+  /** Closes the panel. */
   close(returnFocus?: boolean): void;
+  /** Moves the focus to the field. */
   focus(): void;
   focusInputElement(): void;
+  /** Opens the panel. */
   open(): void;
+  /** Takes the focus away from the field. */
   blur(): void;
+  /** Empties the field, as its button does. */
   clear(): void;
 }
 type Draft = { base: string; text: string; final: boolean; rejected: boolean; malformed?: boolean };

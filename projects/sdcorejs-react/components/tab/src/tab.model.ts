@@ -15,12 +15,14 @@ export interface SdTabProps {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string | null;
+  /** Locks it. */
   disabled?: FieldFlag;
   /** Show a close button. Delete on the focused tab does the same. The owner removes the tab. */
   closable?: FieldFlag;
   /** Return false to keep the tab. Repeated requests share one pending decision. */
   beforeClose?: SdTabBeforeClose;
   onClose?: () => void;
+  /** The question before closing failed. It stays open. */
   onCloseError?: (error: unknown) => void;
   children?: ReactNode;
 }
@@ -33,6 +35,7 @@ export interface SdTabGroupRef {
   selectTab(index: number): void;
 }
 export interface SdTabGroupProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdTabGroupRef>;
   /** Controlled selection. Omit it to let the group keep its own, starting at the first tab. */
   selectedIndex?: number;
@@ -56,7 +59,9 @@ export interface SdTabGroupProps {
   alignTabs?: 'start' | 'center' | 'end';
   /** Let line tabs fill the row. Defaults to true. */
   stretchTabs?: FieldFlag;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
   /** Keep the selected tab in the query parameter tab-<autoId>, so a copied link opens it. Needs autoId. */
   syncQueryParams?: FieldFlag;

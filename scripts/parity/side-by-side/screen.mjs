@@ -116,3 +116,19 @@ export const withScreen = (steps) =>
 export const both = (check) => (step, angular, react) =>
   angular !== undefined && react !== undefined && check(JSON.parse(angular), JSON.parse(react), step);
 export const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const tones = {
+  oá: 'óa',
+  oà: 'òa',
+  oả: 'ỏa',
+  oã: 'õa',
+  oạ: 'ọa',
+  oẻ: 'ỏe',
+  oẹ: 'ọe',
+  uý: 'úy',
+  uỳ: 'ùy',
+  uỷ: 'ủy',
+  uỵ: 'ụy',
+};
+/** Angular writes both "Huỷ" and "Hủy", also in one screen. React writes the second one everywhere. */
+export const oneSpelling = (text) =>
+  text?.replace(/(?<!q)(oá|oà|oả|oã|oạ|oẻ|oẹ|uý|uỳ|uỷ|uỵ)(?!\p{L})/gu, (part) => tones[part]);

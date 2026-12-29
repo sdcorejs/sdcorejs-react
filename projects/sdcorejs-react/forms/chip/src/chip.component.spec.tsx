@@ -91,7 +91,7 @@ it('handles submission, required and count rules with a single registration', as
   await user.tab();
   expect(result.current.value).toEqual({ tags: ['one', 'two'] });
   expect(result.current.valid).toBe(true);
-  expect(screen.queryByRole('button', { name: 'Xoá tất cả' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Xóa tất cả' })).toBeNull();
 });
 it('respects protected chips during Backspace, Delete, direct removal and clear', async () => {
   const user = userEvent.setup();
@@ -100,7 +100,7 @@ it('respects protected chips during Backspace, Delete, direct removal and clear'
   render(<Example ref={ref} model={['A', 0]} removable={(v) => v !== 0} clearable onModelChange={change} />);
   await user.click(box());
   await user.keyboard('{Backspace}{Backspace}');
-  expect(screen.getByRole('status')).toHaveTextContent('Không xoá được');
+  expect(screen.getByRole('status')).toHaveTextContent('Không xóa được');
   expect(ref.current?.formControl.touched).toBe(false);
   act(() => ref.current?.remove(0));
   expect(change).not.toHaveBeenCalled();
@@ -108,9 +108,9 @@ it('respects protected chips during Backspace, Delete, direct removal and clear'
   expect(change).toHaveBeenCalledExactlyOnceWith([0]);
   expect(box()).toHaveFocus();
   await user.keyboard('B{Enter}C{Enter}');
-  await user.click(screen.getByRole('button', { name: 'Xoá tất cả' }));
+  await user.click(screen.getByRole('button', { name: 'Xóa tất cả' }));
   expect(change).toHaveBeenLastCalledWith([0]);
-  expect(screen.getByRole('button', { name: 'Xoá tất cả' })).toBeDisabled();
+  expect(screen.getByRole('button', { name: 'Xóa tất cả' })).toBeDisabled();
   expect(box()).toHaveFocus();
 });
 it('folds on blur, opens all tokens on focus and follows late parent writes', async () => {
@@ -149,7 +149,7 @@ it('blocks text changes when adding is disabled but allows explicit removal', ()
   expect(box()).toHaveAttribute('tabindex', '-1');
   act(() => ref.current?.add('B'));
   expect(change).not.toHaveBeenCalled();
-  fireEvent.click(screen.getByRole('button', { name: 'Xoá A' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Xóa A' }));
   expect(change).toHaveBeenCalledExactlyOnceWith([]);
 });
 
@@ -176,9 +176,9 @@ it('keeps hidden repeated and blank entries in the form and changes only the req
   expect(box()).toHaveAttribute('data-value', JSON.stringify(initial));
   await user.type(box(), '0{Enter}C{Enter}');
   expect(change).toHaveBeenCalledExactlyOnceWith([...initial, 'C']);
-  await user.click(screen.getByRole('button', { name: 'Xoá A' }));
+  await user.click(screen.getByRole('button', { name: 'Xóa A' }));
   expect(change).toHaveBeenLastCalledWith([0, 0, '', 'B', 'C']);
-  const clear = screen.getByRole('button', { name: 'Xoá tất cả' });
+  const clear = screen.getByRole('button', { name: 'Xóa tất cả' });
   expect(clear).toHaveAttribute('data-autoid', 'forms-chip-topics-clear');
   await user.click(clear);
   expect(change).toHaveBeenCalledTimes(3);
@@ -254,10 +254,10 @@ it('repeats a locked announcement for each attempt while preserving focus and mo
   await user.keyboard('{ArrowLeft}{Delete}');
   const item = screen.getByRole('group');
   const live = screen.getByRole('status');
-  expect(live).toHaveTextContent('Không xoá được');
+  expect(live).toHaveTextContent('Không xóa được');
   const first = live.firstChild;
   await user.keyboard('{Backspace}');
-  expect(live).toHaveTextContent('Không xoá được');
+  expect(live).toHaveTextContent('Không xóa được');
   expect(live.firstChild).not.toBe(first);
   expect(item).toHaveFocus();
   expect(edit).not.toHaveBeenCalled();
@@ -384,12 +384,12 @@ it('applies attribute flags before form registration and inline fallback', async
   expect(box()).toHaveAttribute('data-required', 'false');
   expect(box()).not.toHaveAttribute('placeholder');
   expect(form.value).toEqual({ tags: [0] });
-  expect(screen.getByRole('button', { name: 'Xoá tất cả' })).toBeEnabled();
+  expect(screen.getByRole('button', { name: 'Xóa tất cả' })).toBeEnabled();
   const emit = vi.fn();
   rerender(
     <SdChip {...props} required={null} addable="" addOnBlur="false" clearable="false" onSdChange={emit} />,
   );
-  expect(screen.queryByRole('button', { name: 'Xoá tất cả' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Xóa tất cả' })).toBeNull();
   await user.type(box(), 'draft');
   await user.tab();
   expect(box()).toHaveValue('');
@@ -412,7 +412,7 @@ it('uses one validation gate for a hidden alert, its icon and the visible error'
   rerender(<SdChip {...props} model={[0]} minCount={null} maxCount={null} max={1} removable={null} />);
   expect(screen.queryByRole('alert')).toBeNull();
   expect(screen.getByText('1/1')).toHaveAttribute('data-full', 'true');
-  expect(screen.getByRole('button', { name: 'Xoá 0' })).toBeEnabled();
+  expect(screen.getByRole('button', { name: 'Xóa 0' })).toBeEnabled();
 });
 
 it('exposes stable identifiers and distinct chips across parent writes and view changes', () => {
@@ -434,7 +434,7 @@ it('updates names after locale changes and unregisters the original key on renam
   const userEdit = vi.fn();
   const ui = render(<></>);
   for (const [language, remove, locked] of [
-    ['vi', 'Xoá B', 'Không xoá được'],
+    ['vi', 'Xóa B', 'Không xóa được'],
     ['en', 'Remove B', 'Cannot be removed'],
     ['ja', 'B を削除', '削除できません'],
     ['ko', 'B 제거', '제거할 수 없습니다'],

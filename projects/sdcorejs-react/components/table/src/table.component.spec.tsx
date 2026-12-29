@@ -250,3 +250,58 @@ it('writes numbers in the format of the configuration, as the number field does,
   expect(await screen.findByText('22.100.000,5')).toBeInTheDocument();
   expect(screen.getByText('1.000')).toBeInTheDocument();
 });
+it('goes to the last page that is left when the rows of the last one are gone', async () => {
+  const ref = createRef<SdTableRef<Row>>();
+  let left = rows;
+  const option: SdTableOption<Row> = {
+    type: 'local',
+    items: () => left,
+    columns,
+    rowKey: 'id',
+    paginate: { pageSize: 1 },
+  };
+  const { unmount } = render(
+    <SdCoreProvider configuration={en}>
+      <SdTable ref={ref} option={option} />
+    </SdCoreProvider>,
+  );
+  await screen.findByText('Zed');
+  fireEvent.click(screen.getByLabelText('Next page'));
+  fireEvent.click(screen.getByLabelText('Next page'));
+  expect(await screen.findByText('Mia')).toBeInTheDocument();
+  left = rows.slice(0, 2);
+  act(() => void ref.current!.reload());
+  expect(await screen.findByText('Ana')).toBeInTheDocument();
+  unmount();
+
+  left = rows;
+  const pages: number[] = [];
+  const server: SdTableOption<Row> = {
+    type: 'server',
+    items: async (request) => {
+      pages.push(request.pageNumber);
+      return { items: left.slice(request.pageNumber, request.pageNumber + 1), total: left.length };
+    },
+    columns,
+    rowKey: 'id',
+    paginate: { pageSize: 1 },
+  };
+  render(
+    <SdCoreProvider configuration={en}>
+      <SdTable ref={ref} option={server} />
+    </SdCoreProvider>,
+  );
+  await screen.findByText('Zed');
+  fireEvent.click(screen.getByLabelText('Next page'));
+  await screen.findByText('Ana');
+  fireEvent.click(screen.getByLabelText('Next page'));
+  await screen.findByText('Mia');
+  left = rows.slice(0, 1);
+  act(() => void ref.current!.reload());
+  expect(await screen.findByText('Zed')).toBeInTheDocument();
+  expect(pages).toEqual([0, 1, 2, 2, 0]);
+});
+it.each(['aria-label', 'ariaLabel'])('names the table with %s', async (name) => {
+  render(<SdTable option={{ type: 'local', items: () => rows, columns }} {...{ [name]: 'Customers' }} />);
+  expect(await screen.findByRole('table', { name: 'Customers' })).toBeInTheDocument();
+});

@@ -287,6 +287,10 @@ $monospace: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, mo
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  // Without frames around the fields only the distance tells which label a value belongs to.
+  &:has(.sd-input > span.sd-input__label) {
+    row-gap: 16px;
+  }
   &__wide {
     grid-column: 1 / -1;
     min-width: 0;
@@ -513,6 +517,13 @@ $monospace: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, mo
       font-variant-numeric: tabular-nums;
     }
   }
+  // The amount stands in the middle of the fields of its row.
+  tbody td[data-number] {
+    line-height: var(--sd-control-height-sm);
+    @media (pointer: coarse) {
+      line-height: var(--sd-control-height-coarse, 44px);
+    }
+  }
   thead th {
     border-block-end: 1px solid var(--sd-border);
     color: var(--sd-text-secondary);
@@ -560,9 +571,7 @@ $monospace: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, mo
     box-sizing: border-box;
     height: 100%;
     overflow: hidden;
-    border: 1px solid var(--sd-border);
-    border-radius: 8px;
-    background: var(--sd-surface);
+    // The table has a frame of its own.
     > * {
       flex: 1 1 0;
       min-height: 0;

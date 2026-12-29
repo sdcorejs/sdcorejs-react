@@ -10,7 +10,7 @@
 export type SdTemporalValueTransform = 'ISOString' | 'UTCString';
 
 /**
- * why: một `Record` khoá bằng chính union — thêm literal mới vào `SdTemporalValueTransform` mà quên
+ * why: một `Record` khóa bằng chính union — thêm literal mới vào `SdTemporalValueTransform` mà quên
  * serializer là lỗi compile ngay tại đây, không phải một `switch` thiếu nhánh chạy im lặng ở runtime.
  * Ba component chỉ gọi `sdSerializeTemporalValue`, nên không có bản sao logic nào rải rác.
  */
@@ -52,7 +52,7 @@ export function sdLocalStartOfDay(value: Date): Date {
   return new Date(value.getFullYear(), value.getMonth(), value.getDate(), 0, 0, 0, 0);
 }
 
-// why: ISO 8601 với phần giờ tuỳ chọn. Nhánh date-only được tách riêng bên dưới vì
+// why: ISO 8601 với phần giờ tùy chọn. Nhánh date-only được tách riêng bên dưới vì
 // `new Date('2026-08-15')` được JS hiểu là NỬA ĐÊM UTC — ở múi giờ âm nó lùi về ngày hôm trước,
 // tức là chỉ render thôi đã đổi mất ngày trên lịch của người dùng.
 const ISO_DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/;

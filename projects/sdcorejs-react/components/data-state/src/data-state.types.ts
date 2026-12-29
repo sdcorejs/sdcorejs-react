@@ -15,7 +15,9 @@ export interface SdDataStateProps {
   /** Empty strings intentionally hide the corresponding default. */
   title?: string | null;
   message?: string | null;
+  /** The name of an icon. See SdIcon. */
   icon?: string | null;
+  /** The style of the icon. */
   fontSet?: MaterialIconFontSet | 'lucide';
   iconShape?: 'square' | 'circle' | 'none' | null;
   /** Also retry once on reconnection while offline. */

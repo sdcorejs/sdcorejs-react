@@ -1,4 +1,5 @@
 import {
+  createContext,
   useCallback,
   useContext,
   useEffect,
@@ -6,11 +7,13 @@ import {
   useMemo,
   useRef,
   useState,
+  type ComponentPropsWithRef,
   type CSSProperties,
   type ReactNode,
   type RefObject,
 } from 'react';
 import { Table, type TableProps } from 'antd';
+import { ariaName } from '../../../core/aria-name.js';
 import { useSdConfiguration, useSdI18n } from '../../../core/index.js';
 import { QueryContext } from '../../../core/navigation.js';
 import { readQueryParam, useQueryParamState } from '../../../core/query-param.js';
@@ -93,7 +96,11 @@ import {
   withoutUnplaced,
 } from './filter/use-table-filter.js';
 
-const headerCell = { header: { cell: HeaderCell } };
+const TableName = createContext<string | undefined>(undefined);
+const NamedTable = (props: ComponentPropsWithRef<'table'>) => (
+  <table {...props} aria-label={useContext(TableName)} />
+);
+const elements = { table: NamedTable, header: { cell: HeaderCell } };
 /** What the table opened with, and what that means for the user and for stored values. */
 interface Opening<T> extends TableStart<T> {
   dropped: TableFilterField[];
@@ -113,6 +120,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
   const { option, images, loading, autoTemplate } = useConfiguredOption(given.option);
   const props = { ...given, option };
   const { ref, hideReadError, searchRight, renderState, onDataStateAction } = props;
+  const name = ariaName(props);
   const autoId = props.autoId ? 'components-table-' + props.autoId : '';
   const i18n = useSdI18n();
   const { t } = i18n;
@@ -383,7 +391,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
           {option.command.header()}
         </>
       ) : (
-        t('core.component.table.mobile.tools')
+        <div className="sd-table__heading">{t('core.component.table.mobile.tools')}</div>
       ),
       className: 'sd-table__tools-cell',
       fixed: left ? lead : hasIconCommands(commands) ? end : undefined,
@@ -423,7 +431,11 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
         ? [
             {
               key: 'index',
-              title: index.title ?? '#',
+              title: (
+                <div className="sd-table__heading" data-align={treeControls ? undefined : 'right'}>
+                  {index.title ?? '#'}
+                </div>
+              ),
               width: index.width ?? '50px',
               align: treeControls ? ('left' as const) : ('right' as const),
               fixed: lead,
@@ -735,6 +747,7 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
               selected={selection.has}
               selecting={selecting}
               select={selection.choice && selection.toggle}
+              name={name}
               label={rowLabel}
               hidden={hidden}
               onError={files.fail}
@@ -755,54 +768,56 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
           {footers.length > 0 && <CardFooter columns={footers} items={items} />}
         </div>
       ) : (
-        <div className="sd-table__scroll" ref={list as RefObject<HTMLDivElement | null>}>
-          <Table
-            columns={columns}
-            components={headerCell}
-            expandable={expand.expandable}
-            scroll={scrolls ? { x: '100%' } : undefined}
-            tableLayout="auto"
-            dataSource={
-              skeleton ? skeletonLines(skeletonRows(loading, request.pageSize, fill || !!maxHeight)) : lines
-            }
-            pagination={false}
-            rowKey="key"
-            size="small"
-            rowClassName={(line) =>
-              line.kind !== 'row'
-                ? 'sd-table__row--' + line.kind
-                : selection.has(line.row)
-                  ? 'sd-table__row--selected'
-                  : ''
-            }
-            onRow={(line) => {
-              if (line.kind === 'skeleton') return { 'aria-hidden': true };
-              if (line.kind !== 'row') return {};
-              const style = option.style?.rowCss && rowStyle(line);
-              const attributes: Record<string, unknown> = {
-                style,
-                'data-tinted': !!(style?.background || style?.backgroundColor) || undefined,
-                'data-level': tree && line.level,
-                'data-reorder': order && !line.level ? line.key : undefined,
-                'data-held': order?.held === line.key || undefined,
-              };
-              return attributes;
-            }}
-            summary={
-              total || footers.length
-                ? () => (
-                    <>
-                      {total && <TotalRow columns={ownColumns} cells={total} format={format} />}
-                      {footers.length > 0 && (
-                        <FooterRow columns={ownColumns} shown={layout.shown} items={items} />
-                      )}
-                    </>
-                  )
-                : undefined
-            }
-            locale={{ emptyText: <div className="sd-table__empty">{message}</div> }}
-          />
-        </div>
+        <TableName value={name}>
+          <div className="sd-table__scroll" ref={list as RefObject<HTMLDivElement | null>}>
+            <Table
+              columns={columns}
+              components={elements}
+              expandable={expand.expandable}
+              scroll={scrolls ? { x: '100%' } : undefined}
+              tableLayout="auto"
+              dataSource={
+                skeleton ? skeletonLines(skeletonRows(loading, request.pageSize, fill || !!maxHeight)) : lines
+              }
+              pagination={false}
+              rowKey="key"
+              size="small"
+              rowClassName={(line) =>
+                line.kind !== 'row'
+                  ? 'sd-table__row--' + line.kind
+                  : selection.has(line.row)
+                    ? 'sd-table__row--selected'
+                    : ''
+              }
+              onRow={(line) => {
+                if (line.kind === 'skeleton') return { 'aria-hidden': true };
+                if (line.kind !== 'row') return {};
+                const style = option.style?.rowCss && rowStyle(line);
+                const attributes: Record<string, unknown> = {
+                  style,
+                  'data-tinted': !!(style?.background || style?.backgroundColor) || undefined,
+                  'data-level': tree && line.level,
+                  'data-reorder': order && !line.level ? line.key : undefined,
+                  'data-held': order?.held === line.key || undefined,
+                };
+                return attributes;
+              }}
+              summary={
+                total || footers.length
+                  ? () => (
+                      <>
+                        {total && <TotalRow columns={ownColumns} cells={total} format={format} />}
+                        {footers.length > 0 && (
+                          <FooterRow columns={ownColumns} shown={layout.shown} items={items} />
+                        )}
+                      </>
+                    )
+                  : undefined
+              }
+              locale={{ emptyText: <div className="sd-table__empty">{message}</div> }}
+            />
+          </div>
+        </TableName>
       )}
       {order && (
         <span className="sd-table__live" role="status">

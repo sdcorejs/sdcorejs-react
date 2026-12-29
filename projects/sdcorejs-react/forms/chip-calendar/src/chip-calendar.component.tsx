@@ -252,7 +252,7 @@ export function SdChipCalendar({ ref, ...props }: SdChipCalendarProps) {
           role="combobox"
           autoComplete="off"
           disabled={field.disabled}
-          placeholder={days.length ? undefined : placeholder}
+          placeholder={days.length || !editable ? undefined : placeholder}
           aria-label={props['aria-label'] || (!props.label ? title : undefined)}
           aria-invalid={!!errorId}
           aria-describedby={errorId}

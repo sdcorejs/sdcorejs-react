@@ -53,7 +53,7 @@ export function usePatternRuntime(): PatternRuntime {
   return runtime;
 }
 
-/** What "Tuỳ chỉnh hiển thị" of the order list says. A real screen has one setup and needs no settings. */
+/** What "Tùy chỉnh hiển thị" of the order list says. A real screen has one setup and needs no settings. */
 export function usePatternSettings(): PatternOrderSettings {
   return useObserved(usePatternRuntime().settings.settings);
 }

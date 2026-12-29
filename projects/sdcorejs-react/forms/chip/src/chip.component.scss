@@ -56,7 +56,7 @@
   &__row {
     box-sizing: border-box;
     min-height: var(--sd-input-height);
-    padding: 3px 6px 3px 5px;
+    padding: 3px 3px 3px 5px;
     border: 1px solid var(--sd-border-strong, #8592a6);
     background: var(--sd-surface, white);
     color: inherit;
@@ -80,6 +80,12 @@
   }
   &[data-inline='true'] &__row {
     border-color: transparent;
+  }
+  &[data-disabled='true']:not([data-inline='true']) &__row {
+    border-color: var(--sd-control-border-disabled, #e1e7ee);
+    background: var(--sd-control-bg-disabled, #ebeff4);
+    color: var(--sd-disabled-text, #475569);
+    cursor: not-allowed;
   }
   &__items {
     flex-wrap: wrap;
@@ -180,6 +186,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     max-width: 240px;
+  }
+  &[data-size='lg'] &__items &__editor {
+    font-size: 16px;
   }
   // Without chips the text starts where it does in the other fields.
   &__items &__editor:first-child {

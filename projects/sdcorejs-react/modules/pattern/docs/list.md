@@ -10,7 +10,7 @@ Danh sách có bảng: `SdPageList` + `SdTable`. Route mẫu: `/pattern/product`
 
 ## Code mẫu
 
-Danh sách đơn giản: ô từ khoá, filter dưới cột, mã là link theo quyền, header có menu Nhập/Xuất và Tạo mới.
+Danh sách đơn giản: ô từ khóa, filter dưới cột, mã là link theo quyền, header có menu Nhập/Xuất và Tạo mới.
 
 <!-- @source features/product/pages/list.page.tsx -->
 ```tsx
@@ -167,7 +167,7 @@ export const routes: readonly PatternRoute[] = [
 
 Tab, score card và request dùng chung một state. Khi trạng thái đổi, bảng tải lại từ trang 1. Mỗi tab của `SdViewTabs` là một view hệ thống có số đếm từ `counts`. Với `autoId` và `syncQueryParams`, tham số `view-order-status` giữ tab khi tải lại hoặc quay về từ trang con (E14).
 
-Mở `/pattern/order?view-order-status=shipping` trong phiên mới sẽ hiện tab Đang giao. Công tắc Tab trạng thái phản ánh lựa chọn này trong lần xem hiện tại và giữ nguyên tuỳ chọn đã lưu cho các lần sau. Tắt công tắc hoặc chọn Mặc định sẽ xoá riêng tham số trạng thái, giữ các tham số khác và phần sau dấu `#`.
+Mở `/pattern/order?view-order-status=shipping` trong phiên mới sẽ hiện tab Đang giao. Công tắc Tab trạng thái phản ánh lựa chọn này trong lần xem hiện tại và giữ nguyên tùy chọn đã lưu cho các lần sau. Tắt công tắc hoặc chọn Mặc định sẽ xóa riêng tham số trạng thái, giữ các tham số khác và phần sau dấu `#`.
 
 <!-- @source features/order/pages/list.page.tsx#state -->
 ```tsx
@@ -279,7 +279,7 @@ const columnsOf = (withTabs: boolean): SdTableColumn<OrderDto>[] => [
 
 export interface ListPageProps {
   child: ReactNode;
-  /** Create and update are pages. The detail opens as the settings say. */
+  /** Create and update are pages. The detail opens as the settings say, or as a page with `?view=page`. */
   detail?: SdPageListDetail;
 }
 
@@ -372,7 +372,7 @@ export default function ListPage({ child, detail }: ListPageProps) {
             click: (items) => notify.info(`Đã gửi ${items.length} phiếu giao tới máy in.`),
           },
           {
-            title: 'Huỷ đơn',
+            title: 'Hủy đơn',
             icon: 'cancel',
             color: 'error',
             hidden: !canCancel,
@@ -439,7 +439,7 @@ export default function ListPage({ child, detail }: ListPageProps) {
     <SdPageList
       title="Đơn hàng"
       description="Đơn bán lẻ từ mọi kênh."
-      detail={detail ?? settings.detail}
+      detail={detail ?? (queryOf(url).get('view') === 'page' ? 'page' : settings.detail)}
       autoCompact={settings.autoCompact}
       child={child}
       headerRight={
@@ -493,8 +493,9 @@ export default function ListPage({ child, detail }: ListPageProps) {
 - MUST mở chi tiết bằng link trên mã hoặc tên ở cột dữ liệu đầu tiên. Không có tác vụ Xem/Cập nhật trên dòng, trên thanh chọn nhiều hay ở header.
 - MUST hiện mã dạng chữ khi thiếu quyền xem chi tiết; tính cờ quyền một lần ở đầu component bằng `useSdPermission().hasPermission(...)`, không gọi trong từng ô.
 - MUST đặt trang chi tiết, tạo, cập nhật là route con của danh sách và truyền vào `child`; `detail="page"` ẩn danh sách, `detail="drawer"` giữ danh sách trên màn và trang con tự hiện trong drawer. Drawer xem/sửa nhanh ([drawer](drawer.md)) không phải route con: mở bằng state, không đổi URL.
+- MUST bọc từng trang con tải động bằng `Suspense` riêng (`SdPatternRoutes` đã làm sẵn): danh sách phía sau giữ nguyên và focus quay về dòng vừa mở. Một `Suspense` chung ở ngoài sẽ thay cả danh sách bằng màn chờ.
 - MUST tải lại danh sách khi trang con hay drawer đã lưu thành công (service đếm số lần thay đổi, `ReloadAfterChanges` đọc số đó), không tải lại mỗi lần đóng.
-- MUST giữ một chỗ lọc cho mỗi field (E6): field có cột lọc dưới cột; `filter.search.filters` chỉ chứa field không có cột; có tab trạng thái thì tắt filter dưới cột Trạng thái. Từ khoá và các ô của `filter.search` nằm chung một hàng phía trên bảng.
+- MUST giữ một chỗ lọc cho mỗi field (E6): field có cột lọc dưới cột; `filter.search.filters` chỉ chứa field không có cột; có tab trạng thái thì tắt filter dưới cột Trạng thái. Từ khóa và các ô của `filter.search` nằm chung một hàng phía trên bảng.
 - MUST truyền nguyên `PagingReq` (tham số thứ hai của `items`) vào service; service chuyển sang định dạng của API.
 - SHOULD giữ mặc định `hideInlineFilter: false`; màn ít dữ liệu dùng `'auto'`; không dùng `true` (E7).
 - SHOULD gọi `reloadFirstPage()` khi một điều kiện ngoài bảng đổi; `reload()` giữ trang hiện tại.

@@ -10,6 +10,7 @@ export interface SdQuickActionProps {
   message?: ReactNode;
   /** The commands. */
   action?: ReactNode;
+  /** The name for a screen reader when there is no visible label. */
   'aria-label'?: string;
 }
 /** A bar of commands for a temporary state, such as a selection. */

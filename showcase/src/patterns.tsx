@@ -6,6 +6,7 @@ import {
   type SdPatternConfiguration,
 } from '@sdcorejs/react/modules/pattern';
 import { SdServicesProvider } from '@sdcorejs/react/services';
+import { sourceOf } from './library';
 import { Choice, Playground, Reference } from './ui';
 
 const base = '/pattern';
@@ -42,7 +43,9 @@ function PatternDemo() {
       controls={
         <>
           <Choice label="Màn" values={names} value={screen} set={(next) => go(screens[next])} />
-          <a href={'#samples' + url}>Mở cả cửa sổ</a>
+          <a href={'#samples' + url} target="_blank" rel="noopener">
+            Mở cả cửa sổ
+          </a>
         </>
       }
     >
@@ -84,8 +87,12 @@ export function PatternPage() {
       <Reference name="SdPatternRoutes" path="modules/pattern" parts={['SdPatternProvider']}>
         <p>
           Mỗi màn là code React hoàn chỉnh chạy trên dữ liệu mẫu cố định, có cả lỗi giả lập và ba vai trò để
-          thử. Nút <strong>Xem source</strong> ở thanh dưới cùng hiện tài liệu và code của màn đang mở, chép
-          sang dự án là dùng được.
+          thử. Nút <strong>Xem source</strong> ở thanh dưới cùng hiện tài liệu và code của màn đang mở.
+        </p>
+        <p>
+          Khi chép sang dự án, lấy thêm phần dùng chung mà các màn gọi tới: điều hướng, dữ liệu mẫu, hàm định
+          dạng và CSS. Cả thư mục nằm ở <a href={sourceOf('modules/pattern/src')}>modules/pattern/src</a> trên
+          GitHub.
         </p>
         <p>
           Đây là màn để đọc và chép, ứng dụng không cần cài. Mock API và vai trò mẫu chỉ có bên trong{' '}

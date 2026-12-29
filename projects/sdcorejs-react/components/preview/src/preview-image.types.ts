@@ -42,14 +42,18 @@ export interface SdPreviewImageRef {
   fitToScreen(): void;
   rotate(direction: 'left' | 'right'): void;
   downloadCurrent(): void;
+  /** Fills the window, or returns to the size before. */
   toggleFullscreen(): void;
   /** Loads the image on show again. */
   retryActive(): void;
+  /** Moves the focus to it. */
   focus(): void;
 }
 
 export interface SdPreviewImageProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdPreviewImageRef>;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
   items?: readonly PreviewItem[] | null;
   /** The image a new list starts with. */

@@ -91,7 +91,7 @@ function Resource({ context }: { context: SdSchedulerResourceContext<unknown> })
               />
             </span>
             <span className="sd-dispatch-board__capacity-text">
-              {dispatchLoadText(t, locale, load)}
+              <span className="sd-dispatch-board__capacity-amount">{dispatchLoadText(t, locale, load)}</span>
               {level && <span className="sd-dispatch-board__capacity-level"> · {level}</span>}
             </span>
           </span>

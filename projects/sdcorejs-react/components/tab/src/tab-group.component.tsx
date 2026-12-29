@@ -1,4 +1,5 @@
 import {
+  useCallback,
   useEffect,
   useId,
   useImperativeHandle,
@@ -10,11 +11,15 @@ import {
 import { useSdI18n } from '../../../core/index.js';
 import { declaredChildren } from '../../../core/declared-children.js';
 import { useQueryParamState } from '../../../core/query-param.js';
+import { useInlineScroll } from '../../../core/inline-scroll.js';
 import { revealInline } from '../../../core/reveal.js';
 import { fieldFlag } from '../../../forms/models/src/field-flag.js';
 import { glyph } from '../../icon/src/glyph.js';
 import type { SdTabGroupProps, SdTabProps } from './tab.model.js';
 import { ariaName } from '../../../core/aria-name.js';
+
+/** Width of the fade at an end of the list that hides tabs. The next tab stays in sight there. */
+const FADE = 32;
 
 /** Declare a tab. SdTabGroup reads its properties and renders its children when selected. */
 export function SdTab(props: SdTabProps) {
@@ -98,9 +103,15 @@ export function SdTabGroup({
     if (sync && !autoId)
       console.warn('[SdTabGroup] syncQueryParams needs autoId: the state is not written to the URL.');
   }, [sync, autoId]);
-  useEffect(() => {
-    revealInline(list.current, list.current?.querySelector('[aria-selected="true"]'));
-  }, [active]);
+  const reveal = useCallback(() => {
+    revealInline(
+      list.current,
+      list.current?.querySelector('[aria-selected="true"]')?.closest('.sd-tab'),
+      FADE,
+    );
+  }, []);
+  useEffect(reveal, [reveal, active]);
+  const hidden = useInlineScroll(list, { count: tabs.length, reveal });
   // The owner removes a closed tab, and the browser then drops the focus. Keep it in the list.
   const held = useRef(false);
   useLayoutEffect(() => {
@@ -173,9 +184,13 @@ export function SdTabGroup({
       <div
         ref={list}
         className="sd-tab-group__list"
+        data-more-start={hidden.start || undefined}
+        data-more-end={hidden.end || undefined}
+
         {...(closable ? undefined : owner)}
-        onFocus={() => {
+        onFocus={(event) => {
           held.current = true;
+          revealInline(list.current, event.target.closest('.sd-tab'), FADE);
         }}
         onBlur={(event) => {
           // A removed element also reports a blur in some browsers. It is out of the document by then.

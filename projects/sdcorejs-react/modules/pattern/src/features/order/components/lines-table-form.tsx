@@ -131,7 +131,7 @@ export function LinesTableForm({ record }: { record: RecordForm<OrderFormValue> 
         header: () => <Add />,
         commands: [
           {
-            title: 'Xoá dòng',
+            title: 'Xóa dòng',
             icon: 'delete',
             color: 'error',
             disabled: () => latest.current.lines.length === 1,

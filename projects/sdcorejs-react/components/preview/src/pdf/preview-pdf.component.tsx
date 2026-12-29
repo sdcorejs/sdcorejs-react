@@ -27,9 +27,9 @@ import {
   GlyphFileText,
   GlyphList,
   GlyphLoading,
-  GlyphMaximize,
+  GlyphMaximize2,
   GlyphMenu,
-  GlyphMinimize,
+  GlyphMinimize2,
   GlyphPrinter,
   GlyphRefreshCw,
   GlyphRotateCw,
@@ -497,7 +497,7 @@ export function SdPreviewPdf({
     ? [
         {
           id: 'fullscreen',
-          icon: fullscreen.active ? <GlyphMinimize /> : <GlyphMaximize />,
+          icon: fullscreen.active ? <GlyphMinimize2 /> : <GlyphMaximize2 />,
           label: text('fullscreen'),
           shortcut: 'F',
           pressed: fullscreen.active,

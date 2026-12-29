@@ -22,6 +22,7 @@ export interface SdSectionRef {
   toggleCollapse(): void;
 }
 export interface SdSectionProps {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdSectionRef>;
   /** Id of the element. The table of contents of a page links to it. */
   id?: string;
@@ -37,6 +38,7 @@ export interface SdSectionProps {
   collapsible?: FieldFlag;
   /** Controlled state. Omit it to let the section keep its own. */
   collapsed?: boolean;
+  /** The user folded or unfolded it. */
   onCollapsedChange?: (collapsed: boolean) => void;
   /** Hides a folded body in place of removing it, so its fields keep their drafts and stay in their form. */
   preserveContent?: FieldFlag;
@@ -44,7 +46,9 @@ export interface SdSectionProps {
   /** Replaces the icon, title and subtitle. */
   headerLeft?: ReactNode;
   headerRight?: ReactNode;
+  /** Content at the start of the bottom edge. */
   footerLeft?: ReactNode;
+  /** Content at the end of the bottom edge, such as the buttons. */
   footerRight?: ReactNode;
   children?: ReactNode;
 }

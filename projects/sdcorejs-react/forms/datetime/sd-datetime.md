@@ -20,6 +20,7 @@ The [Angular v19 source](https://github.com/sdcorejs/sdcorejs-angular/tree/4aa40
 | Action | Display and model |
 | --- | --- |
 | Enter a full value | The editor displays dd/MM/yyyy HH:mm by default. A complete change emits yyyy/MM/dd HH:mm:00. With showSeconds enabled both formats include seconds. Toggling precision leaves the bound value intact. |
+| Write only digits | The separators come on their own: `281220260905` becomes `28/12/2026 09:05`. A date with the year first, such as `2026-12-28T09:05`, is put in the order of the field. |
 | Edit a single digit | The current draft stays visible. The previous model survives incomplete or invalid input. |
 | Press Enter or leave | A short entry such as `1/2/2027 9:05` becomes `01/02/2027 09:05`. An impossible day and an incomplete format have separate localized errors. An empty draft commits null. |
 | Change the model externally | A new display replaces the current draft silently. The clear action resets the draft and sends one null for an existing value. |

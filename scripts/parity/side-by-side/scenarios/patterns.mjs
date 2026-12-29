@@ -257,11 +257,11 @@ export const scenarios = withScreen({
     await own.screen('update');
     await step('update: fields', await own.fields());
     await own.fill('Tên sản phẩm', 'Tên khác');
-    await own.press('Huỷ');
+    await own.press(/^H(uỷ|ủy)$/);
     await step('asks', await own.sees('Rời trang khi chưa lưu?'));
     await own.press('Ở lại', own.dialog());
     await own.screen('stayed');
-    await own.press('Huỷ');
+    await own.press(/^H(uỷ|ủy)$/);
     await own.press('Rời trang', own.dialog());
     await own.screen('left');
     await own.go('product/999/detail');

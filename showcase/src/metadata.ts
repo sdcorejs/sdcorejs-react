@@ -2,6 +2,8 @@ export interface Member {
   name: string;
   type: string;
   description: string;
+  /** Has to be given. */
+  required?: true;
   /** The form of the type that has this field, such as `type = "server"`. */
   only?: string;
 }
@@ -28,5 +30,5 @@ export interface Metadata {
   /** The optional packages and their versions, from the peer dependencies. */
   packages: Record<string, string>;
   inventorySha: string;
-  parity: { name: string; implementationStatus: string; task: string; angularPath: string }[];
+  parity: { name: string; implementationStatus: string; angularPath: string }[];
 }

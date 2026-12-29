@@ -21,6 +21,12 @@ export function apiErrorStatus(error: unknown): number | null {
   return error instanceof Error && error.name === 'TimeoutError' ? 0 : null;
 }
 
+/** Why a record cannot show: it does not exist, the role may not see it, or something else that may pass. */
+export function recordFailure(error: unknown): 'not-found' | 'forbidden' | 'error' {
+  const status = apiErrorStatus(error);
+  return status === 404 ? 'not-found' : status === 403 ? 'forbidden' : 'error';
+}
+
 /** Field errors returned by the API, keyed by field name, to show on the matching fields. */
 export function apiFieldErrors(error: unknown): Record<string, string> {
   const errors: Record<string, string> = {};

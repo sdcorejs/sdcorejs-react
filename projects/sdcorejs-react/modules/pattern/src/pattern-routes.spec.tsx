@@ -92,13 +92,13 @@ describe('unsaved changes', () => {
     const view = openPatterns('/pattern/product/1/update');
     await heading(/Cập nhật sản phẩm/);
     fireEvent.change(await name(), { target: { value: 'Tên khác' } });
-    await click('Huỷ');
+    await click('Hủy');
     await answer('Ở lại');
     expect(view.url()).toBe('/pattern/product/1/update');
     expect(await name()).toHaveValue('Tên khác');
     fireEvent.change(await name(), { target: { value: 'Nước suối 500ml' } });
     await act(() => new Promise((resolve) => setTimeout(resolve, 320)));
-    await click('Huỷ');
+    await click('Hủy');
     await heading(/Chi tiết sản phẩm #SP-001/);
     expect(view.url()).toBe('/pattern/product/1/detail');
   });
@@ -179,7 +179,7 @@ describe('order', () => {
       await waitFor(() => expect(quantities()).toHaveLength(2));
       expect(quantities()[0]).toHaveValue('3');
       expect(total(view.container)).toMatch(/^3[.,]000$/);
-      fireEvent.click(screen.getAllByRole('button', { name: 'Xoá dòng' })[0]!);
+      fireEvent.click(screen.getAllByRole('button', { name: 'Xóa dòng' })[0]!);
       await waitFor(() => expect(quantities()).toHaveLength(1));
       // The first line went, not the last one.
       expect(quantities()[0]).toHaveValue('1');

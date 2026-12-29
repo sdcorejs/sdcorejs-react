@@ -195,7 +195,7 @@ export default function ListPage({ child }: { child: ReactNode }) {
 }
 ```
 
-Chi tiết trong drawer: nhận `id`, tự tải bằng `detail(id)` và hiện trạng thái tải, lỗi bằng `SdDataState`; footer có Hồ sơ 360° và Cập nhật, Xoá là icon đỏ cạnh X, chỉ đóng bằng X:
+Chi tiết trong drawer: nhận `id`, tự tải bằng `detail(id)` và hiện trạng thái tải, lỗi bằng `SdDataState`; footer có Hồ sơ 360° và Cập nhật, Xóa là icon đỏ cạnh X, chỉ đóng bằng X:
 
 <!-- @source features/customer/components/detail-drawer.tsx -->
 ```tsx
@@ -209,7 +209,7 @@ import { useSdNotify } from '@sdcorejs/react/services/notify';
 import { SdPermission } from '@sdcorejs/react/modules/permission';
 import { useApiService } from '../../../core/pattern-runtime.js';
 import { RECORD_TIMEOUT } from '../../../core/routing/pattern-record.js';
-import { apiErrorMessage } from '../../../utils/api-error.js';
+import { apiErrorMessage, recordFailure } from '../../../utils/api-error.js';
 import { useResource } from '../../../utils/use-resource.js';
 import { customerStatusBadge, customerTypeName } from '../services/customer.model.js';
 import { CustomerService } from '../services/customer.service.js';
@@ -238,16 +238,19 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
   const {
     state,
     value: customer,
+    error,
     reload,
   } = useResource(id, (signal) => customers.detail(id, { signal, timeout: RECORD_TIMEOUT }));
+
+  const failure = recordFailure(error);
 
   async function remove() {
     if (!customer) return;
     try {
-      await confirm.confirm(`Xoá khách hàng ${customer.name}? Thao tác không hoàn tác được.`, {
-        title: 'Xoá khách hàng',
-        yesTitle: 'Xoá',
-        noTitle: 'Không xoá',
+      await confirm.confirm(`Xóa khách hàng ${customer.name}? Thao tác không hoàn tác được.`, {
+        title: 'Xóa khách hàng',
+        yesTitle: 'Xóa',
+        noTitle: 'Không xóa',
         yesButtonColor: 'error',
       });
     } catch {
@@ -256,10 +259,10 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
     setDeleting(true);
     try {
       await customers.delete(customer.id);
-      notify.success(`Đã xoá khách hàng ${customer.name}.`);
+      notify.success(`Đã xóa khách hàng ${customer.name}.`);
       setOpen(false);
     } catch (error) {
-      notify.error(apiErrorMessage(error, 'Không xoá được khách hàng.'));
+      notify.error(apiErrorMessage(error, 'Không xóa được khách hàng.'));
     } finally {
       setDeleting(false);
     }
@@ -287,7 +290,7 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
         <SdPermission permission="PATTERN_CUSTOMER_D_DELETE">
           <SdButton
             prefixIcon="delete"
-            tooltip="Xoá khách hàng"
+            tooltip="Xóa khách hàng"
             type="text"
             color="error"
             autoId="customer-delete"
@@ -305,6 +308,7 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
             prefixIcon="contact_page"
             type="outline"
             autoId="customer-profile"
+            disabled={!customer}
             onClick={onProfile}
           />
           <SdPermission permission="PATTERN_CUSTOMER_U_UPDATE">
@@ -314,13 +318,18 @@ export function DetailDrawer({ id, onUpdate, onProfile, onClosed }: DetailDrawer
               type="fill"
               color="primary"
               autoId="customer-update"
+              disabled={!customer}
               onClick={onUpdate}
             />
           </SdPermission>
         </>
       }
     >
-      <SdDataState state={state === 'ready' ? 'success' : state} retryable onRetry={reload}>
+      <SdDataState
+        state={state === 'ready' ? 'success' : state === 'error' ? failure : 'loading'}
+        retryable={failure === 'error'}
+        onRetry={reload}
+      >
         {customer && <CustomerView customer={customer} />}
       </SdDataState>
     </SdSideDrawer>
@@ -641,10 +650,11 @@ export const routes: readonly PatternRoute[] = [
 
 - MUST dựng drawer theo một state của màn (`drawer && <UpdateDrawer … />`); drawer không có route và không đổi URL. `onClosed` chạy khi drawer đã đóng hẳn, màn đặt state về `null` để gỡ drawer.
 - MUST truyền vào drawer `id` của bản ghi (hoặc dữ liệu tối thiểu cho bản ghi con, như danh mục cha); drawer tự tải bằng `detail(id)` và hiện tải, lỗi bằng `SdDataState` có thử lại. Không dùng object của dòng làm dữ liệu chi tiết.
-- MUST chỉ đóng bằng X, Esc, backdrop (E4); không có nút Đóng hay Huỷ thường trực.
+- MUST chỉ đóng bằng X, Esc, backdrop (E4); không có nút Đóng hay Hủy thường trực.
+- MUST vô hiệu các nút ở `footer` khi chưa tải được bản ghi, và nói rõ không tìm thấy (404) hay không có quyền (403), không gộp thành một lỗi chung.
 - MUST đi qua `beforeClose` cho mọi đường đóng khi còn thay đổi (`useFormDrawer`). Sau khi lưu thì đóng bằng `close()`, không hỏi.
 - MUST đặt tác vụ thường dùng ở `footer`: nút chính (`fill`, có icon) ở ngoài cùng bên phải, nút phụ (`outline`) bên trái nó. Mở màn khác (Hồ sơ 360°) cũng là nút, không phải link.
-- MUST đặt tác vụ phá huỷ ít dùng (Xoá) ở `headerRight`, cạnh X: nút chỉ có icon màu đỏ (`type="text"`, `color="error"`) với `tooltip` làm tên, và vẫn hỏi xác nhận (E13).
+- MUST đặt tác vụ phá hủy ít dùng (Xóa) ở `headerRight`, cạnh X: nút chỉ có icon màu đỏ (`type="text"`, `color="error"`) với `tooltip` làm tên, và vẫn hỏi xác nhận (E13).
 - MUST chuyển chi tiết sang cập nhật bằng cách thay drawer trong cùng state: mỗi lúc chỉ một drawer.
 - MUST chỉ tải lại danh sách khi lưu thành công, sau khi drawer đã đóng; `SdSideDrawer` trả focus về phần tử đã mở drawer.
 - SHOULD dùng bề rộng 600px cho chi tiết và form thường, 480px cho nội dung ngắn, tối đa 800px (E9).

@@ -103,6 +103,7 @@ export function TreeRow<T>(props: TreeRowProps<T>) {
       aria-expanded={branch ? open : undefined}
       aria-selected={navigation ? active : choice ? checked : undefined}
       aria-checked={choice ? (choice.partial ? 'mixed' : checked) : undefined}
+      aria-disabled={(choice?.disabled && !navigation) || undefined}
       aria-busy={node.isLoading || undefined}
       data-active={active || undefined}
       data-selected={(highlighted && !active) || undefined}

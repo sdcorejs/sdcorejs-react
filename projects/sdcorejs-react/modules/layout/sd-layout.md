@@ -45,7 +45,19 @@ function Shell() {
 }
 ```
 
-Put `SdCoreProvider`, `SdServicesProvider` and, for permission codes, `SdPermissionProvider` around it. Keep `configuration` and `menus` outside the component or in a `useMemo`.
+Put `SdCoreProvider` and `SdServicesProvider` around it. Menu entries with a `permission` also need `SdPermissionProvider` with an `SdPermissionGuard` inside. The guard loads the permissions before the layout appears. Without it the menu leaves out every entry that has a code:
+
+```tsx
+<SdPermissionProvider configuration={{ loadPermissions }}>
+  <SdPermissionGuard loading={<Splash />}>
+    <SdLayoutProvider configuration={configuration}>
+      <SdLayout menus={menus}>{page}</SdLayout>
+    </SdLayoutProvider>
+  </SdPermissionGuard>
+</SdPermissionProvider>
+```
+
+Keep `configuration` and `menus` outside the component or in a `useMemo`.
 
 [SdNavigationProvider](../../core/README.md#navigation) connects the menu to your router. Without it a menu entry loads its page. The example uses `useLocation`, `useNavigate` and `Outlet` of React Router. The library does not depend on a router.
 

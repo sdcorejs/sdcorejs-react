@@ -60,6 +60,7 @@ export interface SdUploadFileFailure {
 }
 
 export interface SdUploadFileRef {
+  /** The value and the state of the field, such as `invalid` and `touched`. */
   readonly formControl: SdFormControl<readonly SdUploadFileKey[]>;
   readonly items: readonly SdUploadFileItem[];
   readonly failures: readonly SdUploadFileFailure[];
@@ -77,14 +78,20 @@ export interface SdUploadFileRef {
   browse(): void;
   /** Opens the viewer, at this file or the first one. */
   preview(key?: SdUploadFileKey): void;
+  /** Moves the focus to the field. */
   focus(): void;
 }
 
 export interface SdUploadFileProps<TArgs = unknown> {
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdUploadFileRef>;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string | null;
+  /** The form from `useSdForm()` that reads and checks the field. The field needs a `name` in it. */
   form?: SdForm | null;
+  /** The key of the field in `form.value`. */
   name?: string | null;
+  /** The label of the field. It also names the field for a screen reader. */
   label?: string | null;
   /** Name of the field for assistive technology, in place of the label. */
   'aria-label'?: string;
@@ -94,7 +101,9 @@ export interface SdUploadFileProps<TArgs = unknown> {
   description?: string | null;
   /** Text behind an information mark at the label. */
   helperText?: string;
+  /** The value. The parent owns it and passes the new one after `onModelChange`. */
   model?: readonly SdUploadFileKey[] | null;
+  /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (model: SdUploadFileKey[]) => void;
   /** The files behind the value after a change: new files as they are, others by id or address. */
   onFilesChanged?: (files: (File | SdUploadFileKey)[]) => void;
@@ -120,9 +129,13 @@ export interface SdUploadFileProps<TArgs = unknown> {
   scaleToPixel?: number | null;
   /** Returns a message to refuse an image. For `type="image"`. */
   imageValidator?: (image: HTMLImageElement) => string | null | undefined;
+  /** The field needs a value. The message shows after the field was used or the form was submitted. */
   required?: boolean | '' | null;
+  /** Locks the field and leaves it out of `form.value`. */
   disabled?: boolean | '' | null;
+  /** An error from outside, such as from the server. The field is not valid as long as it is set. */
   inlineError?: string | null;
+  /** Shows an icon instead of the message under the field. */
   hideInlineError?: boolean;
   /** Picks one of the configurations of `SdUploadFileProvider`. */
   configurationKey?: string;

@@ -27,6 +27,11 @@
       display: none;
     }
   }
+  &__empty {
+    padding: 24px 16px;
+    color: var(--sd-text-secondary);
+    text-align: center;
+  }
   &__error {
     display: grid;
     justify-items: center;

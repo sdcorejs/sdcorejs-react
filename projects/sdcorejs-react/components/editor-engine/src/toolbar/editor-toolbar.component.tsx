@@ -279,6 +279,25 @@ export function EditorToolbar({
   useLayoutEffect(() => {
     if (isOpen) dialog.current?.querySelector('input')?.focus();
   }, [isOpen]);
+  useLayoutEffect(() => {
+    const panel = dialog.current;
+    const bar = panel?.parentElement;
+    const button =
+      opener && root.current?.querySelector<HTMLElement>(`button[data-editor-control="${opener}"]`);
+    if (!panel || !bar || !button) return;
+    const move = () => {
+      const { left, right, width } = button.getBoundingClientRect();
+      // The bar hides the tool when it gets narrow. The panel keeps its place then.
+      if (!width) return;
+      const frame = bar.getBoundingClientRect();
+      const start = getComputedStyle(bar).direction === 'rtl' ? frame.right - right : left - frame.left;
+      panel.style.setProperty('--sd-editor-form-start', Math.round(start) + 'px');
+    };
+    move();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(move);
+    observer?.observe(bar);
+    return () => observer?.disconnect();
+  }, [opener]);
   useEffect(() => {
     if (!opener) return;
     const leave = ({ target }: Event) => {

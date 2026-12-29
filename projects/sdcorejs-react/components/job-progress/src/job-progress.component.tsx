@@ -52,7 +52,11 @@ export function SdJobProgress({
   const canCancel = actions && (task ? task.canCancel : running);
   const canRetry = actions && (task ? task.canRetry : status === 'failed' || status === 'cancelled');
   return (
-    <div className="sd-job-progress" data-mode={mode} data-status={status} aria-live="polite">
+    <div className="sd-job-progress" data-mode={mode} data-status={status}>
+      {/* Only a new status speaks. The number changes too often for that. */}
+      <span className="sd-job-progress__live" role="status">
+        {state ? label : ''}
+      </span>
       {state && (
         <section className="sd-job-progress__panel" aria-label={label}>
           <div className="sd-job-progress__header">

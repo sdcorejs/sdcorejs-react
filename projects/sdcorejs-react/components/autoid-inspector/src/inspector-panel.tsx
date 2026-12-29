@@ -221,7 +221,7 @@ function ListView({ session, state }: PanelProps) {
           size="sm"
           model={filter}
           clearable
-          clearLabel="Xoá tìm kiếm"
+          clearLabel="Xóa tìm kiếm"
           ariaLabel="Tìm theo tên, autoid, loại"
           placeholder="Tìm theo tên, autoid, loại"
           end={shown.length}
@@ -431,7 +431,7 @@ function ExportView({ session, state }: PanelProps) {
           </div>
         </div>
         <label className="sd-autoid-inspector__requirement">
-          <span className="sd-autoid-inspector__subtitle">Yêu cầu, tiêu chí chấp nhận (tuỳ chọn)</span>
+          <span className="sd-autoid-inspector__subtitle">Yêu cầu, tiêu chí chấp nhận (tùy chọn)</span>
           <textarea
             rows={4}
             placeholder="Dán user story, AC hoặc business rule…"

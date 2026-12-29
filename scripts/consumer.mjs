@@ -3,6 +3,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync, existsSync } from 'no
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import ts from 'typescript';
 import { build } from 'vite';
 
 const cwd = mkdtempSync(join(tmpdir(), 'sd-react-consumer-'));
@@ -10,6 +11,37 @@ const json = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const npm = (args, dir = cwd) =>
   execFileSync(process.execPath, [process.env.npm_execpath, ...args], { cwd: dir, encoding: 'utf8' });
 const fixture = (name, content) => writeFileSync(join(cwd, name), content);
+/** What a compiler of types, a server and a style sheet read before any code runs. */
+function checkFiles(path, pkg, entries) {
+  const installed = new Set([
+    ...Object.keys(pkg.dependencies),
+    ...Object.keys(pkg.peerDependencies).filter((name) => !pkg.peerDependenciesMeta?.[name]?.optional),
+  ]);
+  // Without the package there is nothing to do with these two.
+  const own = { './modules/keycloak': 'keycloak-js', './components/editor-engine': '@tiptap' };
+  const read = (file) => readFileSync(file, 'utf8');
+  for (const [key, entry] of entries) {
+    if (!entry.types) continue;
+    const files = new Set([join(path, entry.types)]);
+    for (const file of files)
+      for (const { fileName: name } of ts.preProcessFile(read(file)).importedFiles) {
+        if (name.startsWith('.')) files.add(join(file, '..', name.replace(/\.js$/, '.d.ts')));
+        else {
+          const known = name.split('/', name.startsWith('@') ? 2 : 1).join('/');
+          assert(
+            installed.has(known) || (own[key] && known.startsWith(own[key])),
+            `The types of ${key} need ${known}, which is optional: ${file}`,
+          );
+        }
+      }
+  }
+  // A server component of React may import every file with a hook or a component.
+  const button = read(join(path, pkg.exports['./components/button'].default));
+  assert(button.startsWith("'use client';"), 'No directive for client components');
+  assert(!read(join(path, pkg.exports['./utilities/theme'].default)).startsWith("'use client'"));
+  const css = read(join(path, pkg.exports['./assets/css/sd-core.css']));
+  assert(css.startsWith('.sd-core{'), 'A byte order mark hides the tokens of the first rule');
+}
 try {
   const [pack] = JSON.parse(
     npm(['pack', '-w', '@sdcorejs/react', '--pack-destination', cwd, '--json'], process.cwd()),
@@ -43,6 +75,7 @@ try {
     for (const file of typeof entry === 'string' ? [entry] : Object.values(entry))
       assert(existsSync(join(path, file)), key + ' ' + file);
   }
+  checkFiles(path, pkg, entries);
   assert(!Object.keys(json(join(cwd, 'package-lock.json')).packages).some((k) => k.includes('@angular/')));
   fixture(
     'consumer.tsx',
@@ -698,7 +731,7 @@ try {
  const span=renderToString(h(root.SdTimeRange,{model:{from:'08:00',to:'17:00'},label:'Shift'}))
  assert.match(span,/08:00/)
  assert.match(span,/17:00/)
- for(const key of ${JSON.stringify(entries.map(([key]) => key).filter((k) => k !== '.' && !k.endsWith('.css') && !k.endsWith('/editor-engine')))}) await import('@sdcorejs/react'+key.slice(1))
+ for(const key of ${JSON.stringify(entries.map(([key]) => key).filter((k) => k !== '.' && !/\.(css|json)$/.test(k) && !k.endsWith('/editor-engine')))}) await import('@sdcorejs/react'+key.slice(1))
  `,
   );
   execFileSync(process.execPath, ['check.mjs'], { cwd, stdio: 'inherit' });

@@ -243,3 +243,187 @@ test.describe('screens', () => {
     await expect(list).toBeVisible();
   });
 });
+
+test.describe('smaller faults', () => {
+  /** The distance from the middle of the last icon to the edge of its field. */
+  const inset = (field: Locator) =>
+    field.evaluate((node) => {
+      const icon = [...node.querySelectorAll('svg')].at(-1)!.getBoundingClientRect();
+      return node.getBoundingClientRect().right - (icon.left + icon.right) / 2;
+    });
+
+  test('the last icon of a field stands at one place', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Buttons are wider on a touch screen.');
+    const frames: Record<string, string> = {
+      select: '.ant-select',
+      'tree-select': '.sd-input__control',
+      date: '.sd-input__control',
+      datetime: '.sd-input__control',
+      time: '.sd-input__control',
+      'date-range': '.sd-date-range__frame',
+    };
+    for (const [route, frame] of Object.entries(frames)) {
+      await page.goto('/#' + route);
+      const field = main(page).locator(frame).first();
+      await expect(field.locator('svg').last()).toBeVisible();
+      expect(await inset(field), route).toBeCloseTo(18, 0);
+    }
+  });
+
+  test('a counter takes no line under the field', async ({ page }) => {
+    await page.goto('/#textarea');
+    const field = main(page).locator('.sd-input:has(.sd-input__counter)').first();
+    await expect(field).toBeVisible();
+    const [all, control] = [await box(field), await box(field.locator('.sd-input__control').first())];
+    expect(all.bottom - control.bottom).toBeLessThan(4);
+  });
+
+  test('the arrow of a range is in the middle, and one ring shows the focus', async ({ page }) => {
+    await page.goto('/#date-range');
+    const range = main(page).locator('.sd-date-range').first();
+    const [start, end] = [range.locator('input').first(), range.locator('input').last()];
+    await start.focus();
+    expect(await start.evaluate((node) => getComputedStyle(node).outlineStyle)).toBe('none');
+    const text = (input: Locator) =>
+      input.evaluate((node: HTMLInputElement) => {
+        const pen = document.createElement('canvas').getContext('2d')!;
+        const style = getComputedStyle(node);
+        pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        return pen.measureText(node.value || node.placeholder).width;
+      });
+    const arrow = await box(range.locator('.sd-date-range__arrow'));
+    const before = arrow.x - ((await box(start)).x + (await text(start)));
+    const after = (await box(end)).x - arrow.right;
+    expect(Math.abs(before - after)).toBeLessThanOrEqual(3);
+  });
+
+  test('chips stand in the middle of a taller touch field', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Only for a coarse pointer.');
+    await page.goto('/#select');
+    const field = main(page).locator('.ant-select-multiple:has(.ant-select-selection-item)').first();
+    const chips = field.locator('.ant-select-selection-item');
+    // The field first measures how many chips fit.
+    await expect
+      .poll(async () => {
+        const [frame, chip] = [await box(field), await box(chips.first())];
+        return Math.abs(chip.y - frame.y - (frame.bottom - chip.bottom));
+      })
+      .toBeLessThanOrEqual(1);
+  });
+
+  test('high contrast mode shows the choice of a radio and of a switch', async ({ page }) => {
+    await page.emulateMedia({ forcedColors: 'active' });
+    const look = (target: Locator) =>
+      target.evaluate((node) => {
+        const [own, dot] = [getComputedStyle(node), getComputedStyle(node, '::after')];
+        return [own.backgroundColor, dot.backgroundColor];
+      });
+    await page.goto('/#radio');
+    const radios = main(page).locator('.sd-radio').first().locator('.ant-radio');
+    const [on, off] = [await look(radios.nth(0)), await look(radios.nth(1))];
+    expect(on[0]).not.toBe(off[0]);
+    expect(on[0]).not.toBe(on[1]);
+    await page.goto('/#switch');
+    const button = main(page).getByRole('switch').first();
+    const first = (await look(button))[0];
+    await button.click();
+    await expect.poll(async () => (await look(button))[0]).not.toBe(first);
+  });
+
+  test('rows have whole pixels, so that no line of a pinned column is lost', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'Cards have no rows.');
+    await page.goto('/#table');
+    const rows = main(page).locator('.ant-table-row');
+    await expect(rows.first()).toBeVisible();
+    // Another font shows until the one of the page is there.
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    const parts = () =>
+      rows.evaluateAll((all) =>
+        all
+          .map((row) => row.getBoundingClientRect().height)
+          .filter((height) => Math.abs(height - Math.round(height)) > 0.02),
+      );
+    await expect.poll(parts).toEqual([]);
+  });
+
+  test('the rows of the files stay flat when their columns get narrow', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'A phone has the narrow layout.');
+    for (const width of [1280, 1240, 1200, 1160]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/#file-explorer');
+      const rows = main(page).locator('.sd-file-explorer__row');
+      await expect(rows.nth(1)).toBeVisible();
+      const heights = await rows.evaluateAll((all) => all.map((row) => row.getBoundingClientRect().height));
+      expect(Math.max(...heights), String(width)).toBeLessThanOrEqual(53);
+    }
+  });
+  test('the first tick does not move the files', async ({ page }) => {
+    await page.goto('/#file-explorer');
+    const boxes = main(page).locator('.sd-file-explorer__scroller input[type=checkbox]');
+    await expect(boxes.nth(1)).toBeVisible();
+    await boxes.last().scrollIntoViewIfNeeded();
+    const before = (await box(boxes.last())).y;
+    await boxes.last().click();
+    await expect(main(page).locator('.sd-file-explorer__selection')).toBeVisible();
+    expect((await box(boxes.last())).y).toBeCloseTo(before, 0);
+  });
+
+  test('every level of a long trail can be read on a phone', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Only a narrow screen shows it.');
+    await page.goto('/#breadcrumb');
+    await main(page).getByText('Hiện đủ các cấp').click();
+    const names = main(page).locator('.sd-breadcrumb').first().locator('.sd-breadcrumb__text');
+    await expect(names).toHaveCount(6);
+    const cut = await names.evaluateAll((all) =>
+      all.filter((name) => name.clientWidth < Math.min(40, name.scrollWidth)).map((name) => name.textContent),
+    );
+    expect(cut).toEqual([]);
+  });
+
+  test('many messages scroll and the oldest one can be reached', async ({ page, isMobile }) => {
+    test.skip(isMobile, 'The height is set here.');
+    await page.setViewportSize({ width: 1024, height: 240 });
+    await page.goto('/#notify');
+    const show = main(page).getByRole('button', { name: 'Nhiều lỗi cùng lúc' });
+    const list = page.locator('.sd-notify');
+    for (let count = 1; count < 5; count++) {
+      await show.click();
+      await expect(page.locator('.sd-toast')).toHaveCount(count);
+      // A button ignores a second click within 300 ms.
+      await page.waitForTimeout(350);
+    }
+    // In one step, as the messages also go on their own.
+    const [all, bottom] = await list.evaluate((node) => {
+      node.scrollTop = node.scrollHeight;
+      const toasts = node.querySelectorAll('.sd-toast');
+      return [toasts.length, [...toasts].at(-1)!.getBoundingClientRect().bottom];
+    });
+    expect(all).toBeGreaterThan(2);
+    expect(bottom).toBeLessThanOrEqual(240);
+  });
+
+  test('a form does not lose the focus and the list when the first drawer loads', async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, 'A phone shows one of them.');
+    await page.goto('/#samples/pattern/order');
+    const table = page.locator('.sd-table').first();
+    const link = table.locator('tbody a').first();
+    await expect(link).toBeVisible();
+    await table.evaluate((node) => node.setAttribute('data-kept', ''));
+    await link.click();
+    const drawer = page.getByRole('dialog');
+    await expect(drawer).toBeVisible();
+    await expect(page.locator('.sd-table[data-kept]')).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(drawer).toHaveCount(0);
+    await expect(link).toBeFocused();
+  });
+
+  test('a record that is not there has a way back', async ({ page }) => {
+    await page.goto('/#samples/pattern/product/nothing/detail');
+    await page.getByRole('button', { name: 'Về danh sách' }).click();
+    await expect(page).toHaveURL(/#samples\/pattern\/product$/);
+  });
+});

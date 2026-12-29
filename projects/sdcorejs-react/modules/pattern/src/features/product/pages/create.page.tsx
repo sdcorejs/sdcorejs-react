@@ -33,7 +33,7 @@ export default function CreatePage() {
       backLink={list}
       headerRight={
         <div className="sd-pattern-actions">
-          <SdButton title="Huỷ" type="outline" autoId="product-cancel" onClick={() => go(list)} />
+          <SdButton title="Hủy" type="outline" autoId="product-cancel" onClick={() => go(list)} />
           <SdButton
             title="Tạo sản phẩm"
             prefixIcon="save"

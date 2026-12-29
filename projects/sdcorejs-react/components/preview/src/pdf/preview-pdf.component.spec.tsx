@@ -451,7 +451,7 @@ describe('PDF helpers', () => {
       findPdfMatches(text, searchPattern(...options)!, 10).map(({ start }) => start);
     expect(find('a  b A\nB', ' a b ', false, false)).toEqual([0, 5]);
     expect(find('a.b axb', 'a.b', false, false)).toEqual([0]);
-    expect(find('kho khoá kho', 'kho', false, true)).toEqual([0, 9]);
+    expect(find('kho khóa kho', 'kho', false, true)).toEqual([0, 9]);
     expect(find('Kho kho', 'kho', true, false)).toEqual([4]);
     expect(searchPattern('  ', false, false)).toBeUndefined();
   });

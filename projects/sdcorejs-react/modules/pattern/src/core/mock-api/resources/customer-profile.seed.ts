@@ -79,7 +79,7 @@ const ACTIVITY: readonly (readonly [title: string, category: string, date: strin
   ['Hệ thống nhắc nợ DH2301', 'Công nợ', '2026-10-30'],
   ['Lê Minh cập nhật hạng VIP', 'Thông tin', '2026-10-24'],
   ['Trần Thu Hà tải lên Bảng giá Q4', 'Tài liệu', '2026-10-20'],
-  ['Đơn DH2360 đã huỷ', 'Đơn hàng', '2026-10-14'],
+  ['Đơn DH2360 đã hủy', 'Đơn hàng', '2026-10-14'],
   ['Hoàn tất đơn DH2342', 'Đơn hàng', '2026-10-06'],
   ['Đối chiếu công nợ tháng 9', 'Công nợ', '2026-09-30'],
   ['Ghi nhận đơn DH2301', 'Đơn hàng', '2026-09-15'],

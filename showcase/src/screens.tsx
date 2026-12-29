@@ -53,7 +53,9 @@ const generic = { adapters: [shop] };
             value={settings.role === 'view'}
             set={(view) => set({ ...settings, role: view ? 'view' : 'all' })}
           />
-          <a href={`#workshop/${settings.display}${url}`}>Mở cả cửa sổ</a>
+          <a href={`#workshop/${settings.display}${url}`} target="_blank" rel="noopener">
+            Mở cả cửa sổ
+          </a>
         </>
       }
     >

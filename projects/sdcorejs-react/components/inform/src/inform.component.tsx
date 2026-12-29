@@ -11,15 +11,19 @@ export interface SdInformProps extends Partial<Record<Color, boolean>> {
   color?: Color | null;
   title?: string;
   description?: string;
+  /** The name of an icon. See SdIcon. */
   icon?: string;
   hideIcon?: boolean;
   iconShape?: 'circle' | 'none' | 'square' | null;
+  /** The style of the icon. */
   fontSet?: MaterialIconFontSet | 'lucide' | null;
   closable?: boolean;
   live?: boolean;
   actionLabel?: string;
   lineClamp?: number;
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   autoId?: string;
+  /** It is closed. */
   onClosed?: (event: Event) => void;
   onAction?: (event: Event) => void;
   action?: ReactNode;

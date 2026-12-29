@@ -11,6 +11,7 @@ import { LeaveGuard } from './core/routing/leave-guard.js';
 import { patternSegments } from './core/routing/pattern-address.js';
 import { matchRoutes, type PatternRoute } from './core/routing/pattern-route.js';
 import { BasePathContext } from './core/routing/pattern-router.js';
+import { useTitleFocus } from './core/routing/use-title-focus.js';
 import { routes as approval } from './features/approval/routes.js';
 import { routes as category } from './features/category/routes.js';
 import { routes as customer } from './features/customer/routes.js';
@@ -50,6 +51,7 @@ function Shell({ basePath }: { basePath: string }) {
   const [source, setSource] = useState<SourceDrawerProps['request']>();
   const segments = patternSegments(url, basePath);
   const feature = segments?.[0];
+  useTitleFocus(body, segments?.join('/') ?? '');
   const shell = useMemo(
     () => ({
       body,

@@ -7,6 +7,7 @@ import { useSdI18n } from '../../core/index.js';
 export interface SdHoverCopyProps extends HTMLAttributes<HTMLSpanElement> {
   /** What the button copies. Without text there is no button. */
   text?: string | number | null;
+  /** Locks it. */
   disabled?: boolean;
 }
 

@@ -142,6 +142,9 @@
     padding: 0.5em;
     border: 1px solid var(--sd-border);
     vertical-align: top;
+    > :last-child {
+      margin-block-end: 0;
+    }
   }
 
   th {

@@ -71,6 +71,7 @@ export interface SdImageEditorProps {
   onStateChange?: (state: SdImageEditorState) => void;
   /** The image can not be edited. The editor shows the same message. */
   onFailed?: (error: SdImageEditorError) => void;
+  /** Methods and state for code that is not in the render, such as an event handler. */
   ref?: Ref<SdImageEditorRef>;
 }
 

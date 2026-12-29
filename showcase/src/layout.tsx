@@ -49,7 +49,9 @@ function LayoutDemo() {
             set={(next) => set({ ...settings, detail: details[next] })}
           />
           <Toggle label="Nhiều cửa hàng" value={stores} set={(next) => set({ ...settings, stores: next })} />
-          <a href={`#office/${version}${url}`}>Mở cả cửa sổ</a>
+          <a href={`#office/${version}${url}`} target="_blank" rel="noopener">
+            Mở cả cửa sổ
+          </a>
         </>
       }
     >

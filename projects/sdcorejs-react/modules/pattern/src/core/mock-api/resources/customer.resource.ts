@@ -146,7 +146,7 @@ export const CUSTOMER_RESOURCE: PatternMockResource<MockCustomer> = {
   },
   beforeDelete: (current, context) => {
     if (context.collection<MockOrder>('orders').some((order) => order.customerId === current.id)) {
-      throw new PatternMockError(409, { message: `${current.name} còn đơn hàng, không xoá được.` });
+      throw new PatternMockError(409, { message: `${current.name} còn đơn hàng, không xóa được.` });
     }
     forgetCustomerActivity(current.id, context);
   },

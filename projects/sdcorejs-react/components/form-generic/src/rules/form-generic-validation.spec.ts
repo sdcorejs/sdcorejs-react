@@ -40,7 +40,7 @@ describe('form generic form-level validation', () => {
       {
         type: 'filter',
         filter: { field: 'locked', operator: 'EQUAL', data: true },
-        message: 'Đã khoá',
+        message: 'Đã khóa',
         alert: 'error',
       },
     ];

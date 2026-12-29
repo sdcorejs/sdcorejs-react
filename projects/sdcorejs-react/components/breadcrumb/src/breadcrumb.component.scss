@@ -4,8 +4,10 @@
   font-size: 13px;
   line-height: 20px;
   color: var(--sd-text-secondary);
+  // The names give way first. A second line comes when each has only its first letters left.
   ol {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     min-width: 0;
     margin: 0;
@@ -14,14 +16,16 @@
   }
   li {
     display: inline-flex;
+    flex: 1 1 calc(var(--sd-breadcrumb-letters, 8) * 1ch + 30px);
     align-items: center;
     min-width: 0;
+    max-width: max-content;
   }
-  // The current page keeps its name longest when space is short.
+  // The current page gets most of the space that is left.
   li:last-child {
-    flex-shrink: 0.25;
+    flex-grow: 4;
   }
-  &__fold {
+  li.sd-breadcrumb__fold {
     flex: none;
   }
   &__item {

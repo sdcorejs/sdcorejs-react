@@ -44,10 +44,10 @@ export default function ListPage() {
   const option = useMemo<SdTableOption<CategoryNodeDto>>(() => {
     async function remove(category: CategoryNodeDto) {
       try {
-        await confirm.confirm(`Xoá danh mục ${category.name}?`, {
-          title: 'Xoá danh mục',
-          yesTitle: 'Xoá',
-          noTitle: 'Không xoá',
+        await confirm.confirm(`Xóa danh mục ${category.name}?`, {
+          title: 'Xóa danh mục',
+          yesTitle: 'Xóa',
+          noTitle: 'Không xóa',
           yesButtonColor: 'error',
         });
       } catch {
@@ -55,9 +55,9 @@ export default function ListPage() {
       }
       try {
         await categories.delete(category.id);
-        notify.success(`Đã xoá danh mục ${category.name}.`);
+        notify.success(`Đã xóa danh mục ${category.name}.`);
       } catch (error) {
-        notify.error(apiErrorMessage(error, 'Không xoá được danh mục.'));
+        notify.error(apiErrorMessage(error, 'Không xóa được danh mục.'));
       }
     }
     return {
@@ -116,7 +116,7 @@ export default function ListPage() {
             click: (parent) => setDrawer({ type: 'create', parent }),
           },
           {
-            title: 'Xoá',
+            title: 'Xóa',
             icon: 'delete',
             color: 'error',
             hidden: !canDelete,

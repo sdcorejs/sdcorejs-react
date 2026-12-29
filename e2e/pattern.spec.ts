@@ -192,13 +192,13 @@ test.describe('product', () => {
     // Back to what it was: no change, no question.
     await name.fill('Nước suối');
     await name.fill('Nước suối 500ml');
-    await button(page, 'Huỷ').click();
+    await button(page, 'Hủy').click();
     await address(page).toBe('/product/1/detail');
 
     await slowly(page);
     await button(page, 'Cập nhật sản phẩm').click();
     await field(page, /Giá bán/).fill('9999');
-    await button(page, 'Huỷ').click();
+    await button(page, 'Hủy').click();
     await expect(dialog(page)).toContainText('Rời trang khi chưa lưu?');
     await button(dialog(page), 'Ở lại').click();
     await expect(dialog(page)).toHaveCount(0);
@@ -255,7 +255,7 @@ test.describe('order', () => {
     await open(page, 'order?view-order-status=shipping&keep=1#note');
     await expect(tab(page, 'Đang giao')).toHaveAttribute('aria-selected', 'true');
     await expect(rows(page).first()).toContainText('Đang giao');
-    await button(page, 'Tuỳ chỉnh hiển thị').click();
+    await button(page, 'Tùy chỉnh hiển thị').click();
     const toggle = drawer(page).getByRole('switch').first();
     await expect(toggle).toBeChecked();
     await toggle.click();
@@ -344,7 +344,7 @@ test.describe('order', () => {
     ).toHaveValue('3');
     await expect(page.locator('[data-autoid="order-total"]')).toHaveText(/^3[.,]000$/);
     await slowly(page);
-    await button(rows(page).nth(1), 'Xoá dòng').click();
+    await button(rows(page).nth(1), 'Xóa dòng').click();
     await expect(rows(page)).toHaveCount(1);
   });
 });
@@ -491,8 +491,8 @@ test('a category gets a child in a drawer, and one with children stays', async (
   await button(drawer(page), 'Tạo danh mục').click();
   await expect(drawer(page)).toHaveCount(0);
   await expect(row('Nước khoáng có ga')).toBeVisible();
-  await row('Đồ uống').getByRole('button', { name: /^Xoá/ }).click();
-  await button(dialog(page), 'Xoá').click();
+  await row('Đồ uống').getByRole('button', { name: /^Xóa/ }).click();
+  await button(dialog(page), 'Xóa').click();
   await expect(message(page, 'còn danh mục con')).toBeVisible();
 });
 
@@ -533,7 +533,7 @@ test.describe('steps', () => {
     await button(page, 'Tiếp tục').click();
   };
 
-  test('an import checks each step and says what it did', async ({ page }) => {
+  test('an import checks each step and says what it did', async ({ page, isMobile }) => {
     await open(page, 'import');
     const source = field(page, 'Nội dung CSV');
     await next(page);
@@ -546,6 +546,9 @@ test.describe('steps', () => {
     await expect(page.getByText('Đọc được 6 dòng, 4 cột.')).toBeVisible();
     await next(page);
     await expect(page.getByText('3 dòng mới · 1 dòng trùng mã · 2 dòng lỗi (bỏ qua)')).toBeVisible();
+    // A phone has no room for the columns, and the result is what counts.
+    await expect(page.locator('.sd-table__card')).toHaveCount(isMobile ? 6 : 0);
+    if (isMobile) await expect(page.locator('.sd-table__card', { hasText: 'Thêm mới' })).toHaveCount(3);
     await page.getByText('Ghi đè sản phẩm đã có').click();
     await button(page, 'Quay lại').click();
     await expect(page.getByText('Đọc được 6 dòng, 4 cột.')).toBeVisible();

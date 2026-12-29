@@ -305,6 +305,7 @@ export interface SdImageEditorState {
 }
 
 export interface SdImageEditorRef {
+  /** A stable name for tests. The elements carry it in `data-autoid`, after the name of the component. */
   readonly autoId: string | undefined;
   /** As it is now, without waiting for the next `onStateChange`. */
   readonly state: SdImageEditorState;

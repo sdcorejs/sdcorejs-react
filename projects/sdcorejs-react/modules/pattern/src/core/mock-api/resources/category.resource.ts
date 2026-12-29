@@ -35,7 +35,7 @@ const TREE: readonly [string, string, readonly (readonly [string, string, readon
   ],
   [
     'HMP',
-    'Hoá mỹ phẩm',
+    'Hóa mỹ phẩm',
     [
       ['HMP-GIAT', 'Giặt xả', ['Bột giặt', 'Nước xả']],
       ['HMP-CN', 'Chăm sóc cá nhân', ['Dầu gội', 'Kem đánh răng']],
@@ -145,7 +145,7 @@ export const CATEGORY_RESOURCE: PatternMockResource<MockCategory> = {
   }),
   beforeDelete: (current, context) => {
     if (context.collection<MockCategory>('categories').some((record) => record.parentId === current.id)) {
-      throw new PatternMockError(409, { message: `${current.name} còn danh mục con, không xoá được.` });
+      throw new PatternMockError(409, { message: `${current.name} còn danh mục con, không xóa được.` });
     }
   },
   route: (method, segments, _query, _body, context) =>

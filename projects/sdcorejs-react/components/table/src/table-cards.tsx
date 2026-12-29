@@ -185,6 +185,8 @@ export interface TableCardsProps<T> {
   owner: RefObject<HTMLElement | null>;
   list?: Ref<HTMLUListElement>;
   autoId: string;
+  /** Accessible name of the list. */
+  name?: string;
   cell: Cell<T>;
   choice?: (row: TableRow<T>) => ReactNode;
   selected: (row: TableRow<T>) => boolean;
@@ -211,6 +213,7 @@ export function TableCards<T>({
   owner,
   list,
   autoId,
+  name,
   cell,
   choice,
   selected,
@@ -251,7 +254,7 @@ export function TableCards<T>({
   }
   return (
     <>
-      <ul className="sd-table__cards" ref={list}>
+      <ul className="sd-table__cards" ref={list} aria-label={name}>
         {lines.map((line) => {
           if (line.kind === 'skeleton') return null;
           if (line.kind === 'group')
