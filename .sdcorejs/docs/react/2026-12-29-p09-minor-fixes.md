@@ -77,4 +77,4 @@ Not tried: a real iPhone or Safari, Firefox, a printer, a screen reader, and Nex
 
 ## Recovery
 
-The change has no migration. To take it back, revert its commits on `codex/core-react-roadmap`. The site on Pages still shows the version of the [third deployment](../../../docs/roadmap/checkpoints/P09-PAGES-PORT.md#third-deployment).
+The change has no migration. To take it back, revert its commits on `codex/core-react-roadmap`. The site on Pages shows this version since the [fourth deployment](../../../docs/roadmap/checkpoints/P09-PAGES-PORT.md#fourth-deployment).
