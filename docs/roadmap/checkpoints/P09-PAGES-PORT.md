@@ -1,6 +1,6 @@
 # Development checkpoint · P09-PAGES-PORT
 
-On 2026-12-27 the owner asked to deploy the [showcase](https://sdcorejs.github.io/sdcorejs-react/) after the port of Angular `085d4788d` was merged. That deployment served `main` at f6f6822c83d02b412b40945e94fed8a242613bef. The static branch commit is 2b3c008790ad24e1ff5714a45640c92c071bf1e1. [Pages run 52064939915](https://github.com/sdcorejs/sdcorejs-react/actions/runs/52064939915) deployed it. A [second deployment](#second-deployment) on the same day repaired the sample of `SdLayout`. The site serves the [third](#third-deployment) of 2026-12-28 now.
+On 2026-12-27 the owner asked to deploy the [showcase](https://sdcorejs.github.io/sdcorejs-react/) after the port of Angular `085d4788d` was merged. That deployment served `main` at f6f6822c83d02b412b40945e94fed8a242613bef. The static branch commit is 2b3c008790ad24e1ff5714a45640c92c071bf1e1. [Pages run 52064939915](https://github.com/sdcorejs/sdcorejs-react/actions/runs/52064939915) deployed it. A [second deployment](#second-deployment) on the same day repaired the sample of `SdLayout`. A [third](#third-deployment) followed on 2026-12-28. The site serves the [fourth](#fourth-deployment) of 2026-12-29 now.
 
 ## Evidence
 
@@ -31,5 +31,13 @@ On 2026-12-28 the owner asked to deploy again after the repairs of the [library]
 - Verify React passed on 488019b, which has the same tree as the source commit. The build comes from an empty folder with `npm ci` on Node 24.22.1 and has 172 files, without source maps.
 - On the public site all 110 pages opened without a failed request or a page error. The five repairs of the guide site were seen there: both providers in the first example, the command for `pdfjs-dist`, the fields of `SdTableOption`, a slash typed in `SdEditor` and the space between the buttons of `SdCheckbox`.
 - The Pages tests passed on desktop and mobile, with the local build and on the public site.
+
+## Fourth deployment
+
+On 2026-12-29 the owner asked to deploy again after the [medium and small repairs](P09-MINOR-FIXES.md) were merged. The site serves `main` at 3570e8db820c2255cefd45ec95fc5383fe57e38e. The static branch commit is 25738abb30e6f409f7afdfd78ede03d96e85e6fa. [Pages run 52470222692](https://github.com/sdcorejs/sdcorejs-react/actions/runs/52470222692) deployed it.
+
+- Verify React passed on the source commit. The build comes from an empty folder with `npm ci` on Node 24.22.1 and has 174 files, without source maps. Each file of the static branch commit is the same as in the build.
+- On the public site all 115 pages opened without a failed request or a page error.
+- The Pages tests passed on desktop and mobile, with the local build and on the public site. The 50 tests of `docs.spec.ts` passed on the public site too, in both sizes.
 
 Next action: the owner reviews `SdTable` and `SdTree` (P06-017, P06-018) and decides about the release.
