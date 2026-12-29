@@ -39,8 +39,6 @@ export interface SdApiOption {
   /** Successful replay duration in milliseconds. Zero keeps in-flight sharing only. */
   dedupeWindowMs?: number;
   retry?: SdApiRetryOption;
-  /** @deprecated Prefer dedupe, which takes precedence. */
-  autoCache?: boolean;
   /** Show an overlay for this caller. True targets the body. */
   loading?: boolean | string;
 }

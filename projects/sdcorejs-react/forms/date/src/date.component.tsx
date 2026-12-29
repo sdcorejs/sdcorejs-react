@@ -15,7 +15,6 @@ import {
   type SdFormControl,
   type SdFormControlOptions,
   type ISdFormConfiguration,
-  type SdLabelPlacement,
   type SdTemporalValueTransform,
 } from '../../models/index.js';
 import {
@@ -64,10 +63,6 @@ export interface SdDateProps
   dateFilter?: ((day: Date) => boolean) | null;
   /** The text form of the value, such as `ISOString`. Without it the value has no time zone, such as `2026/12/28`. */
   transform?: SdTemporalValueTransform;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  labelPlacement?: SdLabelPlacement;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  floatLabel?: 'auto' | 'always';
   /** Shows an icon instead of the message under the field. */
   hideInlineError?: FieldFlag;
   /** Makes the text of a viewed value a link. */

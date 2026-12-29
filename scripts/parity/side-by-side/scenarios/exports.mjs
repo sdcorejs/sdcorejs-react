@@ -167,45 +167,6 @@ export const scenarios = {
       ]),
     );
   },
-  async legacyCache({ sd, step }) {
-    const calls = [];
-    const make = (more) =>
-      sd.adaptLegacySdCacheCallbacks({
-        matches: (key) => key !== 'other',
-        isValue: (data) => typeof data === 'string',
-        set: (key, value) => void calls.push(['set', key, value.data, value.createdOn instanceof Date]),
-        get: (key) => (key === 'none' ? undefined : { data: key === 'bad' ? 5 : 'x', createdOn: 5 }),
-        remove: (key) => void calls.push(['remove', key]),
-        ...more,
-      });
-    const all = make();
-    const failed = (error) => [error.name, error.message];
-    // Handle the promise at once. Angular reports a rejection that waits for its handler.
-    const result = (action) => {
-      try {
-        const value = action();
-        return value?.then ? value.then((item) => item ?? 'nothing', failed) : (value ?? 'nothing');
-      } catch (error) {
-        return failed(error);
-      }
-    };
-    for (const key of ['a', 'other', 'none', 'bad']) {
-      await step('get ' + key, await result(() => all.get(key)));
-      await step(
-        'set ' + key,
-        await result(() => all.set(key, { data: key === 'bad' ? 5 : 'v', createdOn: 5 })),
-      );
-      await step('remove ' + key, await result(() => all.remove(key)));
-    }
-    await step('calls', calls);
-    await step(
-      'only what is given',
-      Object.entries(make({ set: undefined, get: undefined, remove: undefined })).map(([name, value]) => [
-        name,
-        typeof value,
-      ]),
-    );
-  },
   async values({ sd, step }) {
     const named = new (class Own {
       constructor() {

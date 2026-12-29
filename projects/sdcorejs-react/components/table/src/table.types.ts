@@ -372,7 +372,7 @@ export interface SdTableFilterRequest<T = unknown> {
   /** The rows are for a file, not for the screen. */
   isExported?: boolean;
   /** The columns on screen in their order, without group headers. */
-  visibledColumns?: SdTableColumnNormal<T>[];
+  visibleColumns?: SdTableColumnNormal<T>[];
 }
 export interface SdTableServerTotalResult<T = unknown> {
   items: T[];

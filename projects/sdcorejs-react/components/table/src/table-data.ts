@@ -152,7 +152,7 @@ export function initialRequest<T>(
     ...(start?.sort ? { orderDirection: start.sort.direction === 'desc' ? 'DESC' : 'ASC' } : {}),
     columnOperator: { ...filters.columnOperator } as SdTableFilterRequest<T>['columnOperator'],
     rawColumnFilter: { ...filters.columnFilter } as SdTableFilterRequest<T>['rawColumnFilter'],
-    visibledColumns: start?.columns ?? tableLayout(option.columns).shown,
+    visibleColumns: start?.columns ?? tableLayout(option.columns).shown,
   };
   if (option.filter?.search && !option.filter.disabled)
     request.search = { term: filters.search.term, filters: { ...filters.search.filters } };

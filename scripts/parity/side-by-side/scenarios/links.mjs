@@ -96,34 +96,6 @@ export const scenarios = {
       await step('open ' + query, [await top(), await search(page)]);
     }
   },
-  async resizable({ page, step, show, call, events, wait, focus }) {
-    const dialog = page.getByRole('dialog');
-    await show('resizable', { title: 'Đơn' });
-    await call('open');
-    await wait(500);
-    const size = async () => {
-      const { width } = await dialog.boundingBox();
-      return Math.round(width / 20);
-    };
-    await step('open', [
-      await dialog
-        .getByRole('button')
-        .evaluateAll((nodes) =>
-          nodes.map((node) => node.getAttribute('aria-label') ?? node.textContent.trim()),
-        ),
-      await focus(),
-    ]);
-    await step('size', size());
-    await dialog.getByRole('button', { name: 'Toàn màn hình' }).click();
-    await wait(500);
-    await step('full screen', size());
-    await dialog.getByRole('button', { name: 'Thu nhỏ' }).click();
-    await wait(500);
-    await step('minimized', size());
-    await dialog.getByRole('button', { name: 'Đóng' }).click();
-    await wait(600);
-    await step('closed', [await dialog.count(), await events()]);
-  },
   async scroll({ page, step, show, wait }) {
     await show('scroll', {});
     const area = page.locator('#stage div').filter({ hasText: 'Dài' }).first();

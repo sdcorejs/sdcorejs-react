@@ -27,7 +27,7 @@ const [query, setQuery] = useState<SdQuery<Order> | null>(null);
 <div id="orders-table" role="tabpanel">…</div>;
 ```
 
-The tabs never filter. `onSdChange` gives the view that opened, and your code applies `view.query` to the table. It also runs once for the first view. For tabs with their own content use [SdTabGroup](../tab/sd-tab-group.md).
+The tabs never filter. `onSdChange` gives the view that opened, and your code applies `view.query` to the table. It also runs once for the first view. For tabs with their own content use [SdTabGroup](../tab/sd-tab.md).
 
 ## Props
 

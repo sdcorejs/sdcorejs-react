@@ -6,7 +6,6 @@ import { sdIsEmpty } from '../../../utilities/data-state/index.js';
 /** Edit by default, show a static value when true or keep the editor inline. */
 export type SdViewed = boolean | 'inline';
 export type SdViewedInput = SdViewed | '' | null | undefined;
-export type SdLabelPlacement = 'float' | 'top';
 
 /** Accept a bare attribute and preserve the special inline mode. */
 export function sdViewedTransform(value: SdViewedInput): SdViewed {

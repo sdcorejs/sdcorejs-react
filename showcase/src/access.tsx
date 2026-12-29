@@ -117,14 +117,14 @@ function PermissionDemo() {
   const configuration = useMemo(
     () => ({
       loadPermissions: () => new Promise<string[]>((resolve) => setTimeout(() => resolve(roles[role]), 400)),
-      onForbiden: () => notify.warning('Bạn không có quyền xem báo cáo'),
+      onForbidden: () => notify.warning('Bạn không có quyền xem báo cáo'),
     }),
     [role, notify],
   );
   const [report, open] = useState(false);
   return (
     <Playground
-      code={`<SdPermissionProvider configuration={{ loadPermissions, onForbiden }}>
+      code={`<SdPermissionProvider configuration={{ loadPermissions, onForbidden }}>
   <SdPermissionGuard loading="Đang tải quyền…">
     <SdPermission permission="ORDER_UPDATE">
       <SdButton title="Sửa đơn" />

@@ -371,7 +371,7 @@ describe('Inline dates', () => {
   it('connects a custom top label and describes inline errors without a second editor', async () => {
     const user = userEvent.setup();
     const p = { label: 'Visit', renderLabel: (label?: string) => <span>{label} date</span>, required: true };
-    const { rerender } = render(<SdDate {...p} labelPlacement="top" />);
+    const { rerender } = render(<SdDate {...p} />);
     expect(box()).toHaveAccessibleName('Visit date');
     await user.click(screen.getByText('Visit date'));
     expect(box()).toHaveFocus();

@@ -1,6 +1,6 @@
 # Known differences
 
-React callbacks, render functions, refs and context replace Angular outputs, templates, queries and DI. Angular modules have no runtime role. Preserve the Angular layout, API and behavior. Follow [React control conventions](../conventions/react-controls.md) for Ant Design appearance, animation and interaction states. Field labels stay above ordinary editors. Legacy `labelPlacement` and `floatLabel` values remain accepted. The modal has no added accent divider and the drawer places its close control at the trailing edge. All other unported behavior remains open. Track per-feature omissions explicitly before advancing any baseline.
+React callbacks, render functions, refs and context replace Angular outputs, templates, queries and DI. Angular modules have no runtime role. Preserve the Angular layout, API and behavior. Follow [React control conventions](../conventions/react-controls.md) for Ant Design appearance, animation and interaction states. Field labels stay above ordinary editors. The modal has no added accent divider and the drawer places its close control at the trailing edge. All other unported behavior remains open. Track per-feature omissions explicitly before advancing any baseline.
 
 ## Core configuration and localization
 
@@ -40,7 +40,7 @@ The guides of [import](../../projects/sdcorejs-react/components/import-excel/sd-
 
 ## Sign-in, permissions, icons and saved views
 
-A provider with a `configuration` prop takes the place of each `provideSd…` function and injection token. Guards are components with `fallback` and `loading`, so they work with any router. `SdPermission` replaces `*sdPermission`. Permissions that finish loading after `reset` are dropped, and with several sources the `onForbiden` of the source that refused runs. The guides of [permissions](../../projects/sdcorejs-react/modules/permission/sd-permission.md#contract), [sign-in](../../projects/sdcorejs-react/modules/auth/sd-auth.md#contract), [Keycloak](../../projects/sdcorejs-react/modules/keycloak/sd-keycloak.md#contract), [icons](../../projects/sdcorejs-react/modules/icon/sd-icon.md#contract), [saved views](../../projects/sdcorejs-react/components/view-tabs/sd-view-tabs.md#contract) and the [ID inspector](../../projects/sdcorejs-react/components/autoid-inspector/sd-autoid-inspector.md#contract) list the rest.
+A provider with a `configuration` prop takes the place of each `provideSd…` function and injection token. Guards are components with `fallback` and `loading`, so they work with any router. `SdPermission` replaces `*sdPermission`. Permissions that finish loading after `reset` are dropped, and with several sources the `onForbidden` of the source that refused runs. The guides of [permissions](../../projects/sdcorejs-react/modules/permission/sd-permission.md#contract), [sign-in](../../projects/sdcorejs-react/modules/auth/sd-auth.md#contract), [Keycloak](../../projects/sdcorejs-react/modules/keycloak/sd-keycloak.md#contract), [icons](../../projects/sdcorejs-react/modules/icon/sd-icon.md#contract), [saved views](../../projects/sdcorejs-react/components/view-tabs/sd-view-tabs.md#contract) and the [ID inspector](../../projects/sdcorejs-react/components/autoid-inspector/sd-autoid-inspector.md#contract) list the rest.
 
 ## Tabs of the router
 
@@ -289,15 +289,38 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 
 ### Editable chips
 
-[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) uses native activation and focuses the mounted input. The preview and default static text use original rows. The existing renderView callback receives distinct chips. A refused draft stays separate from validation of the stored array. Use form.markAllAsTouched on submission. React owns controlled writes and reset. TypeScript deprecation annotations replace console warnings about legacy limits. Touch targets are larger. See the [reference checks](../../projects/sdcorejs-react/forms/chip/sd-chip.md#reference-checks).
+[SdChip](../../projects/sdcorejs-react/forms/chip/sd-chip.md) uses native activation and focuses the mounted input. The preview and default static text use original rows. The existing renderView callback receives distinct chips. A refused draft stays separate from validation of the stored array. Use form.markAllAsTouched on submission. React owns controlled writes and reset. Touch targets are larger. See the [reference checks](../../projects/sdcorejs-react/forms/chip/sd-chip.md#reference-checks).
 
 ### Multiple calendar days
 
-[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a readonly combobox, separate toggle and anchored native dialog. The registered model and normalized days are [distinct](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#form-values-and-parent-writes). The [period button](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#period-navigation) follows Material paging, with a Monday-first day grid and Shift as a second year shortcut. Localized day patterns have a [documented scope](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#formatting-and-comparison-evidence). The parent owns reset. Use form.markAllAsTouched on submission. The field focuses on mount, uses typed deprecation notices and skips invalid imports without logging them.
+[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a readonly combobox, separate toggle and anchored native dialog. The registered model and normalized days are [distinct](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#form-values-and-parent-writes). The [period button](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#period-navigation) follows Material paging, with a Monday-first day grid and Shift as a second year shortcut. Localized day patterns have a [documented scope](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#formatting-and-comparison-evidence). The parent owns reset. Use form.markAllAsTouched on submission. The field focuses on mount and skips invalid imports without logging them.
 
 ### Scan input
 
 React has no `sd-scan-input`. The component was ported and compared, then removed on 2026-12-22 on the owner's decision.
+
+### Names
+
+The owner settled these names on 2026-12-29, before 1.0.0.
+
+| Angular | React |
+| --- | --- |
+| `onForbiden` of the permission configuration | `onForbidden` |
+| `visibledColumns` of the table request | `visibleColumns` |
+| `download` of the PDF preview gives `{ filename }` | `onDownload` gives `{ fileName }`, as in the video preview |
+| `sdChange` of the checkbox, switch and radio group, and `model` of the checkbox, are `unknown` | `boolean` for the checkbox and switch, `SdRadioValue` for the radio group |
+
+React leaves out what Angular keeps for older code:
+
+| Angular | Use in React |
+| --- | --- |
+| `SdModalResizable` | `SdWindow` |
+| `min` and `max` of `SdChip` and `SdChipCalendar` | `minCount` and `maxCount` |
+| `autoCache` of `SdApiService` | `dedupe` |
+| `disableBackdropClose` of `SdConfirmService` | `enableBackdropClose`, with the opposite meaning |
+| `adaptLegacySdCacheCallbacks` | The callbacks of `ISdCacheConfiguration` |
+
+`labelPlacement` and `floatLabel` are absent too. A label always stands above its field.
 
 ### Form templates and filters
 

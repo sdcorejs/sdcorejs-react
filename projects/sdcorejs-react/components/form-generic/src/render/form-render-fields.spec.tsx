@@ -15,8 +15,8 @@ const catalog = (extra: Partial<SdFormGenericCatalog> = {}): SdFormGenericConfig
   ],
 });
 
-it('names each field by its label, above it or in it', async () => {
-  const view = show(
+it('names each field by the label above it', async () => {
+  show(
     schemaOf([
       text('email', {
         subtype: 'email',
@@ -33,8 +33,6 @@ it('names each field by its label, above it or in it', async () => {
   expect(screen.getByText('Work address')).toBeVisible();
   expect(field('AMOUNT')).toHaveAttribute('inputmode', 'numeric');
   expect(field('NOTE').tagName).toBe('TEXTAREA');
-  await view.set({ labelPlacement: 'float' });
-  expect(field(/EMAIL/)).toBeInTheDocument();
 });
 
 it('checks email, phone and url without a pattern of the form', async () => {

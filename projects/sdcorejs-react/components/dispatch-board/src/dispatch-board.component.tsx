@@ -26,7 +26,7 @@ import {
   SdScheduler,
   type SdSchedulerEvent,
   type SdSchedulerEventContext,
-  type SdSchedulerHandle,
+  type SdSchedulerRef,
   type SdSchedulerResource,
   type SdSchedulerResourceContext,
   type SdSchedulerView,
@@ -66,7 +66,7 @@ const COMPACT = 900;
 /** How long the text of the search rests before it goes to the data source. */
 const SEARCH_DELAY = 300;
 
-export interface SdDispatchBoardHandle {
+export interface SdDispatchBoardRef {
   /** Asks the data sources of the queue and of the scheduler again. */
   reload(): void;
   /** Starts to place a job, or stops with `null`. Answers whether something changed. */
@@ -79,7 +79,7 @@ export interface SdDispatchBoardHandle {
 
 export interface SdDispatchBoardProps<J = unknown, E = unknown, R = unknown> {
   /** Methods and state for code that is not in the render, such as an event handler. */
-  ref?: Ref<SdDispatchBoardHandle>;
+  ref?: Ref<SdDispatchBoardRef>;
   /** The rows of the scheduler, in this order. */
   resources: readonly SdSchedulerResource<R>[];
   /** Where jobs and events come from, and who decides. Another object loads again, so keep it stable. */
@@ -144,7 +144,7 @@ export function SdDispatchBoard<J = unknown, E = unknown, R = unknown>(props: Sd
   const confirm = useSdConfirm();
   const id = useId();
   const host = useRef<HTMLElement>(null);
-  const scheduler = useRef<SdSchedulerHandle>(null);
+  const scheduler = useRef<SdSchedulerRef>(null);
   const [session] = useState(() => new DispatchSession<J, E, R>());
   const state = useObserved(session.state);
   const page = useObserved(session.pages.state);

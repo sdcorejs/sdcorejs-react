@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, expectTypeOf } from 'vitest';
-import { SdCacheService, adaptLegacySdCacheCallbacks } from './index.js';
+import { SdCacheService } from './index.js';
 
 describe('SdCacheService', () => {
   it('distinguishes absence, defaults, null and stored undefined through release and removal', () => {
@@ -103,19 +103,5 @@ describe('SdCacheService', () => {
     expect(a.get()).toEqual({ rows: ['A'] });
     service.destroy();
     await expect(a.load(async () => result)).rejects.toThrow(/destroyed/);
-  });
-
-  it('guards narrow legacy callbacks', () => {
-    const set = vi.fn();
-    const config = adaptLegacySdCacheCallbacks({
-      matches: (key) => key === 'a',
-      isValue: (value): value is number => typeof value === 'number',
-      set,
-    });
-    config.set?.('b', { data: 1, createdOn: new Date(0) });
-    expect(set).not.toHaveBeenCalled();
-    expect(() => config.set?.('a', { data: '1', createdOn: new Date(0) })).toThrow(TypeError);
-    config.set?.('a', { data: 1, createdOn: new Date(0) });
-    expect(set).toHaveBeenCalledTimes(1);
   });
 });

@@ -22,7 +22,7 @@ The default transform trims whitespace. Override `chipTransform` to convert inpu
 
 ## Form behavior
 
-Pass `name` and `form` to register the array. Use `required` for empty lists. Nonempty lists honor `minCount` and `maxCount` ahead of the legacy min and max inputs. Required fields hide the clear button. A boolean or predicate in `removable` controls individual removal and clear. Setting `addable` to false still allows removal. Disabled, readonly and viewed modes prevent edits.
+Pass `name` and `form` to register the array. Use `required` for empty lists. Nonempty lists honor `minCount` and `maxCount`. Required fields hide the clear button. A boolean or predicate in `removable` controls individual removal and clear. Setting `addable` to false still allows removal. Disabled, readonly and viewed modes prevent edits.
 
 Focusing the editor or a chip expands the list. Tab to the overflow button and press Enter to expand it. On an empty draft Backspace or ArrowLeft focuses the last item. Move between items with arrow keys and press Delete or Backspace to remove. The ref exposes formControl, focus, add, remove and clear. A custom `renderView` receives the selected values.
 
@@ -59,7 +59,7 @@ The [v19 template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a1679
 | `sdViewDef` in edit mode | `renderPreview(items)` receives the full submitted list. Return named, noninteractive content for the native button. Click, Enter, Space or `ref.focus()` mounts and focuses the input. A disabled field prevents activation. |
 | `sdValue` or `sdViewDef` in viewed mode | The existing `renderView` receives distinct chips. It takes precedence over `renderPreview`, then the default text and optional safe hyperlink. Custom content owns its links. |
 | `sdLabel` or `sdLabelDef` | `renderLabel(label)` replaces the linked or viewed caption. Return noninteractive text or inline markup. |
-| `mat-label` | A separate linked label stays above the field, including with a draft, focus or displayed values. Legacy float flags have no visual effect. |
+| `mat-label` | A separate linked label stays above the field, including with a draft, focus or displayed values. |
 | `truncatedChips` | Measure overflow in the browser. Only clipped text gets a tooltip, placed in the provider root so the field cannot clip it. The chip's accessible name always contains the complete text. |
 
 ## Input attributes and sizing
@@ -67,7 +67,7 @@ The [v19 template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a1679
 | Reference | Contract |
 | --- | --- |
 | v19 boolean attributes on disabled, required, clearable, hideInlineError, addable and addOnBlur | Empty string and `"true"` enable the option. Null, false and `"false"` turn it off. Omitted addable and addOnBlur default to true. Other flags default to false. |
-| Nullable values | Missing size defaults to md. A null removal policy allows removal. A null limit uses its legacy fallback. |
+| Nullable values | Missing size defaults to md. A null removal policy allows removal. A null limit sets no limit. |
 | A5 and A8 validation | Touched controls and refused drafts connect the error to the input. Hidden errors retain a visible error indicator and accessible text. |
 | [C1–C4 scale](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/chip/src/chip.visual.spec.ts) | React uses the SD scale of 28, 36 and 44 px for sm, md and lg on one desktop line. Chip heights are 20, 24 and 28 px. Text sizes are 12, 13 and 14 px. Clear actions occupy 24 × 24, 28 × 28 and 32 × 32 px. Coarse pointers get larger targets. |
 
@@ -77,6 +77,6 @@ An isolated Angular 19.2.21 TestBed loaded the pinned component, template, contr
 
 All 1,800 combinations matched on the presence of the editor, disabled and readonly state, placeholder, visible chip text, overflow count, clear action identifier, size and input data attributes. The matrix crossed three view modes, six disabled values, five lists, four required values and five addable values. Size, folding and clearability varied across those cases. The separate Angular lifecycle probe verified registration, guarded removal, three ordered model and change pairs, parent reset, validation, rename and disposal. This exercise compares specific observable values. It does not compile or certify the upstream package.
 
-The React ref exposes `inputId`, `autoId`, `isViewed`, `chips` and `formControl` alongside the editor methods. Access these snapshots through `ref.current` after a render. Call `form.markAllAsTouched()` when submitting. Angular component template handlers, Material controls and their timers are internal to that renderer. React uses the native input, form API and current layout instead. The legacy limit props carry TypeScript deprecation notices. Coarse pointer sizing is deliberate. The [browser cases](../../../../e2e/showcase.spec.ts) measure the default theme with desktop and touch viewports. The [unit cases](src/chip.component.spec.tsx) also check live language changes for all five supplied locales.
+The React ref exposes `inputId`, `autoId`, `isViewed`, `chips` and `formControl` alongside the editor methods. Access these snapshots through `ref.current` after a render. Call `form.markAllAsTouched()` when submitting. Angular component template handlers, Material controls and their timers are internal to that renderer. React uses the native input, form API and current layout instead. Coarse pointer sizing is deliberate. The [browser cases](../../../../e2e/showcase.spec.ts) measure the default theme with desktop and touch viewports. The [unit cases](src/chip.component.spec.tsx) also check live language changes for all five supplied locales.
 
 When an outside action takes focus, the field still commits on blur. To keep the action under the pointer, the editor waits until release or cancellation to restore a shorter custom preview. This also covers compatibility mouse events after a touch tap. Keyboard navigation restores the preview immediately.

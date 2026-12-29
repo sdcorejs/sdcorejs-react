@@ -65,7 +65,6 @@ import { provideSdPatterns, SD_PATTERN_ROUTES } from '@sdcorejs/angular/modules/
 import * as pipes from '@sdcorejs/angular/pipes';
 import { SD_API_CONFIGURATION, SdApiService, SdHttpInterceptor } from '@sdcorejs/angular/services/api';
 import {
-  adaptLegacySdCacheCallbacks,
   SD_CACHE_CONFIGURATION,
   SD_CACHE_DEFAULT_MAX_MEMORY_ENTRIES,
   SdCacheService,
@@ -219,7 +218,7 @@ void bootstrapApplication(App, {
       KO_MESSAGES: I18N_MESSAGES.ko,
       ZH_MESSAGES: I18N_MESSAGES.zh,
       isSdTaskTerminal,
-      ...{ adaptLegacySdCacheCallbacks, SD_CACHE_DEFAULT_MAX_MEMORY_ENTRIES },
+      SD_CACHE_DEFAULT_MAX_MEMORY_ENTRIES,
       ...{ SD_VIEWPORT_DEFAULT_BREAKPOINTS, sdNormalizeViewportBreakpoints },
       ...{ createSdUnsavedChangesCloseGuard, sdSerializeDataValue },
       ...contracts,

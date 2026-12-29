@@ -42,7 +42,6 @@ Both components need `SdServicesProvider`. The builder fills the height of its p
 | `variables`            | –       | Values for conditions, parameters and links that are not fields.                               |
 | `viewed`               | `false` | Shows the values as text. Buttons are hidden, unless they have `showWhenViewed`.               |
 | `breakpoint`           | –       | Forces a layout. By default the width of the form decides, not the width of the screen.        |
-| `labelPlacement`       | `'top'` | `'float'` puts the label on the border of the field.                                           |
 | `keys`                 | –       | Shows only the fields with these keys, without texts and buttons.                              |
 | `form`                 | –       | An `SdForm` of your own, to read the state of the fields or to add fields beside the form.     |
 | `activePageId`         | –       | The page to show. Linear steps can refuse it.                                                  |

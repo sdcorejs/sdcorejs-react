@@ -35,7 +35,7 @@ export interface SdSwitchProps extends Pick<
   /** Shows an icon instead of the message under the field. */
   hideInlineError?: FieldFlag;
   /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
-  onModelChange?: (value: boolean | null | undefined) => void;
+  onModelChange?: (value: boolean) => void;
   /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
-  onSdChange?: (value: unknown) => void;
+  onSdChange?: (value: boolean) => void;
 }

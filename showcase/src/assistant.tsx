@@ -7,7 +7,7 @@ import {
   SdAiChatProvider,
   SdAiDraftField,
   type SdAiChatAdapter,
-  type SdAiChatHandle,
+  type SdAiChatRef,
   type SdAiContext,
   type SdAiLayout,
   type SdAiMentionItem,
@@ -209,7 +209,7 @@ export function AiChatPage() {
   );
 }
 function AiChatDemo({ onReset }: { onReset: () => void }) {
-  const chat = useRef<SdAiChatHandle>(null);
+  const chat = useRef<SdAiChatRef>(null);
   const [adapter] = useState(sampleBackend);
   const [layout, setLayout] = useState<(typeof layouts)[number]>('panel');
   const [offline, setOffline] = useState(false);

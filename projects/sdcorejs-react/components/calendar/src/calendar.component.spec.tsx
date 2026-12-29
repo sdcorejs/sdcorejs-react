@@ -9,7 +9,7 @@ import {
   type ISdCalendarConfiguration,
   type SdCalendarCreateArgs,
   type SdCalendarEvent,
-  type SdCalendarHandle,
+  type SdCalendarRef,
   type SdCalendarLoadArgs,
   type SdCalendarMoveRequest,
   type SdCalendarOption,
@@ -44,7 +44,7 @@ const calendarOption = (more: Partial<SdCalendarOption<Room>> = {}): SdCalendarO
 async function show(props: Props = {}, configuration?: ISdCalendarConfiguration, width = 960) {
   const layout = fakeLayout(width);
   const option = props.option ?? calendarOption();
-  const ref = createRef<SdCalendarHandle>();
+  const ref = createRef<SdCalendarRef>();
   const element = (more: Props) => (
     <SdCoreProvider configuration={{ language: 'en', timeZone: 'Asia/Ho_Chi_Minh' }}>
       <SD_CALENDAR_CONFIGURATION value={configuration ?? null}>

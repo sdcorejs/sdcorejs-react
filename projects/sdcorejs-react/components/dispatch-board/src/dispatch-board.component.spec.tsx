@@ -11,7 +11,7 @@ import { deferred, press, release } from '../../calendar/src/calendar.testing.js
 import { NOW, fakeLayout, row, spot, track } from '../../scheduler/src/scheduler.testing.js';
 import {
   SdDispatchBoard,
-  type SdDispatchBoardHandle,
+  type SdDispatchBoardRef,
   type SdDispatchBoardProps,
   type SdDispatchOption,
   type SdDispatchQueueLoadArgs,
@@ -42,7 +42,7 @@ const plain = (more: Omit<Partial<Option>, 'dataSource'> = {}) => ({
 
 async function show(props: Props = {}, width = 1122, strict = false) {
   const layout = fakeLayout(width);
-  const ref = createRef<SdDispatchBoardHandle>();
+  const ref = createRef<SdDispatchBoardRef>();
   const spies = {
     ...{ onSelect: vi.fn(), onPlacementChange: vi.fn(), onAssigned: vi.fn(), onAssignError: vi.fn() },
     ...{ onUnassigned: vi.fn(), onLoadError: vi.fn() },

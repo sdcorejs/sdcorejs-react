@@ -4,7 +4,7 @@ Match the layout, API and behavior of the Angular v19 reference. Ant Design supp
 
 | Contract | React presentation | Check in the running showcase |
 | --- | --- | --- |
-| Field names, required state, validation and focus | One linked label above each ordinary editor. Explicit placeholders stay inside. Legacy `labelPlacement` and `floatLabel` are accepted for compatibility. Compact inline editors retain an accessible name. | Click the label, Tab, type, clear and blur. Check empty, filled and invalid fields for overlap or movement. |
+| Field names, required state, validation and focus | One linked label above each ordinary editor. Explicit placeholders stay inside. Compact inline editors retain an accessible name. | Click the label, Tab, type, clear and blur. Check empty, filled and invalid fields for overlap or movement. |
 | Button actions, type, color, size, loading and disabled | Use the SD heights, radius and solid, tint and ink roles for every color. Keep every icon inside the hit target. | Check the default, hover, pointer down, keyboard focus, loading and disabled states, including icon-only and menu triggers. |
 | Operators and table filters | Keep operator, arrow, value and clear action distinct. Give the focused editor one indicator around its control. | Open, choose, type, clear and Tab through adjacent controls. Check long Vietnamese text and narrow columns. Inspect tooltip contrast and label visibility while the tooltip is open. |
 | Modal and drawer dismissal, title and content | Align the close action to the trailing edge. Use the Ant header without an added accent rule. | Open with the keyboard, dismiss by close and Escape, and check focus returns to the trigger. |

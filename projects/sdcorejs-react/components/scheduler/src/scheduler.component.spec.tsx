@@ -9,7 +9,7 @@ import {
   SdScheduler,
   type SdSchedulerCreateArgs,
   type SdSchedulerEvent,
-  type SdSchedulerHandle,
+  type SdSchedulerRef,
   type SdSchedulerLoadArgs,
   type SdSchedulerMoveRequest,
   type SdSchedulerOption,
@@ -41,7 +41,7 @@ const plain = (more: Partial<Option> = {}): Option => ({ dataSource: source(), .
 async function show(props: Props = {}, configuration?: ISdCalendarConfiguration, width = 1122) {
   const layout = fakeLayout(width);
   const given = { option: plain(), resources: rooms(), ...props };
-  const ref = createRef<SdSchedulerHandle>();
+  const ref = createRef<SdSchedulerRef>();
   const element = (more: Props) => (
     <SdCoreProvider configuration={{ language: 'en', timeZone: 'Asia/Ho_Chi_Minh' }}>
       <SD_CALENDAR_CONFIGURATION value={configuration ?? null}>

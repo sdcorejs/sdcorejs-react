@@ -191,7 +191,7 @@ export function ConfirmDialog({ request }: { request: ConfirmRequest }) {
       width={option.width || (actions ? '480px' : '440px')}
       modalClass={sheet ? 'sd-confirm sd-confirm--sheet' : 'sd-confirm'}
       hideClose
-      enableBackdropClose={option.enableBackdropClose ?? option.disableBackdropClose === false}
+      enableBackdropClose={option.enableBackdropClose ?? false}
       closeOnNavigation={option.closeOnNavigation}
       initialFocusRef={first}
       title={

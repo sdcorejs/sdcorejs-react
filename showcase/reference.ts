@@ -140,20 +140,11 @@ export function reference(): { metadata: Metadata; types: Types } {
     return known;
   };
 
-  /** Five components call the type of their ref a handle. Other handles, such as `SdTabHandle`, are no refs. */
-  const handles = new Set(
-    [...exported].flatMap(([symbol, name]) => {
-      const ref = name.endsWith('Props') && checker.getDeclaredTypeOfSymbol(symbol).getProperty('ref');
-      const handle = name.replace(/Props$/, 'Handle');
-      return ref && new RegExp(`\\b${handle}\\b`).test(typeOf(ref)) ? [handle] : [];
-    }),
-  );
-
   const api: Metadata['api'] = {};
   const uses: Types['uses'] = {};
   const kinds: Types['kinds'] = {};
   for (const [symbol, name] of exported) {
-    if (!/^Sd\w+(Props|Ref)$/.test(name) && !handles.has(name)) continue;
+    if (!/^Sd\w+(Props|Ref)$/.test(name)) continue;
     api[name] = members(checker.getDeclaredTypeOfSymbol(symbol), name.endsWith('Props'));
     // A type of another folder has its own page, which lists what that type names in turn.
     const home = folder(symbol);
@@ -166,9 +157,7 @@ export function reference(): { metadata: Metadata; types: Types } {
     };
     for (const type of seen) if (type === symbol || folder(type) === home) next(type).forEach(add);
     seen.delete(symbol);
-    uses[name] = [...seen]
-      .map((type) => exported.get(type)!)
-      .filter((used) => !/(Props|Ref)$/.test(used) && !handles.has(used));
+    uses[name] = [...seen].map((type) => exported.get(type)!).filter((used) => !/(Props|Ref)$/.test(used));
     for (const type of seen) kinds[exported.get(type)!] ??= kind(type);
   }
   function kind(symbol: ts.Symbol): Kind {

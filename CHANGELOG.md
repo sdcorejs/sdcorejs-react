@@ -17,6 +17,10 @@ Breaking changes since `1.0.0-beta.0`, the only earlier version on npm:
 - **Table**: `data-autoid` of a filter under a column title is `…-inline-<field>`, and of the filter icon `…-filter-trigger-<field>`, as in Angular. Both were `…-filter-<field>`. Update tests that use them. `SdTableColumn` can be a group now. Use `SdTableColumnNormal` where your code reads `cell`, `width` or `filter` of a column.
 - **Table cells**: an empty cell shows `--`, and a boolean column a green or red badge, as in Angular.
 - **Table while it reads**: the rows of the last read stay on screen, marked with `aria-busy`, until the next ones are here. Before, a loading text took their place. Phone cards use a filter sheet in place of the query bar, so `filter.queryBar` does not change phones any more.
+- **`request.visibledColumns`** of the table loader is now `request.visibleColumns`.
+- **What was deprecated in the beta is gone.** `SdModalResizable`, with its entry point and the texts `core.component.modal-resizable.*`: use `SdWindow`. `min` and `max` of `SdChip` and `SdChipCalendar`: use `minCount` and `maxCount`. `autoCache` of `SdApiService`: use `dedupe`. `disableBackdropClose` of `SdConfirmService`: use `enableBackdropClose`, which has the opposite meaning. `adaptLegacySdCacheCallbacks` and `SdLegacyCacheCallbacks`: use the callbacks of `ISdCacheConfiguration`.
+- **`labelPlacement`, `floatLabel` and `SdLabelPlacement`** are gone. They had no effect. A label always stands above its field.
+- **Types of events**: `SdCheckbox` and `SdSwitch` give a `boolean` in `onModelChange` and `onSdChange`, and `SdRadio` an `SdRadioValue` in `onSdChange`. A handler that takes `unknown` still fits.
 
 Added to `SdTable` since `1.0.0-beta.0`, ported from Angular `085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144`. See [sd-table.md](projects/sdcorejs-react/components/table/sd-table.md).
 
@@ -150,7 +154,7 @@ Added:
 - `aria-label` for every component that had `ariaLabel`, and for `SdButton`, `SdBadgePicker`, `SdUploadFile`, `SdTimeRange` and `SdDateRange`. Before, TypeScript accepted it and nothing happened. `ariaLabel` keeps working.
 - `unfinished` and `onReset` of `useSdFormControl`, for fields of your own that write text before they have a value.
 - The color tokens `black` and `black-contrast`.
-- `SdView`, `SdSection`, `SdBreadcrumb`, `SdTabGroup`, `SdStepper`, `SdSplitter`, `SdAnchor`, `SdQuickAction`, `SdJobProgress` and `SdWindow`. `SdModalResizable` is the earlier name of `SdWindow` and is deprecated.
+- `SdView`, `SdSection`, `SdBreadcrumb`, `SdTabGroup`, `SdStepper`, `SdSplitter`, `SdAnchor`, `SdQuickAction`, `SdJobProgress` and `SdWindow`.
 - `SdNotifyService`, `SdConfirmService`, `SdViewportService` and `SdUnsavedChangesService`, each with a hook. `SdServicesProvider` shows their messages and questions. Put it inside `SdCoreProvider`. An inner provider shares these four services with the outer one.
 - `SdTooltip`, `SdHoverCopy`, `SdHref`, `SdScroll`, `SdDesktop` and `SdMobile` from `@sdcorejs/react/directives`.
 - Format functions, `useSdFormat`, `sdSafeHtml` and `SdTimeDifferent` from `@sdcorejs/react/pipes`.

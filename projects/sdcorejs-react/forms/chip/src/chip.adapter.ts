@@ -17,7 +17,7 @@ export function appendChips(
 ) {
   const { chipValidator } = props;
   const chipTransform = props.chipTransform ?? ((raw: string) => raw.trim());
-  const max = props.maxCount ?? props.max ?? 0;
+  const max = props.maxCount ?? 0;
   const next = [...values];
   // Compare by text, but keep the first original key for a single duplicate highlight.
   const seen = new Map<string, SdChipValue>();

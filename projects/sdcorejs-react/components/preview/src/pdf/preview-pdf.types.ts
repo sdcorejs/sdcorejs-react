@@ -119,7 +119,7 @@ export interface SdPreviewPdfProps {
   onLoaded?: (event: PdfLoadEvent) => void;
   onPageChange?: (page: number) => void;
   onZoomChange?: (zoom: number) => void;
-  onDownload?: (event: { filename: string }) => void;
+  onDownload?: (event: { fileName: string }) => void;
   /** The data could not be loaded. */
   onLoadError?: (event: PdfErrorEvent) => void;
   onSearchChange?: (event: PdfSearchEvent) => void;

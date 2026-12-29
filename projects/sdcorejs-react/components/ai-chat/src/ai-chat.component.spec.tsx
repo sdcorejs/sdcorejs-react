@@ -8,7 +8,7 @@ import {
   SdAiChat,
   SdAiChatProvider,
   SdAiDraftField,
-  type SdAiChatHandle,
+  type SdAiChatRef,
   type SdAiChatProps,
   type SdAiChatProviderProps,
   type SdAiMentionItem,
@@ -377,7 +377,7 @@ describe('SdAiChat', () => {
     });
 
     it('hears from the page through the ref', async () => {
-      const ref = createRef<SdAiChatHandle>();
+      const ref = createRef<SdAiChatRef>();
       const onUndo = vi.fn<NonNullable<SdAiChatProps['onUndo']>>(({ complete }) => complete(true));
       show({ ref, onUndo, onApply: ({ complete }) => complete(true) });
       ask();
@@ -459,7 +459,7 @@ describe('SdAiChat', () => {
   });
 
   it('closes the text field at a limit until there is more', async () => {
-    const ref = createRef<SdAiChatHandle>();
+    const ref = createRef<SdAiChatRef>();
     const onLimitAction = vi.fn<NonNullable<SdAiChatProps['onLimitAction']>>(({ complete }) =>
       complete(Promise.resolve(true)),
     );

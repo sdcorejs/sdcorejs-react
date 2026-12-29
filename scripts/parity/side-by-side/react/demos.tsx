@@ -501,17 +501,6 @@ const demos: Record<string, (props: Props) => React.ReactNode> = {
       </lib.SdWindow>
     </>
   ),
-  resizable: (p) => (
-    <lib.SdModalResizable
-      ref={ref as unknown as React.Ref<lib.SdWindowRef>}
-      title={p.title}
-      onClosed={() => on('closed')}
-    >
-      <label>
-        Tên <input />
-      </label>
-    </lib.SdModalResizable>
-  ),
   button: (p) => (
     <>
       <form

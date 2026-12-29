@@ -64,6 +64,6 @@ export interface SdRadioProps<T extends object = object> extends Pick<
   /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
   onModelChange?: (value: SdRadioValue) => void;
   /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
-  onSdChange?: (value: unknown) => void;
+  onSdChange?: (value: SdRadioValue) => void;
   onSelection?: (event: SdRadioSelection<T>) => void;
 }

@@ -19,7 +19,7 @@ export interface ISdPermissionConfiguration {
   /** The permission codes of the current user, for example `['ORDER_VIEW', 'ORDER_UPDATE']`. */
   readonly loadPermissions: () => MaybeAsync<readonly string[]>;
   /** Runs when a guard refuses a page for lack of permission. Usually opens the "forbidden" page. */
-  readonly onForbiden?: () => void;
+  readonly onForbidden?: () => void;
   /** The current access token, for `getToken` and `readUnverifiedTokenClaims`. */
   readonly getToken?: () => MaybeAsync<string | null | undefined>;
   /**

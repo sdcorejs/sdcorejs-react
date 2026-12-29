@@ -88,7 +88,7 @@ it('submits a single consistent registry and resets touch and controlled values 
   expect(screen.getByRole('checkbox')).not.toBeChecked();
 });
 
-it('inherits the form appearance unless the field overrides it and keeps top labels independent', () => {
+it('inherits the form appearance unless the field overrides it and keeps the label above', () => {
   function Demo({ fill, override }: { fill: boolean; override?: 'fill' | 'outline' }) {
     const form = useSdForm({ appearance: fill ? 'fill' : undefined });
     return (
@@ -97,7 +97,6 @@ it('inherits the form appearance unless the field overrides it and keeps top lab
         name="street"
         form={form}
         appearance={override}
-        labelPlacement={override ? 'top' : undefined}
         helperText="House and street"
         model=""
       />

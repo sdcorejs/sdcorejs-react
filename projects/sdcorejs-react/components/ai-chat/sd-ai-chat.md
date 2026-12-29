@@ -112,7 +112,7 @@ A `proposal` has changes with `key`, `label`, `from` and `to`. The user ticks th
 Mark a field of the page with `SdAiDraftField` as long as it holds a draft from the chat. Its button takes back the whole proposal that the value came from:
 
 ```tsx
-const chat = useRef<SdAiChatHandle>(null);
+const chat = useRef<SdAiChatRef>(null);
 
 <SdAiDraftField used={drafts.has('amount')} onUndo={() => chat.current?.undoDraftField('amount')}>
   <SdInputNumber label="Amount" model={amount} onModelChange={setAmount} />

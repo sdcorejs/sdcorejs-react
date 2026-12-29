@@ -12,7 +12,7 @@ import type {
   SdSchedulerCreateArgs,
   SdSchedulerCreateContext,
   SdSchedulerEvent,
-  SdSchedulerHandle,
+  SdSchedulerRef,
   SdSchedulerLoadArgs,
   SdSchedulerMoveRequest,
   SdSchedulerResource,
@@ -86,7 +86,7 @@ export interface DispatchFacts<J, E, R> {
   readonly t: CalendarText;
   readonly formats: SdCalendarFormats;
   readonly confirm: SdConfirmService['confirm'];
-  readonly scheduler: RefObject<SdSchedulerHandle | null>;
+  readonly scheduler: RefObject<SdSchedulerRef | null>;
   readonly onSelect: ((selected: SdDispatchSelect<J, E>) => void) | undefined;
   readonly onPlacementChange: ((job: SdDispatchJob<J> | null) => void) | undefined;
   readonly onAssigned: ((assigned: SdDispatchAssigned<J>) => void) | undefined;

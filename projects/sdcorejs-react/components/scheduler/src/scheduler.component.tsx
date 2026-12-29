@@ -74,7 +74,7 @@ const ALL_VIEWS: readonly SdSchedulerView[] = ['day', 'week', 'month'];
 const CELL_VIEWS: readonly SdSchedulerCellView[] = ['week', 'month'];
 const HOURS = Array.from({ length: 24 }, (_, hour) => hour * 60);
 
-export interface SdSchedulerHandle {
+export interface SdSchedulerRef {
   /** Asks the data source again for the days on screen. A move that waits is cancelled. */
   reload(): void;
   /**
@@ -96,7 +96,7 @@ export interface SdSchedulerHandle {
 
 export interface SdSchedulerProps<T = unknown, R = unknown> {
   /** Methods and state for code that is not in the render, such as an event handler. */
-  ref?: Ref<SdSchedulerHandle>;
+  ref?: Ref<SdSchedulerRef>;
   /** Where the events come from, and what the user may do. Another object loads again, so keep it stable. */
   option: SdSchedulerOption<T, R>;
   /** The rows, in this order. Another list of ids loads again. */

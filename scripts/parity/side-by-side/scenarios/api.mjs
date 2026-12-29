@@ -136,12 +136,6 @@ export const scenarios = {
         () => api.post(url({ ms: 30, k: 7 }), { b: 2, a: 1 }, { dedupe: true }),
       ),
     );
-    await count('autoCache', () =>
-      both(
-        () => api.post(url({ ms: 30, k: 8 }), 1, { autoCache: true }),
-        () => api.post(url({ ms: 30, k: 8 }), 1, { autoCache: true }),
-      ),
-    );
     await count('dedupe false', () =>
       both(
         () => api.get(url({ ms: 30, k: 9 }), { dedupe: false }),

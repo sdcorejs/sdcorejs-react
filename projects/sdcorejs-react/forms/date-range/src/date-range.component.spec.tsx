@@ -326,7 +326,7 @@ it('raises empty endpoint labels on request and links a single hidden error to b
   const error = screen.getByRole('alert');
   expect(error).toHaveClass('sd-input__hidden');
   for (const field of inputs) expect(field).toHaveAccessibleDescription(error.textContent!);
-  rerender(<SdDateRange required label="Period" floatLabel="always" model={{ from: '2026/03/07' }} />);
+  rerender(<SdDateRange required label="Period" model={{ from: '2026/03/07' }} />);
   for (const field of inputs) expect(field.closest('[data-raised],[data-floating]')).toBeNull();
   expect(screen.queryByRole('button', { name: 'Xóa khoảng ngày' })).toBeNull();
 });

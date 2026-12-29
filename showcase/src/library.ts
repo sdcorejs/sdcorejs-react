@@ -94,7 +94,7 @@ export const guides: Readonly<Record<string, readonly string[]>> = {
   'avatar-group': ['components/avatar/sd-avatar.md'],
   'badge-picker': ['components/badge/sd-badge-picker.md'],
   'card-group': ['components/card/sd-card.md'],
-  modal: ['components/modal/sd-modal.md', 'components/modal-resizable/sd-modal-resizable.md'],
+  modal: ['components/modal/sd-modal.md'],
   editor: ['components/editor/sd-editor.md', 'components/editor-engine/sd-editor-engine.md'],
   'preview-pdf': ['components/preview/sd-preview.md'],
   'preview-image': ['components/preview/sd-preview.md'],

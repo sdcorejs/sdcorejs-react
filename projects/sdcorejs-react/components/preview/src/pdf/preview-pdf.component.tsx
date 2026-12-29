@@ -274,7 +274,7 @@ export function SdPreviewPdf({
   const raw = bytesOf(given);
   const file = given instanceof File ? given.name : nameInUrl(urlOf(given));
   const name = title || pdf?.served || file || pdf?.meta.title || text('title');
-  function filename() {
+  function fileName() {
     const own = [pdf?.served, file].find(isPdfName);
     if (own) return own;
     const base = (title || pdf?.meta.title || 'document').replace(/[\\/:*?"<>|]+/g, '-').trim();
@@ -285,7 +285,7 @@ export function SdPreviewPdf({
   async function download(): Promise<boolean> {
     if (!downloadable) return false;
     const url = plainUrl(given);
-    const saved = filename();
+    const saved = fileName();
     try {
       if (pdf) SdUtilities.download(new File([await asBlob()], saved, { type: 'application/pdf' }), saved);
       else if (raw) SdUtilities.download(new File([raw], saved), saved);
@@ -295,7 +295,7 @@ export function SdPreviewPdf({
       console.error('[SdPreviewPdf] The file could not be saved.', error);
       return false;
     }
-    onDownload?.({ filename: saved });
+    onDownload?.({ fileName: saved });
     return true;
   }
   function openInNewTab(): boolean {

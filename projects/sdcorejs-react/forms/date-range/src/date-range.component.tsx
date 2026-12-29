@@ -53,7 +53,6 @@ export interface SdDateRangeProps extends Pick<
   | 'size'
   | 'label'
   | 'helperText'
-  | 'floatLabel'
   | 'renderLabel'
   | 'operators'
   | 'operator'

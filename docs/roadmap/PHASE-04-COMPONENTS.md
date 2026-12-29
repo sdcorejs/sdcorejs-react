@@ -25,7 +25,7 @@ Requires P03. Inspect components, modules/icon at the [inventory revision](../pa
 - P04-013 — Port and verify components/inform
 - P04-014 — Port and verify components/job-progress
 - P04-015 — Port and verify components/modal
-- P04-016 — Port and verify components/modal-resizable
+- P04-016 — Port and verify components/modal-resizable (ported, then removed on 2026-12-29 on the owner's decision)
 - P04-017 — Port and verify components/operator
 - P04-018 — Port and verify components/quick-action
 - P04-019 — Port and verify components/section
