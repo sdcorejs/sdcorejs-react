@@ -120,8 +120,8 @@ it('decides about routes', async () => {
   const portal = vi.fn();
   const crm = vi.fn();
   const service = new SdPermissionService([
-    { loadPermissions: () => ['A'], onForbiden: portal },
-    { key: 'crm', loadPermissions: () => [], onForbiden: crm },
+    { loadPermissions: () => ['A'], onForbidden: portal },
+    { key: 'crm', loadPermissions: () => [], onForbidden: crm },
     { key: 'hr', loadPermissions: () => [] },
   ]);
   expect(await service.canActivate()).toBe(true);
@@ -193,9 +193,9 @@ it('shows a part of the page to users with the permission', async () => {
 
 it('guards a page', async () => {
   const codes = deferred<string[]>();
-  const onForbiden = vi.fn();
+  const onForbidden = vi.fn();
   const loadPermissions = vi.fn(() => codes.promise);
-  const service = new SdPermissionService({ loadPermissions, onForbiden });
+  const service = new SdPermissionService({ loadPermissions, onForbidden });
   const view = (permission: string) => (
     <StrictMode>
       <SdPermissionProvider service={service}>
@@ -213,10 +213,10 @@ it('guards a page', async () => {
   });
   await waitFor(() => expect(container).toHaveTextContent('Orders'));
   expect(loadPermissions).toHaveBeenCalledOnce();
-  expect(onForbiden).not.toHaveBeenCalled();
+  expect(onForbidden).not.toHaveBeenCalled();
   rerender(view('ORDER_EDIT'));
   expect(container).toHaveTextContent('Forbidden');
-  expect(onForbiden).toHaveBeenCalled();
+  expect(onForbidden).toHaveBeenCalled();
 });
 
 it('only loads without a permission, and refuses a forgotten one', async () => {

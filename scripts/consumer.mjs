@@ -90,14 +90,11 @@ try {
  }
  // @ts-expect-error day-only text is not a serialization strategy
  export const invalidStrategy:SdTemporalValueTransform='yyyy/MM/dd'
- import { sdViewedTransform, sdViewedInline, sdFormControlState, SdInlineErrorValidator, HandleSdCustomValidator, type SdViewedInlineApi, type SdFormControl, type SdFormControlSnapshot, type SdSearch, type SdSearchReq, type SdSelectionData, type ISdFormConfiguration, type SdLabelPlacement } from '@sdcorejs/react/forms/models'
+ import { sdViewedTransform, sdViewedInline, sdFormControlState, SdInlineErrorValidator, HandleSdCustomValidator, type SdViewedInlineApi, type SdFormControl, type SdFormControlSnapshot, type SdSearch, type SdSearchReq, type SdSelectionData, type ISdFormConfiguration } from '@sdcorejs/react/forms/models'
  import type { SdSearch as SelectSearch, SdSearchReq as SelectReq, SdSelectionData as SelectData } from '@sdcorejs/react/forms/select'
  export const layout:ISdFormConfiguration={appearance:'fill'}
- export const placement:SdLabelPlacement='top'
  // @ts-expect-error use the SD appearance names
  export const invalidLayout:ISdFormConfiguration={appearance:'outlined'}
- // @ts-expect-error labels belong above or inside the field
- export const invalidPlacement:SdLabelPlacement='left'
  export const view:SdViewedInlineApi=sdViewedInline(sdViewedTransform('inline'),()=>{},false)
  export function snapshot(field:SdFormControl<number>):SdFormControlSnapshot<number|null>{return sdFormControlState(field)}
  export const rejected=SdInlineErrorValidator({value:0})
@@ -124,6 +121,12 @@ try {
  export const checkboxSize = <SdCheckbox size="xs" />
  // @ts-expect-error checkbox validation uses inlineError
  export const requiredCheckbox = <SdCheckbox required />
+ import { SdSwitch } from '@sdcorejs/react/forms/switch'
+ export const Choices = ({set,pick}:{set:(on:boolean)=>void,pick:(value:SdRadioValue)=>void}) => <>
+  <SdCheckbox onModelChange={set} onSdChange={set} />
+  <SdSwitch onModelChange={set} onSdChange={set} />
+  <SdRadio items={[{id:1,title:'One'}]} valueField="id" displayField="title" onSdChange={pick} />
+ </>
  type CityRow = { id: number, name: string }
  export const Lookup = () => <SdAutocomplete<CityRow> model={0} items={[{id:0,name:'Đà Nẵng'}]}
    valueField="id" displayField="name" onSelection={event=>event.selectedItem?.name.trim()}
@@ -233,7 +236,7 @@ try {
  // @ts-expect-error a missing nested path is not a field
  export const badField = <SdTreeSelect<Team,number> displayField="meta.missing"/>
  import { SdDateRange, type SdDateRangeValue, type SdDateRangeRef } from '@sdcorejs/react/forms/date-range'
- export const InlinePeriod = () => <SdDateRange viewed="inline" model={{from:'2026/03/07'}} renderView={(value,text)=>value?.to ? text : 'Open range'} floatLabel="always" />
+ export const InlinePeriod = () => <SdDateRange viewed="inline" model={{from:'2026/03/07'}} renderView={(value,text)=>value?.to ? text : 'Open range'} />
  const period: SdDateRangeValue = {from:'2026/03/07',to:'2026/03/09'}
  export const Period = () => <SdDateRange model={period} operators={['BETWEEN','NULL']} operator="BETWEEN" onOperatorChange={op=>op?.toLowerCase()} onModelChange={v=>v.from?.trim()} ref={(r:SdDateRangeRef|null)=>{r?.formControl.value?.to?.getFullYear();if (r?.isOpen) r.close(true)}} onSdChange={v=>v?.to?.trim()} />
  // @ts-expect-error Date range model endpoints must be strings or null
@@ -269,10 +272,10 @@ try {
  import { SdTimeline, type SdTimelineItem, type SdTimelineOption, type SdTimelineRef } from '@sdcorejs/react/components/timeline'
  import { SdOrgChart, type SdOrgChartItem } from '@sdcorejs/react/components/org-chart'
  import { SD_MAP_PANEL_ADAPTER, SdMapPanel, type SdMapPanelAdapter, type SdMapPanelItem } from '@sdcorejs/react/components/map-panel'
- import { SD_CALENDAR_CONFIGURATION, SdCalendar, type SdCalendarHandle, type SdCalendarOption } from '@sdcorejs/react/components/calendar'
+ import { SD_CALENDAR_CONFIGURATION, SdCalendar, type SdCalendarRef, type SdCalendarOption } from '@sdcorejs/react/components/calendar'
  import { SdScheduler, type SdSchedulerEvent, type SdSchedulerOption, type SdSchedulerResource } from '@sdcorejs/react/components/scheduler'
- import { SdDispatchBoard, type SdDispatchBoardHandle, type SdDispatchOption } from '@sdcorejs/react/components/dispatch-board'
- import { SdKanban, type SdKanbanHandle, type SdKanbanOption } from '@sdcorejs/react/components/kanban'
+ import { SdDispatchBoard, type SdDispatchBoardRef, type SdDispatchOption } from '@sdcorejs/react/components/dispatch-board'
+ import { SdKanban, type SdKanbanRef, type SdKanbanOption } from '@sdcorejs/react/components/kanban'
  import { SdAuditDiff, sdBuildAuditDiff, type SdAuditDiffOptions } from '@sdcorejs/react/components/audit-diff'
  import { SdImportExcel, type SdImportExcelOption, type SdImportExcelRef } from '@sdcorejs/react/components/import-excel'
  import { SdUploadFile, SdUploadFileProvider, type ISdUploadFileConfiguration, type SdUploadFileRef } from '@sdcorejs/react/components/upload-file'
@@ -307,7 +310,7 @@ try {
  // @ts-expect-error version 2 has no density
  export const badSidebar: ISdLayoutConfiguration = {...frame,sidebar:{version:2,density:'compact'}}
  type Order = {status:string}
- const codes: ISdPermissionConfiguration = {loadPermissions:async()=>['ORDER_VIEW'],onForbiden:()=>{}}
+ const codes: ISdPermissionConfiguration = {loadPermissions:async()=>['ORDER_VIEW'],onForbidden:()=>{}}
  const login: ISdAuthConfiguration = {action:{signout:()=>{}},guard:{auth:url=>url.length>0,authInfo:()=>({username:'an'})}}
  const sso = new SdKeycloakService()
  const realm: ISdKeycloakConfiguration = {loadTenantConfig:async()=>({url:'https://sso.example.com',realm:'shop',clientId:'portal',secureRoutes:['/api']})}
@@ -317,7 +320,7 @@ try {
  const orders: SdViewTab<Order>[] = [{id:'new',label:'New',scope:'system',query:{filters:[{field:'status',operator:'EQUAL',data:'new'}]} as unknown as SdViewTab<Order>['query']}]
  export const Orders = () => <SdKeycloakProvider service={sso} configuration={realm} loading="…"><SdAuthProvider configuration={login}><SdPermissionProvider configuration={codes}><SdAuthGuard fallback="Sign in"><SdPermission permission={['ORDER_VIEW']} fallback="No"><Who/><SdIcon name="plus" size="lg" ariaLabel="Add"/><SdViewTabs<Order> ref={(r:SdViewTabsRef|null)=>{r?.refreshCounts()}} ariaLabel="Orders" storeKey="orders" store={saved} views={orders} count={async(view,signal)=>{signal.throwIfAborted();return view.label.length}} onSdChange={view=>view.query}/><SdAutoidInspector disabled/></SdPermission></SdAuthGuard></SdPermissionProvider></SdAuthProvider></SdKeycloakProvider>
  // @ts-expect-error a source of permissions has to load them
- export const badCodes: ISdPermissionConfiguration = {onForbiden:()=>{}}
+ export const badCodes: ISdPermissionConfiguration = {onForbidden:()=>{}}
  const css: CodeLanguage = 'css'
  export const Code = () => <SdCodeEditor language={css} model="a {}" viewed onModelChange={value=>{String(value)}} />
  const formSchema: SdFormGenericSchema = {navigation:{type:'steps',linear:true},pages:[{id:'p',elements:[{id:'a',key:'a',type:'textfield',subtype:'email',label:'A',layout:{span:{desktop:6}}},{id:'g',type:'group',label:'G',elements:[{id:'b',type:'button',label:'B',action:'submit'}]}]}]}
@@ -355,14 +358,14 @@ try {
  const places: SdMapPanelItem<{driver:string}>[] = [{id:'1',title:'A',position:{lat:21,lng:105},data:{driver:'x'}}]
  export const Places = () => <SD_MAP_PANEL_ADAPTER value={mapAdapter}><SdMapPanel items={places} renderDetail={({item,close})=><button onClick={close}>{item.data.driver}</button>} /></SD_MAP_PANEL_ADAPTER>
  const meetings: SdCalendarOption<{room:string}> = {dataSource:{onLoad:async({from,to,view})=>[{id:'1',title:view+from+to,start:from,allDay:true,data:{room:'a'}}]},create:{onCreate:({start,end})=>({id:'2',title:'n',start,end})},move:{movable:({data})=>data?.room==='a',onMove:async({to,scope})=>scope===null&&to.allDay?true:'cancel'}}
- export const Meetings = () => <SD_CALENDAR_CONFIGURATION value={{step:15}}><SdCalendar ref={(r:SdCalendarHandle|null)=>{void r?.move('1',{start:'2026/11/09'}).then(done=>!done)}} option={meetings} view="agenda" onSelect={({data})=>data?.room} /></SD_CALENDAR_CONFIGURATION>
+ export const Meetings = () => <SD_CALENDAR_CONFIGURATION value={{step:15}}><SdCalendar ref={(r:SdCalendarRef|null)=>{void r?.move('1',{start:'2026/11/09'}).then(done=>!done)}} option={meetings} view="agenda" onSelect={({data})=>data?.room} /></SD_CALENDAR_CONFIGURATION>
  const trucks: SdSchedulerResource<{tonnes:number}>[] = [{id:'v',title:'V',group:'G',data:{tonnes:2}}]
  const tripOption: SdSchedulerOption<{weight:number},{tonnes:number}> = {dataSource:{onLoad:({resourceIds})=>resourceIds.map((resourceId):SdSchedulerEvent<{weight:number}>=>({id:resourceId,title:'t',resourceId,start:'2026/11/09 08:00:00',end:'2026/11/09 09:00:00',data:{weight:1}}))},move:{axis:'resource',droppable:({event,resource})=>(event.data?.weight??0)<=(resource.data?.tonnes??0),onMove:()=>true}}
  export const Trips = () => <SdScheduler option={tripOption} resources={trucks} cellViews={['month']} renderCell={({events,off})=>off?'':events.length} />
  const dispatch: SdDispatchOption<{weight:number},{weight:number},{tonnes:number}> = {dataSource:tripOption.dataSource,assignable:(job,{data})=>(job.data?.weight??0)<=(data?.tonnes??0)||'heavy',capacity:(_,events)=>({used:events.length,max:3}),onAssign:async(job,slot)=>({...slot,id:job.id,title:job.title}),onUnassign:()=>true}
- export const Dispatch = () => <SdDispatchBoard ref={(r:SdDispatchBoardHandle|null)=>{r?.place('1')}} resources={trucks} queue={[{id:'1',title:'J',data:{weight:1}}]} option={dispatch} onAssigned={({job,start})=>job.title+start} />
+ export const Dispatch = () => <SdDispatchBoard ref={(r:SdDispatchBoardRef|null)=>{r?.place('1')}} resources={trucks} queue={[{id:'1',title:'J',data:{weight:1}}]} option={dispatch} onAssigned={({job,start})=>job.title+start} />
  const cards: SdKanbanOption<{price:number}> = {loadMore:'auto',dataSource:{onLoad:async({columnId,cursor})=>({items:[{id:columnId,columnId,title:'c',data:{price:1}}],nextCursor:cursor})},move:{reorder:true,droppable:({from,to})=>from.id!==to.id,onMove:async({to})=>to.beforeId===null}}
- export const Cards = () => <SdKanban ref={(r:SdKanbanHandle|null)=>{void r?.move('1',{columnId:'b',beforeId:null})}} columns={[{id:'a',label:'A',color:'info'},{id:'b',label:'B'}]} option={cards} renderCard={({card,pending})=>pending?'…':card.data?.price} />
+ export const Cards = () => <SdKanban ref={(r:SdKanbanRef|null)=>{void r?.move('1',{columnId:'b',beforeId:null})}} columns={[{id:'a',label:'A',color:'info'},{id:'b',label:'B'}]} option={cards} renderCard={({card,pending})=>pending?'…':card.data?.price} />
  import { SdEditor, SdEditorProvider, type SdEditorRef, type SdEditorOption } from '@sdcorejs/react/components/editor'
  import { SdMiniEditor, type SdMiniEditorOption } from '@sdcorejs/react/components/mini-editor'
  import { SdImageEditor, type SdImageEditorRef, type SdImageEditorState } from '@sdcorejs/react/components/image-editor'
@@ -390,7 +393,7 @@ try {
  export const Papers = () => <SdUploadFileProvider configuration={store}><SdUploadFile ref={(r:SdUploadFileRef|null)=>{void r?.upload().then(ids=>ids.length)}} model={['1']} onModelChange={ids=>ids.length} /></SdUploadFileProvider>
  const scan: PdfSource = new Uint8Array([1])
  const pdfFiles = {workerSrc:'/pdf.worker.mjs'}
- export const Scan = () => <SD_PREVIEW_PDF_CONFIGURATION value={pdfFiles}><SdPreviewPdf ref={(r:SdPreviewPdfRef|null)=>{r?.goToPage(2)}} source={scan} onPageChange={n=>n.toFixed()} /><SdPreviewImage items={['/a.png']} loop={false} /><SdPreviewVideo source="/a.mp4" /></SD_PREVIEW_PDF_CONFIGURATION>
+ export const Scan = () => <SD_PREVIEW_PDF_CONFIGURATION value={pdfFiles}><SdPreviewPdf ref={(r:SdPreviewPdfRef|null)=>{r?.goToPage(2)}} source={scan} onPageChange={n=>n.toFixed()} onDownload={({fileName})=>fileName.trim()} /><SdPreviewImage items={['/a.png']} loop={false} /><SdPreviewVideo source="/a.mp4" /></SD_PREVIEW_PDF_CONFIGURATION>
  import { SdModal } from '@sdcorejs/react/components/modal'
  import { SdSideDrawer } from '@sdcorejs/react/components/side-drawer'
  import { SdDateTimeService, useSdDateTime } from '@sdcorejs/react/services/date-time'
@@ -407,7 +410,6 @@ try {
  import { SdQuickAction } from '@sdcorejs/react/components/quick-action'
  import { SdJobProgress } from '@sdcorejs/react/components/job-progress'
  import { SdWindow, type SdWindowRef } from '@sdcorejs/react/components/window'
- import { SdModalResizable } from '@sdcorejs/react/components/modal-resizable'
  import { SdTaskService, useSdTask, type SdTaskSource } from '@sdcorejs/react/services/task'
  import { useSdViewport, sdNormalizeViewportBreakpoints, type SdViewportSnapshot } from '@sdcorejs/react/services/viewport'
  import { useSdNotify, type SdToastType } from '@sdcorejs/react/services/notify'
@@ -484,7 +486,6 @@ try {
   <SdQuickAction opened message="1 selected" action={<SdButton title="Print" />} />
   <SdJobProgress state={{id:'a',status:'running'}} mode="compact" onCancel={()=>undefined} />
   <SdWindow title="Order" ref={(r:SdWindowRef|null)=>{if(r?.isOpened)r.minimize()}} beforeClose={()=>true}>Body</SdWindow>
-  <SdModalResizable title="Order" />
  </>
  // @ts-expect-error a splitter panel uses pixels or a share
  export const badPanel = <SdSplitterPanel unit="%" />

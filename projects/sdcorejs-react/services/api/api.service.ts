@@ -140,7 +140,7 @@ export class SdApiService {
     const request = prepareRequest(url, method, body, option, handler);
     const timeout = bounded(option.timeout ?? handler?.timeout, 60_000);
     const retry = policy(option.retry);
-    const dedupe = option.dedupe ?? option.autoCache ?? method === 'GET';
+    const dedupe = option.dedupe ?? method === 'GET';
     const replay = bounded(option.dedupeWindowMs, 1000);
     const key = dedupe || option.cacheOption ? this.#key(request, handler, timeout, retry) : undefined;
     const cache = key && option.cacheOption ? this.#cache.create<T>(key, option.cacheOption) : undefined;

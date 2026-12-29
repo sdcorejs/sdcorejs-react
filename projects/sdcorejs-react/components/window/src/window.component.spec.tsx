@@ -3,7 +3,6 @@ import { createRef, StrictMode } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
-import { SdModalResizable } from '../../modal-resizable/index.js';
 import { SdWindow, type SdWindowProps, type SdWindowRef } from '../index.js';
 import { placement } from './window-stack.js';
 
@@ -193,13 +192,4 @@ it('folds when the page focus lands under it', () => {
   // The strip covers the row too, so it moves to the other edge.
   expect(win('Order')).toHaveAttribute('data-at-top', 'true');
   expect(row).toHaveFocus();
-});
-
-it('keeps the earlier name with its own keys', () => {
-  const ref = createRef<SdWindowRef>();
-  render(<SdModalResizable ref={ref} autoId="order" hideClose />);
-  act(() => ref.current?.open());
-  const panel = win('Chi tiết');
-  expect(panel).toHaveAttribute('data-autoid', 'components-modal-resizable-order');
-  expect(screen.queryByRole('button', { name: 'Đóng' })).toBeNull();
 });

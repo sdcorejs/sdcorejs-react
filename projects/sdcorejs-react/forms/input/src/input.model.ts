@@ -1,11 +1,6 @@
 import type { Operator, Size, ValidationPatternType } from '@sdcorejs/utils/models';
 import type { ReactNode, Ref } from 'react';
-import type {
-  ISdFormConfiguration,
-  SdFormControl,
-  SdFormControlOptions,
-  SdLabelPlacement,
-} from '../../models/index.js';
+import type { ISdFormConfiguration, SdFormControl, SdFormControlOptions } from '../../models/index.js';
 import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { SdInputMask, SdInputMaskInputMode, SdInputMaskStatus } from './input-mask.js';
 
@@ -58,10 +53,6 @@ export interface SdInputProps
   'aria-label'?: string;
   /** The label of the field. It also names the field for a screen reader. */
   label?: string;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  labelPlacement?: SdLabelPlacement;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  floatLabel?: 'auto' | 'always';
   /** A hint under the field. An error takes its place. */
   helperText?: string;
   /** Shown while the field is empty. It does not replace the `label`. */

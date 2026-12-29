@@ -1,12 +1,7 @@
 import type { FieldFlag } from '../../models/src/field-flag.js';
 import type { ReactNode, Ref } from 'react';
 import type { Size } from '@sdcorejs/utils/models';
-import type {
-  ISdFormConfiguration,
-  SdFormControl,
-  SdFormControlOptions,
-  SdLabelPlacement,
-} from '../../models/index.js';
+import type { ISdFormConfiguration, SdFormControl, SdFormControlOptions } from '../../models/index.js';
 export type SdChipValue = string | number;
 export interface ChipOptions<V, M> extends Omit<
   SdFormControlOptions<M>,
@@ -25,10 +20,6 @@ export interface ChipOptions<V, M> extends Omit<
   'aria-label'?: string;
   /** The label of the field. It also names the field for a screen reader. */
   label?: string | null;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  labelPlacement?: SdLabelPlacement;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  floatLabel?: 'auto' | 'always' | null;
   /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string | null;
   /** The height of the field. */
@@ -38,10 +29,6 @@ export interface ChipOptions<V, M> extends Omit<
   hideInlineError?: FieldFlag;
   minCount?: number | null;
   maxCount?: number | null;
-  /** @deprecated Use minCount. */
-  min?: number | null;
-  /** @deprecated Use maxCount. */
-  max?: number | null;
   /** Offers a button that empties the field. */
   clearable?: FieldFlag;
   maxVisible?: number | null;

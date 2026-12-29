@@ -18,8 +18,6 @@ export interface SdTimeProps extends TimeProps<SdTimeModelValue> {
   'aria-label'?: string;
   /** The same as `aria-label`. */
   ariaLabel?: string;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  floatLabel?: 'auto' | 'always';
 }
 export interface SdTimeRef extends EditorRef {
   /** The value and the state of the field, such as `invalid` and `touched`. */

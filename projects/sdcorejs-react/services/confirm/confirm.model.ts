@@ -19,8 +19,6 @@ export interface SdConfirmOption {
   view?: 'dialog' | 'bottom-sheet';
   /** Cancel with Escape or a click outside. Defaults to false. */
   enableBackdropClose?: boolean;
-  /** @deprecated Use enableBackdropClose, which has the opposite meaning. */
-  disableBackdropClose?: boolean;
   /** Cancel on Back, Forward and a hash change. Defaults to true. Turn it off in a navigation guard. */
   closeOnNavigation?: boolean;
 }

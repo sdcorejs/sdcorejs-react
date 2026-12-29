@@ -34,7 +34,7 @@ export function SdPatternProvider({ configuration, children }: SdPatternProvider
   const permissions = useMemo<ISdPermissionConfiguration>(
     () => ({
       loadPermissions: () => patternPermissionsOf(runtime.roles.role.value),
-      onForbiden() {
+      onForbidden() {
         const { forbiddenUrl } = runtime.configuration;
         if (!forbiddenUrl) return;
         if (navigate) navigate(forbiddenUrl);

@@ -94,7 +94,7 @@ Chinese, Japanese and Korean ones without their own fonts and scans in JPEG 2000
 | `onLoaded`       | –              | `{ totalPages, meta }`                                                                  |
 | `onPageChange`   | –              | The page, from 1.                                                                       |
 | `onZoomChange`   | –              | The zoom as a number.                                                                   |
-| `onDownload`     | –              | `{ filename }`, after the file was saved.                                               |
+| `onDownload`     | –              | `{ fileName }`, after the file was saved.                                               |
 | `onLoadError`    | –              | `{ reason, message? }`. The reason is `invalid`, `password`, `network` or `unknown`.    |
 | `onSearchChange` | –              | `{ term, total, current, truncated }`                                                   |
 

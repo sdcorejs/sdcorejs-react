@@ -1,10 +1,5 @@
 import type { Color, Size, MaterialIconFontSet } from '@sdcorejs/utils/models';
-import type {
-  SdForm,
-  SdCustomValidator,
-  SdLabelPlacement,
-  SdViewedInput,
-} from '../../../forms/models/index.js';
+import type { SdForm, SdCustomValidator, SdViewedInput } from '../../../forms/models/index.js';
 export type SdBadgeType = 'tag' | 'round' | 'icon' | 'solid' | 'dot' | 'pair';
 /** Compact data contract for table cells and card badges. */
 export interface SdBadgeData {
@@ -79,10 +74,6 @@ export interface SdBadgePickerProps extends Partial<SdBadgePickerValue> {
   form?: SdForm;
   name?: string;
   size?: Size | null;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  floatLabel?: 'auto' | 'always' | null;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  labelPlacement?: SdLabelPlacement;
   appearance?: 'outline' | 'fill';
   label?: string | null;
   /** The name for a screen reader when there is no visible label. */

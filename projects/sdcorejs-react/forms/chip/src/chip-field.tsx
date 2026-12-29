@@ -17,11 +17,11 @@ export function chipAutoId(kind: ChipKind, suffix?: string | null) {
 export function useChipLabels(
   kind: ChipKind,
   count: number,
-  props: Pick<ChipOptions<never, never>, 'minCount' | 'maxCount' | 'min' | 'max'>,
+  props: Pick<ChipOptions<never, never>, 'minCount' | 'maxCount'>,
 ) {
   const { t } = useSdI18n();
-  const min = props.minCount ?? props.min ?? 0;
-  const max = props.maxCount ?? props.max ?? 0;
+  const min = props.minCount ?? 0;
+  const max = props.maxCount ?? 0;
   const validationError =
     count > 0 && count < min
       ? t(`core.form.${kind}.minlength`, { min })
@@ -183,7 +183,7 @@ export function ChipField<V extends SdChipValue, M>({
   const { required, disabled, readonly, isInline, isViewed } = field;
   const editable = !disabled && !readonly && !isViewed;
   const error = inputError || (field.touched ? field.errorMessage : undefined);
-  const max = options.maxCount ?? options.max ?? 0;
+  const max = options.maxCount ?? 0;
   if (isViewed) {
     const url = safeViewLink(options.hyperlink);
     const content = displayValues.map((v) => text(v) || '--').join(', ') || '--';

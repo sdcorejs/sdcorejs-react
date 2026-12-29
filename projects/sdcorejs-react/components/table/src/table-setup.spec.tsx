@@ -323,7 +323,7 @@ it('reads a server table once for one Apply, and not at all when the read would 
   await waitFor(() => expect(items).toHaveBeenCalledTimes(3));
   const last = items.mock.lastCall![0];
   expect(last.search?.filters).not.toMatchObject({ zone: 'north' });
-  expect(last.visibledColumns?.map(({ field }) => field)).toEqual(['code', 'name', 'price', 'note']);
+  expect(last.visibleColumns?.map(({ field }) => field)).toEqual(['code', 'name', 'price', 'note']);
   await act(() => new Promise((done) => setTimeout(done, 20)));
   expect(items).toHaveBeenCalledTimes(3);
 });

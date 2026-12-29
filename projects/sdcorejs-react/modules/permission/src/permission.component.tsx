@@ -26,7 +26,7 @@ export interface SdPermissionGuardProps extends Partial<SdPermissionProps> {
 
 /**
  * Load the permissions before the page inside appears. With `permission`, also refuse users without it: the source runs
- * `onForbiden` and the page shows `fallback`.
+ * `onForbidden` and the page shows `fallback`.
  */
 export function SdPermissionGuard(props: SdPermissionGuardProps) {
   const { permission, permissionKey, fallback, loading, children } = props;

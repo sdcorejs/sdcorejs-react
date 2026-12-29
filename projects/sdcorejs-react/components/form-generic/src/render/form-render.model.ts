@@ -1,5 +1,5 @@
 import type { Ref } from 'react';
-import type { SdForm, SdLabelPlacement } from '../../../../forms/models/index.js';
+import type { SdForm } from '../../../../forms/models/index.js';
 import type { SdFormGenericBreakpoint } from '../configurations/form-generic-breakpoints.js';
 import type { SdFormGenericAction, SdFormGenericSubmitResult } from '../models/form-generic-element.model.js';
 import type { SdFormGenericSchema } from '../models/form-generic-schema.model.js';
@@ -51,7 +51,6 @@ export interface SdFormRenderProps {
   viewed?: boolean;
   /** Forces a layout. By default the width of the form decides, not the width of the screen. */
   breakpoint?: SdFormGenericBreakpoint | null;
-  labelPlacement?: SdLabelPlacement;
   /** Shows only the fields with these keys. */
   keys?: readonly string[] | null;
   /** The page to show. Linear steps can refuse it: `onActivePageIdChange` then gives the page that stays. */

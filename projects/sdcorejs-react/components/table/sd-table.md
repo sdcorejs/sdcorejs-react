@@ -167,7 +167,7 @@ Nothing changes until the user presses Apply. A field that the user hides loses 
 }
 ```
 
-Sorting and filtering belong to the children. In the setup window the group moves, hides and gets a new title as one. `request.visibledColumns` lists the children, not the group.
+Sorting and filtering belong to the children. In the setup window the group moves, hides and gets a new title as one. `request.visibleColumns` lists the children, not the group.
 
 ### Badges, copy buttons and HTML
 

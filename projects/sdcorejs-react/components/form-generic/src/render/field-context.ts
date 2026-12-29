@@ -1,5 +1,5 @@
 import { createContext, use } from 'react';
-import type { SdForm, SdLabelPlacement } from '../../../../forms/models/index.js';
+import type { SdForm } from '../../../../forms/models/index.js';
 import type { SdFormGenericField } from '../models/form-generic-field.model.js';
 import type { FormGenericService } from '../services/form-generic.service.js';
 import type { FormRenderCatalog } from './form-render-catalog.js';
@@ -11,7 +11,6 @@ export interface FieldContextValue {
   readonly form: SdForm;
   readonly catalog: FormRenderCatalog;
   readonly service: FormGenericService;
-  readonly labelPlacement: SdLabelPlacement;
   /** The newest value and variables, for a callback. */
   read(): { value: Values; variables: Values };
   /** Writes a part of the value. The form reports a new object. */
@@ -48,11 +47,10 @@ export function useField<T extends SdFormGenericField & { key: string; label: st
   disabled,
   required,
 }: Pick<FieldProps<T>, 'field' | 'disabled' | 'required'>) {
-  const { form, patch, labelPlacement } = useFieldContext();
+  const { form, patch } = useFieldContext();
   const { key } = field;
   return {
     set: (value: unknown) => patch({ [key]: value }),
-    labelPlacement,
     common: { form, name: key, autoId: key, label: field.label || key, disabled, required },
   };
 }

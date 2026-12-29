@@ -28,7 +28,7 @@ function copyRequest<T>(request: SdTableFilterRequest<T>): SdTableFilterRequest<
     rawColumnFilter: cloneFilterValue(request.rawColumnFilter),
     columnOperator: { ...request.columnOperator },
     ...(request.search ? { search: cloneFilterValue(request.search) } : {}),
-    visibledColumns: request.visibledColumns?.map((c) => ({ ...c })),
+    visibleColumns: request.visibleColumns?.map((c) => ({ ...c })),
   };
 }
 function begin<T, S extends TableStart<T>>(option: SdTableOption<T>, ready: boolean, start: S) {
@@ -218,7 +218,7 @@ export function useTableData<T extends object, S extends TableStart<T>>(
     setQuery((state) => {
       const request = initialRequest(option, next.filters, {
         ...next,
-        columns: state.request.visibledColumns,
+        columns: state.request.visibleColumns,
       });
       return { ...state, request, read: request, retry: undefined };
     });
@@ -226,12 +226,12 @@ export function useTableData<T extends object, S extends TableStart<T>>(
   /** Other columns are on screen. The server is asked again only when the list of fields changed. */
   function show(columns: SdTableColumnNormal<T>[]) {
     setQuery((state) => {
-      const before = new Set(state.read.visibledColumns?.map((column) => column.field));
+      const before = new Set(state.read.visibleColumns?.map((column) => column.field));
       const same = before.size === columns.length && columns.every((column) => before.has(column.field));
-      const request = { ...state.request, visibledColumns: columns };
+      const request = { ...state.request, visibleColumns: columns };
       return same
         ? { ...state, request }
-        : { ...state, request, read: { ...state.read, visibledColumns: columns }, retry: undefined };
+        : { ...state, request, read: { ...state.read, visibleColumns: columns }, retry: undefined };
     });
   }
   /** `filtered`: the first page when a stored filter was not read yet. */

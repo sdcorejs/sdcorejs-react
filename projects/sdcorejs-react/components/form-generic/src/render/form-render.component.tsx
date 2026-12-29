@@ -111,7 +111,6 @@ export function SdFormRender({
   variables: givenVariables,
   viewed = false,
   breakpoint,
-  labelPlacement = 'top',
   keys: givenKeys,
   activePageId,
   onActivePageIdChange,
@@ -447,7 +446,6 @@ export function SdFormRender({
       form: own.form,
       catalog: new FormRenderCatalog(service),
       service,
-      labelPlacement,
       read: () => ({
         value: live.current?.value ?? NOTHING,
         variables: live.current?.inputs.variables ?? NOTHING,
@@ -461,7 +459,7 @@ export function SdFormRender({
         };
       },
     }),
-    [own, service, labelPlacement],
+    [own, service],
   );
 
   function leaf(cell: LeafCell) {

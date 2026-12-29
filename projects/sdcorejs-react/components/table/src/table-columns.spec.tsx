@@ -106,7 +106,7 @@ it('sends the default and the typed filter of a column in a group', async () => 
   const { user } = setup(option);
   await screen.findByText('Desk');
   expect(items.mock.lastCall![0].rawColumnFilter).toEqual({ price: 40 });
-  expect(items.mock.lastCall![0].visibledColumns?.map(({ field }) => field)).toEqual(['name', 'price']);
+  expect(items.mock.lastCall![0].visibleColumns?.map(({ field }) => field)).toEqual(['name', 'price']);
   expect(JSON.stringify(items.mock.lastCall![1])).toContain('"price"');
   const field = screen.getByRole('textbox', { name: 'Filter by Price' });
   await user.clear(field);

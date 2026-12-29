@@ -68,35 +68,32 @@ describe('SdLabel', () => {
     expect(label).not.toContainElement(help);
     expect(label?.closest('.sd-core')).toContainElement(help);
   });
-  it.each([undefined, 'top', 'float'] as const)(
-    'keeps one separate label per control for placement %s',
-    async (labelPlacement) => {
-      const user = userEvent.setup();
-      const props = { required: true, labelPlacement, floatLabel: 'always', helperText: 'Help' } as const;
-      const { container } = render(
-        <>
-          <SdInput {...props} label="Name" />
-          <SdTextarea {...props} label="Note" />
-          <SdInputNumber {...props} label="Price" />
-          <SdSelect
-            {...props}
-            label="City"
-            items={[{ id: 1, name: 'Huế' }]}
-            valueField="id"
-            displayField="name"
-          />
-        </>,
-      );
-      expect(container.querySelectorAll('.sd-label--field label')).toHaveLength(4);
-      expect(container.querySelector('[data-floating],[data-raised]')).toBeNull();
-      for (const label of ['Name', 'Note', 'Price', 'City']) {
-        const input = screen.getByRole(label === 'City' ? 'combobox' : 'textbox', { name: label });
-        expect(input).toHaveAccessibleDescription('Help');
-        expect(input).not.toHaveAttribute('placeholder', label);
-        await user.click(screen.getByText(label));
-        expect(input).toHaveFocus();
-      }
-      expect(screen.getByRole('combobox')).toHaveAttribute('aria-labelledby');
-    },
-  );
+  it('keeps one separate label above each control', async () => {
+    const user = userEvent.setup();
+    const props = { required: true, helperText: 'Help' };
+    const { container } = render(
+      <>
+        <SdInput {...props} label="Name" />
+        <SdTextarea {...props} label="Note" />
+        <SdInputNumber {...props} label="Price" />
+        <SdSelect
+          {...props}
+          label="City"
+          items={[{ id: 1, name: 'Huế' }]}
+          valueField="id"
+          displayField="name"
+        />
+      </>,
+    );
+    expect(container.querySelectorAll('.sd-label--field label')).toHaveLength(4);
+    expect(container.querySelector('[data-floating],[data-raised]')).toBeNull();
+    for (const label of ['Name', 'Note', 'Price', 'City']) {
+      const input = screen.getByRole(label === 'City' ? 'combobox' : 'textbox', { name: label });
+      expect(input).toHaveAccessibleDescription('Help');
+      expect(input).not.toHaveAttribute('placeholder', label);
+      await user.click(screen.getByText(label));
+      expect(input).toHaveFocus();
+    }
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-labelledby');
+  });
 });

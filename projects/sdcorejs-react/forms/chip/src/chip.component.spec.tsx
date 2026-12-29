@@ -80,7 +80,7 @@ it('uses the configured keys and honors IME and addOnBlur=false', async () => {
 it('handles submission, required and count rules with a single registration', async () => {
   const user = userEvent.setup();
   const { result } = renderHook(() => useSdForm());
-  render(<Example required min={9} minCount={2} maxCount={3} clearable name="tags" form={result.current} />);
+  render(<Example required minCount={2} maxCount={3} clearable name="tags" form={result.current} />);
   expect(result.current.valid).toBe(false);
   expect(screen.queryByRole('alert')).toBeNull();
   act(() => result.current.markAllAsTouched());
@@ -350,11 +350,9 @@ it('keeps labels linked and allows a viewed template to own its link', async () 
     model: ['A', 'A'],
     renderLabel: (s: string | undefined) => <strong>Custom {s}</strong>,
   };
-  const { rerender } = render(<SdChip {...props} labelPlacement="top" />);
+  const { rerender } = render(<SdChip {...props} />);
   await user.click(screen.getByText('Custom Tags'));
   expect(box()).toHaveFocus();
-  expect(box()).toHaveAccessibleName('Custom Tags');
-  rerender(<SdChip {...props} />);
   expect(box()).toHaveAccessibleName('Custom Tags');
   expect(screen.getByText('Custom Tags')).toBeVisible();
   rerender(
@@ -409,7 +407,7 @@ it('uses one validation gate for a hidden alert, its icon and the visible error'
   rerender(<SdChip {...props} hideInlineError="false" />);
   expect(screen.queryByTitle(text)).toBeNull();
   expect(screen.getByRole('alert')).toHaveClass('sd-input__error');
-  rerender(<SdChip {...props} model={[0]} minCount={null} maxCount={null} max={1} removable={null} />);
+  rerender(<SdChip {...props} model={[0]} minCount={null} maxCount={1} removable={null} />);
   expect(screen.queryByRole('alert')).toBeNull();
   expect(screen.getByText('1/1')).toHaveAttribute('data-full', 'true');
   expect(screen.getByRole('button', { name: 'Xóa 0' })).toBeEnabled();

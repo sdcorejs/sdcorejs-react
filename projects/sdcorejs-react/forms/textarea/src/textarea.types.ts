@@ -1,12 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import type { Size } from '@sdcorejs/utils/models';
 import type { FieldFlag } from '../../models/src/field-flag.js';
-import type {
-  ISdFormConfiguration,
-  SdFormControl,
-  SdFormControlOptions,
-  SdLabelPlacement,
-} from '../../models/index.js';
+import type { ISdFormConfiguration, SdFormControl, SdFormControlOptions } from '../../models/index.js';
 
 export interface SdTextareaRef {
   /** The value and the state of the field, such as `invalid` and `touched`. */
@@ -40,10 +35,6 @@ export interface SdTextareaProps
   helperText?: string | null;
   /** Shown while the field is empty. It does not replace the `label`. */
   placeholder?: string | null;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  labelPlacement?: SdLabelPlacement;
-  /** @deprecated React uses a separate label above the editor. Kept for compatibility. */
-  floatLabel?: 'auto' | 'always';
   /** The height of the field. */
   size?: Size;
   rows?: number;

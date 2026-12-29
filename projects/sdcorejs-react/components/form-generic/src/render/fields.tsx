@@ -77,7 +77,7 @@ function usePreset<T extends SdFormGenericField>(
 }
 
 function TextField({ field, value, viewed, ...state }: FieldProps<SdFormGenericTextfield>) {
-  const { common, set, labelPlacement } = useField({ field, ...state });
+  const { common, set } = useField({ field, ...state });
   const preset = usePreset(field, sdValidateTextPreset);
   const spec = sdTextInputSpec(field);
   const text = value as Nullable<string>;
@@ -91,7 +91,6 @@ function TextField({ field, value, viewed, ...state }: FieldProps<SdFormGenericT
     <SdInput
       {...common}
       {...spec}
-      labelPlacement={labelPlacement}
       helperText={field.helperText}
       placeholder={field.placeholder}
       model={text}
@@ -108,11 +107,10 @@ function TextField({ field, value, viewed, ...state }: FieldProps<SdFormGenericT
 }
 
 function TextareaField({ field, value, viewed, ...state }: FieldProps<SdFormGenericTextarea>) {
-  const { common, set, labelPlacement } = useField({ field, ...state });
+  const { common, set } = useField({ field, ...state });
   return (
     <SdTextarea
       {...common}
-      labelPlacement={labelPlacement}
       helperText={field.helperText}
       placeholder={field.placeholder}
       model={value as Nullable<string>}
@@ -138,7 +136,7 @@ function ValueView({ field, value }: { field: SdFormGenericField; value: unknown
 const numberOf = (value: unknown) => (typeof value === 'number' ? value : undefined);
 
 function NumberField({ field, value, viewed, ...state }: FieldProps<SdFormGenericNumber>) {
-  const { common, set, labelPlacement } = useField({ field, ...state });
+  const { common, set } = useField({ field, ...state });
   const preset = usePreset(field, sdValidateNumberPreset);
   if (viewed) return <ValueView field={field} value={value} />;
   const precision = sdNumberPrecision(field) ?? SD_FORM_GENERIC_DEFAULT_PRECISION;
@@ -149,7 +147,6 @@ function NumberField({ field, value, viewed, ...state }: FieldProps<SdFormGeneri
   return (
     <SdInputNumber
       {...common}
-      labelPlacement={labelPlacement}
       helperText={field.helperText}
       placeholder={field.placeholder}
       inputmode={keyboard ? (precision === 0 ? 'numeric' : 'decimal') : undefined}
@@ -187,7 +184,7 @@ function useCatalogItems(
 }
 
 function SelectField({ field, value, viewed, link, params, ...state }: FieldProps<SdFormGenericSelect>) {
-  const { common, labelPlacement } = useField({ field, ...state });
+  const { common } = useField({ field, ...state });
   const { catalog, patch, read } = useFieldContext();
   const { options } = field;
   const id = options?.source === 'catalog' ? options.catalog : undefined;
@@ -220,7 +217,6 @@ function SelectField({ field, value, viewed, link, params, ...state }: FieldProp
   return (
     <SdSelect<SdFormGenericCatalogItem>
       {...common}
-      labelPlacement={labelPlacement}
       helperText={field.helperText}
       placeholder={field.placeholder}
       items={search ? find : id ? loaded : (fixed ?? [])}
@@ -300,14 +296,13 @@ function boundary(
 }
 
 function DatetimeField({ field, value, viewed, ...state }: FieldProps<SdFormGenericDatetime>) {
-  const { common, set, labelPlacement } = useField({ field, ...state });
+  const { common, set } = useField({ field, ...state });
   const dateTime = useSdDateTime();
   const subtype = field.subtype === 'datetime' ? 'datetime' : 'date';
   const Editor = subtype === 'date' ? SdDate : SdDatetime;
   return (
     <Editor
       {...common}
-      labelPlacement={labelPlacement}
       helperText={field.helperText}
       placeholder={field.placeholder}
       model={value as Nullable<string>}
@@ -320,12 +315,11 @@ function DatetimeField({ field, value, viewed, ...state }: FieldProps<SdFormGene
 }
 
 function ChipField({ field, value, viewed, ...state }: FieldProps<SdFormGenericChipString>) {
-  const { common, set, labelPlacement } = useField({ field, ...state });
+  const { common, set } = useField({ field, ...state });
   if (viewed) return <ValueView field={field} value={value} />;
   return (
     <SdChip
       {...common}
-      labelPlacement={labelPlacement}
       placeholder={field.placeholder}
       model={value as Nullable<string[]>}
       onModelChange={set}
@@ -335,12 +329,11 @@ function ChipField({ field, value, viewed, ...state }: FieldProps<SdFormGenericC
 }
 
 function ChipCalendarField({ field, value, viewed, ...state }: FieldProps<SdFormGenericChipCalendar>) {
-  const { common, set, labelPlacement } = useField({ field, ...state });
+  const { common, set } = useField({ field, ...state });
   if (viewed) return <ValueView field={field} value={value} />;
   return (
     <SdChipCalendar
       {...common}
-      labelPlacement={labelPlacement}
       placeholder={field.placeholder}
       model={value as Nullable<string[]>}
       onModelChange={set}

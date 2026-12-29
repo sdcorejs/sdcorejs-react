@@ -30,12 +30,17 @@ export const scenarios = {
 
   async permission({ sd, step, settle }) {
     const events = [];
-    const source = (key, codes, more) => ({
-      key,
-      loadPermissions: () => (events.push('load ' + key), codes()),
-      onForbiden: () => events.push('forbidden ' + key),
-      ...more,
-    });
+    const source = (key, codes, more) => {
+      const refuse = () => events.push('forbidden ' + key);
+      return {
+        key,
+        loadPermissions: () => (events.push('load ' + key), codes()),
+        // Angular keeps an older spelling.
+        onForbiden: refuse,
+        onForbidden: refuse,
+        ...more,
+      };
+    };
     const asked = [
       'A',
       'a',

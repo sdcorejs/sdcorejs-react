@@ -137,7 +137,7 @@ export class SdPermissionService {
   };
 
   /**
-   * For the loader of a page. A page that does not say what it needs is refused without `onForbiden`, because the
+   * For the loader of a page. A page that does not say what it needs is refused without `onForbidden`, because the
    * "forbidden" page may be the one that forgot, and would then open itself again and again.
    */
   readonly canActivateChild = async (route: SdPermissionRoute, url = ''): Promise<boolean> => {
@@ -154,9 +154,9 @@ export class SdPermissionService {
     return false;
   };
 
-  /** Run `onForbiden` of the source, or of the source without a key. */
+  /** Run `onForbidden` of the source, or of the source without a key. */
   readonly forbid = (key?: string): void => {
-    const handler = this.#find(key)?.onForbiden ?? this.#find(undefined)?.onForbiden;
+    const handler = this.#find(key)?.onForbidden ?? this.#find(undefined)?.onForbidden;
     handler?.();
   };
 

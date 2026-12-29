@@ -57,7 +57,7 @@ const ALL_VIEWS: readonly SdCalendarView[] = ['month', 'week', 'day', 'agenda'];
 /** From this width the agenda has room for a third column. */
 const WIDE = 720;
 
-export interface SdCalendarHandle {
+export interface SdCalendarRef {
   /** Asks the data source again for the days on screen. A move that waits is cancelled. */
   reload(): void;
   /**
@@ -73,7 +73,7 @@ export interface SdCalendarHandle {
 
 export interface SdCalendarProps<T = unknown> {
   /** Methods and state for code that is not in the render, such as an event handler. */
-  ref?: Ref<SdCalendarHandle>;
+  ref?: Ref<SdCalendarRef>;
   /** Where the events come from, and what the user may do. Another object loads again, so keep it stable. */
   option: SdCalendarOption<T>;
   /** One of `views`. Without it the calendar keeps its own, which starts with the week. */

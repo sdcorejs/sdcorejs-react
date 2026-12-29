@@ -63,7 +63,7 @@ import type {
 import { Composer } from './ai-chat-composer.component.js';
 import { Answer, Avatar, UserMessage, type ChatFrame } from './ai-chat-message.component.js';
 
-export interface SdAiChatHandle {
+export interface SdAiChatRef {
   /** The user can write again after a quota or a policy closed the text field. */
   clearLimit(): void;
   /** The page saved the drafts that came from the chat. */
@@ -76,7 +76,7 @@ export interface SdAiChatHandle {
 
 export interface SdAiChatProps {
   /** Methods and state for code that is not in the render, such as an event handler. */
-  ref?: Ref<SdAiChatHandle>;
+  ref?: Ref<SdAiChatRef>;
   /** Who answers, what the user can do with it and what it suggests at the start. */
   profile: SdAiProfile;
   /**

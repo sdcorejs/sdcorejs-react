@@ -62,7 +62,7 @@ Source [Angular v19 page-list](https://github.com/sdcorejs/sdcorejs-angular/tree
 | `<router-outlet>` inside the component | `child` |
 | `[sdPageListMain]` | `SdPageListMain` |
 | `SD_PAGE_LIST` with signals | `useSdPageList()`, or the context `SD_PAGE_LIST`, with plain values |
-| `SD_TABLE_LAYOUT` | The context `SD_TABLE_LAYOUT` of the [table](../../components/table/sd-table.md#fill-a-page) |
+| `SD_TABLE_LAYOUT` | The context `SD_TABLE_LAYOUT` of the [table](../../components/table/sd-table.md#loading-reload-and-height) |
 
 ## Status
 

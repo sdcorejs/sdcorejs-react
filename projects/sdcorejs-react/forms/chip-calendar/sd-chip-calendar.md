@@ -21,7 +21,7 @@ Date objects, timestamps, canonical dates, ISO instants and RFC 1123 strings are
 
 The key for `removable` is always yyyy/MM/dd. A false result keeps the day during keyboard deletion, removal from the month view and bulk clear. A selected day within bounds can still be removed if the filter or count limit changes. The filter receives a local Date carrying the visible calendar digits. Use minDate and maxDate for inclusive bounds. Both accept TODAY. When changing these bounds in a parent, reconcile existing values separately. The [training example](../../../../showcase/src/booking.tsx) clears days off when its range changes.
 
-The default chip format is dd/MM/yyyy. Set displayFormat for a different presentation. Set transform to ISOString or UTCString to serialize midnight in the provider zone for each day. The form mirrors the accepted model when a transform is set. The ref keeps normalized day keys. Each successful user edit emits onModelChange and then onSdChange with a new array. Changing a parent prop emits no event. Required checks emptiness and minCount and maxCount apply to nonempty lists. The legacy min and max count inputs have lower priority.
+The default chip format is dd/MM/yyyy. Set displayFormat for a different presentation. Set transform to ISOString or UTCString to serialize midnight in the provider zone for each day. The form mirrors the accepted model when a transform is set. The ref keeps normalized day keys. Each successful user edit emits onModelChange and then onSdChange with a new array. Changing a parent prop emits no event. Required checks emptiness and minCount and maxCount apply to nonempty lists.
 
 ## Interaction
 

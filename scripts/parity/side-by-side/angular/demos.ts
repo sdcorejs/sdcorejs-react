@@ -546,11 +546,6 @@ export class OrderPage {
           <button sdFooterRight type="button" (click)="on('save')">Lưu</button>
         </sd-window>
       }
-      @case ('resizable') {
-        <sd-modal-resizable #ref [title]="p['title']" (sdClosed)="on('closed')">
-          <label>Tên <input /></label>
-        </sd-modal-resizable>
-      }
       @case ('button') {
         <form (submit)="on('submit'); $event.preventDefault()" (click)="on('bubbled')">
           <sd-button

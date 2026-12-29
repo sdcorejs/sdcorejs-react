@@ -16,7 +16,6 @@ Use the package subpath shown below after @sdcorejs/react. The showcase reads th
 | `/components/inform` | [inform](../projects/sdcorejs-react/components/inform/sd-inform.md) |
 | `/components/job-progress` | [SdJobProgress](../projects/sdcorejs-react/components/job-progress/sd-job-progress.md) |
 | `/components/modal` | [SdModal](../projects/sdcorejs-react/components/modal/sd-modal.md) |
-| `/components/modal-resizable` | [SdModalResizable](../projects/sdcorejs-react/components/modal-resizable/sd-modal-resizable.md) |
 | `/components/operator` | [SdOperator](../projects/sdcorejs-react/components/operator/sd-operator.md) |
 | `/components/quick-action` | [SdQuickAction](../projects/sdcorejs-react/components/quick-action/sd-quick-action.md) |
 | `/components/section` | [SdSection](../projects/sdcorejs-react/components/section/sd-section.md) |

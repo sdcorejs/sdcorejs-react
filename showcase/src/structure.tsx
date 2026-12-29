@@ -602,11 +602,7 @@ export function WindowDemo() {
           <SdView label="Hạng thành viên" display="Bạc" />
         </SdWindow>
       </Playground>
-      <Reference name="SdWindow" path="components/window">
-        <p className="note">
-          <code>SdModalResizable</code> là tên cũ của thành phần này và sẽ được bỏ sau.
-        </p>
-      </Reference>
+      <Reference name="SdWindow" path="components/window" />
     </>
   );
 }

@@ -194,7 +194,7 @@ describe('SdApiService', () => {
     expect(fetch).toHaveBeenCalledTimes(7);
     await Promise.all([
       api.post('/items', { a: 1, b: 2 }, { dedupe: true }),
-      api.post('/items', { b: 2, a: 1 }, { autoCache: true }),
+      api.post('/items', { b: 2, a: 1 }, { dedupe: true }),
     ]);
     expect(fetch).toHaveBeenCalledTimes(8);
     api.destroy();

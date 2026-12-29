@@ -58,8 +58,8 @@ function asked(request: Plain, paging: Plain) {
     },
     order: orderBy ? [orderBy, orderDirection] : null,
     page: [pageNumber, pageSize],
-    // Angular lists the group too, and the columns of a group last.
-    columns: request['visibledColumns']
+    // Angular lists the group too, and the columns of a group last. It keeps an older spelling.
+    columns: (request['visibleColumns'] ?? request['visibledColumns'])
       ?.filter((column: Plain) => column['type'] !== 'children')
       .map((column: Plain) => column['field'])
       .sort(),

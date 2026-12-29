@@ -318,7 +318,6 @@ describe('SdInput', () => {
           ref={ref}
           label="Code"
           helperText="Three digits"
-          labelPlacement="top"
           required
           clearable
           minlength={3}

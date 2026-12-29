@@ -391,7 +391,7 @@ describe('SdPreviewPdf', () => {
     await pageField();
     expect(await ref.current!.download()).toBe(true);
     expect(save.mock.calls[0]![0]).toBeInstanceOf(File);
-    expect(onDownload).toHaveBeenCalledWith({ filename: 'báo cáo.pdf' });
+    expect(onDownload).toHaveBeenCalledWith({ fileName: 'báo cáo.pdf' });
     again({ source: 'https://files.example/2026/b%C3%A1o%20c%C3%A1o.pdf?x=1', downloadable: false });
     expect(await ref.current!.download()).toBe(false);
     expect(part('download')).not.toBeInTheDocument();

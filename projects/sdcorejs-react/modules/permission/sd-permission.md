@@ -25,7 +25,7 @@ Of several codes, one is enough. An empty `permission` is refused and logged, be
 
 ## Pages
 
-`SdPermissionGuard` with a `permission` refuses the page to other users. It runs `onForbiden` and shows `fallback`.
+`SdPermissionGuard` with a `permission` refuses the page to other users. It runs `onForbidden` and shows `fallback`.
 
 With a router that has loaders, make the service yourself and use it in both places:
 
@@ -50,7 +50,7 @@ A route that does not name a permission is refused. This finds the page someone 
 | Field | Meaning |
 | --- | --- |
 | `loadPermissions` | The codes, as a list, a promise or an observable. A failed request counts as no permission. |
-| `onForbiden` | Runs when a guard refuses a page. |
+| `onForbidden` | Runs when a guard refuses a page. |
 | `key` | Tells several sources apart. Pass a list of configurations, and `permissionKey` to the components. |
 | `persistCache` | Keeps the codes in `sessionStorage`, so a reload does not ask again. Every script on the page can change them there. |
 | `getToken` | The access token, for `getToken()` and `readUnverifiedTokenClaims()`. |

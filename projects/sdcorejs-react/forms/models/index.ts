@@ -5,7 +5,6 @@ export type {
   SdForm,
   SdFormControl,
   SdFormControlOptions,
-  SdLabelPlacement,
   SdViewed,
   SdViewedInput,
 } from './src/form-control.js';

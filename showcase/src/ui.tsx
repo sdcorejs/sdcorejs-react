@@ -134,7 +134,7 @@ export function Reference({
   children?: ReactNode;
 }) {
   const all = [name, ...parts];
-  const methods = meta.api[name + 'Ref'] ?? meta.api[name + 'Handle'] ?? [];
+  const methods = meta.api[name + 'Ref'] ?? [];
   const entry = meta.parity.find((x) => x.name === name || x.name === name + 'Component');
   return (
     <>

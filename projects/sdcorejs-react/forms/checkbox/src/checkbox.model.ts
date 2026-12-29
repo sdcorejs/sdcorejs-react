@@ -33,7 +33,7 @@ export interface SdCheckboxProps extends Pick<
   /** The height of the field. */
   size?: Size;
   /** Every change by the user. Store the value here and pass it back as `model`. A write by the parent does not call it. */
-  onModelChange?: (value: unknown) => void;
+  onModelChange?: (value: boolean) => void;
   /** After `onModelChange`, for other work such as loading data. Do not store the value here as well. */
-  onSdChange?: (value: unknown) => void;
+  onSdChange?: (value: boolean) => void;
 }

@@ -342,10 +342,6 @@
       "types": "./dist/components/window/index.d.ts",
       "default": "./dist/components/window/index.js"
     },
-    "./components/modal-resizable": {
-      "types": "./dist/components/modal-resizable/index.d.ts",
-      "default": "./dist/components/modal-resizable/index.js"
-    },
     "./components/audit-diff": {
       "types": "./dist/components/audit-diff/index.d.ts",
       "default": "./dist/components/audit-diff/index.js"

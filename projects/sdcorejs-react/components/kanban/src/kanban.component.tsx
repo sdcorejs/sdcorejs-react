@@ -50,7 +50,7 @@ const SEARCH_DELAY = 300;
 const NONE: readonly string[] = [];
 const EMPTY: readonly never[] = [];
 
-export interface SdKanbanHandle {
+export interface SdKanbanRef {
   /** Asks the data source for the first page again, for one column or for all that were loaded. */
   reload(columnId?: string): void;
   /** Asks the data source for the next page of a column. */
@@ -66,7 +66,7 @@ export interface SdKanbanHandle {
 
 export interface SdKanbanProps<T = unknown> {
   /** Methods and state for code that is not in the render, such as an event handler. */
-  ref?: Ref<SdKanbanHandle>;
+  ref?: Ref<SdKanbanRef>;
   /** From the start to the end of the board. */
   columns: readonly SdKanbanColumn[];
   /** What the user may do, and where the cards come from. Another object loads again, so keep it stable. */

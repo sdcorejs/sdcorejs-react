@@ -36,11 +36,11 @@ export function accept(result) {
   );
   result.accept(
     'languages',
-    'React has more texts, for what only React says, and none for SdScanInput, which it does not have. "Hủy" and "Xóa" are written the same way everywhere. The message of a time range names no option of the developer.',
+    'React has more texts, for what only React says, and none for SdScanInput and SdModalResizable, which it does not have. "Hủy" and "Xóa" are written the same way everywhere. The message of a time range names no option of the developer.',
     both((angular, react) =>
       Object.entries(angular).every(
         ([name, text]) =>
-          name.startsWith('core.component.scan-input.') ||
+          /^core\.component\.(scan-input|modal-resizable)\./.test(name) ||
           (name === 'core.form.time-range.incomplete' ? !!react[name] : react[name] === oneSpelling(text)),
       ),
     ),

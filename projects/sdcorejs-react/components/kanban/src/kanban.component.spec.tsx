@@ -7,7 +7,7 @@ import { SdCoreProvider } from '../../../core/index.js';
 import { deferred, moveTo, press, release } from '../../calendar/src/calendar.testing.js';
 import {
   SdKanban,
-  type SdKanbanHandle,
+  type SdKanbanRef,
   type SdKanbanLoadArgs,
   type SdKanbanLoadResult,
   type SdKanbanOption,
@@ -29,7 +29,7 @@ const moving = (more: Partial<Move> = {}) => {
 };
 
 async function show(props: Props = {}, strict = false) {
-  const ref = createRef<SdKanbanHandle>();
+  const ref = createRef<SdKanbanRef>();
   const spies = {
     ...{ onSelect: vi.fn(), onMove: vi.fn(), onMoveError: vi.fn(), onLoadError: vi.fn() },
     ...{ onSelectedIdChange: vi.fn(), onCollapsedColumnsChange: vi.fn(), onKeywordChange: vi.fn() },
