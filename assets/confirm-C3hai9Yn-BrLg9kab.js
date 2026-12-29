@@ -1,0 +1,1 @@
+import{dt as e}from"./index-EUzc8UNP.js";function t(){return e().confirm}export{t};
