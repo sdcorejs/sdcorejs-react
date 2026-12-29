@@ -1,0 +1,1 @@
+import{dt as e}from"./index-Df1QuApM.js";function t(){return e().confirm}export{t};
