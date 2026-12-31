@@ -1,5 +1,5 @@
 {
-  "inventorySha": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+  "inventorySha": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
   "items": [
     {
       "name": "SdAiChat",
@@ -42,7 +42,7 @@
         "Texts follow the language of SdCoreProvider and the configured shortcut.",
         "On a phone the page layout has buttons for the history and for a new conversation.",
         "Folding the panel moves the focus to the button that opens it.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/ai-chat/src/ai-chat.channel.spec.ts",
@@ -1062,7 +1062,7 @@
       "knownDifferences": [
         "The type, label and description of a nested field belong to that field.",
         "A status code that is not a number keeps its text.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/api-contract-builder/src/api-contract-builder.component.spec.tsx"
@@ -2632,7 +2632,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The scrolling table is a stop for the keyboard and has the name of the comparison.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/audit-diff/src/audit-diff.engine.spec.ts",
@@ -2827,7 +2827,7 @@
         "The kind of an element comes from the root class of the React component. An XPath without an ID uses that class.",
         "More fields need an ID. Fields that only show a value, and frames inside another field, do not.",
         "The value of a password field is never exported. The XPath of an ID with a double quote is valid.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/autoid-inspector/src/autoid-inspector.spec.ts",
@@ -2915,7 +2915,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/avatar/src/avatar.component.spec.tsx"
@@ -2957,7 +2957,7 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/avatar/src/avatar.component.spec.tsx"
@@ -3005,7 +3005,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/badge/src/badge.component.spec.tsx"
@@ -3122,7 +3122,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/badge/src/badge.component.spec.tsx"
@@ -3181,7 +3181,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/barcode/src/barcode.code128.spec.ts",
@@ -3194,7 +3194,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3214,7 +3214,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3234,7 +3234,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3254,7 +3254,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3274,7 +3274,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3294,7 +3294,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3314,7 +3314,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3334,7 +3334,7 @@
       "angularPath": "components/barcode/src/barcode.model.ts",
       "task": "P07-018",
       "reactPath": "components/barcode",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -3372,7 +3372,7 @@
       "knownDifferences": [
         "The owner navigates. Command arrays in url and items from route data are not available.",
         "Items from the route data of the Angular router are not available.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/breadcrumb/src/breadcrumb.component.spec.tsx"
@@ -3463,7 +3463,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "React children and icon nodes. Common icon names only. Native top-layer menu.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/button/src/button-actions.spec.tsx",
@@ -3475,7 +3475,7 @@
       "angularPath": "components/button/src/button-item.component.ts",
       "task": "P04-009",
       "reactPath": "components/button",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -3487,7 +3487,10 @@
         "disabled",
         "checked",
         "tooltip",
-        "autoId"
+        "autoId",
+        "link",
+        "queryParams",
+        "target"
       ],
       "missingProperties": [],
       "implementedEvents": [
@@ -3496,19 +3499,23 @@
       "missingEvents": [],
       "knownDifferences": [
         "React children and icon nodes. Common icon names only. Native top-layer menu.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button-link.spec.tsx",
         "components/button/src/button.component.spec.tsx"
-      ]
+      ],
+      "leftOutProperties": {
+        "fragment": "It is part of `link`, as in `/orders/1042#payments`."
+      }
     },
     {
       "name": "SdButton",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
       "reactPath": "components/button",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -3531,7 +3538,10 @@
         "indicator",
         "indicatorColor",
         "indicatorMax",
-        "indicatorLabel"
+        "indicatorLabel",
+        "link",
+        "queryParams",
+        "target"
       ],
       "missingProperties": [],
       "implementedEvents": [
@@ -3540,19 +3550,23 @@
       "missingEvents": [],
       "knownDifferences": [
         "React children and icon nodes. Common icon names only. Native top-layer menu.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/button/src/button-actions.spec.tsx",
+        "components/button/src/button-link.spec.tsx",
         "components/button/src/button.component.spec.tsx"
-      ]
+      ],
+      "leftOutProperties": {
+        "fragment": "It is part of `link`, as in `/orders/1042#payments`."
+      }
     },
     {
       "name": "SdButtonColor",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
       "reactPath": "components/button",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "components/button/src/button-actions.spec.tsx",
@@ -3569,7 +3583,7 @@
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
       "reactPath": "components/button",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "components/button/src/button-actions.spec.tsx",
@@ -3582,11 +3596,25 @@
       ]
     },
     {
+      "name": "SdButtonLink",
+      "angularPath": "components/button/src/button.component.ts",
+      "task": "P04-009",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React writes the type at the property `link`, as in `SdCard`."
+      ],
+      "verification": []
+    },
+    {
       "name": "SdButtonSize",
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
       "reactPath": "components/button",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "components/button/src/button-actions.spec.tsx",
@@ -3603,7 +3631,7 @@
       "angularPath": "components/button/src/button.component.ts",
       "task": "P04-009",
       "reactPath": "components/button",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "components/button/src/button-actions.spec.tsx",
@@ -4022,7 +4050,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/calendar/src/calendar.component.spec.tsx",
@@ -5285,7 +5313,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/card/src/card.component.spec.tsx"
@@ -5333,7 +5361,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/card/src/card.component.spec.tsx"
@@ -5572,7 +5600,7 @@
       "knownDifferences": [
         "prismjs is an optional package.",
         "Read-only code can be reached with the keyboard and by a screen reader.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/code-editor/src/code-editor.component.spec.tsx"
@@ -5607,7 +5635,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/data-state/src/data-state.component.spec.tsx"
@@ -5713,7 +5741,7 @@
       "knownDifferences": [
         "headingLevel sets the level of the headings.",
         "Dates are written in the language of the user.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/dispatch-board/src/dispatch-board.component.spec.tsx",
@@ -6493,7 +6521,7 @@
         "configurationKey replaces key.",
         "An edit marks the field as dirty.",
         "upload() before the editor has loaded answers with the value.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/editor/src/editor-uploads.spec.ts",
@@ -6637,7 +6665,7 @@
         "A new list function does not start over, because an option is often new after every render. Another key does.",
         "The dialogs are SdModal and cover the page. Angular draws them inside the explorer.",
         "Dragging works on a page without HTTPS. The focus stays in the list after a folder opens.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/file-explorer/src/file-explorer.component.spec.tsx"
@@ -7111,7 +7139,7 @@
       "knownDifferences": [
         "Entries of a page that are no elements are left out.",
         "The settings show an error as text below the field.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/form-generic/src/builder/form-builder.component.spec.tsx",
@@ -7149,7 +7177,7 @@
         "A field that nobody typed in adds nothing to the value.",
         "upload() also returns the value.",
         "The owner hears of a page once.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/form-generic/src/render/form-render.component.spec.tsx",
@@ -8468,7 +8496,7 @@
       "implementedEvents": [],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/highlight/src/highlight.component.spec.tsx"
@@ -8510,7 +8538,7 @@
         "onStateChange and state of the ref replace the signals.",
         "headingLevel sets the level of the headings.",
         "Escape gives up a drag.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/image-editor/src/image-editor.component.spec.tsx",
@@ -8870,7 +8898,7 @@
       "knownDifferences": [
         "Rows are checked once each, and the messages of accept show at their rows. pattern, minDate, maxDate and radio are checked. Angular ignores them.",
         "Dates without a format are read as dd/MM/yyyy. See the module contract for the rest.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/import-excel/src/import-excel.check.spec.ts",
@@ -9142,7 +9170,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/inform/src/inform.component.spec.tsx"
@@ -9245,7 +9273,7 @@
         "headingLevel sets the level of the headings.",
         "A new items array only counts when a card has another place.",
         "A line shows the new place of a dragged card.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/kanban/src/kanban.component.spec.tsx",
@@ -9608,7 +9636,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/map-panel/src/map-panel.component.spec.tsx",
@@ -9979,7 +10007,7 @@
         "onValueChange stands for valueChange and contentChange, which always come together.",
         "The list of names stands inside the editor.",
         "getContent() before the editor has loaded answers with the value.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/mini-editor/src/mini-editor.component.spec.tsx"
@@ -10087,7 +10115,7 @@
       "angularPath": "components/modal/src/modal.component.ts",
       "task": "P04-015",
       "reactPath": "components/modal",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10105,7 +10133,8 @@
         "disableBackdropClose",
         "beforeClose",
         "closeOnNavigation",
-        "disableEscapeClose"
+        "disableEscapeClose",
+        "ariaLabel"
       ],
       "missingProperties": [],
       "implementedEvents": [
@@ -10115,7 +10144,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "A dialog without a title has a name. Angular leaves it unnamed.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/modal/src/modal.component.spec.tsx"
@@ -10126,7 +10155,7 @@
       "angularPath": "components/modal/src/modal.component.ts",
       "task": "P04-015",
       "reactPath": "components/modal",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "components/modal/src/modal.component.spec.tsx"
@@ -10197,6 +10226,33 @@
       "knownDifferences": [
         "An internal part of the filters. React keeps its own."
       ]
+    },
+    {
+      "name": "SdOperatorGroup",
+      "angularPath": "components/operator/src/operator-group.component.ts",
+      "task": "P04-017",
+      "reactPath": "components/operator",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/operator/src/operator-group.component.spec.tsx"
+      ],
+      "knownDifferences": [],
+      "implementedProperties": [
+        "model",
+        "operators",
+        "label",
+        "disabled",
+        "readonly",
+        "autoId"
+      ],
+      "missingProperties": [],
+      "implementedEvents": [
+        "modelChange"
+      ],
+      "missingEvents": []
     },
     {
       "name": "ɵSD_OPERATOR_FALLBACK_ICON",
@@ -10289,7 +10345,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/operator/src/operator.component.spec.tsx"
@@ -10349,7 +10405,7 @@
       "knownDifferences": [
         "ariaLabel names the chart.",
         "Nested lists in place of the role tree.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/org-chart/src/org-chart.component.spec.tsx"
@@ -10476,7 +10532,7 @@
       "knownDifferences": [
         "Nothing closes the viewer, so there is no close event.",
         "A swipe changes the image and two fingers zoom.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/preview/src/preview.component.spec.tsx"
@@ -10590,7 +10646,7 @@
       "angularPath": "components/preview/src/preview-pdf/preview-pdf.component.ts",
       "task": "P07-031",
       "reactPath": "components/preview",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -10622,7 +10678,7 @@
       "knownDifferences": [
         "PDF.js 6 is an optional package, and the application gives the address of the worker.",
         "Nothing closes the viewer, so there is no close event. The viewer does not take the focus on its own.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/preview/src/pdf/preview-pdf.component.spec.tsx"
@@ -11023,7 +11079,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Tells whether the browser cannot play the format or the file did not arrive.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/preview/src/preview.component.spec.tsx"
@@ -11117,7 +11173,7 @@
       "knownDifferences": [
         "Messages for developers are warnings.",
         "An emptied field for the copies shows the last number again when it is left.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/print-sheet/src/print-sheet.component.spec.tsx",
@@ -11353,7 +11409,7 @@
       "angularPath": "components/query-bar/src/query-bar.component.ts",
       "task": "P06-015",
       "reactPath": "components/query-bar",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -11366,7 +11422,7 @@
       "knownDifferences": [
         "Inputs live in option; outputs are option.onQueryChange and option.onApply. A controlled query prop replaces the two-way filters, logic and search.",
         "Lucide icons replace Material icons.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/query-bar/src/query-bar.component.spec.tsx",
@@ -11911,7 +11967,7 @@
       "knownDifferences": [
         "Inputs live in option; outputs are option.onValueChange, onFiltersChange and onRootLogicChange.",
         "The builder emits on user edits only; Angular also emits when a new value arrives.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/query-builder/src/query-builder.component.spec.tsx",
@@ -12752,7 +12808,7 @@
       ],
       "missingEvents": [],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/scheduler/src/scheduler.component.spec.tsx",
@@ -13258,7 +13314,7 @@
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
       "reactPath": "components/section",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -13272,7 +13328,8 @@
         "appearance",
         "collapsed",
         "collapsible",
-        "hideHeader"
+        "hideHeader",
+        "headingLevel"
       ],
       "missingProperties": [],
       "implementedEvents": [
@@ -13281,7 +13338,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Slots are properties.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/section/src/section.component.spec.tsx"
@@ -13292,7 +13349,7 @@
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
       "reactPath": "components/section",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -13306,7 +13363,7 @@
       "angularPath": "components/section/src/section.component.ts",
       "task": "P04-019",
       "reactPath": "components/section",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -13314,6 +13371,20 @@
       "verification": [
         "components/section/src/section.component.spec.tsx"
       ]
+    },
+    {
+      "name": "SdSectionHeadingLevel",
+      "angularPath": "components/section/src/section.component.ts",
+      "task": "P04-019",
+      "reactPath": "components/section",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "components/section/src/section.component.spec.tsx"
+      ],
+      "knownDifferences": []
     },
     {
       "name": "SdSideDrawer",
@@ -13342,7 +13413,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "A drawer without a title has a name. Angular leaves it unnamed.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/side-drawer/src/side-drawer.component.spec.tsx"
@@ -13437,7 +13508,7 @@
       "knownDifferences": [
         "Exported as SdSplitter. Spread an option object as properties.",
         "onCollapsedChange comes before the layout, and onResizeEnd is the last event of a drag.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/splitter/src/splitter.component.spec.tsx",
@@ -13591,7 +13662,7 @@
       "knownDifferences": [
         "Material animation and ripple settings are not available. reset keeps the form values.",
         "A vertical stepper is a list of buttons. goTo tells the new index last.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/stepper/src/stepper.component.spec.tsx"
@@ -13606,7 +13677,7 @@
       "angularPath": "components/tab-router/src/components/tab-router-outlet/tab-router-outlet.component.ts",
       "task": "P04-024",
       "reactPath": "components/tab-router",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -13621,7 +13692,7 @@
         "The component knows no router. The props url, navigationKey, state and onNavigate connect it.",
         "The pages stay in place in the document when the tabs move, so they keep their scroll position.",
         "A dragged tab moves to its new place at once. Angular shows a floating copy.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/tab-router/src/tab-router.component.spec.tsx"
@@ -13677,7 +13748,7 @@
       "angularPath": "components/tab-router/src/models/tab-router.model.ts",
       "task": "P04-024",
       "reactPath": "components/tab-router",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "components/tab-router/src/tab-router.component.spec.tsx"
@@ -13691,7 +13762,7 @@
       "angularPath": "components/tab-router/src/models/tab-router.model.ts",
       "task": "P04-024",
       "reactPath": "components/tab-router",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "components/tab-router/src/tab-router.component.spec.tsx"
@@ -13716,7 +13787,7 @@
       "knownDifferences": [
         "close and closeOthers return a promise. Events and actions are the subscribe method of the tab list.",
         "A page with unsaved changes and without beforeClose is asked about before it closes.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/tab-router/src/tab-router.component.spec.tsx"
@@ -13769,7 +13840,7 @@
       "knownDifferences": [
         "Material animation, ripple and height settings are not available. The owner removes a closed tab.",
         "The arrow keys skip a disabled tab. Only the selected content is mounted unless preserveContent is set.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/tab/src/tab.component.spec.tsx"
@@ -13855,7 +13926,7 @@
       ],
       "knownDifferences": [
         "A React context. fillTarget is an observable value.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ]
     },
     {
@@ -14824,7 +14895,7 @@
         "A setup that the Angular table stored before version 3.14 is not read.",
         "Commands stand at the end of the row by default. A stored setup survives a change of the option. A dragged row moves inside its group.",
         "Lucide icons replace Material icons.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/table/src/table-data.spec.ts",
@@ -14958,7 +15029,7 @@
       "knownDifferences": [
         "Numbers of a change keep up to six decimals.",
         "A list that loads by itself is an ordinary list, no feed.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/timeline/src/timeline.component.spec.tsx",
@@ -15849,7 +15920,7 @@
         "key is configurationKey, because React reserves key. Angular declares loaded and never emits it.",
         "An id without details keeps its place, and a broken image is refused.",
         "onFilesChanged tells changes only. Angular also emits at the start, for a refused file and twice after a removal.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/upload-file/src/upload-file.component.spec.tsx"
@@ -15913,7 +15984,7 @@
       "knownDifferences": [
         "sdSaved, sdRemoved and sdStoreError are onSaved, onRemoved and onStoreError.",
         "A store made here must be made outside the component.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/view-tabs/src/view-tabs.component.spec.tsx",
@@ -16253,7 +16324,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "editable is not available. Angular never reads it. An unmount does not report sdClosed.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "components/window/src/window.component.spec.tsx"
@@ -16545,7 +16616,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "IME text is buffered. Tab dismisses uncommitted text.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/autocomplete/src/autocomplete.component.spec.tsx",
@@ -16598,7 +16669,7 @@
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
       "reactPath": "forms/chip-calendar",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16654,7 +16725,7 @@
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
       "reactPath": "forms/chip-calendar",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
@@ -16668,7 +16739,7 @@
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
       "reactPath": "forms/chip-calendar",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
@@ -16682,7 +16753,7 @@
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
       "reactPath": "forms/chip-calendar",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
@@ -16696,7 +16767,7 @@
       "angularPath": "forms/chip-calendar/src/chip-calendar.component.ts",
       "task": "P03-009",
       "reactPath": "forms/chip-calendar",
-      "angularBaseline": "81176b46ae4ce4642163adc8b62b9a67483c4be8",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "forms/chip-calendar/src/chip-calendar.component.spec.tsx"
@@ -16764,7 +16835,7 @@
       "angularPath": "forms/date-range/src/date-range.component.ts",
       "task": "P03-011",
       "reactPath": "forms/date-range",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16811,7 +16882,7 @@
       "angularPath": "forms/date-range/src/date-range.component.ts",
       "task": "P03-011",
       "reactPath": "forms/date-range",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "forms/date-range/src/date-range.component.spec.tsx"
@@ -16825,7 +16896,7 @@
       "angularPath": "forms/date/src/date.component.ts",
       "task": "P03-010",
       "reactPath": "forms/date",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16881,7 +16952,7 @@
       "angularPath": "forms/datetime/src/datetime.component.ts",
       "task": "P03-012",
       "reactPath": "forms/datetime",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -16942,6 +17013,20 @@
       "missingEvents": [],
       "knownDifferences": [
         "This class extends MatCalendarHeader. React shares month and year navigation across chips, single dates, ranges and datetime. Ranges add inclusive counts. Datetime adds a clock and confirmation."
+      ],
+      "verification": []
+    },
+    {
+      "name": "ɵprovideSdCalendarIntl",
+      "angularPath": "forms/directives/src/calendar-intl.ts",
+      "task": "P03-013",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Names the buttons of the Angular Material calendar. React names each button by the month or the years it opens."
       ],
       "verification": []
     },
@@ -17126,7 +17211,7 @@
         "onAdd shows the button, so there is no addable. Lucide icons replace Material icons.",
         "hydrate gets only unknown keys, and the table still works when it fails.",
         "A pick that was cancelled is gone when the dialog opens again. Angular still shows it.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/entity-picker/src/entity-picker.component.spec.tsx"
@@ -17412,7 +17497,7 @@
       "angularPath": "forms/input-number/src/input-number.component.ts",
       "task": "P03-017",
       "reactPath": "forms/input-number",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17462,13 +17547,321 @@
       ],
       "verification": [
         "forms/input-number/src/input-number.component.spec.tsx",
+        "forms/input-number/src/input-number.editing.spec.tsx",
         "forms/input-number/src/input-number.operator.spec.tsx",
-        "forms/input-number/src/input-number.editing.spec.tsx"
+        "forms/input-number/src/input-number.typing.spec.tsx"
       ],
       "leftOutProperties": {
         "floatLabel": "A label always stands above its field.",
         "labelPlacement": "A label always stands above its field."
       }
+    },
+    {
+      "name": "SdInputScan",
+      "angularPath": "forms/input-scan/src/input-scan.component.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": [],
+      "implementedProperties": [],
+      "missingProperties": [
+        "autoId",
+        "name",
+        "form",
+        "label",
+        "labelPlacement",
+        "placeholder",
+        "helperText",
+        "required",
+        "disabled",
+        "viewed",
+        "hideInlineError",
+        "model",
+        "size",
+        "formats",
+        "terminators",
+        "wedgeInterval",
+        "camera",
+        "cameraContinuous",
+        "keepFocus",
+        "virtualKeyboard",
+        "duplicate",
+        "duplicateWindow",
+        "validate",
+        "queueSize",
+        "historySize",
+        "undoable",
+        "feedback"
+      ],
+      "implementedEvents": [],
+      "missingEvents": [
+        "modelChange",
+        "keepFocusChange",
+        "sdChange",
+        "sdFocus",
+        "sdBlur",
+        "sdScan",
+        "sdScanError",
+        "sdUndo"
+      ]
+    },
+    {
+      "name": "SD_SCAN_DECODER",
+      "angularPath": "forms/input-scan/src/input-scan.decoder.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "sdBarcodeDetectorScanDecoder",
+      "angularPath": "forms/input-scan/src/input-scan.decoder.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SD_SCAN_FORMATS",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdInputScanSize",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanCameraMode",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanContext",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanDecoder",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanDetection",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanDuplicateMode",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanError",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanErrorReason",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanEvent",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanFeedback",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanFormat",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanResult",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanSource",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanTerminator",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdScanValidator",
+      "angularPath": "forms/input-scan/src/input-scan.model.ts",
+      "task": "P03-021",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
+      ],
+      "verification": []
     },
     {
       "name": "SD_INPUT_MASKS",
@@ -17738,7 +18131,7 @@
       "angularPath": "forms/models/src/form-control-state.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17754,7 +18147,7 @@
       "angularPath": "forms/models/src/form-control-state.ts",
       "task": "P03-019",
       "reactPath": "forms/models",
-      "angularBaseline": "4aa403a16790db3d544f3b005d49a7f01788a25b",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -17790,6 +18183,52 @@
       "behaviorParity": "Pending",
       "knownDifferences": [
         "Internal calendar day input. React uses date/src/date-adapter and the configured date-time service for both dates and calendar chips."
+      ],
+      "verification": []
+    },
+    {
+      "name": "ɵSdCalendarDateAdapter",
+      "angularPath": "forms/models/src/sd-calendar-language.ts",
+      "task": "P03-019",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "An adapter of the Angular Material calendar. The month grid of React starts the week by language itself."
+      ],
+      "verification": [],
+      "implementedProperties": [],
+      "missingProperties": [],
+      "implementedEvents": [],
+      "missingEvents": []
+    },
+    {
+      "name": "ɵSdCalendarLanguage",
+      "angularPath": "forms/models/src/sd-calendar-language.ts",
+      "task": "P03-019",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Language of the Angular Material calendar. React reads the language of SdCoreProvider."
+      ],
+      "verification": []
+    },
+    {
+      "name": "ɵsdInjectCalendarLanguage",
+      "angularPath": "forms/models/src/sd-calendar-language.ts",
+      "task": "P03-019",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "Angular injection. React reads the language of SdCoreProvider."
       ],
       "verification": []
     },
@@ -18033,6 +18472,20 @@
       "verification": []
     },
     {
+      "name": "ɵsdReadNumberText",
+      "angularPath": "forms/models/src/sd-number-text.ts",
+      "task": "P03-019",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "An internal helper. React has its own in forms/models/src/number-text.ts, which is not public."
+      ],
+      "verification": []
+    },
+    {
       "name": "SdSearch",
       "angularPath": "forms/models/src/sd-search.model.ts",
       "task": "P03-019",
@@ -18241,6 +18694,20 @@
       "verification": []
     },
     {
+      "name": "ɵsdIsUnusedCharacterKey",
+      "angularPath": "forms/models/src/sd-text-keys.ts",
+      "task": "P03-019",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "An internal helper of the Material text fields. The React fields check the text of a key themselves."
+      ],
+      "verification": []
+    },
+    {
       "name": "ɵSdTimerScope",
       "angularPath": "forms/models/src/sd-timer-scope.ts",
       "task": "P03-019",
@@ -18395,313 +18862,6 @@
       ]
     },
     {
-      "name": "SdScanInput",
-      "angularPath": "forms/scan-input/src/scan-input.component.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "implementedProperties": [],
-      "missingProperties": [
-        "autoId",
-        "name",
-        "form",
-        "label",
-        "labelPlacement",
-        "placeholder",
-        "helperText",
-        "required",
-        "disabled",
-        "viewed",
-        "hideInlineError",
-        "model",
-        "size",
-        "formats",
-        "terminators",
-        "wedgeInterval",
-        "camera",
-        "cameraContinuous",
-        "keepFocus",
-        "virtualKeyboard",
-        "duplicate",
-        "duplicateWindow",
-        "validate",
-        "queueSize",
-        "historySize",
-        "undoable",
-        "feedback"
-      ],
-      "implementedEvents": [],
-      "missingEvents": [
-        "modelChange",
-        "keepFocusChange",
-        "sdChange",
-        "sdFocus",
-        "sdBlur",
-        "sdScan",
-        "sdScanError",
-        "sdUndo"
-      ],
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ],
-      "verification": []
-    },
-    {
-      "name": "SD_SCAN_DECODER",
-      "angularPath": "forms/scan-input/src/scan-input.decoder.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "verification": [],
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "sdBarcodeDetectorScanDecoder",
-      "angularPath": "forms/scan-input/src/scan-input.decoder.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SD_SCAN_FORMATS",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanCameraMode",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanContext",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanDecoder",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanDetection",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanDuplicateMode",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanError",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanErrorReason",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanEvent",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanFeedback",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanFormat",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanInputSize",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanResult",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanSource",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanTerminator",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
-      "name": "SdScanValidator",
-      "angularPath": "forms/scan-input/src/scan-input.model.ts",
-      "task": "P03-021",
-      "reactPath": null,
-      "angularBaseline": null,
-      "implementationStatus": "Angular-only",
-      "verification": [],
-      "apiParity": "Pending",
-      "behaviorParity": "Pending",
-      "knownDifferences": [
-        "React had this module until 2026-12-22. The owner chose to leave it out before 1.0.0."
-      ]
-    },
-    {
       "name": "SdSegmentedComponent",
       "angularPath": "forms/segmented/src/segmented.component.ts",
       "task": "P03-022",
@@ -18737,7 +18897,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "A missing required value shows its error after the field was edited or left. Angular shows it at once.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/segmented/src/segmented.component.spec.tsx",
@@ -18881,7 +19041,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "React children consume an explicit context. A rejected predicate hides its own action and stale results are ignored. TemplateRef and Angular content queries are not used.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/select/src/select-footer-action.spec.tsx"
@@ -18925,7 +19085,7 @@
       "angularPath": "forms/select/src/select.component.ts",
       "task": "P03-023",
       "reactPath": "forms/select",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -18973,7 +19133,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The virtual list and inline trigger use an SD adapter. Combined search, multiple-value summaries and footer projection differ from Material.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/select/src/select.component.spec.tsx",
@@ -18987,7 +19147,8 @@
       ],
       "leftOutProperties": {
         "floatLabel": "A label always stands above its field.",
-        "labelPlacement": "A label always stands above its field."
+        "labelPlacement": "A label always stands above its field.",
+        "showTooltipValue": "A single select has no tooltip in React, so the value never shows there."
       }
     },
     {
@@ -19003,7 +19164,7 @@
       "angularPath": "forms/switch/src/switch.component.ts",
       "task": "P03-024",
       "reactPath": "forms/switch",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -19029,7 +19190,7 @@
       "knownDifferences": [
         "Ant draws the handle animation.",
         "The label in view mode looks like the label of a text field.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/switch/src/switch.component.spec.tsx",
@@ -19076,7 +19237,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Ant measures the automatic height.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/textarea/src/textarea.component.spec.tsx",
@@ -19199,7 +19360,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Two labelled endpoints share the editor of SdTime.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/time-range/src/time-range-value.spec.ts",
@@ -19405,7 +19566,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The panel with hour and minute lists replaces the CDK spinner.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/time/src/time-picker.adapter.spec.ts",
@@ -19481,7 +19642,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "React renderNode receives a typed item context. The dialog discards stale drafts and suppresses unchanged writes.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "forms/tree-select/src/tree-select.component.spec.tsx",
@@ -19577,7 +19738,7 @@
       "angularPath": "i18n/src/en.ts",
       "task": "P02-004",
       "reactPath": "i18n",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "i18n/i18n.spec.tsx"
@@ -19648,7 +19809,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "`SdCoreProvider` and `useSdI18n` replace the service. The application keeps the chosen language, and all five catalogs are there at once.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "core/provider.spec.tsx"
@@ -19727,7 +19888,7 @@
       "angularPath": "i18n/src/ja.ts",
       "task": "P02-004",
       "reactPath": "i18n",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "i18n/i18n.spec.tsx"
@@ -19741,7 +19902,7 @@
       "angularPath": "i18n/src/ko.ts",
       "task": "P02-004",
       "reactPath": "i18n",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "i18n/i18n.spec.tsx"
@@ -19766,7 +19927,7 @@
       "angularPath": "i18n/src/vi.ts",
       "task": "P02-004",
       "reactPath": "i18n",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "i18n/i18n.spec.tsx"
@@ -19780,7 +19941,7 @@
       "angularPath": "i18n/src/zh.ts",
       "task": "P02-004",
       "reactPath": "i18n",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "verification": [
         "i18n/i18n.spec.tsx"
@@ -19882,7 +20043,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The guard is a component with url, fallback and loading. It works with any router.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/auth/src/auth.spec.tsx"
@@ -19903,7 +20064,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The guard is a component with url, fallback and loading. It works with any router.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/auth/src/auth.spec.tsx"
@@ -19959,7 +20120,7 @@
         "modules/generic/src/services/generic-schema.service.spec.ts"
       ],
       "knownDifferences": [
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ]
     },
     {
@@ -20684,7 +20845,7 @@
         "SdGenericRoutes shows the screen for the address of SdNavigationProvider.",
         "A screen without permission shows its own state in place of a cancelled navigation.",
         "Save uploads the files that were picked.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "reactName": "SdGenericRoutes"
     },
@@ -20782,7 +20943,7 @@
       "knownDifferences": [
         "set is deprecated in Angular and fontIcon belongs to Material. Use fontSet and name.",
         "A CSS color also works for a Lucide icon.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/icon/src/icon.spec.tsx"
@@ -21104,7 +21265,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The page is the children of SdLayout and scrolls inside it in every version.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/layout/src/layout.component.spec.tsx",
@@ -21156,7 +21317,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The page of a record is the child prop.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/layout/src/page-list/page-list.component.spec.tsx"
@@ -21236,7 +21397,7 @@
       "angularPath": "modules/layout/components/page/page.component.ts",
       "task": "P07-040",
       "reactPath": "modules/layout",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -21255,7 +21416,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "SdPage, SdPageDetail and SdPageForm. Slots are properties, and backLink is an address.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/layout/src/page/page.component.spec.tsx"
@@ -21270,7 +21431,7 @@
       "angularPath": "modules/layout/components/page/page.component.ts",
       "task": "P07-040",
       "reactPath": "modules/layout",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "implementedProperties": [],
       "missingProperties": [],
@@ -22057,7 +22218,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "One state value replaces the signals.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/layout/src/layout.component.spec.tsx",
@@ -22091,7 +22252,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Works outside React. setSidebar and setUserInfo change the values.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/layout/src/layout.component.spec.tsx",
@@ -22465,7 +22626,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "Pins and recent pages stay when the menu gets smaller.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/layout/src/layout.component.spec.tsx",
@@ -22828,7 +22989,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "The guard is a component with url, fallback and loading. It works with any router.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "modules/permission/src/permission.spec.tsx"
@@ -23288,7 +23449,7 @@
       "missingEvents": [],
       "knownDifferences": [
         "HttpContext, progress events and the transfer cache of HttpClient are not available. cancelAll and destroy are added.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "services/api/api.service.spec.ts"
@@ -23739,6 +23900,48 @@
       ]
     },
     {
+      "name": "ISdNotifyConfiguration",
+      "angularPath": "services/notify/src/notify.configuration.ts",
+      "task": "P05-016",
+      "reactPath": "services/notify",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "services/notify/notify.position.spec.tsx"
+      ],
+      "knownDifferences": []
+    },
+    {
+      "name": "SD_NOTIFY_CONFIGURATION",
+      "angularPath": "services/notify/src/notify.configuration.ts",
+      "task": "P05-016",
+      "reactPath": null,
+      "angularBaseline": null,
+      "implementationStatus": "Angular-only",
+      "apiParity": "Pending",
+      "behaviorParity": "Pending",
+      "knownDifferences": [
+        "An Angular token. React takes `notify` in the configuration of SdServicesProvider."
+      ],
+      "verification": []
+    },
+    {
+      "name": "SdNotifyPosition",
+      "angularPath": "services/notify/src/notify.configuration.ts",
+      "task": "P05-016",
+      "reactPath": "services/notify",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
+      "implementationStatus": "Verified",
+      "apiParity": "Verified",
+      "behaviorParity": "Verified",
+      "verification": [
+        "services/notify/notify.position.spec.tsx"
+      ],
+      "knownDifferences": []
+    },
+    {
       "name": "SdNotifyOption",
       "angularPath": "services/notify/src/notify.model.ts",
       "task": "P05-016",
@@ -23789,7 +23992,7 @@
       "angularPath": "services/notify/src/notify.service.ts",
       "task": "P05-016",
       "reactPath": "services/notify",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -23801,7 +24004,8 @@
         "Messages are React nodes in place of sanitized HTML."
       ],
       "verification": [
-        "services/notify/notify.service.spec.tsx"
+        "services/notify/notify.service.spec.tsx",
+        "services/notify/notify.position.spec.tsx"
       ]
     },
     {
@@ -25134,7 +25338,7 @@
       "angularPath": "services/unsaved-changes/src/unsaved-changes.service.ts",
       "task": "P05-021",
       "reactPath": "services/unsaved-changes",
-      "angularBaseline": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+      "angularBaseline": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
       "implementationStatus": "Verified",
       "apiParity": "Verified",
       "behaviorParity": "Verified",
@@ -25596,7 +25800,7 @@
       "behaviorParity": "Verified",
       "knownDifferences": [
         "The methods use @sdcorejs/utils. getClientPublicIp is left out, because Angular has deprecated it.",
-        "Behavior compared side by side with Angular at 085d4788."
+        "Behavior compared side by side with Angular at f10b9710."
       ],
       "verification": [
         "utilities/extensions/src/utilities.spec.ts"

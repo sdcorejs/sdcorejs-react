@@ -16,7 +16,7 @@ const news = (events) =>
 
 export function accept(result) {
   const zoom =
-    'React has other space around the pages and tells a zoom once. Angular tells the first page as a change.';
+    'React has other space around the pages and tells a zoom once. Angular tells the first page as a change, and shows the zoom of the page that it drew last. A wide page has another one.';
   for (const name of ['pdf', 'pdfPanel', 'pdfSearch', 'pdfSettings']) {
     result.accept(
       name,
@@ -29,9 +29,13 @@ export function accept(result) {
         // A page is told again when a chapter is chosen before the first events were read.
         const last = (all) => all.filter(([name]) => name === 'pageChange').at(-1)?.[1];
         const calm = (all) => inOrder(news(told(all)));
+        const shown = [
+          parseInt(angular[1]),
+          ...events.filter(([name]) => name === 'zoomChange').map(([, value]) => value * 100),
+        ];
         return (
           at === page &&
-          Math.abs(parseInt(angular[1]) - parseInt(react[1])) <= 12 &&
+          shown.some((value) => Math.abs(value - parseInt(react[1])) <= 12) &&
           same(calm(events), calm(own)) &&
           (last(events) === last(own) || !last(own))
         );

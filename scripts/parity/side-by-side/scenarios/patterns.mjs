@@ -132,8 +132,11 @@ function kit({ page, step }) {
       scope.getByLabel(name).and(scope.locator('input, textarea, [role=combobox]')).locator(seen).first(),
     /** Clicks without the mouse: a message in the corner may lie over the button. */
     async press(name, scope = page) {
+      // A button that opens another screen is a link.
+      const exact = typeof name === 'string';
       const button = scope
-        .getByRole('button', { name, exact: typeof name === 'string' })
+        .getByRole('button', { name, exact })
+        .or(scope.getByRole('link', { name, exact }))
         .locator(seen)
         .first();
       if ((await button.count()) && (await button.isEnabled()))

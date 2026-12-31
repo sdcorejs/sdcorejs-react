@@ -893,7 +893,7 @@ export const scenarios = {
     ]);
     await press(/Trạng thái/, sheet);
     await sheet.getByText('Đã gửi', { exact: true }).click();
-    await press(/Xong/, sheet);
+    await press(/Quay lại/, sheet);
     await step('nothing applies yet', [
       // React hides the page behind a sheet from screen readers.
       await page.locator('#stage').getByText(/^DH-/).count(),
@@ -924,6 +924,47 @@ export const scenarios = {
       option: { ...option, mobile: { card: { title: 'nope', highlight: undefined, maxFields: 1 } } },
     });
     await step('fields below a button', cards());
+
+    // Operators are chips, also for a column that names none of its own.
+    const conditions = {
+      code: { filter: { operator: { enable: true, default: 'CONTAIN' } } },
+      price: {
+        filter: { operator: { enable: true, list: ['EQUAL', 'GREATER_THAN', 'NULL'], default: 'EQUAL' } },
+      },
+    };
+    await visit(show, { option: { ...option, columns: conditions } });
+    await press(/Bộ lọc/);
+    await press(/Đơn giá/, sheet);
+    const radios = sheet.getByRole('radio');
+    const chips = async () => [
+      await text(sheet.getByRole('heading').last()),
+      await radios.evaluateAll((all) => all.map((one) => [one.value, one.checked])),
+      (await text(sheet.getByRole('button'))).filter((name) => /^(Xóa|Quay lại|Áp dụng|Hủy)/.test(name)),
+    ];
+    await step('operators', await chips());
+    await radios.nth(2).click({ force: true });
+    await settled();
+    await step('an operator without a value', [
+      await chips(),
+      await sheet.getByRole('textbox').or(sheet.getByRole('spinbutton')).count(),
+    ]);
+    await press(/Áp dụng/, sheet);
+    await step('applied from the second step', [await cards(), await gone()]);
+
+    await visit(show, { option: { ...option, paginate: { pageSize: 5, pages: [5] } } });
+    await page.evaluate(() => (document.querySelector('#stage').style.marginBlockEnd = '1200px'));
+    const next = page.locator('#stage').getByRole('button', { name: /Trang (sau|tiếp)/ });
+    await next.scrollIntoViewIfNeeded();
+    await next.click();
+    await settled();
+    await step('another page', [
+      await cards(),
+      // The top of the table is back at the top of the window.
+      await page
+        .locator('#stage sd-table, #stage .sd-table')
+        .first()
+        .evaluate((node) => Math.round(node.getBoundingClientRect().top)),
+    ]);
   },
 };
 

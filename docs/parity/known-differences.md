@@ -293,11 +293,11 @@ The [side-by-side run](../../scripts/parity/README.md#compare-side-by-side) show
 
 ### Multiple calendar days
 
-[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a readonly combobox, separate toggle and anchored native dialog. The registered model and normalized days are [distinct](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#form-values-and-parent-writes). The [period button](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#period-navigation) follows Material paging, with a Monday-first day grid and Shift as a second year shortcut. Localized day patterns have a [documented scope](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#formatting-and-comparison-evidence). The parent owns reset. Use form.markAllAsTouched on submission. The field focuses on mount and skips invalid imports without logging them.
+[SdChipCalendar](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md) uses a readonly combobox, separate toggle and anchored native dialog. The registered model and normalized days are [distinct](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#form-values-and-parent-writes). The [period button](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#period-navigation) follows Material paging, with the first day of the week by language and Shift as a second year shortcut. Localized day patterns have a [documented scope](../../projects/sdcorejs-react/forms/chip-calendar/sd-chip-calendar.md#formatting-and-comparison-evidence). The parent owns reset. Use form.markAllAsTouched on submission. The field focuses on mount and skips invalid imports without logging them.
 
 ### Scan input
 
-React has no `sd-scan-input`. The component was ported and compared, then removed on 2026-12-22 on the owner's decision.
+React has no `sd-input-scan`, which was `sd-scan-input` before Angular 3.15. The component was ported and compared, then removed on 2026-12-22 on the owner's decision.
 
 ### Names
 

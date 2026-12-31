@@ -29,6 +29,12 @@ export function accept(result) {
       step === 'viewed' && without(angular, ['(READ ONLY) content_copy', 'chỉ xem']) === react,
   );
   result.accept(
+    'catalogs',
+    'A choice that is gone says so. Angular shows its bare value when the field is only viewed.',
+    (step, angular, react) =>
+      step === 'viewed' && angular.replace('"north gone"', '"north Không tìm thấy"') === react,
+  );
+  result.accept(
     'pages',
     'React tells the owner of a page once. Angular first asks for the old page, then for the new one.',
     (step, angular, react) =>

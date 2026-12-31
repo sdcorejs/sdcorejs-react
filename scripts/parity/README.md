@@ -28,7 +28,7 @@ node scripts/parity/side-by-side/types.mjs P05
 | File | Compares |
 | --- | --- |
 | `helpers.mjs` | Text, URL, HTML, format and read state functions with many inputs |
-| `run.mjs` | The [scenarios](side-by-side/scenarios) for requests, storage, tasks, page services, components, fields, the table, the tree, the query bar, viewers, sign-in, links, Excel files and other exports |
+| `run.mjs` | The [scenarios](side-by-side/scenarios) for requests, storage, tasks, page services, components, the display components, fields, forms, the table, the tree, the query bar, viewers, sign-in, links, Excel files and other exports |
 | `types.mjs` | The text of exported types and constants. It lists what is written in another way. Read that list yourself |
 
 `run.mjs components tabs` runs one file and the scenarios whose name contains the word. `SHOW=40` prints more differences. The run fails when an answer differs and no `accept` rule gives the reason. After a change in React repeat `npm run build:lib` and `build.mjs react`.
@@ -37,7 +37,7 @@ The tool needs a sibling Angular checkout with installed packages, or `SDCOREJS_
 
 > Remove the `node_modules` link in the work folder before you delete the folder. Otherwise the delete can follow the link into the Angular checkout. On Windows use `rmdir` for the link.
 
-The steps run in one browser on one computer. They do not cover touch, other browsers or screen readers. The display components, the side drawer and most form controls have no scenario yet.
+The steps run in one browser on one computer. They do not cover touch, other browsers or screen readers. A line `problem … stopped after` means that a scenario did not reach its end: repair the scenario, because the steps after that line were not compared.
 
 ## Updating a mapping
 

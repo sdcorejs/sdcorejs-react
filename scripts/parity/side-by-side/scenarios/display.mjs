@@ -389,6 +389,112 @@ export const scenarios = withScreen({
     await wait(300);
     await step('back', await address());
   },
+  async linkButton({ page, show, step, wait, events, patch, focus }) {
+    const address = () =>
+      page.evaluate(() => [location.pathname + location.search + location.hash, window.stayed]);
+    const link = page.locator('#stage').getByRole('link').first();
+    const look = () =>
+      link.evaluate((one) => [
+        one.tagName,
+        ...['href', 'target', 'rel', 'type', 'aria-disabled'].map((name) => one.getAttribute(name)),
+        one.tabIndex,
+      ]);
+    await page.evaluate(() => Object.assign(window, { stayed: true }));
+    const base = { is: 'SdButton', title: 'Mở đơn', tell: ['click'] };
+    for (const [label, props] of [
+      ['a path', { link: '/order/5' }],
+      ['segments and a query', { link: ['/order', 6], queryParams: { a: 1, b: null } }],
+      ['a new tab', { link: '/order/7', target: '_blank' }],
+    ]) {
+      await show('piece', { ...base, ...props });
+      await step(label, await look());
+    }
+    await show('piece', { ...base, link: '/order/8' });
+    await page.keyboard.press('Tab');
+    await step('Tab', await focus());
+    await page.keyboard.press('Enter');
+    await wait(400);
+    await step('Enter', [await address(), await events()]);
+    await page.goBack();
+    await wait(300);
+    await show('piece', { ...base, link: '/order/9' });
+    await link.click();
+    await wait(400);
+    await step('a click', [await address(), await events()]);
+    await page.goBack();
+    await wait(300);
+    await show('piece', { ...base, link: '/order/10' });
+    const opened = page.context().waitForEvent('page', { timeout: 3000 });
+    await link.click({ modifiers: ['ControlOrMeta'] });
+    const other = await opened;
+    await step('Ctrl and a click', [new URL(other.url()).pathname, await address()]);
+    await other.close();
+    for (const state of ['disabled', 'loading']) {
+      await show('piece', { ...base, link: '/order/11', [state]: true });
+      await step(state, await look());
+      await link.click({ force: true });
+      await wait(300);
+      await step(state + ': a click', [await address(), await events()]);
+      await patch({ [state]: false });
+      await step(state + ': over', await look());
+    }
+  },
+  async headings({ page, show, step }) {
+    for (const [label, props] of [
+      ['without a level', {}],
+      ['level 4', { headingLevel: 4 }],
+      ['none', { headingLevel: 'none' }],
+      ['without a header', { hideHeader: true }],
+      ['without a title', { title: undefined }],
+    ]) {
+      await show('piece', { is: 'SdSection', title: 'Đơn hàng', ...props });
+      await step(
+        label,
+        await page
+          .locator('#stage')
+          .getByRole('heading')
+          .evaluateAll((all) => all.map((one) => [one.textContent.trim(), one.getAttribute('aria-level')])),
+      );
+    }
+  },
+  async operatorGroup({ page, show, step, events, wait, focus }) {
+    const operators = ['CONTAIN', 'EQUAL', 'NOT_EQUAL', 'NULL'];
+    const words = (text) =>
+      text
+        .replace(/^[^\p{L}]+/u, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const radios = page.locator('#stage').getByRole('radio');
+    const look = async () => [
+      await page
+        .locator('#stage')
+        .getByRole('radiogroup')
+        .evaluateAll((all) => all.length),
+      await radios.evaluateAll((all) => all.map((one) => [one.checked, one.disabled])),
+      words(await page.locator('#stage').innerText()),
+    ];
+    for (const [label, props] of [
+      ['chosen', { model: 'EQUAL', operators }],
+      ['with a label', { model: 'EQUAL', operators, label: 'Điều kiện' }],
+      ['nothing', { operators }],
+      ['one', { operators: ['EQUAL'] }],
+      ['disabled', { model: 'EQUAL', operators, disabled: true }],
+      ['readonly', { model: 'EQUAL', operators, readonly: true }],
+      ['no choice', { operators: [] }],
+    ]) {
+      await show('piece', { is: 'SdOperatorGroup', ...props });
+      await step(label, await look());
+    }
+    await show('piece', { is: 'SdOperatorGroup', model: 'EQUAL', operators, tell: ['modelChange'] });
+    await page.keyboard.press('Tab');
+    await step('Tab', await focus());
+    await page.keyboard.press('ArrowRight');
+    await wait(200);
+    await step('ArrowRight', [await events(), await look()]);
+    await radios.nth(3).click({ force: true });
+    await wait(200);
+    await step('a click', [await events(), await look()]);
+  },
   async cardGroup({ page, show, step, aria, events, focus, wait, patch }) {
     for (const props of [
       { model: null },

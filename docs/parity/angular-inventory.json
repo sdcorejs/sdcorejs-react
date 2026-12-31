@@ -1,5 +1,5 @@
 {
-  "sha": "085d4788dc6f7ca8f901e6d4eaeb0ab714d2f144",
+  "sha": "f10b971025987dfb682b3d4e5f158461ea9ccb2f",
   "canonical": "versions/v19/projects/sdcorejs-angular",
   "dependencies": {
     ".": [
@@ -485,10 +485,10 @@
       "forms/input",
       "forms/input-color",
       "forms/input-number",
+      "forms/input-scan",
       "forms/label",
       "forms/models",
       "forms/radio",
-      "forms/scan-input",
       "forms/segmented",
       "forms/select",
       "forms/switch",
@@ -613,10 +613,22 @@
       "pipes",
       "utilities/data-state"
     ],
+    "forms/input-scan": [
+      "components/button",
+      "components/inform",
+      "components/modal",
+      "components/view",
+      "forms/label",
+      "forms/models",
+      "i18n",
+      "modules/icon",
+      "services/date-time"
+    ],
     "forms/label": [
       "modules/icon"
     ],
     "forms/models": [
+      "i18n",
       "services/date-time"
     ],
     "forms/radio": [
@@ -627,17 +639,6 @@
       "i18n",
       "pipes",
       "utilities/data-state"
-    ],
-    "forms/scan-input": [
-      "components/button",
-      "components/inform",
-      "components/modal",
-      "components/view",
-      "forms/label",
-      "forms/models",
-      "i18n",
-      "modules/icon",
-      "services/date-time"
     ],
     "forms/segmented": [
       "forms/label",
@@ -857,7 +858,8 @@
     "services/loading": [],
     "services/notify": [
       "i18n",
-      "modules/icon"
+      "modules/icon",
+      "services/viewport"
     ],
     "services/persistence": [],
     "services/query-params": [],
@@ -3778,6 +3780,26 @@
           "signature": "readonly checked = input<boolean | undefined, boolean | undefined | null>(undefined, { transform: value => value ?? undefined });"
         },
         {
+          "name": "link",
+          "member": "link",
+          "signature": "readonly link = input<SdButtonLink | undefined | null>();"
+        },
+        {
+          "name": "queryParams",
+          "member": "queryParams",
+          "signature": "readonly queryParams = input<Params | undefined | null>();"
+        },
+        {
+          "name": "fragment",
+          "member": "fragment",
+          "signature": "readonly fragment = input<string | undefined | null>();"
+        },
+        {
+          "name": "target",
+          "member": "target",
+          "signature": "readonly target = input<string | undefined | null>();"
+        },
+        {
           "name": "tooltip",
           "member": "tooltip",
           "signature": "readonly tooltip = input<string | undefined | null>();"
@@ -3907,6 +3929,26 @@
           "signature": "htmlType = input<SdButtonHtmlType, SdButtonHtmlType | undefined | null>('button', { transform: value => value || 'button', });"
         },
         {
+          "name": "link",
+          "member": "link",
+          "signature": "readonly link = input<SdButtonLink | undefined | null>(undefined);"
+        },
+        {
+          "name": "queryParams",
+          "member": "queryParams",
+          "signature": "readonly queryParams = input<Params | undefined | null>(undefined);"
+        },
+        {
+          "name": "fragment",
+          "member": "fragment",
+          "signature": "readonly fragment = input<string | undefined | null>(undefined);"
+        },
+        {
+          "name": "target",
+          "member": "target",
+          "signature": "readonly target = input<string | undefined | null>(undefined);"
+        },
+        {
           "name": "indicator",
           "member": "indicator",
           "signature": "readonly indicator = input<boolean | number | null | undefined>(null);"
@@ -3956,6 +3998,17 @@
     },
     {
       "name": "SdButtonHtmlType",
+      "path": "components/button/src/button.component.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "components",
+        "components/button"
+      ]
+    },
+    {
+      "name": "SdButtonLink",
       "path": "components/button/src/button.component.ts",
       "kind": "TypeAlias",
       "strategy": "Shared TypeScript candidate",
@@ -9717,6 +9770,11 @@
           "signature": "title = input<string, string | null | undefined>('', { transform: v => v ?? '' });"
         },
         {
+          "name": "ariaLabel",
+          "member": "ariaLabel",
+          "signature": "readonly ariaLabel = input<string | null | undefined>(undefined);"
+        },
+        {
           "name": "color",
           "member": "color",
           "signature": "color = input<Color, Color | null | undefined>('primary', { transform: v => v ?? 'primary' });"
@@ -9904,6 +9962,58 @@
         "components",
         "components/operator"
       ]
+    },
+    {
+      "name": "SdOperatorGroup",
+      "path": "components/operator/src/operator-group.component.ts",
+      "kind": "Component",
+      "strategy": "Direct React equivalent",
+      "entries": [
+        ".",
+        "components",
+        "components/operator"
+      ],
+      "selector": "sd-operator-group",
+      "properties": [
+        {
+          "name": "model",
+          "member": "model",
+          "signature": "model = model<Operator | undefined>();"
+        },
+        {
+          "name": "operators",
+          "member": "operators",
+          "signature": "operators = input<readonly Operator[]>([]);"
+        },
+        {
+          "name": "label",
+          "member": "label",
+          "signature": "label = input<string | null | undefined>();"
+        },
+        {
+          "name": "disabled",
+          "member": "disabled",
+          "signature": "disabled = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "readonly",
+          "member": "readonly",
+          "signature": "readonly = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "autoId",
+          "member": "autoId",
+          "signature": "autoId = input<string>();"
+        }
+      ],
+      "events": [
+        {
+          "name": "modelChange",
+          "member": "model",
+          "signature": "model = model<Operator | undefined>();"
+        }
+      ],
+      "methods": []
     },
     {
       "name": "ɵSD_OPERATOR_FALLBACK_ICON",
@@ -13119,6 +13229,11 @@
           "signature": "subTitle = input<string | undefined | null>(undefined);"
         },
         {
+          "name": "headingLevel",
+          "member": "headingLevel",
+          "signature": "readonly headingLevel = input<SdSectionHeadingLevel>(2);"
+        },
+        {
           "name": "icon",
           "member": "icon",
           "signature": "icon = input<string | undefined | null>(undefined);"
@@ -13181,6 +13296,17 @@
     },
     {
       "name": "SdSectionDividers",
+      "path": "components/section/src/section.component.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "components",
+        "components/section"
+      ]
+    },
+    {
+      "name": "SdSectionHeadingLevel",
       "path": "components/section/src/section.component.ts",
       "kind": "TypeAlias",
       "strategy": "Shared TypeScript candidate",
@@ -17551,6 +17677,17 @@
       "methods": []
     },
     {
+      "name": "ɵprovideSdCalendarIntl",
+      "path": "forms/directives/src/calendar-intl.ts",
+      "kind": "Function",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "forms",
+        "forms/directives"
+      ]
+    },
+    {
       "name": "SdItemDefDefDirective",
       "path": "forms/directives/src/item-def.directive.ts",
       "kind": "Directive",
@@ -18446,6 +18583,402 @@
       ]
     },
     {
+      "name": "SdInputScan",
+      "path": "forms/input-scan/src/input-scan.component.ts",
+      "kind": "Component",
+      "strategy": "Direct React equivalent",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ],
+      "selector": "sd-input-scan",
+      "properties": [
+        {
+          "name": "autoId",
+          "member": "autoIdInput",
+          "signature": "readonly autoIdInput = input<string | null | undefined>(undefined, { alias: 'autoId' });"
+        },
+        {
+          "name": "name",
+          "member": "name",
+          "signature": "readonly name = input<string>(Utilities.generateUuid());"
+        },
+        {
+          "name": "form",
+          "member": "form",
+          "signature": "readonly form = input<ɵSdFormControlParent>();"
+        },
+        {
+          "name": "label",
+          "member": "label",
+          "signature": "readonly label = input<string | null | undefined>();"
+        },
+        {
+          "name": "labelPlacement",
+          "member": "labelPlacement",
+          "signature": "readonly labelPlacement = input<SdLabelPlacement>('float');"
+        },
+        {
+          "name": "placeholder",
+          "member": "placeholder",
+          "signature": "readonly placeholder = input<string | null | undefined>();"
+        },
+        {
+          "name": "helperText",
+          "member": "helperText",
+          "signature": "readonly helperText = input<string | null | undefined>();"
+        },
+        {
+          "name": "required",
+          "member": "required",
+          "signature": "readonly required = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "disabled",
+          "member": "disabled",
+          "signature": "readonly disabled = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "viewed",
+          "member": "viewed",
+          "signature": "readonly viewed = input<SdViewed, SdViewedInput>(false, { transform: sdViewedTransform });"
+        },
+        {
+          "name": "hideInlineError",
+          "member": "hideInlineError",
+          "signature": "readonly hideInlineError = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "model",
+          "member": "model",
+          "signature": "readonly model = model<string | null>(null);"
+        },
+        {
+          "name": "size",
+          "member": "size",
+          "signature": "readonly size = input<SdInputScanSize>('md');"
+        },
+        {
+          "name": "formats",
+          "member": "formats",
+          "signature": "readonly formats = input<readonly SdScanFormat[] | null | undefined>();"
+        },
+        {
+          "name": "terminators",
+          "member": "terminators",
+          "signature": "readonly terminators = input<readonly SdScanTerminator[]>(['Enter', 'Tab']);"
+        },
+        {
+          "name": "wedgeInterval",
+          "member": "wedgeInterval",
+          "signature": "readonly wedgeInterval = input(30, { transform: (value: unknown) => numberAttribute(value, 30) });"
+        },
+        {
+          "name": "camera",
+          "member": "camera",
+          "signature": "readonly camera = input<SdScanCameraMode>('auto');"
+        },
+        {
+          "name": "cameraContinuous",
+          "member": "cameraContinuous",
+          "signature": "readonly cameraContinuous = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "keepFocus",
+          "member": "keepFocus",
+          "signature": "readonly keepFocus = model<boolean>(false);"
+        },
+        {
+          "name": "virtualKeyboard",
+          "member": "virtualKeyboard",
+          "signature": "readonly virtualKeyboard = input(true, { transform: booleanAttribute });"
+        },
+        {
+          "name": "duplicate",
+          "member": "duplicate",
+          "signature": "readonly duplicate = input<SdScanDuplicateMode>('warn');"
+        },
+        {
+          "name": "duplicateWindow",
+          "member": "duplicateWindow",
+          "signature": "readonly duplicateWindow = input(10_000, { transform: (value: unknown) => numberAttribute(value, 10_000) });"
+        },
+        {
+          "name": "validate",
+          "member": "validate",
+          "signature": "readonly validate = input<SdScanValidator | null | undefined>();"
+        },
+        {
+          "name": "queueSize",
+          "member": "queueSize",
+          "signature": "readonly queueSize = input(5, { transform: (value: unknown) => numberAttribute(value, 5) });"
+        },
+        {
+          "name": "historySize",
+          "member": "historySize",
+          "signature": "readonly historySize = input(0, { transform: (value: unknown) => numberAttribute(value, 0) });"
+        },
+        {
+          "name": "undoable",
+          "member": "undoable",
+          "signature": "readonly undoable = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "feedback",
+          "member": "feedback",
+          "signature": "readonly feedback = input<SdScanFeedback | null | undefined>();"
+        }
+      ],
+      "events": [
+        {
+          "name": "modelChange",
+          "member": "model",
+          "signature": "readonly model = model<string | null>(null);"
+        },
+        {
+          "name": "keepFocusChange",
+          "member": "keepFocus",
+          "signature": "readonly keepFocus = model<boolean>(false);"
+        },
+        {
+          "name": "sdChange",
+          "member": "sdChange",
+          "signature": "readonly sdChange = output<string | null>();"
+        },
+        {
+          "name": "sdFocus",
+          "member": "sdFocus",
+          "signature": "readonly sdFocus = output<void>();"
+        },
+        {
+          "name": "sdBlur",
+          "member": "sdBlur",
+          "signature": "readonly sdBlur = output<string | null>();"
+        },
+        {
+          "name": "sdScan",
+          "member": "sdScan",
+          "signature": "readonly sdScan = output<SdScanEvent>();"
+        },
+        {
+          "name": "sdScanError",
+          "member": "sdScanError",
+          "signature": "readonly sdScanError = output<SdScanError>();"
+        },
+        {
+          "name": "sdUndo",
+          "member": "sdUndo",
+          "signature": "readonly sdUndo = output<SdScanEvent>();"
+        }
+      ],
+      "methods": [
+        "focus",
+        "clear",
+        "openCamera",
+        "closeCamera",
+        "reValidate"
+      ]
+    },
+    {
+      "name": "SD_SCAN_DECODER",
+      "path": "forms/input-scan/src/input-scan.decoder.ts",
+      "kind": "Variable",
+      "strategy": "Requires architecture decision",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "sdBarcodeDetectorScanDecoder",
+      "path": "forms/input-scan/src/input-scan.decoder.ts",
+      "kind": "Function",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SD_SCAN_FORMATS",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Variable",
+      "strategy": "Requires architecture decision",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdInputScanSize",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanCameraMode",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanContext",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanDecoder",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanDetection",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanDuplicateMode",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanError",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanErrorReason",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanEvent",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanFeedback",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanFormat",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanResult",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanSource",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanTerminator",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
+      "name": "SdScanValidator",
+      "path": "forms/input-scan/src/input-scan.model.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "forms",
+        "forms/input-scan"
+      ]
+    },
+    {
       "name": "SD_INPUT_MASKS",
       "path": "forms/input/src/input-mask.ts",
       "kind": "Variable",
@@ -18872,6 +19405,39 @@
       ]
     },
     {
+      "name": "ɵSdCalendarDateAdapter",
+      "path": "forms/models/src/sd-calendar-language.ts",
+      "kind": "Injectable",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "forms",
+        "forms/models"
+      ]
+    },
+    {
+      "name": "ɵSdCalendarLanguage",
+      "path": "forms/models/src/sd-calendar-language.ts",
+      "kind": "Interface",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "forms",
+        "forms/models"
+      ]
+    },
+    {
+      "name": "ɵsdInjectCalendarLanguage",
+      "path": "forms/models/src/sd-calendar-language.ts",
+      "kind": "Function",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "forms",
+        "forms/models"
+      ]
+    },
+    {
       "name": "HandleSdCustomValidator",
       "path": "forms/models/src/sd-custom-validator.model.ts",
       "kind": "Variable",
@@ -19048,6 +19614,17 @@
       ]
     },
     {
+      "name": "ɵsdReadNumberText",
+      "path": "forms/models/src/sd-number-text.ts",
+      "kind": "Function",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "forms",
+        "forms/models"
+      ]
+    },
+    {
       "name": "SdSearch",
       "path": "forms/models/src/sd-search.model.ts",
       "kind": "TypeAlias",
@@ -19171,6 +19748,17 @@
     {
       "name": "ɵsdParseTransformedInstant",
       "path": "forms/models/src/sd-temporal-transform.ts",
+      "kind": "Function",
+      "strategy": "Review internal",
+      "entries": [
+        ".",
+        "forms",
+        "forms/models"
+      ]
+    },
+    {
+      "name": "ɵsdIsUnusedCharacterKey",
+      "path": "forms/models/src/sd-text-keys.ts",
       "kind": "Function",
       "strategy": "Review internal",
       "entries": [
@@ -19367,402 +19955,6 @@
         }
       ],
       "methods": []
-    },
-    {
-      "name": "SdScanInput",
-      "path": "forms/scan-input/src/scan-input.component.ts",
-      "kind": "Component",
-      "strategy": "Direct React equivalent",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ],
-      "selector": "sd-scan-input",
-      "properties": [
-        {
-          "name": "autoId",
-          "member": "autoIdInput",
-          "signature": "readonly autoIdInput = input<string | null | undefined>(undefined, { alias: 'autoId' });"
-        },
-        {
-          "name": "name",
-          "member": "name",
-          "signature": "readonly name = input<string>(Utilities.generateUuid());"
-        },
-        {
-          "name": "form",
-          "member": "form",
-          "signature": "readonly form = input<ɵSdFormControlParent>();"
-        },
-        {
-          "name": "label",
-          "member": "label",
-          "signature": "readonly label = input<string | null | undefined>();"
-        },
-        {
-          "name": "labelPlacement",
-          "member": "labelPlacement",
-          "signature": "readonly labelPlacement = input<SdLabelPlacement>('float');"
-        },
-        {
-          "name": "placeholder",
-          "member": "placeholder",
-          "signature": "readonly placeholder = input<string | null | undefined>();"
-        },
-        {
-          "name": "helperText",
-          "member": "helperText",
-          "signature": "readonly helperText = input<string | null | undefined>();"
-        },
-        {
-          "name": "required",
-          "member": "required",
-          "signature": "readonly required = input(false, { transform: booleanAttribute });"
-        },
-        {
-          "name": "disabled",
-          "member": "disabled",
-          "signature": "readonly disabled = input(false, { transform: booleanAttribute });"
-        },
-        {
-          "name": "viewed",
-          "member": "viewed",
-          "signature": "readonly viewed = input<SdViewed, SdViewedInput>(false, { transform: sdViewedTransform });"
-        },
-        {
-          "name": "hideInlineError",
-          "member": "hideInlineError",
-          "signature": "readonly hideInlineError = input(false, { transform: booleanAttribute });"
-        },
-        {
-          "name": "model",
-          "member": "model",
-          "signature": "readonly model = model<string | null>(null);"
-        },
-        {
-          "name": "size",
-          "member": "size",
-          "signature": "readonly size = input<SdScanInputSize>('md');"
-        },
-        {
-          "name": "formats",
-          "member": "formats",
-          "signature": "readonly formats = input<readonly SdScanFormat[] | null | undefined>();"
-        },
-        {
-          "name": "terminators",
-          "member": "terminators",
-          "signature": "readonly terminators = input<readonly SdScanTerminator[]>(['Enter', 'Tab']);"
-        },
-        {
-          "name": "wedgeInterval",
-          "member": "wedgeInterval",
-          "signature": "readonly wedgeInterval = input(30, { transform: (value: unknown) => numberAttribute(value, 30) });"
-        },
-        {
-          "name": "camera",
-          "member": "camera",
-          "signature": "readonly camera = input<SdScanCameraMode>('auto');"
-        },
-        {
-          "name": "cameraContinuous",
-          "member": "cameraContinuous",
-          "signature": "readonly cameraContinuous = input(false, { transform: booleanAttribute });"
-        },
-        {
-          "name": "keepFocus",
-          "member": "keepFocus",
-          "signature": "readonly keepFocus = model<boolean>(false);"
-        },
-        {
-          "name": "virtualKeyboard",
-          "member": "virtualKeyboard",
-          "signature": "readonly virtualKeyboard = input(true, { transform: booleanAttribute });"
-        },
-        {
-          "name": "duplicate",
-          "member": "duplicate",
-          "signature": "readonly duplicate = input<SdScanDuplicateMode>('warn');"
-        },
-        {
-          "name": "duplicateWindow",
-          "member": "duplicateWindow",
-          "signature": "readonly duplicateWindow = input(10_000, { transform: (value: unknown) => numberAttribute(value, 10_000) });"
-        },
-        {
-          "name": "validate",
-          "member": "validate",
-          "signature": "readonly validate = input<SdScanValidator | null | undefined>();"
-        },
-        {
-          "name": "queueSize",
-          "member": "queueSize",
-          "signature": "readonly queueSize = input(5, { transform: (value: unknown) => numberAttribute(value, 5) });"
-        },
-        {
-          "name": "historySize",
-          "member": "historySize",
-          "signature": "readonly historySize = input(0, { transform: (value: unknown) => numberAttribute(value, 0) });"
-        },
-        {
-          "name": "undoable",
-          "member": "undoable",
-          "signature": "readonly undoable = input(false, { transform: booleanAttribute });"
-        },
-        {
-          "name": "feedback",
-          "member": "feedback",
-          "signature": "readonly feedback = input<SdScanFeedback | null | undefined>();"
-        }
-      ],
-      "events": [
-        {
-          "name": "modelChange",
-          "member": "model",
-          "signature": "readonly model = model<string | null>(null);"
-        },
-        {
-          "name": "keepFocusChange",
-          "member": "keepFocus",
-          "signature": "readonly keepFocus = model<boolean>(false);"
-        },
-        {
-          "name": "sdChange",
-          "member": "sdChange",
-          "signature": "readonly sdChange = output<string | null>();"
-        },
-        {
-          "name": "sdFocus",
-          "member": "sdFocus",
-          "signature": "readonly sdFocus = output<void>();"
-        },
-        {
-          "name": "sdBlur",
-          "member": "sdBlur",
-          "signature": "readonly sdBlur = output<string | null>();"
-        },
-        {
-          "name": "sdScan",
-          "member": "sdScan",
-          "signature": "readonly sdScan = output<SdScanEvent>();"
-        },
-        {
-          "name": "sdScanError",
-          "member": "sdScanError",
-          "signature": "readonly sdScanError = output<SdScanError>();"
-        },
-        {
-          "name": "sdUndo",
-          "member": "sdUndo",
-          "signature": "readonly sdUndo = output<SdScanEvent>();"
-        }
-      ],
-      "methods": [
-        "focus",
-        "clear",
-        "openCamera",
-        "closeCamera",
-        "reValidate"
-      ]
-    },
-    {
-      "name": "SD_SCAN_DECODER",
-      "path": "forms/scan-input/src/scan-input.decoder.ts",
-      "kind": "Variable",
-      "strategy": "Requires architecture decision",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "sdBarcodeDetectorScanDecoder",
-      "path": "forms/scan-input/src/scan-input.decoder.ts",
-      "kind": "Function",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SD_SCAN_FORMATS",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Variable",
-      "strategy": "Requires architecture decision",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanCameraMode",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanContext",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanDecoder",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanDetection",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanDuplicateMode",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanError",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanErrorReason",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanEvent",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanFeedback",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanFormat",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanInputSize",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanResult",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "Interface",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanSource",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanTerminator",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
-    },
-    {
-      "name": "SdScanValidator",
-      "path": "forms/scan-input/src/scan-input.model.ts",
-      "kind": "TypeAlias",
-      "strategy": "Shared TypeScript candidate",
-      "entries": [
-        ".",
-        "forms",
-        "forms/scan-input"
-      ]
     },
     {
       "name": "SdSegmentedComponent",
@@ -20155,6 +20347,11 @@
           "name": "showSelectAll",
           "member": "showSelectAll",
           "signature": "showSelectAll = input(false, { transform: booleanAttribute });"
+        },
+        {
+          "name": "showTooltipValue",
+          "member": "showTooltipValue",
+          "signature": "showTooltipValue = input(false, { transform: booleanAttribute });"
         },
         {
           "name": "clearable",
@@ -24405,6 +24602,39 @@
         ".",
         "services",
         "services/loading"
+      ]
+    },
+    {
+      "name": "ISdNotifyConfiguration",
+      "path": "services/notify/src/notify.configuration.ts",
+      "kind": "Interface",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "services",
+        "services/notify"
+      ]
+    },
+    {
+      "name": "SD_NOTIFY_CONFIGURATION",
+      "path": "services/notify/src/notify.configuration.ts",
+      "kind": "Variable",
+      "strategy": "Requires architecture decision",
+      "entries": [
+        ".",
+        "services",
+        "services/notify"
+      ]
+    },
+    {
+      "name": "SdNotifyPosition",
+      "path": "services/notify/src/notify.configuration.ts",
+      "kind": "TypeAlias",
+      "strategy": "Shared TypeScript candidate",
+      "entries": [
+        ".",
+        "services",
+        "services/notify"
       ]
     },
     {
