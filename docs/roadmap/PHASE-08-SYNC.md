@@ -35,4 +35,6 @@ Open work is the task list minus completed scope in [execution records](../../.s
 
 [Angular 085d4788d](checkpoints/P08-ANGULAR-085D478.md) moves the snapshot to the Angular commit of 2026-12-21 and ports its changes to the modules that React already has. The rest of the port follows [eight batches](../../.sdcorejs/plans/react/2026-12-22-remaining-port.md).
 
+[Angular 3.15](checkpoints/P10-ANGULAR-3-15.md) moves the snapshot to `f10b97102` of 2026-12-29 and ports the 19 changes that React did not have.
+
 [PDF catalog refresh](checkpoints/P08-PDF-CATALOGS.md) accounts for the new SdPdfTextLayer export and openInNewTab method. All five message catalogs match 1,744 entries per language. The 58 verified source revisions stay pinned.

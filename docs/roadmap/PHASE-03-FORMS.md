@@ -32,7 +32,7 @@ Requires P02. Inspect forms except entity-picker, components/operator at the [in
 - P03-018 — Port and verify forms/label
 - P03-019 — Port and verify forms/models
 - P03-020 — Port and verify forms/radio
-- P03-021 — Port and verify forms/scan-input (ported, then removed on 2026-12-22 on the owner's decision)
+- P03-021 — Port and verify forms/input-scan (ported as forms/scan-input, its name before Angular 3.15, then removed on 2026-12-22 on the owner's decision)
 - P03-022 — Port and verify forms/segmented
 - P03-023 — Port and verify forms/select
 - P03-024 — Port and verify forms/switch
