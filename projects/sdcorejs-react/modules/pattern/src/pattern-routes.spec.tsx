@@ -28,6 +28,8 @@ const heading = (name: string | RegExp) =>
   screen.findByRole('heading', { level: 1, name }, { timeout: 20_000 });
 const click = async (name: string | RegExp, scope = screen as Pick<typeof screen, 'findByRole'>) =>
   void fireEvent.click(await scope.findByRole('button', { name }));
+/** A command that opens another screen, which is a link that looks like a button. */
+const follow = async (name: string) => void fireEvent.click(await screen.findByRole('link', { name }));
 const answer = async (name: string) => {
   const question = await screen.findByText('Rời trang khi chưa lưu?');
   await click(name, within(question.closest<HTMLElement>('.ant-modal')!));
@@ -92,13 +94,13 @@ describe('unsaved changes', () => {
     const view = openPatterns('/pattern/product/1/update');
     await heading(/Cập nhật sản phẩm/);
     fireEvent.change(await name(), { target: { value: 'Tên khác' } });
-    await click('Hủy');
+    await follow('Hủy');
     await answer('Ở lại');
     expect(view.url()).toBe('/pattern/product/1/update');
     expect(await name()).toHaveValue('Tên khác');
     fireEvent.change(await name(), { target: { value: 'Nước suối 500ml' } });
     await act(() => new Promise((resolve) => setTimeout(resolve, 320)));
-    await click('Hủy');
+    await follow('Hủy');
     await heading(/Chi tiết sản phẩm #SP-001/);
     expect(view.url()).toBe('/pattern/product/1/detail');
   });

@@ -9,10 +9,12 @@ import {
   useLayoutEffect,
   useRef,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
   type RefObject,
 } from 'react';
 import { flushSync } from 'react-dom';
+import { useAppLink } from '../../../directives/src/app-link.js';
 import { flag, icon } from './button-adapter.js';
 import type { SdButtonItemDividerProps, SdButtonItemProps } from './button.types.js';
 
@@ -21,29 +23,30 @@ const DismissMenu = createContext<(() => void) | null>(null);
 /** Declare a command or a controlled toggle as a direct child of SdButton. */
 export function SdButtonItem(props: SdButtonItemProps) {
   const dismiss = useContext(DismissMenu);
-  if (!dismiss) return null;
   const { checked, children, color, prefixIcon, suffixIcon, fontSet, tooltip, autoId, onClick } = props;
+  const { link, queryParams, target } = props;
+  const { href, open } = useAppLink(checked == null ? { link, queryParams, target } : {});
+  if (!dismiss) return null;
   const disabled = flag(props.disabled);
-  const item = (
-    <button
-      type="button"
-      className="sd-button__action"
-      role={checked == null ? 'menuitem' : 'menuitemcheckbox'}
-      disabled={disabled}
-      aria-disabled={disabled}
-      aria-checked={checked ?? undefined}
-      tabIndex={-1}
-      data-autoid={autoId}
-      data-color={color}
-      onClick={(event) => {
-        event.stopPropagation();
-        if (disabled) return;
-        // A command may open a modal synchronously. Remove this surface before it runs.
-        if (checked == null) flushSync(dismiss);
-        else event.currentTarget.focus();
-        onClick?.(event.nativeEvent);
-      }}
-    >
+  const shared = {
+    className: 'sd-button__action',
+    role: checked == null ? 'menuitem' : 'menuitemcheckbox',
+    'aria-disabled': disabled,
+    tabIndex: -1,
+    'data-autoid': autoId,
+    'data-color': color,
+    onClick(event: MouseEvent<HTMLElement>) {
+      event.stopPropagation();
+      if (disabled) return;
+      // A command may open a modal synchronously. Remove this surface before it runs.
+      if (checked == null) flushSync(dismiss);
+      else event.currentTarget.focus();
+      onClick?.(event.nativeEvent);
+      open(event);
+    },
+  } as const;
+  const content = (
+    <>
       {checked != null && (
         <span className="sd-button__check" aria-hidden="true">
           {checked ? <GlyphSquareCheck /> : <GlyphSquare />}
@@ -52,8 +55,19 @@ export function SdButtonItem(props: SdButtonItemProps) {
       {icon(prefixIcon, fontSet)}
       <span className="sd-button__action-label">{children}</span>
       {icon(suffixIcon, fontSet)}
-    </button>
+    </>
   );
+  const item =
+    href === undefined ? (
+      <button {...shared} type="button" disabled={disabled} aria-checked={checked ?? undefined}>
+        {content}
+      </button>
+    ) : (
+      // Without its address nothing opens a disabled link, not even the middle mouse button.
+      <a {...shared} href={disabled ? undefined : href} target={target ?? undefined}>
+        {content}
+      </a>
+    );
   return tooltip ? (
     <Tooltip title={tooltip} placement="top" trigger={['hover', 'focus']}>
       {item}
@@ -106,7 +120,7 @@ export function focusItem(panel: HTMLElement, index: number) {
 }
 
 function enabledItems(panel: HTMLElement) {
-  return Array.from(panel.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'));
+  return Array.from(panel.querySelectorAll<HTMLElement>('.sd-button__action:not([aria-disabled="true"])'));
 }
 
 function positionPanel(owner: HTMLElement, panel: HTMLElement) {
@@ -184,7 +198,7 @@ export function ActionPanel({
     if (!menu || !previous) return;
     // The menu itself has the focus as long as nothing in it can be chosen.
     const waited = previous === menu && document.activeElement === menu;
-    if (waited || !previous.isConnected || previous.matches(':disabled')) focusItem(menu, 0);
+    if (waited || !previous.isConnected || previous.matches('[aria-disabled="true"]')) focusItem(menu, 0);
   });
 
   function navigate(event: KeyboardEvent<HTMLDivElement>) {
@@ -202,6 +216,11 @@ export function ActionPanel({
         break;
       case 'End':
         focusItem(menu, -1);
+        break;
+      case ' ':
+        // Space activates every menu item. A button does that by itself, and for a link the browser scrolls the page.
+        if (!(event.target instanceof HTMLAnchorElement)) return;
+        event.target.click();
         break;
       case 'Escape':
       case 'Tab':

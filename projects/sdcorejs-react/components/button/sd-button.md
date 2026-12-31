@@ -10,6 +10,28 @@ Use `SdButton` for a command, a form action, or a menu of related commands. Supp
 | Items | A button that opens the menu |
 | `onClick` and items | Two parts with one shape. The main part runs the command and submits a form with `htmlType="submit"`. The arrow opens the menu. |
 | `onClick`, items and `openOnHover` | One button. A press runs the command. The menu opens after 200 ms of hover, or with the down arrow key. A device without hover gets the arrow. |
+| `link` | A link that looks like a button |
+| `link` and items | A link, and an arrow that opens the menu |
+
+## Links
+
+Give a button that opens a page a `link` instead of a `navigate()` in `onClick`. It is then a real link: Ctrl or Cmd with a click, or the middle button, opens a new tab, the context menu can copy the address, and a screen reader says "link".
+
+```tsx
+<SdButton title="Tạo đơn" prefixIcon="add" type="fill" color="primary" link="/orders/create" />
+<SdButton title="Sửa" link={['/orders', order.id, 'edit']} queryParams={{ from: 'detail' }} />
+<SdButton title="Tải mẫu" link="https://example.com/template.xlsx" target="_blank" />
+<SdButton title="Nhập dữ liệu">
+  <SdButtonItem link="/orders/import">Từ Excel</SdButtonItem>
+</SdButton>
+```
+
+- `link` is text or a list of segments. `queryParams` adds a query, and a fragment goes into the text: `/orders/1042#payments`.
+- A plain click uses the router of [SdNavigationProvider](../../core/README.md#navigation). Without one the browser loads the page. An address of another site, and another `target`, stay with the browser.
+- `onClick` still runs, before the page opens. Call `event.preventDefault()` in it to stay on this page.
+- A second click within 300 ms opens nothing.
+- With `disabled` or `loading` the link has no address. It keeps its role, with `aria-disabled`.
+- Keep `onClick` for a command that saves something and leaves the page afterwards.
 
 ## Contract
 

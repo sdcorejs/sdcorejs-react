@@ -86,7 +86,7 @@ The [v19 header](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790d
 | Years | Back to days | 24 years | One or four years | First and last year on the page | 240 years |
 | Months | Back to days | One year | One or four months | January and December | Ten years |
 
-PageUp and PageDown follow the two header arrows. Shift is still accepted in the day grid as a shortcut for Alt. The week starts on Monday. The grid restores focus to the active cell and scrolls inside the dialog on a short screen. Header hooks are `data-chip-calendar-previous`, `data-chip-calendar-period` and `data-chip-calendar-next`. Both month names and weekday abbreviations follow the current Core locale.
+PageUp and PageDown follow the two header arrows. Shift is still accepted in the day grid as a shortcut for Alt. The week starts on Monday in Vietnamese and Chinese, and on Sunday in English, Japanese and Korean. The grid restores focus to the active cell and scrolls inside the dialog on a short screen. Header hooks are `data-chip-calendar-previous`, `data-chip-calendar-period` and `data-chip-calendar-next`. Both month names and weekday abbreviations follow the current Core locale.
 
 For the year grid, maxDate fixes the last year of a page. Without maxDate, minDate fixes the first year, or year zero anchors the pages. Days before minDate and after maxDate cannot be selected. A month or year is available when at least one day can be added or removed. Supply pure dateFilter and removable predicates. The calendar may test each day to find the first available one. On a full list the picker only checks removable keys.
 

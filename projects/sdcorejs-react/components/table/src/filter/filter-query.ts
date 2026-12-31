@@ -1,9 +1,9 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (services/table-filter/table-query-bar.util.ts), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (services/table-filter/table-query-bar.util.ts), MIT.
 import { Utilities } from '@sdcorejs/utils/fns';
 import type { Filter, Operator } from '@sdcorejs/utils/models';
 import type { SdQuery, SdQueryField } from '../../../query-bar/src/query-bar.model.js';
 import type { SdTableColumnNormal } from '../table.types.js';
-import { isDefaultControlFilter, isNoDataColumnOperator } from './filter-request.js';
+import { columnOperators, isDefaultControlFilter, isNoDataColumnOperator } from './filter-request.js';
 import { readTableFilterField, type TableFilterField, type TableFilterState } from './filter-fields.js';
 import { isEmptyFilterValue } from './filter-value.js';
 import type {
@@ -160,7 +160,8 @@ function searchShape(item: SdTableSearchFilter): BarShape | undefined {
 function columnShape(column: SdTableColumnNormal): BarShape | undefined {
   const operator = column.filter?.operator;
   const enabled = !!operator?.enable;
-  const list = enabled ? (operator?.list ?? []) : [];
+  // Without a list of its own a column offers the built-in one, as its control does.
+  const list = enabled ? columnOperators(column).list : [];
   const noData = enabled && isDefaultControlFilter(column) ? list.filter((op) => NO_DATA.includes(op)) : [];
   const implied = enabled ? ('no-data' as const) : ('none' as const);
   switch (column.type) {

@@ -83,7 +83,10 @@ export function SdSelect<T extends object | string | number = Record<string, unk
     setOpen(false);
     setSearchText('');
   }
-  const source = useSelectionSource<T>(props, searchText, open);
+  const source = useSelectionSource<T>(props, searchText, open, {
+    notFound: t('core.form.select.not-found'),
+    unavailable: t('core.form.select.label-unavailable'),
+  });
   const { keys, rows, index, itemDisplay, itemDisabled, display, selectedItems, loading } = source;
   const selected = new Set(keys);
   const searchable = editable && (!!source.loader || rows.size > 10);

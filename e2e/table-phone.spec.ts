@@ -96,6 +96,53 @@ test('a phone filters, sorts and runs commands in sheets that Back closes', asyn
   await expect(sheet).toBeHidden();
 });
 
+test('a phone clears or picks an operator in a filter, and the title takes the focus', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Wide screens show a table.');
+  const { table } = await open(page);
+  const sheet = page.getByRole('dialog');
+  const height = page.viewportSize()!.height;
+  await table.getByRole('button', { name: /^Bộ lọc/ }).click();
+  await sheet.getByRole('button', { name: /Trạng thái/ }).click();
+  await expect(sheet.getByRole('heading', { name: 'Trạng thái' })).toBeFocused();
+  // Nothing to clear yet. Back and Apply stand together at the thumb.
+  await expect(sheet.getByRole('button', { name: 'Xóa', exact: true })).toHaveCount(0);
+  const back = sheet.getByRole('button', { name: 'Quay lại' });
+  const apply = sheet.getByRole('button', { name: 'Áp dụng' });
+  const [left, right] = [(await back.boundingBox())!, (await apply.boundingBox())!];
+  expect(Math.abs(left.y - right.y)).toBeLessThan(1);
+  expect(left.x).toBeLessThan(right.x);
+  expect(height - left.y - left.height).toBeLessThan(40);
+  await sheet.getByRole('checkbox', { name: 'Trễ hẹn' }).check();
+  await sheet.getByRole('button', { name: 'Xóa', exact: true }).click();
+  await expect(sheet.getByRole('checkbox', { name: 'Trễ hẹn' })).not.toBeChecked();
+  await expect(sheet.getByRole('heading', { name: 'Trạng thái' })).toBeFocused();
+  await inspect(page);
+  await sheet.getByRole('checkbox', { name: 'Trễ hẹn' }).check();
+  // Apply takes the edits from this step too.
+  await apply.click();
+  await expect(sheet).toBeHidden();
+  await expect(table.getByRole('button', { name: 'Trạng thái: Trễ hẹn' })).toBeVisible();
+});
+
+test('another page of cards starts at the top of the table', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'A table of a wide screen keeps its place.');
+  const { table } = await open(page);
+  const top = () => table.evaluate((node) => node.getBoundingClientRect().top);
+  const next = table.getByRole('button', { name: 'Trang sau' });
+  await next.scrollIntoViewIfNeeded();
+  expect(await top()).toBeLessThan(-200);
+  await next.click();
+  await expect(table.getByText('GH-2411')).toBeInViewport();
+  const place = await top();
+  const covered = await page.evaluate(
+    () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0,
+  );
+  expect(Math.abs(place - covered)).toBeLessThan(2);
+});
+
 test('a phone keeps the selection in reach and has the tools of the table', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Wide screens show a table.');
   const { table, toggle } = await open(page);
@@ -104,7 +151,7 @@ test('a phone keeps the selection in reach and has the tools of the table', asyn
   const bar = table.getByRole('group', { name: 'Đã chọn 2' });
   await expect(bar).toBeInViewport({ ratio: 1 });
   await inspect(page);
-  await bar.getByRole('button', { name: 'Bỏ chọn' }).click();
+  await bar.getByRole('button', { name: 'Xóa lựa chọn' }).click();
   await expect(bar).toHaveCount(0);
 
   await table.getByRole('button', { name: 'Công cụ' }).click();

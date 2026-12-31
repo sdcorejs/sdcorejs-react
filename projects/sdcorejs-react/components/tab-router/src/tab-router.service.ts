@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/tab-router: outlet and service), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/tab-router: outlet and service), MIT.
 import type { ReactNode } from 'react';
 import { createQueryStore } from '../../../core/navigation.js';
 import type { PageScope } from '../../../core/page-scope.js';
@@ -84,6 +84,8 @@ function infoOf(url: string, base: Partial<SdTabInfo>, { notes }: TabPage): SdTa
 function withTab(entry: TabEntry, change: Partial<SdTabRouterTab>): TabEntry {
   return { ...entry, tab: { ...entry.tab, ...change } };
 }
+/** The last address of a tab. */
+const addressOf = ({ tab, hash }: TabEntry) => tab.url + tab.search + hash;
 function described(entry: TabEntry): TabEntry {
   const info = infoOf(entry.tab.url, entry.base, entry.page);
   return sameInfo(info, entry.tab.info) ? entry : withTab(entry, { info });
@@ -99,6 +101,11 @@ export class SdTabRouterService {
   readonly #tabs = new ValueChannel<readonly SdTabRouterTab[]>([]);
   /** Tabs whose question is open. */
   readonly #asking = new Set<TabPage>();
+  /**
+   * Navigations that are done. Back and Forward bring the state of an entry again, and with it what the first navigation
+   * asked of the tabs.
+   */
+  readonly #done = new Set<string>();
   #host?: TabsHost;
   #state?: unknown;
   /** Where to go once the closed page is gone. */
@@ -118,7 +125,7 @@ export class SdTabRouterService {
   /** Open the page of a tab, with its last query string. */
   select(tab: SdTabRouterTab): void {
     const entry = this.#find(tab.key);
-    if (entry && !entry.tab.isActive) this.#go(entry.tab);
+    if (entry && !entry.tab.isActive) this.#host?.navigate(addressOf(entry), { state: { switchTab: true } });
   }
   /**
    * Close a tab, or the open one. Resolves to false when the page wants to stay. The tab on the right opens, or else the
@@ -134,17 +141,23 @@ export class SdTabRouterService {
     if (at >= 0) this.#remove(new Set([entry.page]), (entries[at + 1] ?? entries[at - 1])?.page);
     return true;
   }
-  /** Close every tab but this one, or the open one. Pages are asked one after the other, and those that refuse stay. */
+  /**
+   * Close every tab but this one, or the open one. Pages are asked one after the other, and those that refuse stay. No tab
+   * closes when the one to keep closed or started again meanwhile.
+   */
   async closeOthers(tab: SdTabRouterTab | undefined = this.currentTab): Promise<void> {
     const keep = tab && this.#find(tab.key);
     if (!keep || !this.#host) return;
+    const isOpen = (page: TabPage) => this.#snapshot.value.entries.some((entry) => entry.page === page);
     const closing = new Set<TabPage>();
     for (const entry of this.#snapshot.value.entries) {
-      if (entry.page === keep.page) continue;
+      if (entry.page === keep.page || !isOpen(entry.page)) continue;
       const allowed = this.#mayClose(entry);
-      if (allowed === true || (await allowed)) closing.add(entry.page);
+      const yes = allowed === true || (await allowed);
+      if (!this.#host || !isOpen(keep.page)) return;
+      if (yes) closing.add(entry.page);
     }
-    if (closing.size && this.#host) this.#remove(closing, keep.page);
+    if (closing.size) this.#remove(closing, keep.page);
   }
 
   /** @internal */
@@ -171,7 +184,8 @@ export class SdTabRouterService {
       if (!existing?.tab.isActive || sameInfo(existing.base, info)) return current;
       return { visited, entries: replaceAt(entries, at, described({ ...existing, base: info })) };
     }
-    const { replaceTab, forceReload } = stateOf(state);
+    const again = navigationKey !== undefined && this.#done.has(navigationKey);
+    const { replaceTab, forceReload } = stateOf(again ? undefined : state);
     let next: TabEntry;
     if (existing && forceReload !== true) {
       const { tab, base } = existing;
@@ -196,8 +210,9 @@ export class SdTabRouterService {
     return { visited, entries: existing ? others : [...others, next] };
   }
   /** @internal The outlet shows these tabs now. */
-  commit(shown: TabsSnapshot, state: unknown, element: ReactNode) {
+  commit(shown: TabsSnapshot, state: unknown, element: ReactNode, navigationKey?: string) {
     const before = this.#snapshot.value;
+    if (navigationKey !== undefined) this.#done.add(navigationKey);
     const active = shown.entries.find(({ tab }) => tab.isActive);
     this.#state = state;
     if (active) active.page.element = element;
@@ -248,9 +263,7 @@ export class SdTabRouterService {
   #find(key: string) {
     return this.#snapshot.value.entries.find(({ tab }) => tab.key === key);
   }
-  #go(tab: SdTabRouterTab) {
-    this.#host?.navigate(tab.url + tab.search, { state: { switchTab: true } });
-  }
+
   #mayClose({ page }: TabEntry): true | Promise<boolean> {
     if (this.#asking.has(page)) return Promise.resolve(false);
     const questions = [...page.notes.values()].flatMap(({ beforeClose }) =>
@@ -282,8 +295,8 @@ export class SdTabRouterService {
   #remove(closing: ReadonlySet<TabPage>, next: TabPage | undefined) {
     const { entries, visited } = this.#snapshot.value;
     const closesOpen = entries.some(({ tab, page }) => tab.isActive && closing.has(page));
-    const target = entries.find(({ page }) => page === next)?.tab;
-    if (closesOpen) this.#next = target ? target.url + target.search : '/';
+    const target = entries.find(({ page }) => page === next);
+    if (closesOpen) this.#next = target ? addressOf(target) : '/';
     this.#publish({ visited, entries: entries.filter(({ page }) => !closing.has(page)) });
   }
   /** A component of the page changed the query string. */

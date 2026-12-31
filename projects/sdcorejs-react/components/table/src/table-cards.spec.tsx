@@ -163,9 +163,14 @@ it('filters in a sheet, field by field', async () => {
   await user.click(label('Filter'));
   const sheet = await screen.findByRole('dialog', { name: 'Filter' });
   await user.click(within(sheet).getByRole('button', { name: /^Code/ }));
+  // The title takes the focus, because the row that was pressed went away.
+  await waitFor(() => expect(within(sheet).getByRole('heading', { name: 'Code' })).toHaveFocus());
+  expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
   await user.click(await screen.findByRole('radio', { name: 'Code A-1' }));
-  await user.click(label('Done'));
+  expect(label('Clear')).toBeInTheDocument();
+  await user.click(label('Back'));
   expect(await screen.findByText('1 active')).toBeInTheDocument();
+  await waitFor(() => expect(within(sheet).getByRole('button', { name: /^Code/ })).toHaveFocus());
   // Nothing applies before the button.
   expect(document.querySelectorAll('.sd-table__card')).toHaveLength(2);
   await user.click(label('Apply'));
@@ -179,11 +184,51 @@ it('filters in a sheet, field by field', async () => {
   await user.click(chip);
   expect(await screen.findByRole('dialog', { name: 'Code' })).toBeInTheDocument();
   await user.click(label('Clear'));
+  // Nothing is left to clear, so the button goes and the title takes the focus.
+  expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
+  await waitFor(() => expect(screen.getByRole('heading', { name: 'Code' })).toHaveFocus());
   // A button takes a second click within 300 ms for a double click.
   await new Promise((done) => setTimeout(done, 320));
   await user.click(label('Apply'));
   await gone();
   await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(2));
+});
+
+it('shows the operators as chips and applies every filter from the page of one', async () => {
+  const user = userEvent.setup();
+  view({
+    ...option,
+    commands: undefined,
+    filter: {},
+    columns: [
+      { ...option.columns[0]!, filter: { operator: { enable: true, default: 'CONTAIN' } } },
+      option.columns[1]!,
+      option.columns[2]!,
+    ] as SdTableOption<Row>['columns'],
+  });
+  await screen.findAllByRole('listitem');
+  await user.click(label('Filter'));
+  const sheet = await screen.findByRole('dialog', { name: 'Filter' });
+  // The button is there only while a filter is on.
+  expect(screen.queryByRole('button', { name: 'Clear all' })).toBeNull();
+  await user.click(within(sheet).getByRole('button', { name: /^Name/ }));
+  const operators = await screen.findByRole('radiogroup', { name: 'Condition' });
+  expect(within(operators).getAllByRole('radio').length).toBeGreaterThan(2);
+  expect(within(operators).getByRole('radio', { name: 'Contains' })).toBeChecked();
+  // The value has its own label, and the operator is not in the field a second time.
+  await user.type(screen.getByRole('textbox', { name: 'Value' }), 'desk');
+  expect(screen.queryByRole('button', { name: /^Operator/ })).toBeNull();
+  await user.click(within(operators).getByRole('radio', { name: 'Does not contain' }));
+  expect(within(operators).getByRole('radio', { name: 'Does not contain' })).toBeChecked();
+  await user.click(label('Apply'));
+  await gone();
+  await waitFor(() => expect(screen.getAllByRole('listitem')).toHaveLength(1));
+  expect(document.querySelector('.sd-table__card')).not.toHaveTextContent(/desk/i);
+
+  // An operator without a value needs no field.
+  await user.click(label(/^Name: /));
+  await user.click(await screen.findByRole('radio', { name: 'Is empty' }));
+  expect(screen.queryByRole('textbox', { name: 'Value' })).toBeNull();
 });
 
 it('closes a sheet with Back, and drops what was not applied', async () => {
@@ -224,6 +269,13 @@ it('keeps files and the setup in a sheet, and has a reload button for keyboards'
   await user.click(await screen.findByRole('button', { name: /Columns, order and filter kind/ }));
   // Ant Design gives every dialog the same id in a test, so the name does not tell them apart.
   expect(await screen.findByText('3/3 columns shown', undefined, { timeout: 5000 })).toBeInTheDocument();
+  // For a finger: no word about a mouse or keys, and "Show all" only while a column is hidden.
+  expect(screen.getByText('Drag ⠿ to reorder.')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
+  await user.click(screen.getByRole('checkbox', { name: /: Code$/ }));
+  await user.click(label('Show all'));
+  expect(screen.getByText('3/3 columns shown')).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Show all' })).toBeNull();
   expect(screen.queryByRole('tab', { name: /Filter/ })).toBeNull();
   await user.keyboard('{Escape}');
   await gone();

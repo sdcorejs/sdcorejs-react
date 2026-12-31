@@ -1052,7 +1052,7 @@ for (const product of [false, true]) {
     await inspect(page);
     if (isMobile) {
       await chip.click();
-      await dialog.getByRole('button', { name: 'Bỏ chọn' }).click();
+      await dialog.getByRole('button', { name: 'Xóa', exact: true }).click();
       await dialog.getByRole('button', { name: 'Áp dụng' }).click();
     } else await demo.getByRole('button', { name: 'Xóa bộ lọc Trạng thái' }).click();
     await expect(rows).toHaveCount(total);

@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/components/mobile-sheet), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/table/src/components/mobile-sheet), MIT.
 import {
   useEffect,
   useLayoutEffect,
@@ -148,11 +148,11 @@ function useSwipe(close: () => void) {
 export interface TableSheetProps {
   sheet: Sheet;
   title: string;
+  /** It takes the focus when the sheet opens. */
+  titleRef?: RefObject<HTMLHeadingElement | null>;
   /** Beside the title. */
   note?: ReactNode;
-  /** Before the title: a way back to the first level. */
-  back?: ReactNode;
-  /** Escape goes there too. */
+  /** Escape goes back to the first level. */
   onBack?: () => void;
   /** At the end of the title row. */
   action?: ReactNode;
@@ -164,15 +164,16 @@ export interface TableSheetProps {
 export function TableSheet({
   sheet,
   title,
+  titleRef,
   note,
-  back,
   onBack,
   action,
   footer,
   autoId,
   children,
 }: TableSheetProps) {
-  const heading = useRef<HTMLHeadingElement>(null);
+  const own = useRef<HTMLHeadingElement>(null);
+  const heading = titleRef ?? own;
   const swipe = useSwipe(() => sheet.hide());
   const onKeyDown = onBack
     ? (event: KeyboardEvent) => {
@@ -209,7 +210,6 @@ export function TableSheet({
         <div className="sd-table-sheet__head" {...swipe}>
           <span className="sd-table-sheet__handle" aria-hidden="true" />
           <div className="sd-table-sheet__row">
-            {back}
             <h2 className="sd-table-sheet__title" ref={heading} tabIndex={-1}>
               {title}
             </h2>

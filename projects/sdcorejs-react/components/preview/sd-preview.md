@@ -126,6 +126,7 @@ The ref has `page`, `totalPages`, `zoom`, `goToPage`, `nextPage`, `prevPage`, `z
 ### Good to know
 
 - Only the pages near the visible part are drawn. The search keeps 1,000 results and then says that there are more.
+- While there are matches the first page starts lower, so that the search bar does not cover a match at its top.
 - A scan has no text to select or find.
 - Accents count in a search, however the file stores them. Upper and lower case count with the button `Aa` only.
 - The viewer does not ask for a password. Show your own field when `reason` is `password` and pass `password`.

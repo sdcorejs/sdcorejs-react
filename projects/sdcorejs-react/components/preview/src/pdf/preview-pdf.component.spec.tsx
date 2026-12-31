@@ -335,6 +335,21 @@ describe('SdPreviewPdf', () => {
     document.removeEventListener('keydown', outer);
   });
 
+  it('starts the first page below the find bar while there are matches', async () => {
+    show({ source: file(), initialZoom: 1 });
+    await pageField();
+    const first = () => screen.getByRole('group', { name: 'page 1 / 4' }).style.top;
+    fireEvent.keyDown(viewer(), { key: 'f', ctrlKey: true });
+    const input = screen.getByRole('textbox', { name: 'Search in document...' });
+    const before = first();
+    await userEvent.type(input, 'nothing{Enter}');
+    expect(first()).toBe(before);
+    await userEvent.clear(input);
+    await userEvent.type(input, 'pallet{Enter}');
+    await waitFor(() => expect(first()).toBe(parseFloat(before) + 64 + 'px'));
+    fireEvent.keyDown(input, { key: 'Escape' });
+    expect(first()).toBe(before);
+  });
   it('returns the number of results and finds decomposed Vietnamese', async () => {
     fake.pages = [[{ str: 'Đươ' }, { str: '\u0300ng dẫn'.normalize('NFD'), hasEOL: true }, { str: 'kho' }]];
     const { ref } = show({ source: file() });

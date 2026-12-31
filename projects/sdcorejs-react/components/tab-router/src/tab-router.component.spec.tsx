@@ -20,7 +20,11 @@ const LocationContext = createContext('');
 const log: string[] = [];
 let go: (url: string, options?: SdTabNavigateOptions) => void;
 let where: () => Location;
+/** Back or Forward: an entry of the history with its own key and state. */
+let setWhere: (location: Location) => void;
 const navigations: [string, SdTabNavigateOptions][] = [];
+
+let keys = 0;
 
 let options: Record<string, SdTabOptions | undefined> = {};
 function Page({ name }: { name: string }) {
@@ -74,11 +78,12 @@ function App({
   useEffect(() => {
     services = provided;
     where = () => location;
+    setWhere = setLocation;
     go = (url, options = {}) => {
       navigations.push([url, options]);
-      setLocation(({ key }) => ({ url, key: key + 1, state: options.state }));
+      setLocation({ url, key: ++keys, state: options.state });
     };
-  });
+  }, [provided, location]);
   const [navigate] = useState(() => (url: string, options: SdTabNavigateOptions) => go(url, options));
   const path = location.url.replace(/[?#].*/, '');
   const element = page ?? pages[path];
@@ -177,8 +182,43 @@ describe('pages of the router', () => {
     expect(names()).toEqual(['A', 'B']);
     expect(log).toEqual(['+A', '+B']);
     await userEvent.click(tab('A'));
-    expect(navigations.at(-1)).toEqual(['/a?p=2', { state: { switchTab: true } }]);
+    expect(navigations.at(-1)).toEqual(['/a?p=2#row', { state: { switchTab: true } }]);
     expect(screen.getByTestId('tab A')).toHaveTextContent('/a?p=2 true');
+  });
+
+  it('goes to the last fragment of the next tab after the open one closed', async () => {
+    const service = new SdTabRouterService();
+    show({ start: '/a#end', service });
+    await visit('/b');
+    await act(async () => service.close());
+    expect(navigations.at(-1)).toEqual(['/a#end', { state: { switchTab: true } }]);
+    await visit('/b');
+    await visit('/a');
+    await visit('/b');
+    // The last address had none.
+    await userEvent.click(tab('A'));
+    expect(navigations.at(-1)).toEqual(['/a', { state: { switchTab: true } }]);
+  });
+
+  it('does not reload or replace a tab again on the way back to it', async () => {
+    await three();
+    const back = async (location: Location) => act(async () => setWhere(location));
+    await visit('/a', { state: { forceReload: true } });
+    const reloaded = where();
+    await visit('/x', { state: { replaceTab: true } });
+    const replaced = where();
+    expect(names()).toEqual(['B', 'C', 'X']);
+    await visit('/b');
+    log.length = 0;
+    await back(replaced);
+    expect(names()).toEqual(['B', 'C', 'X']);
+    expect(openTab()).toMatch(/^X/);
+    // The tab was replaced, so its address opens it anew. Nothing else goes.
+    await back(reloaded);
+    expect(names()).toEqual(['B', 'C', 'X', 'A']);
+    await back(replaced);
+    await back(reloaded);
+    expect(log).toEqual(['+A']);
   });
 
   it('replaces the open tab, also with a page that is open already', async () => {
@@ -318,6 +358,32 @@ describe('closing', () => {
     // The open tab closed, so the one that stays opens.
     expect(where().url).toBe('/b');
     expect(service.currentTab).toMatchObject({ url: '/b', isActive: true, info: { name: 'B' } });
+  });
+
+  it.each([
+    ['started again', () => visit('/b', { state: { forceReload: true } })],
+    [
+      'closed',
+      (service: SdTabRouterService) => act(async () => void (await service.close(service.tabs.value[1]))),
+    ],
+  ] as const)('closes no other tab when the one to keep was %s meanwhile', async (_, meanwhile) => {
+    let answer!: (close: boolean) => void;
+    const asked = vi.fn(() => true);
+    options['A'] = { beforeClose: () => new Promise<boolean>((resolve) => (answer = resolve)) };
+    options['C'] = { beforeClose: asked };
+    const service = new SdTabRouterService();
+    await three({ service });
+    const closing = service.closeOthers(service.tabs.value[1]);
+    await meanwhile(service);
+    const left = names();
+    await act(async () => {
+      answer(true);
+      await closing;
+    });
+    expect(names()).toEqual(left);
+    expect(names()).toContain('A');
+    // The question of the next page would be about a request that is over.
+    expect(asked).not.toHaveBeenCalled();
   });
 
   it('gives the tabs up together with the outlet', async () => {

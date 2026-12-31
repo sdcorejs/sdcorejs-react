@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/pattern/features/order), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (modules/pattern/features/order), MIT.
 import { useState } from 'react';
 import { SdBadge } from '../../../../../../components/badge/index.js';
 import { SdButton } from '../../../../../../components/button/index.js';
@@ -71,7 +71,7 @@ function OrderDrawer({ id }: { id: string }) {
           tooltip="Mở trang chi tiết"
           type="text"
           autoId="order-open-page"
-          onClick={() => go(href(['order', id, 'detail'], { view: 'page' }))}
+          link={href(['order', id, 'detail'], { view: 'page' })}
         />
       }
       onClosed={() => go(href(['order']))}

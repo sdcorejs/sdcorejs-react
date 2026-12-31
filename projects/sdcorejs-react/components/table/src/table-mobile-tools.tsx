@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/components/mobile-sort and mobile-toolbar), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/table/src/components/mobile-sort and mobile-toolbar), MIT.
 import { useId, useState, type ReactNode, type RefObject } from 'react';
 import { useSdI18n } from '../../../core/index.js';
 import { SdRadio } from '../../../forms/radio/index.js';
@@ -99,6 +99,7 @@ export function MobileSort<T>({
           <SdButton
             type="text"
             color="primary"
+            size="sm"
             title={t('core.component.table.mobile.sort-clear')}
             disabled={!active}
             autoId={id && id + '-clear'}

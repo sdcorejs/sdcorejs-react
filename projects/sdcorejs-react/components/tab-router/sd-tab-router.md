@@ -76,7 +76,7 @@ Until it does, the tab shows `info` of the outlet, for example from the `handle`
 
 ## One tab for each path
 
-The path makes the tab. The same path with another query or fragment stays in the same tab, and the page is not started again. Each tab remembers its last query, and opens with it.
+The path makes the tab. The same path with another query or fragment stays in the same tab, and the page is not started again. Each tab remembers its last query and fragment, and opens with them.
 
 `syncQueryParams` of tables, filters and tabs works per tab, without a [SdNavigationProvider](../../core/README.md). A page in the background changes only its own query. The address of the browser follows when its tab opens.
 
@@ -88,7 +88,7 @@ navigate('/orders/1042/edit', { state: { replaceTab: true } });
 
 | State | Meaning |
 | --- | --- |
-| `replaceTab` | The new page takes the place of the open tab. Use it from a record to its edit page. |
+| `replaceTab` | The new page takes the place of the open tab. Use it from a record to its edit page. Back and Forward do not do it again. |
 | `forceReload` | Start the page again when its tab is open. Unsaved changes in it are lost without a question. |
 
 Above 30 tabs a message warns the user.
@@ -118,9 +118,9 @@ await tabs.closeOthers();
 | --- | --- |
 | `tabs` | The open tabs in the order of the bar, with `value` and `subscribe` |
 | `currentTab`, `currentKey` | The open tab |
-| `select(tab)` | Open a tab with its last query |
+| `select(tab)` | Open a tab with its last query and fragment |
 | `close(tab?)` | Close this tab, or the open one. Resolves to false when the page stays. |
-| `closeOthers(tab?)` | Close all but this one. Pages are asked one after the other. |
+| `closeOthers(tab?)` | Close all but this one. Pages are asked one after the other. It stops when the tab to keep closes meanwhile. |
 
 The tabs end with the outlet. They are not stored, so a reload of the browser opens only the current page.
 

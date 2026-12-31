@@ -21,4 +21,29 @@ export function Condition() {
 }
 ```
 
+## SdOperatorGroup
+
+Shows every operator at once, as chips with an icon and a name. Use it where a menu would hide the choice, such as the filter sheet of a phone. `SdTable` uses it in the [filters of phone cards](../table/sd-table.md#phone-cards).
+
+```tsx
+import { SdOperatorGroup } from '@sdcorejs/react/components/operator';
+
+<SdOperatorGroup label="Điều kiện" operators={['CONTAIN', 'EQUAL', 'NULL']} model={op} onModelChange={change} />;
+```
+
+| Prop | Meaning |
+| --- | --- |
+| `operators` | The choices, in your order. Unknown names are left out. |
+| `model`, `onModelChange` | The chosen operator. A press on it does not report it again. |
+| `label` | Above the chips, and the name of the group. Without it only a screen reader hears a name. |
+| `disabled` | Locks every choice |
+| `readonly` | Shows only the current operator |
+| `autoId` | `data-autoid` of the group. Each chip adds its operator, as in `code-EQUAL`. |
+
+A single operator is a chip to read. Without operators there is nothing.
+
+It is a radio group: Tab goes to the chosen chip, and the arrow keys choose another one. Ported from Angular `f10b97102`.
+
+## Differences
+
 The private Angular ɵ helpers stay internal. The trigger uses the SD button primitive. Menu offsets, hover treatment, exact Material geometry and auto-ID placement differ. An external disabled or read-only state guards both the field and the chip. Number, date and selection integrations need independent handler tests.

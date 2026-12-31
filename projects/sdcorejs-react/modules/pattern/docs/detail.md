@@ -53,7 +53,7 @@ import { productStatusBadge, type ProductDto } from '../services/product.model.j
 
 /** The product is read before the page opens: see `ProductRecord`. */
 export default function DetailPage({ product }: { product: ProductDto }) {
-  const { href, go } = usePatternRouter();
+  const { href } = usePatternRouter();
   const { number } = useSdFormat();
   const status = productStatusBadge(product.status);
   return (
@@ -70,7 +70,7 @@ export default function DetailPage({ product }: { product: ProductDto }) {
             type="fill"
             color="primary"
             autoId="product-update"
-            onClick={() => go(href(['product', product.id, 'update']))}
+            link={href(['product', product.id, 'update'])}
           />
         </SdPermission>
       }

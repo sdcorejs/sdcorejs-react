@@ -12,6 +12,15 @@ export type SdButtonColor = Color | 'black';
 
 type Flag = boolean | string | null;
 interface ActionProps {
+  /**
+   * The screen of the application it opens, as a path or a list of path segments. It is then a real link: it opens in a
+   * new tab and its address can be copied. `onClick` still runs, so do not navigate there again.
+   */
+  link?: string | readonly unknown[] | null;
+  /** Query parameters of `link`. Null and undefined values are left out. */
+  queryParams?: Readonly<Record<string, unknown>> | null;
+  /** Where `link` opens, such as `_blank`. */
+  target?: string | null;
   /** Stable automation key. The button prefixes its key, menu items use it verbatim. */
   autoId?: string | null;
   /** Defaults to secondary on a button and inherits the panel foreground on items. */
@@ -40,7 +49,7 @@ export interface SdButtonProps extends ActionProps {
   type?: SdButtonType | null;
   /** Defaults to md, the height of a medium editor. */
   size?: SdButtonSize | null;
-  /** Defaults to button. A button that only opens a menu always uses button. */
+  /** Defaults to button. A button that only opens a menu always uses button. No effect with `link`. */
   htmlType?: SdButtonHtmlType | null;
   /** Visible label with precedence over non-action children. */
   title?: string | null;
@@ -51,7 +60,7 @@ export interface SdButtonProps extends ActionProps {
   /** Show a spinner and suppress activation without losing keyboard focus. */
   loading?: Flag;
   /**
-   * Open the menu with the mouse. With `onClick` it waits 200 ms, a press runs the command, and a touch
+   * Open the menu with the mouse. With `onClick` or `link` it waits 200 ms, a press runs the command, and a touch
    * device gets a separate arrow.
    */
   openOnHover?: Flag;
@@ -67,7 +76,7 @@ export interface SdButtonProps extends ActionProps {
 
 /** An action declared inside an SdButton. */
 export interface SdButtonItemProps extends ActionProps {
-  /** A boolean makes this a controlled checkbox item. Null or undefined declares a command. */
+  /** A boolean makes this a controlled checkbox item, without a `link`. Null or undefined declares a command. */
   checked?: boolean | null;
 }
 

@@ -155,7 +155,7 @@ it('offers actions for the selected rows and clears the selection', async () => 
   expect(screen.queryByRole('button', { name: 'Delete' })).toBeNull();
   await user.click(screen.getByRole('button', { name: 'Archive' }));
   expect(archive).toHaveBeenCalledExactlyOnceWith([rows[1]]);
-  await user.click(screen.getByRole('button', { name: 'Clear' }));
+  await user.click(screen.getByRole('button', { name: 'Clear selection' }));
   expect(cleared).toHaveBeenLastCalledWith([]);
   expect(ref.current?.selectedItems).toEqual([]);
   expect(screen.queryByText('1 products')).toBeNull();

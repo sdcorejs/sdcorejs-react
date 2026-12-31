@@ -170,6 +170,26 @@ export function ButtonDemo() {
           </SdButton>
         </div>
       </section>
+      <section>
+        <h2>Nút mở một trang</h2>
+        <p>
+          Có <code>link</code> thì nút là một liên kết thật: mở được trong tab mới, sao chép được địa chỉ. Khi
+          bị khóa hoặc đang tải, liên kết không mở. Mục trong menu cũng nhận <code>link</code>.
+        </p>
+        <div className="example">
+          <SdButton type="fill" color="primary" prefixIcon="edit" title="Sửa đơn" link="#input" />
+          <SdButton title="Lịch sử" link="#notify" target="_blank" suffixIcon="open_in_new" />
+          <SdButton title="Mở phần khác">
+            <SdButtonItem link="#table">Danh sách đơn</SdButtonItem>
+            <SdButtonItem link="#card">Thẻ khách hàng</SdButtonItem>
+          </SdButton>
+          <SdButton title="Chưa mở được" link="#input" disabled />
+        </div>
+        <Snippet
+          code={`<SdButton title="Sửa đơn" link={['/orders', order.id, 'edit']} />
+<SdButton title="Lịch sử" link="/history" queryParams={{ order: order.id }} target="_blank" />`}
+        />
+      </section>
       <Reference name="SdButton" path="components/button">
         <h2>Hành vi</h2>
         <p>

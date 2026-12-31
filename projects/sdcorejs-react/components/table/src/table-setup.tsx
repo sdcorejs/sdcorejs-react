@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/components/config/config.component.ts, .html), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/table/src/components/config/config.component.ts, .html), MIT.
 import { useId, useRef, useState } from 'react';
 import { SdCheckbox } from '../../../forms/checkbox/index.js';
 import { SdInput } from '../../../forms/input/index.js';
@@ -31,6 +31,7 @@ import {
 } from './table-layout.js';
 import type { SdTableOption } from './table.types.js';
 import type { TableFilterField } from './filter/filter-fields.js';
+import { usePhone } from './use-phone.js';
 import { useReorder } from './use-reorder.js';
 
 type Mode = NonNullable<TableFilterConfiguration['mode']>;
@@ -233,6 +234,8 @@ function SetupColumns<T>({
   id: (part: string) => string | undefined;
 }) {
   const { t } = useSdI18n();
+  // The hints for a finger do not name a mouse or a keyboard.
+  const phone = usePhone();
   const hintId = useId();
   const [find, setFind] = useState('');
   const [opened, setOpened] = useState<string>();
@@ -286,21 +289,27 @@ function SetupColumns<T>({
         <span className="sd-table-setup__count">
           {t('core.component.table.config.shown-count', { shown, total: columns.length })}
         </span>
-        <SdButton
-          type="text"
-          color="primary"
-          size="sm"
-          title={t('core.component.table.config.show-all')}
-          autoId={id('show-all')}
-          disabled={shown === columns.length}
-          onClick={() => setColumns((current) => current.map((column) => ({ ...column, invisible: false })))}
-        />
+        {(!phone || shown < columns.length) && (
+          <SdButton
+            type="text"
+            color="primary"
+            size="sm"
+            title={t('core.component.table.config.show-all')}
+            autoId={id('show-all')}
+            disabled={shown === columns.length}
+            onClick={() =>
+              setColumns((current) => current.map((column) => ({ ...column, invisible: false })))
+            }
+          />
+        )}
       </div>
       <p className="sd-table-setup__hint" id={hintId}>
         {t(
           keyword
             ? 'core.component.table.config.drag-disabled-search'
-            : 'core.component.table.config.drag-hint',
+            : phone
+              ? 'core.component.table.config.drag-hint-touch'
+              : 'core.component.table.config.drag-hint',
         )}
       </p>
       {/* Outside the dialog a screen reader may skip it. */}
@@ -444,7 +453,11 @@ function SetupColumns<T>({
                     {!group && (
                       <SetupOption
                         label={t('core.component.table.config.truncate-label')}
-                        hint={t('core.component.table.config.truncate-hint')}
+                        hint={t(
+                          phone
+                            ? 'core.component.table.config.truncate-hint-touch'
+                            : 'core.component.table.config.truncate-hint',
+                        )}
                         autoId={id('truncate-' + field)}
                         value={truncate}
                         disabled={hidden}

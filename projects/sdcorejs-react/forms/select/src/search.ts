@@ -122,6 +122,8 @@ export function useSelectionSource<T>(
   },
   searchText: string,
   open: boolean,
+  /** What to show for a value without a label. A value is often an internal id that says nothing to a reader. */
+  missing?: { notFound: string; unavailable: string },
 ) {
   const { items, valueField, displayField, disabledField, model, cacheChecksum } = props;
   const loader = typeof items === 'function' ? items : undefined;
@@ -187,9 +189,13 @@ export function useSelectionSource<T>(
     }
     return selected;
   }
+  const labelled = !!valueField && !!displayField && valueField !== displayField;
   const displayFor = (key: Key) => {
     const item = index.get(key);
-    return item === undefined ? String(key) : itemDisplay(item);
+    if (item !== undefined) return itemDisplay(item);
+    if (!missing || !labelled) return String(key);
+    if (items == null || value.state.status === 'loading') return '…';
+    return value.state.status === 'error' ? missing.unavailable : missing.notFound;
   };
   return {
     loader,

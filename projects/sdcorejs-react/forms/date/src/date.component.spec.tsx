@@ -424,6 +424,30 @@ it.each([undefined, '', 'bad'])(
   },
 );
 
+it.each([
+  ['vi', 'Mở lịch', 1],
+  ['zh', '打开日历', 1],
+  ['en', 'Open calendar', 0],
+  ['ja', 'カレンダーを開く', 0],
+  ['ko', '달력 열기', 0],
+] as const)('starts the week where people who read %s do', async (language, open, first) => {
+  render(
+    <SdCoreProvider configuration={{ language }}>
+      <Example label="Booking" model="2026/11/19" />
+    </SdCoreProvider>,
+  );
+  await userEvent.click(screen.getByRole('button', { name: open }));
+  const weekday = (index: number) =>
+    new Intl.DateTimeFormat(language, { weekday: 'long' }).format(new Date(2026, 10, 1 + index));
+  const heads = screen.getAllByRole('columnheader');
+  expect(heads).toHaveLength(7);
+  expect(heads[0]).toHaveAttribute('abbr', weekday(first));
+  expect(heads[6]).toHaveAttribute('abbr', weekday(first + 6));
+  // 1 November 2026 is a Sunday: in the first column, or in the last one after six empty cells.
+  const days = screen.getAllByRole('cell');
+  expect(days.findIndex((cell) => cell.textContent === '1')).toBe(first ? 6 : 0);
+});
+
 it('normalizes bare attributes consistently with the other calendars', () => {
   const { rerender } = render(<SdDate required="" disabled="false" hideInlineError="" label="Day" />);
   const input = screen.getByRole('textbox');

@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/pattern/features/product), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (modules/pattern/features/product), MIT.
 import { SdButton } from '../../../../../../components/button/index.js';
 import { SdSection } from '../../../../../../components/section/index.js';
 import { SdView } from '../../../../../../components/view/index.js';
@@ -10,7 +10,7 @@ import { productStatusBadge, type ProductDto } from '../services/product.model.j
 
 /** The product is read before the page opens: see `ProductRecord`. */
 export default function DetailPage({ product }: { product: ProductDto }) {
-  const { href, go } = usePatternRouter();
+  const { href } = usePatternRouter();
   const { number } = useSdFormat();
   const status = productStatusBadge(product.status);
   return (
@@ -27,7 +27,7 @@ export default function DetailPage({ product }: { product: ProductDto }) {
             type="fill"
             color="primary"
             autoId="product-update"
-            onClick={() => go(href(['product', product.id, 'update']))}
+            link={href(['product', product.id, 'update'])}
           />
         </SdPermission>
       }

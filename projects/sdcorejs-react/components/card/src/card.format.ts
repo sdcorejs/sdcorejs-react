@@ -1,4 +1,4 @@
-import type { SdCardFileData, SdCardStatData, SdCardConfiguration, SdCardProps } from './card.model.js';
+import type { SdCardFileData, SdCardStatData, SdCardConfiguration } from './card.model.js';
 
 export function statValue(data: SdCardStatData, locale: string, config: SdCardConfiguration) {
   const { value, delta, format, precision = 0 } = data;
@@ -73,21 +73,3 @@ export function fileInfo({ name, type, size }: SdCardFileData, locale: string) {
 }
 
 /** Flat router segments only. Query values may repeat. */
-export function cardHref({ link, queryParams, href }: SdCardProps) {
-  if (link == null) return href;
-  const url =
-    typeof link === 'string'
-      ? link
-      : link.map((segment, i) => (i ? encodeURIComponent(String(segment)) : String(segment))).join('/');
-  const params = new URLSearchParams();
-  for (const [key, entry] of Object.entries(queryParams ?? {})) {
-    for (const item of Array.isArray(entry) ? entry : [entry])
-      if (item != null) params.append(key, String(item));
-  }
-  const [path = '', hash] = url.split('#', 2);
-  return (
-    path +
-    (params.size ? (path.includes('?') ? '&' : '?') + params.toString() : '') +
-    (hash == null ? '' : '#' + hash)
-  );
-}

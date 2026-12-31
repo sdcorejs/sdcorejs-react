@@ -33,7 +33,8 @@ export function TablePager<T>({
   /** Only what fits: the range and a step back and forth. */
   phone?: boolean;
 }) {
-  const { t } = useSdI18n();
+  const { t, locale } = useSdI18n();
+  const { format } = new Intl.NumberFormat(locale);
   const { pageSize, pageNumber } = request;
   // The rows on one page still say how many they are. A phone has no room for that.
   const pages = !!pageNumber || !!offset || !!page?.hasMore;
@@ -57,8 +58,8 @@ export function TablePager<T>({
     <div className="sd-table__pager">
       {actions}
       <span className="sd-table__range" aria-live="polite">
-        {page.rows.length ? offset + 1 + '–' + (offset + page.rows.length) : 0}
-        {page.total !== undefined && ' / ' + page.total}
+        {page.rows.length ? format(offset + 1) + '–' + format(offset + page.rows.length) : 0}
+        {page.total !== undefined && ' / ' + format(page.total)}
       </span>
       {(pages || resizable) && (
         // One group, so that a narrow table takes both to the next line.
@@ -90,8 +91,8 @@ export function TablePager<T>({
                 !pageNumber,
               )}
               <span className="sd-table__page">
-                {pageNumber + 1}
-                {last !== undefined && ' / ' + (last + 1)}
+                {format(pageNumber + 1)}
+                {last !== undefined && ' / ' + format(last + 1)}
               </span>
               {step(
                 t('core.component.table.paginator.next-page'),

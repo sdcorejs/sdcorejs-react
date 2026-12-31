@@ -35,7 +35,7 @@ import { ProductService } from '../services/product.service.js';
 export default function ListPage({ child }: { child: ReactNode }) {
   const products = useApiService(ProductService);
   const { hasPermission } = useSdPermission();
-  const { href, go } = usePatternRouter();
+  const { href } = usePatternRouter();
   const table = useRef<SdTableRef<ProductDto>>(null);
   const canOpenDetail = hasPermission('PATTERN_PRODUCT_R_DETAIL');
 
@@ -90,7 +90,7 @@ export default function ListPage({ child }: { child: ReactNode }) {
           <SdPermission permission="PATTERN_PRODUCT_R_MENU">
             <SdButton title="Nhập/Xuất" suffixIcon="expand_more" type="outline" autoId="product-data-menu">
               {hasPermission('PATTERN_PRODUCT_C_IMPORT') && (
-                <SdButtonItem prefixIcon="upload" onClick={() => go(href(['import']))}>
+                <SdButtonItem prefixIcon="upload" link={href(['import'])}>
                   Nhập dữ liệu
                 </SdButtonItem>
               )}
@@ -108,7 +108,7 @@ export default function ListPage({ child }: { child: ReactNode }) {
               type="fill"
               color="primary"
               autoId="product-create"
-              onClick={() => go(href(['product', 'create']))}
+              link={href(['product', 'create'])}
             />
           </SdPermission>
         </div>
@@ -452,7 +452,7 @@ export default function ListPage({ child, detail }: ListPageProps) {
               type="fill"
               color="primary"
               autoId="order-create"
-              onClick={() => go(href(['order', 'create']))}
+              link={href(['order', 'create'])}
             />
           </SdPermission>
         </div>

@@ -7,7 +7,7 @@ import { SdOperator, type SdOperatorRef } from '../../../components/operator/ind
 import { noData, useFieldOperator } from '../../../components/operator/src/operator-adapter.js';
 import { useFormControlState } from '../../models/src/form-control.js';
 import { inputFlags, inputSizes, safeViewLink } from '../../input/src/input.adapter.js';
-import { numberAdapter } from './number.adapter.js';
+import { numberAdapter, type NumberEdit } from './number.adapter.js';
 import type { SdInputNumberProps } from './input-number.types.js';
 
 /** Number editor with localized grouping, sign constraints and paste-aware precision. */
@@ -62,6 +62,8 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
     format: typeof format;
     precision: number;
     type: typeof type;
+    /** The characters typed so far. A separator can turn from decimals into groups with the next digit. */
+    raw: string;
     beforeComposition?: string;
   }>();
   if (
@@ -75,10 +77,11 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
     setDraft(undefined);
   const beforeComposition = draft?.beforeComposition;
   const composing = beforeComposition !== undefined;
-  function keepDraft(text: string, value: typeof model, original?: string) {
-    setDraft({ display: text, value, format, precision, type, beforeComposition: original });
-  }
   const display = draft?.display ?? adapter.format(model);
+  const raw = draft?.raw ?? adapter.ungroup(display);
+  function keepDraft(text: string, value: typeof model, typed: string, original?: string) {
+    setDraft({ display: text, value, format, precision, type, raw: typed, beforeComposition: original });
+  }
   function emitValue(next: number | null, source: 'editor' | 'condition' = 'editor') {
     if (Object.is(model ?? null, next)) return;
     // A filter change clears the numeric value but preserves its previous dirty state in v19.
@@ -86,10 +89,25 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
     props.onModelChange?.(next);
     props.onSdChange?.(next);
   }
-  function read(text: string, end: number | null, paste = false) {
+  /** Shows an edit, reports its number and puts the caret in front of `after`. */
+  function accept(next: NumberEdit, after: string) {
+    keepDraft(next.display, next.value, next.raw);
+    emitValue(next.value);
+    // From the end: groups and a leading 0 only come before the part that was not edited.
+    let left = adapter.ungroup(after).length - next.cut;
+    let caret = next.display.length;
+    while (caret > 0 && left > 0) if (next.display[--caret] !== thousandsSeparator) left--;
+    // In front of a separator, so Backspace takes the digit that was just typed.
+    if (next.display[caret - 1] === thousandsSeparator) caret--;
+    queueMicrotask(() => {
+      const node = input.current?.input;
+      if (node?.value === next.display) node.setSelectionRange(caret, caret);
+    });
+  }
+  function read(text: string, end: number | null, shown = display) {
     if (!editable) return;
-    if (!paste && text === '-' && type !== 'positive') {
-      keepDraft(text, model);
+    if (text === '-' && type !== 'positive') {
+      keepDraft(text, model, text);
       return;
     }
     if (!text) {
@@ -97,17 +115,8 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
       emitValue(null);
       return;
     }
-    const next = adapter.parse(text, paste);
-    if (!next) return;
-    keepDraft(next.display, next.value);
-    emitValue(next.value);
-    let left = adapter.ungroup(text.slice(0, end ?? text.length)).length;
-    let caret = 0;
-    while (caret < next.display.length && left > 0) if (next.display[caret++] !== thousandsSeparator) left--;
-    queueMicrotask(() => {
-      const node = input.current?.input;
-      if (node?.value === next.display) node.setSelectionRange(caret, caret);
-    });
+    const next = adapter.change({ shown, raw }, text);
+    if (next) accept(next, text.slice(end ?? text.length));
   }
   function clearValue(source: 'editor' | 'condition') {
     setDraft(undefined);
@@ -225,20 +234,20 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
           data-invalid={String(!!field.visibleErrorMessage)}
           data-error-message={field.errorMessage}
           onChange={({ currentTarget, nativeEvent }) => {
-            if (composing) keepDraft(currentTarget.value, model, beforeComposition);
+            if (composing) keepDraft(currentTarget.value, model, raw, beforeComposition);
             // A parent replacement can retire the draft before the IME finishes.
             else if (!('isComposing' in nativeEvent && nativeEvent.isComposing))
               read(currentTarget.value, currentTarget.selectionStart);
           }}
           onCompositionStart={() => {
-            if (editable && !composing) keepDraft(display, model, display);
+            if (editable && !composing) keepDraft(display, model, raw, display);
           }}
           onCompositionEnd={({ currentTarget, data }) => {
             if (!composing) return;
             // Keep trailing zeroes and an unfinished separator if the composed edit is rejected.
-            keepDraft(beforeComposition, model);
-            if (data && !adapter.acceptsDisplay(data)) return;
-            read(currentTarget.value, currentTarget.selectionStart);
+            keepDraft(beforeComposition, model, raw);
+            if (data && !adapter.acceptsComposed(data)) return;
+            read(currentTarget.value, currentTarget.selectionStart, beforeComposition);
           }}
           onKeyDown={(event) => {
             if (!editable || composing || event.nativeEvent.isComposing || event.keyCode === 229) return;
@@ -246,16 +255,37 @@ export function SdInputNumber({ ref, ...options }: SdInputNumberProps) {
             if ((event.ctrlKey || event.metaKey) && !event.getModifierState('AltGraph')) return;
             // Every other key has a longer name. An emoji is one character of two code units.
             if ([...event.key].length !== 1) return;
-            if (!adapter.permitsKey(event.currentTarget, event.key)) event.preventDefault();
+            const { value, selectionStart, selectionEnd } = event.currentTarget;
+            const start = selectionStart ?? value.length;
+            const end = selectionEnd ?? start;
+            const before = value.slice(0, start);
+            const after = value.slice(end);
+            // The system decides whether this key is a point or a comma, but it always means the decimal separator.
+            const keypad = event.code === 'NumpadDecimal';
+            const added = keypad ? decimalSeparator : event.key;
+            if (type !== 'positive' && before + added + after === '-') return;
+            const next =
+              keypad && (before + after).includes(decimalSeparator)
+                ? undefined
+                : adapter.insert({ shown: display, raw }, before, added, after);
+            // Nothing to see yet, such as a decimal beyond the precision. The next key may need it.
+            const same = next && start === end && next.display === value;
+            if (next && !same && added === event.key) return;
+            event.preventDefault();
+            if (same) keepDraft(value, model, next.raw);
+            else if (next) accept(next, after);
           }}
           onPaste={(event) => {
             event.preventDefault();
             if (!editable || composing) return;
-            const text = adapter.clipboard(event.clipboardData.getData('text'));
-            if (!text) return;
             const { selectionStart, selectionEnd, value } = event.currentTarget;
-            const before = adapter.ungroup(value.slice(0, selectionStart ?? value.length)) + text;
-            read(before + adapter.ungroup(value.slice(selectionEnd ?? value.length)), before.length, true);
+            const after = value.slice(selectionEnd ?? value.length);
+            const next = adapter.paste(
+              value.slice(0, selectionStart ?? value.length),
+              event.clipboardData.getData('text'),
+              after,
+            );
+            if (next) accept(next, after);
           }}
           onFocus={() => {
             if (!disabled) {
