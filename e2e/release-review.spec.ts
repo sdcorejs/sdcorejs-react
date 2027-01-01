@@ -353,6 +353,15 @@ test.describe('smaller faults', () => {
       await page.goto('/#file-explorer');
       const rows = main(page).locator('.sd-file-explorer__row');
       await expect(rows.nth(1)).toBeVisible();
+      // Below 800 px the explorer takes its narrow layout, one step after the window has its new size.
+      const explorer = main(page).locator('.sd-file-explorer').first();
+      await expect
+        .poll(() =>
+          explorer.evaluate(
+            (node) => node.hasAttribute('data-compact') === node.getBoundingClientRect().width < 800,
+          ),
+        )
+        .toBe(true);
       const heights = await rows.evaluateAll((all) => all.map((row) => row.getBoundingClientRect().height));
       expect(Math.max(...heights), String(width)).toBeLessThanOrEqual(53);
     }
