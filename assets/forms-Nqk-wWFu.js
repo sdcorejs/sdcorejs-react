@@ -1,0 +1,25 @@
+import{i as e}from"./rolldown-runtime-9C0vUP4u.js";import{i as t,t as n}from"./react-D-rxcZ_z.js";import{n as r}from"./button-Cv9mckhq-BUH4EDMM.js";import{t as i}from"./date-NpPrkGHA-BLAmaSAq.js";import{l as a,o,yt as s}from"./index-Dk18uBjw.js";import{a as c}from"./field-flag-BRBHrpBN-BtrwcuOO.js";var l=e(t(),1),u=n(),d=[`an@example.com`,`ha@example.com`],f=async e=>(await new Promise(e=>setTimeout(e,400)),e&&d.includes(e.toLowerCase())?`Email này đã có tài khoản`:``);function p({again:e}){let t=c(),[n,a]=(0,l.useState)(null),[o,d]=(0,l.useState)(null),[p,m]=(0,l.useState)(null),[h,g]=(0,l.useState)(),[_,v]=(0,l.useState)(``);return(0,u.jsxs)(`form`,{className:`input-example`,noValidate:!0,onSubmit:e=>{if(e.preventDefault(),t.markAllAsTouched(),!t.valid)return v(t.pending?`Đang kiểm tra email, hãy thử lại.`:`Còn trường chưa đúng.`);if(n?.trim().toLowerCase()===`admin`)return g(`Tên này không dùng được`);v(`Đã lưu: `+JSON.stringify(t.value))},children:[(0,u.jsx)(s,{form:t,name:`name`,label:`Họ tên`,required:!0,inlineError:h,model:n,onModelChange:e=>{a(e),g(void 0)}}),(0,u.jsx)(s,{form:t,name:`email`,label:`Email`,required:!0,pattern:`EMAIL`,validator:f,model:o,onModelChange:d}),(0,u.jsx)(i,{form:t,name:`start`,label:`Ngày bắt đầu`,model:p,onModelChange:m}),(0,u.jsxs)(`div`,{className:`button-row`,children:[(0,u.jsx)(r,{title:`Lưu`,type:`fill`,color:`primary`,htmlType:`submit`}),(0,u.jsx)(r,{title:`Làm lại`,onClick:e})]}),(0,u.jsx)(`output`,{"aria-live":`polite`,children:_})]})}var m=[[`booking`,`Lịch đào tạo`,`mọi loại trường trong một biểu mẫu, có trường chỉ hiện khi cần`],[`customers`,`Khách hàng`,`thêm và sửa trong hộp thoại, kiểm tra trùng`],[`products`,`Sản phẩm`,`thêm và sửa trong bảng bên`]];function h(){let[e,t]=(0,l.useState)(0);return(0,u.jsxs)(u.Fragment,{children:[(0,u.jsxs)(`p`,{children:[(0,u.jsx)(`code`,{children:`useSdForm()`}),` gom các trường vào một biểu mẫu. Mỗi trường nhận `,(0,u.jsx)(`code`,{children:`form`}),` và một`,` `,(0,u.jsx)(`code`,{children:`name`}),`. Component cha vẫn giữ giá trị qua `,(0,u.jsx)(`code`,{children:`model`}),` và `,(0,u.jsx)(`code`,{children:`onModelChange`}),`.`]}),(0,u.jsx)(`div`,{className:`example`,children:(0,u.jsx)(p,{again:()=>t(e+1)},e)}),(0,u.jsxs)(`p`,{children:[`Bấm Lưu khi còn trống để thấy lỗi. Email `,(0,u.jsx)(`code`,{children:`an@example.com`}),` bị báo trùng sau khi kiểm tra bất đồng bộ. Tên `,(0,u.jsx)(`code`,{children:`admin`}),` nhận lỗi như từ máy chủ trả về.`]}),(0,u.jsx)(`h2`,{children:`Khai báo và lưu`}),(0,u.jsx)(o,{code:`function Account() {
+  const form = useSdForm();
+  const [name, setName] = useState<string | null>(null);
+
+  return (
+    <form noValidate onSubmit={(event) => {
+      event.preventDefault();
+      form.markAllAsTouched(); // Hiện lỗi của mọi trường
+      if (form.valid) save(form.value);
+    }}>
+      <SdInput form={form} name="name" label="Họ tên" required
+        model={name} onModelChange={setName} />
+      <SdButton title="Lưu" type="fill" color="primary" htmlType="submit" />
+    </form>
+  );
+}`}),(0,u.jsxs)(`p`,{children:[`Đọc `,(0,u.jsx)(`code`,{children:`form.valid`}),`, `,(0,u.jsx)(`code`,{children:`form.invalid`}),`, `,(0,u.jsx)(`code`,{children:`form.pending`}),` và`,` `,(0,u.jsx)(`code`,{children:`form.value`}),` trong hàm xử lý sự kiện. Chúng không làm component cha render lại khi người dùng gõ. Trường `,(0,u.jsx)(`code`,{children:`disabled`}),` không có trong `,(0,u.jsx)(`code`,{children:`form.value`}),`.`]}),(0,u.jsx)(`h2`,{children:`Quy tắc riêng`}),(0,u.jsx)(o,{code:`// Đặt ngoài component để mỗi lần render không kiểm tra lại
+const free: SdCustomValidator<string> = async (email) =>
+  (await exists(email)) ? 'Email này đã có tài khoản' : '';
+
+<SdInput form={form} name="email" label="Email" required pattern="EMAIL"
+  validator={free} model={email} onModelChange={setEmail} />`}),(0,u.jsxs)(`p`,{children:[(0,u.jsx)(`code`,{children:`validator`}),` trả về câu báo lỗi, hoặc chuỗi rỗng khi giá trị đúng. Trong lúc chờ,`,` `,(0,u.jsx)(`code`,{children:`form.pending`}),` là true và `,(0,u.jsx)(`code`,{children:`form.valid`}),` là false.`]}),(0,u.jsx)(`h2`,{children:`Lỗi từ máy chủ`}),(0,u.jsx)(o,{code:`<SdInput form={form} name="name" label="Họ tên" inlineError={refused}
+  model={name} onModelChange={(value) => {
+    setName(value);
+    refuse(undefined); // Người dùng đã sửa
+  }} />`}),(0,u.jsx)(`h2`,{children:`Đặt lại`}),(0,u.jsxs)(`p`,{children:[(0,u.jsx)(`code`,{children:`form.reset()`}),` xóa trạng thái đã chạm và đã sửa. Ứng dụng tự gán lại giá trị ban đầu trong cùng sự kiện.`]}),(0,u.jsx)(`h2`,{children:`Ví dụ hoàn chỉnh`}),(0,u.jsx)(`ul`,{children:m.map(([e,t,n])=>(0,u.jsxs)(`li`,{children:[(0,u.jsx)(`a`,{href:`#`+e,children:t}),`: `,n,`.`]},e))}),(0,u.jsxs)(`p`,{children:[`Mã của các ví dụ nằm trong `,(0,u.jsx)(`a`,{href:a(`showcase/src`,``),children:`thư mục showcase`}),` trên GitHub.`]})]})}export{h as FormsGuide};

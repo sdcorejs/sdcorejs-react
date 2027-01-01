@@ -1,0 +1,1 @@
+import{ct as e}from"./index-Dk18uBjw.js";function t(){return e().confirm}export{t};
