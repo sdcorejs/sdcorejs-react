@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/query-bar/src/query-bar.component.ts and
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/query-bar/src/query-bar.component.ts and
 // its chip, term-chip and field-picker subcomponents), MIT.
 import {
   useEffect,
@@ -19,7 +19,13 @@ import { resolveOperator } from '../../operator/src/operator-adapter.js';
 import { sdPopoverMode, useAnchoredPopover } from '../../popup/src/popup-panel.js';
 import { ChipEditor } from './chip-editor.js';
 import { FilterActions, type FilterActionsHost } from './filter-actions.js';
-import { queryChipValueText, useQueryChipLabels } from './query-bar-chip-text.js';
+import {
+  chipNumberText,
+  queryChipExtraCount,
+  queryChipValueText,
+  readChipNumber,
+  useQueryChipLabels,
+} from './query-bar-chip-text.js';
 import {
   SD_QUERY_NO_DATA_OPERATORS,
   sdQueryAllowedOperators,
@@ -106,7 +112,7 @@ function initialQuery<T>(option: SdQueryBarOption<T>): SdQuery<T> {
 /** One input with the conditions as chips, the keyword, then the text being typed. */
 export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
   const { option, ref, end, host } = props;
-  const { t } = useSdI18n();
+  const { t, locale } = useSdI18n();
   const dates = useSdDateTime();
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
@@ -186,6 +192,8 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
   }
   function clearAll(pressed = true) {
     setEditing(null);
+    setInlineIndex(null);
+    setBuilding(null);
     setSelected(null);
     setText('');
     if (pressed && option.onClearAll) return option.onClearAll();
@@ -214,6 +222,7 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
       ? filters.map((item, i) => (i === index ? emptyChip(field!) : item))
       : filters.filter((_, i) => i !== index);
     setSelected(null);
+    setInlineIndex(null);
     focusNext.current = '';
     change(queryWith({ filters: next as Filter<T>[] }));
   }
@@ -233,7 +242,8 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
     setListOpen(false);
     setText('');
     const index = again ? -1 : filters.findIndex((filter) => keyOf(filter) === key);
-    if (mode === 'inline' && (field.type === 'string' || field.type === 'number')) {
+    const operator = (filters[index]?.operator ?? sdQueryDefaultOperator(field)) as Operator;
+    if (editsOnChip(field, operator)) {
       if (index >= 0) return setInlineIndex(index);
       return setBuilding(key);
     }
@@ -360,12 +370,21 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
     if (SD_QUERY_NO_DATA_OPERATORS.includes(operator)) return true;
     return setting === true || sdQueryAllowedOperators(field).length > 1;
   };
+  /** Text and one number are edited on the chip. A range has two values, so it opens the small window. */
+  const editsOnChip = (field: SdQueryField, operator: Operator) =>
+    mode === 'inline' &&
+    (field.type === 'string' || field.type === 'number') &&
+    operator !== 'BETWEEN' &&
+    !SD_QUERY_NO_DATA_OPERATORS.includes(operator);
   const chipText = (filter: Filter, field: SdQueryField | undefined) =>
-    queryChipValueText(filter, field, {
-      t: t as never,
-      toFormat: (value, format) => dates.toFormat(value, format),
-      labels: labels.get(keyOf(filter)),
-    });
+    field?.type === 'number' && editsOnChip(field, filter.operator as Operator)
+      ? chipNumberText((filter as { data?: unknown }).data, locale)
+      : queryChipValueText(filter, field, {
+          t: t as never,
+          toFormat: (value, format) => dates.toFormat(value, format),
+          labels: labels.get(keyOf(filter)),
+          separateCount: true,
+        });
 
   const savedKey = option.showSavedFilters && option.savedFiltersKey ? option.savedFiltersKey : undefined;
   const actions: FilterActionsHost = host ?? {
@@ -439,6 +458,7 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
             const panelId = `${id}chip${index}`;
             const label = field?.label ?? key;
             const value = chipText(filter, field);
+            const extra = queryChipExtraCount(filter);
             const glyph = resolveOperator(operator, t, 'xs');
             const of = (role: string) => (autoId ? `${autoId}-chip${index}-${role}` : undefined);
             const inline = mode === 'inline' && inlineIndex === index && field;
@@ -492,8 +512,7 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
                       data-autoid={of('open')}
                       onClick={() => {
                         setSelected(null);
-                        if (mode === 'inline' && (field?.type === 'string' || field?.type === 'number'))
-                          setInlineIndex(index);
+                        if (field && editsOnChip(field, operator)) setInlineIndex(index);
                         else setEditing(open ? null : index);
                       }}
                     >
@@ -505,7 +524,11 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
                         </span>
                       )}
                       {value ? (
-                        <strong className="sd-query-bar__value">{value}</strong>
+                        <strong className="sd-query-bar__value">
+                          <span>{value}</span>
+                          {/* Apart from the label, so that a long one does not push it out. */}
+                          {extra > 0 && <span className="sd-query-bar__more"> +{extra}</span>}
+                        </strong>
                       ) : (
                         (field?.required || field?.pinned) &&
                         !SD_QUERY_NO_DATA_OPERATORS.includes(operator) && (
@@ -553,6 +576,7 @@ export function SdQueryBar<T = unknown>(props: SdQueryBarProps<T>) {
             <span className="sd-query-bar__condition" data-building="">
               <span className="sd-query-bar__chip" data-building="">
                 <InlineValue
+                  key={building}
                   field={fieldByKey.get(building)!}
                   filter={emptyChip(fieldByKey.get(building)!)}
                   label={fieldByKey.get(building)!.label}
@@ -774,18 +798,27 @@ function InlineValue({
   commit: (data: unknown) => void;
   cancel: () => void;
 }) {
+  const { t, locale } = useSdI18n();
   const data = (filter as { data?: unknown }).data;
-  const [draft, setDraft] = useState(data === null || data === undefined ? '' : String(data));
+  const [draft, setDraft] = useState(() =>
+    field.type === 'number'
+      ? chipNumberText(data, locale)
+      : data === null || data === undefined
+        ? ''
+        : String(data),
+  );
+  const [wrong, setWrong] = useState(false);
+  const errorId = useId();
   const done = useRef(false);
   const finish = (apply: boolean) => {
     if (done.current) return;
+    const text = draft.trim();
+    const number = field.type === 'number' && text ? readChipNumber(text, locale) : null;
+    // Text that is no number stays on the chip, so the condition is not lost without a word.
+    if (apply && number !== null && !Number.isFinite(number)) return setWrong(true);
     done.current = true;
     if (!apply) return cancel();
-    const text = draft.trim();
-    if (field.type === 'number') {
-      const number = text === '' ? null : Number(text);
-      commit(number === null || Number.isNaN(number) ? null : number);
-    } else commit(text || null);
+    commit(field.type === 'number' ? number : text || null);
   };
   return (
     <span className="sd-query-bar__inline">
@@ -798,7 +831,13 @@ function InlineValue({
         data-autoid={autoId}
         value={draft}
         size={Math.max(4, draft.length + 1)}
-        onChange={(event) => setDraft(event.target.value)}
+        aria-invalid={wrong || undefined}
+        aria-describedby={wrong ? errorId : undefined}
+        title={wrong ? t('core.component.import-excel.not-a-number', { value: draft.trim() }) : undefined}
+        onChange={(event) => {
+          setDraft(event.target.value);
+          setWrong(false);
+        }}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing) return;
           if (event.key === 'Enter') {
@@ -811,6 +850,11 @@ function InlineValue({
         }}
         onBlur={() => finish(true)}
       />
+      {wrong && (
+        <span role="alert" id={errorId} className="sd-filter-sr">
+          {t('core.component.import-excel.not-a-number', { value: draft.trim() })}
+        </span>
+      )}
     </span>
   );
 }

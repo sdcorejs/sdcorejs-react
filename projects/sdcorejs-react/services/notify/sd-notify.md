@@ -27,6 +27,33 @@ The time stops while the pointer or the keyboard focus is on a message. Closing 
 
 `show(type, message, option)` shows one message at once, without collecting it, and returns the function that removes it. Use it for a state that ends, such as a lost connection.
 
+## Place on the screen
+
+Messages appear in the top right corner, 20 px from the edges. There they can cover the buttons of a page header. Give them another place for the whole application:
+
+```tsx
+const configuration = {
+  notify: {
+    position: 'top-right',
+    offset: { block: '72px' }, // below a header of 64 px
+    mobile: { position: 'bottom-center', offset: { block: '16px' } },
+  },
+};
+
+<SdServicesProvider configuration={configuration}>…</SdServicesProvider>;
+```
+
+| Field | Meaning |
+| --- | --- |
+| `position` | `top-right` (default), `top-left`, `top-center`, `bottom-right`, `bottom-left` or `bottom-center`. At the bottom the newest message is nearest the edge. |
+| `offset.block` | Distance to the top or bottom edge as a CSS length, `20px` by default |
+| `offset.inline` | Distance to the left or right edge. It does not move the centre, and is at most 20 px on a narrow screen. |
+| `mobile` | The same fields for phones, by the breakpoints of `viewport`. What you leave out comes from the values above. |
+
+At the bottom of a phone the messages stay above the bar of the system. An inner provider uses the messages of the outer one, so set the place there.
+
+## Content
+
 A message can be a React node. A screen reader hears only the text inside its elements, not the text that a component renders, so keep the important words in plain text.
 
 ## Contract
@@ -39,6 +66,7 @@ Source [Angular v19 services/notify](https://github.com/sdcorejs/sdcorejs-angula
 | `toasts` signal | `toasts` with `value` and `subscribe` |
 | `html` with a sanitized string | Pass a React node. |
 | `ToastData`, `ToastType`, `NotifyOption` | `SdToastData`, `SdToastType`, `SdNotifyOption` |
+| `SD_NOTIFY_CONFIGURATION` (since `f10b97102`) | `notify` in the configuration of `SdServicesProvider` |
 | `defaultShape` of the icon configuration | `SdIconProvider` around `SdServicesProvider`, or `iconShape` on the message |
 
 Automation ids are `services-notify-toast-<type>`, `services-notify-live-polite` and `services-notify-live-assertive`.

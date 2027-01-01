@@ -16,6 +16,8 @@ export interface SdTooltipProps {
   children?: ReactNode;
 }
 
+/** Panels that close with Escape. */
+const layers = '[role="dialog"],[role="menu"],[role="listbox"],[popover]';
 const leaveMs = 300;
 const leaveBubbleMs = 200;
 // The page shows one tooltip at a time.
@@ -84,6 +86,7 @@ export function SdTooltip({ content, position = 'bottom', delay = 100, color, ch
     if (!filled) want(false);
   }
   const open = wanted && filled;
+  const anchor = useRef<{ nativeElement: Element | null }>(null);
   const hovered = useRef(false);
   const focused = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -111,6 +114,9 @@ export function SdTooltip({ content, position = 'bottom', delay = 100, color, ch
     const pressed = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       close();
+      const layer = event.target instanceof Element && event.target.closest(layers);
+      // A panel that the user works in closes with this press when the bubble belongs to something behind it.
+      if (layer && anchor.current?.nativeElement && !layer.contains(anchor.current.nativeElement)) return;
       // The dialog behind the bubble closes with the next press.
       event.stopPropagation();
     };
@@ -138,6 +144,7 @@ export function SdTooltip({ content, position = 'bottom', delay = 100, color, ch
       }
     >
       <Anchor
+        ref={anchor}
         onEnter={() => {
           hovered.current = true;
           activate();

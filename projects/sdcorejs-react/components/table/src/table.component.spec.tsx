@@ -305,3 +305,25 @@ it.each(['aria-label', 'ariaLabel'])('names the table with %s', async (name) => 
   render(<SdTable option={{ type: 'local', items: () => rows, columns }} {...{ [name]: 'Customers' }} />);
   expect(await screen.findByRole('table', { name: 'Customers' })).toBeInTheDocument();
 });
+it.each([
+  ['vi', '1.001–1.003 / 12.345.678', '2 / 12.346'],
+  ['en', '1,001–1,003 / 12,345,678', '2 / 12,346'],
+] as const)('writes the range and the total as %s does', async (language, range, page) => {
+  const { container } = render(
+    <SdCoreProvider configuration={{ language }}>
+      <SdTable
+        option={{
+          type: 'server',
+          items: () => Promise.resolve({ items: rows, total: 12345678 }),
+          columns,
+          rowKey: 'id',
+          paginate: { pageSize: 1000, showFirstLastButtons: true },
+        }}
+      />
+    </SdCoreProvider>,
+  );
+  await screen.findByText('Zed');
+  fireEvent.click(screen.getByRole('button', { name: /^(Trang sau|Next page)$/ }));
+  await waitFor(() => expect(container.querySelector('.sd-table__range')).toHaveTextContent(range));
+  expect(container.querySelector('.sd-table__page')).toHaveTextContent(page);
+});

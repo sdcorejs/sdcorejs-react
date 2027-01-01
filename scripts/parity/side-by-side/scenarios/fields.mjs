@@ -18,12 +18,12 @@ export function accept(result) {
   );
   result.accept(
     'select',
-    'A value that is not in the list shows its key, so that it is not lost unseen.',
+    'A value that is not in the list says so. Angular says it only for a list from the server, and leaves the field empty for this one.',
     both(
       (angular, react, step) =>
         step === 'unknown' &&
         same(angular[0][1], ['']) &&
-        same(react[0][1], ['9']) &&
+        same(react[0][1], ['Không tìm thấy']) &&
         same(angular[1], react[1]),
     ),
   );
@@ -36,7 +36,7 @@ export function accept(result) {
     ),
   );
   const failed =
-    'A name that did not load says so at once, with a button to try again. Angular shows an empty field or the key.';
+    'A name that did not load says so at once, with a button to try again. Angular shows an empty field or a row that says it.';
   const asks = 'The list of an autocomplete loads when it opens. Angular loads it with the page.';
   result.accept(
     'selectSearch',
@@ -54,7 +54,7 @@ export function accept(result) {
     both(
       (angular, react, step) =>
         step === 'SdSelect, no network: open' &&
-        same(angular[0], ['2, selected']) &&
+        same(angular[0], ['Chưa tải được tên, selected']) &&
         !react[0].length &&
         same(angular[1], react[1]),
     ),

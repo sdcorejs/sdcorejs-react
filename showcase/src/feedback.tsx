@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   SdBadge,
   SdButton,
@@ -10,6 +10,7 @@ import {
   useSdNotify,
   useSdUnsavedChanges,
   useSdViewport,
+  type SdNotifyPosition,
   type SdToastType,
   type SdUnsavedChangesConfirmationAdapter,
 } from '@sdcorejs/react';
@@ -23,13 +24,22 @@ const texts: Record<SdToastType, string> = {
   error: 'Không kết nối được máy in',
 };
 const shapes = ['square', 'circle', 'none'] as const;
+const edges = ['top', 'bottom'] as const;
+const sides = ['left', 'center', 'right'] as const;
 
-function Messages() {
+function Messages({
+  position,
+  move,
+}: {
+  position: SdNotifyPosition;
+  move: (value: SdNotifyPosition) => void;
+}) {
   const notify = useSdNotify();
   const [type, pick] = useState<SdToastType>('success');
   const [shape, form] = useState<(typeof shapes)[number]>('square');
   const [stay, keep] = useState(false);
   const duration = stay ? 0 : undefined;
+  const [edge, side] = position.split('-') as [(typeof edges)[number], (typeof sides)[number]];
   return (
     <Playground
       code={`const notify = useSdNotify();
@@ -42,11 +52,14 @@ notify.info('Tệp đã sẵn sàng', { actionLabel: 'Tải xuống', onAction: 
         pick('success');
         form('square');
         keep(false);
+        move('top-right');
       }}
       controls={
         <>
           <Choice label="Loại" values={types} value={type} set={pick} />
           <Choice label="iconShape" values={shapes} value={shape} set={form} />
+          <Choice label="Mép" values={edges} value={edge} set={(next) => move(`${next}-${side}`)} />
+          <Choice label="Bên" values={sides} value={side} set={(next) => move(`${edge}-${next}`)} />
           <Toggle label="Giữ tới khi đóng" value={stay} set={keep} />
           <p className="note">Cảnh báo và lỗi chờ nửa giây để gộp những tin đến cùng lúc.</p>
         </>
@@ -89,19 +102,31 @@ const provider = `<SdCoreProvider configuration={core}>
     <App />
   </SdServicesProvider>
 </SdCoreProvider>`;
+const place = `const services = {
+  // Dưới thanh tiêu đề cao 64px, và ở dưới cùng trên điện thoại.
+  notify: { position: 'top-right', offset: { block: '72px' }, mobile: { position: 'bottom-center' } },
+};`;
 function Setup() {
   return (
     <>
       <h2>Cài đặt</h2>
       <p>Đặt SdServicesProvider một lần ở gốc ứng dụng, bên trong SdCoreProvider.</p>
       <Snippet code={provider} />
+      <h2>Vị trí trên màn hình</h2>
+      <p>
+        Mặc định thông báo ở góc trên bên phải. <code>notify</code> đổi góc và khoảng cách tới mép, có thể
+        khác trên điện thoại.
+      </p>
+      <Snippet code={place} />
     </>
   );
 }
 export function NotifyDemo() {
+  const [position, move] = useState<SdNotifyPosition>('top-right');
+  const configuration = useMemo(() => ({ notify: { position } }), [position]);
   return (
-    <SdServicesProvider>
-      <Messages />
+    <SdServicesProvider configuration={configuration}>
+      <Messages position={position} move={move} />
       <Setup />
     </SdServicesProvider>
   );

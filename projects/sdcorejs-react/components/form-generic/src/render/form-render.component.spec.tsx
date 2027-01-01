@@ -204,7 +204,11 @@ it('shows static elements as text only, on the page and in a group', () => {
       },
     ]),
   );
-  expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('File <b>one</b>');
+  // The title of a group is a heading too.
+  expect(screen.getAllByRole('heading', { level: 2 }).map((node) => node.textContent)).toEqual([
+    'File <b>one</b>',
+    'Address',
+  ]);
   expect(screen.getByRole('blockquote')).toHaveTextContent('SaidLan');
   expect(screen.getByRole('img', { name: 'Map' })).toHaveStyle({ width: '90px' });
   expect(screen.getByText('Here')).toBeVisible();

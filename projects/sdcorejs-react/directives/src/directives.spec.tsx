@@ -286,6 +286,35 @@ describe('SdTooltip', () => {
     expect(page).toHaveBeenCalledTimes(2);
     document.body.removeEventListener('keydown', page);
   });
+  it('does not keep a panel open that the user works in, when the bubble belongs to something behind it', () => {
+    const page = vi.fn();
+    render(
+      <SdCoreProvider>
+        <SdTooltip content="Kho hàng">
+          <button>Kho</button>
+        </SdTooltip>
+        <div role="dialog" aria-label="Đơn hàng">
+          <SdTooltip content="Xóa đơn hàng">
+            <button>Xóa</button>
+          </SdTooltip>
+        </div>
+      </SdCoreProvider>,
+    );
+    const inside = screen.getByRole('button', { name: 'Xóa' });
+    screen.getByRole('dialog').addEventListener('keydown', page);
+    // The bubble of the control in the panel closes alone.
+    act(() => inside.focus());
+    expect(shown()).toEqual(['Xóa đơn hàng']);
+    fireEvent.keyDown(inside, { key: 'Escape' });
+    expect(shown()).toEqual([]);
+    expect(page).not.toHaveBeenCalled();
+    enter(screen.getByRole('button', { name: 'Kho' }));
+    pass(100);
+    expect(shown()).toEqual(['Kho hàng']);
+    fireEvent.keyDown(inside, { key: 'Escape' });
+    expect(shown()).toEqual([]);
+    expect(page).toHaveBeenCalledTimes(1);
+  });
   it('shows one bubble at a time', () => {
     const { remove, edit } = setup();
     act(() => remove.focus());

@@ -43,21 +43,22 @@
     }
   }
   // A secondary command reads as body text on a neutral surface.
-  button[data-color='secondary'] {
+  :is(button, a)[data-color='secondary'] {
     --_ink: var(--sd-text, #14202e);
     --_solid: var(--sd-secondary, #475569);
   }
 
-  &[data-size='sm'] button.sd-button__trigger[data-type]:not([data-square='true']) {
+  &[data-size='sm'] :is(button, a).sd-button__trigger[data-type]:not([data-square='true']) {
     padding-inline: 10px;
     @media (pointer: coarse) {
       padding-inline: 14px;
     }
   }
-  button.sd-button__trigger[data-type] {
+  :is(button, a).sd-button__trigger[data-type] {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+    text-decoration: none;
     @media (pointer: coarse) {
       min-height: var(--_height);
       min-width: min(100%, var(--_height));
@@ -67,7 +68,8 @@
       padding: 0;
     }
     // One state model for every color: solid fills deepen, quiet ones gain tint.
-    &:enabled {
+    // A link has no native disabled state.
+    &:not(:disabled, [data-disabled='true']) {
       color: var(--_ink);
       border-color: transparent;
       box-shadow: none;
@@ -115,18 +117,18 @@
     }
     &[data-loading='true'] {
       cursor: wait;
-      &:not([data-type='outline']):not(:disabled) {
+      &:not([data-type='outline']):not(:disabled, [data-disabled='true']) {
         opacity: 0.85;
       }
     }
-    &:disabled {
+    &:is(:disabled, [data-disabled='true']) {
       pointer-events: none;
     }
   }
 
   // Two parts with one shape. The arrow keeps a line between them.
   &[data-split] {
-    button.sd-button__trigger:not(.sd-button__arrow) {
+    :is(button, a).sd-button__trigger:not(.sd-button__arrow) {
       flex: 1 1 auto;
       border-start-end-radius: 0;
       border-end-end-radius: 0;
@@ -149,10 +151,10 @@
       }
     }
     // The other part must not cover the focus ring or the border under the mouse.
-    button.sd-button__trigger:hover {
+    :is(button, a).sd-button__trigger:hover {
       z-index: 1;
     }
-    button.sd-button__trigger:focus-visible {
+    :is(button, a).sd-button__trigger:focus-visible {
       z-index: 2;
     }
   }
@@ -256,9 +258,10 @@
     background: transparent;
     color: inherit;
     text-align: start;
+    text-decoration: none;
     overflow-wrap: anywhere;
     cursor: pointer;
-    &:hover:not(:disabled),
+    &:hover:not([aria-disabled='true']),
     &:focus-visible {
       background: color-mix(in srgb, var(--_ink, currentColor) 8%, transparent);
     }
@@ -266,7 +269,7 @@
       outline: var(--sd-focus-ring-width, 2px) solid var(--sd-focus-ring-color, var(--sd-primary, #005cbb));
       outline-offset: -2px;
     }
-    &:disabled {
+    &[aria-disabled='true'] {
       opacity: 0.45;
       cursor: default;
     }
@@ -320,10 +323,10 @@
       background: GrayText;
       color: Canvas;
     }
-    button.sd-button__trigger[data-type='outline'] {
+    :is(button, a).sd-button__trigger[data-type='outline'] {
       border-color: ButtonText;
       color: ButtonText;
-      &:disabled {
+      &:is(:disabled, [data-disabled='true']) {
         border-color: GrayText;
         color: GrayText;
       }

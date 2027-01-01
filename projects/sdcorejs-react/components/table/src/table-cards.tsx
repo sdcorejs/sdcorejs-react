@@ -1,8 +1,7 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/components/mobile-cards), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/table/src/components/mobile-cards), MIT.
 import {
   useRef,
   useState,
-  useSyncExternalStore,
   type CSSProperties,
   type MouseEvent,
   type ReactNode,
@@ -25,21 +24,6 @@ import type { GroupLine, RowLine, TableLine } from './table-lines.js';
 import { TableSheet, useSheet } from './table-sheet.js';
 import type { SdTableColumnNormal, SdTableCommandNormal, SdTableOption } from './table.types.js';
 import type { RowDetails } from './use-table-expand.js';
-
-const phone = '(max-width: 640px)';
-function subscribe(change: () => void) {
-  const media = window.matchMedia?.(phone);
-  media?.addEventListener('change', change);
-  return () => media?.removeEventListener('change', change);
-}
-/** The server and the first client render use the wide layout. */
-export function usePhone() {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia?.(phone).matches ?? false,
-    () => false,
-  );
-}
 
 type Cell<T> = (row: TableRow<T>, column: SdTableColumnNormal<T>) => ReactNode;
 /** Title and badge, one line below, then the fields in two columns. */

@@ -32,6 +32,21 @@ it('names the region and renders every slot', () => {
   expect(screen.queryByRole('button', { name: /Thu gọn/ })).toBeNull();
 });
 
+it('gives its title a place in the outline of the page', () => {
+  const { rerender } = render(<SdSection title="Shipping" />);
+  const level = () => screen.queryByRole('heading', { name: 'Shipping' })?.getAttribute('aria-level');
+  expect(level()).toBe('2');
+  rerender(<SdSection title="Shipping" headingLevel={4} />);
+  expect(level()).toBe('4');
+  rerender(<SdSection title="Shipping" headingLevel="none" />);
+  expect(level()).toBeUndefined();
+  expect(screen.getByRole('region', { name: 'Shipping' })).toHaveTextContent('Shipping');
+  rerender(<SdSection title="Shipping" hideHeader />);
+  expect(screen.queryByRole('heading')).toBeNull();
+  rerender(<SdSection icon="home" />);
+  expect(screen.queryByRole('heading')).toBeNull();
+});
+
 it('folds from the header and its button, not from commands inside the header', async () => {
   const user = userEvent.setup();
   const change = vi.fn();

@@ -1,23 +1,48 @@
 .sd-core.sd-notify {
+  --_from: -12px;
+  --_block: var(--sd-notify-offset-block, 20px);
+  // A wide gap gives way on a narrow screen, so that a message keeps its width.
+  --_inline: min(var(--sd-notify-offset-inline, 20px), max(20px, 100vw - 380px));
+  // The part beyond the padding moves the list itself, so that many messages scroll below a header and not over it.
+  --_away: max(0px, var(--_block) - 20px);
   position: fixed;
-  inset-block-start: 0;
-  inset-inline-end: 0;
+  top: var(--_away);
+  right: 0;
   z-index: var(--sd-z-overlay, 9999);
   display: flex;
   flex-direction: column;
   gap: 12px;
   box-sizing: border-box;
-  width: min(400px, 100vw);
+  width: min(380px + var(--_inline), 100vw);
   // More messages than the window has room for scroll. The padding keeps the shadows.
-  max-height: 100vh;
-  max-height: 100dvh;
-  padding: 20px;
+  max-height: calc(100vh - var(--_away));
+  max-height: calc(100dvh - var(--_away));
+  padding: min(20px, var(--_block)) var(--_inline) 20px 20px;
   overflow: hidden auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   background: none;
   // Clicks between two messages reach the page.
   pointer-events: none;
+  &[data-position$='-left'] {
+    right: auto;
+    left: 0;
+    padding-inline: var(--_inline) 20px;
+  }
+  &[data-position$='-center'] {
+    --_inline: 20px;
+    left: 0;
+    margin-inline: auto;
+  }
+  &[data-position^='bottom-'] {
+    --_from: 12px;
+    --_block: max(var(--sd-notify-offset-block, 20px), env(safe-area-inset-bottom, 0px));
+    top: auto;
+    bottom: var(--_away);
+    // The newest message comes first, so it stands nearest the edge.
+    flex-direction: column-reverse;
+    padding-block: 20px min(20px, var(--_block));
+  }
 }
 .sd-notify__live {
   position: absolute;
@@ -137,13 +162,13 @@
 @keyframes sd-toast-enter {
   from {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(var(--_from));
   }
 }
 @keyframes sd-toast-leave {
   to {
     opacity: 0;
-    transform: translateY(-12px);
+    transform: translateY(var(--_from));
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -74,6 +74,8 @@ With `showSavedFilters` and `savedFiltersKey`, the bar keeps named queries in th
 
 - `mode: 'inline'` edits text and number chips on the bar; other types open a popover. `mode: 'popover'` (default) always opens a popover.
 - `density: 'compact' | 'comfortable'`, `appearance: 'flush'` (no border inside a card), `showOperatorOnChip`, `showLogicToggle` (AND / OR), `showClearAll`.
+- A chip with several values shows the first one and a count, such as `Hà Nội +2`. A long value is cut before the count.
+- A number typed on a chip can have a comma or a point as its decimal, as in [SdInputNumber](../../forms/input-number/sd-input-number.md#typing-separators).
 - Icons are Lucide.
 - The field list, the chip editor and the saved filters open in the browser top layer, so a card or dialog that clips its overflow does not cut them. They stay inside the bar in the DOM.
 - On touch screens the box is 44 px high with 32 px chips, like the other editors. ✕ Clear stays in place but hidden while nothing is filtered.

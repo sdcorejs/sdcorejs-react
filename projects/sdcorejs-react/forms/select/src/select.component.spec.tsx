@@ -4,7 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import { SdCoreProvider } from '../../../core/index.js';
-import { SdSelect, type SdSelectValue, type SdSelectRef } from '../index.js';
+import { SdSelect, type SdSelectProps, type SdSelectValue, type SdSelectRef } from '../index.js';
 
 const items = [
   { id: 0, info: { name: 'Hà Nội' }, locked: false },
@@ -148,6 +148,40 @@ describe('SdSelect', () => {
     expect(ref.current?.readState.channels.VALUE.status).toBe('ready');
     expect(screen.getByText('Đà Nẵng')).toBeVisible();
     expect(change).not.toHaveBeenCalled();
+  });
+});
+
+describe('SdSelect: a value without a label', () => {
+  const shown = (props: Partial<SdSelectProps<City>>) => (
+    <SdSelect<City> viewed items={items} valueField="id" displayField="info.name" model={7} {...props} />
+  );
+  it('says that the value is not in the list, and keeps it', () => {
+    const change = vi.fn();
+    const { container, rerender } = render(shown({ onModelChange: change }));
+    expect(container).toHaveTextContent('Không tìm thấy');
+    expect(container).not.toHaveTextContent('7');
+    expect(change).not.toHaveBeenCalled();
+    rerender(shown({ model: 0 }));
+    expect(container).toHaveTextContent('Hà Nội');
+  });
+  it('waits for the list before it says so', () => {
+    const { container, rerender } = render(shown({ items: undefined }));
+    expect(container).toHaveTextContent('…');
+    rerender(shown({ items: [...items, { id: 7, info: { name: 'Vinh' }, locked: false }] }));
+    expect(container).toHaveTextContent('Vinh');
+  });
+  it('tells an empty answer from a failed one', async () => {
+    const loader = vi.fn().mockResolvedValueOnce([]).mockRejectedValueOnce(Error('offline'));
+    const { container, rerender } = render(shown({ items: loader }));
+    expect(container).toHaveTextContent('…');
+    await waitFor(() => expect(container).toHaveTextContent('Không tìm thấy'));
+    rerender(shown({ items: loader, model: 8 }));
+    await waitFor(() => expect(container).toHaveTextContent('Chưa tải được tên'));
+    expect(container).not.toHaveTextContent('8');
+  });
+  it('keeps the value as the text when that is the label', () => {
+    const { container } = render(shown({ displayField: 'id' }));
+    expect(container).toHaveTextContent('7');
   });
 });
 

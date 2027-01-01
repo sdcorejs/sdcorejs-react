@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   SdOperator,
+  SdOperatorGroup,
   SdInput,
   SdInputNumber,
   SdDate,
@@ -10,7 +11,7 @@ import {
   type SdSelectValue,
 } from '@sdcorejs/react';
 import type { Operator } from '@sdcorejs/utils/models';
-import { Playground, Reference, Toggle } from './ui';
+import { Playground, Reference, Snippet, Toggle } from './ui';
 const options: Operator[] = ['CONTAIN', 'START_WITH', 'EQUAL', 'NULL', 'NOT_NULL'];
 export default function OperatorDemo() {
   const [value, setValue] = useState<string | null>('Hà Nội');
@@ -99,6 +100,26 @@ const [value, setValue] = useState<string | null>('Hà Nội');
         Nhấn Alt + ↓ để chọn hoặc Escape để đóng. Khi chọn “Trống” trong ô địa chỉ, ô được xóa và khóa cho đến
         khi chọn điều kiện cần dữ liệu. Nút riêng bên dưới chỉ đổi điều kiện.
       </p>
+      <section aria-label="Điều kiện dạng nút">
+        <h2>Khi có đủ chỗ</h2>
+        <p>
+          <code>SdOperatorGroup</code> bày sẵn mọi điều kiện, hợp với một bảng chọn trên điện thoại. Phím mũi
+          tên đổi điều kiện.
+        </p>
+        <div className="example">
+          <SdOperatorGroup
+            label="Điều kiện"
+            autoId="address-condition"
+            operators={options}
+            disabled={disabled}
+            model={op}
+            onModelChange={change}
+          />
+        </div>
+        <Snippet
+          code={`<SdOperatorGroup label="Điều kiện" operators={operators} model={operator} onModelChange={setOperator} />`}
+        />
+      </section>
       <section aria-label="Bộ lọc vùng">
         <h2>Điều kiện cho danh sách</h2>
         <p>

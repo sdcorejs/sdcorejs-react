@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/components/filter/mobile-filter and
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/table/src/components/filter/mobile-filter and
 // mobile-toolbar), MIT.
 import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import type { Operator } from '@sdcorejs/utils/models';
@@ -8,13 +8,8 @@ import { SdRadio } from '../../../forms/radio/index.js';
 import { SdSearchField } from '../../../forms/search-field/index.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { SdButton } from '../../button/index.js';
-import {
-  GlyphArrowLeft,
-  GlyphChevronDown,
-  GlyphChevronRight,
-  GlyphSlidersHorizontal,
-} from '../../icon/src/lucide.js';
-import { SdOperator } from '../../operator/index.js';
+import { GlyphChevronDown, GlyphChevronRight, GlyphSlidersHorizontal } from '../../icon/src/lucide.js';
+import { SdOperatorGroup } from '../../operator/index.js';
 import { resolveOperator } from '../../operator/src/operator-adapter.js';
 import { useValueItems } from '../../query-bar/src/chip-editor.js';
 import { queryChipValueText, useQueryChipLabels } from '../../query-bar/src/query-bar-chip-text.js';
@@ -188,30 +183,33 @@ function FilterField({
 }) {
   const { t } = useSdI18n();
   const { field, query, source } = item;
-  if (query?.type === 'values' || query?.type === 'lazy-values') {
-    const operators = (query.operators ?? []) as Operator[];
-    const operator =
-      (field.kind === 'column' && session.draft.columnOperator[field.field]) || source!.operator;
+  const operators = (query?.operators ?? []) as Operator[];
+  const operator =
+    source && ((field.kind === 'column' && session.draft.columnOperator[field.field]) || source.operator);
+  const choice = operators.length > 1;
+  const condition = source && (
+    <SdOperatorGroup
+      label={choice ? t('core.component.table.mobile.condition') : undefined}
+      model={operator}
+      operators={operators}
+      autoId={autoId && autoId + '-operator'}
+      onModelChange={(next) => session.changeOperator(field.field, next)}
+    />
+  );
+  if (operator && SD_QUERY_NO_DATA_OPERATORS.includes(operator))
+    return <div className="sd-table-sheet__field">{condition}</div>;
+  if (query?.type === 'values' || query?.type === 'lazy-values')
     return (
       <div className="sd-table-sheet__field">
-        {operators.length > 1 && (
-          <SdOperator
-            model={operator}
-            operators={operators}
-            autoId={autoId && autoId + '-operator'}
-            onModelChange={(next) => session.changeOperator(field.field, next)}
-          />
-        )}
-        {!SD_QUERY_NO_DATA_OPERATORS.includes(operator) && (
-          <OptionList item={item} query={query} session={session} known={known} autoId={autoId} />
-        )}
+        {condition}
+        <OptionList item={item} query={query} session={session} known={known} autoId={autoId} />
       </div>
     );
-  }
   if (query?.type === 'boolean') {
     const flag = source!.shape === 'flag';
     return (
       <div className="sd-table-sheet__field">
+        {condition}
         <div className="sd-table-sheet__options">
           <SdRadio
             placeholder={item.label}
@@ -238,10 +236,18 @@ function FilterField({
   }
   return (
     <div className="sd-table-sheet__field">
+      {condition}
       {field.kind === 'search' ? (
         <SearchFieldControl session={session} field={field} autoId={autoId} hideLabel />
       ) : (
-        <ColumnFilterControl session={session} column={field.column} autoId={autoId} size="md" />
+        <ColumnFilterControl
+          session={session}
+          column={field.column}
+          autoId={autoId}
+          size="md"
+          valueLabel={choice ? t('core.component.table.mobile.value') : undefined}
+          hideOperator={!!condition}
+        />
       )}
     </div>
   );
@@ -301,9 +307,14 @@ export function MobileFilterChips({
   const [chosen, setChosen] = useState<{ key: string; alone: boolean }>();
   const item = items.find(({ key }) => key === chosen?.key);
   const alone = !!chosen?.alone;
+  /** In the list of all filters, one step down. */
+  const inside = !!item && !alone;
   const list = useRef<HTMLUListElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  /** The button that was pressed went away. The title says where the user is now. */
+  const focusTitle = () => requestAnimationFrame(() => title.current?.focus());
   function goBack() {
-    if (!item || alone) return false;
+    if (!inside) return false;
     setChosen(undefined);
     // The row the user came from takes the focus again.
     requestAnimationFrame(() =>
@@ -331,12 +342,18 @@ export function MobileFilterChips({
     }
     sheet.hide(() => session.applySheet(next));
   }
-  const clear = (targets: readonly MobileFilterItem[]) =>
+  const clear = (targets: readonly MobileFilterItem[]) => {
     setDraft(
       targets
         .filter(isMobileFilterClearable)
         .reduce((state, entry) => clearMobileFilter(entry, state), draft),
     );
+    focusTitle();
+  };
+  // Only while there is something to clear.
+  const clearable = (item ? draftActive.filter(({ key }) => key === item.key) : draftActive).some(
+    isMobileFilterClearable,
+  );
   const working = workingSession(session.fields, draft, setDraft);
   const chips = items.filter(({ source }) => source);
   const nameOf = ({ field }: MobileFilterItem) => field.field;
@@ -391,72 +408,44 @@ export function MobileFilterChips({
       <TableSheet
         sheet={sheet}
         title={item?.label ?? t('core.component.table.filter')}
+        titleRef={title}
         note={
           !item && draftActive.length > 0
             ? t('core.component.table.mobile.filter-count', { count: draftActive.length })
             : undefined
         }
-        back={
-          item && !alone ? (
-            <SdButton
-              type="text"
-              tooltip={t('core.common.back')}
-              prefixIcon={<GlyphArrowLeft />}
-              autoId={id && id + '-back'}
-              onClick={goBack}
-            />
-          ) : undefined
-        }
-        onBack={item && !alone ? goBack : undefined}
+        onBack={inside ? goBack : undefined}
         action={
-          item ? (
-            !item.field.required && (
-              <SdButton
-                type="text"
-                color="primary"
-                title={t('core.component.table.mobile.clear-field')}
-                autoId={id && id + '-clear'}
-                onClick={() => clear([item])}
-              />
-            )
-          ) : (
+          clearable && (
             <SdButton
               type="text"
               color="primary"
-              title={t('core.component.query-bar.clear')}
-              disabled={!draftActive.some(isMobileFilterClearable)}
-              autoId={id && id + '-clear-all'}
-              onClick={() => clear(items)}
+              size="sm"
+              title={t(item ? 'core.component.table.mobile.clear-field' : 'core.component.query-bar.clear')}
+              autoId={id && id + (item ? '-clear' : '-clear-all')}
+              onClick={() => clear(item ? [item] : items)}
             />
           )
         }
         autoId={id && id + '-sheet'}
+        // The same two places on both levels, in reach of the thumb. Apply takes the edits of all filters.
         footer={
-          item && !alone ? (
+          <>
+            {/* One button for both, so that it takes a double tap on Back for one tap and does not cancel as well. */}
+            <SdButton
+              type="outline"
+              title={t(inside ? 'core.common.back' : 'core.common.cancel')}
+              autoId={id && id + (inside ? '-back' : '-cancel')}
+              onClick={() => (inside ? goBack() : sheet.hide())}
+            />
             <SdButton
               type="fill"
               color="primary"
-              title={t('core.component.table.mobile.done')}
-              autoId={id && id + '-done'}
-              onClick={goBack}
+              title={t('core.component.table.apply')}
+              autoId={id && id + '-apply'}
+              onClick={apply}
             />
-          ) : (
-            <>
-              <SdButton
-                type="outline"
-                title={t('core.common.cancel')}
-                autoId={id && id + '-cancel'}
-                onClick={() => sheet.hide()}
-              />
-              <SdButton
-                type="fill"
-                color="primary"
-                title={t('core.component.table.apply')}
-                autoId={id && id + '-apply'}
-                onClick={apply}
-              />
-            </>
-          )
+          </>
         }
       >
         {item ? (
@@ -480,7 +469,11 @@ export function MobileFilterChips({
                     data-active={isMobileFilterActive(entry, draft, context) || undefined}
                     aria-disabled={entry.disabled || undefined}
                     data-autoid={id ? id + '-row-' + nameOf(entry) : undefined}
-                    onClick={() => !entry.disabled && setChosen({ key: entry.key, alone: false })}
+                    onClick={() => {
+                      if (entry.disabled) return;
+                      setChosen({ key: entry.key, alone: false });
+                      focusTitle();
+                    }}
                   >
                     <span className="sd-table-sheet__item-text">
                       <span>{entry.label}</span>

@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/tab-router/src/components/tab-router-outlet), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/tab-router/src/components/tab-router-outlet), MIT.
 import {
   memo,
   useEffect,
@@ -105,7 +105,7 @@ export function SdTabRouterOutlet({
   const here = found && open?.tab.key === tabKeyOf(url);
 
   useLayoutEffect(() => {
-    if (!disabled) tabs.commit(shown, state, here ? children : open?.page.element);
+    if (!disabled) tabs.commit(shown, state, here ? children : open?.page.element, navigationKey);
   });
   const unsaved = services?.unsavedChanges;
   useLayoutEffect(() => {

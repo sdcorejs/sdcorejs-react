@@ -37,6 +37,8 @@ const cfg = (value: Record<string, unknown>) => `cfg=${encodeURIComponent(JSON.s
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 });
 const button = (scope: Page | Locator, name: string) => scope.getByRole('button', { name, exact: true });
+/** A command that opens another screen, which is a link that looks like a button. */
+const link = (scope: Page | Locator, name: string) => scope.getByRole('link', { name, exact: true });
 /** A list stays mounted, but hidden, behind the page of a record. */
 const seen = (all: Locator) => all.filter({ visible: true });
 const field = (scope: Page | Locator, name: string | RegExp) =>
@@ -134,7 +136,7 @@ test.describe('product', () => {
   test('a role sees only what it may do, also after it changes on an open screen', async ({ page }) => {
     await open(page, 'product', { role: 'viewer' });
     await expect(rows(page).first()).toBeVisible();
-    await expect(button(page, 'Tạo mới')).toHaveCount(0);
+    await expect(link(page, 'Tạo mới')).toHaveCount(0);
     await goTo(page, 'product/create');
     await expect(state(page)).toContainText(/quyền/);
     await pick(page, 'Quản trị');
@@ -159,7 +161,7 @@ test.describe('product', () => {
 
   test('a new product: first wrong field, an error of the API, then its detail', async ({ page }) => {
     await open(page, 'product');
-    await button(page, 'Tạo mới').click();
+    await link(page, 'Tạo mới').click();
     await expect(heading(page)).toHaveText('Tạo mới sản phẩm');
     const code = field(page, 'Mã sản phẩm');
     await button(page, 'Tạo sản phẩm').click();
@@ -185,20 +187,20 @@ test.describe('product', () => {
 
   test('changes count by value, and leaving asks once', async ({ page }) => {
     await open(page, 'product/1/detail');
-    await button(page, 'Cập nhật sản phẩm').click();
+    await link(page, 'Cập nhật sản phẩm').click();
     await expect(field(page, 'Mã sản phẩm')).toBeDisabled();
     const name = field(page, 'Tên sản phẩm');
     await expect(name).toHaveValue('Nước suối 500ml');
     // Back to what it was: no change, no question.
     await name.fill('Nước suối');
     await name.fill('Nước suối 500ml');
-    await button(page, 'Hủy').click();
+    await link(page, 'Hủy').click();
     await address(page).toBe('/product/1/detail');
 
     await slowly(page);
-    await button(page, 'Cập nhật sản phẩm').click();
+    await link(page, 'Cập nhật sản phẩm').click();
     await field(page, /Giá bán/).fill('9999');
-    await button(page, 'Hủy').click();
+    await link(page, 'Hủy').click();
     await expect(dialog(page)).toContainText('Rời trang khi chưa lưu?');
     await button(dialog(page), 'Ở lại').click();
     await expect(dialog(page)).toHaveCount(0);
@@ -369,8 +371,8 @@ test.describe('customer', () => {
 
   test('a detail opens over the list, and its focus goes back to the row', async ({ page }) => {
     await open(page, 'customer');
-    const link = rows(page).nth(1).getByRole('button').or(rows(page).nth(1).getByRole('link')).first();
-    await link.click();
+    const opener = rows(page).nth(1).getByRole('button').or(rows(page).nth(1).getByRole('link')).first();
+    await opener.click();
     await expect(drawer(page)).toContainText('Chi tiết khách hàng #KH-0002');
     await address(page).toBe('/customer');
     await button(drawer(page), 'Cập nhật khách hàng').click();
@@ -387,7 +389,7 @@ test.describe('customer', () => {
     await button(drawer(page), 'Lưu').click();
     await expect(drawer(page)).toHaveCount(0);
     await expect(rows(page).nth(1)).toContainText('Trần Bình (VIP)');
-    await expect(link).toBeFocused();
+    await expect(opener).toBeFocused();
   });
 
   test('a new customer: warnings, a known e-mail, then the list shows it', async ({ page }) => {

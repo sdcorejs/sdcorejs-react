@@ -21,7 +21,7 @@ import { fieldFlag } from '../../../forms/models/src/field-flag.js';
 import { useSdDateTime } from '../../../services/date-time/index.js';
 import { SdButton } from '../../button/index.js';
 import { SdDataState } from '../../data-state/index.js';
-import { GlyphRefreshCw, GlyphSettings } from '../../icon/src/lucide.js';
+import { GlyphRefreshCw, GlyphSettings, GlyphX } from '../../icon/src/lucide.js';
 import type { SdTableGroupDefContext, SdTableProps } from './table.types.js';
 import {
   defaultPageSizes,
@@ -62,7 +62,8 @@ import { columnWidths, hasCustomSetup, leafColumns, tableLayout, withColumnWidth
 import { TableSetup, tableFilterSetup, type TableSetupChange } from './table-setup.js';
 import { parseTableUrl, serializeTableUrl, tableUrlContext } from './table-url.js';
 import { cardTemplate } from './mobile-card.js';
-import { CardFooter, CardTotals, TableCards, usePhone } from './table-cards.js';
+import { CardFooter, CardTotals, TableCards } from './table-cards.js';
+import { usePhone } from './use-phone.js';
 import { MobileFilterChips } from './table-mobile-filter.js';
 import { canSortCards, MobileSort, MobileTools } from './table-mobile-tools.js';
 import { PullRefresh } from './table-pull-refresh.js';
@@ -108,14 +109,27 @@ interface Opening<T> extends TableStart<T> {
   store: boolean;
 }
 
-/** Displays a local collection or a single remotely processed page of rows. */
 /** The rows scroll in the content of Ant's table, or in the area of the cards. The page itself stays. */
 function rowsToTop(area: HTMLElement | null) {
   const content = area?.querySelector('.ant-table-content');
   if (area) area.scrollTop = 0;
   if (content) content.scrollTop = 0;
 }
+/** Cards make a long page, so the pager is far below the first one. Another page brings the top back into view. */
+function revealTop(table: HTMLElement) {
+  const root = table.ownerDocument.scrollingElement;
+  // Not `scrollIntoView`: it also moves outer areas that show the top already.
+  for (let box = table.parentElement; box; box = box.parentElement) {
+    if (!box.scrollTop) continue;
+    const padding = parseFloat(getComputedStyle(box).scrollPaddingTop) || 0;
+    const edge = (box === root ? 0 : box.getBoundingClientRect().top) + padding;
+    const hidden = edge - table.getBoundingClientRect().top;
+    // At once: with smooth scrolling an outer area measures before the inner one has moved.
+    if (hidden > 0) box.scrollTo({ top: box.scrollTop - hidden, behavior: 'instant' });
+  }
+}
 
+/** Displays a local collection or a single remotely processed page of rows. */
 export function SdTable<T extends object>(given: SdTableProps<T>) {
   const { option, images, loading, autoTemplate } = useConfiguredOption(given.option);
   const props = { ...given, option };
@@ -510,14 +524,16 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
     data.reload('filtered');
   }
   const items = page?.rows.map((row) => row.item) ?? [];
-  const reported = useRef<{ option: object; view: object; revision?: number }>(undefined);
+  const reported = useRef<{ option: object; view: object; revision?: number; pageNumber: number }>(undefined);
   useEffect(() => {
     const before = reported.current;
     if (busy || !page || before?.view === data.view) return;
-    reported.current = { option, view: data.view, revision: data.revision };
+    const { pageNumber } = request;
+    reported.current = { option, view: data.view, revision: data.revision, pageNumber };
     const same = before?.option === option && before.revision === data.revision;
     // Another page, sort or filter starts at its first row. The same rows again stay where they are.
     if (same) rowsToTop(cards ? scroller.current : list.current);
+    if (same && cards && host.current && before.pageNumber !== pageNumber) revealTop(host.current);
     option.reload?.onReload?.(items, { fromSource: same ? 'PAGING' : 'RELOAD' });
   });
   const dataLines = lines.filter((line) => line.kind === 'row');
@@ -621,7 +637,10 @@ export function SdTable<T extends object>(given: SdTableProps<T>) {
         <SdButton
           size="sm"
           type="text"
-          title={t('core.component.table.mobile.clear-field')}
+          // On a phone the words would take a second line.
+          title={cards ? undefined : t('core.component.table.clear-selection')}
+          tooltip={cards ? t('core.component.table.clear-selection') : undefined}
+          prefixIcon={cards ? <GlyphX /> : undefined}
           onClick={selection.clear}
         />
       </span>

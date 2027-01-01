@@ -7,7 +7,14 @@ import {
 import { useSdI18n } from '../../../core/index.js';
 import { antLocales } from '../../../core/antd.js';
 import { dayKey, offsetDay, offsetMonth } from './date-adapter.js';
-import { calendarPage, clampDate, jumpTo, keyboardDate, type CalendarView } from './calendar-period.js';
+import {
+  calendarPage,
+  clampDate,
+  firstDayOfWeek,
+  jumpTo,
+  keyboardDate,
+  type CalendarView,
+} from './calendar-period.js';
 
 interface MonthProps {
   focused: RefObject<HTMLButtonElement | null>;
@@ -57,7 +64,7 @@ export function MonthGrid({
     focused.current?.focus({ preventScroll: true });
   }, [activeTime, focused, view]);
 
-  const page = calendarPage(active, view, min, max);
+  const page = calendarPage(active, view, min, max, firstDayOfWeek(language));
   const { first, after, leading, columns, count, index, months, step } = page;
   const rows = Math.ceil((leading + count) / columns);
   function title(start: Date) {

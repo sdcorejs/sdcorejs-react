@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/preview/src/preview-pdf), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/preview/src/preview-pdf), MIT.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { selectedPages } from './pdf-text.js';
@@ -36,6 +36,7 @@ export function usePdfLayout({
   zoom,
   rotation,
   mode,
+  lead,
   onPage,
   onZoom,
 }: {
@@ -45,6 +46,8 @@ export function usePdfLayout({
   zoom: PdfZoomMode;
   rotation: number;
   mode: PdfScrollMode;
+  /** Free pixels above the first page, for what lies over the top of the viewer. */
+  lead: number;
   onPage: (page: number) => void;
   onZoom: (zoom: number) => void;
 }) {
@@ -75,7 +78,7 @@ export function usePdfLayout({
               zooms.max,
             );
     const numbers = single ? [single] : Array.from({ length: total }, (_, index) => index + 1);
-    let top = gap;
+    let top = gap + lead;
     let widest = 0;
     const places = numbers.map((number) => {
       const size = sizeOf(number).map((side) => side * scale) as [number, number];
@@ -85,9 +88,10 @@ export function usePdfLayout({
       return place;
     });
     // A single page stands in the middle.
-    if (single && places[0] && top < box[1]) places[0].top = (box[1] - places[0].height) / 2;
+    if (single && places[0] && top < box[1])
+      places[0].top = Math.max(gap + lead, (box[1] - places[0].height) / 2);
     return { scale, places, width: Math.max(box[0], widest + 2 * gap), height: Math.max(box[1], top) };
-  }, [known, document, pdf, single, zoom, rotation, box, total]);
+  }, [known, document, pdf, single, zoom, rotation, box, total, lead]);
 
   const [range, setRange] = useState<readonly [number, number]>([0, 0]);
   const latest = useRef({ layout, page, mode, onPage, onZoom });

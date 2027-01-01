@@ -437,14 +437,15 @@ mobile: {
 
 Filters, sorting, tools and row commands open as sheets from the bottom. Back closes a sheet, also one step inside the filters. A table inside a dialog leaves the browser history alone.
 
-- **Filters.** A row of chips shows what filters. The first chip opens all fields, another one its own field. Nothing applies before the user presses Apply. `filter.queryBar` does not matter here. Required choices stand above the chips.
+- **Filters.** A row of chips shows what filters. The first chip opens all fields, another one its own field. Nothing applies before the user presses Apply. That button is in every step, with Back beside it, so a user can apply from inside one field. Clear shows only when there is something to clear. A field with several operators shows them as [chips](../operator/sd-operator.md#sdoperatorgroup) under "Điều kiện". `filter.queryBar` does not matter here. Required choices stand above the chips.
+- **Another page** starts at the top of the table, also when the user pressed the button below the last card.
 - **Selection.** After the first checkbox, a tap on a card selects it. The bar with the actions stays at the bottom of the screen. Without a selection, a tap opens the commands of the row.
 - **Tools.** Files and the setup window, without its filter part.
 - Details open inside the card, with the button "Details".
 
 ### Current differences
 
-Numbers follow `format.number` of the [configuration](../../core/README.md), as in SdInputNumber: `1,234,567.89`, or `1.234.567,89` when you set it. The language does not change them. The line under the table says which rows are on screen, also when they are all there. The page size stays on offer as long as there are more rows than its smallest choice. The bar for selected rows stands under the rows, so the first tick does not move them. Another page, sort or filter starts at the first row, while a reload keeps the place.
+Numbers follow `format.number` of the [configuration](../../core/README.md), as in SdInputNumber: `1,234,567.89`, or `1.234.567,89` when you set it. The language does not change them. Only the line under the table and the page numbers use the format of the language: `1.001–1.025 / 12.345` in Vietnamese. The line under the table says which rows are on screen, also when they are all there. The page size stays on offer as long as there are more rows than its smallest choice. The bar for selected rows stands under the rows, so the first tick does not move them. Another page, sort or filter starts at the first row, while a reload keeps the place.
 
 The table shows a loading status in place of rows, and resets to the first page on sort, filter or page-size changes. Local loaders also report read states. Numbers align to the right unless the column sets `align`. A readable title is required for commands. Pass a cell render function for custom content.
 

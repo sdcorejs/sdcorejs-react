@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/pattern/features/order), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (modules/pattern/features/order), MIT.
 import { useState } from 'react';
 import { SdButton } from '../../../../../../components/button/index.js';
 import { useSdConfirm } from '../../../../../../services/confirm/index.js';
@@ -26,7 +26,7 @@ export function OrderActions({ order, onChange }: OrderActionsProps) {
   const orders = useApiService(OrderService);
   const confirm = useSdConfirm();
   const notify = useSdNotify();
-  const { href, go } = usePatternRouter();
+  const { href } = usePatternRouter();
   const [pending, setPending] = useState(false);
 
   /** Returns the reason for a rejection. Throws when the user says no. */
@@ -116,7 +116,7 @@ export function OrderActions({ order, onChange }: OrderActionsProps) {
               color="primary"
               autoId="order-update"
               disabled={pending}
-              onClick={() => go(href(['order', order.id, 'update']))}
+              link={href(['order', order.id, 'update'])}
             />
           </SdPermission>
         </>

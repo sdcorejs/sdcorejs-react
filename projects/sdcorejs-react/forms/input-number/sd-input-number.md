@@ -26,6 +26,22 @@ function Amount() {
 
 The model uses JavaScript number precision. The input suppresses repeated change notifications when only formatting changed. Use a supported grouping format and a nonnegative integer for precision. Paste truncates excess fractional digits without rounding. An ambiguous separator uses the configured format first.
 
+## Typing separators
+
+Both the comma and the point work, in every format, also from a numeric keypad. While a separator can still be read in two ways, the field shows it as the decimal one and decides with the next digits, as in Angular `f10b97102`.
+
+| Typed or pasted | `1.234.567,89` | `1,234,567.89` |
+| --- | --- | --- |
+| `49.5` | 49.5 | 49.5 |
+| `49,5` | 49.5 | 49.5 |
+| `1.234` | 1234 | 1.234 |
+| `1,234` | 1.234 | 1234 |
+| `0.125` | 0.125 | 0.125 |
+| `0,125` | 0.125 | 0.125 |
+| `.5` or `,5` | 0.5 | 0.5 |
+
+A separator followed by three digits is the only text with two readings. It takes the one of the format. After a zero it is always a decimal.
+
 ## Conditions
 
 [Numeric field](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.ts#L172-L204) and [prefix template](https://github.com/sdcorejs/sdcorejs-angular/blob/4aa403a16790db3d544f3b005d49a7f01788a25b/versions/v19/projects/sdcorejs-angular/forms/input-number/src/input-number.component.html#L70-L82) at the inventory revision. Use the same [operator choices](../../components/operator/sd-operator.md) as text and date controls.

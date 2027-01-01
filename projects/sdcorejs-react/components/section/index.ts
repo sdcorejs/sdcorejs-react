@@ -4,6 +4,7 @@ export type { SdSectionRegistry } from './src/section-registry.js';
 export type {
   SdSectionAppearance,
   SdSectionDividers,
+  SdSectionHeadingLevel,
   SdSectionItemProps,
   SdSectionProps,
   SdSectionRef,

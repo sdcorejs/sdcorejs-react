@@ -16,7 +16,7 @@ Start with the [brief](MASTER-PROMPT.md), [execution contract](../../.sdcorejs/p
 
 Counts measure milestones and package reviews, not components. Package review includes every symbol mapped to that task, including a decision for internal or Angular-specific items. P06-017 (table) and P06-018 (tree) are ported and compared. They stay open until the owner accepts their review. P09-005 ends with the release of 1.0.0 by the owner. Supporting parity tooling P08-002 was brought forward for integration checks.
 
-The [inventory](../parity/angular-inventory.json) records 118 entry points, 1482 distinct path/name pairs and 11 pattern documents. The [manifest](../parity/angular-baseline.json) alone owns implementation status. See [differences](../parity/known-differences.md). Never infer parity from a green build.
+The [inventory](../parity/angular-inventory.json) records 118 entry points, 1494 distinct path/name pairs and 11 pattern documents. The [manifest](../parity/angular-baseline.json) alone owns implementation status. See [differences](../parity/known-differences.md). Never infer parity from a green build.
 
 Work in phase order. Within phases first settle shared types, then behavior, adapters and integrations. A blocked dependency allows independent work. Review each milestone, record real checks and remaining risks and verify the GitHub SHA. Resume WIP before starting another unit.
 
@@ -38,8 +38,10 @@ The [table rows checkpoint](checkpoints/P06-TABLE-ROWS.md) added tree rows, grou
 
 See the [alpha audit](ALPHA-AUDIT.md) for the first checks and limitations, and [Cloud recovery](../cloud-recovery.md) for the checkout sequence.
 
-The [last check](checkpoints/P07-RECONCILIATION.md) settled every symbol of the inventory. 1,093 are verified, 387 belong to Angular only and have a reason, and two wait for the owner: `SdTable` and `SdTree`. The [manifest](../parity/angular-baseline.json) has the reasons, and the [component table](../angular-parity.md) the evidence.
+The [last check](checkpoints/P07-RECONCILIATION.md) settled every symbol of the inventory. 1,093 are verified now, 399 belong to Angular only and have a reason, and two wait for the owner: `SdTable` and `SdTree`. The [manifest](../parity/angular-baseline.json) has the reasons, and the [component table](../angular-parity.md) the evidence.
 
 The [review before 1.0.0](checkpoints/P09-REVIEW-FIXES.md) found two blocking and 19 serious faults in the library, which are repaired. The five serious faults of the guide site are [repaired too](checkpoints/P09-DOCS-FIXES.md), and so are the [medium and small ones](checkpoints/P09-MINOR-FIXES.md) of both. The [public names](checkpoints/P09-API-NAMES.md) are settled.
 
-What is left belongs to the owner: the review of the table and the tree, the merge of the batches and the release of 1.0.0. To port later changes of Angular, diff `085d4788d..HEAD` there and follow [P08](PHASE-08-SYNC.md).
+The [comparison with Angular 3.15](checkpoints/P10-ANGULAR-3-15.md) moved the port to `f10b97102` and added the 19 changes that were missing.
+
+What is left belongs to the owner: the review of the table and the tree, the merge of the batches and the release of 1.0.0. To port later changes of Angular, diff `f10b97102..HEAD` there and follow [P08](PHASE-08-SYNC.md).

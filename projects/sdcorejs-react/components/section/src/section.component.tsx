@@ -17,6 +17,8 @@ import { SD_SECTION_REGISTRY } from './section-registry.js';
 
 export type SdSectionDividers = 'all' | 'header' | 'footer' | 'none';
 export type SdSectionAppearance = 'elevated' | 'outlined' | 'flush';
+/** Level of the title in the outline of the page, or `none` when the title is not part of it. */
+export type SdSectionHeadingLevel = 2 | 3 | 4 | 5 | 6 | 'none';
 
 export interface SdSectionRef {
   toggleCollapse(): void;
@@ -27,6 +29,11 @@ export interface SdSectionProps {
   /** Id of the element. The table of contents of a page links to it. */
   id?: string;
   title?: string | null;
+  /**
+   * The title is a heading of this level for assistive technology. The look stays the same. A section inside another one
+   * needs a deeper level than its parent. @defaultValue 2
+   */
+  headingLevel?: SdSectionHeadingLevel;
   subTitle?: string | null;
   /** Named icon or custom node in front of the title. */
   icon?: ReactNode;
@@ -61,6 +68,7 @@ export function SdSection({
   ref,
   id: elementId,
   title,
+  headingLevel = 2,
   subTitle,
   icon,
   iconColor = 'primary',
@@ -144,7 +152,11 @@ export function SdSection({
                 )}
                 <div className="sd-section__titles">
                   {title && (
-                    <div className="sd-section__title" id={id + '-title'}>
+                    <div
+                      className="sd-section__title"
+                      id={id + '-title'}
+                      {...(headingLevel !== 'none' && { role: 'heading', 'aria-level': headingLevel })}
+                    >
                       {title}
                     </div>
                   )}

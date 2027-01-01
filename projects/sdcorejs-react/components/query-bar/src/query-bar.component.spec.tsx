@@ -187,10 +187,59 @@ it('writes chip values as Angular does', () => {
     ),
   ).toBe('New +1');
   expect(
+    queryChipValueText({ field: 'status', operator: 'IN', data: ['new', 'paid'] } as never, fields[1]!, {
+      ...ctx,
+      separateCount: true,
+    } as never),
+  ).toBe('New');
+  expect(
     queryChipValueText(
       { field: 'qty', operator: 'BETWEEN', data: { from: 1, to: 5 } } as never,
       fields[2]!,
       ctx as never,
     ),
   ).toContain('1');
+});
+
+it.each([
+  ['vi', '12,5', 12.5, '12,5'],
+  ['vi', '12.5', 12.5, '12,5'],
+  ['vi', '1.234,56789', 1234.56789, '1.234,56789'],
+  ['en', '12,5', 12.5, '12.5'],
+  ['en', '1,234.5', 1234.5, '1,234.5'],
+] as const)(
+  'reads a number on the chip in both ways of writing it (%s, %s)',
+  async (language, text, data, shown) => {
+    const onQueryChange = vi.fn();
+    render(
+      <SdCoreProvider configuration={{ language }}>
+        <SdQueryBar option={{ fields, mode: 'inline', onQueryChange }} />
+      </SdCoreProvider>,
+    );
+    const user = userEvent.setup();
+    await user.click(box());
+    await user.type(box(), 'quan');
+    await user.keyboard('{ArrowDown}{Enter}');
+    await user.type(screen.getByRole('textbox', { name: 'Quantity' }), text + '{Enter}');
+    const query = expect.objectContaining({
+      filters: [{ field: 'qty', operator: 'EQUAL', data }],
+    }) as unknown;
+    expect(onQueryChange).toHaveBeenLastCalledWith(query);
+    // Opening the chip and leaving it again keeps every decimal.
+    await user.click(screen.getByText('Quantity'));
+    expect(screen.getByRole('textbox', { name: 'Quantity' })).toHaveValue(shown);
+    await user.keyboard('{Enter}');
+    expect(onQueryChange).toHaveBeenLastCalledWith(query);
+  },
+);
+
+it('keeps the chip open and marks it while its text is not a number', async () => {
+  const { user, onQueryChange } = setup({ mode: 'inline' });
+  await user.click(box());
+  await user.type(box(), 'quan');
+  await user.keyboard('{ArrowDown}{Enter}');
+  const input = screen.getByRole('textbox', { name: 'Quantity' });
+  await user.type(input, '12 kg{Enter}');
+  expect(input).toHaveAttribute('aria-invalid', 'true');
+  expect(onQueryChange).not.toHaveBeenCalled();
 });

@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/preview/src/preview-pdf), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/preview/src/preview-pdf), MIT.
 import {
   useCallback,
   useEffect,
@@ -91,6 +91,8 @@ const none: readonly (PdfMatch & { active: boolean })[] = [];
 const tabs = ['thumbnails', 'outline', 'search'] as const;
 /** As in the style sheet. */
 const panelWidth = 232;
+/** Height of the find bar with the space around it. */
+const findBar = 64;
 const wide = 960;
 const narrow = 560;
 
@@ -155,6 +157,7 @@ export function SdPreviewPdf({
   const id = autoId ? 'components-preview-pdf-' + autoId : undefined;
   const part = (name: string) => id && id + '-' + name;
 
+  const { search, texts, find, go, clear } = usePdfSearch(pdf?.document);
   const layout = usePdfLayout({
     stage,
     pdf,
@@ -162,13 +165,14 @@ export function SdPreviewPdf({
     zoom,
     rotation,
     mode,
+    // While there are matches the first page starts below the find bar. Only then a match at its top can show.
+    lead: finding && search.hits.length && size !== 'narrow' ? findBar : 0,
     onPage: (page) => {
       setPlace({ ...here, page });
       onPageChange?.(page);
     },
     onZoom: setZoomMode,
   });
-  const { search, texts, find, go, clear } = usePdfSearch(pdf?.document);
 
   useEffect(() => {
     const target = host.current;
@@ -200,7 +204,9 @@ export function SdPreviewPdf({
     wanted.current = false;
     const box = mark.getBoundingClientRect();
     const room = target.getBoundingClientRect();
-    if (box.top < room.top || box.bottom > room.bottom)
+    // The find bar lies over the top of the viewer, except in a narrow one.
+    const bar = host.current?.querySelector('.sd-preview-pdf__find')?.getBoundingClientRect();
+    if (box.top < Math.max(room.top, bar?.bottom ?? 0) || box.bottom > room.bottom)
       target.scrollTop += box.top - room.top - (room.height - box.height) / 2;
     if (box.left < room.left || box.right > room.right)
       target.scrollLeft += box.left - room.left - (room.width - box.width) / 2;

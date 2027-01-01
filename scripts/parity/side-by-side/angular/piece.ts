@@ -14,15 +14,17 @@ import {
 import { FormGroup } from '@angular/forms';
 import { SdAvatar, SdAvatarGroup } from '@sdcorejs/angular/components/avatar';
 import { SdBadge, SdBadgePicker } from '@sdcorejs/angular/components/badge';
+import { SdButton } from '@sdcorejs/angular/components/button';
 import { SdCard } from '@sdcorejs/angular/components/card';
 import { SdDataState } from '@sdcorejs/angular/components/data-state';
 import { SdHighlight } from '@sdcorejs/angular/components/highlight';
 import { SdInform } from '@sdcorejs/angular/components/inform';
 import { SdModal } from '@sdcorejs/angular/components/modal';
-import { SdOperator } from '@sdcorejs/angular/components/operator';
+import { SdOperator, SdOperatorGroup } from '@sdcorejs/angular/components/operator';
 import { SdPreviewPdf, SdPreviewVideo } from '@sdcorejs/angular/components/preview';
 import { SdQueryBar } from '@sdcorejs/angular/components/query-bar';
 import { SdQueryBuilder } from '@sdcorejs/angular/components/query-builder';
+import { SdSection } from '@sdcorejs/angular/components/section';
 import { SdSideDrawer } from '@sdcorejs/angular/components/side-drawer';
 import { SdAutocomplete } from '@sdcorejs/angular/forms/autocomplete';
 import { SdRadio } from '@sdcorejs/angular/forms/radio';
@@ -43,17 +45,20 @@ const pieces: Record<string, Type<unknown>> = {
   SdAvatarGroup,
   SdBadge,
   SdBadgePicker,
+  SdButton,
   SdCard,
   SdDataState,
   SdHighlight,
   SdInform,
   SdModal,
   SdOperator,
+  SdOperatorGroup,
   SdPreviewPdf,
   SdPreviewVideo,
   SdQueryBar,
   SdQueryBuilder,
   SdRadio,
+  SdSection,
   SdSegmentedComponent,
   SdSelect,
   SdSideDrawer,

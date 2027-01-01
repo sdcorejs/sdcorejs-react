@@ -11,7 +11,7 @@ Source contract compared against [Angular v19 forms/date](https://github.com/sdc
 | Constraints | min and max take precedence over minDate and maxDate. TODAY belongs to the configured zone. Bounds validate a typed day. dateFilter rejects a blocked day without changing the model. |
 | Calendar interaction | Alt + ArrowDown and the calendar button open an anchored dialog. A date outside the limits or refused by dateFilter cannot be selected. Select a day to save and return focus. Escape cancels navigation. |
 
-The [shared grid](src/month-grid.tsx) follows the provider locale. The [keyboard guide](../chip-calendar/sd-chip-calendar.md#period-navigation) covers switching months and years, page keys and clamping at month boundaries. Week columns start on Monday. The React field adds a readonly option. Static links use the same URL policy as SdInput.
+The [shared grid](src/month-grid.tsx) follows the provider locale. The [keyboard guide](../chip-calendar/sd-chip-calendar.md#period-navigation) covers switching months and years, page keys and clamping at month boundaries. Weeks start on Monday in Vietnamese and Chinese, and on Sunday in English, Japanese and Korean, as in Angular. The React field adds a readonly option. Static links use the same URL policy as SdInput.
 
 ## Controlled example
 

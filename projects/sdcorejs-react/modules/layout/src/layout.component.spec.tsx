@@ -422,6 +422,15 @@ it('version 4 folds to a rail with the entries of a group beside it', async () =
   items.focus();
   fireEvent.click(items);
   await waitFor(() => expect(button('Stock')).toHaveFocus());
+  // One Escape closes the panel, also while the pointer shows the name of another entry.
+  fireEvent.click(button('Stock'));
+  within(screen.getByRole('dialog')).getByRole('link', { name: 'Items' }).focus();
+  fireEvent.mouseOver(button('Search menu'));
+  const bubbles = () => [...document.querySelectorAll('.sd-tooltip')].map((bubble) => bubble.textContent);
+  await waitFor(() => expect(bubbles()).toContain('Search menu'));
+  fireEvent.keyDown(document.activeElement!, { key: 'Escape' });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(button('Stock')).toHaveFocus();
   fireEvent.click(button('Search menu'));
   await waitFor(() => expect(screen.getByRole('combobox')).toHaveFocus());
 });

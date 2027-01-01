@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/table/src/components/search-bar and
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/table/src/components/search-bar and
 // column-filter), MIT. Controls are the React forms; values flow through the filter session.
 import type { Operator } from '@sdcorejs/utils/models';
 import { useSdI18n } from '../../../../core/index.js';
@@ -226,11 +226,17 @@ export function ColumnFilterControl({
   column,
   autoId,
   size = 'sm',
+  valueLabel,
+  hideOperator,
 }: {
   session: FilterControlSession;
   column: SdTableColumnNormal;
   autoId?: string;
   size?: 'sm' | 'md';
+  /** A label above the control. */
+  valueLabel?: string;
+  /** The operators are outside the control. */
+  hideOperator?: boolean;
 }) {
   const { t } = useSdI18n();
   const field = session.fields.find((item) => item.key === `column:${column.field}`);
@@ -241,15 +247,16 @@ export function ColumnFilterControl({
   const operatorSet =
     column.filter?.operator?.enable && isDefaultControlFilter(column) ? columnOperators(column) : undefined;
   const operator = session.draft.columnOperator[column.field] ?? operatorSet?.default;
-  const operatorProps = operatorSet?.list.length
-    ? {
-        operators: operatorSet.list,
-        operator,
-        onOperatorChange: (next: Operator | undefined) => session.changeOperator(column.field, next),
-      }
-    : {};
-  const shared = { size, hideInlineError: true, autoId, label: undefined };
-  const named = { ...shared, 'aria-label': ariaLabel };
+  const operatorProps =
+    operatorSet?.list.length && !hideOperator
+      ? {
+          operators: operatorSet.list,
+          operator,
+          onOperatorChange: (next: Operator | undefined) => session.changeOperator(column.field, next),
+        }
+      : {};
+  const shared = { size, hideInlineError: true, autoId, label: valueLabel };
+  const named = valueLabel ? shared : { ...shared, 'aria-label': ariaLabel };
   const typed = (next: unknown) =>
     session.type({ ...session.draft, columnFilter: { ...session.draft.columnFilter, [column.field]: next } });
   if (column.filter?.filterDef)
@@ -276,7 +283,7 @@ export function ColumnFilterControl({
         <SdInput
           {...named}
           {...operatorProps}
-          placeholder={title}
+          placeholder={valueLabel ? undefined : title}
           model={typeof value === 'string' ? value : value == null ? '' : String(value)}
           onModelChange={(next) => typed(next ?? '')}
           onKeyupEnter={(next) => session.change(field.key, next ?? '', 'enter')}
@@ -410,6 +417,7 @@ export function ColumnFilterControl({
           session={session}
           field={field}
           size={size}
+          label={valueLabel}
           ariaLabel={ariaLabel}
           autoId={autoId}
           option={column.option as never}

@@ -27,6 +27,18 @@ function Cities() {
 
 Pass a stable loader for remote data. Replace it or change `cacheChecksum` to invalidate successful reads. A rejected read can be retried with `ref.current?.retryRead()`. The caller still owns the value on form reset.
 
+## A value without a label
+
+With a `valueField` and another `displayField`, the value is often an internal id. The field does not show it when it has no label:
+
+| State | Text |
+| --- | --- |
+| The items are not there yet, or the label is being read | `…` |
+| No item has the value | "Không tìm thấy" |
+| The read of the label failed | "Chưa tải được tên", with the retry of the field |
+
+The model keeps the value, and no change is reported. The two texts are `core.form.select.not-found` and `core.form.select.label-unavailable`. Without a `displayField`, or when both fields are the same, the value itself is the text.
+
 ## Remote labels
 
 With a `valueField`, both successful reads can supply labels. A matching search response refreshes selected items even when the lookup by key is empty or failed. Closing the popup or replaying a cached page preserves the latest accepted records. Updating a label never emits a model edit. Reordered and repeated values follow the controlled model. Numeric 0 and string "0" identify separate records.

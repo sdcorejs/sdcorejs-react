@@ -142,7 +142,7 @@ test('import reads a file, shows the wrong rows and saves the right ones', async
   await expect(page.locator('.feedback')).toContainText('Đã lưu 1 khách hàng');
 });
 
-test('PDF viewer turns pages, searches and zooms with the keyboard', async ({ page }) => {
+test('PDF viewer turns pages, searches and zooms with the keyboard', async ({ page, isMobile }) => {
   test.slow();
   const stage = await open(page, 'preview-pdf');
   const feedback = page.locator('.feedback');
@@ -160,6 +160,14 @@ test('PDF viewer turns pages, searches and zooms with the keyboard', async ({ pa
   await page.keyboard.type('pallet');
   const marks = viewer.locator('.sd-preview-pdf__marks > div');
   await expect(marks.first()).toBeVisible();
+  if (!isMobile) {
+    // The pages stay where they are, and the first one can be scrolled out from under the bar.
+    const bar = (await viewer.getByRole('search').boundingBox())!;
+    expect((await marks.first().boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+    await viewer.locator('.sd-preview-pdf__stage').evaluate((node) => node.scrollTo(0, 0));
+    const sheet = (await viewer.locator('.sd-preview-pdf__page').first().boundingBox())!;
+    expect(sheet.y).toBeGreaterThanOrEqual(bar.y + bar.height);
+  }
   await page.keyboard.press('Escape');
   await expect(marks).toHaveCount(0);
 });

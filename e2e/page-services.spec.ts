@@ -35,6 +35,37 @@ test('messages are readable, announced and stay while they are used', async ({ p
   }
 });
 
+test('messages appear at each of the six places', async ({ page, isMobile }) => {
+  await open(page, 'notify');
+  const { width, height } = page.viewportSize()!;
+  const toast = page.locator('.sd-toast');
+  for (const place of [
+    'top-right',
+    'top-left',
+    'top-center',
+    'bottom-right',
+    'bottom-left',
+    'bottom-center',
+  ]) {
+    for (const [group, name] of [
+      ['Mép', place.split('-')[0]!],
+      ['Bên', place.split('-')[1]!],
+    ] as const)
+      await page.getByRole('group', { name: group }).getByRole('button', { name }).click();
+    await button(page, 'Hiện thông báo').click();
+    await expect(toast).toHaveCount(1);
+    await rest(page);
+    const box = (await toast.boundingBox())!;
+    const [up, side] = place.split('-') as [string, string];
+    const gaps = { left: box.x, right: width - box.x - box.width };
+    expect(up === 'top' ? box.y : height - box.y - box.height, place).toBeCloseTo(20, 0);
+    if (side === 'center' || isMobile) expect(Math.abs(gaps.left - gaps.right), place).toBeLessThan(2);
+    else expect(gaps[side as 'left' | 'right'], place).toBeCloseTo(20, 0);
+    await button(page, 'Xóa hết').click();
+    await expect(toast).toHaveCount(0);
+  }
+});
+
 test('a question answers, cancels and returns the focus', async ({ page }) => {
   for (const mode of ['light', 'dark'] as const) {
     await open(page, 'confirm', mode);

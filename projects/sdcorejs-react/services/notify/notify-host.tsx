@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+// Position adapted from SDCoreJS Angular v19 at f10b97102 (services/notify), MIT.
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { themeStyle } from '../../assets/theme.js';
 import { glyph, useIconShape } from '../../components/icon/src/glyph.js';
@@ -6,7 +7,8 @@ import { useSdCore, useSdI18n } from '../../core/index.js';
 import { textOf } from '../../core/text-of.js';
 import { useBrowser } from '../../core/use-browser.js';
 import { useObserved } from '../use-observed.js';
-import type { SdToastData } from './notify.model.js';
+import type { SdViewportService } from '../viewport/viewport.service.js';
+import type { ISdNotifyConfiguration, SdToastData } from './notify.model.js';
 import type { SdNotifyService } from './notify.service.js';
 
 const leaveMs = 200;
@@ -125,9 +127,28 @@ function Toast({ toast, onRemove }: { toast: SdToastData; onRemove: () => void }
   );
 }
 
+/** `min()` and `max()` do not take a zero without a unit. */
+const cssLength = (value: string | undefined) => (value?.trim() === '0' ? '0px' : value);
+
 /** Render the messages of one service at the end of the page. */
-export function NotifyHost({ service, document }: { service: SdNotifyService; document?: Document | null }) {
+export function NotifyHost({
+  service,
+  viewport,
+  configuration,
+  document,
+}: {
+  service: SdNotifyService;
+  viewport: SdViewportService;
+  configuration?: ISdNotifyConfiguration;
+  document?: Document | null;
+}) {
   const toasts = useObserved(service.toasts);
+  const { isMobile } = useObserved(viewport);
+  const phone = isMobile ? configuration?.mobile : undefined;
+  const place = {
+    '--sd-notify-offset-block': cssLength(phone?.offset?.block ?? configuration?.offset?.block),
+    '--sd-notify-offset-inline': cssLength(phone?.offset?.inline ?? configuration?.offset?.inline),
+  } as CSSProperties;
   const { theme, i18n } = useSdCore();
   const title = useTitle();
   const browser = useBrowser();
@@ -147,7 +168,8 @@ export function NotifyHost({ service, document }: { service: SdNotifyService; do
       className="sd-core sd-notify"
       lang={i18n.locale}
       data-sd-theme={theme.mode}
-      style={themeStyle(theme)}
+      data-position={phone?.position ?? configuration?.position ?? 'top-right'}
+      style={{ ...themeStyle(theme), ...place }}
       // An empty landmark would only be in the way.
       role={toasts.length ? 'region' : undefined}
       aria-label={toasts.length ? i18n.t('core.notify.region') : undefined}

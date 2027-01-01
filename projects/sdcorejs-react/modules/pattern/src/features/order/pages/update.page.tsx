@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/pattern/features/order), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (modules/pattern/features/order), MIT.
 import { SdButton } from '../../../../../../components/button/index.js';
 import { useSdNotify } from '../../../../../../services/notify/index.js';
 import { SdPageForm } from '../../../../../layout/index.js';
@@ -32,7 +32,7 @@ export default function UpdatePage({ order }: { order: OrderDto }) {
       toc
       headerRight={
         <div className="sd-pattern-actions">
-          <SdButton title="Hủy" type="outline" autoId="order-cancel" onClick={() => go(detail)} />
+          <SdButton title="Hủy" type="outline" autoId="order-cancel" link={detail} />
           <SdButton
             title="Lưu"
             prefixIcon="save"

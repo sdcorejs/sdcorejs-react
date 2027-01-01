@@ -17,6 +17,7 @@ import { SdViewportService } from './viewport/viewport.service.js';
 import type { ISdViewportConfiguration } from './viewport/viewport.model.js';
 import { SdNotifyService } from './notify/notify.service.js';
 import { NotifyHost } from './notify/notify-host.js';
+import type { ISdNotifyConfiguration } from './notify/notify.model.js';
 import { SdConfirmService } from './confirm/confirm.service.js';
 import { ConfirmHost } from './confirm/confirm-host.js';
 import { SdUnsavedChangesService } from './unsaved-changes/unsaved-changes.service.js';
@@ -29,6 +30,8 @@ export interface SdServicesConfiguration {
   readonly storage?: ISdStorageConfiguration;
   readonly task?: ISdTaskConfiguration;
   readonly viewport?: ISdViewportConfiguration;
+  /** Where the messages appear. An inner provider uses the messages of the outer one, and their place. */
+  readonly notify?: ISdNotifyConfiguration;
   readonly unsavedChanges?: ISdUnsavedChangesConfiguration;
   readonly adapter?: SdPersistenceStorageAdapter;
   readonly fetch?: SdApiFetch;
@@ -135,7 +138,12 @@ export function SdServicesProvider({ configuration, children }: SdServicesProvid
       {!outer && (
         <>
           <ConfirmHost service={services.confirm} />
-          <NotifyHost service={services.notify} document={configuration?.document} />
+          <NotifyHost
+            service={services.notify}
+            viewport={services.viewport}
+            configuration={configuration?.notify}
+            document={configuration?.document}
+          />
         </>
       )}
     </ServicesContext.Provider>

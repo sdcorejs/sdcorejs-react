@@ -9,7 +9,7 @@ import type { SdQuery, SdQueryField } from '../../../query-bar/src/query-bar.mod
 import { SdDateTimeService } from '../../../../services/date-time/index.js';
 import type { SdTableColumnNormal } from '../table.types.js';
 import { tableFilterFields, type TableFilterState } from './filter-fields.js';
-import { SdConvertToPagingReq } from './filter-request.js';
+import { columnOperators, SdConvertToPagingReq } from './filter-request.js';
 import type { SdTableOptionFilter, SdTableOptionSearch, SdTableSearchFilter } from './filter.types.js';
 import {
   type TableQueryContext,
@@ -355,6 +355,22 @@ describe('table-query-bar.util', () => {
         'column:skip',
       ]);
       expect(result.excluded.every((entry) => !!entry.reason)).toBe(true);
+    });
+
+    it('offers the built-in operators of a column that names none of its own', () => {
+      const plain = [
+        { field: 'code', title: 'Mã đơn', type: 'string', filter: { operator: { enable: true } } },
+        { field: 'total', title: 'Tổng tiền', type: 'number', filter: { operator: { enable: true } } },
+      ] as SdTableColumnNormal[];
+      const { fields } = fieldsOf({ columns: plain });
+      for (const column of plain) {
+        const own = columnOperators(column).list.filter(
+          (operator) => !['BETWEEN', 'IN', 'NOT_IN'].includes(operator),
+        );
+        expect(own.length).toBeGreaterThan(3);
+        const field = fields.find(({ key }) => key === `column:${String(column.field)}`);
+        expect(field?.operators).toEqual(own);
+      }
     });
 
     it('maps operators the raw record can express', () => {

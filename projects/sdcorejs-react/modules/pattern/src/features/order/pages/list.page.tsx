@@ -1,4 +1,4 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (modules/pattern/features/order), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (modules/pattern/features/order), MIT.
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { PagingReq } from '@sdcorejs/utils/models';
 import { SdButton } from '../../../../../../components/button/index.js';
@@ -269,7 +269,7 @@ export default function ListPage({ child, detail }: ListPageProps) {
               type="fill"
               color="primary"
               autoId="order-create"
-              onClick={() => go(href(['order', 'create']))}
+              link={href(['order', 'create'])}
             />
           </SdPermission>
         </div>

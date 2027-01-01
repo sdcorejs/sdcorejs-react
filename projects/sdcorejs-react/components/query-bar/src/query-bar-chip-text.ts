@@ -1,18 +1,37 @@
-// Adapted from SDCoreJS Angular v19 at 085d4788d (components/query-bar/src/query-bar-chip-text.ts), MIT.
+// Adapted from SDCoreJS Angular v19 at f10b97102 (components/query-bar/src/query-bar-chip-text.ts and
+// components/inline-value-chip/inline-value-chip.component.ts), MIT.
 import { useEffect, useRef, useState } from 'react';
 import { Utilities } from '@sdcorejs/utils/fns';
 import type { Filter, Operator } from '@sdcorejs/utils/models';
+import { decimalOf, readNumberText } from '../../../forms/models/src/number-text.js';
 import { SD_QUERY_NO_DATA_OPERATORS, type SdQueryField } from './query-bar.model.js';
 
 const DATE_FORMAT = 'dd/MM/yyyy';
 const DATETIME_FORMAT = 'dd/MM/yyyy HH:mm';
 const hasValue = (value: unknown) => value !== null && value !== undefined && value !== '';
 
+/** A number typed on a chip, in the way the language writes it or in the other one. NaN when it is not a number. */
+export const readChipNumber = (text: string, locale: string): number =>
+  Number(readNumberText(text, decimalOf(locale)) ?? NaN);
+
+/** A number as the language writes it, with every decimal: the chip reads this text back when it closes. */
+export function chipNumberText(data: unknown, locale: string): string {
+  if (!hasValue(data)) return '';
+  // A link or a saved filter keeps a number as text in the way of code: `12.5` is 12.5 in every language.
+  const own = Number(data);
+  const number = Number.isFinite(own) ? own : readChipNumber(String(data), locale);
+  return Number.isFinite(number)
+    ? number.toLocaleString(locale, { maximumFractionDigits: 20 })
+    : String(data);
+}
+
 export interface QueryChipTextContext {
   t: (key: never, params?: Record<string, string | number>) => string;
   toFormat: (value: unknown, format: string) => string;
   /** Labels of `values` / `lazy-values` values, by field key. */
   labels?: ReadonlyMap<unknown, string>;
+  /** Only the first of several values. The chip shows the count beside it. */
+  separateCount?: boolean;
 }
 
 const read = (item: unknown, path: string): unknown => {
@@ -63,6 +82,13 @@ function rangeText(
   return '';
 }
 
+/** How many values a chip has besides the first one. */
+export function queryChipExtraCount(filter: Filter) {
+  if (SD_QUERY_NO_DATA_OPERATORS.includes(filter.operator as Operator)) return 0;
+  const { data } = filter as { data?: unknown };
+  return Array.isArray(data) && data.length > 1 ? data.length - 1 : 0;
+}
+
 /** Value text of a chip: `A +2` for several values, `01/10 – 31/10/2026` for a range in one year. */
 export function queryChipValueText(
   filter: Filter,
@@ -77,7 +103,7 @@ export function queryChipValueText(
   if (Array.isArray(data)) {
     if (!data.length) return '';
     const head = displayOne(field, data[0], context);
-    return data.length > 1 ? `${head} +${data.length - 1}` : head;
+    return data.length > 1 && !context.separateCount ? `${head} +${data.length - 1}` : head;
   }
   return displayOne(field, data, context);
 }

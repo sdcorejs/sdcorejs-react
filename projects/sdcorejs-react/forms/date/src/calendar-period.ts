@@ -9,12 +9,21 @@ export function clampDate(day: Date, min: Date | null, max: Date | null) {
   return day;
 }
 
+/** The first column of a month: Monday (1) in Vietnamese and Chinese, else Sunday (0). As in Angular at f10b97102. */
+export const firstDayOfWeek = (language: string) => (language === 'vi' || language === 'zh' ? 1 : 0);
+
 /** A page starts on the first of a month, regardless of which day has keyboard focus. */
-export function calendarPage(active: Date, view: CalendarView, min: Date | null, max: Date | null) {
+export function calendarPage(
+  active: Date,
+  view: CalendarView,
+  min: Date | null,
+  max: Date | null,
+  firstDay = 1,
+) {
   const monthStart = offsetDay(active, 1 - active.getDate());
   if (view === 'month') {
     const after = offsetMonth(monthStart, 1);
-    const leading = (monthStart.getDay() + 6) % 7;
+    const leading = (monthStart.getDay() - firstDay + 7) % 7;
     const count = offsetDay(after, -1).getDate();
     return {
       first: monthStart,

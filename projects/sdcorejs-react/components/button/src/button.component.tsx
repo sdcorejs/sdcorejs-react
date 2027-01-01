@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Button, Tooltip } from 'antd';
 import { useSdI18n } from '../../../core/index.js';
 import { useMedia } from '../../../core/media.js';
 import { textOf } from '../../../core/text-of.js';
+import { useAppLink } from '../../../directives/src/app-link.js';
 import { GlyphChevronDown, GlyphLoading } from '../../icon/src/lucide.js';
 import { ActionPanel, focusItem, splitChildren } from './button-actions.js';
 import { colors, flag, icon, indicatorText, sizes, variants } from './button-adapter.js';
@@ -22,8 +23,8 @@ const openMs = 200;
 const closeMs = 150;
 
 /**
- * An SD command with leading-only activation, optional status and declarative menu actions. With both
- * `onClick` and actions, a separate arrow opens the menu.
+ * An SD command with leading-only activation, optional status and declarative menu actions. With `link` it is a real link.
+ * With actions and `onClick` or `link`, a separate arrow opens the menu.
  */
 export function SdButton(props: SdButtonProps) {
   const { autoId, title, tooltip, prefixIcon, suffixIcon, fontSet, indicatorLabel } = props;
@@ -40,7 +41,11 @@ export function SdButton(props: SdButtonProps) {
   const suffix = icon(suffixIcon, fontSet);
   const iconOnly = !!(prefix || suffix) && !title && !label.length;
   const square = iconOnly && !(prefix && suffix);
-  const menuOnly = hasActions && !props.onClick;
+  const { link, queryParams, target } = props;
+  const { href, open: follow } = useAppLink({ link, queryParams, target });
+  const isLink = href !== undefined;
+  const inert = disabled || loading;
+  const menuOnly = hasActions && !props.onClick && !isLink;
   // Without a hovering pointer, the command would hide its menu.
   const split = hasActions && !menuOnly && (touch || !flag(props.openOnHover));
   const hover = hasActions && !split && flag(props.openOnHover);
@@ -57,6 +62,10 @@ export function SdButton(props: SdButtonProps) {
   const description = [described && indicatorId, opens && hintId].filter(Boolean).join(' ') || undefined;
   const last = useRef(-Infinity);
   const host = useRef<HTMLSpanElement>(null);
+  // Ant Design writes the attribute of a link itself and knows only `disabled`.
+  useLayoutEffect(() => {
+    if (isLink) host.current?.querySelector('a')?.setAttribute('aria-disabled', String(inert));
+  }, [isLink, inert, disabled]);
   const opener = useRef<HTMLElement>(null);
   const inside = useRef(false);
   /** The command ran while the mouse was on it. The menu waits until the mouse comes back. */
@@ -123,8 +132,17 @@ export function SdButton(props: SdButtonProps) {
     'data-size': size,
     'data-disabled': String(disabled),
     'data-loading': String(loading),
-    'aria-disabled': disabled || loading || undefined,
+    'aria-disabled': inert || undefined,
   } as const;
+  /**
+   * A disabled or loading link has no address, so that nothing opens it, not even the middle mouse button. Ant Design
+   * makes a link of every `href` but undefined.
+   */
+  const anchor = isLink && {
+    href: inert ? (null as unknown as undefined) : href,
+    target: target ?? undefined,
+    role: inert ? 'link' : undefined,
+  };
   const popup = {
     'aria-haspopup': 'menu',
     'aria-expanded': !!menu,
@@ -135,6 +153,7 @@ export function SdButton(props: SdButtonProps) {
     <Button
       {...look}
       {...(opens && popup)}
+      {...anchor}
       id={hasActions ? triggerId : undefined}
       autoInsertSpace={false}
       icon={!iconOnly && !loading ? prefix : undefined}
@@ -171,9 +190,14 @@ export function SdButton(props: SdButtonProps) {
         paused.current = inside.current;
         if (hasActions) dismiss();
         const now = performance.now();
-        if (now - last.current < 300) return;
+        if (now - last.current < 300) {
+          // The second click of a double click does not open the screen a second time.
+          if (isLink) event.preventDefault();
+          return;
+        }
         last.current = now;
         props.onClick?.(event.nativeEvent);
+        follow(event);
       }}
     >
       <span className="sd-button__content">
