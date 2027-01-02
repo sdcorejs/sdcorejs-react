@@ -4,7 +4,7 @@
 
 Date: 2026-12-31 · Plan: [Angular 3.15](../../../.sdcorejs/plans/react/2026-12-30-angular-3-15.md) · Branch: `codex/core-react-roadmap`
 
-The owner approved all five batches on 2026-12-30. The 19 changes of Angular that React did not have are ported. Nothing outside the plan was added.
+The owner approved all five batches on 2026-12-30. The 19 changes of Angular that React did not have are ported. Nothing outside the plan was added. Pull request 29 merged them into `main` on 2027-01-01, and they are on the site since the [sixth deployment](P09-PAGES-PORT.md#sixth-deployment).
 
 ## What changed
 
